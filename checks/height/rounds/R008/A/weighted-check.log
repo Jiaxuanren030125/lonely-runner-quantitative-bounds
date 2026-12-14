@@ -1,0 +1,3 @@
+pack N 62 counts {'e': 742, 'tests': 85886, 'rules': 236967} tightest (Fraction(1249, 2499990), 12736, 12, 9999960, 9994964) rows used 33 SHA256 1166566388b3d45ede5f2a3b05f2d224dc90578fdc5022e5a001adc036e3ca36
+after N 12 counts {'e': 173, 'tests': 27920, 'rules': 78096} tightest (Fraction(212, 49941), 15699, 14, 99882, 99458) rows used 38 SHA256 d6815ec1e74175b911a7d96db10290c6cc72ca62eab0665787bbbe96c4400eaa
+PASS {'e': 915, 'tests': 113806, 'rules': 315063}
