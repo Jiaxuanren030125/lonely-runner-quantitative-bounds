@@ -1,0 +1,21 @@
+c = 3 small (N, edges, nodes) [(2, 3, 4), (4, 15, 24), (5, 22, 28), (7, 34, 90), (8, 44, 191), (10, 61, 279)]
+finite N below 256 (apart from small) count, nodes, max 88 282 5
+N=256+8k width=30 clauses=8196 nodes=99
+N=257+8k width=30 clauses=8142 nodes=283
+N=258+8k width=30 clauses=8054 nodes=158
+N=259+8k width=31 clauses=8261 nodes=801
+N=260+8k width=30 clauses=8009 nodes=99
+N=261+8k width=30 clauses=8083 nodes=327
+N=262+8k width=30 clauses=8039 nodes=210
+N=263+8k width=30 clauses=8064 nodes=380
+c = 5 small (N, edges, nodes) [(3, 17, 16), (4, 24, 50), (6, 37, 124), (7, 42, 133), (9, 64, 392), (12, 99, 1280), (13, 108, 2142), (16, 150, 6522), (18, 187, 19526), (19, 204, 26873)]
+finite N below 256 (apart from small) count, nodes, max 83 1057 15
+N=256+8k width=36 clauses=10962 nodes=39
+N=257+8k width=36 clauses=10940 nodes=372
+N=258+8k width=36 clauses=10897 nodes=152
+N=259+8k width=36 clauses=10904 nodes=374
+N=260+8k width=36 clauses=10747 nodes=39
+N=261+8k width=36 clauses=10879 nodes=372
+N=262+8k width=36 clauses=10883 nodes=152
+N=263+8k width=36 clauses=10868 nodes=372
+PASS
