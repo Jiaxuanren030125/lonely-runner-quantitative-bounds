@@ -1,0 +1,37 @@
+c, finite count, checked clauses, max 7 59 7598 229
+c=7 N=192+8k width=42 checked=323
+c=7 N=193+8k width=42 checked=228
+c=7 N=194+8k width=42 checked=298
+c=7 N=195+8k width=42 checked=177
+c=7 N=196+8k width=42 checked=285
+c=7 N=197+8k width=42 checked=202
+c=7 N=198+8k width=42 checked=161
+c=7 N=199+8k width=42 checked=243
+c, finite count, checked clauses, max 9 55 18466 538
+c=9 N=192+8k width=42 checked=661
+c=9 N=193+8k width=42 checked=446
+c=9 N=194+8k width=42 checked=570
+c=9 N=195+8k width=42 checked=566
+c=9 N=196+8k width=42 checked=573
+c=9 N=197+8k width=42 checked=618
+c=9 N=198+8k width=42 checked=558
+c=9 N=199+8k width=42 checked=643
+c, finite count, checked clauses, max 11 73 41398 1034
+c=11 N=256+8k width=48 checked=1070
+c=11 N=257+8k width=48 checked=1003
+c=11 N=258+8k width=48 checked=1223
+c=11 N=259+8k width=48 checked=638
+c=11 N=260+8k width=48 checked=887
+c=11 N=261+8k width=48 checked=735
+c=11 N=262+8k width=48 checked=1412
+c=11 N=263+8k width=48 checked=662
+c, finite count, checked clauses, max 13 47 55929 2928
+c=13 N=192+8k width=48 checked=2254
+c=13 N=193+8k width=48 checked=2795
+c=13 N=194+8k width=48 checked=2219
+c=13 N=195+8k width=48 checked=1992
+c=13 N=196+8k width=48 checked=2329
+c=13 N=197+8k width=48 checked=3250
+c=13 N=198+8k width=48 checked=3049
+c=13 N=199+8k width=48 checked=2696
+PASS

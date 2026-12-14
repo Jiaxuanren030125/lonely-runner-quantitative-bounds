@@ -1,0 +1,5 @@
+sha256 73f6eef63e5d11538715efcb92336d0ca57aa1935698abbb1af988d87673af19
+status {'CERTIFIED': 84, 'CERTIFIED-BYHAND': 18}
+gates 102 routes {'tree-pure': 5, 'hybrid': 31, 'gate-block-accel': 6, 'gate-block': 10, 'gate-clean': 48, 'gate-c1v4': 2}
+log of product 615.293767393915553023213686291754686
+No gate proof or artifact digest checked.

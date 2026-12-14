@@ -1,0 +1,68 @@
+affine 3 256 8196 28
+affine 3 257 8142 34
+affine 3 258 8054 33
+affine 3 259 8261 51
+affine 3 260 8009 29
+affine 3 261 8083 37
+affine 3 262 8039 34
+affine 3 263 8064 52
+finite 3 88 cumulative {'clauses': 699141, 'learned': 732, 'affine': 8, 'finite': 88}
+affine 5 256 10962 22
+affine 5 257 10940 30
+affine 5 258 10897 28
+affine 5 259 10904 35
+affine 5 260 10747 24
+affine 5 261 10879 38
+affine 5 262 10883 44
+affine 5 263 10868 37
+finite 5 83 cumulative {'clauses': 1417543, 'learned': 2826, 'affine': 16, 'finite': 171}
+affine 7 192 22376 323
+affine 7 193 22513 228
+affine 7 194 22429 298
+affine 7 195 22449 177
+affine 7 196 22734 285
+affine 7 197 22661 202
+affine 7 198 22453 161
+affine 7 199 22649 243
+finite 7 59 cumulative {'clauses': 1878496, 'learned': 12341, 'affine': 24, 'finite': 230}
+affine 9 192 22818 661
+affine 9 193 22977 446
+affine 9 194 22878 570
+affine 9 195 22924 566
+affine 9 196 23196 573
+affine 9 197 23146 618
+affine 9 198 22912 558
+affine 9 199 23140 643
+finite 9 55 cumulative {'clauses': 2353403, 'learned': 35442, 'affine': 32, 'finite': 285}
+affine 11 256 29466 1070
+affine 11 257 29720 1003
+affine 11 258 29789 1223
+affine 11 259 29738 638
+affine 11 260 29877 887
+affine 11 261 29899 735
+affine 11 262 29848 1412
+affine 11 263 29925 662
+finite 11 73 cumulative {'clauses': 3106787, 'learned': 84470, 'affine': 40, 'finite': 358}
+affine 13 192 28148 2254
+affine 13 193 28403 2795
+affine 13 194 28474 2219
+affine 13 195 28464 1992
+affine 13 196 28634 2329
+affine 13 197 28631 3250
+affine 13 198 28592 3049
+affine 13 199 28695 2696
+finite 13 47 cumulative {'clauses': 3631260, 'learned': 160983, 'affine': 48, 'finite': 405}
+double 262 [17, 23] 18648 1476
+double 263 [15, 21] 18108 901
+double 444 [19, 23] 20198 2321
+double 445 [17, 21] 18778 1395
+double 446 [15, 19] 18187 839
+double 535 [17, 21] 18812 1414
+double 536 [15, 19] 18206 777
+double 565 [21, 23] 20330 6123
+double 566 [19, 21] 19193 2437
+double 567 [17, 19] 18695 1059
+double 568 [15, 17] 17522 821
+double 630 [17, 19] 18416 1169
+double 631 [15, 17] 17817 674
+OK {'clauses': 3874170, 'learned': 182389, 'affine': 48, 'finite': 405, 'doubles': 13}

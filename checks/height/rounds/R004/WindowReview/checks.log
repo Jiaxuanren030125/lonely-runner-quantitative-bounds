@@ -1,0 +1,8 @@
+source hashes and three logs OK
+tiny offset 1 cases 15 states 9925
+tiny offset 3 cases 6 states 397
+tiny offset 5 cases 10 states 34490
+odd-tail intervals 179 last N 4463484228 constants OK
+local fixed checks {'fold': 28315, 'small': 1806, 'high': 12415, 'top': 637, 'odd reflection': 77539}
+local odd-prime product factors OK
+OK
