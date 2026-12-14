@@ -1,0 +1,39 @@
+basis 15248 used 412 RUP 509 empty 921
+ray.cnf f89659192e4b795c0b781f7a9f4017ef0233a807e54e50a1da55173e844d0198
+ray.rup 4ebe559373738fcf4bf1aab94f2c2e6a61b71108c9fe867f16a4a12de4a1b099
+multiplicity 7 max weighted threshold 551/500 margin 49/400000
+log N >= 38 excess 0
+log N >= 63 excess 1/10000
+log N >= 187 excess 1/5000
+PASS
+Input clauses [('exclusive guards', 51), ('fixed B8', 1), ('high', 266), ('low', 26), ('repeat A', 28), ('repeat B', 40)]
+Input literals 1378 variables 157
+All RUP claims checked without hints 509 final clause 921
+Max multiplicity at [25, 26, 27, 28, 30, 31, 32, 34]
+Weighted peaks [Fraction(551, 500), Fraction(3811267, 4530000), Fraction(498974029, 657897500), Fraction(731882495441, 1682167180000)]
+Ratio upper bound 551551/750000 margin 49/400000
+theta difference lower coefficient 38 19427/19000000000
+theta difference lower coefficient 63 21913/52500000000
+theta difference lower coefficient 187 3093/467500000000
+PASS
+five-element sets 1152 coefficient 2219671999/184423439200
+T 1 normalized margin 5680972240017091/2766351588000000000
+T 551/500 normalized margin 10091494780113239/72798726000000000000
+T 551/400 normalized margin 822769821222442446569/219852152520000000000000
+T 1653/1000 normalized margin 2109011805864422889541/475375680780000000000000
+T 2 normalized margin 497906479666071517/57632324750000000000
+log N >= 27 excess 3/20000
+log N >= 31 excess 1/5000
+log N >= 45 excess 3/10000
+log N >= 85 excess 1/2500
+log N >= 850 excess 1/2000
+PASS
+N 300000 20000000 blocks 2384618 max offset 1745 totals {'seven': 19673562, 'sorted': 26439}
+PASS
+C11 accelerated and plain trial outputs coincide
+odd trial primes 92937
+20000000..600000000000 a=20000 b=8000 r=1 blocks=276070 max_backward=989
+20000000..600000000000 a=20000 b=8000 r=3 blocks=276060 max_backward=990
+20000000..600000000000 a=20000 b=8000 r=5 blocks=276069 max_backward=976
+20000000..600000000000 a=20000 b=8000 r=7 blocks=276069 max_backward=974
+PASS

@@ -1,0 +1,97 @@
+R008 | 2026-12-13 | Leader | selected outputs, assertions enabled
+Input U = max(V)/gcd(V), n=N-1. 20000*U <= 40001*N, N>=2, common start.
+Includes a finite verification. Read double.md for the infinite steps and external theorem.
+WindowReview/clauses.py | matches archived output token by token
+OK {'clauses': 3874170, 'learned': 182389, 'affine': 48, 'finite': 405, 'doubles': 13}
+WindowReview/checks.py | matches archived output token by token
+tiny offset 1 cases 15 states 9925
+tiny offset 3 cases 6 states 397
+tiny offset 5 cases 10 states 34490
+WindowReview/extra.py | matches archived output token by token
+PASS 15 {'affine': 8, 'clauses': 1143374, 'RUP': 291930, 'fixed': 67}
+PASS 17 {'affine': 8, 'clauses': 1127083, 'RUP': 464231, 'fixed': 63}
+PASS 19 {'affine': 8, 'clauses': 1138795, 'RUP': 956932, 'fixed': 60}
+PASS 21 {'affine': 8, 'clauses': 1122454, 'RUP': 1858751, 'fixed': 57}
+WindowReview/mix.py | matches archived output token by token
+PASS 23 {'clauses': 654687, 'RUP': 300757, 'affine': 8}
+PASS 25 {'clauses': 680018, 'RUP': 426718, 'affine': 8}
+PASS 27 {'clauses': 710467, 'RUP': 729880, 'affine': 8}
+PASS 29 {'clauses': 734472, 'RUP': 1252576, 'affine': 8}
+PASS 31 {'clauses': 766689, 'RUP': 982476, 'affine': 8}
+PASS 33 {'clauses': 769873, 'RUP': 1590816, 'affine': 8}
+WindowReview/coverage.py | matches archived output token by token
+PASS 664..4775 {1: 966, 3: 813, 5: 663, 7: 435, 9: 355, 11: 260, 13: 176, 15: 131, 17: 100, 19: 65, 21: 51, 23: 37, 25: 22, 27: 19, 29: 14, 31: 3, 33: 2}
+WindowReview/through7841.py | matches archived output token by token
+PASS 4776..7841 3 {'clauses': 131268, 'RUP': 660108, 'pure': 62096, 'bad incidences': 212831}
+A/budget.py | PASS 35 169 463052 1675611 []
+A/rays.py | PASS 16 150860 14004
+D/roots.py | PASS 22 230995 17494
+D/decrease.py | checked 8625 counts {'refined': 312, 'descending': 7978} left 335 last (60864, [35, 61, 161, 223]) | PASS
+D/decrease2.py | left 62 last (26198, [37, 57, 115, 175, 6, 18, 30]) even candidates 915 | PASS
+A/certificate.py | N 62 totals {'e': 742, 'tests': 85886, 'rules': 236967} left 12 even 173 | PASS
+D/feeproof.py | PASS 44 266482
+A/after.py | N 12 totals {'e': 173, 'tests': 27920, 'rules': 78096} left [] | PASS
+A/budget4.py | PASS 31 169 461881 1808535 []
+P/extend.py | scan 20000 44999 {0: 24171, 2: 349, 1: 480} PASS
+P/extend.py | scan 45000 99999 {0: 51871, 1: 3122, 2: 7} PASS
+P/extend.py | scan 100000 159999 {0: 54237, 1: 5763} PASS
+P/extend.py | scan 160000 214999 {0: 47453, 1: 7547} PASS
+P/extend.py | scan 215000 259999 {0: 37212, 1: 7788} PASS
+P/extend.py | scan 260000 299999 {0: 30487, 1: 9513} PASS
+P/extend.py | total N=280000 | {0: 245431, 2: 356, 1: 34213}
+P/ray-replay.log follows
+basis 15248 used 412 RUP 509 empty 921
+ray.cnf f89659192e4b795c0b781f7a9f4017ef0233a807e54e50a1da55173e844d0198
+ray.rup 4ebe559373738fcf4bf1aab94f2c2e6a61b71108c9fe867f16a4a12de4a1b099
+multiplicity 7 max weighted threshold 551/500 margin 49/400000
+log N >= 38 excess 0
+log N >= 63 excess 1/10000
+log N >= 187 excess 1/5000
+PASS
+Input clauses [('exclusive guards', 51), ('fixed B8', 1), ('high', 266), ('low', 26), ('repeat A', 28), ('repeat B', 40)]
+Input literals 1378 variables 157
+All RUP claims checked without hints 509 final clause 921
+Max multiplicity at [25, 26, 27, 28, 30, 31, 32, 34]
+Weighted peaks [Fraction(551, 500), Fraction(3811267, 4530000), Fraction(498974029, 657897500), Fraction(731882495441, 1682167180000)]
+Ratio upper bound 551551/750000 margin 49/400000
+theta difference lower coefficient 38 19427/19000000000
+theta difference lower coefficient 63 21913/52500000000
+theta difference lower coefficient 187 3093/467500000000
+PASS
+five-element sets 1152 coefficient 2219671999/184423439200
+T 1 normalized margin 5680972240017091/2766351588000000000
+T 551/500 normalized margin 10091494780113239/72798726000000000000
+T 551/400 normalized margin 822769821222442446569/219852152520000000000000
+T 1653/1000 normalized margin 2109011805864422889541/475375680780000000000000
+T 2 normalized margin 497906479666071517/57632324750000000000
+log N >= 27 excess 3/20000
+log N >= 31 excess 1/5000
+log N >= 45 excess 3/10000
+log N >= 85 excess 1/2500
+log N >= 850 excess 1/2000
+PASS
+N 300000 20000000 blocks 2384618 max offset 1745 totals {'seven': 19673562, 'sorted': 26439}
+PASS
+C11 accelerated and plain trial outputs coincide
+odd trial primes 92937
+20000000..600000000000 a=20000 b=8000 r=1 blocks=276070 max_backward=989
+20000000..600000000000 a=20000 b=8000 r=3 blocks=276060 max_backward=990
+20000000..600000000000 a=20000 b=8000 r=5 blocks=276069 max_backward=976
+20000000..600000000000 a=20000 b=8000 r=7 blocks=276069 max_backward=974
+PASS
+Principal input hashes (LF-normalized, except for the compressed integer packs)
+2d882dd40ffef1d3c853597335047469bc783eda0b27e4013d13360c4a6ea487  P/extend.py
+d633306f36e4b0b57ea2dc58b1d577011e727c87a81f99bf90fc7d8272537df4  P/window_replay.py
+d74684489f6b93976712b54d12138145ce7e18b7f7e551d3059fb836b1edbd7b  D/decrease.py
+8d4b7e6536ee31b046d4e071239584fd231d5149780ebd438b27364eaa2044e6  D/decrease2.py
+0a46bae20649510a4583b032440594dbc086cf54ddfbcba3dae5f86134bc996e  D/feeproof.py
+9f68522de2cb30eee2bce9330b978a3af89baa9b8dd163b1c19eb5454487e3a3  A/certificate.py
+034bc1a2912d10349b4e9bfe099848544b2178f1c42a98ca97b3509f47e54fac  A/budget4.py
+5a6e5cf24624987529afb8bb0ce32561d4d4cbaf9c4a266077756c857ea9f7cb  A/rays.txt
+b1ea3a5fb78e4a5a6b9c2674a723e61e35e9090f2ff9613170867c3da2d1ce27  D/roots.txt
+4dd28bc8eb52609673b6820ace3afaf80efa73b8a9bc8e1ced023dd9bdeb9ac9  D/left-1.txt
+db387a8c37d2f5b70635256e651bba5a5e1164ea758607afd823e718fbebff4e  D/left-2.txt
+1b31bbcc871cc1fbda1ab1bc62aff3555ea4596fe7a7051bdfa667c8ed7c77ad  A/left-3.txt
+6cfa921334b1739c90fadbcf828934c221cca45f917c946d94f216ab574bdff8  D/fees.txt
+1bc3df30b3a48409eb2216d70989bc6c3be04da9c2852df3ed5be018c368a4d3  A/pack/*.json.gz | byte concatenation in filename order
+082cf6e58eb0b8fb005dae81f5a859645b85364524bbd15186087df4dd2b6083  A/after/*.json.gz | byte concatenation in filename order

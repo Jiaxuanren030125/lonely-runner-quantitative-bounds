@@ -1,0 +1,41 @@
+P/ray_finite | PASS
+D/decrease | PASS
+P/extend 45000 99999 | PASS
+P/extend 45000 99999 | scan 45000 99999 {0: 51871, 1: 3122, 2: 7}
+A/budget | PASS 35 169 463052 1675611 []
+P/extend 100000 159999 | PASS
+P/extend 100000 159999 | scan 100000 159999 {0: 54237, 1: 5763}
+P/extend 160000 214999 | PASS
+P/extend 160000 214999 | scan 160000 214999 {0: 47453, 1: 7547}
+P/extend 215000 259999 | PASS
+P/extend 215000 259999 | scan 215000 259999 {0: 37212, 1: 7788}
+D/decrease2 | PASS
+A/certificate | PASS
+A/after | PASS
+Q/pack-replay | PASS
+P/extend 260000 299999 | PASS
+P/extend 260000 299999 | scan 260000 299999 {0: 30487, 1: 9513}
+P/ray | PASS
+A/ray-check | PASS
+P/ray_plus | PASS
+A/budget4 | PASS 31 169 461881 1808535 []
+A/rays | PASS 16 150860 14004
+D/roots | PASS 22 230995 17494
+A/weighted-check | PASS {'e': 915, 'tests': 113806, 'rules': 315063}
+D/feeproof | PASS 44 266482
+C11 accelerated and plain trial division agree
+odd trial primes 92937
+20000000..600000000000 a=20000 b=8000 r=1 blocks=276070 max_backward=989
+20000000..600000000000 a=20000 b=8000 r=3 blocks=276060 max_backward=990
+20000000..600000000000 a=20000 b=8000 r=5 blocks=276069 max_backward=976
+20000000..600000000000 a=20000 b=8000 r=7 blocks=276069 max_backward=974
+PASS
+old/clauses | OK {'clauses': 3874170, 'learned': 182389, 'affine': 48, 'finite': 405, 'doubles': 13}
+old/checks | OK
+old/through7841 | PASS 4776..7841 3 {'clauses': 131268, 'RUP': 660108, 'pure': 62096, 'bad incidences': 212831}
+old/extra | PASS 21 {'affine': 8, 'clauses': 1122454, 'RUP': 1858751, 'fixed': 57}
+old/coverage | PASS 664..4775 {1: 966, 3: 813, 5: 663, 7: 435, 9: 355, 11: 260, 13: 176, 15: 131, 17: 100, 19: 65, 21: 51, 23: 37, 25: 22, 27: 19, 29: 14, 31: 3, 33: 2}
+P/extend 20000 44999 | PASS
+P/extend 20000 44999 | scan 20000 44999 {0: 24171, 2: 349, 1: 480}
+old/mix | PASS 33 {'clauses': 769873, 'RUP': 1590816, 'affine': 8}
+FULL FINITE REPLAY PASSED offsets old mixed extend budget ranges large rest trial core
