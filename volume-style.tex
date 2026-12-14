@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=20mm]{geometry}
+\usepackage{fontspec,amsmath,xcolor}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,Scale=MatchLowercase]
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\definecolor{line}{HTML}{C3D6D8}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=accent,bookmarks=false,pdfauthor={Jiaxuan Ren}]{hyperref}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\newcommand{\startvolume}[3]{%
+\hypersetup{pdftitle={#2}}
+{\sffamily\small\bfseries\color{accent}LONELY RUNNER PROJECT\hfill VOLUME #1\enspace / \enspace v1.0}\par
+\vspace{6pt}{\color{accent}\hrule height 1pt}\vspace{21pt}
+{\color{ink}\fontsize{27}{31}\selectfont\bfseries #2\par}
+\vspace{9pt}
+{\sffamily\small\color{quiet}Jiaxuan Ren\hfill Research report\enspace / \enspace December 2026\par}
+\vspace{16pt}
+\noindent\small #3\par\vspace{15pt}
+{\sffamily\small\bfseries\color{accent}Contents\hfill\mdseries Select a title to open the study.}\par\vspace{5pt}}
+\newcommand{\study}[3]{%
+\par{\color{line}\hrule height .4pt}\vspace{6pt}
+\hypertarget{go-#1}{}\noindent\makebox[28pt][l]{\color{accent}\sffamily\bfseries #1}%
+\begin{minipage}[t]{\dimexpr\linewidth-29pt}
+{\normalsize\bfseries\color{ink}\hyperlink{go-#1}{#2}\par}
+\vspace{1pt}\noindent{\sffamily\footnotesize\color{quiet}#3\par}
+\end{minipage}\par\vspace{6pt}}
+\newcommand{\finishvolume}{%
+{\color{line}\hrule height .4pt}
+\vfill
+{\sffamily\footnotesize\color{quiet}\raggedright
+Each study has its own notation and page numbers. Cite the study code and the printed page.
+The accompanying report compares prior work and documents the checks.
+OpenAI Codex contributed to the research and writing. These studies have not undergone
+external peer review. The general conjecture remains open in this work.\par}
+\vspace{10pt}{\color{accent}\hrule height 1pt}\vspace{6pt}
+{\sffamily\footnotesize\color{ink}Quantitative Bounds and Local Spectra for the Lonely Runner Problem\hfill CC BY 4.0\par}}

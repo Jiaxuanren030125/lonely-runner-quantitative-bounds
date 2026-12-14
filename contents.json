@@ -1,0 +1,112 @@
+[
+  [
+    "H",
+    "height",
+    "The lonely runner bound up to height 2.00005 N for every N"
+  ],
+  [
+    "G1",
+    "paired-gap",
+    "A uniform lower bound for the lonely runner problem"
+  ],
+  [
+    "G2",
+    "universal-gap",
+    "A uniform measure bound for the lonely runner problem"
+  ],
+  [
+    "G3",
+    "large",
+    "Endpoint sums and a 0.508 bound for large sets of lonely runner speeds"
+  ],
+  [
+    "D",
+    "dispersed",
+    "Triple dilation and dispersed speeds in the lonely runner problem"
+  ],
+  [
+    "B",
+    "subexponential-height",
+    "A conditional subexponential height bound for lonely runners"
+  ],
+  [
+    "P1",
+    "prime-split",
+    "Prime divisibility and the lonely runner problem"
+  ],
+  [
+    "P2",
+    "conditional-avoidance",
+    "Conditional avoidance for two blocks of runner speeds"
+  ],
+  [
+    "P3",
+    "missing-residues",
+    "Missing residues and the distribution of runner speeds"
+  ],
+  [
+    "R",
+    "rank",
+    "Sharp Fourier ratios for ternary sections of ranks three, four and five"
+  ],
+  [
+    "T",
+    "triangle-forest",
+    "Four disjoint triples and a central relation in the lonely runner problem"
+  ],
+  [
+    "S1",
+    "small-sumsets",
+    "Lonely runners and small sumsets"
+  ],
+  [
+    "S2",
+    "affine-progressions",
+    "Lonely runners in affine progressions"
+  ],
+  [
+    "S3",
+    "primitive-directions",
+    "Choosing a primitive direction in a random plane lattice"
+  ],
+  [
+    "S4",
+    "bohr-overlap",
+    "Overlap of homogeneous Bohr sets at small scales"
+  ],
+  [
+    "S5",
+    "central-triples",
+    "Large coefficients in central triples of integer characters"
+  ],
+  [
+    "L1",
+    "local-stability",
+    "Sharp local stability for the lonely runner problem"
+  ],
+  [
+    "L2",
+    "local-measure",
+    "Local stability and sharp measure bounds for the lonely runner problem"
+  ],
+  [
+    "L3",
+    "gap-classification",
+    "Speed sets with small positive measure near a dilated initial progression"
+  ],
+  [
+    "L4",
+    "exact-extrema",
+    "Exact local extrema for the lonely runner problem"
+  ],
+  [
+    "L5",
+    "single-replacement",
+    "Single replacements in the lonely runner problem"
+  ],
+  [
+    "L6",
+    "local-spectrum",
+    "A logarithmic bound and a limit law for local lonely runner spectra"
+  ]
+]
