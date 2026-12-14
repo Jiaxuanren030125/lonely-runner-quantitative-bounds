@@ -1,0 +1,7 @@
+Python 3.12.5 suite spectrum
+RUN verify_spectrum.py LF sha256 5b2c18c78311667f2f1b85341745c2ca5033dd28f0e42b338a42f7d8b179a0ba
+Pattern instances: 1968
+Exact threshold comparisons: 37714
+Nonstandard instances checked for prime divisibility: 5
+All finite checks passed.
+PASS spectrum (finite checks only)

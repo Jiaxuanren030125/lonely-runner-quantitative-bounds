@@ -1,0 +1,20 @@
+Python 3.12.5 suite large
+Compile charge.c f79f24b02761d6a7a3eb9722f83b6436cc6f68711d71951ec5edf6467e11eefc compiler clang.exe trap True
+RUN rounds/R008/P/pair_kernel.py LF sha256 3df6206302d5ce7bc3414d434db4d5ff2cedd9b68f6d9070c862439717daba19
+Fast branches and intervals PASS 10
+One side PASS (Fraction(1575, 1856), Fraction(2, 1))
+Both sides, outside R=2 PASS (Fraction(439859, 598800), Fraction(3, 1), Fraction(99, 100), 3)
+RUN rounds/R008/P/sharp_kernel.py LF sha256 20bfdee23a414093a14eafd8ded90207dab72af6831fbde89d43dc5bf61803c9
+t>=1 (Fraction(3, 4), Fraction(2, 1))
+1/2<=t<=1 182 (Fraction(13, 18), Fraction(3, 5), Fraction(6, 5), False)
+PASS
+RUN rounds/R008/P/b508.py charge.exe 3 LF sha256 8dc8f0d390c75355ca6f5dc76d9877c523098be70bf983c2f3814f47ee3b1811
+Price transcript LF SHA256 d81409ff09378f883d1a77ab7a9829c259fa9489341c087fca59401951b4412a original SHA256 d81409ff09378f883d1a77ab7a9829c259fa9489341c087fca59401951b4412a
+Same tokens as archived transcript: True
+RUN rounds/R008/P/b508_check.py regenerated.txt LF sha256 5758b308a65391570790d57035d446108405703dc379e40643b9f63bfa89e8b3
+grid .055 visits 5248 empty 448 carry 31
+grid .035 visits 39 empty 0 carry 0
+passed 2564 empty by reason [80, 368] volume 1
+minimum (1121995, (9, 6, 5, 1, 12, 16, 8, 8))
+PASS
+PASS large (finite checks only)

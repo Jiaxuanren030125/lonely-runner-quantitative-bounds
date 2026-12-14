@@ -1,0 +1,14 @@
+Python 3.12.5 suite dispersed
+RUN verify_dispersed.py LF sha256 551f7e3b892620afe66abe7cf03ed73e215eaf70bd1adacd877e73f7d74fde73
+Triple dilation. Loss margin 87959/3255600000 and exit-grid margin 22591/5000000000
+Mixed moment. 560 nonzero vertices, 1054 unit edges and both endpoint estimates verified.
+Conditional arithmetic. Margin 105279/20000000000 and window slack 62839/2000000000
+All exact checks passed.
+RUN independent.py LF sha256 7542fbeb1263449eb77d5aac24bd960ce2282aac351642705b3543b84fe6f3ec
+exact gaps 87959/3255600000 105279/20000000000 62839/2000000000
+mixed low vertices {(1, 0): 0, (0, 1): 0, (1, 2): 642, (2, 2): 306, (3, 2): 630, (1, 3): 294, (2, 3): 642, (0, 4): 0} edge sums [936, 936, 936, 948, 948] boundary [0, 196, -141, 782]
+grid {'patterns': 99968, 'covered': 55049, 'persistent': 14855, 'XB': 15651, 'BX': 14671, 'XX': 21474, 'ties': 1730}
+tripling {'tables': 90, 'source_cells': 89822, 'middle_with_endpoint_center': 7164, 'strong_source': 34834, 'image_intervals': 49668, 'period_reductions': 27319, 'pair_lengths': 6600, 'target_cells': 101280, 'charged_pair_cells': 212142, 'full_spread_multiplicity': 10904, 'unspread_overload_q2': 5346, 'weak_source': 3172, 'unspread_overload_q3': 374, 'full_direct_multiplicity': 3588}
+tripling q, B, I_B [(1, 1, True), (2, 1, True), (2, 2, False), (2, 2, True), (2, 4, False), (2, 4, True), (2, 8, False), (2, 8, True), (2, 16, False), (2, 16, True), (3, 1, True), (3, 3, False), (3, 3, True), (3, 9, False), (3, 9, True), (3, 27, False), (3, 27, True)]
+PASS
+PASS dispersed (finite checks only)
