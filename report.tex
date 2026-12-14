@@ -1,0 +1,641 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec,array}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.035}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newcommand{\running}{Quantitative bounds and local spectra}
+\newcommand{\paperid}{Research report\enspace / \enspace 1.0}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\GG}{g_V}
+\newcommand{\M}{M(V)}
+\newcommand{\code}[1]{\textcolor{accent}{\sffamily\bfseries #1}}
+\newcommand{\topic}[1]{\par\vspace{7pt}\noindent{\sffamily\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\callout}[1]{\par\vspace{8pt}\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{tint}{%
+  \parbox{\dimexpr\linewidth-18pt}{\color{ink}\small #1}}\par\endgroup\vspace{4pt}}
+\definecolor{tint}{HTML}{ECF5F3}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\hypersetup{pdftitle={Quantitative Bounds and Local Spectra for the Lonely Runner Problem},pdfauthor={Jiaxuan Ren},pdfsubject={Research report with proofs and reproducibility materials},pdfkeywords={lonely runner, quantitative bounds, local spectra, Diophantine approximation}}
+\begin{document}
+\thispagestyle{start}
+\pdfbookmark[0]{Report and introduction}{intro}
+\noindent{\sffamily\small\bfseries\color{accent}LONELY RUNNER PROJECT\hfill RESEARCH REPORT\enspace / \enspace v1.0}\par
+\vspace{4pt}{\color{accent}\hrule height 1pt}\vspace{17pt}
+\noindent{\color{ink}\fontsize{25}{29.5}\selectfont\bfseries
+Quantitative Bounds and Local Spectra\\
+for the Lonely Runner Problem\par}
+\vspace{10pt}
+\noindent{\sffamily\color{quiet}Jiaxuan Ren\hfill\small December 2026}\par
+\vspace{12pt}
+\noindent\textbf{\color{accent}Abstract.}
+We give a height condition under which the conjectured distance is attained for
+every population, and a uniform positive-measure estimate without a height condition.
+Near a dilated initial progression we study strict separation, classify local extrema
+and describe the distribution of attainable distances as the population varies.
+The accompanying studies supply proofs, comparisons and finite certificates.
+The general conjecture remains unresolved in this work.
+
+\section{Introduction}
+Let $V$ consist of $n\ge1$ distinct positive integer speeds, relative to one stationary
+runner. All $N=n+1$ runners start together. Write $\|x\|$ for distance to the
+nearest integer and $\mu$ for normalized length on $\T=\R/\Z$. Put
+\[
+ \M=\max_{t\in\T}\min_{v\in V}\|vt\|,\qquad
+ \GG(r)=\mu\{t:\min_{v\in V}\|vt\|>r\},\qquad
+ U=\frac{\max V}{\gcd(V)} .
+\]
+The target is $\M\ge1/N$. A common speed factor does not change either statistic.
+There is a distinction at equality. For $V=\{1,\ldots,n\}$, the time $1/N$
+attains the target. A smallest circular gap among the $N$ points $0,t,\ldots,nt$
+shows that no time does better. Thus $g_V(1/N)=0$ can hold even in a successful case.
+
+\callout{\textbf{Two results with different scopes.}
+For every $N\ge2$, if $20000U\le40001N$, then $\M\ge1/N$.
+Without a height condition, every $n\ge2$ satisfies $\GG(0.504/n)>10^{-18}$.
+The first reaches the target under a restriction. The second holds uniformly at a smaller distance.}
+
+\topic{How to read this collection}
+Volume I contains the distance, divisibility and relation results. Volume II
+treats additive structure and the local spectrum. Each study has its own numbering.
+The green codes in this report identify studies, including related versions with
+substantial shared arguments.
+
+\topic{Acknowledgements and research process}
+\textbf{The author extends special thanks to ChatGPT 6.3.}
+The author initiated the project and set its research goal. OpenAI Codex
+contributed extensively to mathematical arguments, programming, drafting
+and internal review. The work has not undergone external peer review.
+We identify proposed contributions relative to specific sources, without
+claiming publication priority or formal verification.
+
+
+\clearpage
+\section{An all-population height bound}
+\code{H}\quad The critical comparison is between the \emph{primitive} height $U$
+and $N$. For example, when $N=20000$ the condition permits $U=40001$.
+Below that population the integrality of $U$ reduces it to $U\le2N$.
+The standard set $[n]=\{1,\dots,n\}$ gives the sharp distance $1/N$.
+There is no claim that the height factor is optimal.
+
+\topic{Starting point}
+Silver \cite[Theorem 1.4]{Silver19} groups residues up to sign, uses the action
+of doubling and shifts a single obstruction. We use those ideas. Wu and
+Peng \cite{WuPeng} give a positive explicit increment in $(2+\eps)n$ for
+sufficiently large $n$. Dumitru and Nacu \cite{DN} give an asymptotic
+height theorem with a positive margin and a stability result. Their folding
+argument and Proposition 3.1 informed our later counting. Their stability
+theorem is used separately in study L6.
+
+\topic{What changes}
+After dividing by the gcd, suppose $\M<1/N$. For a prime $p=2N+c>U$,
+$1\le c\le N/4$, write $A=1_V$ and for $1\le b\le(p-1)/2$ put
+\[
+ F_b=A(b)+A(p-b),\quad H_b=A(2b)+A(p-2b),\quad
+ W_p=\{b:F_b>0,\ H_b=2\}.
+\]
+Counting empty classes and shifting their remaining obstruction gives
+\[
+ 1+|W_p|\ \le\
+   \#\{0<b<c:\ b\text{ even},\ b\notin V,\ 2b\in V\}.
+\]
+This is the useful direction of the estimate. A missing small speed
+must pass other rational-time tests. Many passing tests force membership
+in $W_p$. Several may force the same label, so one cannot add their costs
+without controlling multiplicity. Study H supplies a fixed implication
+involving 41 multipliers, weighted tests and estimates for five simultaneous
+multipliers. These give numerical constants usable on adjacent ranges.
+
+\begin{center}\small
+\begin{tabular}{@{}P{.315\linewidth}P{.635\linewidth}@{}}
+\toprule
+Total runners & Main argument, with overlaps between ranges\\
+\midrule
+$2$ through $7841$ & Fixed and affine tests, including exceptional prime offsets.\\
+$7842$ through $299999$ & Missing-position tests, with a new scan at the raised height starting at $20000$.\\
+$300000$ through $2\cdot10^7$ & Integer sieves and bounds on repeated labels.\\
+$2\cdot10^7$ through $6\cdot10^{11}$ & Common prime witnesses for intervals of populations, checked by trial division.\\
+$N\ge e^{27}$ & Explicit prime estimates in odd classes modulo eight from Bennett et al.~\cite[Table 1]{BMOR}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Since $e^{27}<6\cdot10^{11}$, the finite ranges meet the analytic
+argument. Study H also gives height factors $2.00015$, $2.00020$, $2.00030$,
+$2.00040$ and $2.00050$ when $\log N$ is at least $27$, $31$, $45$, $85$
+and $850$, respectively.
+
+
+\clearpage
+\section{A uniform estimate without a height condition}
+For $b>0$ with $b/n<1/2$, each speed excludes a union of intervals of total
+length $2b/n$. Adding lengths gives only $\GG(b/n)\ge1-2b$.
+Exceeding $b=1/2$ requires quantitatively controlling multiple coverage.
+The three estimates below concern the same normalization.
+
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Study & Range & $b$ & Guaranteed proportion $\GG(b/n)$\\
+\midrule
+\code{G2} & Every $n\ge2$ & $0.5025$ & $>10^{-12}$\\
+\code{G1} & Every $n\ge2$ & $0.504$  & $>10^{-18}$\\
+\code{G3} & $n\ge\exp(\exp(1000))$ & $0.508$ & $>10^{-18}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two estimates for every $n$ differ in both the tested radius and the
+guaranteed measure. They share substantial arithmetic and exposition.
+We include the earlier endpoint argument to document its separate measure bound.
+
+\topic{Prior results}
+Tao \cite{Tao} obtained an asymptotic improvement over $1/(2n)$.
+Hu and Jing \cite{HJ} proved a fixed proportional improvement and a
+uniform positive measure estimate. Their method connects overlap to
+a graph on pairs with large common divisors, related to work of Green
+and Walker \cite{GWGCD}. Uyar \cite{Uyar} supplied explicit constants
+and reported a Lean verification. Neither explicitness nor positive
+measure alone constitutes the contribution here.
+
+\topic{Paired sampling}
+In G1 the same random parameter chooses an inner point of an excluded
+interval and a point just outside it. A near-cover must usually transfer
+coverage to another interval. Keeping the dependence between the two
+points allows one to repeat the estimate on conditioning the first
+interval's label to be divisible by a specified integer. For a large set of
+comparable speeds, many successful transfers require a determinant of
+absolute value one. A prime dividing a reduced denominator then rules
+out certain first labels. Relative entropy and a second count using
+several odd primes control the frequency of these obstructions.
+
+The proof first excludes $n<170$ by a Fourier argument under the
+small-measure assumption. The remaining parameter ranges include an
+unbounded last interval. A separate verifier covers 19 ranges and
+$62\,410$ subintervals. Its smallest arithmetic margin is $10269/10^9$.
+The measure bound in the theorem is a different quantity.
+
+\topic{The very large population regime}
+G3 groups edges by the sum of the two reduced speeds at a fixed endpoint.
+This gives a more sensitive entropy estimate near contact. The finite
+comparison was regenerated in full. Its input threshold is essential.
+\callout{For unrestricted $V$ the gap is still substantial. In the scale $b=n r$,
+the conjectured distance corresponds to $n/(n+1)$, which tends to one.
+None of these uniform estimates reaches that target.}
+
+
+\clearpage
+\section{Dispersed ratios and triple intersections}
+\code{D}\quad For two speeds set $H(v,w)=\max(v,w)/\gcd(v,w)$.
+Here $s\to\infty$ is an auxiliary scale, not necessarily the number of
+runners. Say that sets with $n=|V|\le s$ are dispersed if
+\[
+ \#\{(v,w)\in V^2:v\ne w,\ H(v,w)\le Cs\}=o(s^2)
+       \quad\text{for every fixed }C>0 .
+\]
+An almost complete cover at radius $1/s$ means $\GG(1/s)\to0$.
+
+\topic{The entire set is dispersed}
+Under both hypotheses the estimate of study D is
+\[
+ \liminf\frac ns\ \ge\
+ \frac{m_0+\sqrt{2(1-m_0+c_0)}}{2}>0.75847,\qquad
+ m_0=\frac{23}{40},\qquad c_0=\frac{1863}{100000}.
+\]
+In particular there are $C,\eta,\epsilon>0$ such that for all sufficiently
+large $n$, if at most $\eta n^2$ ordered pairs of distinct speeds have
+$H(v,w)\le Cn$, then $\GG(0.75847/n)\ge\epsilon$.
+These constants in the sparse-pair condition have not been made explicit.
+
+\topic{Method and comparison}
+Hu and Jing \cite{HJ} distinguish equal from unequal centres and compare
+unions at different radii. Su \cite{Su} and Uyar \cite{Uyar} study an explicit
+sparse condition in which the number of unordered pairs with $H(v,w)\le64n$
+is at most $n^2/64$. Our sequence hypothesis is stronger. The larger
+number here is not asserted under their fixed numerical condition.
+
+The proof allows an interval's time radius to decrease with its speed.
+At total length $m_0$, it shows a loss greater than $c_0$ when forming
+the union. A key step distributes the weight of source pairs among
+preimages after tripling, according to the prime valuations of their speeds.
+The original list and the list obtained by merging identical centres have
+different intervening positions. Keeping both lists prevents a multiplicity
+error. A grid of time shifts bounds the cost of transferring coverage,
+giving the square root in the displayed formula.
+
+\topic{A necessary condition}
+Before sampling the time, designate any group of at most $s/5$ speeds.
+For a dispersed near-cover the weighted third moment in D, Section 5,
+has excess at least $1389/125$ in the limit inferior, even when every
+triple wholly inside that group receives weight zero. The proof does
+not exclude the required excess.
+
+\topic{The separate background case}
+D, Section 6, assumes extra information about a second group of speeds.
+Under its hypotheses the lower bound $0.757145$ concerns the
+\emph{total} limiting mass. Its application to sets meeting each short
+multiples progression in at most $0.6709n$ terms uses further inputs
+specified there. This conditional argument does not supply either
+uniform estimate in Section 3.
+
+
+\clearpage
+\section{Arithmetic restrictions on a possible failure}
+
+\subsection{Prime populations}
+\code{P1}\quad Let the total number of runners be a prime $p$.
+Write $V=U_0\sqcup pW$ where no member of $U_0$ is divisible by $p$.
+In the critical case $|U_0|=(p+1)/2$ and $|W|=(p-3)/2$,
+call $d$ missing if it divides no member of $W$.
+The following are separate sufficient conditions for $\M\ge1/p$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Missing divisor & Range of primes & Scope\\
+\midrule
+$2$ & $p\ge5$ & All prime residue classes in this range\\
+$3$ & $p\ge11$ & A test using a factor of three\\
+$4$ & $p\ge19$ & Even quotients are allowed\\
+Some $2\le d\le p^\delta$ & $p\ge p_0(\delta)$ & Each fixed $0<\delta<1/6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Silver \cite{Dyadic} gives the two-layer reduction and dyadic cases,
+including the odd and mixed tests for $p\equiv3\bmod4$ with their
+respective cutoffs. The advances proposed in P1 include the unrestricted
+prime residue classes in these rows and a growing missing divisor.
+
+\topic{Positive probability for two blocks}
+\code{P2} starts with $|U_0|\le(1/2+o(1))s$ and an integer $D$
+such that for every fixed $L$ only $o(s)$ entries $u$ have
+$D/\gcd(D,u)\le L$. Inside any event of positive limiting lower measure
+determined by $Dt$, there is positive limiting lower measure of
+times avoiding all these speeds at radius $1/s$. The general proof
+uses the variance estimate of Koukoulopoulos, Maynard and Yang
+\cite{KMY}. Applying the argument twice treats the critical prime split
+for all sufficiently large $p$ without a missing divisor assumption.
+Yu's related deposit \cite{Yu} had restricted version 2 files when checked.
+Its public title alone cannot establish the precise overlap.
+
+\topic{Few multiples}
+\code{P3} takes $1\le|W|\le(1/2-\eps)p$ and $v=p\min W$. Strict failure
+would force, for every sufficiently large $X\le p$,
+\[
+ \#\{u\in U_0:u>v/X\}\ge
+ X\exp\{-O_\eps(((\log X)^2\log\log X)^{1/3})\}.
+\]
+The example testing the exponent is an obstruction to this particular
+choice of times. It has a lonely time elsewhere.
+
+\subsection{The conditional bound on primitive height}
+\code{B}\quad For sufficiently large $n$, assume every list of $n-1$ distinct
+positive integers has maximum separation at least $1/N+n^{-3}$. Then
+$\M\le1/N$ implies $\log\|V/\gcd V\|_2=O((n\log(2n))^{2/3})$.
+The lower-dimensional assumption applies also to lists constructed in the
+proof. Earlier bounds include \cite{MSS,Peng}. The separate estimates
+on $\lfloor n/2\rfloor$ independent relations trade off length and rank.
+
+
+\clearpage
+\section{Short relations and additive structure}
+
+\topic{Which section is counted}
+\code{R} concerns rational spaces $S\subseteq\Q^n$ spanned by vectors in
+$\{-1,0,1\}^n$ with an odd number of nonzero coordinates. Assume the
+section contains no word of support size one or two. With $h(z)$ denoting
+the number of nonzero coordinates, put
+\[
+ P_S(x)=\sum_{z\in S\cap\{-1,0,1\}^n}x^{h(z)},\qquad
+ K(S)=\frac{P'_S(-1/2)}{P_S(-1/2)}.
+\]
+The sum includes zero, both signs, even supports and words obtained
+by rational combinations of the chosen rows. The sharp upper bounds
+for $K(S)$ in dimensions $3,4,5$ are respectively $28/3$, $20$ and $26$.
+
+\topic{Overlap with earlier censuses}
+The Fourier method builds on work including Yi et al.~\cite{Yi} and
+Allikvere \cite{All}. Allikvere's rank-three table already suggests
+the first constant. At rank four, the public notes \cite{Jfour} give the
+equality kernel, and their related census is closely connected to the
+bound. The rank-five example is likewise small enough to fall in a
+previously studied range \cite{Jfive}. The principal contribution we
+identify is cancellation at repeated supports and the rank-five bound
+over all supports with no determinant cutoff. It includes the equality
+classification. The sharpness is for $K$, a specific Fourier ratio.
+
+\topic{Twelve speeds}
+The general non-strict case with $n=12$ has an earlier computer-assisted
+proof \cite{ST}. For four disjoint triples joined by a central relation
+and the stated additional resonance restriction, \code{T} gives
+\[
+  g_V(7693/100000)\ \ge\ 1841/1540960200 .
+\]
+The assumption on the span of all odd relations matters. The five
+selected relations by themselves do not guarantee a strict improvement.
+
+\subsection{What additive structure buys}
+\code{S1}\quad For an absolute $\eps>0$ and $n$ sufficiently large, delete
+up to $\eps n$ entries and choose a sign for each retained speed. If
+the resulting set $A$ satisfies $|A+A|\le(3+\eps)|A|$, the entire
+original list has $\M\ge1/N$. The omitted speeds still count.
+Study \code{S2} treats proper generalized arithmetic progressions
+with two growing sides and includes a separate high-normalized-height
+result at doubling $4+\eps$.
+
+Studies \code{S3--S5} address a measurable selection problem for
+primitive lattice directions, the deficit in a union of small homogeneous
+Bohr sets and a weighted estimate for triples of integer characters.
+Each study specifies its own hypotheses and sources. For example, S5
+requires a pointwise cap on the weight at a pair and imposes the
+same linear relation on the nearest integers.
+
+
+\clearpage
+\section{Local stability and extrema}
+Let $D$ and $m$ be positive integers, $m\ge2$, and put
+\[
+ D[m]=\{D,2D,\ldots,mD\},\qquad
+ k=|D[m]\setminus V|,\quad s=n-m+1,\quad G_m=g_V(1/m).
+\]
+The following results are local in the sense that $k/m$ must be
+sufficiently small. No global speed bound is imposed. At $s=0$,
+$m=N$ gives the conjectured distance. In the other regimes the
+threshold is deliberately held at $1/m$.
+
+\topic{What was already known}
+Goddyn and Wong \cite{Goddyn} give a coprimality test for a single
+acceleration and a sufficient condition for several. Besson \cite{Besson}
+and Zhang \cite{Zhang} study converse and one-entry questions. Alvarez
+\cite{Alvarez} treats equality near the unit-step progression. Other
+closely related manuscripts and their parameter ranges are listed in L6.
+A formula for the radius after a single high acceleration appears in
+Silver \cite[Section 4.3]{Silver18}. We use it as a known result and
+supply a proof. A formula evaluating a candidate is one part of the
+problem of finding the minimum over all candidates.
+
+\begin{center}\small
+\begin{tabular}{@{}lP{.87\linewidth}@{}}
+\toprule
+Study & Problem addressed in this neighbourhood\\
+\midrule
+\code{L1} & Prove $k\le\log^* m+O(1+(n-m)_++m\sqrt{G_m})$ with
+an absolute implied constant. The coefficient of the iterated logarithm
+and the error scales are sharp.\\
+\code{L2} & Include the L1 reduction and determine asymptotic lower
+bounds for positive $G_m$ for each fixed $s$. With extra speeds,
+Fibonacci numbers govern the exponents.\\
+\code{L3} & Classify the sets at the extremal scale using L2,
+and identify joint limiting parameters with additional speeds.\\
+\code{L4} & Compare excess radius and strict measure. The exact minimizer
+statements specify a condition on the least prime missing from $m-2$,
+and allow a range of varying excess.\\
+\code{L5} & At $n=m-1$, for every sufficiently large $m$, each of
+the two local minima over strict successes is realized by a single
+replacement followed by dilation. Describe all minimizers.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $\log^*m$ counts iterations of the natural logarithm down to a
+bounded threshold, as specified in L1. An entry is missing from $D[m]$
+even if another speed is a higher multiple of that entry. The hypothesis does not
+require the exceptional speeds to be divisible by $D$.
+
+\callout{These five studies share proofs and examples. Their common question
+is how the full set of nearby configurations behaves. A single known
+construction can give the right order without supplying the upper bound
+on all competitors or the classification of minimizers.}
+
+
+\clearpage
+\section{The spectrum as the population varies}
+\code{L6}\quad Return to $n=N-1$. Let $\mathcal V_N$ consist of all speed sets
+with $|D[N]\setminus V|\le\epsilon N$ for some positive integer $D$,
+for a sufficiently small fixed $\epsilon>0$. Other speeds may be
+arbitrarily large. For sufficiently large $N$, whenever $V\in\mathcal V_N$
+and $\M<1/n$, the study proves
+\[
+  \M=\frac{a}{na+b},\qquad (a,b)=1,\qquad 1\le b\le a.
+\]
+In particular $\M\ge1/N$. The standard pairs have $b=1$.
+Fan and Sun \cite{FS} exhibit nonstandard pairs and pose bounds for
+$b$. Here the population grows. Giri and Kravitz \cite{GK} study spectral
+structure in fixed dimension.
+
+\topic{A uniform upper bound}
+For nonstandard pairs, $a+b\le(1+o(1))\log N$ uniformly throughout
+$\mathcal V_N$. The limit points of $(a/\log N,b/\log N)$ form exactly
+\[
+               0\le Y\le X,\qquad X+Y\le1.
+\]
+One high replacement suffices to realize all these limits, using
+Silver's formula \cite{Silver18}. The contribution of the upper bound
+is to control the interaction of all permitted changes at the true
+maximizing time.
+
+\topic{A probability law on entire records}
+Let $\mathcal A_N$ be the set of all nonstandard pairs so obtained,
+declaring initial records empty up to a fixed starting point. The probability
+experiment chooses $N$ uniformly from $1,\ldots,\lfloor X\rfloor$.
+No distribution is put on the speed sets. The law of $\mathcal A_N$
+converges in total variation. For every interval $I\subseteq[1/2,1]$ of
+positive length the limiting natural density satisfies, as $L\to\infty$,
+\[
+ \operatorname{dens}\{N:\exists(a,b)\in\mathcal A_N,\ a+b\ge L,\
+                       a/(a+b)\in I\}=\exp(-(1+o(1))L).
+\]
+
+\topic{Sampling error}
+The full-record error in total variation is $X^{-1+o(1)}$.
+A finite test uses only primes $p\le H$. For any one residue input,
+the union of changed positions across \emph{all} successful nonstandard
+witnesses has size $O(\log H)$. Inclusion--exclusion therefore writes
+each record event as a sum of $\exp(o(H))$ signed congruence indicators.
+Taking $H=\lceil4\log X\rceil$ gives the upper bound. The tail law
+above gives the matching exponent by taking $a+b>(1+\delta)\log X$.
+That event is absent in the empirical sample for large $X$.
+A fixed-height projection alone inherits the upper bound and can
+lose the lower bound.
+
+Section 8 of L6 states a separate application conditional on a stability
+input. The cited height stability theorem \cite{DN} is used with its own
+hypotheses. The other local statements do not require that application.
+
+
+\clearpage
+\section{Evidence, reproducibility and limits}
+\topic{How originality was assessed}
+A comparison is made at the level of each claim. We distinguish whether
+the statement covers every population or a tail, allows a common factor,
+asks for an attained distance or positive measure, and depends on a smaller
+case. Two similar-looking constants can refer to different populations,
+probabilities or conditions. The main advances proposed here are the
+quantitative bounds with their stated domains, the unrestricted-support
+rank-five analysis, and the uniform local extremal and distribution
+results. We do not assert that the underlying methods originated here.
+
+The search included arXiv, DataCite, Crossref, OpenAlex, Hexagon, GitHub,
+the cited preprints and proofs, and reference tracing. The title queries
+returned overlapping records and repositories. They do not amount to a
+complete bibliography. An additional word-sequence comparison of the
+22 studies against 36 public PDF samples found matches in bibliographic
+entries and a common theorem formulation. Such a comparison cannot
+detect equivalent proofs. No search establishes exclusive priority.
+
+\topic{Finite computations}
+The source release includes independent programs where available,
+certificates, checksums and a common entry point. These are selected
+reference results. The file \path{README.md} gives the environment,
+commands and scope for each group.
+\begin{center}\small
+\begin{tabular}{@{}lP{.79\linewidth}@{}}
+\toprule
+Study & What was recomputed\\
+\midrule
+\code{H} & Ten groups of numerical tests, including checks of Boolean
+derivations, integer inequalities and two trial-division implementations.\\
+\code{G1, G2} & Separate partitions of $62\,410$ and $45\,611$ bands.
+All required arithmetic margins were positive.\\
+\code{G3} & A regenerated arithmetic transcript and a separate check
+of the partition with $2\,564$ terminal cells.\\
+\code{R} & The full rank-five scan made $174\,085\,991$ last-row trials and
+retained $157\,967\,758$. Counts include equivalent presentations.\\
+\code{D, L6} & Checks of constants, transfer multiplicities and finite
+patterns. The L6 sample covered $1\,968$ patterns and $37\,714$ exact
+threshold comparisons.\\
+\code{T, P1, L5} & The rational estimates, prime tests and finite
+configuration checks described in the individual papers.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Passing a finite check does not establish the mathematical reduction
+to its inputs. External Lean and modular-sieve projects have not been
+reproduced here. Independent internal readings and separate implementations
+are distinct from external peer review.
+
+\topic{The remaining obstruction}
+A strict counterexample must have $U>2.00005N$. Eliminating all such
+sets would require a general reduction to controlled families or an
+argument covering the remaining configurations. A result for sufficiently
+large populations also leaves the fixed-population cases to be justified.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{6pt}\setlength{\parskip}{0pt}
+\bibitem{Silver19} D. H. Silver.
+\href{https://doi.org/10.5281/zenodo.24822932}{\emph{The lonely runner conjecture for 19 runners and unconditional Lean 4 companion theorems}}. Zenodo, version 1.0.0, Theorem 1.4 and Section 5 (2026). \href{https://doi.org/10.5281/zenodo.24822932}{doi:10.5281/zenodo.24822932}.
+
+\bibitem{WuPeng} P. Wu and Q. Peng.
+\href{https://doi.org/10.5281/zenodo.25114713}{\emph{Lonely runners with speeds up to $(2+\epsilon)n$}}. Zenodo, version 1.0.0, Theorem 1.1 (2026). \href{https://doi.org/10.5281/zenodo.25114713}{doi:10.5281/zenodo.25114713}.
+
+\bibitem{DN} B. Dumitru and M. Nacu.
+\href{https://hexagonmath.org/2612.01658v1}{\emph{The lonely runner conjecture for speeds slightly above twice the number of runners}}. Hexagon 2612.01658v1, Theorems 1.1--1.3 (2026).
+
+\bibitem{BMOR} M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer.
+\href{https://doi.org/10.1215/ijm/1552442669}{\emph{Explicit bounds for primes in arithmetic progressions}}. Illinois Journal of Mathematics 62, 427--532, Table 1 (2018). \href{https://doi.org/10.1215/ijm/1552442669}{doi:10.1215/ijm/1552442669}.
+
+\bibitem{Tao} T. Tao.
+\href{https://arxiv.org/abs/1701.02048v4}{\emph{Some remarks on the lonely runner conjecture}}. arXiv:1701.02048v4 (2017).
+
+\bibitem{GWGCD} B. Green and A. Walker.
+\href{https://arxiv.org/abs/2012.02078v2}{\emph{Extremal problems for GCDs}}. arXiv:2012.02078v2 (2020).
+
+\bibitem{HJ} X. Hu and Y. Jing.
+\href{https://arxiv.org/abs/2610.23790v1}{\emph{Near optimal gap in the Lonely Runner Conjecture}}. arXiv:2610.23790v1, Theorem 1.1 and Sections 3--8 (2026).
+
+\bibitem{Uyar} A. Uyar.
+\href{https://doi.org/10.5281/zenodo.24852175}{\emph{An explicit universal lonely runner gap of $2^{-117}$ and a machine-checked proof in Lean 4}}. Zenodo, Theorem 1.1 (2026). \href{https://doi.org/10.5281/zenodo.24852175}{doi:10.5281/zenodo.24852175}.
+
+\bibitem{Su} M. Su.
+\href{https://aixiv.online/abs/2612.03227}{\emph{Sparse-pair dilation spillover in the Lonely Runner Conjecture and a Lean 4 formalization of Roth's cosine bound}}. aiXiv:2612.03227v3, Section 2 (2026).
+
+\bibitem{Dyadic} D. H. Silver.
+\href{https://github.com/silverdavi/lonely-runner/blob/ce90a919f375cc6b2a72b9d4efe2ee3a8791472a/proofs/THEOREMS_K18.md}{\emph{Prime-count two-layer equivalence and dyadic critical-split witnesses}}. Lonely Runner theorem catalogue, revision ce90a919, Section 3 (2026).
+
+\bibitem{KMY} D. Koukoulopoulos, J. Maynard and D. Yang.
+\href{https://dms.umontreal.ca/~koukoulo/documents/publications/DS-quantitative.pdf}{\emph{An almost sharp quantitative version of the Duffin--Schaeffer conjecture}}. Author manuscript, Theorem 2 (2024).
+
+\bibitem{Yu} Y. Yu.
+\href{https://doi.org/10.5281/zenodo.25059860}{\emph{The lonely runner conjecture when a large prime divides exactly half of the speeds}}. Zenodo, version 2. Public metadata only (2026). \href{https://doi.org/10.5281/zenodo.25059860}{doi:10.5281/zenodo.25059860}.
+
+\bibitem{MSS} R. D. Malikiosis, F. Santos and M. Schymura.
+\href{https://doi.org/10.1017/fms.2025.10107}{\emph{Linearly exponential checking is enough for the lonely runner conjecture and some of its variants}}. Forum of Mathematics, Sigma 13, e164, Theorem A (2025). \href{https://doi.org/10.1017/fms.2025.10107}{doi:10.1017/fms.2025.10107}.
+
+\clearpage
+\noindent{\sffamily\color{ink}\large\bfseries References, continued}\par\medskip
+
+
+\bibitem{Peng} Y. J. Peng.
+\href{https://doi.org/10.5281/zenodo.24372259}{\emph{The rank of short integer relations in the lonely runner problem}}. Zenodo, version 2, Theorems 1 and 2 (2026). \href{https://doi.org/10.5281/zenodo.24372259}{doi:10.5281/zenodo.24372259}.
+
+\bibitem{Yi} H. Yi, K. Gill, R. Kim and B. Bu.
+\href{https://arxiv.org/abs/2610.40694v3}{\emph{Barely lonely runners: four to seven speeds and short odd relations}}. arXiv:2610.40694v3, Theorem 1.17 (2026).
+
+\bibitem{All} J. Allikvere.
+\href{https://doi.org/10.5281/zenodo.23304361}{\emph{Sixteen lonely runners: manuscript, prime certificates, geometric proof sources, and audit code}}. Zenodo, relation and rank files (2026). \href{https://doi.org/10.5281/zenodo.23304361}{doi:10.5281/zenodo.23304361}.
+
+\bibitem{Jfour} {jerryckim16}.
+\href{https://github.com/jerryckim16/Math-Research/blob/a79c4cd829f799ff162aeb5685860d2fbba4ee9c/notes/lonely-runner/bound-rank4-exclusion.md}{\emph{Lonely runner: a deep-point bound for the binding rank-4 cases of LRC(17)}}. Math-Research, revision a79c4cd8, Section 1 (2026).
+
+\bibitem{Jfive} {jerryckim16}.
+\href{https://github.com/jerryckim16/Math-Research/blob/a79c4cd829f799ff162aeb5685860d2fbba4ee9c/notes/lonely-runner/bound-rank5.md}{\emph{Lonely runner: rank-5 section census at $n=17$ and the cap on the bound track}}. Math-Research, revision a79c4cd8. See also the follow-up linked in study R (2026).
+
+\bibitem{ST} T. Sungkawichai and T. Trakulthongchai.
+\href{https://arxiv.org/abs/2604.23906v3}{\emph{Eleven, twelve, and thirteen lonely runners}}. arXiv:2604.23906v3, Theorem 1.3 (2026).
+
+\bibitem{Goddyn} L. Goddyn and E. B. Wong.
+\href{https://doi.org/10.5281/zenodo.8275490}{\emph{Tight instances of the lonely runner}}. Integers 6, A38, Section 3 (2006). \href{https://doi.org/10.5281/zenodo.8275490}{doi:10.5281/zenodo.8275490}.
+
+\bibitem{Besson} R. Besson.
+\href{https://doi.org/10.5281/zenodo.21339534}{\emph{A converse to the Goddyn--Wong acceleration theorem for tight instances of the lonely runner conjecture}}. Zenodo, Theorem 1.3 (2026). \href{https://doi.org/10.5281/zenodo.21339534}{doi:10.5281/zenodo.21339534}.
+
+\bibitem{Zhang} Y. Zhang.
+\href{https://arxiv.org/abs/2608.13599v3}{\emph{Tight instances of the Lonely Runner Conjecture: one-entry modifications and the growth of speeds}}. arXiv:2608.13599v3 (2026).
+
+\bibitem{Alvarez} A. Alvarez.
+\href{https://delphi.science/r/palomar/PALOMAR-2026-12-13-000014}{\emph{Tight lonely runner sets near the consecutive speeds: classification when $256r\le N$}}. Delphi Palomar, 13 December (2026).
+
+\bibitem{Silver18} D. H. Silver.
+\href{https://doi.org/10.5281/zenodo.24662550}{\emph{Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners}}. Zenodo, version 1.0.1, Section 4.3 (2026). \href{https://doi.org/10.5281/zenodo.24662550}{doi:10.5281/zenodo.24662550}.
+
+\bibitem{FS} H. T. Fan and A. Sun.
+\href{https://doi.org/10.37236/13840}{\emph{Amending the lonely runner spectrum conjecture}}. Electronic Journal of Combinatorics 33(1), P1.38 (2026). \href{https://doi.org/10.37236/13840}{doi:10.37236/13840}.
+
+\bibitem{GK} V. Giri and N. Kravitz.
+\href{https://arxiv.org/abs/2304.01462v4}{\emph{The structure of Lonely Runner spectra}}. arXiv:2304.01462v4 (2025).
+\end{thebibliography}
+\end{document}

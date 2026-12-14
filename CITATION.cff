@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the research report below. For an individual result, also give the study code and theorem or section number."
+title: "Quantitative Bounds and Local Spectra for the Lonely Runner Problem"
+authors:
+  - family-names: "Ren"
+    given-names: "Jiaxuan"
+version: "1.0"
+repository-code: "https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - "Lonely Runner Conjecture"
+  - "Diophantine approximation"
+  - "additive combinatorics"
+  - "computer-assisted proofs"
+preferred-citation:
+  type: report
+  title: "Quantitative Bounds and Local Spectra for the Lonely Runner Problem"
+  authors:
+    - family-names: "Ren"
+      given-names: "Jiaxuan"
+  year: 2026
+  version: "1.0"
+  url: "https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds"
