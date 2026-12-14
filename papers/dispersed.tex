@@ -1,0 +1,906 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=14pt,headsep=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{18394B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Triple dilation and dispersed speeds in the lonely runner problem},
+  pdfauthor={Jiaxuan Ren}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Jiaxuan Ren}}
+\fancyhead[R]{\small\textsc{Triple dilation and dispersed speeds}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt plus .3pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.02}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\G}{G_N}
+\newcommand{\mzero}{m_0}
+\newcommand{\czero}{c_0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-2.4em}\color{ink}\LARGE\bfseries Triple dilation and dispersed speeds\\[3pt]
+in the lonely runner problem}
+\author{Jiaxuan Ren}
+\date{\small December 13, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+\begin{abstract}
+We study almost complete covers of the circle by the sets $\|vt\|\le 1/N$.
+Suppose that for every fixed $C$ only $o(N^2)$ pairs of speeds have reduced
+ratio of height at most $CN$. We prove that an almost complete cover then
+requires more than $0.75847N$ speeds asymptotically. The proof transfers
+nonadjacent pairs between two lists of intervals and distributes their
+preimages using prime valuations. A second result forces an excess of
+weighted triple intersections even after omitting all triples internal to
+a prescribed fifth of the rows. We give separate conditional consequences
+for covers containing a structured background.
+\end{abstract}
+
+\section{Results and conventions}
+
+Write $\T=\R/\Z$ with probability Lebesgue measure and let $\|s\|$ denote
+distance to the nearest integer. All runners start together. The $n$ speeds
+in $V$ are distinct positive integers relative to a stationary runner.
+There is no coprimality or maximum speed condition. The lonely runner
+conjecture asks for $\max_t\min_{v\in V}\|vt\|\ge 1/(n+1)$. We use a
+separate integer scale $N\to\infty$, with $|V|\le N$, and write
+\[
+  \G(V)=\Prob_t\bigl(\|vt\|>1/N\text{ for every }v\in V\bigr),
+  \qquad H(v,w)=\frac{\max(v,w)}{\gcd(v,w)}.
+\]
+The sets and parameters may depend on $N$. A sequence is \emph{dispersed} if
+\begin{equation}\tag{D}\label{eq:D}
+ \#\{(v,w)\in V^2:v\ne w,\ H(v,w)\le CN\}=o(N^2)
+ \quad\text{for every fixed } C>0.
+\end{equation}
+A near cover means $\G(V)\to0$. Even $\G(V)=0$ at $N=n+1$ allows equality
+in the conjecture. The results below do not settle the conjecture.
+
+\begin{theorem}\label{th:main}
+Put $\mzero=23/40$ and $\czero=1863/100000$. For any dispersed near cover,
+\[
+  \liminf_{N\to\infty}\frac{|V|}{N}
+  \ \ge\ \frac{\mzero+\sqrt{2(1-\mzero+\czero)}}{2}
+  \ >\ 0.75847 .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:d}
+There exist $C,\eta,\eps>0$ and $n_0$ such that if $n=|V|\ge n_0$ and at
+most $\eta n^2$ ordered pairs of distinct speeds have $H(v,w)\le Cn$, then
+\[
+  \Prob_t\{\min_{v\in V}\|vt\|>0.75847/n\}\ge\eps .
+\]
+\end{corollary}
+\begin{proof}
+Otherwise choose failures with $C=n_0=j$, $\eta=\eps=1/j$, and
+$j\to\infty$. Set $N=\lfloor n/0.75847\rfloor$. The larger bad radius
+$1/N$ gives a near cover satisfying \eqref{eq:D}, contradicting
+Theorem~\ref{th:main}.
+\end{proof}
+
+For background on general bounds see Tao~\cite{Tao} and Hu--Jing~\cite{HJ}.
+The latter separate equal and unequal centres and compare two radii by
+dilation. For explicit estimates under a fixed sparse pair condition
+see Uyar~\cite{Uyar} and Su~\cite{Su}. Here the arithmetic input is an averaged estimate for
+pairs with prescribed reduced denominators. We prove it in the appendix,
+in the spirit of large-GCD graph estimates~\cite{GW,HJ}.
+Section~\ref{sec:third} gives the triple intersection test.
+Only Section~\ref{sec:bg} uses additional hypotheses.
+The script \path{checks/dispersed/verify_dispersed.py} checks the constants and lattice arithmetic.
+
+\paragraph{Acknowledgements and disclosure.}
+The author extends special thanks to ChatGPT 6.3.
+The author initiated the project. OpenAI Codex contributed substantial
+mathematical derivations, code, writing and internal checks. This manuscript
+has not undergone human peer review. No claim of priority is made.
+
+\section{Centres and second moments}\label{sec:second}
+
+A row $v$ consists of arcs about $a/v$ for $a\bmod v$.
+Assign each arc in the row time radius $0\le\rho_v\le1/(Nv)$, nonincreasing
+in $v$. Ignore zero lengths. Keep just the longest arc at each centre,
+breaking ties in favour of the smaller speed. The choice depends only
+on the reduced denominator of the centre, since the candidate rows are
+exactly its multiples in $V$. We use the word \emph{retained} for these
+arcs. Write $m_N=\sum_v 2v\rho_v$, let $\ell_N$ be the total retained
+length, and let $U_N$ be the union length. On a subsequence write
+\[
+ (m_N,\ell_N,U_N)\longrightarrow(m,\ell,U),\qquad
+ d=m-\ell,\quad h=\ell-U .
+\]
+
+\begin{lemma}[Filtered pair estimate]\label{lem:pair}
+Assume \eqref{eq:D}. Fix $B\ge1$. For each $v$ take a function
+$f_v(a)\in[0,1]$ depending only on $\gcd(a,v)$, and a union $I_v$ of at
+most $B$ intervals in $[-B,B]$. Set
+\[
+ Y_v(t)=\sum_{a\in\Z} f_v(a)\ind_{I_v}\bigl(N(vt-a)\bigr).
+\]
+Let $Y'_v$ be a second such family. In the product omit terms for which
+the two real centres coincide, writing the result with subscript $\ne$.
+Uniformly over the choices,
+\[
+ \sum_{v\ne w}
+ \left|\E (Y_vY'_w)_{\ne}-\E Y_v\,\E Y'_w\right|=o(1).
+\]
+\end{lemma}
+
+The proof is in Appendix~\ref{sec:app}. For fixed $r>0$, multiply every
+radius by $r$. At a uniform time, let $Z_r$ count the active retained
+arcs and let $A_r$ count unordered pairs of active original arcs at
+distinct centres. Each row has at most one active arc for large $N$.
+With $(z)_k=z(z-1)\cdots(z-k+1)$, Lemma~\ref{lem:pair} gives
+\begin{equation}\label{eq:mom}
+ \E Z_r=r\ell_N,\quad
+ \E(Z_r)_2\longrightarrow r^2\ell^2,\quad
+ \E A_r\longrightarrow r^2m^2/2.
+\end{equation}
+Indeed the sum of squared row means is $O_r(1/N)$ and distinct retained
+arcs never have the same centre. In particular $\E(Z_1-1)_+\to h$.
+
+\paragraph{Counting differences.}
+For rows $v,w$, put $g=\gcd(v,w)$, $v=ga$, $w=gb$.
+Two active centres $i/v,j/w$ near one real lift of the time have signed
+difference $k/(gab)$, where $k=bi-aj$. For each integer $k$ there are
+exactly $g$ classes modulo simultaneous integer translation of the centres,
+since the solutions differ by multiples of $(a,b)$.
+For the original radii let $F$ be the intersection length of the two
+intervals as a function of centre difference. With $\operatorname{Var}$
+denoting total variation, we have
+\[
+ \int_{\R}F=4\rho_v\rho_w,\qquad
+ \|F\|_\infty+\operatorname{Var}_{\R}(F)\ll 1/(N\max(v,w)).
+\]
+For a periodic selection of nonzero $k$ of fixed period and density
+$\gamma$, the contribution of this pair is therefore
+$4\gamma vw\rho_v\rho_w+O(1/(NH(v,w)))$ by a Riemann sum in each
+residue class. The actual contribution and main term are also $O(N^{-2})$,
+since at most $2gab(\rho_v+\rho_w)$ nonzero differences are possible.
+Splitting at $H=CN$, then letting $C$ grow, makes the summed error $o(1)$.
+
+\section{Triple dilation and the loss of union length}\label{sec:trip}
+
+\begin{theorem}\label{th:loss}
+Under \eqref{eq:D} and the radius and convergence assumptions in
+Section~\ref{sec:second},
+\begin{equation}\label{eq:vis}
+ m-\frac13-\frac{m^2}{2}
+ \ \le\ (1+3m)d+\frac{25}{6}h-\frac76\,\frac{h^2}{m^2-h}.
+\end{equation}
+The final term is zero when $m=0$. If $m_N\to\mzero$, then
+$\liminf(m_N-U_N)>\czero$, without assuming a near cover.
+\end{theorem}
+
+Order the active rows at each time by decreasing radius and then by
+increasing speed. We use the list of all active rows and its ordered
+sublist of retained rows. Adjacency always refers to positions in the
+specified list.
+
+\paragraph{Three choices of multiplier.}
+Set $Q(k)=\max\{q\in\{1,2,3\}:q\mid k\}$ for $k\ne0$. At the original
+radius a pair at distinct centres with signed difference label $k$
+is eligible for $q$ if $Q(qk)=q$. For $q=1,2,3$ the conditions on $k$
+are respectively $\gcd(k,6)=1$, $3\nmid k$, and no restriction.
+Their densities add to $1/3+2/3+1=2$. By the difference count the
+expected total number of eligible unordered pairs, summed over $q$
+with repetition, tends to $m^2$.
+
+Given an eligible pair of rows $v,w$, let $I$ indicate the existence
+of an intervening active row in the original list. Put $B=1$ if $q=1$,
+and otherwise $B=q^{\min(\nu_q(v),\nu_q(w))}$, where $\nu_q$ is the
+$q$-adic valuation. Let $I_B$ impose the additional requirement that
+some intervening row be divisible by $B$. With
+\[
+ W_q=q^{-1}I+(1-q^{-1})I_B ,
+\]
+let $D_3$ be the number of nonadjacent unordered pairs at different
+centres in the full list at triple radius.
+
+\begin{lemma}\label{lem:push}
+For $N\ge13$ one has
+\begin{equation}\label{eq:transfer}
+ 3\sum_{q=1}^3\E_t\!\!\sum_{\text{pairs eligible for }q} W_q
+       \ \le\ \E_y D_3(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write the two centres in list order as $c_1,c_2$, using lifts close
+to $t$. If $I_B=1$, split the unit weight equally over the $B$
+branches $0\le i<B$. If $I=1$ but $I_B=0$, send weight $1/q$
+only along $i=0$. Ignore zero weights. The map in each branch is
+\[
+ y=q c_2+3(t-c_2)+i/B,\qquad C_j=q c_j+i/B \quad(j=1,2)
+ \pmod 1 .
+\]
+Both endpoint centres and a chosen intervening centre $c_u$ lie on the
+proper grids after the map. Indeed for a nonzero translation choose
+the intervening row with $B\mid u$. Its radius and the radii at both
+endpoints are at least the radius at $c_2$. Thus
+\[
+ |q(t-c_u)+(3-q)(t-c_2)|\le3\rho_u
+\]
+and the same bound holds at the endpoints. Their order is preserved.
+The intervening row may share a centre with an endpoint.
+
+Fix a target time and a target pair of rows. Each active centre is
+unique in its row. The endpoint separation after the map is at most
+$6/N<1/2$, so on the lifts around $y$ we have
+\[
+ C_1-C_2=q(c_1-c_2),\qquad y-C_2=3(t-c_2).
+\]
+In particular the target label is $qk\ne0$ and $Q$ recovers $q$.
+Given the source anchor $c_2\bmod 1$, the source time is unique.
+For any two branches reaching this target, their two source centres and
+source times differ by the same $s\bmod1$. The grids give $gs=0\bmod1$,
+and the map gives $qBs=0\bmod1$. Since $\gcd(g,qB)=B$, also $Bs=0\bmod1$.
+All rows divisible by $B$ have identical activity at the two source
+times. Consequently all contributing branches agree on $I_B$.
+
+If $I_B=1$, there are at most $B$ source anchors, each with only one
+branch to the target, of weight $1/B$. Otherwise $i=0$ forces $qs=0$
+modulo one, so at most $q$ anchors contribute, each with weight $1/q$.
+The total received weight is at most one. Each branch has slope three
+on the pieces where the active list and lifts are fixed. Integration
+over these pieces proves \eqref{eq:transfer}.
+\end{proof}
+
+For example, take $N=17$ and the three rows $4,8,148$ at full radii.
+Near $t=1/148$ the centres are $0,0,1/148$. The outer pair has $k=-1$,
+and for $q=2$, $B=4$ we have $I_B=1$. Sending full weight only along
+$i=0$ would send both $t$ and $t+1/2$ to the same target. Also, the
+middle row disappears if the target list is first reduced to its
+retained rows.
+
+\paragraph{The loss from intervening positions.}
+For any list of $j$ integer labels call a pair visible if no intervening
+label is at least the smaller endpoint label. There are at most
+$2(j-1)_+-\ind_{\{j\ge2\}}$ visible pairs. Insert positions in decreasing
+label order, breaking ties arbitrarily. When the later endpoint of a
+visible pair is inserted, it must be next to the earlier endpoint in
+the current order. The second insertion accounts for at most one pair,
+and each later one for at most two.
+
+Set $Z=Z_1$. To lower bound the source sum in \eqref{eq:transfer}, discard
+pairs with an unretained endpoint. By \eqref{eq:mom} their total cost is
+at most
+\[
+ 3\E\bigl(A_1-\tbinom Z2\bigr)
+       =\tfrac32(m^2-\ell^2)+o(1)\le 3md+o(1).
+\]
+An intervening row in the retained list also intervenes in the full
+list. On the retained list the ordinary adjacency loss is at most
+$(1+1/2+1/3)(Z-1)_+$. For $q=2,3$ apply the visibility bound to the labels
+$\nu_q(u)$. The extra losses have coefficients $1/2$ and $2/3$,
+respectively. The combined further cost is at most
+\[
+ \frac{25}{6}(Z-1)_+-\frac76\ind_{\{Z\ge2\}} .
+\]
+At the target read the full list as a word in its centre labels.
+Each first occurrence after the first gives two consecutive different
+labels. Hence $D_3\le A_3-Z_3+1$, including the empty list.
+Dividing \eqref{eq:transfer} by three and applying \eqref{eq:mom} gives
+\[
+ m^2-3md-\tfrac{25}{6}h+\tfrac76\liminf\Prob(Z\ge2)
+       \le \tfrac32m^2-\ell+\tfrac13 .
+\]
+Now $\E[(Z-1)_+^2]=\E(Z)_2-\E(Z-1)_+\to\ell^2-h$. Cauchy--Schwarz
+gives $h^2\le(\ell^2-h)\liminf\Prob(Z\ge2)$. If $h>0$ the denominator
+$m^2-h$ is positive. This proves \eqref{eq:vis}.
+
+For $m=\mzero$ suppose $d+h\le\czero$. Substitute $d=\czero-h$
+to increase the right side of \eqref{eq:vis}. The resulting expression
+is increasing on $[0,\czero]$, since
+\[
+ \frac{7}{6}\frac{2\czero m^2}{(m^2-\czero)^2}
+      <\frac{25}{6}-1-3m .
+\]
+At $h=\czero$ the left side still exceeds the right by
+$87959/3255600000$. Taking a subsequence realizing the lower limit
+and then a convergent subsequence proves Theorem~\ref{th:loss}.
+
+\section{An exit grid for dispersed rows}\label{sec:grid}
+
+We prove Theorem~\ref{th:main} without any bound on ratios of real
+speeds. Pass to a subsequence with $|V|/N\to\tau$ realizing the lower
+limit. The union bound gives $2\tau\ge1$. Work with the intervals on
+the real line, retaining all their integer translates and all their
+centres. Write
+\[
+ r_v=\frac1{Nv},\quad l_v(h)=\min(h,2r_v),\quad
+ D(h)=\sum_{v\in V}v l_v(h),\quad
+ \lambda_*=2|V|/N-\mzero .
+\]
+For large $N$, $\lambda_*>0$. Fix a positive integer $J$ and $0<\rho<1$.
+Choose $0=H_0<\cdots<H_J$ with $D(H_i)=i\lambda_*/J$.
+Choose $\theta$ uniformly in $[1-\rho,1]$, independently of $t$, and set
+$h_i=\theta H_i$, $\lambda_i=D(h_i)$. Use $\Delta$ for successive increments.
+By concavity of $D$,
+\[
+ 0\le D(H_i)-\lambda_i\le2\rho,\qquad
+ \max_i\Delta\lambda_i\le\lambda_*/J+2\rho .
+\]
+All the times $t+h_i$ are covered except on an event of probability
+at most $(J+1)\G(V)=o(1)$.
+
+The set of starting points staying inside one real interval until $H_J$
+is, after translation by $H_J/2$, a union with radii $(r_v-H_J/2)_+$.
+They are nonincreasing and have total length $\mzero$ per period.
+Theorem~\ref{th:loss} bounds this union by $\mzero-\czero+o(1)$.
+Shortening the time to $h_J$ adds at most $2\rho$ by the bound on $D$.
+
+If no initial interval survives to $h_J$, choose one whose first missed
+grid point is as late as possible, say $i$. An interval covering $t+h_i$
+cannot contain $t$, by convexity and this choice of $i$. Call the first
+interval exiting and the second entering. For an ordered pair of rows
+$v,w$, including $v=w$, the respective possible start segments at each
+centre have lengths
+\[
+ L_{v,i}=l_v(h_i)-l_v(h_{i-1}),\qquad l_w(h_i).
+\]
+Their real centres have strictly positive difference (entering minus
+exiting), at most $h_i+r_v+r_w$, since the intervals have opposite
+membership at the two ordered times. Count pairs modulo simultaneous
+integer translation, so the separation grid has step $g/(vw)$ and
+multiplicity $g=\gcd(v,w)$.
+
+For $H(v,w)>CN$, fix $\theta$ and integrate on the shorter start segment.
+At a point, the translates of the longer segment on the grid have
+multiplicity at most its length divided by the grid step plus one,
+before the factor $g$. Thus the total for this ordered pair is at most
+\[
+ vw L_{v,i}l_w(h_i)+g\min(L_{v,i},l_w(h_i))
+ \ \le\ vw L_{v,i}l_w(h_i)+2/(NH(v,w)).
+\]
+The sum over these pairs is at most
+$\lambda_i\Delta\lambda_i+2/C$.
+
+For $H(v,w)\le CN$, average over $\theta$. Dropping the preceding
+grid constraint, the allowed values of $(t,t+h_i)$ for fixed centres
+lie in a rectangle of area at most $l_v(H_i)l_w(H_i)$, from the two
+opposite memberships. The density in these coordinates is at most
+$1/(\rho H_i)$. There are at most $vw(H_i+r_v+r_w)$ centre pairs
+by strict positivity of the difference. Hence the contribution is
+at most
+\[
+ \frac{vw(H_i+r_v+r_w)}{\rho H_i}l_v(H_i)l_w(H_i)
+ \le \frac{A_v A_w+(A_v+A_w)/N}{\rho}\le\frac{8}{\rho N^2},
+ \qquad A_v=v l_v(H_i).
+\]
+This also covers different centres from the same row. The sum is $o(1)$
+for fixed $J,\rho,C$ by \eqref{eq:D} and the $O(N)$ diagonal pairs.
+
+Finally $\sum_i\lambda_i\Delta\lambda_i
+=(\lambda_J^2+\sum_i(\Delta\lambda_i)^2)/2$.
+Summing and averaging, then passing in order to
+$N\to\infty$, $C\to\infty$, $\rho\downarrow0$, $J\to\infty$, gives
+\[
+ 1\le \mzero-\czero+(2\tau-\mzero)^2/2.
+\]
+This proves the theorem since
+$1-\mzero+\czero-(2\cdot0.75847-\mzero)^2/2=0.0000045182$.
+
+\section{A mixed third moment}\label{sec:third}
+
+Take full radii $r_v=1/(Nv)$ and keep only the longest arc at each
+centre. Before sampling the time, partition the rows arbitrarily into
+two classes. Let $X,Y$ be the retained hit counts in these classes,
+$Z=X+Y$, $x=\E X$, $y=\E Y$. Thus $x+y\le2$ and $\Prob(Z=0)=\G(V)$.
+Set $w(z)=1$ for $z\le32$ and $w(z)=30/(z-2)$ otherwise. Define
+\begin{align*}
+ T&=\E\, w(Z)\bigl[351(Y)_3+1298X(Y)_2+165(X)_2Y\bigr],\\
+ T_*&=351y^3+1298xy^2+165x^2y .
+\end{align*}
+
+\begin{theorem}\label{th:mixed}
+Under \eqref{eq:D}, uniformly in all such partitions with $x\le0.423$,
+\begin{equation}\label{eq:mixed}
+ 7020\G(V)+T-T_*
+ \ \ge\ 117-196x+141x^2-782x^3-o(1).
+\end{equation}
+In a near cover, if the first class has at most $N/5$ rows then
+$\liminf(T-T_*)\ge1389/125$. All triples wholly inside that class
+have coefficient zero.
+\end{theorem}
+
+\subsection{A coupling with one change}
+Assume $x+y>1/2$. We show that there are two times, both marginally
+uniform, for which the probability that exactly one retained row indicator
+changes is at least $1/4-o(1)$. The construction is independent of the
+partition. We may work on an arbitrary subsequence and pass to further
+subsequences.
+
+Write $\lambda_v$ for the mean retained hit count of row $v$.
+In decreasing speed order take the row $L$ at which cumulative mass
+first reaches $1/4$. Each mass is at most $2/N$. Pass to a weak limit
+$\nu$ of $\sum_v\lambda_v\delta_{v/L}$ on $[0,\infty]$.
+Then $u=\nu\{\infty\}\le1/4$ and $\nu((0,\infty])\ge1/4$.
+Choose fast and slow tails $F,S$ with $\min_F v/L\to\infty$,
+$\max_S v/L\to0$ and masses tending to $u,\nu\{0\}$, respectively.
+This follows by taking cutoffs at continuity points tending to the
+endpoints sufficiently slowly. Empty tails are allowed. Use the middle
+band $D=\{1/A\le v/L\le A\}$ for fixed $A>1$ with no limiting mass on
+its boundary. The omitted mass tends to zero as $N\to\infty$ followed
+by $A\to\infty$.
+
+Take $t'=t+s/(NL)$, where $s$ is independent and uniform on
+$[s_0,s_0+\delta]$ with $0\le s_0\le2A$ and $0<\delta<1$.
+The expected number of changes in $S$ is $o(1)$. For fixed $s$ the
+number $J_D$ of changes in $D$ has mean tending to
+\[
+ \eta(s)=2\int_{[1/A,A]}\min(sz/2,1)\,d\nu(z).
+\]
+Indeed the change set per centre is the symmetric difference of an
+interval with its translate. For large $N$ adjacent centres in a row
+cannot interact in this band. In either time coordinate this set uses
+at most two bounded phase intervals with the same denominator filter.
+
+Write $Z_F$ for the retained count on $F$ and set
+$R=J_D+Z_F(t)+Z_F(t')$. When $R=1$ exactly one row in $D\cup F$ changes.
+For fixed $s$, Lemma~\ref{lem:pair} gives the second factorial moments
+of the three counts up to $o(1)$ as their squared means, and either
+cross moment involving $J_D$ as the product of the means up to $o(1)$.
+Use $t'$ as coordinate for the second cross moment. No retained centres
+coincide across rows. Errors are uniform on the fixed range of $s$.
+
+The remaining moment satisfies
+\[
+ \limsup_N \E_{t,s} Z_F(t)Z_F(t')\le u^2 .
+\]
+To see this, expand each retained arc of $F$ by a fixed factor $b>1$
+and give it weight $1/b$, obtaining $Y_b$. Its mean is
+$u_N=\sum_F\lambda_v$ and its variance is $u_N/b+o_b(1)$ by
+Lemma~\ref{lem:pair}. Also $\E Z_F^2=O(1)$. Enlarge
+$I=[s_0,s_0+\delta]/(NL)$ on both sides by
+$(1+b)/(N\min_F v)$ to get $I^+$. Then $|I^+|/|I|\to1$, and
+\[
+ \int_I Z_F(t+h)\,dh\le\int_{I^+}Y_b(t+h)\,dh .
+\]
+Every original arc meeting $t+I$ has its full expanded arc inside
+$t+I^+$ on the real line. Multiply by $Z_F(t)/|I|$, integrate, and
+apply Cauchy--Schwarz to $Y_b-u_N$. The upper limit is at most
+$u^2+O(b^{-1/2})$, proving the claim on letting $b$ grow.
+
+Since $\ind_{\{R=1\}}\ge R-(R)_2$, the lower limit of $\Prob(R=1)$
+is at least the average of $(2u+\eta(s))(1-2u-\eta(s))$ on the chosen
+interval. Choose $s_0$ by continuity so that
+$2u+\eta(s_0)=\min(1/2,2u+2\nu([1/A,A]))$.
+After $N\to\infty$ let $\delta\downarrow0$ and then $A\to\infty$.
+Changes outside $D\cup F$ cost at most twice the omitted mass plus
+$o(1)$ for $S$. The lower bound tends to $1/4$, as required.
+
+\subsection{A lattice inequality and the comparison mean}
+For nonnegative integers $u,v$ put $z=u+v$ and
+\begin{align*}
+ P(u,v)&=6084(z-1)-4838uv-2223(v)_2\\
+ &\quad + w(z)\bigl[351(v)_3+1298u(v)_2+165(u)_2v\bigr]
+     +7020\ind_{\{z=0\}} .
+\end{align*}
+This function is nonnegative, and the sum at the two ends of any
+horizontal or vertical unit edge is at least $936$. For $z>32$ the
+bracket is at least $165v(z-1)(z-2)$ by expansion. After multiplication
+by $w(z)$ this dominates $4838v(z-1)$ and hence the two negative terms.
+For $z\le32$, apart from the correction at the origin, the expression is
+\[
+ 117(v-1)(v-4)(3v-13)+(6084-6301v+1298v^2)u+165vu^2 .
+\]
+The corrected origin value is $936$. For $v\ge5$ the constant is at
+least $936$ and the linear coefficient is positive. For $v=0,1,4$
+the uncorrected expression increases with $u$. The quadratics at
+$v=2,3$ are $1638-1326u+330u^2$ and $936-1137u+495u^2$,
+increasing from $u=3,2$ respectively. Thus the entire list below $936$ is
+\[
+\begin{array}{c|rrrrrrrr}
+ (u,v)&(1,0)&(0,1)&(1,2)&(2,2)&(3,2)&(1,3)&(2,3)&(0,4)\\ \hline
+ P(u,v)&0&0&642&306&630&294&642&0
+\end{array}
+\]
+The five unit edges among these points have sums $936,936,936,948,948$.
+
+When $x+y>1/2$, the coupling and the identical marginal laws give
+$2\E P(X,Y)\ge936/4-o(1)$. Lemma~\ref{lem:pair} gives
+$\E XY=xy+o(1)$ and $\E(Y)_2=y^2+o(1)$. Set
+\[
+ f(x,y)=6084(x+y-1)-4838xy-2223y^2+T_* .
+\]
+Then $7020\G(V)+T-T_*\ge117-f(x,y)-o(1)$. On the domain
+$0\le y\le2-x,\ 0\le x\le0.423$,
+\[
+ f_{yy}\le -234+490x<0,\qquad f_y(x,2-x)=1404+588x-1378x^2>0 .
+\]
+Thus $f(x,y)\le f(x,2-x)=196x-141x^2+782x^3$, an increasing cubic
+since its derivative has negative discriminant and positive leading
+coefficient. When $x+y\le1/2$, the bounds $\G(V)\ge1/2$, $T\ge0$
+and $T_*\le1298(x+y)^3$ suffice directly. This proves \eqref{eq:mixed}.
+The right polynomial at $x=0.423$ is $66890403/500000000$.
+For at most $N/5$ rows one has $x\le2/5$, giving $1389/125$.
+
+\paragraph{Discarding pairs.}
+The unordered triple coefficients before weighting are $2106,2596,330$
+for the types $YYY,XYY,XXY$. A fixed pair pays at most $30\cdot2596$
+times its simultaneous hit indicator across all third rows because
+$w(Z)(Z-2)\le30$. Its hit probability is at most $4/N^2$ by the
+nonzero difference sum of Section~\ref{sec:second}, using the decreasing
+right endpoint sum for the even intersection kernel on the positive
+half-line. Thus removing triples incident to any $o(N^2)$ pairs changes
+$T$ by $o(1)$. The reference $T_*$ uses retained means throughout.
+No conditional version given a background is asserted.
+
+\section{Conditional consequences for a background}\label{sec:bg}
+
+We state the extra inputs explicitly. They are hypotheses of this section,
+with no claim here of a published proof. We first give an implication
+using only a first moment assumption, then identify the two additional
+inputs for a consequence about multiples.
+
+Let $V=X\sqcup Y$ be a near cover with $|V|/N\to\tau$.
+Here $X$ denotes a set of rows, in a new notation. Assume $X$ satisfies
+\eqref{eq:D}, $|X|/N\to w>1/2$, and for some scale $L=L_N>0$
+the measures $N^{-1}\sum_{v\in X}\delta_{v/L}$ converge weakly and
+tightly on $(0,\infty)$ to a measure $\nu$ of mass $w$.
+Let $C(t)$ indicate a hit by at least one row of $Y$ and suppose
+$p_N=\E C\to p$. Adding or removing $o(N)$ exceptional rows changes
+the probability at any fixed number of times by $o(1)$.
+
+\begin{hypothesis}[Background first moment]\label{hyp:bg}
+For fixed shifts $s_j$, let $E$ be any Boolean event in the indicators
+$C(t+s_j/(NL))$. Restrict $X$ to a fixed compact band of $v/L$ with
+boundary of $\nu$-measure zero. For each such $v$ and each $a\bmod v$
+take the interval $a/v+[f(v/L),g(v/L)]/(Nv)$ with fixed bounded
+continuous $f\le g$ on the band. For the union $Q$ of these intervals,
+\begin{equation}\label{eq:bg}
+ \Prob(E\cap Q)\ \le\
+ \Prob(E)\,\frac1N\sum_{v\ \mathrm{in\ the\ band}}(g-f)(v/L)+o(1).
+\end{equation}
+\end{hypothesis}
+
+The sum is over the restricted $X$ only. This upper bound is the part
+of the background hypothesis needed below. Dispersal of $X$ alone is
+not assumed to imply it.
+
+\begin{proposition}\label{prop:stop}
+Under these assumptions and Hypothesis~\ref{hyp:bg},
+$2\tau\ge2w+p>1.51429$, hence $\tau>0.757145$.
+\end{proposition}
+\begin{proof}
+The first inequality follows by the union bound on $Y$. Fix
+$0=h_0<\cdots<h_J=H$ and put $t_i=t+h_i/(NL)$,
+\[
+ \lambda_i=\int\min(h_i s,2)\,d\nu(s),\qquad
+ \mu_i=\lim_N\bigl(p_N-\Prob(C(t_0)=\cdots=C(t_i)=1)\bigr).
+\]
+Pass to a subsequence for the finite grid. Write $\lambda=\lambda_J$,
+$\mu=\mu_J$, $m=2w-\lambda$. The grid is covered with probability
+$1-o(1)$. Regard the background as one object, tracked from its initial
+hit until its first miss. The chance it lasts to the end tends to
+$p-\mu$. The starting points staying in a single $X$-interval until
+the end have total length with multiplicity tending to $m$.
+If $m=\mzero$, their union has upper limit at most $m-\czero$
+by translation through $H/(2NL)$ and Theorem~\ref{th:loss}. Otherwise
+use $m$ itself. Denote the saving by $c$ in either case.
+The probability of any surviving object has upper limit at most
+\[
+ p-\mu+\min\{m-c,(1-p+\mu)m\}.
+\]
+The second bound in the minimum uses \eqref{eq:bg} directly on the
+untranslated survivor segments with $E$ the failure of background
+survival. We may first work on fixed compact bands, as omitted rows
+cost at most twice their normalized number per grid point.
+
+As in Section~\ref{sec:grid}, take the latest first miss of an initial
+object. At grid point $i$ the exiting and entering $X$-segments have
+total lengths tending to $\Delta\lambda_i$ and $\lambda_i$ respectively.
+In phase units relative to an original centre these are the intervals
+\[
+ [\max(-1,1-h_i s),\max(-1,1-h_{i-1}s)],\quad
+ [-1-h_i s,\min(-1,1-h_i s)] ,\qquad s=v/L .
+\]
+On fixed bands the entire grid spans less than one spacing minus a
+diameter in each row for large $N$. Exiting and entering intervals
+cannot share a centre by nesting. Thus the cost of a transition within
+$X$ is at most $\lambda_i\Delta\lambda_i+o(1)$ by
+Lemma~\ref{lem:pair}. A background hit at $i$ after a previous miss
+has limiting probability $\mu_i$ by stationarity. A first background
+miss at $i$ has limiting probability $\Delta\mu_i$. Applying
+\eqref{eq:bg} to these two events bounds the two remaining costs by
+$\mu_i\Delta\lambda_i+\lambda_i\Delta\mu_i+o(1)$. A background cannot
+take over at its own first miss.
+
+First take the sequence limit, then exhaust the bands. Summing the
+three costs gives $\lambda^2/2+\lambda\mu$ up to at most
+$(\lambda/2+\mu)\max_i\Delta\lambda_i$. The function
+$h\mapsto\int\min(hs,2)\,d\nu$ is continuous by bounded convergence,
+with range containing $(0,2w)$. Refine the grid for fixed $H$ and
+extract a limit $\mu\in[0,p]$. We obtain
+\begin{equation}\label{eq:master}
+ 1\le p-\mu+\min\{m-c,(1-p+\mu)m\}+\lambda^2/2+\lambda\mu .
+\end{equation}
+Taking $\lambda=1$ and using just $m$ in the minimum gives
+$\zeta=2w+p-3/2\ge0$.
+
+Suppose $\zeta\le z_0=1429/100000$. Choose $H$ for
+$\lambda=2w-\mzero$ so that $m=\mzero$ and $c=\czero$.
+Now $\delta=1-\lambda=p+m-1/2-\zeta$ satisfies $0<\delta<m$.
+Rearrange \eqref{eq:master} and use a convex combination to get
+\begin{align*}
+ \zeta&\ge-\delta^2/2+\delta\mu+\max\{c,(p-\mu)m\}\\
+ &\ge-\delta^2/2+\delta p+(1-\delta/m)c\\
+ &=c+\tfrac12(p-c/m)^2-\tfrac12(u-\zeta)^2,
+ \qquad u=m-1/2+c/m=537/5000 .
+\end{align*}
+But $a+(u-a)^2/2$ increases for $a\ge0$, and
+$c-z_0-(u-z_0)^2/2=105279/20000000000>0$. This is a contradiction.
+\end{proof}
+
+\begin{hypothesis}[Extraction and dichotomy]\label{hyp:ext}
+From any near cover of at most $N$ speeds one can pass to a subsequence
+and a subfamily $U$ still forming a near cover, with $|U|/N\to\tau$,
+minimal in the following sense. For every fixed $\eta>0$, deleting at
+least $\eta N$ rows leaves avoidance probability uniformly bounded
+below by a positive number. After further extraction either
+\begin{enumerate}
+\item for positive integers $D_N$, writing $v/D_N=a_v/q_v$ in lowest
+terms, the quantities $\max(q_v,a_v/N)$ are tight on $U$, meaning the
+fraction exceeding $R$ has upper limit tending to zero as $R\to\infty$, or
+\item $U$ has the decomposition at the start of this section with
+Hypothesis~\ref{hyp:bg}, up to $o(N)$ discarded rows.
+\end{enumerate}
+\end{hypothesis}
+\begin{hypothesis}[Uniform numerical input]\label{hyp:num}
+For every $k\ge\exp(\exp(1000))$ and every set $W$ of $k$ distinct
+positive integers,
+$\Prob_t\{\min_{v\in W}\|vt\|>0.508/k\}>10^{-18}$.
+\end{hypothesis}
+
+\begin{corollary}[Conditional]\label{cor:bg}
+Assume Hypotheses~\ref{hyp:ext} and~\ref{hyp:num}, including the first
+moment input in the second case of Hypothesis~\ref{hyp:ext}.
+There are $K,\eps>0$ and $n_0$ such that, for $n=|V|\ge n_0$,
+\[
+ \left|V\cap D\{1,\dots,\lfloor Kn\rfloor\}\right|\le0.6709n
+ \quad\text{for every positive integer }D
+ \quad\Longrightarrow\quad
+ \Prob_t\{\min_{v\in V}\|vt\|>0.757145/n\}\ge\eps .
+\]
+\end{corollary}
+\begin{proof}
+Take a hypothetical sequence of failures with $K=n_0=j$,
+$\eps=1/j$, and set $b=0.757145$, $N=\lfloor n/b\rfloor$.
+Hypothesis~\ref{hyp:ext} gives a near cover $U$ of size $k$ with
+$k/N\to\tau\in[1/2,b]$. Proposition~\ref{prop:stop} excludes its
+second case. If $\tau\le0.508$, changing the bad radius from $0.508/k$
+to $1/N$ loses at most $2(k/N-0.508)_+=o(1)$ of the avoidance
+probability, contrary to Hypothesis~\ref{hyp:num}. Thus $\tau>0.508$.
+
+In the first case choose an integer $R$ with at least $(\tau-\eta)N$
+rows satisfying $q_v\le R$, $a_v\le RN$, for all large indices, where
+$\eta>0$ is fixed with $\tau-\eta>0.6709b$. This is possible since
+$0.508-0.6709b=62839/2000000000>0$. Put
+$g=\gcd(D_N,\operatorname{lcm}(1,\ldots,R))$. Each such row is
+$D_N/g$ times the integer $a_vg/q_v\le RgN$.
+As $g$ is bounded and $n/N\to b$, these rows violate the assumed
+bound on multiples for all large $j$.
+\end{proof}
+
+\appendix
+\section{Proof of the filtered pair estimate}\label{sec:app}
+
+We give the arithmetic details to make clear why the estimates permit a
+filter on reduced denominators but do not presume independence of arbitrary
+numerator labels. All logarithms are natural. As in Section~\ref{sec:second}
+write $v=ga$, $w=gb$, $\gcd(a,b)=1$. The main issue arises when
+$H(v,w)$ is in a band $NW\le H<2NW$ with $W$ large.
+
+\subsection{An exceptional set of pairs}
+
+With $P=(\log W)^4$, at most $O(N^2/W)$ ordered pairs in this band satisfy
+\begin{equation}\label{eq:bad}
+ \sum_{\substack{p\mid ab\\p>P}}\frac{\log p}{p}>1 ,
+\end{equation}
+where $p$ ranges over primes. We prove this estimate by keeping the real
+size of a vertex alongside its prime valuations.
+
+For a graph of such exceptional pairs take both orientations, and suppose
+there are at least $N^2/W$ directed edges. Choose an induced subgraph
+maximizing its directed edge count divided by the $3/2$ power of its
+vertex count $M$. Since the original graph has at most $N$ vertices,
+$M\ge N/W^2$. Choose a uniform directed edge $(X,Y)$ of the subgraph.
+The endpoint laws coincide, say with law $\pi$. For a subset $S$ of
+relative size $x$, put $t=\pi(S)$ and $s=\Prob(X,Y\in S)$.
+Maximality on $S$ and its complement gives
+\[
+ s\le x^{3/2},\qquad 1-2t+s\le(1-x)^{3/2}.
+\]
+Consequently, writing $\kappa=2^{-1/2}$,
+\begin{equation}\label{eq:tails}
+ s\le\min(\kappa t,4t^{3/2})\quad(t\le1/2),
+ \qquad t\le4\sqrt x \quad\text{for all } S .
+\end{equation}
+Indeed $x\le2t$ for $t\le1/2$, and $s^{2/3}+(1-2t+s)^{2/3}\le1$.
+At $s=\kappa t$ the left side is concave in $t$ on $[0,1/2]$ and
+equals one at both endpoints. For the last bound when $0<x\le1/2$,
+enlarge $S$ by a uniform sample of the same size from its complement.
+The expected internal edge fraction is at least
+$s+2(t-s)x/(1-x)\ge xt$ and at most $(2x)^{3/2}$.
+
+For each prime put $Z_p=\nu_p(X)$, take an integer median $k_p$ and
+write $m_p=\E|Z_p-k_p|$, $l_p=m_p\log p$, $H_p$ for its Shannon entropy.
+Let $k_\infty$ be a median of $\log X$ and $m_\infty=\E|\log X-k_\infty|$.
+Set $L=\sum_p l_p$ and $R=\sum_p(l_p-H_p)_+$.
+The identity
+\[
+ 2\log H(X,Y)=|\log X-\log Y|
+             +\sum_p|\nu_p(X)-\nu_p(Y)|\log p
+\]
+and \eqref{eq:tails} imply
+\begin{equation}\label{eq:up}
+ L+(1-\kappa)m_\infty
+ \le \log(2NW)+\sum_p\min(\kappa,4\sqrt{m_p})l_p .
+\end{equation}
+Indeed, split each coordinate into tails on the two sides of its median.
+Each cut contributes $t-s$ to half the expected absolute difference,
+where $t\le1/2$ is its tail mass. Summing the integer tail masses gives
+$m_p$, and integrating real tail masses gives $m_\infty$.
+
+For a lower bound group vertices by $Z_p$ for $p$ with $l_p>H_p$.
+In a group of probability $r$, divide each vertex by the same rational
+number, with the group's actual exponents at those primes and exponents
+$k_p$ elsewhere. Denote by $A/B$ the resulting reduced fraction.
+For any $c>0$ the number in this group with
+$AB\exp(c|\log X-k_\infty|)\le z$ is $O_c(z)$. To check it, in a
+unit logarithmic band $A/B\in[y,ey]$ and $AB\le U$ imply
+$A\le\sqrt{eyU}$ and $B\le\sqrt{U/y}$. Sum the resulting $O(U)$
+count over the bands on each side of $k_\infty$, with $U$ decreasing
+geometrically. Now take $z=Mr e^{-t}$ and sum over groups.
+The last part of \eqref{eq:tails} bounds the probability by $O_c(e^{-t/2})$
+for $t\ge0$. Integrating this bound and using entropy subadditivity
+$-\E\log r\le\sum_{l_p>H_p}H_p$ yields
+\[
+ L+c m_\infty\ge\log M+R-O_c(1).
+\]
+
+Take $c=1-\kappa$. For $0<\alpha<1$, comparison with probabilities
+proportional to $p^{-\alpha|j-k_p|}$ on $\Z$ gives
+\[
+ H_p\le\alpha l_p+\log\frac{1+p^{-\alpha}}{1-p^{-\alpha}}
+\]
+by nonnegativity of relative entropy. Thus
+$\sum_p\min(\kappa,4\sqrt{m_p})l_p\le0.9R+O(1)$, as follows.
+For $m_p\le p^{-3/4}$ the summand is at most $4p^{-9/8}\log p$.
+For $p^{-3/4}<m_p\le10^{-3}$ take $\alpha=3/4$, obtaining
+$H_p\le0.8l_p$ for sufficiently large $p$, while
+$4\sqrt{m_p}<0.18$. For larger $m_p$ take $\alpha=1/10$,
+giving $H_p\le0.15l_p$ for large $p$ and $\kappa<0.9(1-0.15)$.
+For the finitely many smaller primes the same choice $\alpha=1/10$
+costs a bounded additive constant per prime. Combining with
+\eqref{eq:up} gives $R\ll1+\log(2NW/M)\ll\log W$.
+
+The probability of different endpoint valuations at $p$ is at most
+$2m_p$. For large $W$, the expected left side of \eqref{eq:bad} is
+therefore bounded by
+\[
+ 2\sum_{j>P}\frac{\log j}{j^{7/4}}+O(R/P)=o(1),
+\]
+splitting at $m_p=p^{-3/4}$. This contradicts the choice of edges
+and proves the exceptional set bound.
+
+\subsection{Distribution of denominator labels}
+
+Fix a nonexceptional pair in the band. For each nonzero $k$ choose
+uniformly among the $g$ classes of solutions to $bi-aj=k$ modulo
+simultaneous addition of $(v,w)$. Fix $B_0,\eps>0$. If $k$ is uniform
+on any integer interval of length at least $\eps W$ inside
+$[-B_0 W,B_0 W]$, with zero omitted, the law of
+$(\gcd(i,v),\gcd(j,w))$ differs in total variation by
+$o_{B_0,\eps}(1)$ from the law for independent uniform residues
+modulo $v,w$ as $W\to\infty$, uniformly in the pair and $N$.
+
+In fact $(i,j)\mapsto bi-aj\bmod gab$ is a surjection from the product
+of the two residue groups with kernel generated by $(a,b)$ of order $g$.
+Uniform $k\bmod gab$ would therefore give precisely the independent law.
+Given $k$, the prime components of the fibre are independent by the
+Chinese remainder theorem. At $p$ the conditional law of the labels
+depends only on $\nu_p(k)$ truncated at $\nu_p(gab)$, by simultaneous
+multiplication by a local unit.
+
+For $p\le P$ we may approximate the joint valuations of $k$ by independent
+geometric laws with $\Prob(\nu_p\ge j)=p^{-j}$. Here are details for total
+variation. For any $q\ge1$ the actual divisibility probability is
+$1/q+O_\eps(1/W)$ and is $O_{B_0,\eps}(1/q)$ since zero is excluded.
+For $d=\prod_{p\le P}p^{\nu_p(k)}$, both models have
+$\E\log d\ll_{B_0,\eps}1+(\log P)^2$ by summing over prime powers.
+The mass above $W^{1/4}$ tends to zero. For each possible $d_0\le W^{1/4}$,
+require $d_0\mid k$ and exclude $p\mid k/d_0$ for $p\le P$.
+Bonferroni bounds at orders $r-1,r$ with
+$r=\lfloor(\log W)^{1/3}\rfloor$ bound the difference of the two
+probabilities by
+\[
+ \frac{1}{d_0}\frac{(\sum_{p\le P}1/p)^r}{r!}
+       +O_\eps\bigl((1+P)^{r+1}/W\bigr).
+\]
+The sum over $d_0$ is $o(1)$ since $\sum_{p\le P}1/p\le1+\log P$
+and $(1+P)^{r+1}=W^{o(1)}$.
+
+For $p>P$ dividing $a$, $p\mid i$ exactly when $p\mid k$, and $j$
+is uniform modulo the $p$-part of $w$. Replacing this conditional
+label law by the independent target costs $O(1/p+\ind_{p\mid k})$
+in total variation. The same holds with $a,b$ interchanged. After
+averaging over $k$, the total cost from $p\mid ab$ is $O_{B_0,\eps}(1/\log P)$
+by nonexceptionality. For $p\mid g$ with $p\nmid ab$, both marginals
+are uniform on their residue groups. The probability that both labels
+have positive valuation is $\ind_{p\mid k}/p$, versus $1/p^2$ for
+the independent model. Two joint tables with equal marginals differ
+in total variation by at most twice the sum of their masses where
+both valuations are positive, by recovering the zero row and column.
+The average error here is $O_{B_0,\eps}(\sum_{j>P}j^{-2})$.
+Replacing the large-prime components first and then the small-prime law
+proves the assertion about the two labels.
+
+\subsection{Integration}
+
+For $J_v=I_v/(Nv)$ and $J'_w=I'_w/(Nw)$ put
+$F(x)=|J_v\cap(J'_w-x)|$. Unfolding by simultaneous integer translation,
+\[
+ \E(Y_vY'_w)_{\ne}
+  =g\sum_{k\ne0}F\bigl(k/(gab)\bigr)\E_k[f_v(i)f'_w(j)] .
+\]
+Here $\E_k$ averages over the $g$ classes. Both the supremum and
+total variation of $F$ are $O_B(1/(N\max(v,w)))$. For variation, use
+the length of the shorter family times the variation of the other
+indicator. Only $|k|\le B(a+b)/N$ occur, giving $O_B(N^{-2})$ overall.
+
+In a nonexceptional band divide $[-4BW,4BW]$ into a fixed number
+of intervals of lengths comparable to $\eps W$. Replacing $F$ by a
+constant on each interval costs $O_B(\eps/N^2)$ in total by variation.
+The label estimate permits replacement of $\E_k[f_v(i)f'_w(j)]$
+by the independent product mean with further error $o_{B,\eps}(N^{-2})$.
+Restore $F$ and let $\eps\downarrow0$. Including the independent
+zero term and passing to the integral costs $O_B(1/(N^2 W))$.
+Since $g^2ab=vw$ and $\int F=|J_v||J'_w|$, the main term is
+$\E Y_v\,\E Y'_w$.
+
+Finally, for fixed large $W_0$, pairs with $H<W_0 N$ cost $o(1)$
+in total by \eqref{eq:D}. Summing the exceptional counts over
+$W=2^j W_0$ costs $O_B(1/W_0)$ after normalization. The remaining
+errors tend uniformly to zero after summation and then $W_0\to\infty$.
+This proves Lemma~\ref{lem:pair}.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{GW} B. Green and A. Walker.
+\emph{Extremal problems for GCDs}. \arx{2012.02078v2}, 2020.
+\bibitem{HJ} X. Hu and Y. Jing.
+\emph{Near optimal gap in the Lonely Runner Conjecture}.
+\arx{2610.23790v1}, 2026. See Sections 3--4 and 6--7.
+\bibitem{Su} M. Su.
+\emph{Sparse-Pair Dilation Spillover in the Lonely Runner Conjecture and
+a Lean 4 Formalization of Roth's Cosine Bound}.
+\href{https://aixiv.online/abs/2612.03227}{aiXiv:2612.03227v3}, 2026.
+\bibitem{Tao} T. Tao.
+\emph{Some remarks on the lonely runner conjecture}.
+\arx{1701.02048v4}, 2017.
+\bibitem{Uyar} A. Uyar.
+\emph{An explicit universal Lonely Runner gap of $2^{-117}$ and a
+machine-checked proof in Lean 4}. Preprint, December 5, 2026.
+\href{https://doi.org/10.5281/zenodo.24852175}{doi:10.5281/zenodo.24852175}.
+\end{thebibliography}
+\end{document}

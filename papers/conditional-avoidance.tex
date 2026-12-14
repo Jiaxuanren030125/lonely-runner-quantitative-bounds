@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=29mm,bottom=30mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec,graphicx}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\heading}[2]{%
+  \thispagestyle{start}
+  \noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill \paperid}\par
+  \vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{14pt}
+  \noindent{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{8pt}
+  \noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+  \vspace{12pt}
+  \noindent\begin{minipage}{\linewidth}\small\noindent{\color{accent}\sffamily\bfseries Abstract.}\enspace #2\end{minipage}\par
+  \vspace{10pt}{\color{quiet}\hrule height 0.35pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\running}{Conditional avoidance on the circle}
+\newcommand{\paperid}{PRIME SPLITS\enspace / \enspace P2}
+\newcommand{\ggd}{\operatorname{gcd}}
+\newcommand{\htp}{\mathcal H}
+\newcommand{\fset}{F_N}
+\newcommand{\vol}{\mu}
+\hypersetup{pdftitle={Conditional avoidance for two blocks of runner speeds},
+ pdfauthor={Jiaxuan Ren}}
+\begin{document}
+\heading{Conditional avoidance for two blocks of runner speeds}{%
+Let $U$ consist of at most $(1/2+o(1))N$ distinct positive integers. Write $u/D$ in lowest terms. If all but a vanishing fraction of the denominators tend to infinity, the times when every speed in $U$ stays farther than $1/N$ from an integer meet every positive-density event determined by $Dt$, with positive density. We give an elementary effective version for sufficiently large moduli coprime to each speed. The general argument uses a variance theorem of Koukoulopoulos, Maynard and Yang. For $p-1$ speeds, with $(p-3)/2$ divisible by a sufficiently large prime $p$, the conclusion improves the target $1/p$ by a constant factor.}
+%
+\vspace{6pt}\par\noindent{\footnotesize\sffamily\color{quiet}The author extends special thanks to ChatGPT 6.3.\hfill AI-assisted research. No external peer review.}\par
+
+\section{The two blocks}
+Write $\T=\R/\Z$ with probability Lebesgue measure $\mu$, and let $\dist{x}$ denote distance to the nearest integer. For an integer $N\ge3$ and a finite set of positive integers $V$, put
+\[
+ F_N(V)=\{t\in\T:\dist{vt}>1/N\text{ for all }v\in V\},\qquad
+ G_N(V)=\mu F_N(V).
+\]
+An event determined by $Dt$ is the inverse image under $t\mapsto Dt$ of a measurable subset of $\T$. For $D\ge1$ let $q_D(v)=D/\ggd(D,v)$. This is the number of distinct phases of $v$ over each fiber of that map.
+
+\begin{theorem}\label{thm:transfer}
+Suppose $N\to\infty$, $D=D_N\ge1$, $|U|\le(1/2+o(1))N$, and
+\begin{equation}\label{eq:escape}
+   \#\{u\in U:q_D(u)\le L\}=o(N)
+       \quad\text{for every fixed }L.
+\end{equation}
+If $E=E_N$ is determined by $Dt$ and $\liminf\mu E>0$, then
+$\liminf\mu(E\cap F_N(U))>0$.
+\end{theorem}
+
+\begin{cor}\label{cor:blocks}
+There exist absolute $\eta,c>0$ and integers $L,N_0$ such that for every $N\ge N_0$, if $V=U\sqcup DW$ and
+\[
+ |U|,|W|\le(1/2+\eta)N,\qquad
+ \#\{u\in U:q_D(u)\le L\}\le\eta N,
+\]
+then $G_N(V)\ge c$. If $0<|V|\le N$, then
+\[
+              \max_t\min_{v\in V}\dist{vt}>(1+c/4)/N .
+\]
+\end{cor}
+
+\begin{proof}
+If the measure assertion fails, take $L=N_0=j$ and $\eta=c=1/j$, and let $j\to\infty$. Apply Theorem~\ref{thm:transfer} first to $W$ with the whole circle as event and an auxiliary modulus $1+N\prod_{w\in W}w$. This gives $\liminf G_N(W)>0$. Now take $E=\{t:Dt\in F_N(W)\}$ and apply the theorem to $U$. The resulting contradiction proves the assertion. Enlarging the radius by $c/(4N)$ costs at most $c/(2N)$ per speed.
+\end{proof}
+
+For $N=D=p$ prime, $q_D(u)=p$ on the nonmultiples. In particular the sizes $(p+1)/2$ and $(p-3)/2$ qualify for all sufficiently large primes. The usual lonely runner target for $n$ nonzero relative speeds is $1/(n+1)$, so the comparison here uses $n=p-1$. The size and denominator assumptions matter. For $V=\{1,\ldots,N-1\}$, the $N$ points $0,t,\ldots,(N-1)t$ have two points at circular distance at most $1/N$, and $G_N(V)=0$.
+
+\paragraph{Method.}
+If the total width of all bad arcs is close to one, a cover inside $E$ has little room for overlaps. A graph argument forces either many disjoint pairs with coincident centers, or a small proportion of pairs with low ratio height. In the second case we move forward on a grid and account for the last loss of an interval that covered the starting time. Random scaling controls pairs whose centers lie on a coarse lattice. We then separate large denominators into two groups, treating the first by a congruence coupling and the second by a variance estimate.
+
+\section{A finite inequality for the last loss}\label{sec:grid}
+Let $|U|\le N$ and put
+\[
+ m=2|U|/N,\quad b=\mu E,\quad z=\mu(E\cap F_N(U)),\quad
+ \htp(v,w)=\frac{\max(v,w)}{\ggd(v,w)} .
+\]
+Set $\sigma_C=N^{-2}\#\{(v,w)\in U^2:\htp(v,w)\le CN\}$, counting ordered pairs including the diagonal. Each speed $v$ supplies real intervals of radius $r_v=1/(Nv)$ centered at $a/v$, $a\in\Z$. One may keep all intervals or just the longest at each distinct center, breaking ties consistently. Both choices are periodic and give the same union.
+
+For $h\ge0$ define
+\[
+ l_v(h)=\min(h,2r_v),\qquad d(h)=\sum_{v\in U}v l_v(h).
+\]
+We use the following hypothesis. For every event $B$ determined by $Dt$, the measures inside $B$ of three events are at most $\mu(B)$ times the corresponding bounds below, plus $\xi$ in each case. The events ask for the existence of a retained interval with the stated property, where $0\le h'\le h$.
+\[
+\begin{array}{ll}
+\text{contains both }t,t+h & m-d(h),\\
+\text{contains }t,t+h'\text{ but misses } t+h & d(h)-d(h'),\\
+\text{contains } t+h\text{ but misses }t & d(h).
+\end{array}                                                       \tag{H}
+\]
+Without restriction to $B$, these are the sums of lengths before any intervals are discarded. When $E=\T$ only trivial background events are needed, so we may take $\xi=0$.
+
+\begin{lemma}\label{lem:grid}
+Under (H), if $E$ is determined by $Dt$, then $z\ge b(1-m)-\xi$. For every integer $J\ge1$ and $C>0$,
+\begin{align}
+ (m-1)_++(J+1)z\ \ge{}&
+   \frac{b^2}2-b(b-m)_+-\frac4J  \notag\\
+ &-(2J+1)\xi-\frac{2J}C-16J^2\sigma_C.                 \label{eq:grid}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The first assertion follows by taking $h=0$. The empty case is immediate. Set $\lambda_*=\min(b,m)>0$, ignoring $b=0$ where the result is trivial. By continuity choose $0=H_0<\cdots<H_J$ with $d(H_i)=i\lambda_*/J$. For a single uniform $\theta\in[1-\rho,1]$, $\rho=1/(2J)$, put
+\[
+ h_i=\theta H_i,\quad t_i=t+h_i,\quad \lambda_i=d(h_i),
+ \quad\lambda=\lambda_J.
+\]
+Concavity gives $(1-\rho)i\lambda_*/J\le\lambda_i\le i\lambda_*/J$ and $\max_i\Delta\lambda_i\le\lambda_*/J+\rho m$. We first hold $\theta$ fixed.
+
+Regard $C_i=\{t_i\notin E\}$ as coverage by one additional object, called the background. Write
+\[
+ p=1-b,\qquad \mu_i=p-\mu(C_0\cap\cdots\cap C_i),\qquad u=\mu_J.
+\]
+The sequence $\mu_i$ increases from zero. Except on a set of measure at most $(J+1)z$, every grid point is covered. Track every object present at $t_0$ until its first loss. An interval present at both ends survives at every intermediate point. By (H) the probability of at least one initial survivor at the end is at most
+\begin{equation}\label{eq:survive}
+               p-u+(m-\lambda)(b+u)+\xi .
+\end{equation}
+
+If no initial object survives and all points are covered, choose an initial object whose first loss occurs latest, say at $i$. An interval taking over at $i$ must miss $t_0$. A background taking over must have failed at some earlier point. The probability of the latter background event is $\mu_i$ by stationarity. Conversely, the probability of an initial background first failing at $i$ is $\Delta\mu_i$. Applying (H) in the two directions gives the total bound
+\begin{equation}\label{eq:mixed}
+              \mu_i\Delta\lambda_i+\lambda_i\Delta\mu_i+2\xi .
+\end{equation}
+
+\begin{center}
+\IfFileExists{transfer-figure.pdf}{\includegraphics[width=.91\linewidth]{transfer-figure.pdf}}{}
+\end{center}
+\noindent
+For an interval of $v$ giving way to an interval of $w$, write $x$ for the second center minus the first. The first contains $t$ but misses $t+h_i$, and the second does the reverse. Thus their real intervals cannot be nested and
+\begin{equation}\label{eq:pos}
+                       0<x\le h_i+r_v+r_w .
+\end{equation}
+Even when $v=w$ we include all possible pairs with different centers. Modulo simultaneous integral translation, center differences run over the lattice of spacing $g/(vw)$ with multiplicity $g=\ggd(v,w)$. Indeed $v a'-w a$ is any multiple of $g$, with $g$ solutions modulo the joint translation.
+
+For fixed $\theta$, the exit strip has length $L_{v,i}=l_v(h_i)-l_v(h_{i-1})$ and the entry strip has length $l_w(h_i)$. Integrating over the shorter strip and bounding the number of lattice points in the longer one gives
+\[
+ vw L_{v,i}l_w(h_i)+g\min(L_{v,i},l_w(h_i))
+ \le vw L_{v,i}l_w(h_i)+\frac2{N\htp(v,w)}.
+\]
+Summing over $\htp>CN$ costs at most $\lambda_i\Delta\lambda_i+2/C$.
+
+For $\htp\le CN$, average in $\theta$ and drop the requirement at $t_{i-1}$. The density of $h_i$ is at most $1/(\rho H_i)$. For each pair of centers the possible $(t,t+h_i)$ fit in a rectangle of area $l_v(H_i)l_w(H_i)$, with Jacobian one. The strict lower endpoint in \eqref{eq:pos} bounds the number of center pairs by $vw(H_i+r_v+r_w)$, without a term for zero. Thus the expected contribution from each ordered pair of speeds is at most
+\[
+  \frac{vw(H_i+r_v+r_w)}{\rho H_i}l_v(H_i)l_w(H_i)
+                  \le\frac8{\rho N^2}.
+\]
+This uses $l_v(H_i)\le H_i$ and $vl_v(H_i)\le2/N$ for each speed. All the intervals considered may be taken before discarding any shorter concentric ones, since we only need an upper bound on transfers.
+
+Adding \eqref{eq:survive}, \eqref{eq:mixed} and the main interval terms gives, before the displayed error terms,
+\[
+  1+(m-1)(b+u)-b\lambda+\lambda^2/2+
+   \tfrac12\sum_i(\Delta\lambda_i)^2+
+   \sum_i\Delta\lambda_i\Delta\mu_i .
+\]
+The last two sums are at most $(1+\lambda_*/2)(\lambda_*/J+\rho m)$. Also
+$b\lambda-\lambda^2/2\ge(1-\rho^2)b^2/2-b(b-m)_+$.
+Use $m\le2$, $b+u\le1$ and take expectation in the common scaling parameter. The mesh loss including $\rho^2 b^2/2$ is at most $4/J$. This proves \eqref{eq:grid}.
+\end{proof}
+
+\section{From a dense graph to a matching}\label{sec:matching}
+
+For $C\ge1$, $0<\sigma\le1$, use the following positive constants. They are deliberately generous.
+\begin{align*}
+ F&=2^{10^{31}},&
+ L_0&=4\lceil\log_2(128FC/\sigma)\rceil,& s&=\sigma/(4L_0),\\
+ C_1&=\lceil256(FC/s^2)^{16}\rceil,&
+ P&=2^{32C_1},& a&=s^2/512,\\
+ K&=(16C_1\,4^P)^2,&
+ N_*&=\left\lceil\max\left\{\frac4\sigma,\,
+ 128\left(\frac{16C_1\,2^P}s\right)^2\right\}\right\rceil .
+\end{align*}
+
+\begin{lemma}\label{lem:match}
+If $N\ge N_*$, $|U|\le N$ and $\sigma_C>\sigma$, then there are at least $aN$ disjoint pairs of distinct speeds in $U$ with $\htp(v,w)\le K$.
+\end{lemma}
+
+\subsection{A graph on two intervals}
+Consider a simple graph on $n'$ distinct positive integers lying in at most two intervals of the form $[A,2A]$. Suppose every edge satisfies $\sqrt{vw}/\ggd(v,w)\le B$. Let $e>0$ be the number of oriented edges and $\delta=e/(n')^2$. Choose an induced subgraph maximizing the number of oriented edges divided by the number of vertices to the power $3/2$. Denote its size by $M$. We will prove
+\begin{equation}\label{eq:dense}
+             \delta^2n'\le M\le FB,\qquad e\le\sqrt{FB}\,(n')^{3/2}.
+\end{equation}
+At least $M/128$ selected vertices also have the form $\xi a'/b'$ with fixed positive rational $\xi$ and positive integers $a'\le A$, $b'\le B'$ such that
+\begin{equation}\label{eq:box}
+                         AB'\le2M(FB/M)^{16}.
+\end{equation}
+
+Take a uniformly random oriented edge $(X,Y)$ in the chosen subgraph, and let $\pi$ be the common endpoint law. For a vertex set let $x$ be its size divided by $M$, $t$ its mass under $\pi$ and $w$ the probability of both endpoints belonging to it. Maximality gives
+\[
+        w\le x^{3/2},\qquad 1-2t+w\le(1-x)^{3/2}.
+\]
+When $t\le1/2$, it follows that $w\le\min(t/\sqrt2,4t^{3/2})$. For the first bound substitute $w=t/\sqrt2$ in $w^{2/3}+(1-2t+w)^{2/3}$. The resulting concave function equals one at both endpoints. For the second, $x\le1-(1-2t)^{2/3}\le2t$. We also have $t\le4\sqrt{x}$. Indeed for $0<x\le1/2$ adjoin the same number of random vertices from the complement. The expected internal edge fraction is at least $w+2(t-w)x/(1-x)\ge xt$ and at most $(2x)^{3/2}$. The other values of $x$ are immediate.
+
+For each prime $r$ take a median $k_r$ of the valuation $\nu_r(X)$, write $m_r=\E|\nu_r(X)-k_r|$ and let $H_r$ be the entropy in natural units of that valuation. Define
+\[
+ \xi=\prod r^{k_r},\quad X/\xi=a'/b'\ \text{in lowest terms},\quad
+ \lambda_r=m_r\log r,\quad L=\sum_r\lambda_r=\E\log(a'b').
+\]
+Each level set in the two tails away from the median has mass $t\le1/2$. Its contribution to half the expected valuation distance between $X$ and $Y$ is $t-w$. The tail masses sum to $m_r$. Averaging the edge bound therefore gives
+\begin{equation}\label{eq:entropy1}
+ L-\log B\le\sum_r\min(2^{-1/2},4\sqrt{m_r})\lambda_r.
+\end{equation}
+
+Group vertices by their valuations at any given finite set of primes. Divide the vertices in each group by the fixed product of their powers at those primes and by the median powers elsewhere. Let $R$ be the reduced numerator times denominator of this quotient. In a group there are at most $4z$ vertices with $R\le z$. For $z\ge1$, within one rescaled interval $[T,2T]$ their denominators are at most $\sqrt{z/T}$, so their spacing is at least $T/z$. For $z<1$ there are none. With $s'$ the mass of the group containing $X$, the number with $R<Ms'e^{-y}$ over all groups is at most $4Me^{-y}$. Its probability is at most $8e^{-y/2}$, so $\E\log^+(Ms'/R)\le16$. Here $\log^+x=\max(0,\log x)$.
+
+Take the primes with $\lambda_r>H_r$ and then the empty set. By subadditivity of entropy, $\E[-\log s']$ is at most the sum of the selected $H_r$. Consequently
+\begin{equation}\label{eq:entropy2}
+ L\ge\log M+\sum_r(\lambda_r-H_r)_+-16,\quad
+                    \E\log^+(M/(a'b'))\le16.
+\end{equation}
+
+The right side of \eqref{eq:entropy1} is bounded by $(7/8)\sum_r(\lambda_r-H_r)_++10^{30}$. To check this, compare the valuation law with probabilities proportional to $z^{|j-k_r|}$ on $\Z$ for $0<z<1$. This gives
+\[
+ H_r\le m_r\log(1/z)+\log((1+z)/(1-z)).
+\]
+For $\log r<64$, take $z=r^{-1/8}$ to obtain $H_r\le\lambda_r/8+4$. Use $(7/8)^2>1/\sqrt2$. For the remaining primes there are three cases.
+\begin{itemize}
+\item If $m_r\le r^{-3/4}$, use $4r^{-9/8}\log r$, summing to at most $260$ even over integers by the integral and maximum of the unimodal function.
+\item If $r^{-3/4}<m_r\le1/4096$, put $z=m_r$. Then $H_r\le m_r(3\log r/4+3)\le7\lambda_r/8$ and $4\sqrt{m_r}\le1/16$.
+\item Otherwise use $z=1/4096$ to get $H_r\le12m_r\le3\lambda_r/16$. We have $(7/8)(13/16)>1/\sqrt2$.
+\end{itemize}
+The total additive error is at most $4e^{64}+260<10^{30}$. Combining the bounds gives $\log(M/B)\le10^{30}+16$ and
+\[
+               \E\log^+(a'b'/M)\le8\log(FB/M).
+\]
+The lower bound on $M$ in \eqref{eq:dense} follows from maximality and the bound $M^2$ on the oriented edge count. This proves \eqref{eq:dense}. At least half of $\pi$ lies on $a'b'\le Z=M(FB/M)^{16}$, so there are at least $M/64$ such vertices. At least $M/128$ belong to a single interval $a'/b'\in[T,2T]$. Using $a'\le\sqrt{2TZ}$, $b'\le\sqrt{Z/T}$ proves \eqref{eq:box}.
+
+\subsection{Combining the intervals}
+\begin{proof}[Proof of Lemma~\ref{lem:match}]
+Split the speeds into $[2^j,2^{j+1})$. For levels $j,j+d$, $d\ge0$, take all edges of height at most $CN$ between them, counting internal edges if $d=0$. The number of available vertices $n_{j,d}$ counts a repeated level once. For fixed $d$ its sum over $j$ is at most $2N$. In \eqref{eq:dense} use $B=CN\min(1,2^{(1-d)/2})$. The oriented edge count for fixed $d$ is at most $4\sqrt{FC}\,2^{-d/4}N^2$. The sum over $d\ge L_0$ is at most $\sigma N^2/4$. Diagonal pairs cost at most $N\le\sigma N^2/4$. Some pair of levels therefore has at least $sNn_{j,d}$ oriented edges, giving $M\ge s^2N$ in \eqref{eq:dense}.
+
+By \eqref{eq:box} there are $m'\ge M/128$ vertices in a rational box with $AB'\le C_1m'$, taking integer parts for the side lengths. Invert the quotients if necessary so $A\ge B'$. This preserves ratio heights. We have $A\ge\sqrt{m'}\ge16C_1\,2^P$. For each numerator $a'$ let $d(a')$ be its largest divisor supported on primes at most $P$. By the finite Euler product,
+\[
+ \prod_{r\le P,\ r\ {\rm prime}}(1-1/r)
+ \le \left(\sum_{j=1}^P1/j\right)^{-1}\le1/(16C_1).
+\]
+Inclusion-exclusion costs at most $2^P$ in rounding, so at most $A/(8C_1)$ distinct values of $a'/d(a')$ occur. The reciprocal sum over integers $d>K$ supported on these primes is at most
+\[
+ K^{-1/2}\prod_{r\le P,\ r\ {\rm prime}}(1-r^{-1/2})^{-1}
+                  \le K^{-1/2}4^P=1/(16C_1).
+\]
+Counting multiples discards at most $m'/16$ vertices with $d(a')>K$. Group the rest by $(a'/d(a'),b')$, giving at most $m'/8$ groups. Pairing within groups yields at least $m'/4\ge aN$ disjoint pairs of height at most $K$.
+\end{proof}
+
+\section{An effective result for coprime speeds}\label{sec:effective}
+Given $0<\beta\le1$, take
+\[
+ J=\lceil128/\beta^2\rceil,\quad C=\lceil64J/\beta^2\rceil,\quad
+ \sigma=\frac{\beta^2}{512J^2},\qquad
+ \gamma(\beta)=\min\left(\frac{\beta^2}{128J},\frac{\beta a}{16K}\right),
+\]
+using the constants of Section~\ref{sec:matching} at $C,\sigma$. Write $N_*(\beta)=N_*$.
+
+\begin{theorem}\label{thm:finite}
+Suppose $N\ge N_*(\beta)$, $|U|\le(1/2+\gamma)N$, $\gamma=\gamma(\beta)$, $b=\mu E\ge\beta$, and $E$ is determined by $Dt$. If $\ggd(D,u)=1$ for each $u\in U$ and
+\begin{equation}\label{eq:err}
+       \xi_K=\frac{\sqrt{N\{K(1+\log N)^2+1\}}}{\sqrt3 D}
+                                    \le\gamma ,
+\end{equation}
+then $\mu(E\cap F_N(U))>\gamma$. For $E=\T$ the conclusion holds without any condition on $D$.
+\end{theorem}
+
+\begin{proof}
+For up to $N$ frequencies $g_i$ coprime to $D$, repeated at most $K$ times each, count events $g_it\in I_i$ for arbitrary circular intervals of lengths at most $2/N$. Given $Dt=y$, the conditional probability of one event minus its length is $D^{-1}f_i(g_i y)$, where $f_i$ is a periodized interval minus its mean. This follows by permuting the $D$ lifts of $y$. Its nonzero Fourier coefficients are bounded by $1/(\pi|k|)$. If $g_i/g_j=u/v$ in lowest terms, pairing frequencies gives an absolute inner product of at most $1/(3uv)$ for the two functions before division by $D$. For fixed $i$ each reduced ratio occurs at most $K$ times. Sum over $u,v\le N$, and bound the other terms by $1/(3N)$ each. The centered conditional count has $L^2$ norm at most $\xi_K$. Thus its integral against any event determined by $Dt$ differs from the product of the two means by at most $\xi_K$. Taking all real intervals, each row in (H) is a translated phase interval, so (H) holds with $\xi\le\gamma$.
+
+Suppose $z\le\gamma$. Then $b(b-m)_+\le2\gamma$ by Lemma~\ref{lem:grid}. If $\sigma_C\le\sigma$, \eqref{eq:grid} implies
+\[
+ \beta^2/2\le(3J+6)\gamma+4/J+2J/C+16J^2\sigma<\beta^2/2 .
+\]
+Otherwise apply Lemma~\ref{lem:match}. For each matched pair put $g=\ggd(v,w)$. The event $\dist{gt}\le1/(KN)$ is contained in both hit events. Subtract these narrow counts from the original count to bound the union from above. The pairs are disjoint, and a given $g$ occurs at most $K$ times since all its speeds belong to $\{g,2g,\ldots,Kg\}$. Applying the integral estimate to both counts gives
+\[
+      z\ge b(1-m)+2ba/K-2\gamma\ge2\beta a/K-4\gamma>\gamma.
+\]
+This proves the assertion. On the full circle the two counts have their exact means.
+\end{proof}
+
+For the prime case with $|U|=(p+1)/2$ and $|W|\le(p-3)/2$, set $\beta_0=\gamma(1)$ and $c=\min(\beta_0,\gamma(\beta_0))$. It suffices to take $p$ at least
+\[
+ \max\left\{N_*(1),N_*(\beta_0),\,1/(2c),\,
+                 (4\sqrt{K(\beta_0)}/\gamma(\beta_0))^4\right\}.
+\]
+Indeed $1+\log p\le4p^{1/4}$ gives \eqref{eq:err} with $D=N=p$. Apply the theorem twice as in Corollary~\ref{cor:blocks}. These finite expressions are far too large for an exhaustive check below the threshold. The proof up to here uses only elementary estimates and Fourier series.
+
+\section{An estimate for merged intervals}\label{sec:merged}
+We now prove the version that only assumes \eqref{eq:escape}. The extra input is the following variance bound. For finitely supported $0\le\psi(r)\le1/2$, let $Z$ count the intervals $|y-s/r|\le\psi(r)/r$ with $\ggd(s,r)=1$, periodized on the circle. If $M=\int Z$, then
+\begin{equation}\label{eq:kmy}
+               \int (Z-M)^2\le M+C_0 M^{3/2}.
+\end{equation}
+This is Theorem~2 of Koukoulopoulos, Maynard and Yang \cite[p.~3]{KMY} at exponent $1/2$. To meet the divergence convention there, extend $\psi$ by $1/2$ beyond the final denominator, and apply the bound at that denominator. The implied constant is uniform, including small $M$.
+
+\begin{lemma}\label{lem:weighted}
+Replace each indicator by a compactly supported profile $f_r(y-s/r)$, symmetric and nonincreasing away from zero, with $0\le f_r\le\omega$. Take a finite set of denominators. If $Z$ is the resulting sum, $M=\int Z=O(1)$ and $\omega\to0$, then $\|Z-M\|_1=o(1)$.
+\end{lemma}
+
+\begin{proof}
+First suppose the support radii are at most $1/(2r)$. Choose an independent uniform level in $[0,\omega]$ for each profile, and let $Y$ be the unweighted count of the resulting superlevel intervals with $M_Y=\int Y$. By layer integration $\E(\omega Y)=Z$. From \eqref{eq:kmy}, Cauchy and concavity,
+\[
+ \|Z-M\|_1\le \E\{\omega(\sqrt{M_Y}+\sqrt{C_0}M_Y^{3/4})\}
+         \le\sqrt{\omega M}+\sqrt{C_0}\,\omega^{1/4}M^{3/4}.
+\]
+For arbitrary supports replace $y$ by $Ly$, preserving the norm. Take $L$ squarefree with primes larger than every denominator and twice each denominator times its support radius. Group $s$ by $d=\ggd(s,L)$. Reduced centers now have denominator $rL/d$ and profile $f_r(L\cdot)$. Each denominator determines the pair $(r,d)$ uniquely. For $d>1$ the new radius meets the restriction. The term $d=1$ costs $M\varphi(L)/L$ in mean. This can be made arbitrarily small by the divergence of the sum of reciprocals of primes. Apply the first bound to the retained part and pass to the limit in $L$ at fixed original family.
+\end{proof}
+
+\begin{lemma}\label{lem:gamma}
+The conclusion of Theorem~\ref{thm:transfer} holds if instead of \eqref{eq:escape} we assume
+\[
+               \Gamma_D(U)=\Prob_{j\bmod D}
+                  \{\exists v\in U:q_D(v)\mid j\}\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Retain only the longest real interval at each distinct center. Every reduced denominator $d$ has a common radius $R_d$ at all its primitive centers, since the contributing speeds are exactly the multiples of $d$ in $U$. For a fixed shift $h$, the count of retained intervals containing both $t$ and $t+h$ is the count at $t+h/2$ with radii $(R_d-h/2)_+$. Zero radii are negligible. Write $\rho_d$ for either the original or shortened radii.
+
+Project the count onto $y=Dt$ after absorbing the common translation. At a primitive center of denominator $a$ in this coordinate the profile is
+\begin{equation}\label{eq:profile}
+ \sum_{\substack{e\mid D,\ \ggd(a,D/e)=1\\ ae\ {\rm present}}}
+       \frac{\varphi(ae)}{D\varphi(a)}
+                   \one_{\{|x|\le D\rho_{ae}\}} .
+\end{equation}
+Indeed multiplication by $D$ maps primitive residues of denominator $ae$ equally onto those of denominator $a$ under the indicated condition. The real-line profiles are periodized, allowing widths exceeding one. Without the presence condition the weights sum to one. At $r^j\parallel D$, the exponent of $r$ in $e$ must be $j$ when $r\mid a$ and otherwise has weights $\varphi(r^i)/r^j$ for $0\le i\le j$. Thus $D/e$ has the distribution of $\ggd(J,D_a)$, where $J$ is uniform modulo $D$ and $D_a$ retains the prime powers coprime to $a$. Presence implies $ae\mid v$ for some $v$, hence $q_D(v)\mid D/e$. The height of \eqref{eq:profile} is at most $\Gamma_D(U)$.
+
+The projected counts have means at most $m$, so Lemma~\ref{lem:weighted} applies uniformly. Write $T(h)$ for the number of retained intervals containing $t,t+h$ and $Z(h)$ for the number containing $t+h$. The three counts for (H) are
+\[
+                  T(h),\qquad T(h')-T(h),\qquad Z(h)-T(h).
+\]
+Their means are at most the corresponding original length sums. Thus (H) holds with $\xi=o(1)$, using differences of counts before bounding unions.
+
+Suppose $z\to0$ along a subsequence. Since $b$ is bounded below and $m\le1+o(1)$, the mean of $T(0)$ must tend to one. If $\sigma_C$ stays bounded below for a fixed $C$, Lemma~\ref{lem:match} supplies $aN$ disjoint pairs of bounded height $K$. Each saves at least $2/(KN)$ in the sum of lengths when concentric intervals are merged. Merge first within matched pairs and then between them. This contradicts the mean tending to one. Hence $\sigma_C\to0$ for each fixed $C$. In \eqref{eq:grid} take $N\to\infty$, then $C\to\infty$, then $J\to\infty$. The positive term $b^2/2$ gives the final contradiction.
+\end{proof}
+
+\section{Separating arbitrary denominators}\label{sec:separate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+By \eqref{eq:escape} take an integer $T\to\infty$ sufficiently slowly and discard $o(N)$ speeds so that every remaining $q=q_D(v)$ satisfies
+\[
+                            q>\prod_{p\le T}p^{T^5}
+\]
+with $p$ prime. For each $p\le T$ partition the exponents $1,\ldots,T^5$ into $T^4$ successive blocks of length $T$. Choose a block $(k_p,k_p+T]$ containing $\nu_p(q)$ for at most $N/T^4$ speeds. Discard speeds lying in any chosen block, at most $N/T^3$ in total.
+
+Put into a set $B$ every speed for which some $p\le T$ has $\nu_p(q)>k_p+T$. All unassigned speeds now have a prime $p>T$ in their denominators. While a prime $p>T$ occurs in more than $NT^{1/4}/p$ of the still unassigned denominators, move all those speeds into $B$. The chosen primes form a set $S$ with $\sum_{p\in S}1/p\le T^{-1/4}$ by disjointness of the moves. Let $A$ consist of the remaining speeds. Writing $e_p=\nu_p(D)$, put
+\[
+ D_A=\prod_{\substack{p\mid D,\ p>T\\ p\notin S}}p^{e_p},\qquad
+ D_B=\prod_{p\in S}p^{e_p}\prod_{p\le T}p^{(e_p-k_p)_+}.
+\]
+Both divide $D$. Every $v\in A$ is a multiple of $D_B$ and has $q_{D_A}(v)>T$. The number $P_A$ of ordered pairs in $A$, including the diagonal, whose $q_{D_A}$ are not coprime satisfies
+\[
+ P_A\le N^2 T^{1/2}\sum_{n>T}n^{-2}\le N^2/\sqrt T .
+\]
+Every $q_{D_B}(v)$ for $v\in B$ contains either a selected prime or a $T$th power of a small prime. In particular
+\[
+                   \Gamma_{D_B}(B)\le T^{-1/4}+T2^{-T}.
+\]
+
+It remains to show that $E'=E\cap F_N(A)$ retains positive measure. Take $y=D_A t$ and write $t=(y+J)/D_A$ with $J$ uniform modulo $D_A$. For $v/D_A=c_v/q_v$ in lowest terms, each integer $m$ with $|c_v y-m|\le q_v/N$ contributes the congruence
+\[
+                        c_vJ\equiv-m\pmod{q_v}.
+\]
+For fixed $y$ list all these events, with probabilities $p_i=1/q_v<1/T$. Events in one row are disjoint. If $H(y)=\sum_i p_i$, then $\int H=2|A|/N$. Call two congruences conflicting if they have no common solution.
+
+Conditioning on event $i$ can be achieved by replacing precisely the low prime-power digits of $J$ specified by that event. Any previously true congruence compatible with it remains true. If $g_i$ denotes the probability of avoiding the first $i$ events in the list, this coupling gives
+\[
+     g_{i-1}-g_i\le p_i\left(g_{i-1}+
+                 \sum_{j<i:\,j\text{ conflicts with }i}p_j\right).
+\]
+Iterating, the conditional avoidance probability is at least
+\[
+           \exp\{-H(y)/(1-1/T)\}-\Delta(y),
+\]
+where $\Delta$ is the sum of $p_i p_j$ over conflicting unordered pairs.
+
+A conflict requires both a common prime and different rational centers. For two speeds divide their numerators by the common gcd and absorb it in the uniform circle coordinate. Denote the resulting coprime coefficients by $c,d$ and the two widths on either side by $\alpha=q_v/N,\delta=q_w/N$. For the nonzero center difference label $z=dm-cl$, combining integral translates gives the length
+\[
+        f(z)=c^{-1}\int_{-\alpha}^{\alpha}
+                    \one_{\{|du+z|\le c\delta\}}\,du.
+\]
+This function is even and nonincreasing on the positive half-line. Hence $\sum_{z\ne0}f(z)\le\int_{\R}f=4\alpha\delta$. Division by $q_vq_w$ gives a bound $4/N^2$ for each pair, also valid for different centers of the same speed. Thus $\int\Delta\le4P_A/N^2=o(1)$. As $E$ is determined by $D_A t$, Jensen's inequality on $E$ gives
+\[
+          \mu E'\ge b\exp\left(-\frac{2|A|}{Nb(1-1/T)}\right)-o(1),
+          \qquad b=\mu E .
+\]
+The right side has positive lower limit. The crucial order of the two groups is now apparent. Every member of $A$ is a multiple of $D_B$, so $E'$ is determined by $D_B t$. Lemma~\ref{lem:gamma} applies to $B$ with this event. Restoring the discarded speeds costs $o(1)$ in measure and proves the theorem.
+\end{proof}
+
+\section{A restriction on a least counterexample}
+Let $N$ be the number of runners and suppose the conjecture holds for all smaller numbers of runners. In a putative strict counterexample write $V=U\sqcup DW$ with $U$ the nonmultiples of $D$ and $0<|U|$. There is a time $y$ for $W$ with every distance at least $1/(|W|+1)>1/N$, or any $y$ if $W$ is empty. Over $Dt=y$, the $q_D(u)$ equally spaced phases of a speed $u$ in $U$ each have the same multiplicity. A strict failure must cover all lifts by open arcs of length $2/N$. Hence
+\[
+             \sum_{u\in U}\frac{\lceil 2q_D(u)/N\rceil}{q_D(u)}
+                    \ge1 .
+\]
+Suppose $N\mid 2q_D(u)$ for every $u\in U$. This yields $|U|\ge N/2$ and $|W|<N/2$. Since $q_D(u)\ge N/2$, Corollary~\ref{cor:blocks} now forces $|U|>(1/2+\eta)N$ for all sufficiently large $N$. When $D=N=p$ is prime, this holds for the full set of nonmultiples in a primitive counterexample. At least one multiple is necessary, since otherwise $t=1/p$ works. Thus it is the smaller positive counts of multiples that still require an argument.
+
+\paragraph{Scope and provenance.}
+We combine a transfer argument with a grid estimate and a denominator decomposition. The proof uses the stated variance theorem only from Section~\ref{sec:merged} onward. The elementary threshold in Section~\ref{sec:effective} applies to the coprime case. The unrestricted lonely runner conjecture and the small-prime range of the new transfer result remain outside this argument. The proofs have undergone internal mathematical review, without formalization or a claim of priority.
+
+
+\begingroup\small\linespread{1.0}\selectfont
+
+\paragraph{Contribution and prior work.}
+The prime example uses the two-layer setting of \href{https://github.com/silverdavi/lonely-runner/blob/ce90a919f375cc6b2a72b9d4efe2ee3a8791472a/proofs/THEOREMS_K18.md}{D.~H. Silver, Theorem 1.3}. Our proposed contribution is transfer to arbitrary positive-measure events visible through $Dt$ under the stated denominator condition. The variance input is due to Koukoulopoulos, Maynard and Yang \cite{KMY}. A separate \href{https://doi.org/10.5281/zenodo.25059860}{record by Y.~Yu} concerns a large prime dividing half the speeds. Its version 2 files were restricted at comparison, so we draw no priority conclusions from that title.
+
+\paragraph{Research process.}
+The author initiated the project. OpenAI Codex was used extensively for the mathematics,
+programming, drafting and internal checks. This report makes no claim of formal verification
+or publication priority.
+
+\begin{thebibliography}{1}
+\bibitem{KMY}
+D. Koukoulopoulos, J. Maynard and D. Yang,
+\emph{An almost sharp quantitative version of the Duffin--Schaeffer conjecture}.
+\href{https://dms.umontreal.ca/~koukoulo/documents/publications/DS-quantitative.pdf\#page=3}{Author's PDF, Theorem 2, p.~3}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,1549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=29mm,bottom=30mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\heading}[2]{%
+  \thispagestyle{start}
+  \noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill \paperid}\par
+  \vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{14pt}
+  \noindent{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{8pt}
+  \noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+  \vspace{12pt}
+  \noindent\begin{minipage}{\linewidth}\small\noindent{\color{accent}\sffamily\bfseries Abstract.}\enspace #2\end{minipage}\par
+  \vspace{10pt}{\color{quiet}\hrule height 0.35pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\running}{Lonely runners and small sumsets}
+\newcommand{\paperid}{STRUCTURE\enspace / \enspace S1}
+\hypersetup{pdftitle={Lonely runners and small sumsets},pdfauthor={Jiaxuan Ren}}
+\newcommand{\good}{G_N}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\dt}{\mathop{}\!dt}
+\begin{document}
+\heading{Lonely runners and small sumsets}{%
+We prove the lonely runner bound for all sufficiently large sets of distinct
+positive integer speeds whose sumset has size at most $3+\eps$ times
+their size, for some absolute $\eps>0$. One can discard up to an
+$\eps$ proportion of the speeds and choose a sign for each remaining
+speed before testing the hypothesis. The discarded speeds still participate
+in the conclusion. We also characterize sequences with vanishing measure
+of strict solutions in the limiting regime and give a converse to the Goddyn--Wong gcd criterion
+within these classes. Up to $X$ runners, the largest number of
+simultaneous accelerations allowed by this criterion is $\log^* X+O(1)$.
+The largest number of tight sets in these classes at one size, counted
+up to dilation, is asymptotic to $\tfrac12\log X$. We give an exact record
+formula and a limiting distribution for the counts.}
+%
+\vspace{6pt}\par\noindent{\footnotesize\sffamily\color{quiet}The author extends special thanks to ChatGPT 6.3.\hfill AI-assisted research. No external peer review.}\par
+
+\section{Results and proof structure}\label{sec:main}
+Write $\T=\R/\Z$, let $\mu$ be probability length on $\T$, and let
+$\|x\|$ denote the distance from $x$ to the nearest integer. Write
+$[m]=\{1,\ldots,m\}$ and $d[m]=\{d,2d,\ldots,md\}$. We consider $n=N-1$
+distinct positive integer speeds $V$, with all runners starting together.
+The runner at rest is counted in $N$. Put
+\[
+   \good(V)=\{t\in\T:\min_{v\in V}\|vt\|>1/N\},
+   \qquad \Delta_N(V)=\min_{d\in\Z_{>0}}\frac{|V\triangle d[N]|}{N}.
+\]
+We make no assumption on the common divisor or the largest speed.
+
+\begin{theorem}\label{th:main}
+There are absolute constants $\eps>0$ and $N_0$ with the following property.
+Let $N\ge N_0$. Delete at most $\eps n$ members of $V$ and assign a sign
+to each remaining speed, obtaining $A\subset\Z$. If at least one of the
+following conditions holds, then some $t\in\T$ satisfies
+\begin{equation}\label{eq:lrc}
+                         \|vt\|\ge 1/N\qquad(v\in V).
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $|A+A|\le (3+\eps)|A|$.
+\item $A$ is contained in one arithmetic progression of length at most
+$(2+\eps)n$.
+\item $A$ is contained in two arithmetic progressions of the same
+positive integer difference, with sum of lengths at most $(1+\eps)n$.
+\end{enumerate}
+In (ii) and (iii) all starts are unrestricted integers and all differences
+are positive integers. Length counts
+terms, including all unused positions and counting overlaps separately.
+\end{theorem}
+
+\begin{theorem}[Stability]\label{th:stab}
+Let $N\to\infty$. For each $N$ suppose that the hypotheses of
+Theorem~\ref{th:main} hold with $\eps=\eps_N\to0$. The choice of
+condition may vary with $N$. Then
+\[
+                    \mu\good(V)\longrightarrow 0
+                    \quad\Longleftrightarrow\quad
+                    \Delta_N(V)\longrightarrow 0 .
+\]
+\end{theorem}
+
+The constants here are existential. For each $\eta>0$, a diagonal argument
+also gives positive constants $\eps_\eta,c_\eta$ such that
+$\Delta_N(V)\ge\eta$ and any of the hypotheses with $\eps_\eta$ imply
+$\mu\good(V)\ge c_\eta$ for all sufficiently large $N$. One may then increase
+the strict radius to $(1+c_\eta/4)/N$ at a cost in probability of at most
+$c_\eta/2$, by the union bound. Such an increase is impossible on $[N-1]$
+by circular spacing of $0,t,\ldots,(N-1)t$.
+
+\begin{theorem}[Equality in the three classes]\label{th:eq}
+With suitable common constants in Theorem~\ref{th:main}, under any
+one of its hypotheses the maximum of $\min_{v\in V}\|vt\|$ is exactly
+$1/N$ if and only if, for some positive integers $D,j_1,\ldots,j_{N-1}$,
+\[
+ \begin{gathered}
+        V=D\{j_h(N-h):1\le h<N\},\qquad j_h h<N,\\
+        \gcd(b,N-h)>1\quad
+        (1\le h<N,\ \ h\le b<j_h h,\ \ b\in\Z).
+ \end{gathered}
+\]
+The dilation is $D=\min V=\gcd(V)$ and the slot assignment is unique.
+\end{theorem}
+
+The gcd condition is the sufficient condition of Goddyn and Wong
+\cite[Theorem~3.1]{gw}. The assertion here is also converse within
+the classes specified in Theorem~\ref{th:main}, allowing the initial
+dilation $D$. For example, any fixed number of arbitrary replacements
+in $D[N-1]$ meets the hypotheses for all sufficiently large $N$.
+The result permits the replacement count to grow linearly up to a
+sufficiently small positive proportion. It leaves open the classification
+of all tight instances.
+
+\paragraph{Related arguments.}
+For perturbations at rational times see Tao
+\cite[Lemma~5.1]{tao}. Related work on modifying the initial progression
+includes Zhang's classification for one arbitrary replacement
+\cite[Theorem~1.2]{zhang} and Bonfioli's covering estimates \cite{bon}.
+The test in Section~\ref{sec:slots} uses all reduced numerator classes
+and controls lifts even when some new speeds are not divisible by $D$.
+Section~\ref{sec:eq} then excludes all such new speeds at equality.
+
+\subsection{How the pieces fit together}
+Removing $k$ positive integer speeds increases $\mu\good$ by at most
+$2k/N$. Changing signs has no effect. Each $d[N]$ has no good time,
+by spacing $0,dt,\ldots,Ndt$. This proves the reverse implication in
+Theorem~\ref{th:stab}. For the forward implication, it suffices to find
+a further subsequence with $\Delta_N(V)\to0$ inside every subsequence.
+
+The three inputs proved below are as follows.
+\begin{enumerate}[label=\arabic*.]
+\item In Sections~\ref{sec:sample} and~\ref{sec:two} we prove stability
+for (iii) by varying a real lattice basis and its residue label. We also
+reduce (ii) to an initial interval of length $2N$.
+\item In Sections~\ref{sec:fold}--\ref{sec:dense} we prove the required
+stability in that interval. This part uses the finite density theorem
+of Szemer\'edi for progressions of length seven.
+\item In Section~\ref{sec:slots} we prove \eqref{eq:lrc} for every
+sequence with $\Delta_N(V)\to0$, for all sufficiently large indices.
+This step treats the non-strict endpoint directly.
+\end{enumerate}
+Section~\ref{sec:eq} proves the equality classification and
+Section~\ref{sec:count} counts the resulting sets.
+Section~\ref{sec:law} gives their distribution and exact records.
+To pass from (i) to
+(ii) or (iii) in the stability argument, put $k=|A|=N+o(N)$. Translate $A$ into
+the positive integers for the inverse theorem only. Translation preserves
+sumset size. If $|A+A|\le3k-4$, Freiman's theorem as recalled in
+\cite[p.~3]{jin} gives a progression of length at most $|A+A|-k+1\le2k-3$.
+Otherwise $|A+A|=3k-3+b$ with $0\le b=o(k)$. By Jin's theorem
+\cite[Theorem~1.4]{jin} there is either one progression of length at most
+$2k-1+2b$ or a bi-arithmetic progression of total length at most $k+b$.
+We only need the common difference in the latter conclusion. Translating
+back gives exactly the required asymptotic hypotheses.
+
+Finally, if Theorem~\ref{th:main} failed we could take counterexamples
+with $\eps\to0$ and $N\to\infty$. They have $\mu\good(V)=0$.
+Theorem~\ref{th:stab} and the endpoint argument give a contradiction.
+This reduction keeps all the deleted speeds in \eqref{eq:lrc}.
+
+\section{A local sampling argument}\label{sec:sample}
+Write the one or two progressions as $M+D\{0,\ldots,L-1\}$, with $D>0$
+common. In this section and the next, assume vanishing good probability
+and omit $o(N)$ speeds as necessary. A hit means a nonzero speed with
+distance at most $1/N$. Filling unused positions only makes a hit more
+likely. We will obtain contradictions by finding open sets of positive
+limiting probability on which even the filled progressions have no hit.
+A zero speed created by filling a progression is always omitted.
+
+Pass to a subsequence such that each offset $M$ has one of two types.
+In the bounded case $M/D\bmod1$ is fixed rational and $M/(DN)$ has
+a finite limit. In the escaping case the reduced denominator of $M/D$
+tends to infinity or $|M|/(DN)\to\infty$. This exhausts the possibilities
+after subselection. Assume also that each $L/N$ has a limit. Write $Q$
+for the least common denominator of the fixed residues, using $Q=1$
+for an empty list. Then $Q\mid D$.
+
+For $t$ uniform on $\T$ consider oriented row bases
+\[
+ W=\begin{pmatrix}1/N&NDt\\0&N\end{pmatrix},\qquad
+ g=\gamma W,\qquad \gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\SL_2(\Z),
+ \qquad r=(1,0)\gamma^{-1}\bmod Q .
+\]
+The label $r=(d,-b)\bmod Q$ is primitive, meaning that its two entries
+together with $Q$ have gcd one. In the bounded case let $h/Q=M/D\bmod1$
+and let $I$ be the limit of
+$I_N=[M/(DN),(M/D+L-1)/N]$. A hit corresponds to a nonzero row
+\begin{equation}\label{eq:bound}
+       (x,y)\in(\Z^2+(h/Q)r)g,\qquad x\in I_N,\qquad |y|\le1 .
+\end{equation}
+Indeed the original coefficients are $(m+M/D,j)$ for integers
+$0\le m<L$ and $j\in\Z$. In the escaping case use instead
+\begin{equation}\label{eq:esc}
+ (x,y)\in B_M+\Z^2g,\quad B_M=(0,NMt)\bmod\Z^2g,\qquad
+ 0\le x\le(L-1)/N,\quad |y|\le1 .
+\end{equation}
+
+\begin{lemma}[Local sampling]\label{lem:local}
+Take an open chart in $\SL_2(\R)$ whose compact closure lies in
+$x_1=g_{11}\ne0$ and contains at most one basis per lattice.
+Write the rows of $g$ as $(x_i,y_i)$. For each fixed primitive label
+$r\bmod Q$, the unnormalized restriction of the law to this label
+converges against continuous tests compactly supported in the chart to
+\[
+         Q^{-2}\prod_{p\nmid Q}(1-p^{-2})\,
+                              \frac{dx_1\,dx_2\,dy_1}{|x_1|}.
+\]
+For each individual escaping offset the limiting conditional
+law of $B_M$ given $g,r$ is uniform on $\R^2/\Z^2g$.
+\end{lemma}
+\begin{proof}
+Such charts exist by discreteness of the integral left action. We have
+\[
+ x_1=a/N,\quad x_2=c/N,\quad y_1=N(aDt+b),\quad y_2=(1+x_2y_1)/x_1 .
+\]
+For a fixed coprime column $(a,c)$, all possible second columns differ
+by $j(a,c)$. Over $j\bmod Q$ the labels run once through the solutions of
+$a r_1+c r_2=1\bmod Q$, by completing the column to an integral basis.
+Sampling $Dt$ uniformly over $[0,Q]$ suffices for this labeled chart.
+Summing over the $j$ in the one residue class of an admissible label gives
+exactly $1/(QN|a|)$ times the ordinary integral of the chart test in $y_1$.
+Indeed the corresponding intervals in $y_1$ tile the real line.
+
+For primitive $r$ at least one pair of residues $(a,c)\bmod Q$ is admissible
+and all such pairs are primitive modulo $Q$. There are $Q$ such pairs
+by surjectivity of the associated linear form. In each class the coprime
+pairs have planar density
+$Q^{-2}\prod_{p\nmid Q}(1-p^{-2})$. This follows by inclusion-exclusion.
+In our bounded region $|a|\asymp N$, $|c|\ll N$, and common divisors
+above $H$ cost $O(N^2/H+N\log N)$ pairs. Riemann sums prove the first
+assertion for compactly supported tests.
+
+For the second assertion every nonconstant Fourier character of
+$B_M g^{-1}\bmod\Z^2$ has the form
+$\exp(2\pi i t M(ua+vc))$ for some fixed $(u,v)\ne(0,0)$, since
+$(0,1)g^{-1}=(-c/N,a/N)$. Multiply by a continuous chart test of $g,r$.
+If the denominator of $M/D$ diverges, average over translations of $t$
+by $Qj/D$, $0\le j<D/Q$. The labeled basis is preserved after changing
+the second column. Only $D\mid QM(ua+vc)$ can contribute. The required
+divisor $H=D/\gcd(D,QM)$ tends to infinity. Fixing one variable with the other coefficient nonzero leaves
+$O_{u,v}(1+N/H)$ choices for the other, and each pair costs $O(N^{-2})$
+by the first part.
+
+If $T=|M|/(DN)\to\infty$, translate $t$ by $\sigma/(N|M|)$ for fixed
+real $\sigma$. In the transported basis the changes are $O_\sigma(1/T)$,
+and the character acquires the factor
+$\exp(2\pi i\sigma\,\mathrm{sgn}(M)(ux_1+vx_2))$. Take a subsequence
+of fixed sign. Any complex limit against chart tests is supported on
+$ux_1+vx_2=0$, by taking all rational $\sigma$. Its total variation is
+dominated by the chart measure, so it vanishes. In these translations
+the chart tests can be extended by zero, and changing a lift of $t$
+preserves the label since $Q\mid D$. Fourier uniqueness proves the lemma.
+\end{proof}
+
+Only separate uniform marginals are asserted for escaping offsets.
+On a compact subchart with a compact set of representatives for the shifts,
+only finitely many integer rows can meet a fixed bounded rectangle.
+Thus a strict miss persists locally. More generally the set of hits of
+a closed rectangle is closed in these local coordinates. We may use joint
+subsequential limits, the union bound and upper semicontinuity of hit
+probabilities for uniform shifts, including when the endpoints converge.
+
+\begin{lemma}[An interval through zero]\label{lem:zero}
+At least one bounded offset has integral residue and $0\in I$.
+\end{lemma}
+\begin{proof}
+If not, use $r=(0,1)\bmod Q$ and the basis with rows
+$(1/T,H/T),(0,T)$. First choose $H>0$ so that $|Hx|>2$ throughout every
+integral-residue interval. Next take $T$ large. In \eqref{eq:bound} the
+vertical coordinate is $Hx+T(j+h/Q)$. A nonzero $j+h/Q$ is excluded by
+the large $T$ and the remaining case by $H$. For \eqref{eq:esc} it is
+$Hx+T(j+\theta)$ with $\theta$ uniform modulo one. Since $|x|\le3$,
+a hit requires $T\|\theta\|\le1+3H$. Make the sum of these probabilities
+less than $1/2$. The strict deficit persists in a neighborhood of the
+chosen basis. Lemma~\ref{lem:local} contradicts vanishing good probability.
+\end{proof}
+
+For one progression of length at most $(2+o(1))N$, this lemma implies
+that, after division by $D$ and taking absolute values, every retained
+speed is in $\{1,\ldots,\lfloor(2+o(1))N\rfloor\}$. Only $o(N)$
+of the distinct positive values can exceed $2N$. Deleting them and using
+that multiplication by $D$ preserves probability length reduces (ii) to
+Proposition~\ref{prop:window} below.
+
+\section{Two progressions of total length close to \texorpdfstring{$N$}{N}}\label{sec:two}
+Assign each retained signed speed to one slot in one of the progressions.
+There are $N+o(N)$ positions in total and only $o(N)$ unassigned positions.
+Any repetition after taking absolute values costs an unassigned position.
+A progression of length $o(N)$ may be discarded at the outset. By
+Lemma~\ref{lem:zero} one of the remaining progressions consists of
+multiples of $D$ and has a limiting interval containing zero. It cannot
+extend a positive limiting distance on both sides of zero by the bound on
+repetitions. Reflecting it if necessary, its interval is $[0,c]$, $0<c\le1$.
+When $c=1$ we already have $\Delta_N(V)\to0$. Assume $c<1$ and write
+$w=1-c$ for the other limiting length.
+
+An escaping second progression is impossible. Take a diagonal basis with
+entries $\alpha,1/\alpha$, where $\max(c,w)<\alpha<1$. The central
+progression has no nonzero hit. For the escaping translate choose its
+vertical shift sufficiently close to zero modulo $1/\alpha$. Only one
+horizontal layer can hit. A proportion $1-w/\alpha>0$ of horizontal
+shifts misses the whole interval. Strict misses have positive measure in
+a neighborhood, contradicting Lemma~\ref{lem:local}.
+
+Hence the second offset has bounded rational data, with limiting interval
+$I=[l,l+w]$. Whenever a real basis with $x_1\ne0$ strictly misses all
+central nonzero rows, the second rectangle must have a hit for
+\emph{every} available label. Otherwise both misses persist in a chart
+of positive measure. We apply this test in two cases.
+
+\subsection{Integral residue}
+After reflection $l\ge c$, since an overlap of positive length with
+$(-c,c)$ forces too many repeated absolute values. Use
+\begin{equation}\label{eq:tri}
+             g=\begin{pmatrix}\alpha&\theta/\alpha\\0&1/\alpha\end{pmatrix},
+             \qquad c<\alpha<1,\qquad\theta\in\R .
+\end{equation}
+The central test misses. Thus there must be an integer $k\ge1$ with
+$k\alpha\in I$ and $\|k\theta\|\le\alpha$.
+First take $\theta=0$ and $\max(c,w)<\alpha<1$. At most one $k$ is
+possible. The finitely many candidate sets are disjoint, relatively closed
+and cover a connected interval. A single integer $m$ works throughout.
+Taking endpoints gives
+\[
+                       m-w\le l\le m\max(c,w).
+\]
+For $c\ge w$ this forces $m=1$ and $l=c$. If $c<w$ and $l>c$, then
+$l>mc$ since $m-w-mc=(m-1)w$, and $l+w\le(m+1)w$.
+For $\alpha>c$ sufficiently close to $c$, every candidate $k$ satisfies
+$k\ge m+1$ and $kc<l+w\le(m+1)(1-c)$. There are finitely many positive
+integers with $kc<l+w$, so we can also ensure $k\alpha<(m+1)(1-\alpha)$
+for all of them. Taking $\theta$ just above $\alpha/(m+1)$ gives
+$\alpha<k\theta<1-\alpha$ for every candidate, a contradiction.
+Thus $l=c$. The two progressions give $D[N]$ up to $o(N)$ differences.
+
+\subsection{A nonintegral residue of order \texorpdfstring{$q$}{q}}
+Here $Q=q\ge2$. The numerator of the second residue is a unit, so all
+primitive pairs $(i,j)\bmod q$ are available as shift numerators. Use
+\[
+             g=\begin{pmatrix}\alpha&0\\ z&1/\alpha\end{pmatrix},
+             \qquad c<\alpha<1,\quad z\in\R .
+\]
+Again there is no central nonzero hit. Taking $i=1,j=\lfloor q/2\rfloor$
+excludes all shifted rows vertically when $\alpha<j/q$. Consequently
+$c\ge\lfloor q/2\rfloor/q$.
+
+Take instead $i=0,j=1$. Near $\alpha=1$ the second coefficient can
+only be $1/q$ or $1/q-1$. Letting $\alpha\uparrow1$ for each fixed $z$,
+only finitely many first coefficients occur. With $J=I\bmod1$ this gives
+\[
+            t\in J\quad\text{or}\quad -(q-1)t\in J
+             \qquad\text{for every }t=z/q\bmod1 .
+\]
+The complementary arc of length $c$ maps into the closed arc of length
+$w$. Lifting the image of $(l+w,l+1)$ to the line places it in a single
+translate of $I$. Hence $(q-1)c\le w$. Combining the two inequalities yields
+\[
+                    q\in\{2,3\},\quad c=1/q,\quad w=1-1/q .
+\]
+The image has length exactly $w$, so its left endpoint $-(q-1)(l+1)$
+is congruent to $l$ modulo one. In particular $ql\in\Z$.
+
+If $0\notin I$, reflect to arrange $l>0$. For $1\le i<q$ take the
+primitive pair $(i,0)$ and the diagonal basis with $w<\alpha<1$. As
+in the integral case there is a fixed $x_i\in\Z+i/q$ such that
+$[w x_i,x_i]\subset I$. Hence $l<x_i\le l+w$. The $q-1$ grid points
+of $(l,l+w]$ with denominator dividing $q$ must exhaust the nonzero
+residues, forcing $l\in\Z$. The smallest point gives
+$l\le w(l+1/q)$, or $l\le w<1$, a contradiction.
+
+For $q=3$, the one-sided possibility $I=[0,2/3]$ or its reflection is
+excluded as follows. Choose the positive version and use \eqref{eq:tri}
+with $\alpha=3/8$, $\theta=9/10$, shift numerator $(2,0)$. The only
+possible first coefficients $u\in\Z+2/3$ are $2/3,5/3$.
+The values of $\|u\theta\|$ are $2/5$ and $1/2$, both above $3/8$.
+
+Thus $q=2$ with $I=[0,1/2]$ up to reflection, or $q=3$ with
+$I=[-1/3,1/3]$. Divide by the integer $D/q$. The central progression
+gives the multiples of $q$ in $[N]$ up to $o(N)$ positions. In the first
+case the other progression gives the odds. In the second its two halves
+give the two nonzero classes modulo three after folding. Endpoints and
+unassigned slots cost only $o(N)$ positions. This proves stability for
+(iii), without the arithmetic estimates of the next three sections.
+
+\section{An initial interval of length \texorpdfstring{$2N$}{2N}}\label{sec:fold}
+\begin{prop}\label{prop:window}
+If $A\subset[2N]$, $|A|=N+o(N)$ and $\mu\good(A)\to0$, then
+\[
+               \min\{|A\triangle[N]|,|A\triangle 2[N]|\}=o(N).
+\]
+\end{prop}
+We prove this in the present and next two sections. We may reduce to
+$|A|=N$ by removing or adding $o(N)$ terms, keeping $N$ fixed. Suppose the conclusion fails
+with both distances bounded below by a fixed positive multiple of $N$
+along a subsequence. Call a positive integer \emph{missing} if it is
+absent from $A$. All constants in each test below are fixed before $N$
+is sent to infinity.
+
+\subsection{Rational tests}
+A test within $C/N^2$ of a reduced fraction of denominator at most $4N$
+that achieves distance at least $(1+\delta)/N$ at every speed gives an
+interval of strict solutions of radius $\delta/(2N^2)$, up to endpoints.
+Distinct fractions are separated on $\T$ by at least $1/(16N^2)$.
+Thus there are only $o(N^2)$ successful tests whenever the multiplicity
+per fraction is bounded. We use this observation repeatedly. Put
+$\rho(m)=\varphi(m)/m$.
+
+\begin{lemma}\label{lem:four}
+For any fixed $\gamma>0$, apart from $o(N^2)$ pairs with $d\ge\gamma N$,
+$r-d>3N/2$, $r+2d\le2N$, $\gcd(r,d)=1$, we have
+\begin{equation}\label{eq:four}
+                  A\cap\{d,r-d,r,r+d,r+2d\}\ne\varnothing .
+\end{equation}
+Also, for fixed $\gamma,\rho_0>0$ only $o(N)$ integers
+$\gamma N\le x\le N/10$ with $\rho(x)\ge\rho_0$ have both $x,2x$ missing.
+\end{lemma}
+\begin{proof}
+Put $Q=2r+d$ and $ar\equiv1\bmod Q$. We have $3N<Q\le4N-3d$.
+If all five terms are missing, the residues $0,\pm1,\pm2,\pm3$ for
+$av\bmod Q$ are excluded for $v\in A$. Indeed the positive representatives
+of the nonzero candidates are $r,r+d,2r,d,r-d,r+2d$, and $2r>2N$.
+Thus $a/Q$ gives distance at least $4/Q$ and recovers $Q,r,d$.
+
+For the second assertion use all reduced $a/x$ and test
+$t=(a+2/(5N))/x$. A multiple $kx\in A$ has $k\ge3$ and $k$ bounded,
+giving distance at least $6/(5N)$ for large $N$. Nonmultiples give
+at least $(1-4/5)/x\ge2/N$. Each $x$ supplies at least
+$\gamma\rho_0N$ reduced fractions.
+\end{proof}
+
+\subsection{Counting doubled pairs}
+For odd $D=2N+c>2N$ put $C_x=\{x,D-x\}$, $1\le x<D/2$, and let
+$\sigma x$ be the index of the sign class of $2x\bmod D$. It is a
+permutation. With $a_x=|C_x\cap A|$, put
+\[
+ W_D=\#\{x:a_x>0,\ a_{\sigma x}=2\},\qquad
+ P_D=\#\{x:a_x=0,\ a_{\sigma x}<2\}.
+\]
+Subtracting the number of full classes from the number of empty ones
+gives $P_D-W_D=(c-1)/2$.
+
+For an integer $L\ge5$ and $0<\lambda<1/100$, let
+\[
+ M_L=\prod_{p\le L}p,\quad \alpha_L=\rho(M_L),\quad
+ \mathcal I=\{D:2N+\lambda N<D\le2N+2\lambda N,\ \gcd(D,M_L)=1\}.
+\]
+Products indexed by $p$ run over primes. We use
+$\alpha_L^{-1}\ll(1+\log L)^{O(1)}$. Indeed for $s=1+1/\log L$,
+$\sum_{p\le L}p^{-1}\le {\rm e}\log\zeta(s)\le{\rm e}\log(1+\log L)$
+by the Euler product and integral comparison.
+
+\begin{lemma}\label{lem:fold}
+For each fixed $L,\lambda$ as above,
+\begin{equation}\label{eq:fold}
+            \sum_{D\in\mathcal I}W_D
+            \le(32\lambda+3/L+o(1))\lambda N^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $D$ charge at most $D-\varphi(D)$ indices in $P_D$ with
+$\gcd(x,D)>1$. Otherwise choose $ax\equiv\pm1\bmod D$. If $a_{\sigma x}=0$,
+all distances at $a/D$ are at least $3/D$. If the doubled class contains
+a unique speed $y$, choose the sign so that $ay\equiv2\bmod D$. When
+$y>16c$, take
+\[
+                         t=a/D+2c/(yND).
+\]
+At $y$ the distance is $(2+2c/N)/D$, with relative margin $c/D\ge\lambda/3$.
+At other speeds the original distance was at least $3/D$ and the change
+is at most $4c/(yD)<1/(4D)$. The fraction recovers $D,x$ and the shift
+is at most $1/(8ND)$, so these tests cost $o(N^2)$ in total.
+For $y\le16c$, each $y$ gives at most one predecessor. The cost is
+at most $32\lambda N$ per $D$. Finally
+\[
+ \sum_{D\in\mathcal I}(D-\varphi(D))
+ \le3N\sum_{L<p\le3N}\frac1p\left(\frac{\lambda N}{p}+1\right)
+ \le(3/L+o(1))\lambda N^2 .
+\]
+The result follows since $W_D\le P_D$ and $|\mathcal I|\le\lambda N+1$.
+\end{proof}
+
+\section{When the last interval has few odd speeds}\label{sec:thin}
+Pass to a diagonal subsequence on which the normalized number of odd
+speeds in $(2N-N/j,2N]$ has a limit for every positive integer $j$.
+In this section assume that for some fixed $0<\tau\le1/4$ only $o(N)$
+odd speeds belong to $(2N-\tau N,2N]$.
+
+Let $E_j,F_k$ denote the indicators that $2j,2N+1-2k$ are missing, for
+$j,k\in[N]$. After passing to a subsequence the normalized cumulative
+sums at $\lfloor tN\rfloor$ converge to functions $U(t),V(t)$ on $[0,1]$.
+Indeed one first takes rational endpoints and uses the bound of one per
+slot. Both functions are nondecreasing and 1-Lipschitz, with
+$U(0)=V(0)=0$ and $U(1)+V(1)=1$.
+
+Take fixed intervals $J,K$ of positive length with closures in $(0,1)$
+such that for $s\in\overline J,t\in\overline K$,
+\begin{equation}\label{eq:jk}
+                       0<t-s<\min(\tau/2,s,1-t).
+\end{equation}
+For $j/N\in J,k/N\in K$ put $z=2j$, $w=2N+1-2k$, $q=z+w$. Thus $q$
+is odd and in the indicated last interval, $N<q\le(2-\delta)N$ for
+some $\delta>0$, and $z+q,w+q>2N$. Only $o(N^2)$ pairs have $q\in A$.
+If $z,w,q$ are missing and $\gcd(z,w)=1$, choose $az\equiv1\bmod q$.
+All distances at $a/q$ are at least $2/q$, as the only possible residues
+$0,\pm1$ require one of the three missing speeds. The fraction recovers
+$z,w$. The rational tests therefore give
+\begin{equation}\label{eq:copmiss}
+   \#\{j/N\in J,\ k/N\in K:E_j=F_k=1,\ \gcd(z,w)=1\}=o(N^2).
+\end{equation}
+
+\subsection{A coprimality inequality}
+Let $a,b$ be the limiting means of $E,F$ over $J,K$, respectively.
+We claim that
+\begin{equation}\label{eq:ab}
+                            a+b+3ab\le1 .
+\end{equation}
+Fix an integer $P\ge3$. For each odd prime $p\le P$ define $g_p(0)=\sqrt{p-1}$,
+$g_p(t)=-1/\sqrt{p-1}$ for other residues, and put
+\[
+       w_p(z,w)=1-\frac{g_p(z)g_p(w)}{p-1},\qquad
+       W(z,w)=\prod_{3\le p\le P}w_p(z,w).
+\]
+Each factor is nonnegative, vanishes at $(0,0)$ modulo $p$, and is at
+most $p/(p-1)$. The $g_p$ have mean zero and variance one. The products
+over different subsets of these primes form an orthonormal family for
+uniform residues on the product. For independent uniform $j,k$ in the
+two intervals the respective residue laws tend to uniform, since
+the steps are $2,-2$. Expand $W$. All nonconstant coefficients have
+modulus at most $1/2$. Bessel's inequality and Cauchy--Schwarz give
+\[
+       \E E_j F_k W(z,w)
+       \ge ab-\tfrac12\sqrt{a(1-a)b(1-b)}-o_{N\to\infty;P}(1).
+\]
+Indeed for each marginal the Gram matrix of the fixed family tends
+to the identity, so the squared correlations against nonempty products
+sum to at most the limiting variance plus $o(1)$.
+
+As $w$ is odd, \eqref{eq:copmiss} and the bound $W\le\alpha_P^{-1}$
+give a limiting upper bound of $\alpha_P^{-1}/P$ for this expectation.
+Here the probability of a common large prime divisor is bounded by
+\[
+        \sum_{P<p\le2N}(1/p+O_J(1/N))(1/p+O_K(1/N))\le 1/P+o(1).
+\]
+Let $P\to\infty$ and square the resulting inequality to obtain
+\eqref{eq:ab}, with $ab=0$ immediate.
+
+\subsection{Two complementary cutoffs}
+Write $u=U'$, $v=V'$ almost everywhere. At a common Lebesgue point
+$x\in(0,1)$ take $J=(x-2h,x-h)$, $K=(x+h,x+2h)$ and let $h\downarrow0$.
+These intervals satisfy \eqref{eq:jk} for all small $h$.
+Absolute continuity and \eqref{eq:ab} give
+$u(x)+v(x)+3u(x)v(x)\le1$. The integral of $u+v$ equals one.
+Thus $u+v=1$ and $u,v\in\{0,1\}$ on a full-measure set of common
+Lebesgue points. At any two such points $s<t$ satisfying \eqref{eq:jk},
+shrinking intervals about them gives $u(s)\le1-v(t)=u(t)$.
+Any two of these points in $(0,1)$ can be joined by a finite increasing
+chain of such pairs. Indeed on the intervening compact interval the
+allowed step size has a positive lower bound, and the set is dense.
+It follows that $u=\one_{(\theta,1)}$ and $v=\one_{(0,\theta)}$ a.e.
+for some $\theta\in[0,1]$.
+
+Consequently, up to $o(N)$ terms, $A$ consists of the even numbers
+through $2\theta N$ and the odd numbers through $2(1-\theta)N$.
+The case $\theta=0$ contradicts the assumption on the last interval.
+The cases $\theta=1,1/2$ contradict our separation from the two models.
+Otherwise choose
+\[
+            0<\delta<\tfrac14\min(\theta,1-\theta,|1-2\theta|).
+\]
+Take denominators $q$ in $((1-2\delta)N,(1-\delta)N]$ with the parity
+of the shorter segment. Apart from $o(N)$ exceptions both $q,2q$
+are missing, and higher multiples exceed $2N$. Each reduced $a/q$
+achieves distance at least $1/q$. There are $\gg_\delta N^2$ such
+fractions, a contradiction. For this count use
+$\sum_{q\le N}\rho(q)^{-1}\ll N$, by expansion over squarefree divisors
+with Euler product $\prod_p(1+1/(p(p-1)))$. Thus a positive fraction of
+the denominators have $\rho(q)$ bounded below.
+
+\section{When every last interval has many odd speeds}\label{sec:dense}
+We are left with the case that for every fixed $0<\tau<1/100$ there are
+$\gg_\tau N$ odd speeds in $(2N-\tau N,2N]$.
+
+\subsection{Missing small multiples of six}
+We first prove an auxiliary assertion. For fixed $0<\tau<1/20$ and
+$m=4$ or $12$, suppose at least $\nu N$ speeds in $(2N-\tau N,2N]$
+are coprime to $m$, with $\nu>0$ fixed. Then there are $\gamma,b>0$
+and an \emph{absolute} $\rho_0>0$ such that at least $bN$ missing $e$
+satisfy
+\begin{equation}\label{eq:eaux}
+          \gamma N\le e\le2\tau N,\qquad (m/2)\mid e,\qquad
+          \rho(e)\ge\rho_0 .
+\end{equation}
+
+Choose $L$ large and then $0<\lambda<\min(\tau/2,1/100)$ small.
+For each such speed $v$ the number of $D\in\mathcal I$ with
+$D\equiv v\bmod m$ is $\lambda N\alpha_L/\varphi(m)+O_L(1)$,
+by counting modulo $\lcm(m,M_L)$. In particular the odd class modulo
+two is split into two classes modulo four. Put $z=D-v$, so
+$\lambda N<z\le2\tau N$, $m\mid z$. Uniformly in $v$ the expectation
+of $\sum_{p\mid z}1/p$ over these $D$ is at most $C_0=20$ for large $N$.
+Indeed for $p=2,3$ use the trivial probability bound. For
+$5\le p\le L$ use $1/(p-1)+o(1)$ as an upper bound. The contribution
+from $p>L$ is at most
+\[
+       \frac8{\alpha_L}\left(\frac1L+
+                \frac{1+\log(3N)}{\lambda N}\right),
+\]
+by counting at most $\lambda N/p+1$ candidates per prime and using
+$\varphi(m)\le4$. Here $\alpha_L\ge1/L$. By Markov's inequality and
+$-\log(1-1/p)\le2/p$, at least half the candidates have both
+$\rho(z),\rho(z/2)\ge\rho_0=\exp(-4C_0)$.
+
+If $z,z/2$ both belong to $A$, then $x=z/2$ contributes to $W_D$,
+since $2x=z$ and $D-2x=v$. At each $D$ the map from $v$ to $x$
+is injective. Choose $L$ and then $\lambda$ such that
+$32\lambda+3/L<\nu\alpha_L/32$, possible since $L\alpha_L\to\infty$.
+Equation~\eqref{eq:fold} leaves $\gg\nu\alpha_L\lambda N^2$ pairs
+forcing one of $z,z/2$ to be missing. At each $D$ a fixed missing $e$
+has at most two preimages. This proves \eqref{eq:eaux} with
+$\gamma=\lambda/2$.
+
+We now show that for every fixed $0<\sigma<1/100$ there are
+$\gg_\sigma N$ missing $e$ satisfying
+\begin{equation}\label{eq:e}
+            \gamma_\sigma N\le e\le\sigma N,\qquad
+            6\mid e,\qquad \rho(e)\ge \rho_0
+\end{equation}
+for some $\gamma_\sigma>0$ and the same absolute $\rho_0$. Take
+$\tau=\sigma/8$ and apply \eqref{eq:eaux} with $m=4$. This gives
+a positive proportion of missing even $e$. Fix a small $\delta>0$
+with $4\delta<\gamma\rho_0/12$. For each $e$ take
+\[
+          2N-2e<r\le2N-e-4\delta N,\quad
+          \gcd(r,e)=1,\quad 3\nmid r(r+e).
+\]
+There are $\gg_\sigma N$ choices. In a full block of length $e$ all units
+work if $3\mid e$. Otherwise one residue modulo three works and
+inclusion-exclusion gives $\varphi(e)/3+O(2^{\omega(e)})$ choices,
+where $\omega(e)$ counts distinct prime divisors and
+$2^{\omega(e)}\le2\sqrt e$. Removing the rightmost $4\delta N$ positions
+still leaves the stated count.
+
+If $r,r+e$ are missing, choose $ar\equiv-1\bmod e$ and test
+\[
+                         t=(a+(1+\delta)/(2N))/e .
+\]
+Multiples $ke\in A$ have $k\ge2$ bounded, giving distance at least
+$(1+\delta)/N$. For other speeds consider
+$av-\ell e+(1+\delta)v/(2N)$ for integers $\ell$. The integer term
+$av-\ell e$ is nonzero. Except for $-1$ the absolute value is at least
+$1-\delta$. In that case of $-1$ we have $v\equiv r\bmod e$, hence
+$v\le r-e\le2N-2e-4\delta N$ since $r+2e>2N$. Therefore
+\[
+           1-(1+\delta)v/(2N)\ge e/N+\delta\ge(1+\delta)e/N .
+\]
+The test is $O_\sigma(N^{-2})$ from the reduced fraction $a/e$, which
+determines $r$ in this interval. Only $o(N^2)$ pairs can give such
+tests. Choose one $e$ having $o(N)$ exceptions. The pairs $\{r,r+e\}$
+are disjoint, so there are $\gg_\sigma N$ speeds coprime to six in
+$(2N-4\tau N,2N]$. Apply \eqref{eq:eaux} with $m=12$ and width $4\tau$.
+This proves \eqref{eq:e}.
+
+\subsection{Relative density after a finite sieve}
+Use \eqref{eq:e} with $\sigma=1/200$ and Lemma~\ref{lem:four} to obtain
+a set $X$ and fixed $\delta>0$ such that
+\[
+ |X|\ge\delta N,\quad \delta N\le x\le N/200,\quad
+ 6\mid x,\quad x\notin A,\quad 2x\in A\qquad (x\in X).
+\]
+Let $B$ be the missing integers in $(3N/2,2N]$ and
+$B_K=\{b\in B:\gcd(b,M_K)=1\}$. There is a $\beta>0$ independent of
+$K$ such that for every fixed integer $K\ge5$, for all large $N$,
+\begin{equation}\label{eq:bk}
+                              |B_K|\ge\beta\alpha_K N.
+\end{equation}
+To prove this, fix $K$, choose $L\ge K$ large and
+$0<\lambda<\min(\delta/4,1/100)$ small, and sample $D$ uniformly
+from $\mathcal I$. Then $|\mathcal I|\sim\alpha_L\lambda N$ and $D$
+is asymptotically uniform on the units modulo $M_K$. For $x\in X$
+the integers $D-x,D-2x$ belong to $(3N/2,2N]$. The probability that
+both are coprime to $M_K$ is at least
+\[
+              \prod_{5\le p\le K}(1-2/(p-1))+o(1)\ge c_1\alpha_K^2
+\]
+with $c_1>0$ absolute, by comparison with $(1-1/p)^2$ factorwise,
+the ratios being $1+O(p^{-2})$. If both integers are present in $A$,
+then $x$ contributes to $W_D$. By \eqref{eq:fold} the mean loss per
+$D$ is at most $(32\lambda+3/L+o(1))N/\alpha_L$. Choose $L$ and
+then $\lambda$ to make it below $c_1\delta\alpha_K^2N/2$. Thus on
+average at least $c_1\delta\alpha_K^2N/2$ choices of $x$ have both
+integers coprime and at least one in $B_K$.
+
+Conversely, fix $b\in B_K$. According as $b=D-x$ or $D-2x$, the other
+integer is $2b-D$ or $(D+b)/2$, and $x$ is determined in each case.
+For each odd prime $p\le K$ the other integer must avoid zero, excluding
+one unit class of $D$ modulo $p$. Thus the average multiplicity per $b$
+is at most $2\prod_{3\le p\le K}(1-1/(p-1))+o(1)\le c_2\alpha_K$
+with $c_2$ absolute. This proves \eqref{eq:bk}. Keeping the coprimality
+condition on the other integer is essential to the uniformity in $K$.
+
+\subsection{Seven terms}
+Assume $\beta\le1$. Fix $K$ so large that density $\beta/8$ in $K$
+positions guarantees a nonconstant seven-term progression by
+Szemer\'edi's theorem \cite{sz}, and that $2/(K\alpha_K)<\beta/16$.
+Then use \eqref{eq:bk}. Choose independently and uniformly
+\[
+      1\le b\le2N,\ \gcd(b,M_K)=1,\qquad
+      1\le j\le\lfloor N/(KM_K)\rfloor,\qquad d=M_Kj .
+\]
+Each of the $K$ positions $b+id$, $0\le i<K$, belongs to $B_K$ with
+probability $|B_K|/(2N\alpha_K+O_K(1))\ge\beta/3$. Indeed the translations
+are less than $N$ and preserve the residue class, so every hit has a valid
+preimage. At least a $\beta/8$ proportion of the grids reach density
+$\beta/8$. On the other hand
+\[
+       \Prob(\gcd(b,d)>1)\le\sum_{p>K}2/(\alpha_Kp^2)<\beta/16.
+\]
+If $\gcd(b,d)=1$, any two entries are coprime, since a common prime
+would have to divide their index difference and hence $d$.
+
+We obtain $\gg_K N^2$ grids with a pairwise coprime progression
+$u,u+x,\ldots,u+6x$ in $B_K$. For given $u,x$ there are at most $K^2$
+choices of starting index and index step, each determining the grid.
+Discard $x<a_0N$ at a cost of at most $2a_0N^2$ pairs, choosing $a_0>0$
+small enough. Then $a_0N\le x<N/12$. Apply \eqref{eq:four} twice,
+with $d=x,2x$ and $r=u+d$. Each map from $(u,x)$ to $(d,r)$ is injective.
+All four large terms are missing, forcing $x,2x\in A$ except for $o(N^2)$
+pairs. Since $x$ has at most $2N$ partners $u$, there are a fixed $a>0$
+and a set $Y$ with
+\begin{equation}\label{eq:y}
+         |Y|\ge aN,\quad aN\le x<N/12,\quad x,2x\in A\quad(x\in Y).
+\end{equation}
+
+\subsection{The final sieve}
+Choose $L\ge5$ and $0<\lambda<\min(a/4,1/100)$ as specified below,
+reusing $\mathcal I$ with these choices. Put
+$\kappa_L=\tfrac12\prod_{5\le p\le L}(1-4/p)>0$.
+Use \eqref{eq:e} with $\sigma=\lambda/100$. We may choose a single
+missing $e$ for which \eqref{eq:four} at $d=e$ has only $o(N)$ exceptional
+$r$, by averaging over the positive proportion in \eqref{eq:e}.
+This $e$ may depend on $N$ but is common to every $x\in Y$.
+
+Fix $x\in Y$. Inside $(2N+\lambda N-2x,2N+2\lambda N-2x]$, which is
+contained in $(3N/2,2N]$, take consecutive full blocks of length $4e$.
+There are at least $\lambda N/(8e)$ such blocks. In each $(b,b+4e]$
+count $r\in(b+e,b+2e]$ with
+\[
+       \gcd(r,e)=1,\qquad \gcd(2x+r+je,M_L)=1
+                          \quad(j=-1,0,1,2).
+\]
+The count is at least $\varphi(e)\kappa_L-O_L(2^{\omega(e)})$.
+Indeed $6\mid e$. Modulo two there is no loss and modulo three at
+least half the units remain. For other small primes dividing $e$ at
+most one unit class is excluded, and for those not dividing $e$ at
+most four classes are excluded. Combine these conditions modulo $M_L$
+and apply inclusion-exclusion to the remaining prime divisors of $e$,
+incurring at most one unit of error per class per divisor. As $e\gg_\sigma N$
+and $\rho(e)\ge\rho_0$, there are eventually at least
+$\rho_0 e\kappa_L/2$ choices per block.
+
+After subtracting the $o(N)$ exceptions, at least
+$\rho_0\kappa_L\lambda N/32$ choices remain. For each, \eqref{eq:four}
+forces one of the four terms to be a speed $v$. The quadruples are
+disjoint within a block and between blocks. Each yields $D=2x+v\in
+\mathcal I$, and $x$ contributes to $W_D$ by \eqref{eq:y}. At fixed
+$x$ these $D$ are distinct, and at fixed $D$ different $x$ give distinct
+predecessors. Consequently
+\[
+       \sum_{D\in\mathcal I} W_D\ge (a\rho_0/32)\kappa_L\lambda N^2 .
+\]
+The prime reciprocal estimate above gives
+$\kappa_L^{-1}\ll(1+\log L)^{O(1)}$. First take $L$ with
+$3/L<(a\rho_0/96)\kappa_L$, then $\lambda$ with
+$32\lambda<(a\rho_0/96)\kappa_L$. The lower bound contradicts
+\eqref{eq:fold}. Both cases have now been eliminated, proving
+Proposition~\ref{prop:window} and Theorem~\ref{th:stab}. \hfill$\square$
+
+\section{The endpoint near a dilated initial progression}\label{sec:slots}
+\begin{prop}\label{prop:slots}
+Suppose $|V|=N-1$ and, for a positive integer $D$ which may depend on
+$N$, $k=|V\setminus D[N]|=o(N)$. Then \eqref{eq:lrc} holds for all
+sufficiently large indices of the sequence.
+\end{prop}
+\begin{proof}
+Suppose otherwise and restrict to a sequence of counterexamples. Call
+$D[N]$ the base. The base speeds are precisely $V\cap D[N]$.
+An integer parameter $m=v/D$ may apply to a slot
+$q\in[N]$ if $q\mid m$ and $j=m/q<m/N+1$. There is at most one such
+slot since $j\ge m/N$. In each occupied slot retain one representative,
+preferring $m=q$. Let $u$ be the number of unrepresented speeds. Then
+$u\le k$ and there are $u+1$ empty slots. Each representative outside
+the base has the form $m=jp$ at its slot $p$, with $j\ge2$, $Dp$ absent,
+$h=N-p$ and $jh<N$. In particular $p>N/2$.
+
+\subsection*{Tests at a slot}
+Use times
+\[
+         t=\frac{a+s/N}{Dq},\qquad \gcd(a,q)=1,\qquad 0\le s\le L\le1 .
+\]
+Choose $a$ uniformly modulo $Dq$ subject to the displayed condition,
+and $s$ independently uniform on its interval, fixed at zero if $L=0$.
+A speed $v$ fails exactly when for some integer $\ell$
+\[
+                |vs/N-b|<Dq/N,\qquad b=\ell Dq-va .
+\]
+Call the case $b=0$ central. The probability of a noncentral failure
+for any given speed is at most $2/(N\rho(q))$. To see this, write
+$g=\gcd(v,Dq)$, $T=vL/N$ and $c=Dq/N$. Each $b$ requires $g\mid b$,
+and has at most $g$ numerator preimages after relaxing the unit condition.
+For $T>0$, pairing $b$ and $-b$ gives the length of
+$[-T,T]\cap[b-c,b+c]$. For $b>0$ this length is nonincreasing and
+its integral on the positive half-line is $2cT$. Summing over
+$b=g,2g,\ldots$ costs at most $2cT/g$. Multiply by $g/(D\varphi(q)T)$.
+When $T=0$ simply count the multiples of $g$ with $0<|b|<c$.
+
+For noninteger $v/D=w/e$ in lowest terms, $e>1$ and $e\mid D$.
+A central failure requires $eq\mid wa$, so $q\mid w$, $\gcd(e,q)=1$
+and $e\mid a$. For slots satisfying the first two conditions put $j=w/q$
+and register a weight $1/e$ if and only if
+\[
+       (q\le N/2\text{ and } j<2e)
+       \quad\text{or}\quad
+       (q>N/2\text{ and } j<w/N+e).
+\]
+When $s\ge1/2$ for $q\le N/2$ and $s\ge1-q/N$ for $q>N/2$, unregistered
+terms are centrally safe, since $js\ge e$ when a central test is possible.
+The distinct registered integers $j$ for a given speed lie in
+$[w/N,\max(2e,w/N+e))$. There are at most $2e$ of them, and the total
+registered weight over all slots is at most $2u$.
+
+Call a slot usable if its total weight is at most $5/2$. At most $4u/5$
+slots are unusable. For any unit $a_0\bmod q$, at least $1/32$ of its
+$D$ lifts avoid every registered divisibility $e\mid a$ at a usable
+slot. Indeed the least common multiple of those $e$ divides $D$ and
+is coprime to $q$, so the lifts are uniform modulo that least common
+multiple. The truncated prime valuations are independent, and the
+events $e\nmid a$ are decreasing in them. Their joint probability is
+at least the product of their probabilities, by induction on coordinates
+using the nonnegative covariance of two monotone functions of the same
+direction in one variable. Finally $1-1/e\ge4^{-1/e}$ for $e\ge2$,
+by monotonicity of $(1-1/e)^e$.
+
+For a usable slot consider a region of $(a_0,s)$ of probability $b_0$
+satisfying those lower bounds on $s$, with every base speed safe and
+every integer parameter centrally safe. Let $A_q$ count outside-base
+representatives that can fail noncentrally in the region. At least
+$b_0/32$ of the lifted probability has to be covered by noncentral
+failures from these representatives or the $u$ unrepresented speeds.
+Thus
+\begin{equation}\label{eq:cost}
+                       b_0\le\frac{64(A_q+u)}{N\rho(q)} .
+\end{equation}
+
+\subsection*{Empty slots and representatives}
+Among the at least $1+u/5$ usable empty slots choose $q$ maximizing
+$\rho=\rho(q)$. Write $\beta=q/N$. We can arrange $b_0$ bounded below
+by an absolute positive constant.
+\begin{itemize}
+\item For $q=N$ take $L=0$. No integer parameter is a multiple of $q$,
+and every base speed is safe.
+\item For $\beta\le2/5$ take $L=1-\beta$ and keep $s\ge1/2$.
+Multiples have parameter at least $2q$. For other base speeds
+the scaled distance to a noncentral failure is bounded using
+$1-s\ge\beta$.
+\item For $2/5<\beta<1$ take $L=(1-\beta)/(1-\beta/2)$ and retain
+$s\ge1-\beta$, a proportion $\beta/2$. If $q\mid m$, emptiness gives
+$(m/q)(1-\beta)\ge1$, so every integer parameter is centrally safe.
+For a base speed noncentral failure requires
+$\ell q-ma_0=1$ and $m>N-q/2$. Exclude the units for which
+$-a_0^{-1}\bmod q$ occurs in $(N-q/2,N]$. Inclusion-exclusion removes
+a proportion at most $1/2+O(2^{\omega(q)}/\varphi(q))=1/2+o(1)$.
+\end{itemize}
+In these estimates $\rho(q)^{-1}\le1+\log_2q$ by bounding the $i$th
+distinct prime below by $i+1$ and telescoping. As $A_q+u\le k$,
+\eqref{eq:cost} gives $\rho\ll k/N=o(1)$. Expansion over squarefree divisors
+gives $\sum_{m\le N}\rho(m)^{-2}\ll N$ with Euler factors $1+O(p^{-2})$.
+The number of usable empty slots is therefore $O(N\rho^2)$, so
+$u=o(N\rho)$ and $N\rho\to\infty$.
+
+At any usable outside-base representative's own slot $p<N$, take $L=2/3$
+and keep $s\in[1/2,2/3]$ with $-a_0^{-1}\bmod p$ represented in
+$(h,3h/2]$, $h=N-p$. Each such residue representative is the largest in its
+class in $[N]$, since adding $p$ exceeds $N$. Thus every base parameter
+in that class has $ms/N\le h/N$ and is safe. All other base classes are
+safe as well, since $Dp$ is absent and only the indicated residue can
+cause a noncentral failure. Integer multiples of $p$ have multiplier at
+least two and are centrally safe. Counting units by inclusion-exclusion
+gives $b_0\ge \tfrac14(h\rho(p)/2-O(2^{\omega(p)}))/\varphi(p)$.
+Combining with \eqref{eq:cost} gives uniformly
+\begin{equation}\label{eq:h}
+                         h\rho(p)\ll k+\sqrt N=o(N).
+\end{equation}
+
+\subsection*{Counting representatives that can fail}
+Return to the chosen empty slot $q$. An outside-base representative
+$m=jp$ with $p<N$ that can fail noncentrally must satisfy
+\[
+              d=\gcd(p,q)\le1+j\le2N/h ,
+\]
+since the nonzero integer $\ell q-ma_0$ has absolute value less than
+$1+m/N$ and is divisible by $d$. Unusable slots and $p=N$ account for
+at most $4u/5+1=o(N\rho)$ representatives.
+
+At fixed $d\mid q$, the number of $p$ with $\gcd(p,q)=d$ in any interval
+of length $z$ is at most
+$(z/d)\rho(q/d)+O(2^{\omega(q)})$, by inclusion-exclusion on $p/d$.
+Thus $d>T$ costs at most
+\[
+     2N\rho\sum_{d>T}\frac1{d^2\rho(d)}
+               +O(\tau(q)2^{\omega(q)}),
+\]
+using $h\le2N/d$ and $\rho(q/d)\le\rho/\rho(d)$. Here $\tau(q)$ is the
+divisor count. The tail tends to zero, and the error is $o(N\rho)$
+since $\tau(q)\le2\sqrt q$ and $2^{\omega(q)}\ll q^{1/4}$ by separating
+primes below 16.
+
+For fixed $d\le T$ we also have
+\begin{equation}\label{eq:divsum}
+ \sum_{\substack{p\le N\\\gcd(p,q)=d}}\rho(p)^{-1}
+                \ll_d N\rho +2^{\omega(q)}(1+\log N)^2 .
+\end{equation}
+Here $p$ denotes a slot, with no primality requirement. Write $p=dz$
+and use $\rho(dz)^{-1}\le\rho(d)^{-1}\rho(z)^{-1}$. Expand the latter
+factor over squarefree divisors $b$. The coefficients satisfy
+\[
+  \prod_{\ell\mid b,\ \ell\ {\rm prime}}1/(\ell-1)\le2^{\omega(b)}/b .
+\]
+Only $\gcd(b,q/d)=1$ occurs. Apply the same coprimality count to $z/b$.
+The main term uses $\sum_b 2^{\omega(b)}/b^2<\infty$ and the error
+uses $\sum_{b\le N}\tau(b)/b\le(1+\log N)^2$.
+
+By \eqref{eq:h} there is an $\eta_N\to0$ such that each remaining
+representative has $h\le\eta_N N$ or $\rho(p)\le\eta_N$.
+The interval count handles the first and \eqref{eq:divsum} the second,
+each giving $o(N\rho)$ at every fixed $d$. Let $N\to\infty$ and then
+$T\to\infty$. This proves $A_q=o(N\rho)$, contradicting \eqref{eq:cost}
+at the chosen empty slot. This proves the proposition.
+\end{proof}
+
+Together with the reductions in Section~\ref{sec:main}, this completes
+Theorem~\ref{th:main}. The proof for two progressions uses only the
+sampling and endpoint arguments. The full small-sumset assertion also
+uses Jin's inverse theorem, the classical $3k-4$ theorem, and the density
+theorem for seven-term progressions.
+
+
+\section{Equality and the arithmetic of accelerations}\label{sec:eq}
+We now prove the equality assertion of Theorem~\ref{th:eq}. First
+we work along any sequence with $k=|V\setminus D[N]|=o(N)$ and
+$\max_t\min_{v\in V}\|vt\|\le1/N$. We claim that the representation in Theorem~\ref{th:eq}
+holds with this $D$ for all sufficiently large indices.
+
+\subsection{Unique placement and small offsets}
+In Section~\ref{sec:slots} every test with $L>0$ still gives
+\eqref{eq:cost}. For each numerator only finitely many $s$ give equality
+at some speed, so the strict failure inequalities still hold almost
+everywhere in the probability estimate. Exclude slot $N$ from consideration
+when choosing an empty slot. If any slot below $N$ is empty, there is
+a usable one there. Indeed for $u>0$ at least $u/5$ remain, and for
+$u=0$ all slots are usable. Taking the one with largest $\rho$ still gives
+$u\ll N\rho^2$ and the same contradiction. Thus the sole empty slot is
+$N$ and $u=0$. Every speed is divisible by $D$, and after dividing by
+$D$ we have a representation
+\begin{equation}\label{eq:representation}
+       m_h=j_h(N-h)=j_h N-T_h,\qquad T_h=j_hh<N,\quad 1\le h<N .
+\end{equation}
+Any assignment by positive multiples to all slots $1,\ldots,N-1$ is
+unique. A slot $p'$ dividing $m_h$ has $m_h/p'\ge\lceil m_h/N\rceil=j_h$,
+so $p'\le N-h$. Equality follows in every case by summing over slots.
+
+Call $h$ accelerated if $j_h\ge2$. Equation~\eqref{eq:h} holds at every
+accelerated position. The last counting argument in the proof of
+Proposition~\ref{prop:slots} now gives, uniformly in every slot $q$,
+that only $o(N\rho(q))$ accelerated speeds can fail noncentrally for any
+choice of the test region. Indeed the bound on $\gcd(p,q)$ used there
+holds whenever $0\le s\le1$, and neither the divisor tail nor
+\eqref{eq:divsum} needs emptiness or a lower bound on $\rho(q)$ beyond
+$\rho(q)\ge(1+\log_2N)^{-1}$. All slots are usable.
+
+We show that $\max_{j_h\ge2}T_h=o(N)$, taking an empty maximum to be zero.
+For an accelerated $h$ put $p=N-h$, $j=j_h$, $T=jh$. At slot $p$ take
+$L=5/(4j)$ and keep
+\[
+               1/j\le s\le L,\qquad
+               -a_0^{-1}\bmod p\ \text{represented in}\ [h,4T/5).
+\]
+Here we have divided by $D$ and may take $D=1$. The interval has length
+at least $3T/10$ and less than $p$. Every multiple of $p$ in the set
+has multiplier at least $j$, since a smaller multiplier would also
+apply to slot $p$. Thus integer parameters are centrally safe. For
+unaccelerated $m\le N-1$ only $\ell p-ma_0=1$ can cause trouble.
+If $b$ represents the designated class in $[h,4T/5)$ then $b+p\ge N$,
+so $m\le b$ and $ms\le h$. All these speeds are safe.
+Since there are no noninteger parameters, the lower bounds on $s$
+used for them in Section~\ref{sec:slots} are unnecessary. If $T/N$
+were bounded below, the region would have positive probability
+bounded away from zero by inclusion-exclusion on the units, as $p>N/2$.
+The uniform noncentral count and \eqref{eq:cost} contradict this.
+
+\subsection{Descent to the gcd condition}
+For an accelerated $h$ put $p=N-h$. Suppose
+\[
+                     h\le b<T_h,\qquad \gcd(b,p)=1.
+\]
+We first prove that another accelerated index $d$ must satisfy
+\begin{equation}\label{eq:desc}
+           d<h,\qquad T_d\le b,\qquad b\mid j_d(h-d).
+\end{equation}
+Take $ab+1=zp$ with $a,z$ integral and let $s\uparrow h/b$ from the left
+in $t=(a+s/N)/p$. Since $h/b>1/j_h$, all central tests are strictly
+safe close to the limit. At unaccelerated speeds a noncentral issue
+requires $\ell p-ma=1$, so $m\equiv b\bmod p$ and $m\le b$ because
+$b+p\ge N$. Thus $ms<h$, giving strict safety. By finiteness, some
+accelerated $m_d$ has distance at most $1/N$ at the limiting time
+$(z-1/N)/b$. Therefore for some integer $\ell$,
+\[
+                 |N(zm_d-j_d-\ell b)+T_d|\le b .
+\]
+As $T_d$ and $b$ are less than $N/2$ for large $N$, the integer
+in parentheses vanishes. Hence $T_d\le b$ and multiplication by $p$
+modulo $b$ gives $b\mid j_d(h-d)$. The case $d=h$ is impossible, and
+$d>h$ gives $0<j_d(d-h)<T_d\le b$, proving \eqref{eq:desc}.
+
+Assume $h$ is the least index where the desired gcd condition fails.
+For each admissible $b$ choose a witness $d$ in \eqref{eq:desc}
+and let $\mathcal D$ be the nonempty set of chosen indices.
+Every $d\in\mathcal D$ satisfies the gcd condition and is at least two,
+as acceleration at $d=1$ violates that condition. Write
+\[
+          J=j_d,\qquad g=\gcd(b,J),\qquad c=b/g .
+\]
+Then $c\mid h-d$, $c\ge d$ since $b\ge Jd$, and
+$\gcd(c,N-d)=1$ since $c\mid b$ and $N-d=p+h-d$. By the gcd condition
+at $d$ we have $c\ge Jd$. Now $t=(h-d)/c$ is an integer with
+$1\le t<g\le J$ because $h\le b$.
+
+Let $r$ be the least prime not dividing $p$. Since $g>1$ and
+$\gcd(g,p)=1$, we have $J\ge r$. Every prime $\ell\le J$ divides $N-d$.
+Indeed its first power at least $d$ lies in $[d,Jd)$ and must share
+a prime with $N-d$. Thus $r\nmid h-d$ for every $d\in\mathcal D$.
+Put $U=\min_{d\in\mathcal D}j_d d$. We will construct
+\begin{equation}\label{eq:target}
+            h\le b'=r^a s<2h,\qquad a\ge0,\quad 1\le s<U,\quad
+            \gcd(s,p)=1.
+\end{equation}
+This is impossible. Such $b'$ is admissible since $j_h\ge2$, and
+its chosen witness gives $c'\ge U$ dividing $h-d'$ and $b'$. But
+$r\nmid h-d'$ forces $c'\mid s$.
+
+For $r=2$ use the first power of two at least $h$ and $s=1$. Otherwise
+fix a chosen pair $b,d$ attaining $U=Jd$. Let $P$ be the product of
+the primes less than $r$. Then $P\mid p$ and $P\mid N-d$, while
+$\gcd(P,c)=1$, so $P\mid t$. Put $A=\max(d,r,t/P+1)$.
+Every prime $s\in[A,U)$ divides $N-d$ by the gcd condition at $d$.
+If $s$ also divided $p$, then $s\mid tc$, hence $s\mid t/P$ since
+$s\nmid Pc$. This contradicts $s\ge A$.
+
+The first and last primes $s_0,s_1$ in $[A,U)$ exist and satisfy
+$2s_1\ge r s_0$. Here are details to cover the small endpoints.
+\begin{itemize}
+\item If $A=r$ then $s_0=r$. For $r=3,5$, we have $U\ge6,14$ respectively
+since $U\ge2J>2P$, and can use $5,13$ as lower bounds on $s_1$.
+For $r\ge7$ one has $P\ge r^2/2$ by induction starting at seven,
+using Bertrand's postulate for the next prime. Thus $U>r^2$ and there
+is a prime in $[U/2,U)$.
+\item If $A>r$, then $U\ge rA$. This is clear for $A=d$. For
+$A=t/P+1=z+1$ use $U\ge2(Pz+1)\ge r(z+1)$, directly for $r=3$ and
+by $P\ge r$ for larger $r$. Thus $A\ge4$, $U\ge12$ and
+$s_0\le11A/8$, $s_1\ge7U/10$. These last two prime bounds follow
+from Nagura's theorem \cite{nag} on $(x,6x/5)$ applied at $A$ and
+$7U/10$ when these exceed 25. For smaller arguments check the primes
+$5,7,11,13,17,19,23,29,31$. This also gives the required inequality.
+\end{itemize}
+Take all primes in $[A,U)$ multiplied by $1,r,r^2,\ldots$. Successive
+terms in their ordered union have ratio at most two, by Bertrand within
+each block and $rs_0\le2s_1$ between blocks. Since $h=d+tc\ge d+U$,
+the first term at least $h$ has a predecessor and is strictly below $2h$.
+It satisfies \eqref{eq:target}. This contradiction proves necessity.
+
+\subsection{Sufficiency and uniformity}
+For clarity we give the elementary sufficiency argument of
+Goddyn and Wong's criterion \cite{gw}. Suppose the representation
+\eqref{eq:representation} satisfies
+\begin{equation}\label{eq:gw}
+          \gcd(b,N-h)>1\quad\text{for every integer }h\le b<T_h .
+\end{equation}
+Every accelerated slot $p=N-h$ is even, by taking a power of two in
+$[h,2h)$, and $h=1$ cannot be accelerated. Consecutive reduced fractions
+$a/p,b/q$ of order $N-1$ satisfy $bp-aq=1$, $p+q\ge N$.
+Indeed take the largest $q\le N-1$ with $aq\equiv-1\bmod p$ and
+$b=(aq+1)/p$. The two positive cross differences for an intervening
+fraction force its denominator to be at least $p+q$. This also works
+at $0/1$.
+If $p$ is accelerated, $q$ is not and $\gcd(q,p)=1$ forces
+$q\ge j_{N-p}(N-p)$. Hence
+\[
+                 \frac1{Nj_{N-p}p}+\frac1{Nq}\ge\frac1{pq}.
+\]
+The same holds with endpoints reversed, and for neither accelerated
+it follows from $p+q\ge N$. The closed intervals of distance at most
+$1/N$ for the corresponding speeds therefore cover each gap.
+The time $1/N$ for the divided set attains the bound by
+\eqref{eq:representation}. Restoring $D$ gives equality.
+
+Finally, if the uniform necessity in Theorem~\ref{th:eq} failed for
+arbitrarily small $\eps$ and arbitrarily large $N$, take a sequence
+with $\eps\to0$, $N\to\infty$. Equality gives zero strict good measure,
+so Theorem~\ref{th:stab} supplies $D$ with $k=o(N)$. The necessity
+proved above is a contradiction. This argument permits decreasing
+$\eps$ and increasing $N_0$ simultaneously in Theorems~\ref{th:main}
+and~\ref{th:eq}. \hfill$\square$
+
+
+\section{Counting the equality cases}\label{sec:count}
+Here we sharpen the description in Section~\ref{sec:eq}. Define, for
+every integer $N\ge2$ and $1\le h<N$,
+\[
+   b_h(N)=\min\{b\in\Z:b\ge h,\ \gcd(b,N-h)=1\},\qquad
+   J_h(N)=\left\lfloor b_h(N)/h\right\rfloor .
+\]
+A position is available if $J_h(N)\ge2$. Put
+\[
+             R_N=\#\{h:J_h(N)\ge2\},\qquad
+             P_N=\prod_{h=1}^{N-1}J_h(N).
+\]
+These count available accelerations and normalized sets, respectively.
+Indeed $b_h(N)<N$ because $[h,N)$ contains a complete residue system
+modulo $N-h$. We can choose each $1\le j_h\le J_h(N)$ independently.
+The resulting $m_h=j_h(N-h)$ determines $j_h=\lceil m_h/N\rceil$
+and hence $h$, so the speeds are distinct. The minimum is one before
+dilation since the slot $N-h=1$ cannot be accelerated. Therefore $D$
+in Theorem~\ref{th:eq} equals the minimum speed and the common gcd.
+Two choices give the same set up to scaling only if they coincide.
+The sizes $R_N$ are unbounded by the construction of simultaneous
+accelerations in \cite[Section~3]{gw}. We quantify their growth below.
+The number $P_N$ counts sets, a different quantity from the largest
+individual speed considered in \cite[Sections~4--5]{zhang}.
+
+Let $\log$ denote the natural logarithm and let $\log^* X$ count the iterations
+needed to reach a value at most one.
+\begin{theorem}\label{th:count}
+As $X\to\infty$,
+\[
+        \max_{2\le N\le X}R_N=\log^*X+O(1),\qquad
+        \max_{2\le N\le X}P_N=(\tfrac12+o(1))\log X .
+\]
+The set of subsequential limits of $P_N/\log N$ is $[0,1/2]$.
+For all sufficiently large $N$ the normalized tight sets in the union
+of the three classes of Theorem~\ref{th:main} are exactly the $P_N$
+sets above, with the common constants of Theorem~\ref{th:eq}.
+\end{theorem}
+
+\subsection{Large gaps between available positions}
+Write $\vartheta(x)=\sum_{p\le x}\log p$ over primes. We use
+$\vartheta(x)=x+O(x/\log^2 x)$, for example from \cite[Theorem~1]{theta}.
+For $h$ available, every prime having a positive power in $[h,2h)$
+divides $N-h$. More generally all primes in $[h,J_hh)$ divide $N-h$.
+Here and below $J_h=J_h(N)$.
+
+\begin{lemma}\label{lem:tower}
+If $h<H$ are available for the same $N$ and $h$ is sufficiently large,
+then
+\[
+                  \log(H-h)\ge\exp\bigl(0.49\sqrt{\log h}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $L=\log h$, $k=\lceil2\sqrt L\rceil$ and $\beta=1/10$.
+For each $j=k,k+1$ consider the primes in
+\[
+                         (e^{L/j},e^{(L+\beta)/j}].
+\]
+Their $j$th powers belong to $[h,2h)$, so these primes divide $N-h$.
+The sum of their logarithms is $\gg e^{L/j}/j$ uniformly in these
+two choices, by subtracting the two estimates for $\vartheta$.
+Indeed the interval length is at least $\beta e^{L/j}/j$ while the
+error is $O(e^{L/j}j^2/L^2)=o(e^{L/j}/j)$.
+
+If each interval contains a prime not dividing $N-H$, take such primes
+$p$ and $q$ for $k$ and $k+1$, and put $a=\log p$, $b=\log q$.
+Then $a-b=1/4+o(1)$, so $0<a-b<\log2$ for large $h$. For each $m\ge k$
+the logarithms of $p^i q^{m-i}$, $0\le i\le m$, form a grid from $mb$
+to $ma$ with step less than $\log2$. The first grid starts below $L$
+because $kb<L$. The gap to the next grid is at most
+\[
+                   (m+1)b-ma\le(k+1)b-ka<\beta<\log2.
+\]
+This remains sufficient when the grids overlap. Equivalently the
+intervals of length $\log2$ ending at the successive grid points,
+open at the left, cover $[L,\infty)$. Hence some such product lies in
+$[H,2H)$ and is coprime to $N-H$, a contradiction.
+
+Thus one whole interval consists of primes dividing both $N-h$ and $N-H$.
+Their product divides $H-h$. Taking logarithms gives
+$\log(H-h)\gg e^{L/(k+1)}/(k+1)$, which implies the stated bound.
+\end{proof}
+
+For $z(h)=\sqrt{\log h}/5$, Lemma~\ref{lem:tower} implies
+$z(H)\ge\exp(z(h))$ beyond a fixed threshold. There are only a bounded
+number of smaller positions. Iterating this inequality gives
+$R_N\le\log^*N+O(1)$. For the converse use
+$Q_x=\prod_{p\le x}p$ and set $h_1=2$, $h_{i+1}=h_i+Q_{2h_i}$.
+At $N=h_{r+1}$ we have $Q_{2h_i}\mid N-h_i$ for every $i\le r$ by
+nested divisibility. Thus each $h_i$, $i\le r$, is available. The
+prime number theorem gives $4h_{i+1}\le\exp(4h_i)$ eventually, so
+$\log^* h_{r+1}\le r+O(1)$. Between successive such values the iterated
+logarithm grows by at most a bounded amount. This proves the first
+maximum in Theorem~\ref{th:count}. In particular all the constructions
+above, after deleting at most $R_N=o(N)$ accelerated speeds,
+are contained in $D[N-1]$. The retained speeds have sumset size at
+most $2N-3$. Splitting the progression into two shows that all three
+hypotheses hold individually for all sufficiently large $N$.
+The converse for tight sets in the specified classes follows from
+Theorem~\ref{th:eq}.
+
+\subsection{The size of the product}
+We first need a crude but uniform inequality
+\begin{equation}\label{eq:crude}
+                  P_N\le N/2\quad(N\ge2),
+                  \qquad P_N<N/2\quad(N>2).
+\end{equation}
+For a nonempty list of available positions write
+$2\le h_1<\cdots<h_r$, $T_i=J_{h_i} h_i$. For any pair $h<H$
+of available positions there is a prime $H\le p\le11H/8$ by the
+prime bounds of Section~\ref{sec:eq}, using $p=3$ if $H=3$.
+This prime divides $N-H$ and cannot divide $N-h$ since $0<H-h<p$.
+Thus
+\begin{equation}\label{eq:space}
+                  J_h h\le11H/8,\qquad H/h\ge16/11 .
+\end{equation}
+With $T=T_r$ it follows that
+\[
+       P_N=\frac{T}{h_1}\prod_{i<r}\frac{T_i}{h_{i+1}}
+                \le\frac{T}{h_1}\frac{h_r}{h_1}
+                \le\frac{T^2}{8} .
+\]
+Every composite integer $T\ge4$ has at least two primes in $[T/2,T)$.
+For $T>50$ apply Nagura twice at $T/2$ and $3T/5$. For smaller composite
+$T$ this follows by inspection of the primes
+$2,3,5,7,11,13,17,19,23,29,31,37,41,43,47$. As $T=T_r$ is composite,
+both primes divide $N-h_r$. Hence $N>T^2/4$, proving \eqref{eq:crude}.
+The empty list gives $P_N=1$.
+
+A stronger spacing estimate holds uniformly as $H\to\infty$ for any
+two available $h<H$:
+\begin{equation}\label{eq:square}
+                                 J_hh\le\sqrt{2H}.
+\end{equation}
+Indeed $h<\sqrt H$ eventually by Lemma~\ref{lem:tower}, including
+bounded $h$ trivially. If $J_hh>\sqrt{2H}$ then every prime
+$\sqrt H<p<\sqrt{2H}$ divides $N-h$, and its square is in $[H,2H)$,
+so it also divides $N-H$. The product of these primes exceeds $H$
+for large $H$ by the prime number theorem, impossible.
+
+Now put $H=h_r$ if the list is nonempty. The last-position estimate
+$\vartheta(T_r-1)-\vartheta(h_r-1)\le\log N$ gives $T_r=O(\log N)$
+since $h_r\le T_r/2$. If $H\to\infty$, the product formula above
+and \eqref{eq:square} give
+\[
+                             P_N\ll T_r/\sqrt H=o(\log N).
+\]
+In detail, if $r=1$ the denominator $h_1$ is already $H$.
+Otherwise the last ratio is $O(H^{-1/2})$, and all earlier ratios
+are at most one except for boundedly many factors controlled by
+\eqref{eq:space}.
+
+Along any subsequence with positive limiting ratio $P_N/\log N$
+we can therefore pass to a further subsequence with fixed largest
+position $H$. All earlier multipliers are bounded by \eqref{eq:space},
+so $J_H\to\infty$. Every fixed prime then divides $N-H$ eventually,
+by taking a power of that prime at least $H$ and below $J_H H$.
+For every $h<H$, the gcd tests for $N-h$ on $[h,H)$ are consequently
+exactly those for $H-h$. They already encounter a coprime integer in
+this interval. Thus $J_h(N)=J_h(H)$ eventually and $P_N=P_H J_H(N)$.
+Since $H$ is fixed the same prime sum gives
+$J_H H\le(1+o(1))\log N$. We conclude
+\[
+                     \limsup_{N\to\infty}\frac{P_N}{\log N}
+                             \le\sup_{H\ge2}\frac{P_H}{H}=\frac12
+\]
+by \eqref{eq:crude}. This argument also bounds all ratios, since the
+product formula and \eqref{eq:square} give $P_N\ll T_r$ when $r\ge1$.
+
+\subsection{Attainment}
+Use the primorial construction at position two, as in
+\cite[Section~4]{zhang}, now allowing a power of two. Put
+$N=2+2^wQ_y$ with $w\ge0$ integral and $y\to\infty$. The first integer
+at least two coprime to $N-2$ is the next prime above $y$. Thus
+$J_2(N)\sim y/2$. If $w=O(y)$ there is no other available position
+eventually. Indeed, on a subsequence with another such position,
+\eqref{eq:space} forces the largest one to tend to infinity, giving
+$P_N=o(\log N)$, contrary to $P_N\ge J_2(N)$ and $\log N=O(y)$.
+For any $0<\lambda\le1/2$ take
+\[
+             w=\left\lfloor \frac{y}{\log2}
+                                    \left(\frac1{2\lambda}-1\right)\right\rfloor.
+\]
+Then $P_N/\log N\to\lambda$. Zero is obtained by taking $N$ prime,
+since for every $h<N$ the first candidate $b=h$ is coprime to $N-h$.
+Finally for each fixed $0<\delta<1$ take $y=(1-\delta)\log X$, $w=0$.
+Then $2+Q_y\le X$ eventually and $P_N\ge(1-\delta+o(1))\log X/2$.
+Letting $\delta\downarrow0$ proves the second maximum and completes
+Theorem~\ref{th:count}. \hfill$\square$
+
+\section{Distribution over the number of runners}\label{sec:law}
+
+The counts have a limiting distribution on the positive integers.
+The far tail admits an expansion of arbitrary fixed exponential
+accuracy. Its first term gives an exact record formula.
+Continue to write $Q_x=\prod_{p\le x}p$.
+
+\begin{theorem}\label{th:law}
+For each integer $a\ge1$ the set $\{N\ge2:P_N=a\}$ has strictly
+positive natural density. These densities sum to one.
+
+Fix $B\ge2$. For integral $m\to\infty$, uniformly over real $X\ge 2$,
+\begin{equation}\label{eq:tail}
+ \#\{2\le N\le X:P_N\ge m\}
+  =\sum_{\substack{H\ge2\\H/P_H\le B}}
+     \left\lfloor\frac{(X-H)_+}{Q_{H\lceil m/P_H\rceil-1}}\right\rfloor
+       +O_B\bigl(Xe^{-(B+c_B)m}\bigr)
+\end{equation}
+for some $c_B>0$. Here $x_+=\max(x,0)$, and the sum is finite.
+For $B=2$ just the term $H=2$ occurs, with denominator $Q_{2m-1}$.
+
+For all sufficiently large $X$, let $p$ be the largest prime with
+$Q_p\le X-2$ and $q$ the next prime. Then
+\[
+ \max_{2\le N\le X}P_N=(q-1)/2,\qquad
+ \mathop{\rm argmax}_{2\le N\le X}P_N
+    =\{2+kQ_p:k\in\Z,\ 1\le k\le(X-2)/Q_p\}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $h\ge2$ let $U_h=\prod_{h\le p<2h}p$, with $p$ prime.
+Availability of $h<N$ implies $U_h\mid N-h$. Up to $X$ this accounts
+for at most $X/U_h$ integers, since $N-h$ must be positive.
+As $\log U_h\sim h$, the sum of the proportions for $h>K$ tends to
+zero uniformly in $X$ as $K\to\infty$. For fixed $K,a$ the event
+$\prod_{h\le K}J_h(N)=a$ is periodic for $N>K$. Indeed one needs
+only to test the coprimalities up to $(a+1)h-1$. Thus each density
+exists by approximation. There is no mass at infinity. First truncate
+to finitely many $h$, then use
+$\prod_{h\le p<jh}p\mid N-h$ when $J_h(N)\ge j$ to bound the upper
+density of arbitrarily large values in each slot.
+
+For positivity when $a\ge2$, take a sufficiently large prime $H$ and
+a prime $p$ in $(aH,(a+1)H)$, available by the prime number theorem
+with $a$ fixed. Impose
+\[
+                      Q_{p-1}\mid N-H,\qquad p\nmid N-H.
+\]
+These conditions have positive density. They give $J_H(N)=a$ for
+$N>H$. All $h<H$ have $J_h(N)=1$, since every prime dividing $h$
+divides $N-H$ and is coprime to $H$. Conditional on the first
+congruence, availability of any $h>H$ has upper density at most $1/U_h$.
+In fact, if a prime in $[h,2h)$ also divides $Q_{p-1}$ the two
+congruences are incompatible, as that prime exceeds $h-H$. Otherwise
+use the Chinese remainder theorem. Conditioning also on $p\nmid N-H$
+costs at most a factor of two. One may sum these bounds over all
+$h>H$ by the uniform tail estimate above, since the conditioning set
+is now fixed and has positive density. The sum is less than one for
+large $H$. For $a=1$ take $H$ prime, impose only $Q_{H-1}\mid N-H$
+and exclude $h\ge H$ by the same argument, including $h=H$ by
+coprimality of the moduli.
+
+To prove \eqref{eq:tail}, put $S_B=\{H\ge2:H/P_H\le B\}$. It is finite
+because $P_H=O(\log H)$. For any fixed $H$ and all sufficiently large
+$j$, when $N>H$,
+\begin{equation}\label{eq:prim}
+        J_H(N)\ge j\quad\Longleftrightarrow\quad Q_{jH-1}\mid N-H .
+\end{equation}
+In the forward direction test primes $p\ge H$ below $jH$ and, for each
+$p<H$, a power in $[H,jH)$. The reverse implication uses a prime
+factor of each integer in that interval. In this event the product
+of all earlier $J_h(N)$ is exactly $P_H$, by the residue argument of
+Section~\ref{sec:count}.
+
+Use \eqref{eq:prim} for $H\in S_B$ with $j=\lceil m/P_H\rceil$.
+The resulting arithmetic progressions with $N>H$ all satisfy
+$P_N\ge m$. They are disjoint for large $m$, since any two of their
+moduli share a prime exceeding the difference of their starting
+positions. If $P_N\ge m$ and the largest available position lies in
+$S_B$, the corresponding progression captures $N$: for bounded last
+position all previous multipliers are bounded by \eqref{eq:space},
+so the last one must tend to infinity.
+
+It remains to bound the count with last position $H\notin S_B$.
+Set $T=HJ_H(N)$. For large $H$, Section~\ref{sec:count} gives
+$P_N\le C T/\sqrt H$ with an absolute $C$. Choose $K$ so large that
+$H>K$ forces $T\ge 4(B+1)m$. For each pair $(H,T)$ with $H\le T/2$,
+the product of primes in $[T/2,T)$ divides $N-H$, and this product
+is at least $e^{T/3}$ for large $T$. Thus positions above $K$
+contribute at most
+\[
+                   X\sum_{T\ge4(B+1)m} T e^{-T/3}.
+\]
+For each remaining $H\le K$ outside $S_B$, the same bounded-position
+argument gives \eqref{eq:prim} with $j=\lceil m/P_H\rceil$ as a
+necessary condition. The count is at most
+$X\exp(-(H/P_H+o(1))m)$. The finitely many rates all exceed $B$,
+which proves \eqref{eq:tail} with a strictly larger exponent.
+By \eqref{eq:crude} the only term at $B=2$ is $H=2$.
+
+Finally set $m=(q-1)/2$ as in the theorem. The prime number theorem
+gives $\log X\sim q$, since $Q_p\le X-2<Q_q$. The error in
+\eqref{eq:tail} for $B=2$ tends to zero, hence contributes no integers,
+both at $m$ and at $m+1$. At $m$ we have $Q_{2m-1}=Q_{q-2}=Q_p$,
+and at $m+1$ the denominator is $Q_q>X-2$. The disjoint progression
+already counted at $m$ therefore gives precisely the stated maximizers.
+\end{proof}
+
+\subsection{How often is the initial progression the only case?}
+
+Let $d_1$ be the density of $N$ with $P_N=1$. We record elementary
+bounds
+\[
+                            0.783<d_1<0.784 .
+\]
+Thus, within the classes of Theorem~\ref{th:main}, at more than
+$78.3\%$ of sizes in the natural density sense, only the initial
+progression is tight up to dilation.
+
+For $2\le h\le9$, availability for $N>h$ is just
+$N\equiv h\pmod{A_h}$, where $A_h$ is the product of primes having a
+positive power in $[h,2h)$. Necessity follows by testing the powers,
+and in these eight short intervals the primes so obtained cover
+every integer in the interval. The moduli in order are
+\[
+                       6,\ 30,\ 70,\ 210,\ 462,\ 6006,\ 858,\ 14586.
+\]
+Two congruences are compatible precisely when the gcd of their
+moduli divides the difference of the positions. The compatible pairs
+are $(2,4),(2,8),(3,9),(4,8)$, and the only compatible triple is
+$(2,4,8)$. The last pair and the triple have the same lcm. By
+inclusion--exclusion the density avoiding all eight is therefore
+\[
+       1-\sum_{h=2}^9 A_h^{-1}+1/210+1/858+1/72930
+                                      =133299/170170.
+\]
+For larger $h$, $A_h\mid N-h$ remains necessary. Inspection of prime
+powers below $48$ gives $A_h>92000$ for $h=10,11$, $A_h>190000$
+for $12\le h\le14$ and $A_h>6000000$ for $15\le h\le24$.
+For $h\ge25$, use a power of two and apply Nagura's theorem successively
+at $h,6h/5,36h/25$ to get three distinct primes below $2h$.
+Consequently the loss in the density is at most
+\[
+   \frac{2}{92000}+\frac{3}{190000}+\frac{10}{6000000}
+      +\frac{1}{2(6/5)^3}\int_{24}^\infty\frac{dx}{x^3}<0.00030 .
+\]
+Together these estimates give the claimed interval. By comparison,
+the slot $h=2$ alone would give the upper bound $5/6$.
+
+\paragraph{Scope and verification.}
+This research draft gives written arguments. It has no reliance on a
+finite search over runner configurations. The project records separate
+checks of the component arguments. The present synthesis has no claim
+of publication, formal verification or priority. In particular, any sufficiently
+large counterexample would have $|V+V|>(3+\eps)|V|$. We have no
+corresponding upper bound on its doubling constant.
+
+
+\paragraph{Contribution and prior work.}
+Our proposed contribution is the passage from the signed sumset or progression hypotheses, allowing omitted speeds, to the full bound and the stability statement. It uses the additive structure results cited in the proof. The local equality argument builds on Goddyn and Wong \cite{gw} and subsequent work on modified progressions \cite{bon,zhang}. For independent work on a small number of edits at unit step see also \href{https://delphi.science/r/palomar/PALOMAR-2026-12-13-000014}{A.~Alvarez}. The near-$2N$ stability theorem of \href{https://hexagonmath.org/2612.01658v1}{B.~Dumitru and M.~Nacu} addresses a related height regime. We make no priority claim for these overlaps.
+
+\paragraph{Research process.}
+The author initiated the project. OpenAI Codex was used extensively for the mathematics,
+programming, drafting and internal checks. This report makes no claim of formal verification
+or publication priority.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{jin} R. Jin, \emph{Freiman's inverse problem with small doubling
+property}, Adv. Math. \textbf{216} (2007), 711--752.
+\href{https://doi.org/10.1016/j.aim.2007.06.002}{Published article}.
+We use the numbering of the \href{https://arxiv.org/pdf/math/0504186\#page=4}{2005 preprint},
+pp.~3--4, in particular Theorem~1.4.
+\bibitem{sz} E. Szemer\'edi, \emph{On sets of integers containing no
+$k$ elements in arithmetic progression}, Acta Arith. \textbf{27} (1975),
+199--245. See also the
+\href{https://ems.press/books/dms/246/4703}{finite density formulation}.
+\bibitem{bon} V. Bonfioli,
+\emph{Two- and three-speed modifications of the tight Lonely Runner
+instance}, \href{https://github.com/ElVec1o/lonely-runner-covering/blob/main/paper/perturbation/perturbation.tex}{author's manuscript}, 2026.
+\bibitem{gw} L. Goddyn and E. B. Wong,
+\href{https://doi.org/10.5281/zenodo.8275490}{\emph{Tight instances of the lonely runner}}, Integers
+\textbf{6} (2006), A38.
+\bibitem{nag} J. Nagura, \href{https://doi.org/10.3792/pja/1195570997}{\emph{On the interval containing at least one prime number}},
+Proc. Japan Acad. \textbf{28} (1952), 177--181.
+\bibitem{tao} T. Tao, \href{https://arxiv.org/abs/1701.02048}{\emph{Some remarks on the lonely runner conjecture}}, arXiv:1701.02048.
+\bibitem{zhang} Y. Zhang,
+\href{https://arxiv.org/abs/2608.13599v3}{\emph{Tight instances of the Lonely Runner Conjecture: one-entry modifications and the growth of speeds}},
+arXiv:2608.13599v3, 2026.
+\bibitem{theta} S. Broadbent, H. Kadiri, A. Lumley, N. Ng and K. Wilk,
+\href{https://arxiv.org/pdf/2002.11068\#page=2}{\emph{Sharper bounds for the Chebyshev function $\vartheta(x)$}},
+arXiv:2002.11068, Theorem~1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1098 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={A conditional subexponential height bound for lonely runners},pdfauthor={Jiaxuan Ren}}
+\frenchspacing
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt plus .4pt minus .4pt}
+\linespread{1.035}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.8em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries A conditional height bound for lonely runners}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize Jiaxuan Ren}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Research preprint\enspace /\enspace 13 December 2026}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\UU}{\widehat{\mathcal U}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\newcommand{\ed}[1]{e^{2\pi i #1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\begin{document}
+\thispagestyle{start}
+\noindent{\sffamily\small\color{accent}\bfseries DISCRETE MATHEMATICS\enspace / \enspace PREPRINT}\par
+\vspace{10pt}
+\noindent{\sffamily\fontsize{23}{27}\selectfont\color{ink}\bfseries
+A conditional subexponential\\height bound for lonely runners\par}
+\vspace{7pt}
+\noindent{\sffamily\large Jiaxuan Ren}\hfill{\small\color{quiet}13 December 2026}\par
+\vspace{3pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}
+\begin{abstract}
+Let $v$ consist of $n$ distinct positive integer speeds whose maximum loneliness is at most $1/(n+1)$. Suppose every list of $n-1$ distinct positive integers admits simultaneous separation at least $1/(n+1)+n^{-3}$. For sufficiently large $n$ we obtain
+$\log |v/\gcd(v)|_2=O((n\log(2n))^{2/3})$.
+The proof first extracts a strict majority with a bounded number of common generators. It then uses auxiliary speeds to control the first digits of character extensions, and transfers avoidance to the original orbit. A separate argument gives successive length bounds for $\lfloor n/2\rfloor$ independent integer relations without the lower-dimensional hypothesis.
+\end{abstract}
+
+\section{Introduction and statements}\label{sec:intro}
+Put $\T=\R/\Z$ with normalized Haar measure $\mu$, and write $\dist{x}$ for distance to the nearest integer. For a list $v=(v_1,\ldots,v_n)$ of distinct positive integers define
+\[
+ M(v)=\max_{t\in\T}\min_{1\le i\le n}\dist{v_i t},\qquad
+ v_{\rm prim}=v/\gcd(v_1,\ldots,v_n).
+\]
+The runners start together. There are $n$ relative speeds and one stationary runner. The lonely runner conjecture predicts $M(v)\ge 1/(n+1)$. Write
+\[
+ N=n+1,\qquad \beta=1/N,\qquad \gamma=\beta+n^{-3},
+ \qquad \ell=\log(2n),\qquad X=(n\ell)^{2/3}.
+\]
+Write $[n]=\{1,\ldots,n\}$. Vector lengths are Euclidean and $\{x\}$ denotes fractional part. Logarithms are natural unless a base is indicated.
+
+\begin{theorem}[Conditional height bound]\label{thm:main}
+There are absolute $C,n_0$ with the following property. Suppose $n\ge n_0$ and
+\begin{equation*}\label{eq:weak}
+ M(w)\ge\gamma\quad\text{for every list $w$ of $n-1$ distinct positive integers}.
+ \tag{H}
+\end{equation*}
+Then every list $v$ as above with $M(v)\le\beta$ satisfies
+\begin{equation}\label{eq:height}
+ \log|v_{\rm prim}|_2\le C X .
+\end{equation}
+\end{theorem}
+
+The conjecture for $n-1$ speeds implies \eqref{eq:weak} since $1/n>\gamma$. By padding, \eqref{eq:weak} applies to any nonempty list of at most $n-1$ distinct positive integers. The proof uses speeds constructed from the original list. Checking its proper sublists alone would leave an unverified hypothesis.
+
+\noindent\textbf{Acknowledgments and status.}
+The author initiated the project. OpenAI Codex was used extensively for mathematical derivations, programming, writing and internal review. The author extends special thanks to ChatGPT 6.3. This preprint has not been peer reviewed. No priority claim is made.
+
+\subsection{Scope and comparisons}
+The bound applies to every primitive strict counterexample in a sufficiently large first failing dimension. It also applies to equality configurations when \eqref{eq:weak} holds. It bounds the largest primitive speed by $\exp(o(n))$. Even with explicit constants, enumerating all lists below the resulting ceiling gives an upper bound of $\exp(O(nX))$ trials. We give no numerical starting dimension or search cutoff and do not prove the conjecture.
+
+For comparison, the explicit finite reduction of Malikiosis, Santos and Schymura \cite[Theorem A]{MSS} implies that a primitive strict counterexample satisfies
+$\sum_i v_i\le \binom{n+1}{2}^{n-1}$ under the conjecture one dimension down. Giri and Kravitz \cite[Sections 3 and 7]{GK} develop the subtorus approach. Allikvere \cite[Proposition 3.4 and Theorem 3.8]{All} uses a flag of projected lattices to improve speed product estimates under additional numerical conditions. For an estimate that includes equality, Yi, Gill, Kim and Bu \cite[Theorem 1.6]{Yi} give, under the conjecture for $n-1$ and $n-2$ speeds,
+\[
+ M(v)>\frac1n-\frac{(n(n-1))^{n-2}}{2|v_{\rm prim}|_2}.
+\]
+For $M(v)\le\beta$ this implies a logarithmic height bound of order $n\log n$.
+
+Peng \cite[Theorems 1 and 2]{Peng} obtains about $n/2$ independent short relations and, assuming the conjecture in every smaller dimension, a logarithmic height bound
+$\frac34 n\log n+O(n\log\log n)$ for primitive strict counterexamples. The scale in \eqref{eq:height} comes from grouping many positions before reducing dimension. Appendix~\ref{sec:relations} treats a separate question about individual relation lengths and compares the two rank estimates.
+
+\subsection{Structure of the proof}
+The first ingredient is unconditional. The radius here is slightly larger than the target radius.
+\begin{theorem}[A majority with common generators]\label{thm:major}
+There are absolute $s,A,n_1$ and $0<\rho<1/2$, $g_0>0$ such that, if $n\ge n_1$ and
+\[
+ \mu\{t:\dist{v_it}>1/n\text{ for all }i\}\le g_0,
+\]
+then some $z_1,\ldots,z_s\in\Z$ represent at least $(1/2+\rho)n$ positions in the form
+\begin{equation}\label{eq:major}
+ q_i^* v_i=\sum_{a=1}^s c_{ia}z_a,\qquad
+ 1\le q_i^*\le\exp(\ell^A),\quad |c_{ia}|\le\exp(\ell^A),
+ \quad q_i^*,c_{ia}\in\Z.
+\end{equation}
+\end{theorem}
+The denominators in \eqref{eq:major} may differ. Sections~\ref{sec:decoding}--\ref{sec:major} prove this theorem. A weighted count of short relations controls the failure of independence for a sparse remainder. Testing two times with a common translation then rules out saturation at exactly one half.
+
+For $M(v)\le\beta$ the hypothesis of Theorem~\ref{thm:major} is automatic. Sections~\ref{sec:descent}--\ref{sec:finish} turn its output into \eqref{eq:height}. A lattice enlargement collects positions of denominator one. If too many positions remain, we design a list of at most $n-1$ tests before invoking \eqref{eq:weak}. Simultaneous success leaves enough choices of digits to avoid the remaining arcs. A positive kernel and a truncated expansion preserve the required relative errors even when this avoidance has very small probability.
+
+We use $e(x)=\exp(2\pi i x)$ and Fourier coefficients with the negative sign in the exponent. The notation $a\ll b$ means $|a|\le C b$ for a constant, with fixed parameters understood. The principal external input for the majority theorem is the bounded independence theorem for Boolean formulas stated in Section~\ref{sec:local}. The other arguments below use elementary lattice, probability and Fourier facts.
+
+\section{From weighted triples to common generators}\label{sec:decoding}
+We need a rank argument that also controls denominators. The scaling step is related to the design matrix method of Barak, Dvir, Wigderson and Yehudayoff \cite{BDWY}. We give the details, including a preliminary reduction of the number of variables.
+
+\begin{lemma}\label{lem:triples}
+Fix $B,C\ge1$, $\epsilon>0$ and $s\ge0$. Take three lists of at most $Bn$ positions each, carrying integers, and $s$ fixed extra integers. A triple uses one position in each list. Give triples nonnegative weights of total at least $\epsilon n^2$, with weight at every specified pair at most $C$. Suppose each positive triple satisfies an integer linear relation among its three values and the extra integers, with coefficients of absolute value at most $n^B$, nonzero at all three positions. In each list $\gg n$ positions have representations by a common bounded number of integer generators, with individual numerators and denominators at most $\exp(O(\ell^3))$. Constants may depend on $B,C,\epsilon,s$.
+\end{lemma}
+
+\begin{proof}
+Keep positions in the three lists distinct even if some numerical values agree. Delete vertices of current incident weight less than $\delta n$, with $\delta=\epsilon/(6B)$, together with their incident triples. The loss is at most $\epsilon n^2/2$. Each vertex has incident weight at most $CBn$, so $\gg n$ vertices survive in each list. At each remaining vertex a greedy matching on the other two lists has at least $\delta n/(2C)$ edges, as choosing a pair removes weight at most $2C$.
+
+Write $x_i$ for any target among the remaining values, $v_a$ for the values at vertices, and $f_j$ for the fixed extra values. For every target the matched pairs give identities
+\begin{equation}\label{eq:path}
+ x_i=\alpha v_a+\alpha' v_b+\sum_{j=1}^s \lambda_j f_j ,
+ \qquad \alpha\alpha'\ne0 ,
+\end{equation}
+with a common denominator and absolute numerators bounded by $n^B$ for each identity.
+
+\smallskip
+\noindent\emph{A logarithmic number of parameters.}
+Choose a maximal sublist $x_1,\ldots,x_k$ for which no relation
+\[
+ \sum_{i=1}^k b_i x_i+\sum_j d_j f_j=0,\qquad
+ 0\ne b\in\Z^k,\quad d\in\Z^s,\quad |b_i|,|d_j|\le L_0
+\]
+exists, where $L_0=\exp(C_0\ell^2)$ for a sufficiently large constant. Each other target is expressible using this list and the $f_j$ with denominator and absolute numerators at most $L_0$, by maximality. We show $k=O(\ell)$.
+
+On the surviving vertices form a multigraph with the matching for each selected target as one color. A pair has at most two colors. Three equations on a pair allow elimination of the two vertex variables using a nonzero integer dependence on the three rows of vertex coefficients. After clearing denominators, minors of order at most two give coefficients of size $n^{O_{B,s}(1)}$. The three distinct targets then give a forbidden relation. This argument treats the target and vertex occurrences as separate symbols before evaluating their values.
+
+Keep at least half the edges in components of radius $O_B(\ell)$ as follows. From a vertex incident to an edge grow graph balls, starting at radius one. If the outgoing cut has more edges than the ball contains internally, increasing the radius by one more than doubles the internal count. The entire graph has at most $(3Bn)^2$ edges. Stop at the first ball whose cut has at most as many edges as its interior, keep the interior, discard the cut, and repeat on the remaining vertices. A breadth-first tree inside each ball has the claimed depth.
+
+Along tree paths solve \eqref{eq:path} for each vertex in terms of its root, the selected targets and the extras. Substituting into the retained edges gives constraints on these symbols. If any constraint has nonzero root coefficient, solve it for the root and substitute this expression throughout that component. A path of length $r$ uses a common denominator and numerators of size at most $(2n^B)^{O(r+1)}$, by solving one cleared equation at a time. A final constraint uses a bounded number of paths and edges, so after clearing denominators its coefficients are at most $L_0$ when $C_0$ is sufficiently large. Each resulting root-free constraint therefore has zero coefficient on every target. The retained equations admit a vector solution with $x_i$ replaced by the $i$th coordinate vector $e_i\in\Q^k$ and the $f_j$ set to zero. Use the computed root when determined and zero otherwise.
+
+Process the colors in order, quotienting by $e_i$ at step $i$. Among the current vertex images, give each nonzero vertex score $\log_2 a$ where $a$ is the size of its proportionality class. Give zero vertices score $1+\log_2\lceil 3Bn\rceil$. Scores cannot decrease. Before quotienting, an edge of color $i$ expresses $e_i$ as a combination of its endpoints with both coefficients nonzero. At least one endpoint is nonzero. If one dies, at least one score increases by one or more. If both survive, they were in distinct nonzero classes and are now proportional, so the smaller class at least doubles. The edges of each color are disjoint. Thus the retained edge count is at most $3Bn(1+\log_2\lceil 3Bn\rceil)$ and at least $k\delta n/(4C)$. This proves the bound on $k$.
+
+\smallskip
+\noindent\emph{Constant dimension.}
+Form a matrix $A$ with one row for each remaining positive triple and one column per remaining vertex. Its three nonzero entries are the original integer coefficients on the triple. Write $w_e$ for the row weights and $m$ for the number of columns. For $\tau>0$ minimize on $u_i\ge0$
+\[
+ \sum_e w_e\log\left(\sum_i A_{ei}^2\exp(u_i)\right)
+       -\frac{\delta n}{3}\sum_i u_i+\tau\sum_i u_i^2 .
+\]
+Each logarithm dominates the average of the three participating $u_i$. The first two terms together are nonnegative, so a minimum exists and $\tau u_i\to0$ as $\tau\downarrow0$ for this fixed matrix, by comparison with the value at zero. Multiply column $i$ by $\exp(u_i/2)$ and rescale each row to squared norm $w_e$. The one-sided derivative condition makes every squared column norm at least $\delta n/3-2\tau u_i\ge\delta n/4$ for small enough $\tau$. Each off-diagonal Gram entry has absolute value at most $C/2$ by the pair condition. After normalizing columns to unit length the Gram matrix differs from the identity by squared Frobenius norm at most $m(m-1)(2C/(\delta n))^2=O(1)$. Every zero eigenvalue costs one in this sum. Hence $\rank A\ge m-O(1)$.
+
+Substitute the logarithmic-parameter expressions into every original surviving equation, using the tautological expression on the selected targets. The resulting system on $k+s$ parameters has integer entries of size $\exp(O(\ell^2))$ after clearing denominators one equation at a time. Its solution space injects into that of the original equations on $m+s$ variables, by retaining the selected vertex coordinates and the extras. Its dimension is at most $s+O(1)$. Solving a maximal nonsingular minor expresses all parameters in terms of a bounded number of free ones. A common determinant and Cramer's rule cost $\exp(O(\ell^3))$ in numerator and denominator. The actual integer values solve this system. Substitution in the vertex expressions proves the lemma.
+\end{proof}
+
+\section{Local exclusions and bounded independence}\label{sec:local}
+For positive integers $v,w$ put $H(v,w)=\max(v,w)/\gcd(v,w)$. In this section there are at most $2n$ ordered positions, possibly with repeated speeds. We label a position by its speed when this causes no ambiguity. At $v$ take a union $I_v\subset\T$ of at most $b$ arcs of total length at most $a/n$, with $a,b$ fixed. At a uniform time $t$ set
+\[
+ B_v=\{vt\in I_v\bmod1\},\qquad
+ C_v=B_v\setminus\bigcup_{\substack{w\prec v\\H(v,w)\le n^3}} B_w,
+ \qquad p_v=\PP(C_v).
+\]
+We call $C_v$ a retained hit. The first hit is retained and two neighbors cannot both have retained hits. A tuple $J$ of different positions is $L$-regular if it has no nonzero integer relation $\sum_{v\in J}m_vv=0$ with all $|m_v|\le L$.
+
+We use the following external theorem of Bazzi and Razborov \cite{Bazzi,Raz}, in the form of \cite[Theorem 1, p.~2]{Brav}. If a distribution of bits is uniform on any set of at most $C\log^2(m/\epsilon)$ bits, then the probability of a Boolean formula in disjunctive normal form of size at most $m$ differs from the independent fair-bit probability by at most $\epsilon$. The constant $C$ is absolute. Counting all literal occurrences and padding the size are harmless.
+
+\begin{lemma}\label{lem:local}
+For fixed $d=|J|$ let $L=\exp(\ell^8)$. Uniformly for $L$-regular $J$,
+\begin{equation}\label{eq:factor}
+ \PP\left(\bigcap_{v\in J}C_v\right)=\prod_{v\in J}p_v+o(n^{-d}).
+\end{equation}
+For $n^3$-regular $J$ we have
+\begin{equation}\label{eq:upper}
+ \PP\left(\bigcap_{v\in J}B_v\right)=O_{a,b,d}(n^{-d}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Fej\'er kernel
+\[
+ F_m(x)=\frac1m\left|\sum_{j=0}^{m-1}e(jx)\right|^2
+ \le \min\{m,(4m\dist{x}^2)^{-1}\}
+\]
+has integral one and frequencies of absolute value below $m$. Its mass at distance greater than $\eta$ is $O(1/(m\eta))$. Enlarge each arc by $1/n$ at both ends, convolve the union indicator with $F_{n^2}$ and double the result. This majorizes the indicator for large $n$ and has mean $O_{a,b}(1/n)$. The product integral factors by regularity, proving \eqref{eq:upper}.
+
+Write $vt=x_v+u_v$ with $t,u_v\in[0,1)$ and $x_v$ an integer. Marginally $x_v$ is uniform modulo $v$ and independent of $u_v$. For an earlier neighbor $w/v=c/q$ in lowest terms, $q\mid v$ and $c,q\le n^3$. Its decision uses
+\[
+ wt=c(x_v+u_v)/q\bmod1 .
+\]
+Partition the $u_v$ interval at the endpoints of its own test and of every neighbor test for every possible residue $x_v\bmod q$. There are $O_b(n^7)$ cells, since each of at most $2n$ neighbors uses at most $n^3$ residues and $O_b(1+n^3)$ cuts per residue. Ignore null boundaries. For each prime $p$ occurring in the denominators at $v$, take a column $x_v\bmod D_{vp}$ where $D_{vp}$ is the highest power of $p$ dividing any such denominator. These moduli are at most $n^3$, with product dividing $v$. For one position the columns are independent uniform and independent of its cell. Columns at different positions are kept separate.
+
+Compare the simultaneous tests on $J$ with a model having independent copies of the one-position data. Discard products of cells with any side shorter than $n^{-d-12}$. Their total mass is $o(n^{-d})$ in both models, by the marginal bounds. Fix any remaining product with cells $U_v$. Let $k=\lceil\ell^5\rceil$ and prescribe values of any at most $k$ columns overall. At each $v$ this imposes $x_v\equiv j_v\bmod D_v$ for the product of its prescribed moduli, allowing $D_v=1$. Together with the cell condition this is
+\[
+ \{(v/D_v)t\}\in (j_v+U_v)/D_v.
+\]
+For $m=\lceil\exp(\ell^7)\rceil$ the new integer speeds are $m$-regular, since $m\prod D_v\le m n^{3k}<L$. The joint mass is
+\begin{equation}\label{eq:cells}
+ \prod_{v\in J}\frac{|U_v|}{D_v}+O_d(m^{-1/2}).
+\end{equation}
+Indeed smoothing each interval indicator with $F_m$ costs $O(m^{-1/2})$ in $L^1$, by splitting at distance $m^{-1/2}$ from its endpoints. Telescope the product using the uniform marginal laws and the range $[0,1]$. The smoothed integral factors exactly. This also proves \eqref{eq:cells} for the cells alone.
+
+Condition on this product of cells. Write $\nu$ for the true conditional law of the columns and $\pi$ for the uniform product law. Each nonconstant Fourier coefficient of $d\nu/d\pi$ supported on at most $k$ columns has modulus at most $\exp(-c_1\ell^7)$ for some $c_1>0$. Indeed conditioning costs at most a polynomial for fixed $d$, and summing over the assignments in \eqref{eq:cells} costs at most $n^{3k}$. There are $O_d(n\ell)$ columns and at most $\exp(O_d(\ell^6))$ such characters. Their total contribution $P$ to the density is real, by conjugation, with $\|P\|_\infty\le \delta_n=\exp(-c_2\ell^7)$ for some $c_2>0$. The density
+\[
+ \frac{d\nu/d\pi-P+\delta_n}{1+\delta_n}
+\]
+is nonnegative, integrates to one and gives exactly $k$-wise uniform columns. The total variation change is $O(\delta_n)$.
+
+For each column value $j\bmod D$ draw independently given the columns a point uniform in $[j/D,(j+1)/D)$. Use its first $m_0=\lceil(d+30)\log_2 n\rceil$ binary digits. The corrected law is uniform on every set of at most $k$ of these bits, since each set consults at most $k$ columns. Under $\pi$ all the bits are independent. Multiply the truncated point by $D$ and round down to recover the column. Each error has probability at most $D2^{-m_0}$ by the uniform full-point marginal. The probability of any error is $o(n^{-d})$ under either law.
+
+Within the cells, failure of the simultaneous retained-hit decisions is either constant or the union of $O_d(n)$ neighbor hits. Each such hit uses at most $3\log_2 n$ columns and thus $O_d(\ell^2)$ bits. Listing the accepting assignments gives a disjunctive normal form of size $\exp(O_d(\ell^2))$. With error $n^{-d-10}$ the quoted theorem requires $O_d(\ell^4)<k$ independent bits. If there are fewer bits than $k$, their corrected law is uniform already. Thus conditional success probabilities differ by $o(n^{-d})$ uniformly. Sum over the cells using \eqref{eq:cells} and their polynomial count. The independent-position success probability is $\prod p_v$, proving \eqref{eq:factor}.
+\end{proof}
+
+\section{A sparse remainder}\label{sec:thin}
+Work along a sequence with $n\to\infty$. Let $Y$ and $X_0$ be disjoint lists of positions, each of length at most $n$, with distinct speeds within each list. Call $Y$ \emph{thin} if, for every fixed $s,A$, uniformly over the integer generators in \eqref{eq:major}, only $o(n)$ positions of $Y$ admit such a representation. Give all positions tests as in Section~\ref{sec:local}, putting $Y$ first. Define
+\[
+ R=\sum_{y\in Y}\ind_{C_y},\quad S=\sum_{x\in X_0}\ind_{C_x},
+ \quad D=R+S,\qquad \lambda=\E R,\quad \sigma=\E S .
+\]
+The event $R=0$ is exactly avoidance of all the original tests on $Y$.
+
+\begin{prop}\label{prop:thin}
+For thin $Y$, uniformly over the allowed tests, order and second list,
+\begin{equation}\label{eq:poisson}
+ \PP(R=0)=e^{-\lambda}+o(1),\qquad
+ \E[S\ind_{\{R=0\}}]=\sigma e^{-\lambda}+o(1).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Call $L$-regular tuples regular for $L=\exp(\ell^8)$. For fixed $r\ge0$ and $j\in\{0,1\}$ consider sets of $r$ positions of $Y$ and $j$ of $X_0$, with $d=r+j$. There are $o(n^d)$ irregular choices. Any short relation involves a position of $Y$, which has only $o(n)$ choices after fixing the other positions, by thinness. The cases $d\le1$ are immediate. Let $I_{r,j}$ count the unordered regular sets of this type whose positions are all retained hits, including $I_{0,0}=1$. Lemma~\ref{lem:local}, $p_v\le a/n$ and the $O_d(n^{d-1})$ ordered tuples with repetitions for $d>0$ give
+\begin{equation}\label{eq:regmom}
+ \E I_{r,j}=\lambda^r\sigma^j/r!+o(1).
+\end{equation}
+
+\smallskip
+\noindent\emph{The first short relation.}
+Take an ordered regular prefix $J$ of this type and a distinct further position $w$ from either list. Write $C_J=\bigcap_{v\in J}C_v$. We claim
+\begin{equation}\label{eq:badmass}
+ \sum_{\substack{J,w:\ J\cup\{w\}\text{ fails }n^3\text{-regularity}}}
+ \E\frac{\ind_{C_J\cap C_w}}{\max(1,D-d)}=o(1).
+\end{equation}
+For each tuple of positive weight in this sum choose a relation of height at most $n^3$ in the maximum norm. It uses $w$. A relation on two positions would imply $H\le n^3$ and exclude simultaneous retained hits. At least three coefficients are therefore nonzero, including one on $Y$ since the tuple has at most two positions from $X_0$.
+
+Dropping any supported position leaves an $n^3$-regular tuple. For a position other than $w$, a contrary relation either lies on $J$ or can be combined with the chosen relation to eliminate $w$. The dropped coefficient survives in the latter case, giving a nonzero relation on $J$ of height at most $2n^6<L$. It follows that for any fixed ordered projection dropping a supported slot, the sum of the weights over its missing position is $O_{a,b,d}(n^{-d})$. The retained projection has probability at most this large by \eqref{eq:upper}, and on that event at most $D-d$ further positions are available. The denominator in \eqref{eq:badmass} pays for those choices.
+
+If \eqref{eq:badmass} fails along a subsequence, fix the types of the slots and three supported slots, including one from $Y$, retaining total weight bounded below. Fix the other $d-2$ positions at values retaining weight $\gg n^{-(d-2)}$ in one slice. Multiplying by $n^d$ gives a weighted triple system of mass $\gg n^2$ with all pair weights bounded. Regard the three lists as separate copies, even when two slots draw from the same list. The remaining terms in the relations use the fixed $d-2$ integers. Lemma~\ref{lem:triples} represents a positive proportion of $Y$ with boundedly many generators and heights $\exp(O(\ell^3))$, contrary to thinness. For $d<2$ there are no positive weights. This proves \eqref{eq:badmass}.
+
+\smallskip
+\noindent\emph{Truncation.}
+For fixed $K>d+1$,
+\begin{equation}\label{eq:tails}
+ \E[I_{r,j}\ind_{\{D>K\}}]\le \frac{O_{a,b,d}(1)}{K-d}+o(1).
+\end{equation}
+For a retained $J$ on this event, summing $\ind_{C_w}/(D-d)$ over positions outside $J$ gives one. The short-relation contributions are bounded by \eqref{eq:badmass}, the others by \eqref{eq:upper} on the enlarged tuples. The case $d=0$ also follows from $\E D\le2a$.
+
+For any fixed $m$ the probability that an irregular set of at most $m$ retained hits with at most one position of $X_0$ occurs is $o(1)$. First restrict to $D\le K$ with $K>m+1$. In a minimal such set of size $d'$ every one-position deletion is regular. If the set is $n^3$-regular, use \eqref{eq:upper} and the count $o(n^{d'})$ of irregular choices. Otherwise \eqref{eq:badmass} applies with prefix size $d'-1$, at a factor at most $K$ to remove the weight denominator. Sum over the fixed types and sizes, then use $\PP(D>K)\le2a/K$ and let $K\to\infty$.
+
+Outside this exceptional event and on $D\le K$, the variables $I_{r,j}$ for $r+j\le m$ equal $\binom Rr S^j$, using zeroth powers equal to one. With $K,m$ fixed the exceptional event costs $o(1)$ in these truncated expectations. Apply the two Bonferroni inequalities to $\ind_{\{R=0\}}S^j\ind_{\{D\le K\}}$. By \eqref{eq:regmom} and \eqref{eq:tails} the terms equal $\lambda^r\sigma^j/r!$ up to $O_{a,b,m}(1)/(K-m)+o(1)$. The omitted contribution on $D>K$ is bounded by \eqref{eq:tails} for $I_{0,j}$. Take $n\to\infty$ in the errors, then $K\to\infty$, then increase the Bonferroni orders. Since $\lambda,\sigma\le a$ the exponential series is uniform. This proves \eqref{eq:poisson} for every sequence of choices, hence uniformly.
+\end{proof}
+
+\begin{cor}\label{cor:sat}
+Keep the assumptions of Proposition~\ref{prop:thin}. Suppose $a=2$, $|X_0|\le(1/2+o(1))n$ and the probability of avoiding all the original tests is $o(1)$. With $M_0=\sum_{x\in X_0}\ind_{B_x}$ and $E=\{R=0\}$ we have
+\begin{equation}\label{eq:sat}
+ |X_0|/n\to1/2,\qquad \sum_{x\in X_0}\PP(B_x\setminus C_x)=o(1),
+ \qquad \int_E (M_0-1)_+\,d\mu=o(1).
+\end{equation}
+\end{cor}
+\begin{proof}
+On $E$ any original hit implies $S\ge1$. Thus $o(1)\ge e^{-\lambda}(1-\sigma)+o(1)$, so $\sigma\to1$ by $\sigma\le 2|X_0|/n$. This gives the first two conclusions. Integrate $(S-1)_+$ on $E$ by subtracting $\PP(E,S\ge1)$ from $\E[S\ind_E]$ and use \eqref{eq:poisson}. Restoring the discarded hits costs $o(1)$.
+\end{proof}
+
+\section{Extracting disjoint pairs of bounded ratio height}\label{sec:ratios}
+The role of rational boxes and common centers in this question is developed by Hu and Jing \cite[Sections 5--7]{HJ}. We give the particular extraction needed here, using the entropy of the prime valuations of a random endpoint.
+
+\begin{lemma}\label{lem:pairs}
+Fix $A_0,\rho_0>0$. If a set of at most $n$ distinct positive integers contains at least $\rho_0 n^2$ unordered pairs with $H(x,w)\le A_0n$, then for large $n$ it contains at least $\delta n$ vertex-disjoint pairs of height at most $H_0$, with $\delta>0,H_0<\infty$ depending only on $A_0,\rho_0$.
+\end{lemma}
+
+\begin{proof}
+First consider an undirected simple graph on $m$ distinct integers in the union of two positive intervals of the form $[T,2T]$, whose scales may differ. Let $\alpha=2|E|/m^2>0$. Suppose each edge satisfies
+$H_g(x,y)=\sqrt{xy}/\gcd(x,y)\le B$.
+We prove
+\begin{equation}\label{eq:graph}
+ \alpha^2m\ll B .
+\end{equation}
+If $\alpha$ is bounded below and $B/m$ bounded above, we will also find $\gg m$ vertices of the form $\xi a/b$ for one positive rational $\xi$ and integers $1\le a\le A_1$, $1\le b\le B_1$ with $A_1B_1\ll m$.
+
+Choose a nonempty induced subgraph maximizing its number of oriented edges divided by its vertex count to the power $3/2$. Its size $M$ satisfies $M\ge\alpha^2m$ by comparison with the original graph and the upper bound $M^2$ on oriented edges. Let $(U,V)$ be a uniform oriented edge of the subgraph, with common endpoint distribution $\pi$. For a vertex subset $S$ write $x=|S|/M$, $t=\pi(S)$ and $w=\PP(U,V\in S)$. Maximality gives
+\[
+ w\le x^{3/2},\qquad 1-2t+w\le(1-x)^{3/2}.
+\]
+For $0\le t\le1/2$ this implies, with $\kappa=2^{-1/2}$,
+\begin{equation}\label{eq:sparsecut}
+ w\le\min\{\kappa t,4t^{3/2}\}.
+\end{equation}
+Indeed $w^{2/3}+(1-2t+w)^{2/3}\le1$. At $w=\kappa t$ the left side is concave in $t$ and equals one at both endpoints. Increasing $w$ is impossible. Also $x\le1-(1-2t)^{2/3}\le2t$. For all $S$ we have
+\begin{equation}\label{eq:vertex}
+ t\le4\sqrt{x}.
+\end{equation}
+For $0<x\le1/2$ add a uniform subset of $|S|$ vertices of its complement. The expected internal oriented edge fraction is at least $w+2(t-w)x/(1-x)\ge xt$, and at most $(2x)^{3/2}$. The remaining cases are immediate.
+
+For each prime $p$ let $Z_p=\nu_p(U)$, choose an integer median $k_p$, and write
+\[
+ m_p=\E|Z_p-k_p|,\qquad l_p=m_p\log p,\qquad
+ H_p=-\sum_j\PP(Z_p=j)\log\PP(Z_p=j).
+\]
+Zero summands are understood by continuity. Put $\xi=\prod p^{k_p}$, write $U/\xi=a/b$ in lowest terms and set $R=ab$. Then $L=\E\log R=\sum_p l_p$. For every integer cut above or below the median, the tail on that side has mass $t\le1/2$. Its contribution to $\E|\nu_p(U)-\nu_p(V)|/2$ is $t-w$ in the notation of \eqref{eq:sparsecut}. Summing and using $\sum t=m_p$ gives
+\begin{equation}\label{eq:entropy1}
+ L-\log B\le L-\E\log H_g(U,V)
+    \le \sum_p \min(\kappa,4\sqrt{m_p})\,l_p .
+\end{equation}
+
+For a finite set of primes $\mathcal S$, group vertices by their valuations there. Within a group divide each vertex by the common factor
+$\prod_{p\in\mathcal S}p^{Z_p}\prod_{p\notin\mathcal S}p^{k_p}$.
+Let $R'$ be the product of the reduced numerator and denominator. Among reduced fractions $a'/b'\in[T',2T']$ with $a'b'\le z$ we have $b'\le\sqrt{z/T'}$. Distinct fractions are thus separated by at least $T'/z$, so at most $1+z$ occur. Both intervals give at most $4z$ for $z\ge1$, and none for $z<1$. If $r$ denotes the group mass, at most $4Me^{-y}$ vertices in total have $R'<Mr e^{-y}$, for $y\ge0$. Integrating \eqref{eq:vertex} yields $\E(\log(Mr/R'))_+=O(1)$. Now $\E\log R'=L-\sum_{p\in\mathcal S}l_p$ and $-\E\log r\le\sum_{p\in\mathcal S}H_p$ by subadditivity of entropy. Taking $\mathcal S=\{p:l_p>H_p\}$, and separately the empty set, gives
+\begin{equation}\label{eq:entropy2}
+ L\ge\log M+\sum_p(l_p-H_p)_+-O(1),
+ \qquad \E(\log(M/R))_+=O(1).
+\end{equation}
+
+For clarity the following summation is uniform in the valuation laws. With $b_*=9/10>\kappa$,
+\begin{equation}\label{eq:entropy3}
+ \sum_p\min(\kappa,4\sqrt{m_p})l_p
+ \le b_*\sum_p(l_p-H_p)_++O(1).
+\end{equation}
+Indeed comparing the distribution of $Z_p-k_p$ with the probability proportional to $u^{|j|}$ on $\Z$, by nonnegativity of relative entropy, gives
+\[
+ H_p\le m_p\log(1/u)+\log((1+u)/(1-u)),\qquad 0<u<1.
+\]
+For $m_p\le p^{-3/4}$ the left summand is at most $4p^{-9/8}\log p$. Fix a small $m_0\in(0,1/2)$ with $4\sqrt{m_0}\le b_*/8$. For $p^{-3/4}<m_p\le m_0$ use $u=m_p$, giving $H_p/m_p\le(3/4)\log p+O(1)\le(7/8)\log p$ for large $p$. For $m_p>m_0$ use $u=m_0$, giving $H_p/m_p=O_{m_0}(1)\le(1-\kappa/b_*)\log p$ for large $p$. These last two ranges have no positive excess. For the finitely many smaller primes take $u=p^{-(1-\kappa/b_*)}$ to bound the excess by $b_*\log((1+u)/(1-u))$.
+
+By \eqref{eq:entropy1}--\eqref{eq:entropy3},
+$(1-b_*)(L-\log M)\le\log(B/M)+O(1)$ and $L\ge\log M-O(1)$. This proves \eqref{eq:graph}. When $\alpha$ is bounded below and $B/m=O(1)$ we have $L=\log M+O(1)$, so $\E(\log(R/M))_+=O(1)$. At least half the mass has $R\le C_1 M$ for a fixed $C_1$. By \eqref{eq:vertex} this includes $\gg m$ vertices. Select the more populated interval after division by $\xi$, say $[T',2T']$. Now $a\le\sqrt{2T'C_1 M}$ and $b\le\sqrt{C_1 M/T'}$, as required.
+
+\smallskip
+\noindent\emph{Finding the two intervals.}
+Partition the set in the lemma into $[2^j,2^{j+1})$ of sizes $m_j$. An eligible pair at interval distance $d\ge0$ satisfies
+$H_g\le A_0n\,2^{(1-d)/2}$. Applying \eqref{eq:graph} to each pair of intervals gives at most
+\[
+ O\left((A_0n)^{1/2}2^{-d/4}(m_j+m_{j+d})^{3/2}\right)
+\]
+edges between them, with the internal case $d=0$ interpreted once. Summing over $j$ costs $O(A_0^{1/2}n^2 2^{-d/4})$. Some bounded $d$ contributes $\gg n^2$ edges. Since $\sum_j(m_j+m_{j+d})\le2n$, one interval pair contributes $\gg n(m_j+m_{j+d})$. Its vertex count is $\gg n$ and its density is bounded below. The rational box just proved thus contains $m'\gg n$ distinct points with integer side bounds $A_1 B_1\le C_2 m'$.
+
+\smallskip
+\noindent\emph{Matching in the box.}
+Exchange numerator and denominator if necessary so $A_1\ge B_1$. Then $A_1\to\infty$. Choose fixed $P_0$ with
+$\prod_{p\le P_0}(1-1/p)<1/(10C_2)$, possible since the reciprocal product dominates a harmonic sum. Let $d(a)$ be the part of $a$ supported on these primes. Choose fixed $T_1$ so the sum of $1/j$ over $j>T_1$ supported on those primes is below $1/(10C_2)$, by convergence of the finite Euler product. Fewer than $m'/10$ points have $d(a)>T_1$, by summing $A_1 B_1/j$. Group the rest by $(a/d(a),b)$. The first entry has no small prime factor. Periodic counting modulo $\prod_{p\le P_0}p$ bounds the number of groups by $A_1 B_1/(5 C_2)\le m'/5$ for large $n$. Match inside each group, leaving at most one point in each. The ratios are quotients of two integers at most $T_1$ and at least $m'/4$ disjoint pairs result.
+\end{proof}
+
+\section{A common translation forces a strict majority}\label{sec:major}
+\begin{proof}[Proof of Theorem~\ref{thm:major}]
+Suppose the assertion fails. For each integer $k\to\infty$ take an instance with $n\ge k$, avoidance probability $g\le1/k$ at radius $1/n$, and no representation \eqref{eq:major} for $(1/2+1/k)n$ positions with $s=A=k$. Let $m_j$ be the maximum fraction representable with $s=A=j$. On a subsequence every fixed $m_j$ converges to $\alpha_j$. These limits increase to a number at most $1/2$. Pass to a diagonal subsequence on which $j\to\infty$ slowly and both $m_j,m_{2j}$ approach that number. Take a maximizing list $X_0$ at $j$ and let $Y$ be its complement. The latter is thin. Otherwise a fixed number of further generators with a fixed exponent would increase $m_{2j}-m_j$ by a positive amount on a subsequence.
+
+Use $B_v(t)=\{\dist{vt}\le1/n\}$ and order $Y$ first. With the notation of Corollary~\ref{cor:sat} we have \eqref{eq:sat}. In particular for every fixed $D_0>0$,
+\begin{align}
+ \#\{\{x,w\}\subset X_0:H(x,w)\le D_0n\}&=o(n^2), \label{eq:xx}\\
+ \#\{(x,y)\in X_0\times Y:H(x,y)\le n^3\}&=o(n^2). \label{eq:xy}
+\end{align}
+Otherwise in \eqref{eq:xx} Lemma~\ref{lem:pairs} provides $\gg n$ disjoint pairs of height at most a constant $H_0$. Each pair has intersection measure at least $2/(nH_0)$ by testing $\dist{\gcd(x,w)t}\le1/(nH_0)$. These intersections charge distinct later positions in the loss sum in \eqref{eq:sat}. For \eqref{eq:xy}, each $x$ represents only $o(n)$ positions of $Y$ at this height, uniformly, by thinness.
+
+Set
+\[
+ \tau=10^{-3},\qquad b=10^{-6},\qquad f=10^{-7},\qquad D_0=1000 .
+\]
+Let $X^+$ be the fastest $\lfloor fn\rfloor$ positions in $X_0$ and $A_0=\min X^+$. Independently of $t$ draw $h$ uniformly on $[0,\tau/(n A_0)]$, the same translation for every test. At $x\in X^+$ use the inner edge
+\[
+ B_x^-=\{\{xt\}\in[(1-b)/n,1/n]\}.
+\]
+Conditional on it, $t=(k+u/n)/x$ where $k$ is uniform modulo $x$ and $u$ independently uniform on $[1-b,1]$.
+
+For another speed $w$, write $w/x=a/q$ in lowest terms. A hit at $t+h$ following a miss at $t$ requires, for some integer $l$, that $z=ql-ak$ satisfy
+\begin{equation}\label{eq:entry}
+ q+(1-b)a<nz\le q+a+\tau q w/A_0.
+\end{equation}
+Indeed the signed displacement $nz-au$ at the start is outside $[-q,q]$ and decreases by at most $\tau q w/A_0$. Each fixed $z$ has congruence probability $1/q$, because $q\mid x$. The following probabilities include the choice of $h$ and are conditional on $B_x^-$.
+\begin{itemize}
+\item For $w<A_0$ we have $a<q$ and counting in \eqref{eq:entry} gives at most $1/q+(b+\tau)/n$. It gives zero if $H(x,w)<n/4$.
+\item For $w\ge A_0$ put $d=\tau w/(nA_0)\ge\tau/n$. If $d\ge1$, averaging the hit indicator over an interval of length $d$ gives at most $4/n$. For $d<1$ there are at most $1+ba/n+qd$ choices of $z$, each costing at most $2/(nd)$ after its congruence. Existence of a choice implies $n\le (2+\tau)qw/A_0$, so $qd\ge\tau/(2+\tau)$. Also $ba/(nqd)\le b/\tau$. Multiplying by the congruence probability bounds the total by $10/(\tau n)$.
+\item For $x$ itself the chance of any hit at $t+h$ is at most $b/\tau+4/n$. The current center costs at most $b/(nd_x)$ for $d_x=\tau x/(n A_0)$. The later centers cost at most $2\lfloor d_x+2/n\rfloor/(nd_x)$, which is zero for $d_x<1-2/n$ and at most $4/n$ otherwise for large $n$.
+\end{itemize}
+
+For fixed $h$ test $B_y(t)\cup B_y(t+h)$ at each $y\in Y$, $B_x^-$ at $x\in X^+$ and the empty set elsewhere. Keep the order and write $\lambda_h,\sigma_h,S_h$ for the data of Proposition~\ref{prop:thin}. These tests have at most two arcs of total length at most $4/n$, so $\lambda_h\le4$. The original-time exclusions at $X^+$ cost $o(1)$ in total by \eqref{eq:sat}. Further exclusions need a new hit at one of the pairs in \eqref{eq:xy}. The preceding bounds are uniformly $O_\tau(1/n)$ for new hits. Averaging over $h$ therefore costs at most $o(n^2)(b/n)O_\tau(1/n)=o(1)$. We obtain $\E_h\sigma_h=bf+o(1)$ and hence
+\begin{equation}\label{eq:both}
+ \E_{t,h}\big[S_h\ind_{E(t)}\ind_{E(t+h)}\big]
+   =\E_h[\sigma_h e^{-\lambda_h}]+o(1)\ge bf e^{-4}-o(1),
+\end{equation}
+where $E$ denotes no original $Y$ hit.
+
+Requiring exactly one original $X_0$ hit at $t$ costs $o(1)$ since $S_h\le M_0$ and $M_0\ind_{\{M_0\ge2\}}\le2(M_0-1)_+$. On that restriction $S_h\le1$, so requiring an $X_0$ hit at $t+h$ costs at most $g=o(1)$ by uniformity of $t+h$. Each remaining contribution now has an edge hit at $x\in X^+$ followed by a repeat or a new hit at another $w\in X_0$. Repeats and other fast speeds cost at most $b/\tau+4/n+10f/\tau$ conditionally. Slower positions with $H>D_0 n$ cost at most $1/D_0+b+\tau$ in total, since then $q=H$. The remaining slow pairs contribute $o(1)$ after summing by \eqref{eq:xx} and conditioning on their edge hits. Thus the left side of \eqref{eq:both} is at most
+\[
+ bf\left(b/\tau+10f/\tau+1/D_0+b+\tau\right)+o(1).
+\]
+The parenthesis is below $0.005<e^{-4}$, a contradiction.
+\end{proof}
+
+\section{Descent to a lattice of controlled height}\label{sec:descent}
+For the remainder of the main proof suppose \eqref{eq:weak} and $M(v)\le\beta$. Choose the absolute parameters of Theorem~\ref{thm:major}, increasing $A$ to an integer at least one. We use the Euclidean metric to identify a subspace with its dual. For a lattice $\Lambda$ of full rank in its span write $\det\Lambda$ for covolume and $\Lambda^*$ for the dual in that span. The height of a rational space $U$ is $H(U)=\det(U\cap\Z^m)$ in its ambient $\R^m$.
+
+\subsection{Finishing from small dimension}
+We record two facts about rational spaces. If $b\ne0$ is in $(U\cap\Z^m)^*$ then
+\begin{equation}\label{eq:cutheight}
+ H(U\cap b^\perp)\le |b|_2 H(U).
+\end{equation}
+Indeed the positive generator of $b(U\cap\Z^m)$ is an integer $g\ge1$. Complete a basis of the kernel lattice by one element of value $g$. Its distance to the kernel is $g/|b|_2$.
+
+\begin{lemma}\label{lem:finish}
+If a rational space $W\subset\R^n$ of dimension $d$ contains $v$, then for large $n$
+\[
+ |v_{\rm prim}|_2\le n^{9(d-1)}H(W).
+\]
+\end{lemma}
+\begin{proof}
+For $d\ge2$ there is $y\in W$ with all $\dist{y_i}\ge\gamma$. Here one dimension drop suffices in the rational-subspace argument of Giri and Kravitz \cite[Lemma 3.3]{GK} and Allikvere \cite[Lemma 3.3]{All}, also used in \cite{Peng}. In rational basis coordinates the $n$ coordinate forms are nonzero because $v\in W$, and span the dual. Choose two distinct directions of forms with the smallest positive unoriented angle. Choose signs making their angle at most $\pi/2$. Their sum lies strictly between them and cannot have the direction of any coordinate form, by minimality. Restrict to the kernel of this sum. No coordinate vanishes identically there, and the two chosen coordinates agree up to sign. A rational vector avoiding the finitely many coordinate hyperplanes exists in the kernel. Clear denominators to give an integer vector in $W$ with all coordinates nonzero and at most $n-1$ distinct absolute values. Apply \eqref{eq:weak} to those values and multiply the vector by the resulting time.
+
+Take $m=n^8$ and consider $\prod_i\cos^{2m}(\pi(v_it-y_i))$. At every time the product is at most $\exp(-4m n^{-6})$ since some coordinate has $\dist{v_it-y_i}\ge\gamma-\beta=n^{-3}$ and
+$\cos^2(\pi x)\le\exp(-4\dist{x}^2)$. Its Fourier expansion before translation has nonnegative coefficients, frequencies $z$ with $|z_i|\le m$, and constant coefficient at least $(2m+1)^{-n}$ by the central binomial coefficient. If all such frequencies orthogonal to $v$ vanish on $W$, their phases at $y$ equal one. Integration in $t$ would give at least $(2m+1)^{-n}>\exp(-4m n^{-6})$. Hence some $z$ is orthogonal to $v$ and nonzero on $W$. Apply \eqref{eq:cutheight} to its projection onto $W$, of length at most $\sqrt n m<n^9$, and iterate. The height of the final line equals $|v_{\rm prim}|_2$.
+\end{proof}
+
+\subsection{Separating short representations}
+Write $z=(z_1,\ldots,z_s)$ from \eqref{eq:major}. Starting from $\R^s$, repeatedly replace the current rational space $U$ containing $z$ by the kernel in $U$ of a nonzero $b\in(U\cap\Z^s)^*$ with
+$b(z)=0$ and $|b|_2\le\exp(C_{\rm sep}X)$, if such a $b$ exists. The constant $C_{\rm sep}$ will be chosen last. There are at most $s$ cuts. In the final space, of dimension $s'\ge1$, put
+\[
+ M=(U\cap\Z^s)^*,\qquad \omega(b)=b(z).
+\]
+Then $\omega(M)\subseteq\Z$, $H(U)\le\exp(s C_{\rm sep}X)$, and
+\begin{equation}\label{eq:sep}
+ b\in M,\quad |b|_2\le e^{C_{\rm sep}X},\quad \omega(b)=0
+ \quad\Longrightarrow\quad b=0.
+\end{equation}
+In particular integer coefficient vectors projected to $U$ belong to $M$ and their lengths can only decrease.
+
+Start $J=1$, $B=\exp(2X)$ and set
+\[
+ M_0=J^{-1}M,\qquad L=\ell^{A+100}.
+\]
+For $b\in M\otimes\Q$ let $q(b)$ be the least positive integer with $q(b)b\in M_0$. A position belongs to $\UU$ if it has a representation $b_i$ satisfying
+\[
+ \omega(b_i)=v_i,\qquad |b_i|_2\le n^{10} B,\qquad q_i=q(b_i)\le e^L .
+\]
+Require in addition $|b_i|_2\le B$ for $\cU$, and both $|b_i|_2\le B$ and $q_i=1$ for the core $\cC$. We justify uniqueness below. Initially $\cU$ contains the majority in \eqref{eq:major} by projection and division by $q_i^*$.
+
+At each step put $h=n-|\cC|$. If $h\le n^{2/3}\ell^{-1/3}$ finish as below. Otherwise set
+\begin{equation}\label{eq:parameters}
+ R=(h\log(2h))^{1/3},\quad \Delta=cR,\quad P=h^{1/100},
+ \quad T=RP,\quad Y=\ell^{40},\quad Z=\lfloor\sqrt n\rfloor .
+\end{equation}
+Here $c>0$ will be a sufficiently small fixed constant. For large $n$, uniformly in this range,
+\[
+ n^{1/200}\le P,\qquad Y<P<R<T<Z.
+\]
+Apply any available update and recompute.
+\begin{enumerate}
+\item If a prime $p$ divides more than $\sqrt n$ of the denominators in $\UU$, or more than $\Delta$ of them among $q_i\le n^4$, replace $J$ by $pJ$.
+\item If the boundary $\UU\setminus\cU$ contains more than $\Delta$ positions, replace $B$ by $n^{10}B$.
+\end{enumerate}
+If there is no update and $h$ is still large we will derive a contradiction. The scale $R$ balances two competing costs. A larger $\Delta$ makes the updates cheaper, but testing all pairs at each prime $p\le R$ will cost $O(\pi(R)\Delta^2)$ auxiliary speeds. The choice \eqref{eq:parameters} keeps this cost below a fixed fraction of $h$ for small $c$.
+
+\subsection{Cost and uniqueness}
+For every prefix with unique representations the three sets grow monotonically. A prime step changes each old denominator to $q_i/\gcd(p,q_i)$, by its definition as the order modulo $M_0$. Each position pays for at most one boundary update. We have
+\begin{equation}\label{eq:budget}
+ \log J+\log B\le 2X+
+ O\left(\sqrt n L+\frac{\ell}{c}\sum_{j=1}^n(j\log(2j))^{-1/3}\right)=O_c(X).
+\end{equation}
+To see this, charge a step to just one of its triggering tests. For the first denominator threshold, share $\log p$ among the more than $\sqrt n$ positions concerned. The total denominator decrease available per position since entering $\UU$ is at most $L$ in logarithmic units. For the second threshold it is at most $4\log n$ after reaching $q_i\le n^4$. A length step shares $10\log n$ among the current boundary positions. For the last two charges number positions in reverse order of entry into the core, putting positions still outside first. At the time a position pays its number $j$ satisfies $j\le h$. Its share has divisor at least $c(j\log(2j))^{1/3}$. Splitting the sum at $\sqrt n$ yields the final estimate.
+
+The constants in this accounting are independent of the separating space. Before a first possible failure of uniqueness one more update costs at most $L+10\ell=o(X)$. If two candidates for the same speed exist, multiplying their difference by $J$ and their two denominators gives an element of $M$ of length $\exp(O_c(X))$ annihilated by $\omega$. Equation \eqref{eq:sep} forbids it for $C_{\rm sep}$ sufficiently large, also at the initial step. This proves uniqueness. Since each update has positive logarithmic cost at least $\log2$, the procedure terminates. We will enlarge the required absolute lower bound on $C_{\rm sep}$ to cover a few further comparisons costing $\exp(O_c(X))$.
+
+If $h\le n^{2/3}\ell^{-1/3}$, take the image of $U$ under the forms $b_i$ in the core and adjoin $h$ free coordinates. The resulting space $W$ contains $v$, has dimension at most $s+h$, and satisfies
+\[
+ H(W)\le H(U)\,(J\sqrt n B)^s.
+\]
+In fact multiplying the core map by $J$ sends the integer lattice of $U$ into the integer lattice of its image and has operator norm at most $J\sqrt n B$. For a rank-deficient map, first project the domain lattice along its kernel. The kernel lattice is primitive and its covolume is at least one, by the nonzero integer minors of a basis. Completing its basis and decomposing volumes shows the projected covolume is at most $H(U)$. Passing from the image lattice to all integer points can only decrease covolume. Lemma~\ref{lem:finish} now costs $O((s+h)\ell)=O(X)$ in logarithmic height, proving \eqref{eq:height} in this case.
+
+\section{Auxiliary tests on three labels}\label{sec:tests}
+Assume from now on that the procedure stopped with $h>n^{2/3}\ell^{-1/3}$ and no update available. For $i\in\UU$ define
+\begin{equation}\label{eq:labels}
+ \eps=\frac1{100n^2},\qquad g_i=\eps |b_i|_2/B,\qquad
+ a_i=q_i v_i,\qquad d_i=q_i b_i\in M_0 .
+\end{equation}
+The tests constructed below use only $q_i\le T$. For these positions a relation on at most three $a_i$ with coefficients bounded by $n^4$ is also a relation on the $d_i$. Indeed the corresponding vector, multiplied by $J$, belongs to $M$, has length at most $3n^4 T n^{10}BJ=\exp(O_c(X))$ and is killed by $\omega$. Apply \eqref{eq:sep}. Thus equal labels $a_i$ have the same vector $d_i$, denoted $d_a$.
+
+At any time $x$ write $ax=k_a+\delta_a$ with $k_a$ a nearest integer, making a fixed choice at ties. A direction means the line through
+\[
+ y_a=(a,k_a,d_a).
+\]
+Using different representatives of $x$ modulo one makes the same linear shear in these coordinates and leaves proportionality unchanged.
+
+We use two elementary prime bounds. The number of primes up to $x$ satisfies $\pi(x)\asymp x/\log x$ for $x\ge2$. For the upper estimate every prime in $(m,2m]$ divides $\binom{2m}{m}\le4^m$, and one sums on dyadic intervals. For the lower estimate the exponent of $p$ in that binomial coefficient is at most $\lfloor\log(2m)/\log p\rfloor$ by the factorial formula, while $\binom{2m}{m}\ge4^m/(2m+1)$. We also need
+\begin{equation}\label{eq:euler}
+ \prod_{p\le y}(1-1/p)^{-1}\ll \log(2y).
+\end{equation}
+Indeed $\sum_{p\le y}\log p/p=O(\log(2y))$ by the upper estimate. Changing the exponent $1$ to $1+1/\log(2y)$ changes the logarithm of the product by $O(1)$, by differentiation. The new product is at most $\sum_{m\ge1}m^{-1-1/\log(2y)}\ll\log(2y)$.
+
+\begin{lemma}[Three-label test]\label{lem:trace}
+Let $P<D\le2T$ be a power of two and $W=\ell^{20}$. In a group of $u$ positions with $q_i\le T$, suppose each distinct label occurs at least $M'$ and fewer than $2M'$ times. Let $8\le b_0\le D$ be an integer. One can choose in advance
+\begin{equation}\label{eq:tracecost}
+ O(\ell^7 W^3 u^3/D)
+\end{equation}
+positive integer tests such that the following holds at every time $x$ when the tests all have distance at least $\gamma$. Among labels with $|\delta_a|\le2D/n$, remove the $b_0$ most populated directions, or all directions if fewer, measuring population by distinct labels. Fewer than $\lceil D/(M' W)\rceil$ distinct labels remain, thus fewer than $2D/W$ positions.
+\end{lemma}
+
+\begin{proof}
+Let $m$ be the number of distinct labels and $t_1=\lceil D/(M'W)\rceil$. At a violation, we can select $t=\max(t_1,b_0)$ distinct labels in the specified window with no direction containing more than $t/4$ of them. For $t_1\le b_0$ take one per direction. Otherwise cap every direction at $\lceil t_1/b_0\rceil$. If at least $b_0$ directions reach the cap, their retained total suffices. If fewer do, the directions outside the heaviest $b_0$ still supply enough labels. The cap is at most $2t/b_0$. We may assume $t\le m$, and $t\le D$ for large $n$.
+
+Fix a violation and such a set $I$ of $t$ labels. Put $Q=2D$, $K=\lceil\ell^6 Q/t\rceil$ and
+$\cP=\{p\text{ prime}:K/\ell^2\le p\le K\}$. Its size $p_0$ is $\gg K/\ell$ by the prime bounds, since $\ell^6\le K\le n^2$. Sample $b,a,a'$ independently and uniformly among all $m$ labels, $p,p'$ independently from $\cP$, and $w,w'$ independently from $1,\ldots,K$. All draws are independent. The test is the absolute value of
+\[
+ p a-p'a'+(w-w')b,
+\]
+with zero discarded. We show that with probability $\gg(t/m)^3/(KQ)$ it uses labels in $I$, is nonzero and has distance at most $1/(4n)$ at $x$.
+
+For $b\in I$ consider
+\[
+ G_b=\{(a,p)\in I\times\cP:y_a\wedge y_b\ne0,\ \nu_p(a)\ge\nu_p(b)\}.
+\]
+For each $p$ at least $3t^2/4$ ordered pairs have different directions, and at least half of those satisfy the valuation condition by swapping the pair. Hence at least $t/8$ choices of $b$ have $|G_b|\ge t p_0/4$. Fix one of them.
+
+Define a symmetric matrix $A$ on $I$ by counting at entry $(a,a')$ the pairs $(p,p')$ with $(a,p),(a',p')\in G_b$ and
+\begin{equation}\label{eq:marked}
+ p y_a-p'y_{a'}=z y_b\quad\text{for some }z\in\Z,\quad |z|\le K .
+\end{equation}
+For fixed $a,p,p'$ any two endpoints $a'_1,a'_2$ satisfy $b\mid p'(a'_1-a'_2)$. Both endpoints have $p'$-valuation at least $\nu_{p'}(b)$, so in fact $b\mid(a'_1-a'_2)$. They lie in an interval of length $2Kb/p'$. Thus there are at most $1+2\ell^2$ choices, without requiring $p'$ invertible modulo $b$.
+
+On each edge the two nonzero exterior products with $y_b$ scale by $p/p'$. Around any closed walk the products of the two prime lists coincide. For even $s_1=2\lceil\ell\rceil$ this gives
+\[
+ \|A\|_{\rm op}^{s_1}\le\operatorname{tr}A^{s_1}
+ \le t p_0^{s_1} s_1!\,(1+2\ell^2)^{s_1}.
+\]
+Choose the start, the first list, a permutation for the second and the possible endpoints. Consequently $\|A\|_{\rm op}\ll\ell^3 p_0$. Condition on both pairs $(a,p),(a',p')$ falling in $G_b$. They are independent uniform there, and \eqref{eq:marked} has probability at most $t\|A\|_{\rm op}/|G_b|^2\ll \ell^4/(Kt)$.
+
+Under this conditioning the two samples $p\delta_a+w\delta_b$ and $p'\delta_{a'}+w'\delta_b$ are independent and identically distributed on $[-2KQ/n,2KQ/n]$. Partition into $O(KQ)$ intervals of length at most $1/(4n)$. The probability of sharing an interval is $\gg1/(KQ)$ by Cauchy--Schwarz. If this occurs with zero test speed, the corresponding combination of nearest integers has absolute value below one and hence vanishes. The vector combination vanishes by \eqref{eq:sep} and the coefficient bound following \eqref{eq:labels}. Thus \eqref{eq:marked} holds, and only one difference $w-w'$ is possible. Independence of $w,w'$ from the marked pairs gives an upper bound for the joint event of
+\[
+ O(\ell^4/(K^2t))=O(\ell^{-2})/(KQ).
+\]
+This deduction requires no independence conditional on sharing an interval. Restoring the probabilities of a good $b$ and two pairs in $G_b$ proves the claimed success probability.
+
+Finally record the selected labels and the cells of their signed phases $\delta_a$ at mesh at most $1/(100nK)$ on $[-1/2,1/2]$. There are at most $n^{O(t)}$ possible records. For each record that occurs at a violation, choose one actual representative. A test successful there using the selected labels stays nonzero and has distance less than $1/(2n)<\gamma$ throughout the record, since its phase changes modulo one by at most $3/(100n)$. No knowledge of the directions is needed in the sampling law. By the union bound, some list of
+\[
+ O\big(t\ell(m/t)^3KQ\big)\ll\ell^7 m^3D^2/t^3
+       \ll \ell^7W^3u^3/D
+\]
+tests works, by $m\le u/M'$ and $t\ge D/(M'W)$. The count of remaining positions is at most $2M'(t_1-1)<2D/W$.
+\end{proof}
+
+\section{Choosing the auxiliary list}\label{sec:groups}
+We now specify the tests simultaneously. Call a position of $\UU$ short if $g_i\le1/100$ and long otherwise. Long positions are all on the boundary and there are at most $\Delta$ of them. The labels and vectors below are those in \eqref{eq:labels}. Only positions of $\UU\setminus\cC$ are grouped. Selection by phase is performed \emph{after} the common test time $t_0$ is found. For clarity we give both the choice of tests and the consequences of passing them.
+
+\subsection{Small denominators and scales}
+Group I consists of short positions with $q_i\le P$ and long ones with $q_i(1+g_i)\le P$. There are at most $(P+1)\Delta$ of them. Those with $q_i=1$ outside the core are on the boundary. Every other one has some prime divisor at most $P$ and each such prime divides at most $\Delta$ of these denominators. Include all labels and for every pair of labels include the nonzero absolute values
+\[
+ |u a+w a'|,\qquad |u|,|w|\le\lceil16P\rceil,\qquad u,w\in\Z .
+\]
+The cost is $O(P^4\Delta^2)=o(h)$, by \eqref{eq:parameters}.
+
+Select labels with $|\delta_a|\le2P/n$ at time $t_0$. They all have one direction. Indeed let $m=\lceil16P\rceil$. The $(m+1)^2$ sums $u\delta_a+w\delta_{a'}$ for $0\le u,w\le m$ lie in an interval of length at most $4mP/n$. Two different index pairs have difference in value at most $4mP/(n((m+1)^2-1))\le1/(4n)$. The test bound forces the corresponding speed combination to vanish. Its nearest-integer combination and vector combination vanish too, as in Lemma~\ref{lem:trace}. Both coefficients are nonzero, so the directions agree.
+
+\subsection{Prime denominators}
+Group II consists of short positions with $q_i=p$ prime, $P<p\le R$. For each $p$ separately include the labels, their doubles and all nonzero $|u a\pm w a'|$ for $u,w\in\{1,2\}$. Each prime has at most $\Delta$ positions. The total cost is
+\begin{equation}\label{eq:primecost}
+ O(\pi(R)\Delta^2)=O(c^2 h)
+\end{equation}
+since $R^3=h\log(2h)$ and $\log R\asymp\log(2h)$.
+
+Select labels with $|\delta_a|\le1.01p/n$. For this fixed prime the labels are distinct. Choose one representative per selected direction and mark $r_a=n|\delta_a|$, as well as $2r_a$ when $r_a\le1.01p/2$. All marks in $[0,1.01p]$ are separated by at least $n\gamma>0.99$ for large $n$. Otherwise signs turn the difference into a failed test. A zero combination of speeds at such a difference gives matching nearest-integer and vector combinations, forcing the same direction. Comparing two marks of the same representative uses the single-label test. With $m$ representatives and $b$ double marks, the full interval and its upper half respectively give
+\[
+ m+b\le1+1.01p/0.99,\qquad m-b\le1+1.01p/1.98 .
+\]
+Hence $m\le0.8p$ for all $p>P$ once $n$ is large.
+
+\subsection{The remaining scales up to \texorpdfstring{$T$}{T}}
+Group III consists of long positions with $P<q_i(1+g_i)\le T$ and short positions with composite $P<q_i\le T$ having a prime factor at most $Y$. Their combined number is at most $(1+Y)\Delta$. Split the long and short lists separately into dyadic intervals $(D/2,D]$, using the scale $q_i(1+g_i)$ for long positions and $q_i$ for short ones. Within each interval group labels according to dyadic multiplicity $[M',2M')$ and apply Lemma~\ref{lem:trace} with $b_0=8$. There are $O(\ell^2)$ groups overall. The cost is
+\[
+ \ll\ell^{O(1)}\Delta^3/P=o(h).
+\]
+Here and below $P\ge n^{1/200}$ absorbs fixed powers of $\ell$. Select labels with $|\delta_a|\le 2D/n$ and mark the at most eight heaviest selected directions in each group, ordered by the number of distinct selected labels.
+
+Group IV consists of short positions with composite $P<q_i\le T$ whose prime factors all exceed $Y$. Enter a position separately for each $p\mid q_i$. For each fixed prime split by dyadic interval $(D/2,D]$ of $q_i$, then by multiplicity, and apply Lemma~\ref{lem:trace} with $b_0=\lfloor p/W\rfloor$. This is between $8$ and $D$ for large $n$. Use the same selection threshold $2D/n$ and mark at most $b_0$ heaviest selected directions per group.
+
+Let $u_{p,D}$ count positions at $p,D$ before splitting by multiplicity. Each $u_{p,D}\le\Delta$. Every composite in the interval has a prime factor at most $\sqrt D$, so there are at most $\sqrt D\,\Delta$ distinct positions in the interval. Counting all their prime factors gives $\sum_p u_{p,D}\ll\ell\sqrt D\,\Delta$. Since splitting only decreases the sum of cubes, the total cost in Group IV is at most
+\[
+ O\left(\ell^{O(1)}\sum_{D>P}\frac{\Delta^3}{\sqrt D}\right)=o(h)
+\]
+over dyadic $D$. For each prime the total number of groups is $O(\ell^2)$.
+
+\subsection{The common time}
+The untested positions in $\UU\setminus\cC$ are short with prime denominator $>R$ or composite denominator $>T$, or long with $q_i(1+g_i)>T$. In particular all short positions of denominator one outside the core belong to Group I.
+
+Take $c$ small enough that \eqref{eq:primecost} is less than $h/4$. We impose further smallness conditions below, independent of $n$. With the $n-h$ original core speeds, the preceding tests use at most $n-1$ distinct positive integers for large $n$. Discard zeros and repetitions and invoke \eqref{eq:weak}, padding if necessary. This gives one $t_0$ with distance at least $\gamma$ on the whole list, as required by all the selections above.
+
+\section{Character extensions and forbidden first digits}\label{sec:digits}
+We describe an extension law for characters with values in $\T$. Start from $\theta_0=t_0\omega\bmod1$ on $M_0$. On any lattice $Q^{-1}M_0$ all extensions have the form
+\[
+ \theta(b)=t_0\omega(b)+\frac{u\cdot a}{Q}\pmod1
+ \quad\text{if}\quad b=\sum_j(a_j/Q)e_j ,
+\]
+where $e_j$ is a fixed lattice basis of $M_0$ and $u\in(\Z/Q\Z)^{s'}$. The integer vector $u$ is read compatibly modulo divisors of $Q$. Uniform extensions use independent uniform vectors at distinct prime powers. We restrict only the first digit $u\bmod p$ at certain primes. Higher digits remain uniform, and the laws at distinct primes remain independent. We may enlarge $Q$ as needed by uniform extension.
+
+We shall relate the actual phases of represented positions to
+\begin{equation}\label{eq:near}
+ \theta(b_i)+(\xi+\zeta)(b_i),\qquad
+ |\xi|_2\le\frac{\eps}{4nB},\qquad |\zeta|_2\le\frac{\eps}{8nB}.
+\end{equation}
+Here $\xi$ is chosen below and $\zeta$ will be controlled by a kernel. For a core position the displacement has size at most $3\eps/(8n)<n^{-3}$, so it remains strictly safe. For short positions it is at most $3/(800n)$. Except for the special treatment of denominator one in Group I, we rule out the enlarged event
+\[
+ \dist{\theta(b_i)}\le\beta+1/(100n)
+ \qquad\text{for short positions}.
+\]
+For long positions we rule out the actual event that the distance in \eqref{eq:near} is at most $\beta$. Either kind of event for a tested position requires selection in its group. For short positions multiply the enlarged bound by $q_i$ to obtain at most $1.01q_i/n$. For long ones the necessary bound for $|\delta_{a_i}|$ is $q_i(\beta+3g_i/(8n))$. Both lie within the specified thresholds.
+
+\subsection{One equation per direction}
+For positions of one selected direction write
+$d_i=l_i f$ with $f$ primitive in $M_0$, $\omega(f)>0$ and $l_i$ a positive integer. The common direction gives common values of $k_{a_i}/l_i$ and $\delta_{a_i}/l_i$. Also $\gcd(l_i,q_i)=1$ by minimality of $q_i$. If $f_{\rm coord}$ denotes the integer coordinates of $f$ in the chosen basis, a hit requires
+\begin{equation}\label{eq:digit}
+ k_{a_i}+l_i u\cdot f_{\rm coord}\equiv0\pmod{q_i}.
+\end{equation}
+Indeed after multiplying by $q_i$, the selected remainder, possible displacement and bad radius together cost $O(T/n)<1$. The remaining integer must equal a multiple of $q_i$. For each $p\mid q_i$ the resulting equation modulo $p$ defines one affine hyperplane, since $f_{\rm coord}$ is primitive. Its right side after division by $l_i$ is the same for all members of the direction reading that prime.
+
+If Group I has a selected direction, choose $\xi$ of length $\eps/(4nB)$ along $f$ with $\xi(f)$ of the same sign as $\delta_{a_i}$. These remainders are nonzero by the single-label tests and have a common sign. With no selected direction take $\xi=0$.
+
+\smallskip
+\noindent\emph{Denominator one in Group I.}
+The short condition permits $|b_i|_2$ as large as $n^2B$, so it includes positions outside the core even when $q_i=1$. For every selected position in this group with $q_i=1$, long or short, check the actual phase directly. Its initial absolute remainder is at least $\gamma$. The displacement has the same sign because $|\zeta|_2\le|\xi|_2/2$. The final absolute remainder is at most $(2+3/8)P/n<1/2$, since $g_i\le P$. If unselected, the initial distance exceeds $2P/n$ and the displacement is at most $3P/(8n)$, at most $3/(800n)$ in the short case. Thus all these positions are safe on \eqref{eq:near}, without imposing the enlarged event on them.
+
+\smallskip
+For the other selected positions impose the following exclusions.
+\begin{enumerate}
+\item In Group I forbid \eqref{eq:digit} modulo every prime divisor. In Group II forbid it at the corresponding prime for every selected direction.
+\item For Group III forbid it on the marked directions at each prime factor $p>Y$ of the corresponding denominators.
+\item For Group IV forbid it on each marked direction at the particular prime indexing that group. A position eliminated in any one of its groups is safe.
+\end{enumerate}
+For $p\le Y$ this removes at most one hyperplane. For $Y<p\le P$ and for $p>R$ it removes a proportion $O(\ell^2/W+\ell^2/p)=O(\ell^{-18})$ at most. Indeed Group III has $O(\ell^2)$ marked directions globally and Group IV has $O(\ell^2 p/W)$ at any fixed prime. Group I contributes at most one direction. For $P<p\le R$ there is a further cost of at most $0.8$. The remaining proportion is therefore at least $1/10$ everywhere for large $n$. The \emph{reference law} is the independent prime law above with each first digit uniform on its allowed set. Only primes at most $T$ have been restricted.
+
+\subsection{Compression at a fixed denominator}
+In a marked Group III direction there may remain positions whose denominators have only prime factors $\le Y$, including denominator one. Within that group and direction, separately for each \emph{same} denominator $q$ and short or long type, keep just the position of smallest $l_i$. A hit at any member implies a hit at the representative. In fact the congruences \eqref{eq:digit} are equivalent because $k_{a_i}/l_i$ is fixed and $l_i$ is invertible modulo $q$. Once they hold, the small signed remainder is $\delta_{a_i}/q$ in the enlarged short test, and
+$(\delta_{a_i}+l_i(\xi+\zeta)(f))/q$ for a long position. These are proportional to $l_i$ and remain in $(-1/2,1/2)$ by the scale bounds. The long comparison is used only on \eqref{eq:near}.
+
+Assign weight $1/q_i$ to a short position and $1/(q_i g_i)$ to a long one. In the dyadic interval $(D/2,D]$ these weights are respectively at most $2/D$ and $202/D$, since $g_i>1/100$ for long positions. With $\sigma=1-1/80$ the number of possible denominators for a compressed direction is at most
+\[
+ D^\sigma\prod_{p\le Y}(1-p^{-\sigma})^{-1}
+ \le D^\sigma\exp(O(Y^{1-\sigma}))\le D^{1-1/160}.
+\]
+The first bound sums $(D/q)^\sigma$ over such denominators. The last one uses $Y^{1-\sigma}=\sqrt\ell$ and $\log D\ge\log P\ge(\log n)/200$. Hence all representatives cost $O(\ell^2P^{-1/160})$.
+
+Each unmarked remainder in Groups III and IV contains fewer than $2D/W$ positions per group by Lemma~\ref{lem:trace}. Their total weight per group is $O(1/W)$. Denote by $\cA,\cD$ the remaining short and long positions, respectively, including the corresponding untested ones. Then
+\begin{align}
+ \sum_{i\in\cD}\left(\frac1n+\frac1{q_i g_i}\right)
+ &\ll \Delta/n+\Delta/T+\ell^2/W+\ell^2P^{-1/160}=O(\ell^{-18}),
+ \label{eq:longcost}\\
+ \sup_p\sum_{\substack{i\in\cA,\ p\mid q_i\\ q_i\le T,\ q_i\ {\rm composite}}}
+ \frac1{q_i}
+ &\ll \ell^2/W+\ell^2P^{-1/160}=O(\ell^{-18}).\label{eq:compositecost}
+\end{align}
+For \eqref{eq:longcost}, untested long positions have $q_i(1+g_i)>T$ and number at most $\Delta$. In \eqref{eq:compositecost} use the global bound for Group III and, in Group IV, only the groups indexed by the given prime. A surviving position is unmarked in every group in which it occurs. All prime denominators in $\cA$ exceed $R$, and no member of $\cA$ has denominator one.
+
+\section{Conditional avoidance in the reference law}\label{sec:conditional}
+Use subscripts $0$ for reference probabilities and expectations. To specify the lattices, put
+\[
+ Q_0=\lcm(1,\ldots,Z)\prod_{i\in\UU\setminus\cU}q_i,\qquad
+ M_1=Q_0^{-1}M_0,\qquad M_{\rm all}=Q^{-1}M_1,
+\]
+where $Q$ is the least common multiple of the denominators of the $b_i$, $i\in\cA$, relative to $M_1$. Empty products and empty least common multiples are one. Then
+\begin{equation}\label{eq:Qzero}
+ \log Q_0\le Z\log Z+\Delta L=o(X).
+\end{equation}
+The character on $M_1$ determines every first-digit restriction and all long-position readings. The reference law on $M_{\rm all}$ is uniform over extensions conditional on the restriction to $M_1$.
+
+For a denominator $q_i\le n^4$ select all prime divisors $V_i$ and put $P_i=q_i$. For $q_i>n^4$ select complete prime power factors in any order until their product $P_i$ first exceeds $2n^3$. Let $V_i$ be their prime bases. In either case there are at most $10\ell$ selected bases, at most $1000$ of them greater than $P$, since $P\ge n^{1/200}$. In the second case it is the product before the last selection that bounds the count, so the last power may be arbitrarily large.
+
+Conditional on digits outside $V_i$, replacing the selected digits by uniform ones costs, for any nonnegative function, a density factor at most
+\begin{equation}\label{eq:density}
+ \prod_{p\le Y}(1-1/p)^{-1}
+       (1-O(\ell^{-18}))^{-10\ell}10^{1000}\ll\ell
+\end{equation}
+by \eqref{eq:euler} and Section~\ref{sec:digits}. For $q_i=p>R$ prime the cost is at most two. Under uniform replacement the increment of $\theta(b_i)$ is uniform on a translate of the group of $P_i$ equidistant points. Indeed $q_i$ is the order of $b_i$ modulo $M_0$, so each prime power in that order gives a primitive linear form at that prime. The Chinese remainder theorem gives the product order.
+
+For $i\in\cA$ let $B_i$ denote the enlarged closed hit on $\theta(b_i)$ from Section~\ref{sec:digits}. Its length is at most $3/n$. For a sufficiently large fixed $C_2$, conditional on the digits outside $V_i$ its probability is at most $x_i/2$, where
+\begin{equation}\label{eq:xi}
+ x_i=\begin{cases}
+ 4(3/n+1/p),&q_i=p>R\text{ prime},\\
+ C_2\ell(3/n+1/P_i),&\text{otherwise}.
+ \end{cases}
+\end{equation}
+This uses the interval length plus one mesh step to include both endpoints. For any prime $p$,
+\begin{align}
+ \sum_{i\in\cA:\ p\mid q_i}x_i
+ &\ll \ell(\Delta/n+\Delta/T+\ell^{-18}+n^{-1/2})
+                 +\ind_{\{p>R\}}\Delta/R  \notag\\
+ &= O(\ell^{-17})+\ind_{\{p>R\}}O(c).\label{eq:load}
+\end{align}
+In fact at most $\sqrt n$ positions with $q_i>n^4$ use $p$, and at most $\Delta$ positions with $q_i\le n^4$ do. For composite denominators in $(T,n^4]$ use $1/q_i<1/T$, and for the remaining composites use \eqref{eq:compositecost}. For a prime denominator $p>R$ the first row of \eqref{eq:xi} avoids any extra factor $\ell$ on $\Delta/R$. The constants in \eqref{eq:load} may be taken independent of $0<c\le1$.
+
+For $I\subseteq\cA$ let $E_I$ be the indicator of avoidance of its events, $p_I=\E_0 E_I$ and $p_*=p_{\cA}$. Set $\eta=\rho/20$. For any fixed $C_3\ge1000$ we may take $c$ small enough and then $n$ large enough to ensure all of the following.
+\begin{enumerate}
+\item Every $p_I>0$, and $\PP_0(B_i\mid E_I=1)\le x_i$ for $i\notin I$.
+\item When $I$ is obtained from $\cA$ by deleting all positions whose denominators involve at least one of at most $C_3\ell$ specified primes, at most $C_3$ of them greater than $P$, we have
+\begin{equation}\label{eq:delete}
+ p_I\le(1+\eta)p_* .
+\end{equation}
+\item For arbitrary $I$ and $I_0=\{i\in I:q_i\le Z\}$,
+\begin{equation}\label{eq:small}
+ p_I\ge p_{I_0}\exp(-O(\sqrt n\,\ell)).
+\end{equation}
+\end{enumerate}
+For the first assertion, \eqref{eq:load} bounds the $x$-sum over all positions whose denominators meet $V_i$ by less than $1/4$. Induct on $|I|$. Positivity follows by adding a single event to a shorter conditioning list, since $x_i<1$. To bound the conditional probability, remove from its numerator the avoidance requirements in $I$ meeting $V_i$. The remaining indicator uses only outside digits. Thus the numerator is bounded by $x_i/2$ times the probability of this reduced avoidance. In the denominator restore the removed requirements one by one. Each step uses a shorter conditioning list and the retained fraction is at least $1-\sum x_j>1/2$ overall. If none were removed the conditional estimate was immediate. This proves the first assertion.
+
+For \eqref{eq:delete}, the sum of $x_i$ over all deleted positions is $O_{C_3}(\ell^{-16}+c)$ and can be made less than $\eta/(1+\eta)$. Restore the deleted positions using the first assertion. Finally each $x_i$ for $q_i>Z$ is $O(\ell/\sqrt n)$ and there are at most $n$ such positions, giving \eqref{eq:small}. We choose $C_3$ in Section~\ref{sec:finish} independently of $c$.
+
+\section{Transferring avoidance to the orbit}\label{sec:transfer}
+The reference probability $p_*$ may be very small. We construct a probability law on actual times and prove a transfer estimate relative to $p_*$. The period may be extremely large. Only a controlled family of smaller lattices is used in the separation estimates.
+
+\subsection{The positive kernel}
+Use orthonormal coordinates on $U$, and write
+\[
+ \Phi(x)=c_{s'}\prod_{j=1}^{s'}\sinc^4(x_j),\quad
+ \sinc(u)=\frac{\sin(\pi u)}{\pi u},\quad
+ T_0=C_*nB/\eps,\qquad \Phi_{T_0}(x)=T_0^{s'}\Phi(T_0x).
+\]
+The value at zero is by continuity and $c_{s'}$ gives integral one. The Fourier transform of $\Phi$, with kernel $e(-\ip{u}{x})$, is supported in $[-2,2]^{s'}$ since $\sinc$ is the inverse transform of the indicator of $[-1/2,1/2]$. Take $C_*$ large and fixed.
+
+Start with the reference law on characters $\theta$ of $M_{\rm all}$, independent uniform $t\in[0,JQ_0Q]$, and counting measure on $z'\in M_{\rm all}^*$. Lift $\theta$ to any real linear functional on the ambient space, possible by choosing values on a basis. Weight the product measure by
+\begin{equation}\label{eq:kernel}
+ \det(M_{\rm all}^*)\,\Phi_{T_0}(\zeta),\qquad
+ \zeta=t\omega-\theta-\xi+z' .
+\end{equation}
+Changing the lift merely reindexes $z'$. Denote this law by $\PP$ and its expectation by $\E$. We verify normalization next. For each $b\in M_{\rm all}$ we have the exact identity
+\[
+ t\omega(b)=\theta(b)+(\xi+\zeta)(b)\bmod1 .
+\]
+
+For a lattice $\mathcal L$ in this space the periodicized kernel has expansion
+\begin{equation}\label{eq:periodic}
+ \det(\mathcal L^*)\sum_{\lambda\in\mathcal L^*}\Phi_{T_0}(x+\lambda)
+   =\sum_{b\in\mathcal L}\widehat\Phi(b/T_0)e(b(x)).
+\end{equation}
+The left side converges locally uniformly by product decay and the bounded count of lattice points per unit cube for each fixed lattice. Integration on a fundamental domain gives the coefficients and the right side is finite. Use this identity at $\mathcal L=M_{\rm all}$. For $d\mid Q$ denote $M(d)=d^{-1}M_1$. Averaging over the extensions of a character of $M(d)$ kills precisely the terms with $b\notin M(d)$ by character orthogonality. This averaging is uniform since the restrictions on first digits are already on $M_1$.
+
+Call a divisor $d$ admissible when
+\begin{equation}\label{eq:admissible}
+ \log d\le2n^{11/20}L+Z\log Z=o(X).
+\end{equation}
+For the remaining terms with $b\in M(d)$ the support requires $|b|_2\le2\sqrt{s'} T_0$. If $\omega(b)=0$, then $JQ_0d b\in M$ has length bounded by $\exp(O_c(X))$ by \eqref{eq:budget}, \eqref{eq:Qzero} and \eqref{eq:admissible}. Thus $b=0$ by \eqref{eq:sep}. Integrating in $t$ kills every other term, because all scalar frequencies have denominators dividing $JQ_0Q$. Consequently \eqref{eq:kernel} is normalized and the character on every admissible $M(d)$ has exactly its reference marginal.
+
+\subsection{Retaining events with small residual order}
+For a set $I\subseteq\cA$ and $I_0$ as in \eqref{eq:small}, we construct functions
+\begin{equation}\label{eq:sandwich}
+ H_I^-\le E_I\le H_I^+,\qquad
+ \E H_I^\pm=\E_0 H_I^\pm,\qquad
+ \E_0(H_I^+-H_I^-)=o(p_I).
+\end{equation}
+Each is a signed sum of terms measurable on admissible lattices. As a whole each depends only on the events of $I$. In particular $H_I^+$ is nonnegative.
+
+Keep the factor $E_{I_0}$ and order $I\setminus I_0$ arbitrarily. Write $q'_i=q_i/\gcd(q_i,Q_0)$ for the order of $b_i$ modulo $M_1$. At a node let $\mathcal J$ be the sequence of already chosen indices, $D=\lcm(q'_i:i\in\mathcal J)$, and $R'$ the still available set, initially $I\setminus I_0$. Put
+\[
+ G=\{i\in R':q'_i/\gcd(q'_i,D)< Z\},\qquad R''=R'\setminus G .
+\]
+Use the exact first-hit expansion
+\[
+ E_{R'}=E_G\left(1-\sum_{i\in R''}\ind_{B_i}
+                    E_{\{j\in R'':\,j<i\}}\right).
+\]
+On the summand indexed by $i$, append it to $\mathcal J$ and continue on the displayed smaller set. At depth $k=\lceil n^{11/20}\rceil$ replace the unexpanded avoidance indicator by zero or one. The remainder terms all have the same sign, so the two choices in the proper order yield the bounds in \eqref{eq:sandwich}.
+
+At a node, its chosen factors and all the retained $G$ factors of its ancestors and itself are measurable on $M(d)$ with
+\[
+ d=\gcd\big(Q,\lcm(1,\ldots,Z)D\big).
+\]
+Indeed each residual order below $Z$ divides $\lcm(1,\ldots,Z)$ and every earlier $D$ divides the current one. Thus $\log d\le Z\log Z+kL$ and \eqref{eq:admissible} holds. This proves the equality of expectations.
+
+For the truncation error drop all retained $G$ factors when upper bounding each nonnegative absolute remainder weight, keeping $E_{I_0}$. In the reference law condition successively on the character of $M(D)$ for the already chosen denominators. The next reading is uniform on a translate of a group of order $q'_i/\gcd(q'_i,D)\ge Z$. This follows from its order in the quotient lattice, or by extension of characters in a lattice basis. Its hit probability is at most $3/n+1/Z\le5/\sqrt n$. Chosen indices decrease strictly, so at depth $k$ there are at most $\binom nk$ paths. The error in \eqref{eq:sandwich} is at most
+\[
+ p_{I_0}\frac{(5\sqrt n)^k}{k!}
+ \le p_I\exp\big(O(\sqrt n\,\ell)-\Omega(n^{11/20}\log n)\big)=o(p_I),
+\]
+by \eqref{eq:small} and $k!\ge(k/e)^k$. All estimates are uniform in $I$. We have in particular
+\begin{equation}\label{eq:actual}
+ \E E_{\cA}\ge(1-o(1))p_*,\qquad
+ \E_0 H_I^+\le(1+o(1))p_I .
+\end{equation}
+
+\subsection{The displacement tail}
+For $|x|_2>C_*/8$ at least one coordinate has magnitude $>C_*/(8\sqrt{s'})$. Hence
+\[
+ \Phi(x)\ind_{\{|x|_2>C_*/8\}}\ll_s C_*^{-2}\Psi(x),\qquad
+ \Psi(x)=\prod_j\sinc^2(x_j).
+\]
+The latter has integral one and Fourier support in $[-1,1]^{s'}$. Its periodicization obeys the same argument as \eqref{eq:periodic}, including the admissible marginals. Multiply the pointwise inequality by the nonnegative function $H_{\cA}^+$ and transfer each term of that function with the new kernel. By \eqref{eq:actual} we may choose $C_*$ depending only on $s,\rho$ so that
+\begin{equation}\label{eq:tail}
+ \PP(E_{\cA}=1,\ |\zeta|_2>\eps/(8nB))\le(\rho/4)p_* .
+\end{equation}
+
+\subsection{A simultaneous identity for an added speed}
+For each positive integer $v_i$ to be tested below take a nonnegative trigonometric polynomial $f_i$ majorizing the indicator of the closed arc $\dist{x}\le\beta$, of degree at most $2n^3$ and with
+\begin{equation}\label{eq:majorant}
+ \alpha_i=\widehat f_i(0)=2\beta+O(n^{-3}),\qquad
+ |\widehat f_i(l)|\le\alpha_i.
+\end{equation}
+Here is a construction. With $m=n^3$, the normalized square $K_m=F_m^2/\int F_m^2$ satisfies $K_m(x)\ll m/(1+m\dist{x})^4$, since $\int F_m^2\gg m$ by its Fourier coefficients. Convolution of the indicator with $K_m$ incurs pointwise error bounded by a constant times $\sum_a(1+m\dist{x-a})^{-3}$ over the two endpoints $a$, by integration of the tails. The polynomial
+$m^{-1}(F_m(x)+F_m(x-1/(2m)))$ dominates a positive constant times $(1+m\dist{x})^{-2}$ since the squared sine numerators sum to one. Add a sufficiently large multiple of its translate at each endpoint to the convolution. This also covers the endpoints and costs $O(1/m)$ in mean. Nonnegativity gives the coefficient estimate.
+
+Fix $i$ in $\cD$ or in the far set $F=[n]\setminus\UU$. In a term measurable on $M(d)$, multiplying \eqref{eq:periodic} by $f_i(v_it)$ and integrating in $t$ can retain a nonconstant term only if, for some $l$,
+\begin{equation}\label{eq:couple}
+ 0<|l|\le2n^3,\qquad lb\in M(d),\qquad
+ |lb|_2\le2\sqrt{s'}T_0,\qquad \omega(b)=v_i .
+\end{equation}
+The kernel frequency in this display is $-lb$. Such a candidate satisfies
+$|b|_2\le n^{10}B$ and $q(b)\le2n^3 Q_0d$. Any two candidates, even from different admissible nodes, coincide. Multiply their difference by $J$ and their individual denominators to apply \eqref{eq:sep}, using \eqref{eq:admissible}. This again costs $\exp(O_c(X))$. The same comparison with the known $b_i$ for $i\in\cD$ forces $b=b_i$ there. For $i\in F$ existence forces $q(b)>e^L$ by the definition of $\UU$.
+
+If any candidate occurs among the nodes used, extend the reference character uniformly to a lattice containing both $M_{\rm all}$ and $b$, and define
+\[
+ G_i(\theta)=\int_U\Phi_{T_0}(x)f_i\big(\theta(b)+(\xi+x)(b)\big)\,dx .
+\]
+With no candidate set $G_i=\alpha_i$. For the nodes of any given $H_I^+$, or their union over all $I$, we have
+\begin{equation}\label{eq:identity}
+ \E[H_I^+ f_i(v_it)]=\E_0[H_I^+G_i].
+\end{equation}
+Indeed conditional on the restriction to a node $M(d)$ the reference extension kills exactly the frequencies for which $lb\notin M(d)$. The others have coefficient
+$\widehat f_i(l)\widehat\Phi(-lb/T_0)$ and phase $e(\theta(lb)+\xi(lb))$, precisely the terms from the actual kernel after integration in $t$. For $l=0$ only the zero kernel frequency survives by separation. This proves the identity term by term using the common node marginals. The extra reference extension may be chosen separately for each $i$.
+
+Both $G_i$ and the recombined $H_I^+$ are nonnegative. We use density comparisons only after this recombination. The large integer $Q$ fixes a period and is never used to clear a difference in \eqref{eq:sep}.
+
+\section{Excluding the long and far positions}\label{sec:finish}
+For each added position we choose a set $V$ of prime bases as in \eqref{eq:delete}. Delete from $\cA$ all positions whose denominators are divisible by any prime in $V$, leaving $I$. Then $H_I^+$ depends on no digits at $V$, because its construction uses only the actual event indicators of $I$, even when the lattices on which individual terms are measurable include other digits. Write $\E_{0,V}$ for averaging over the digits at $V$ with the others fixed. Nonnegativity, \eqref{eq:identity}, \eqref{eq:delete} and \eqref{eq:actual} imply
+\begin{align}
+ \PP(E_{\cA}=1,\ \dist{v_it}\le\beta)
+ &\le\E[H_I^+ f_i(v_it)]=\E_0[H_I^+G_i]\notag\\
+ &\le(1+\eta)(1+o(1))p_*\,\sup \E_{0,V}G_i,\label{eq:added}
+\end{align}
+where the supremum is over the outside digits.
+
+\subsection{Long positions}
+For $i\in\cD$ choose $V=V_i$ as in Section~\ref{sec:conditional}, allowing the empty set for $q_i=1$. If there is no coupling the constant $\alpha_i$ suffices. Otherwise the candidate is $b_i$. Restore the selected prime digits to uniformity using \eqref{eq:density}. When $q_i>n^4$, their product order exceeds $2n^3$, so all nonzero harmonics vanish. Otherwise only $q_i\mid l$ can remain, and the support of $\widehat\Phi$ requires
+\[
+ |l|\le2\sqrt{s'}T_0/|b_i|_2=O_{s,C_*}(n/g_i).
+\]
+There are $O(1+n/(q_i g_i))$ such harmonics, each with modulus at most $\alpha_i=O(1/n)$. Consequently
+\[
+ \sup\E_{0,V}G_i\ll\ell(1/n+1/(q_i g_i)).
+\]
+By \eqref{eq:longcost} the sum of \eqref{eq:added} over $\cD$ is $o(p_*)$. Previously compressed long positions are covered by their representatives on the complement of the tail in \eqref{eq:tail}.
+
+\subsection{Far positions}
+For $i\in F$ without coupling take $V$ empty. Otherwise let $q=q(b)=\prod_p p^{e_p}>e^L$ for its candidate and put $M'=2n^3$. We will select $V$ with at most $C_3\ell$ primes and at most $C_3$ greater than $P$, and show
+\begin{equation}\label{eq:far}
+ \sup\E_{0,V}G_i\le(1+\eta)\alpha_i.
+\end{equation}
+First, if $\prod_{p\le Y}p^{\max(e_p-1,0)}>M'$, choose nontrivial factors until their product first exceeds $M'$. The higher digits alone, conditional on the first ones, then annihilate every nonzero frequency. This takes $O(\ell)$ primes. Second, if $\prod_{Y<p\le P}p^{e_p}>M'$, choose complete prime powers in the same way. Restoring uniformity costs at most $(1-O(\ell^{-18}))^{-O(\ell)}=1+o(1)$ and annihilates the nonzero harmonics.
+
+If neither case applies, then
+\[
+ \prod_{p>P}p^{e_p}>\exp(L/2)
+\]
+for large $n$, since the first powers at $p\le Y$ cost at most $Y\log Y=o(L)$ in the logarithm. If any $p>P$ dividing $q$ has $p^{e_p-1}>M'$, use its higher digits. If any such prime exceeds $M'$, it is unrestricted and works by itself. In the remaining case every such complete prime power is at most $(M')^2$, so arbitrarily many distinct primes above $P$ are available as $n$ increases.
+
+For such a prime the increment of $\theta(b)$ is a primitive linear form modulo $p^{e_p}$ divided by $p^{e_p}$, with a possible unit multiplier from the Chinese remainder theorem. Write $\phi_p(l)$ for its characteristic function at integer frequency $l$. With unrestricted digits the projection is uniform. Retaining at least $1/10$ of the first digits gives mass at most $10/p^{e_p}$ per grid point. Parseval yields
+\begin{equation}\label{eq:parseval}
+ \sum_{l\bmod p^{e_p}}|\phi_p(l)|^2\le10 .
+\end{equation}
+There is an absolute $\theta_*<1$ such that $|\phi_p(l)|\le\theta_*$ whenever $p\nmid l$. For $e_p\ge2$ the free higher digits give zero. For $e_p=1$ multiplication by $l$ permutes the grid, and an arc of length $1/100$ has mass at most $0.1+10/p\le1/5$ for large $n$. Center the arc at the argument of the complex mean. Taking its real projection gives the bound $1/5+(4/5)\cos(\pi/100)<1$.
+
+Set $m_0=1000$ and select $3m_0+m_1$ different primes as above, for a fixed $m_1$ to be chosen. Each of two disjoint blocks of $m_0$ primes has product greater than $2M'$ since $p>P\ge n^{1/200}$. The Chinese remainder theorem and \eqref{eq:parseval} give for each block $\mathcal B$
+\[
+ \sum_{|l|\le M'} \prod_{p\in\mathcal B}|\phi_p(l)|^2\le 10^{m_0}.
+\]
+Among the remaining $m_0+m_1$ primes at most $m_0$ divide a given nonzero $|l|\le M'$. Cauchy--Schwarz on the first two blocks gives
+\[
+ \sum_{0<|l|\le M'}\prod_{p\in V}|\phi_p(l)|
+ \le10^{m_0}\theta_*^{m_1}\le\eta
+\]
+upon choosing $m_1$ large enough. Since all coefficients in the expansion of $G_i$ have modulus at most $\alpha_i$, this proves \eqref{eq:far}.
+
+\subsection{Conclusion}
+For the choices above take $C_3\ge 3m_0+m_1+100$. The single-prime and first-crossing choices also meet this bound, since at most $1+\log_2 M'$ nontrivial factors are needed before first crossing. The constant $C_*$ and the digit bounds depend only on the dimension bound and $\rho$. Choose $C_3$ next, then $c$ small enough for \eqref{eq:primecost} and \eqref{eq:delete}, and finally $C_{\rm sep}$ large enough for all the separations. The estimates involving fixed powers of $\ell$ hold uniformly once $n$ is sufficiently large.
+
+The far set has size at most $(1/2-\rho)n$ by the initial majority. Equations \eqref{eq:majorant}, \eqref{eq:added} and \eqref{eq:far} bound its summed intersection probability with $E_{\cA}=1$ by
+\[
+ (1+\eta)^2(1+o(1))(1-2\rho)p_* .
+\]
+The long positions cost $o(p_*)$ and the tail costs at most $(\rho/4)p_*$. Because $(1+\rho/20)^2(1-2\rho)+\rho/4<1$, their union leaves positive probability in \eqref{eq:actual}. On the remaining event \eqref{eq:near} holds. The core, the directly tested positions, the positions excluded by forbidden digits and the compressed positions are safe by Section~\ref{sec:digits}. The others are safe by avoidance on $\cA,\cD,F$. All original distances strictly exceed $\beta$, contradicting $M(v)\le\beta$. Thus the descent must reach the small-dimensional case of Section~\ref{sec:descent}. This proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\appendix
+\section{Successive short integer relations}\label{sec:relations}
+This appendix is independent of the height proof. Assume $n\ge2$ and retain the positive integer speeds from Section~\ref{sec:intro}. We do not assume \eqref{eq:weak}. Beck and Everett \cite[Theorem 1]{BE} give a short relation with odd coefficient sum under $M(v)\le1/N$. For $n\ge9$ Yi et al.\ \cite[Theorem 1.14]{Yi} give an odd relation with ternary coefficients. Fourier products on dissociated sets occur in Bedert \cite[Lemma 4.1]{Bedert}. Here we seek a relation outside a prescribed space and keep track of the cost of successive choices.
+
+\begin{theorem}\label{thm:rank}
+Suppose $M(v)\le1/N$. One may successively choose $\lfloor n/2\rfloor$ linearly independent $z^{(j)}\in\Z^n$ with $z^{(j)}\cdot v=0$ and
+\begin{equation}\label{eq:rank}
+ |z^{(j)}|_2^2<
+ \frac n{(1-2/N)^2}+\frac{8j(j-1)}{(1-2j/N)^2}
+ \qquad(1\le j<N/2).
+\end{equation}
+At step $j$ the excluded space may be any given rational subspace of $v^\perp$ of dimension $j-1$.
+\end{theorem}
+
+\subsection{A distribution avoiding a prescribed center}
+Let $M(v)\le\delta$, where $0<\delta<1/2$, and take $x\in\T^n$ such that $L_i=\dist{x_i}-\delta>0$ for all $i$. We claim there is a probability law on integer relations satisfying
+\begin{equation}\label{eq:moment}
+ z\cdot x\notin\Z,\qquad
+ \E z_i^2<\frac1{4L_i^2}\quad(1\le i\le n).
+\end{equation}
+For $L>0$ define on $\R$
+\[
+ f_L(t)=\ind_{\{|t|\le L/2\}}\cos(\pi t/L),\qquad
+ h_L=f_L*f_L,\qquad q_L=-h_L''/(4\pi^2).
+\]
+The second distributional derivative of $f_L$ is $-(\pi/L)^2 f_L$ plus mass $\pi/L$ at each endpoint. Therefore
+\[
+ q_L(t)=\frac{h_L(t)}{4L^2}
+       -\frac{f_L(t-L/2)+f_L(t+L/2)}{4\pi L}
+       \le\frac{h_L(t)}{4L^2}.
+\]
+Both functions $h_L,q_L$ are continuous and vanish for $|t|\ge L$. Moreover $\widehat h_L=|\widehat f_L|^2\ge0$, $\widehat q_L(\xi)=\xi^2\widehat h_L(\xi)$, and $\widehat f_L(\xi)=O_L((1+|\xi|)^{-2})$ by integration by parts. Periodize $h_{L_i},q_{L_i}$ to obtain $h_i,q_i$ with absolutely convergent Fourier series.
+
+Let $H(y)=\prod_i h_i(y_i)$ and let $Q_j$ replace $h_j$ by $q_j$ in that product. For every $t$ some $i$ satisfies $\dist{v_it-x_i}\ge L_i$, so $H(vt-x)=Q_j(vt-x)=0$. Assign nonnegative weights
+\[
+ \ind_{\{z\cdot v=0\}}\,\widehat H(z)(1-\cos(2\pi z\cdot x))
+ \qquad (z\in\Z^n).
+\]
+Their sum is $\int_\T H(vt)\,dt>0$, as is seen by subtracting the translated integral. The sum with $z_j^2$ inserted is $\int_\T Q_j(vt)\,dt$. The pointwise upper bound for $q_j$ is strict for small positive $v_jt$, when all other factors are positive. Dividing the two integrals proves \eqref{eq:moment} after normalization.
+
+\subsection{Choosing the center inside a rational space}
+Let $S\subseteq v^\perp$ be rational of dimension $r$ and put $j=r+1$. Suppose $2j\delta<1$. Choose $n-r$ free coordinates $B$ on $S^\perp$. Every nonfree coordinate is a rational linear form in the free ones, nonzero because $v\in S^\perp$ has no zero entries. For each nonfree coordinate choose one free coordinate having a nonzero coefficient in that form. Let $J$ be the union of the choices,
+\[
+ A=J\cup([n]\setminus B),\qquad m=|A|\le\min(n,2r).
+\]
+We show that some integer relation outside $S$ satisfies
+\begin{equation}\label{eq:refined}
+ |z|_2^2<
+ \frac{n-m}{(1-2\delta)^2}
+ +\frac{mj}{(1-2j\delta)^2}
+   \left(1+\sqrt{\frac{1-1/j}{1-2\delta}}\right)^2 .
+\end{equation}
+When $r=0$ take every coordinate $1/2$ and apply \eqref{eq:moment}. Otherwise put $x_i=1/2$ on $B\setminus J$ and $x_i=D y_i$ on $J$, where $D$ clears the denominators of the rational forms and the $y_i$ are independently uniform on $[0,1)$. Complete $x$ in the real space $S^\perp$ and reduce its coordinates modulo one. This center pairs integrally with every integer vector of $S$.
+
+Each coordinate of $A$ is marginally uniform modulo one. Fix $\delta<a<1/(2j)$ and first condition on $\dist{x_i}>a$ for all $i\in J$. After conditioning, each marginal on $A$ has density at most $1/(1-2a)$. For a nonfree coordinate fix all variables except one selected variable with nonzero coefficient. Before conditioning that variable its nonzero integer multiple plus a constant is uniform modulo one, and conditioning costs at most the asserted factor. There are $r$ nonfree coordinates, so the conditional probability of all coordinates having distance greater than $a$ is at least
+\[
+ 1-\frac{2ra}{1-2a}=\frac{1-2ja}{1-2a}.
+\]
+Conditioning further on this success, integration of the marginal bound gives
+\[
+ \E\sum_{i\in A}\frac1{4L_i^2}
+ \le\frac{m}{2(1-2ja)}
+       \left(\frac1{a-\delta}-\frac1{1/2-\delta}\right).
+\]
+Put $b=1/2-\delta$, $c=1/(2j)-\delta$, and $u=\sqrt{1-c/b}$. Choose $a-\delta=b(1-u)=c/(1+u)$, which is in $(0,c)$ since $j>1$. Substitution gives exactly the second term in \eqref{eq:refined}. Choose a center at or below that cost. The other $n-m$ coordinates contribute the first term. By \eqref{eq:moment}, some relation has squared length strictly below this total. Every relation receiving positive weight lies outside $S$ by the integral pairing condition. This proves \eqref{eq:refined}.
+
+Taking $\delta=1/N$ makes the square root in \eqref{eq:refined} less than one for $j<N/2$. As $m\le2(j-1)$ this gives \eqref{eq:rank}. At each step use the span of the preceding integer relations. This proves Theorem~\ref{thm:rank}.
+
+\subsection{A ternary restriction on the unchanged coordinates}
+With the same $A$ and $x$, let $I=[n]\setminus A$. When
+$\rho'=|I|(1-\cos(2\pi\delta))<1$, one may alternatively require $z_i\in\{0,\pm1\}$ on $I$ and
+\begin{equation}\label{eq:ternary}
+ \sum_{i\in A}z_i^2\le
+ \frac{1+\rho'}{1-\rho'}\frac{mj}{(1-2j\delta)^2}
+       \left(1+\sqrt{\frac{1-1/j}{1-2\delta}}\right)^2 .
+\end{equation}
+Indeed replace $h_i$ on $I$ by $1+\cos(2\pi t)$, retaining the notation $H$, and put $F(y)=\int_\T H(vt-y)\,dt$. We have $F(0)>0$. On the nonzero support of $H(vt-x)$ all positions in $A$ have distance strictly above $\delta$. Thus some $i\in I$ has $\dist{v_it}\le\delta$ and its translated factor is at most $1-\cos(2\pi\delta)$ because $x_i=1/2$. Delete that factor and sum the upper bounds over $i\in I$. Each deleted product has translated integral at most its untranslated integral by nonnegative Fourier coefficients. Its untranslated integral is at most $F(0)$ because the deleted factor has constant coefficient one and nonnegative coefficients. Consequently $F(x)\le\rho' F(0)$.
+
+For $a\in A$ put $c_a=1/(4L_a^2)$ and $D_a=c_aH-Q_a\ge0$, with $Q_a$ the corresponding replacement by $q_a$. Both terms vanish at the support boundary in the $A$ coordinates, so the same deletion applies to $D_a(vt-x)$. The absolute values of the Fourier coefficients after deletion are bounded termwise by those for the same deletion in $c_aH+Q_a$. These latter coefficients are nonnegative. Using the constant coefficient one of the deleted factor and $Q_a\le c_aH$ gives
+\[
+ \int_\T D_a(vt-x)\,dt
+ \le \rho'\int_\T (c_aH+Q_a)(vt)\,dt
+ \le 2\rho' c_a F(0).
+\]
+The difference weights above now have total $F(0)-F(x)>0$, and
+\[
+ \E z_a^2
+ =c_a-\frac{\int_\T(D_a(vt)-D_a(vt-x))\,dt}{F(0)-F(x)}
+ \le\frac{1+\rho'}{1-\rho'}c_a .
+\]
+Summing and selecting one relation gives \eqref{eq:ternary}. The restricted coordinates follow from the Fourier support. If $A$ is empty only the positive total weight is needed. For $\delta=1/N$ and $n\ge18$, $\rho'\le2\pi^2n/N^2<1$. The set $I$ can change at each step.
+
+\subsection{Comparison at a common cutoff}
+For $n\ge4$ and positive real speeds, Peng \cite[Theorem 1]{Peng} uses the supremum over all times. With the same obstruction at radius $1/N$, the span of integer relations of length at most
+$H_P=5\lceil\sqrt n\rceil\lceil\log_2(2n)\rceil^2$
+has dimension at least $n/2-O(n/\log n)$. At that cutoff \eqref{eq:rank} directly guarantees only order $\sqrt n(\log n)^2$ relations asymptotically. In exchange it specifies a bound for every step to $\lfloor n/2\rfloor$. For fixed $0<\epsilon<1/2$ it costs $O_\epsilon(n)$ in length up to $j\le(1/2-\epsilon)N$ and $O(n^2)$ at the last step.
+
+To see the difference in the displayed estimates themselves, denote the right side of Peng's rank inequality \cite[eqs.~(4)--(6)]{Peng} by $R_P=(D^{-1}-nb)/(1-b)$ when $b<1$. His formulas give $A\ge2$, $b=\pi^2A(A+1)/(3N^2)$ and $D\ge(2/N)(A/(A-1))^2$. Thus
+\[
+ \frac N2-R_P
+ =\frac{N/2-D^{-1}+(n-1)b/2}{1-b}
+ \ge\frac N2(2/A-1/A^2)+\frac{n-1}{2}b
+ \gg n/A+A^2/n\gg n^{1/3}.
+\]
+This observation concerns only that particular lower-bound expression. Neither rank estimate characterizes failure of the conjecture.
+
+We record one observation about the scope of the height comparison. In the proof of \cite[Theorem 2]{Peng}, a rank-$r$ projected lattice is tested against the gap $\Delta_r=1/(N-r)-1/N$. Under the same lower-dimensional assumptions the argument for a hole works for $M(v)\le1/N$ if one uses radius $\Delta_r/2$. Indeed, an approximation to that accuracy would leave every coordinate at distance at least $1/N+\Delta_r/2$, a contradiction. Halving each radius multiplies the determinant product bound there by at most $2^n$, preserving its logarithmic leading term. This observation is separate from the proof of Theorem~\ref{thm:main}.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem{All}
+J.~Allikvere.
+\emph{Fourteen and fifteen lonely runners}.
+Preprint, 2026. \arx{2609.02604v2}.
+
+\bibitem{BDWY}
+B.~Barak, Z.~Dvir, A.~Wigderson and A.~Yehudayoff.
+\emph{Rank bounds for design matrices with applications to combinatorial geometry and locally correctable codes}.
+\arx{1009.4375}.
+
+\bibitem{Bazzi}
+L.~M.~J.~Bazzi.
+Polylogarithmic independence can fool DNF formulas.
+\emph{SIAM J. Comput.} \textbf{38} (2009), 2220--2272.
+\doi{10.1137/070691954}.
+
+\bibitem{BE}
+M.~Beck and S.~Everett.
+\emph{Lonely Runner Relations}.
+Preprint, 2026. \arx{2609.06259v3}.
+
+\bibitem{Bedert}
+B.~Bedert.
+\emph{Riesz products and the Lonely Runner Conjecture: A wider gap of loneliness}.
+\arx{2511.16636}.
+
+\bibitem{Brav}
+M.~Braverman.
+\emph{Poly-logarithmic independence fools $\mathrm{AC}^0$ circuits}.
+Manuscript dated 30 January 2009.
+\href{https://kam.mff.cuni.cz/~matousek/cla/braverman-polylogindependencefools.pdf\#page=2}{Theorem 1, page 2}.
+
+\bibitem{GK}
+V.~Giri and N.~Kravitz.
+\emph{The structure of Lonely Runner spectra}.
+\arx{2304.01462v4}. \doi{10.1017/S0305004125101497}.
+
+\bibitem{HJ}
+X.~Hu and Y.~Jing.
+\emph{Near optimal gap in the Lonely Runner Conjecture}.
+Preprint, 2026. \arx{2610.23790v1}.
+
+\bibitem{MSS}
+R.~D.~Malikiosis, F.~Santos and M.~Schymura.
+Linearly exponential checking is enough for the lonely runner conjecture and some of its variants.
+\emph{Forum Math. Sigma} \textbf{13} (2025), e164.
+\doi{10.1017/fms.2025.10107}.
+
+\bibitem{Peng}
+Y.~J. Peng.
+\emph{The rank of short integer relations in the lonely runner problem}.
+Preprint, 19 November 2026, version 2.
+\doi{10.5281/zenodo.24372259}.
+\href{https://zenodo.org/api/records/24372259/files/Peng-short-relation-rank.pdf/content}{Manuscript}.
+
+\bibitem{Raz}
+A.~A.~Razborov.
+A simple proof of Bazzi's theorem.
+\emph{ACM Trans. Comput. Theory} \textbf{1} (2009), article 3.
+\doi{10.1145/1490270.1490273}.
+
+\bibitem{Yi}
+H.~Yi, K.~Gill, R.~Kim and B.~Bu.
+\emph{Barely lonely runners: four to seven speeds and short odd relations}.
+Preprint, 2026. \arx{2610.40694v3}.
+
+\end{thebibliography}
+\end{document}

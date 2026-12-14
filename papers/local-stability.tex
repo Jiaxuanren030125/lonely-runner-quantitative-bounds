@@ -1,0 +1,895 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Sharp local stability for the lonely runner problem},
+  pdfauthor={Jiaxuan Ren}}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.02}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries Sharp local stability for the lonely runner problem}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize LOCAL RESULTS\enspace / \enspace L1}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ls}{\log^*}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\newcommand{\card}[1]{\left\lvert #1\right\rvert}
+\newcommand{\good}{G_m(U)}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\lbl}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\numberwithin{equation}{section}
+
+\begin{document}
+\thispagestyle{start}
+\noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill LOCAL RESULTS\enspace / \enspace L1}\par
+\vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{13pt}
+\noindent{\color{ink}\fontsize{23}{27}\selectfont\bfseries
+Sharp local stability for the\\lonely runner problem\par}
+\vspace{7pt}
+\noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+\vspace{10pt}
+\noindent\begin{minipage}{\linewidth}\small\noindent
+{\color{accent}\sffamily\bfseries Abstract.}\enspace
+Suppose a finite set of positive integer speeds contains all but $k$ terms of
+$D,2D,\ldots,mD$, where $k/m$ is sufficiently small. Let $G$ be the measure
+of times when every runner is more than $1/m$ from the origin on the unit circle.
+We prove that
+$k\le\ls m+O(1+(|U|-m)_++m\sqrt G)$,
+where $U$ is the speed set. The implied constant is absolute and neither the
+speeds nor $D$ have a height restriction.
+The coefficient of the iterated logarithm, the linear dependence on the
+excess number of speeds and the quadratic scale of the resulting measure
+bound are sharp. The proof uses disjoint intervals at rational
+times, counts simultaneous congruences for large speeds, and orders the missing
+terms so that later replacements cannot interfere with earlier tests.
+\end{minipage}\par
+\vspace{9pt}{\color{quiet}\hrule height 0.35pt}
+%
+\vspace{6pt}\par\noindent{\footnotesize\sffamily\color{quiet}The author extends special thanks to ChatGPT 6.3.\hfill AI-assisted research. No external peer review.}\par
+
+\section{The local question}\label{sec:question}
+
+Let $U$ be a finite set of $n$ distinct positive integer relative speeds.
+The runners start together at time zero. Write $\T=\R/\Z$ with probability
+Lebesgue measure $\mu$, and let $\|y\|$ be the distance to the nearest integer.
+For an integer $m\ge2$ put
+\[
+ G_m(U)=\mu\{t\in\T:\|vt\|>1/m\ \text{for every }v\in U\}.
+\]
+The measure is unchanged if equality is allowed, since a fixed speed attains
+the boundary only finitely often. For $m=n+1$ the lonely runner conjecture
+asks for a time at which all these distances are \emph{at least} $1/m$.
+Thus $G_m(U)>0$ gives a strict witness. If $G_m(U)=0$, equality can still
+hold at an isolated time.
+
+Write $[m]=\{1,\ldots,m\}$ and $D[m]=\{Di:i\in[m]\}$. Throughout, $D$ is
+any positive integer. The $m+1$ points $0,Dt,\ldots,mDt$ have a circular gap
+at most $1/(m+1)$, so $G_m(D[m])=0$. How much of this progression can one
+remove while keeping the measure small, if extra speeds are allowed?
+Write $x_+=\max(x,0)$, and let $\ls x$ count the applications of the natural
+logarithm needed to reach a number at most $1$.
+
+\begin{theorem}[Local stability]\label{thm:main}
+There are absolute constants $\eps,C>0$ such that for every $U,m,D$ as above,
+with $k=|D[m]\setminus U|$, one has
+\begin{equation}\label{eq:main}
+ k\le\eps m
+ \quad\Longrightarrow\quad
+ k\le\ls m+C\bigl(1+(n-m)_++m\sqrt{\good}\bigr).
+\end{equation}
+There is no condition on the common divisor of the speeds.
+\end{theorem}
+
+For example, when $n\le m$ and $k\le\eps m$ the estimate gives
+\begin{equation}\label{eq:quad}
+ \good\ge\frac{(k-\ls m-C)_+^2}{C^2m^2}.
+\end{equation}
+Section~\ref{sec:examples} gives two families with $n=m-1$. One has
+$G_m(U)=0$ and $k=\ls m+O(1)$ for infinitely many $m$. In the other,
+$G_m(U)\le6(k/m)^2$ throughout $1\le k\le m/2$. A third family has
+$n=m+2k-1$ and $G_m(U)=0$. The theorem gives
+no information when every progression $D[m]$ has more than $\eps m$
+missing terms.
+
+\begin{cor}\label{cor:asymptotic}
+Suppose $m\to\infty$, $n\le m+o(m)$, and for each $m$ a positive integer
+$D$ satisfies $|D[m]\setminus U|\le\eps m$ with $\eps$ as in
+Theorem~\ref{thm:main}. Then
+\[
+ G_m(U)\longrightarrow0
+ \quad\Longleftrightarrow\quad |U\mathbin{\triangle}D[m]|=o(m).
+\]
+\end{cor}
+\begin{proof}
+The forward implication follows from \eqref{eq:main} and
+$|U\setminus D[m]|=k+n-m$. Conversely, every good time must have
+$\|Dit\|\le1/m$ for at least one of the $k$ missing terms. The union
+of these events has measure at most $2k/m$.
+\end{proof}
+
+\begin{cor}[Radius at the lonely runner threshold]\label{cor:radius}
+Let $N=n+1\ge2$, $K=|D[N]\setminus U|$ and
+$M(U)=\max_{t\in\T}\min_{v\in U}\|vt\|$.
+For some absolute $\eps',C'>0$, if $K\le\eps' N$ and $0\le\delta\le1/2$,
+then
+\begin{equation}\label{eq:radius}
+ M(U)\le(1+\delta)/N\quad\Longrightarrow\quad
+ K\le\ls N+C'(1+\delta N).
+\end{equation}
+In particular, when $\ls N+C'<K\le\eps'N$,
+\[
+ M(U)\ge\frac1N+\frac{K-\ls N-C'}{C'N^2}.
+\]
+\end{cor}
+\begin{proof}
+Take $\eps'=\eps/2$. For $N\ge6$ let $m=\lfloor N/(1+\delta)\rfloor$.
+Then $m\ge N/2$, $N-m\le1+\delta N$ and $n-m\le\delta N$.
+The assumption gives $M(U)\le1/m$, hence $G_m(U)=0$. Apply
+\eqref{eq:main} to $|D[m]\setminus U|\le K\le\eps m$ and add at most
+$N-m$ missing terms. This yields \eqref{eq:radius}, with $C'$ enlarged
+to cover the smaller values of $N$. If $K>\ls N+C'$, the case $\delta=0$
+gives $M(U)>1/N$. Take $\delta=NM(U)-1$ when this is at most $1/2$.
+Otherwise the lower bound follows from $K\le N$ and $C'\ge2$.
+\end{proof}
+
+\subsection{Proof strategy and limiting convention}
+All arguments below are included in full. We describe the earlier project
+ideas used here in the source notes at the end.
+
+Suppose \eqref{eq:main} fails. Taking hypothetical constants
+$C\to\infty$ and $\eps\downarrow0$ gives a sequence with
+\begin{align}
+ &m\to\infty,\qquad k=o(m),\qquad r:=k-\ls m\to\infty,\label{eq:sequence}\\
+ &k':=|U\setminus D[m]|\le k+o(r),\qquad
+ \good=o(r^2/m^2).\label{eq:sequence2}
+\end{align}
+We work along this sequence until the end of Section~\ref{sec:tower}.
+Implicit constants are absolute unless dependence is indicated. A subscript
+on a little-oh term means that parameter is fixed before taking the limit.
+
+We assign one outside speed to each missing term whenever a divisibility
+condition permits. Disjoint intervals of times show that all but $o(r)$ terms
+are assigned, and that almost all assignments are near the upper end of the
+progression. Sorting them by offset $h=m-q$ gives an ordered list
+$h_1<\cdots<h_t$. At offset $h_i$, we test numerators determined by integers
+$x$ just above $h_i$ that are coprime to $m-h_i$. No later assignment can
+spoil any of these tests. Hence the number of such $x$ must be $O(i+r)$
+at almost every index. A count over the first $b$ assignments now forces
+$h_b>\exp((48\log b)^2)$ whenever $b\ge r/3$. From that point onward,
+two successive offsets share enough prime divisors of their respective
+denominators to force at least one exponential step after rescaling.
+This bounds the length of the remaining list by $1+\ls m$.
+
+\section{Elementary estimates}\label{sec:arithmetic}
+
+Let $\rho(q)=\varphi(q)/q$, with $\rho(1)=1$. Write $\tau(q)$ for the number
+of positive divisors and $\omega(q)$ for the number of distinct prime divisors.
+Products and sums indexed by primes will always be marked as such or made
+clear in the text.
+
+\begin{lemma}\label{lem:arithmetic}
+Uniformly for $Z\ge2$ and $1\le q\le m$, one has
+\begin{equation}\label{eq:rho}
+ \prod_{p\le Z}(1-1/p)\gg\frac{1}{\log(2Z)},\qquad
+ \rho(q)\gg\frac{1}{\log\log(3m)},\qquad
+ 2^{\omega(q)}\le\tau(q)\ll q^{1/4},
+\end{equation}
+where the product is over primes. If $\mathcal P$ is any set of primes
+at most $Z$ and $\rho_{\mathcal P}(q)=\prod_{p\in\mathcal P,\ p\mid q}(1-1/p)$,
+then for any interval $I$ of length $X$ in the positive real axis,
+\begin{equation}\label{eq:moment}
+ \sum_{q\in I\cap\Z}\rho_{\mathcal P}(q)^{-2}
+ \ll X+\log^2(2Z).
+\end{equation}
+Consequently, for $T\ge1$,
+\begin{equation}\label{eq:small}
+ \#\{1\le q\le m:(m-q)\rho(q)\le T\}\ll T+\log^2(2m).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Counting prime factors in $\lfloor Z\rfloor!$ gives
+$\sum_{p\le Z}(\log p)/p\le 2\log Z$, since
+$\lfloor Z/p\rfloor\ge Z/(2p)$ for $p\le Z$. Put $\sigma=1+1/\log Z$.
+The finite Euler product at $\sigma$ is at most
+$\sum_{a\ge1}a^{-\sigma}\le1+\log Z$. Hence
+\[
+ \sum_{p\le Z}\frac1p\le\sum_{p\le Z}p^{-\sigma}+2
+ \le\log(1+\log Z)+2.
+\]
+Here the first inequality follows from $1-e^{-x}\le x$.
+The higher powers in $-\log(1-1/p)$ add a bounded total, proving the
+product estimate. For large $m$ take $Z=(\log m)^2$. The primes dividing $q$
+above $Z$ have reciprocal sum at most $\log m/(Z\log Z)$, giving the second
+estimate. For the last one use $a+1\le2^a\le p^{a/4}$ for $p\ge16$ and
+the finite supremum of $(a+1)p^{-a/4}$ for each smaller prime.
+
+Expand $\rho_{\mathcal P}(q)^{-2}=\sum_{d\mid q}c_d$ with $c_1=1$,
+multiplicative coefficients supported on squarefree products of primes of
+$\mathcal P$, and $c_p=(1-1/p)^{-2}-1\le6/p$. In the interval sum the
+main term is at most $X\prod_p(1+6/p^2)\ll X$. The error is at most
+$\sum_dc_d\le\prod_{p\le Z}(1-1/p)^{-2}\ll\log^2(2Z)$.
+For \eqref{eq:small} take all primes up to $m$, count $0\le m-q\le T$
+directly, and sum the bounds
+$O(2^{-2j}(2^jT+\log^2(2m)))$ on $2^jT<m-q\le2^{j+1}T$, $j\ge0$.
+\end{proof}
+
+We will also count integers coprime to $q$ in a half-open interval of length
+$X$. Ordinary inclusion-exclusion gives $X\rho(q)+O(2^{\omega(q)})$,
+with an absolute constant, since each squarefree divisor contributes an
+endpoint error at most one.
+
+\begin{lemma}[Prime intervals]\label{lem:cheb}
+For $\vartheta(x)=\sum_{p\le x}\log p$ over primes, there is a constant
+$c_*>0$ such that
+\begin{equation}\label{eq:theta}
+ c_*x-o(x)\le \vartheta(x)\le\tfrac65 c_*x+o(x).
+\end{equation}
+In particular, if $0<a<b$ are fixed and $b/a>6/5$, the primes in
+$[aX,bX]$ have logarithms summing to $\gg_{a,b}X$.
+\end{lemma}
+\begin{proof}
+Let $F(x)=\log(\lfloor x\rfloor!)$. Write
+$\psi(x)=\sum_{p^j\le x,\ j\ge1}\log p$ for the sum over prime powers.
+Consider the factorial combination
+\[
+ T(x)=F(x)-F(x/2)-F(x/3)-F(x/5)+F(x/30).
+\]
+The coefficient of $\log p$ from $p^j$ is $g(\lfloor x/p^j\rfloor)$, where
+\[
+ g(u)=u-\lfloor u/2\rfloor-\lfloor u/3\rfloor-\lfloor u/5\rfloor+
+ \lfloor u/30\rfloor .
+\]
+The period is $30$. On residues $1,2,3,4,5,7,8,9,11,13,14,17,19,23,29$
+the value is $1$, and on the other residues it is zero. Thus
+$\psi(x)-\psi(x/6)\le T(x)\le\psi(x)$.
+Integral comparison for the factorial yields
+\[
+ T(x)=c_*x+O(\log(2x)),\qquad
+ c_*=\tfrac12\log2+\tfrac13\log3+\tfrac15\log5-\tfrac1{30}\log30>0.
+\]
+Iterating $\psi(x)\le T(x)+\psi(x/6)$ gives the upper factor $6/5$
+with error $O(\log^2(2x))$. Finally
+$\psi(x)-\vartheta(x)=O(\sqrt x\log^2(2x))$ by counting the possible
+bases and exponents of higher prime powers.
+\end{proof}
+
+\section{Disjoint intervals and the assignment of speeds}\label{sec:arcs}
+
+For $1\le q\le m$ take all classes $a\bmod Dq$ with $(a,q)=1$.
+Here and below $(a,q)$ denotes the greatest common divisor. We use times
+\begin{equation}\label{eq:times}
+ t'=\frac{a+s/m}{Dq}\pmod1,\qquad 0<s<1.
+\end{equation}
+The intervals are pairwise disjoint. Indeed, equality of two left endpoints
+would give equality of the reduced fractions $a/q$ modulo $D$, so both the
+denominator and the class coincide. The directed distance between distinct
+left endpoints is at least $1/(Dqq')$ for denominators $q,q'$, at least as
+large as either length. The use of only one direction ensures disjointness.
+
+Write $G_q$ for the measure of good times in \eqref{eq:times} at denominator
+$q$. If $P_q$ is the probability of success for independent uniform choices
+of $a$ as above and $s\in(0,1)$, then
+\begin{equation}\label{eq:sumG}
+ \good\ge\sum_{q=1}^mG_q,\qquad
+ G_q=\frac{\rho(q)}m P_q,
+\end{equation}
+since there are $D\varphi(q)$ classes. We may ignore the finitely many
+boundary times in all measure calculations.
+
+\subsection{A uniform bound for nonzero residues}
+A speed $v$ has $\|vt'\|<1/m$ exactly when some integer $b$ satisfies
+\begin{equation}\label{eq:block}
+ b\equiv-av\pmod{Dq},\qquad |vs/m-b|<Dq/m.
+\end{equation}
+We call this a central obstruction when $b=0$ and a noncentral obstruction
+otherwise.
+
+\begin{lemma}\label{lem:noncentral}
+If $s$ is uniform on $(0,F)$ with $0<F\le1$ and $a$ is chosen as before,
+any one speed gives a noncentral obstruction with probability at most
+$2/(m\rho(q))$. In particular, the total measure it can exclude this way at
+a fixed $q$ over the full intervals \eqref{eq:times} is at most $2/m^2$.
+\end{lemma}
+\begin{proof}
+Put $g=(v,Dq)$, $X=vF/m$ and $c=Dq/m$. Even allowing all classes $a$,
+the congruence requires $g\mid b$ and has at most $g$ solutions. The sum
+of the lengths in $vs/m\in(0,X)$ for $b=\pm gj$ is
+$W(gj)$, where $W(y)=|[-X,X]\cap[y-c,y+c]|$. This function is nonincreasing
+for $y\ge0$, so the required probability is at most
+\[
+ \frac{g}{D\varphi(q)X}\sum_{j\ge1}W(gj)
+ \le \frac{1}{D\varphi(q)X}\int_0^\infty W(y)\,dy
+ =\frac{2c}{D\varphi(q)}.
+\]
+The integral is $2Xc$ by symmetry and integration in the opposite order.
+Take $F=1$ and multiply by $\rho(q)/m$ for the measure assertion.
+\end{proof}
+
+\subsection{Representatives of missing terms}
+Call the speeds of $U$ in $D[m]$ the base speeds, and the others outside
+speeds. A position $p\in[m]$ is missing if $Dp\notin U$. An outside speed
+$v$ can represent a missing position $p$ if
+\begin{equation}\label{eq:assignment}
+ v=Djp,\qquad j\in\Z_{>0},\qquad j(m-p)<m.
+\end{equation}
+It can do so at most once, since $v/(Dm)\le j<1+v/(Dm)$ determines $j$.
+Moreover $j\ge2$ and $p>m/2$. At each missing position with at least one
+such speed choose one representative. The other missing positions are called
+empty. If $E$ is their number and $u$ counts the outside speeds left
+unassigned, then
+\begin{equation}\label{eq:outside}
+ u=k'-(k-E)\le E+o(r).
+\end{equation}
+
+For $v=Di$, $i$ integral, central obstruction in \eqref{eq:block} requires
+$q\mid i$ and $s<q/i$. Thus at any missing $q$ it is impossible for
+$s\ge1/2$. At an empty $q$ it is also impossible for $s\ge1-q/m$.
+Indeed, for $i=jq$ one has $j(1-q/m)\ge1$ by emptiness if $i>m$, and
+by $j\ge2$, $jq\le m$ if $i\le m$.
+
+\begin{lemma}[Lifts of a unit]\label{lem:lifts}
+There are numbers $S_q\ge0$ with $\sum_{q\le m}S_q\le 2u$ such that,
+whenever $S_q\le4$, at least $1/256$ of the $D$ lifts of \emph{each} unit
+$a\bmod q$ avoid every central obstruction from $v$ with $D\nmid v$,
+simultaneously for
+\begin{equation}\label{eq:range}
+ s\ge1/2\ \text{if }q\le m/2,\qquad
+ s\ge1-q/m\ \text{if }q>m/2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $v/D=w/e$ in lowest terms with $e>1$. Then $e\mid D$. A central
+obstruction requires $q\mid w$, $(q,e)=1$, $e\mid a$ and $js<e$ for
+$j=w/q$. For this speed add $1/e$ to $S_q$, initially zero, whenever
+$q\mid w$ and
+\[
+ j<2e\ \text{if }q\le m/2,\qquad j<w/m+e\ \text{if }q>m/2 .
+\]
+These conditions include every possibility under \eqref{eq:range}. The
+integers $j$ are distinct as $q$ varies and lie in
+$[w/m,\max(2e,w/m+e))$, an interval of length at most $2e$.
+Only unassigned speeds occur, which gives the bound on $\sum S_q$.
+
+Fix a unit modulo $q$. Its $D$ lifts are uniform modulo the least common
+multiple of all the recorded $e$, since that number divides $D$ and is
+coprime to $q$. By the Chinese remainder theorem the prime valuations,
+truncated at the exponents of that least common multiple, are independent.
+The events $e\nmid a$ are all decreasing in these valuations. Their
+intersection has probability at least the product of the probabilities.
+For completeness, in one coordinate the covariance of two decreasing
+functions $f,g$ is nonnegative by taking independent copies $X,Y$ and
+averaging $(f(X)-f(Y))(g(X)-g(Y))\ge0$. Conditioning on one coordinate and
+using induction proves the same for a product distribution. Applying this
+successively to intersections proves the probability assertion.
+Finally $1-1/e\ge4^{-1/e}$ by concavity of $\log(1-x)$ on $[0,1/2]$.
+The retained proportion is at least $4^{-S_q}$.
+\end{proof}
+
+\section{The order of the missing terms}\label{sec:order}
+
+Set $h=m-q$ and $\beta=q/m$. For any base speed $Di$, a noncentral
+obstruction in \eqref{eq:block} must have $b=D$, since $0<is/m<1$
+and $q/m\le1$. It therefore requires
+\begin{equation}\label{eq:base}
+ ai\equiv-1\pmod q,\qquad is>h.
+\end{equation}
+
+\subsection{Empty positions}
+We first establish a lower bound for $G_q$ when $q$ is empty, $h>0$
+and $S_q\le4$. There is an absolute $K$ such that
+\begin{equation}\label{eq:empty}
+ \rho(q)\ge Kk/m\quad\Longrightarrow\quad
+ G_q\gg h\rho(q)/m^2 .
+\end{equation}
+For $\beta\le 2/5$ choose $F=1-\beta$ and keep $1/2<s<F$.
+This retains at least $1/6$ of $(0,F)$ and rules out \eqref{eq:base}.
+For $2/5<\beta<1$ choose
+\[
+ F=\frac{1-\beta}{1-\beta/2},\qquad 1-\beta<s<F.
+\]
+The retained fraction is $\beta/2$. Condition \eqref{eq:base} now needs
+$i>m-q/2$. Exclude all units for which $-a^{-1}\bmod q$ has a representative
+in $(m-q/2,m]$. Since $q>2m/5$, Lemma~\ref{lem:arithmetic} and
+inclusion-exclusion show that the excluded proportion is at most
+$1/2+O(m^{1/4}/\varphi(q))=1/2+o(1)$.
+
+In both cases all central obstructions from multiples of $D$ are excluded,
+and \eqref{eq:range} holds. Thus, after Lemma~\ref{lem:lifts}, an absolute
+positive fraction of the pairs $(a,s)$ with $0<s<F$ remains. By
+Lemma~\ref{lem:noncentral} the outside speeds can exclude a fraction of at
+most $2k'/(m\rho(q))$ by noncentral obstructions. Taking $K$ large enough
+leaves a positive fraction because $k'\le2k$ eventually. Since $F\ge h/m$,
+this proves \eqref{eq:empty}.
+
+\begin{lemma}\label{lem:empty}
+One has $E=o(r)$ and $u=o(r)$.
+\end{lemma}
+\begin{proof}
+Fix $\delta>0$. We can pass to subsequences in each of the two ranges
+below. In both, at most $u/2$ positions have $S_q>4$.
+
+If $k\ge(\log m)^3$, then $r\sim k$. By \eqref{eq:moment} with $Z=m$
+the number of positions with $\rho(q)<Kk/m$ is $O(k^2/m)=o(r)$.
+Also \eqref{eq:small} gives $O(\delta r)+o(r)$ positions with
+$h\rho(q)\le\delta r$. At every other empty position with $S_q\le4$,
+\eqref{eq:empty} gives $G_q\gg\delta r/m^2$. By \eqref{eq:sequence2}
+and \eqref{eq:sumG}, there are only $o_\delta(r)$ such positions.
+
+Suppose $k<(\log m)^3$. Now $\rho(q)\gg1/\log\log(3m)$ ensures that
+\eqref{eq:empty} applies at every empty position with $S_q\le4$ and $h>0$.
+For $h\ge\sqrt m$ this gives $G_q\gg r/m^2$. For
+$\delta r\le h<\sqrt m$ we use many disjoint sets of numerators at the same
+$q$. For each $X=2^j m^{2/3}\le m/10$, $j=0,1,\ldots$, take
+\begin{equation}\label{eq:many}
+ X<x\le2X,\quad (x,q)=1,\quad ax\equiv-1\pmod q,\qquad
+ \frac{h}{4X}<s<\frac{h}{3X}.
+\end{equation}
+All $x$ are integers. They give distinct units across all the intervals
+because $2X<q$. We have $h/m<s<1$, so central obstructions are handled
+as before. If \eqref{eq:base} holds then $i\equiv x\bmod q$ and $i\le x$
+because $x+q>m$. But $is\le2h/3$.
+
+Each scale supplies $\gg X\rho(q)$ units by inclusion-exclusion with error
+$O(m^{1/4})$. Keeping the lifts from Lemma~\ref{lem:lifts} gives measure
+$\gg h\rho(q)/m^2$ per scale. For all the scales together,
+Lemma~\ref{lem:noncentral} costs at most $2k'/m^2$. Thus for some $c>0$,
+\[
+ G_q\ge\frac{c h\rho(q)\log m-2k'}{m^2}\gg_\delta \frac r{m^2}.
+\]
+Indeed $k'/r\le2k/r\le 2(1+\ls m)$ for $r\ge1$. Again only $o_\delta(r)$
+positions can satisfy this bound.
+
+Counting $h<\delta r$ directly when needed gives in both cases
+$E\le u/2+O(\delta r)+o_\delta(r)$. Substitute \eqref{eq:outside},
+take the limit for fixed $\delta$, then let $\delta\downarrow0$.
+\end{proof}
+
+\subsection{Tests by modular inverses}
+When $q=m-h$ is represented and $h>0$, define
+\begin{equation}\label{eq:A}
+ A(h)=\#\{x\in\Z:h<x\le1.95h,\ (x,m-h)=1\}.
+\end{equation}
+For these $x$ use
+\begin{equation}\label{eq:test}
+ ax\equiv-1\pmod q,\qquad 0.50<s<0.51.
+\end{equation}
+The interval of $x$ has length less than $q$ since $q>m/2$.
+As before, \eqref{eq:base} would force $i\le x$, and now
+$is<1.95\cdot0.51h<h$. The central obstructions from multiples of $D$
+are impossible. When $S_q\le4$ the other central obstructions can be
+avoided on at least $1/256$ of each unit's lifts. Each $x$ thus contributes
+at least $1/(25600m^2)$ before the noncentral obstructions from outside
+speeds. In particular
+\begin{equation}\label{eq:testbound}
+ G_q\ge \frac{1}{m^2}\left(\frac{A(h)}{25600}-2k'\right)
+ \qquad(S_q\le4).
+\end{equation}
+
+\begin{lemma}\label{lem:list}
+One can list $t=k-o(r)$ represented positions $q_i=m-h_i$ with
+$1\le h_1<\cdots<h_t=o(m)$ and $S_{q_i}\le4$.
+Only $o(r)$ outside speeds are absent from the list of representatives.
+\end{lemma}
+\begin{proof}
+Discard $h=0$ and positions with $S_q>4$, losing $o(r)$ terms by
+Lemma~\ref{lem:empty}. Fix $\eta>0$. For $h\ge\eta m$,
+inclusion-exclusion and \eqref{eq:rho} give $A(h)\gg\eta m\rho(q)$.
+Except at $O_\eta(k^2/m)$ positions, \eqref{eq:moment} gives
+$\rho(q)\ge K_\eta k/m$ for any fixed sufficiently large $K_\eta$.
+This exceptional count is $o(r)$, since either $k\ge2\ls m$ and
+$r\ge k/2$, or $k<2\ls m$ and $k^2/m=o(1)$.
+For the rest, \eqref{eq:testbound} gives $G_q\gg k/m^2$, possible
+only $o(r)$ times. Hence each fixed $\eta>0$ excludes only $o(r)$
+positions with $h\ge\eta m$. By letting $\eta$ decrease to zero sufficiently
+slowly we obtain the list. The last assertion follows from $k'\le k+o(r)$.
+\end{proof}
+
+\begin{lemma}[Order of the tests]\label{lem:order}
+In \eqref{eq:test} at $q_i$, no representative of $q_l$ with $l>i$ can give
+a noncentral obstruction, for all sufficiently large $m$. Consequently, with
+$C_0=200000$, all but $o(r)$ indices satisfy
+\begin{equation}\label{eq:coprime}
+ A(h_i)\le C_0(i+r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $q=q_i$, $h=h_i$ and $p=q_l<q$. A noncentral obstruction from
+$v=Djp$ gives, by \eqref{eq:block} and \eqref{eq:test},
+\begin{equation}\label{eq:cong}
+ jp\equiv \ell x\pmod q,\qquad
+ |jps/m-\ell|<q/m,\qquad 1\le\ell<0.51j+1
+\end{equation}
+for a nonzero integer $\ell$. Thus $j(q-p)+\ell x$ is a positive multiple
+of $q$. If $j<600$ this expression is $O(h_t)=o(m)<q$.
+If $j\ge600$ then
+\[
+ \ell x<(0.51j+1)1.95h\le(j-1)h.
+\]
+By \eqref{eq:assignment} we again have
+$j(q-p)+\ell x<m-jh+(j-1)h=q$, a contradiction.
+
+By Lemma~\ref{lem:list} only $i+o(r)$ outside speeds need be charged
+in \eqref{eq:testbound}, uniformly in $i$. Thus any failure of
+\eqref{eq:coprime} gives $G_{q_i}\gg r/m^2$. The conclusion follows from
+\eqref{eq:sequence2} and \eqref{eq:sumG}.
+\end{proof}
+
+\section{How large must the first offsets be?}\label{sec:prefix}
+
+The next proposition controls each sufficiently long initial part of the list.
+The proof counts the obstructions from its own representatives and uses
+Lemma~\ref{lem:order} to omit the rest of the list.
+
+\begin{prop}\label{prop:growth}
+For all sufficiently large $m$ and all integers $\lceil r/3\rceil\le b\le t$,
+\begin{equation}\label{eq:grow}
+ h_b>\exp\bigl((48\log b)^2\bigr).
+\end{equation}
+\end{prop}
+
+Suppose otherwise and pass to a subsequence with a violating $b$. Then
+$b\to\infty$, $b=o(m)$, and
+\begin{equation}\label{eq:prefix}
+ h_b\le\exp\bigl((48\log b)^2\bigr),\qquad
+ A(h_i)\le 4C_0 b\quad\text{for all but }o(b)\text{ indices }i\le b,
+\end{equation}
+by \eqref{eq:coprime} and $r\le3b$.
+
+\subsection{Integers coprime to a varying denominator}
+We need information at the scale of $h$ even when $m$ is much larger.
+
+\begin{lemma}\label{lem:prefix}
+Under \eqref{eq:prefix}, for every fixed $B\ge1$,
+\begin{equation}\label{eq:tail}
+ \#\{i\le b:h_i>Bb\}\ll b/B+o_B(b),
+\end{equation}
+where the coefficient of $b/B$ is absolute.
+There is an absolute $B_0\ge1$ such that for every fixed positive integer
+$R$, at least $b/2$ indices $i\le b$ satisfy
+\begin{equation}\label{eq:manyx}
+ \frac b4\le h_i\le B_0b,\qquad
+ \#\{x\in\Z:h_i<x\le1.5h_i,\ (x,q_iR)=1\}\gg b\rho(R).
+\end{equation}
+The implied constant is independent of $R$.
+\end{lemma}
+
+\begin{proof}
+\lbl{The range up to $C_1 b\log b$}
+Fix a sufficiently large absolute $C_1$, to be specified below.
+For $X=2^jb/4$, $j\ge0$, $X\le C_1 b\log b$, consider integers
+$X\le h<2X$ with $h<m/2$. Write $q=m-h$, $Z=(\log X)^6$ and
+$\rho_X(q)=\prod_{p\le Z,\ p\mid q}(1-1/p)$ over primes. By
+\eqref{eq:moment},
+\begin{equation}\label{eq:localmoment}
+ \sum_{\substack{X\le h<2X\\ h<m/2}}\rho_X(m-h)^{-2}\ll X.
+\end{equation}
+
+For a fixed positive integer $R$ first remove from $h<x\le1.5h$ the
+multiples of primes at most $Z$ dividing $qR$. There remain at least
+\begin{equation}\label{eq:sieve}
+ c_1 X\rho_X(q)\rho(R)
+\end{equation}
+integers, with $c_1>0$ absolute. To see this, truncate inclusion-exclusion
+after an odd number $d=2\lfloor\sqrt{\log X}\rfloor+1$ of factors.
+The odd truncation bounds the count below, and the next even truncation
+bounds it above. These inequalities follow by applying the alternating
+binomial identity to each integer according to the number of primes that
+divide it. The odd truncation has total endpoint error at most
+$(1+Z)^d=X^{o(1)}$. The corresponding density differs from the full product
+by at most the next elementary symmetric sum, bounded by
+\[
+ \frac{\bigl(\sum_{p\le Z}1/p\bigr)^{d+1}}{(d+1)!}
+ \le 2^{-d}
+\]
+for large $X$, by $\sum_{p\le Z}1/p\ll\log\log(3Z)$ from
+Lemma~\ref{lem:arithmetic} and $(d+1)!\ge((d+1)/e)^{d+1}$.
+The same alternating bounds for the density follow by using independent
+events of probabilities $1/p$. The full product is at least
+$\rho_X(q)\rho(R)$ and at least a constant times $1/\log(2Z)$.
+The error is $o(X/\log(2Z))$ in the count, proving \eqref{eq:sieve}.
+
+For $b$ large enough all prime factors of $R$ are at most $Z$. Any remaining
+prime divisor of $q$ that could remove an $x$ is at most $3X$. The total
+number of pairs $(h,x)$ lost in this range of $h$ is therefore bounded by
+\begin{equation}\label{eq:largeprime}
+ \sum_{Z<p\le3X}(X/p+1)(3X/p)\ll X^2/Z+X\log X .
+\end{equation}
+Indeed, a prime must divide both $m-h$ and $x$. Summed over all the
+scales, this is $o(b^2)$ because $X\le C_1 b\log b$ and
+$\log X\asymp\log b$.
+
+Take $R=1$. Apart from $o(b)$ values of $h$, at most $b$ integers $x$
+are lost to the larger primes. At positions with $A(h)\le4C_0 b$ this
+implies $X\rho_X(q)\ll b$. By \eqref{eq:localmoment} there are at most
+$O(b^2/X)$ such positions in this scale. Summing over $X>Bb/2$ proves
+\eqref{eq:tail} up to $C_1 b\log b$.
+
+\lbl{The remaining range}
+For $C_1b\log b\le h\le\exp((48\log b)^2)$ use intervals
+$X\le h<1.1X$, with successive $X$ in ratio $1.1$.
+The interval $[1.2X,1.8X]$ lies in every $(h,1.95h]$ in the same range.
+By Lemma~\ref{lem:cheb} it contains $\gg X/\log X$ primes, more than
+$8C_0 b$ when $C_1$ is large enough. If two distinct offsets $h,h'$ in
+this range both satisfied $A(\cdot)\le4C_0b$, some such prime would divide
+both $m-h$ and $m-h'$. It cannot divide $0<|h-h'|<0.1X$.
+Thus there is at most one such offset per interval. The number of intervals
+is $O(\log^2 b)=o(b)$. This proves \eqref{eq:tail} using \eqref{eq:prefix}.
+
+\lbl{Many choices at small offsets}
+Choose $B_0$ large enough that $h_i>B_0b$ for fewer than $b/10$ indices
+$i\le b$ by \eqref{eq:tail}. Fewer than $b/4$ have $h_i<b/4$. In
+$b/4\le h\le B_0 b$, the sum of \eqref{eq:localmoment} over the relevant
+scales is $O(B_0 b)$, so fewer than $b/10$ positions have
+$\rho_X(m-h)<c_2$ for a sufficiently small absolute $c_2>0$.
+At the remaining positions \eqref{eq:sieve} gives $\gg b\rho(R)$ choices.
+For each fixed $R$, the total $o(b^2)$ loss from \eqref{eq:largeprime}
+can remove half of these choices at only $o_R(b)$ positions. This proves
+\eqref{eq:manyx}.
+\end{proof}
+
+\subsection{Counting obstructions simultaneously}
+Fix a constant $B>B_0$ and put
+\[
+ H=Bb,\qquad J=\lceil B^4\rceil,\qquad
+ R=\prod_{p\le J}p,\qquad J_1=\lceil Bm/b\rceil,
+\]
+where the product is over primes. At indices from \eqref{eq:manyx} take
+the corresponding $x$ in \eqref{eq:test}. By Lemma~\ref{lem:lifts} the
+resulting intervals, after avoiding central obstructions, have total measure
+\begin{equation}\label{eq:candidates}
+ \gg \frac{b^2}{m^2}\rho(R)\gg \frac{b^2}{m^2\log(2B)}.
+\end{equation}
+The constants are absolute. Base speeds are already safe. All representatives
+with index larger than $b$ are harmless by Lemma~\ref{lem:order}.
+
+Among the first $b$ representatives set aside those with $m-p>H$ or
+$j>J_1$. Their number, together with the outside speeds omitted from
+the list, is $O(b/B)+o_B(b)$ by \eqref{eq:tail}, Lemma~\ref{lem:list}
+and $r\le3b$. For $j>J_1$ use $m-p<m/j\le b/B$ and count distinct $p$.
+By Lemma~\ref{lem:noncentral} these speeds cost at most
+\begin{equation}\label{eq:discard}
+ O\bigl(b^2/(Bm^2)\bigr)+o_B(b^2/m^2)
+\end{equation}
+in measure over all the candidates.
+
+Take a remaining representative $Djp$. For a noncentral obstruction
+at $q$ one needs \eqref{eq:cong} with $1\le\ell\le2j$. In particular
+$jp=wq+\ell x$ for an integer $w$. Since $p,q\in[m-H,m]$ and
+$x\le1.5H$,
+\begin{equation}\label{eq:w}
+ |j(p-q)-\ell x|\le4jH,\qquad |w-j|\le8jH/m.
+\end{equation}
+If $j\le J$, the first bound is less than $q$ for large $m$ at fixed $B$.
+Hence $j(p-q)=\ell x$. As $(x,R)=1$, we have $j\mid\ell$, which
+would force $p-q\ge x>m-q$. This is impossible.
+
+Suppose $J<j\le J_1$. We count over \emph{all} choices of $q,x$ for this
+one representative. There are $O(1+jH/m)$ integers $w$ in \eqref{eq:w},
+all in $[j/2,2j]$. For fixed $w,\ell$, the integers $x$ belong to at most
+one residue class modulo $w/(w,\ell)$. Each $x$ determines $q$ uniquely.
+Thus there are at most $1+3H(w,\ell)/j$ pairs $(q,x)$. Since
+\[
+ \sum_{\ell=1}^{2j}(w,\ell)
+ \le\sum_{d\mid w}d\lfloor 2j/d\rfloor
+ \le2j\tau(w)\ll j^{5/4},
+\]
+each $w$ gives $O(j+Hj^{1/4})$ triples $(\ell,q,x)$. The possible $s$
+have length at most $2q/(jp)\le4/j$ per triple by \eqref{eq:cong}.
+Even allowing all $D$ lifts gives measure $O(1/(jm^2))$ per triple.
+The total loss to this representative is therefore
+\begin{equation}\label{eq:largemult}
+ \ll\frac{(1+jH/m)(1+Hj^{-3/4})}{m^2}
+ \ll\frac{b/B^2+o_B(b)}{m^2}.
+\end{equation}
+Here $Hj^{-3/4}\le b/B^2$ and $1+jH/m=O_B(1)$. The remaining term
+is $H^2j^{1/4}/m=O_B(b(b/m)^{3/4})=o_B(b)$. In particular the coefficient
+of $b/B^2$ is independent of $B$.
+
+There are at most $b$ such representatives. Subtract \eqref{eq:discard}
+and the sum of \eqref{eq:largemult} from \eqref{eq:candidates}. As
+$\good=o(b^2/m^2)$ by \eqref{eq:sequence2}, taking the limit at fixed $B$
+gives $1/\log(2B)\ll1/B$ with an absolute constant. Letting $B$ tend to
+infinity is a contradiction. This proves Proposition~\ref{prop:growth}.
+
+\section{Iterated separation}\label{sec:tower}
+Keep just the indices $i\ge\lceil r/3\rceil$ satisfying \eqref{eq:coprime}.
+For successive retained indices $i<i'$ the difference is at most $1+o(r)$,
+so $i'\le2i$ eventually. Write $h=h_i$, $h'=h_{i'}$ and
+\[
+ Y=\log h,\qquad Z=\exp(\sqrt Y/12).
+\]
+By Proposition~\ref{prop:growth}, $Z>i^4$, and both $A(h)$ and $A(h')$
+are at most $5C_0 i$.
+
+Consider the primes in each of the three intervals
+\begin{equation}\label{eq:three}
+ [Z,1.21Z],\qquad [1.24Z,1.51Z],\qquad [1.54Z,1.9Z].
+\end{equation}
+Take primes $p>p'$ from two different intervals, and put
+$a=\log p$, $c=\log p'$. Then $0.018<a-c\le\log1.9$.
+For either $v=h$ or $v=h'$ set $s=\lfloor(\log v)/c\rfloor$.
+As $c\le\sqrt Y/12+\log1.9$, we have $s\ge12\sqrt Y-O(1)$, so
+$s(a-c)>c$ for large $Y$. The progression $sc+j(a-c)$ for $0\le j\le s$
+starts at or below $\log v$ and ends strictly above it. Taking the first
+term strictly above gives
+\begin{equation}\label{eq:product}
+ v<p^j(p')^{s-j}\le1.9v.
+\end{equation}
+If two of the intervals each contained more than $5C_0 i$ primes not dividing
+$m-v$, we could choose $5C_0 i+1$ disjoint pairs of such primes. The
+integers from \eqref{eq:product} would be distinct by unique factorization,
+all coprime to $m-v$. This contradicts $A(v)\le5C_0 i$.
+
+It follows that for each of $h,h'$ at least two intervals have at most
+$5C_0 i$ primes failing to divide the corresponding denominator. In a common
+interval all but $10C_0 i$ primes therefore divide $h'-h$. Each interval
+has endpoint ratio greater than $6/5$. By Lemma~\ref{lem:cheb}, discarding
+the exceptions costs $O(i\log(2Z))=o(Z)$ in the sum of logarithms. Hence
+\[
+ \log(h'-h)\gg Z=\exp(\sqrt{\log h}/12).
+\]
+Put $z(x)=\sqrt{\log x}/50$. Then $z(h')\ge\exp(z(h))$ for all sufficiently
+large $h$, since $1/24>1/50$. Starting with $z(h)>1$ and ending below $m$,
+there can be at most $1+\ls m$ retained indices.
+On the other hand, Lemmas~\ref{lem:list} and~\ref{lem:order} give at least
+\[
+ t-r/3-o(r)=\ls m+2r/3-o(r)>1+\ls m.
+\]
+This contradicts \eqref{eq:sequence} and completes the proof of
+Theorem~\ref{thm:main}.
+
+\section{Sharpness examples}\label{sec:examples}
+
+Take $D=1$ throughout. We use a common observation. Suppose
+$m\ge2$, $U$ contains every integer up to $m/2$, and $t$ is a strict good
+time. Among the $m$ points $0,t,\ldots,(m-1)t$ there is a circular gap
+of at most $1/m$, so $\|qt\|\le1/m$ for some $1\le q\le m-1$.
+Necessarily $q\notin U$. Up to reflection we can write
+\begin{equation}\label{eq:example}
+ t=(a+s/m)/q,\qquad 0\le s\le1,\qquad (a,q)=1.
+\end{equation}
+Indeed a common divisor $g>1$ would give $\|(q/g)t\|\le1/(mg)$ at a speed
+in $U$. If $2q\in U$, strict goodness forces $s>1/2$. For
+$1\le x<q$ with $ax\equiv-1\bmod q$, every $i\in U\cap[m]$ congruent to
+$x$ modulo $q$ must satisfy
+\begin{equation}\label{eq:examplex}
+ is<m-q,
+\end{equation}
+because $\|it\|\le(1-is/m)/q$.
+
+\begin{prop}[Quadratic order]\label{prop:square}
+For every $m\ge2$ and $1\le k\le m/2$ the set
+\[
+ U=[m-k]\ \cup\ \{2q:m-k<q<m\}
+\]
+has $|U|=m-1$, $|[m]\setminus U|=k$ and
+$\good\le6k(k-1)/m^2$.
+\end{prop}
+\begin{proof}
+All added speeds exceed $m$, giving the cardinalities. In
+\eqref{eq:example} we must have $m-k<q<m$, hence $s>1/2$. If
+$x\le m-k$, then \eqref{eq:examplex} gives $x<2(m-q)<2k$.
+There are at most $k$ more possibilities for $x>m-k$. Thus each $q$
+allows at most $3k$ classes $a$. The two signs of $s$ together contribute
+length at most $1$ in the $s$ variable per class. Consequently
+\[
+ \good\le\frac{3k(k-1)}{m(m-k)}\le\frac{6k(k-1)}{m^2}.
+ \qedhere
+\]
+\end{proof}
+
+The same set with $m=N$ shows that Corollary~\ref{cor:radius} has the
+correct order when $\ls N=o(k)$ and $k=o(N)$. Indeed the subset $[N-k]$
+and the circular gaps of $0,t,\ldots,(N-k)t$ give
+\[
+ M(U)\le\frac{1}{N-k+1}
+ \le\frac1N+\frac{2(k-1)}{N^2}.
+\]
+
+\begin{prop}[Excess speeds]\label{prop:excess}
+Let $1\le k\le m/3$. Taking all integers in
+\[
+ U=[m-k]\ \cup\ (m,m+k]\ \cup\ (2m-2k,2m)
+\]
+gives $|U|=m+2k-1$, $|[m]\setminus U|=k$ and $M(U)=1/m$.
+\end{prop}
+\begin{proof}
+The three parts are disjoint and have sizes $m-k,k,2k-1$.
+No speed is divisible by $m$, so $t=1/m$ gives the lower bound.
+Suppose $t$ is a strict good time in \eqref{eq:example}.
+Then $m-k<q<m$ and $2q\in U$, so $s>1/2$. Write $h=m-q$.
+Let $v$ be the smallest integer larger than $m$ congruent to $x$ modulo $q$.
+It lies in $(m,m+q]$.
+
+We check $v\in U$. For $x\le h$ we have $v=2q+x>2m-2k$.
+For $x>m-k$ we have $v=q+x>2m-2k$. In the remaining case
+$h<x\le m-k$, the speed $x$ belongs to $U$, so \eqref{eq:examplex}
+requires $x<2h$. Thus $v=q+x<m+h<m+k$.
+In every case $1-q/m<vs/m\le1+q/m$ because $v>m$, $s>1/2$ and
+$q>m/2$. But $av\equiv-1\bmod q$, so $\|vt\|\le |1-vs/m|/q\le1/m$.
+This is a contradiction.
+\end{proof}
+
+\begin{prop}[Coefficient of the iterated logarithm]\label{prop:tower}
+There are infinitely many $m$ with a set $U$ of $m-1$ speeds such that
+\[
+ \max_{t\in\T}\min_{v\in U}\|vt\|=1/m,\qquad
+ |[m]\setminus U|=\ls m+O(1).
+\]
+\end{prop}
+\begin{proof}
+Let $Q_y=\prod_{p\le y}p$ over primes. Define
+\[
+ h_1=2,\qquad h_{i+1}=h_i+Q_{2h_i},\qquad m=h_{d+1}
+\]
+for any $d\ge1$. Put $q_i=m-h_i$ and replace each $q_i$, $1\le i\le d$,
+in $[m-1]$ by $2q_i$. All $h_i$ and $m$ are even, and
+$Q_{2h_i}\mid q_i$ by nested divisibility. For $y\ge4$, $Q_y>y$,
+since otherwise $Q_y-1>1$ would have a prime factor at most $y$.
+Thus $q_i>2h_i$, in particular $q_i>m/2$.
+All replacements are distinct and larger than $m$. The number missing
+from $[m]$ is $d+1$.
+
+Suppose a strict good time exists. In \eqref{eq:example} we must have
+$q=q_i$ for some $i$, so $s>1/2$. The integer $x$ is odd because $q$ is
+even. All odd integers in $[m-1]$ remain in $U$, so \eqref{eq:examplex}
+gives $x<2h_i$. Every prime up to $2h_i$ divides $q$, forcing $x=1$.
+But $q+1\le m-1$ is also odd and $(q+1)s>h_i$, contradicting
+\eqref{eq:examplex} at $i$ replaced by the speed $q+1$.
+On the other hand $t=1/m$ works with equality allowed, since no speed
+is divisible by $m$ and the speed $1$ remains.
+
+It remains to check the size of $d$. Lemma~\ref{lem:cheb} gives positive
+constants $c,C$ such that
+$e^{c h_i}\le h_{i+1}\le e^{C h_i}$ for all sufficiently large $i$.
+Choosing $0<c'<c$ and $C'>C$ gives eventually
+$c'h_{i+1}\ge\exp(c'h_i)$ and $C'h_{i+1}\le\exp(C'h_i)$.
+Iterating and using $\ls(ax)=\ls x+O_a(1)$ for fixed $a>0$ yields
+$\ls m=d+O(1)$. The scaling identity follows from
+$\log x\le ax\le e^x$ for large $x$.
+\end{proof}
+
+
+\paragraph{Contribution and prior work.}
+The acceleration construction goes back to \href{https://doi.org/10.5281/zenodo.8275490}{Goddyn and Wong, Corollary 3.3}. See \href{https://doi.org/10.5281/zenodo.21339534}{R.~Besson} and \href{https://doi.org/10.5281/zenodo.21393876}{the sequel}, \href{https://arxiv.org/abs/2608.13599v3}{Y.~Zhang} and \href{https://delphi.science/r/palomar/PALOMAR-2026-12-13-000014}{A.~Alvarez} for related inverse results near the initial interval. Our contribution is the quantitative bound for missing terms with unrestricted dilation, the coefficient of $\log^*m$ and the sharp error scales. Study L2 includes this argument as part of a more extensive treatment. The two presentations share material.
+
+\paragraph{Research process.}
+The author initiated the project. OpenAI Codex was used extensively for the mathematics,
+programming, drafting and internal checks. This report makes no claim of formal verification
+or publication priority.
+
+\end{document}

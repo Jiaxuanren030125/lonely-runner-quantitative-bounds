@@ -1,0 +1,411 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=29mm,bottom=30mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\heading}[2]{%
+  \thispagestyle{start}
+  \noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill \paperid}\par
+  \vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{14pt}
+  \noindent{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{8pt}
+  \noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+  \vspace{12pt}
+  \noindent\begin{minipage}{\linewidth}\small\noindent{\color{accent}\sffamily\bfseries Abstract.}\enspace #2\end{minipage}\par
+  \vspace{10pt}{\color{quiet}\hrule height 0.35pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\running}{Overlap of homogeneous Bohr sets}
+\newcommand{\paperid}{STRUCTURE\enspace / \enspace S4}
+\hypersetup{pdftitle={Overlap of homogeneous Bohr sets at small scales},pdfauthor={Jiaxuan Ren}}
+\newcommand{\Wi}{W_V}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\HHg}{\mathsf H_{\rm g}}
+\newcommand{\op}{\mathcal M}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Probp}{\mathbb P}
+\newcommand{\card}[1]{\left|#1\right|}
+\begin{document}
+\heading{Overlap of homogeneous Bohr sets\\at small scales}{%
+On the circle take the inverse images of a common interval of length $x/n$ under $n$ distinct positive integer dilations. We estimate how close the total length of their union can come to $x$. The smallest possible deficit has a finite-size term of order $x^2/n$ and an additional term exponential in $-1/x$. The constants in the two exponents may differ. The lower bound combines lifting at composite moduli, a sieve for pairs of centres, and a spacing estimate for a graph of rational ratios. The upper bound uses integers with no small prime factors.}
+%
+\vspace{6pt}\par\noindent{\footnotesize\sffamily\color{quiet}The author extends special thanks to ChatGPT 6.3.\hfill AI-assisted research. No external peer review.}\par
+
+\section{The deficit}
+Write $\T=\R/\Z$ with probability Lebesgue measure $\mu$, and let $\|z\|$ denote distance to the nearest integer. For a set $V=\{v_1,\ldots,v_n\}$ of distinct positive integers, with no restriction on their common divisor, put
+\[
+ B_i(y)=\{t\in\T:\|v_i t\|\le y/(2n)\},\qquad
+ F_y=\sum_{i=1}^n\one_{B_i(y)}\qquad(0<y<n).
+\]
+We use the full width parameter. Since $\int F_y=y$, the deficit is
+\[
+ \Wi(y)=\int_\T(F_y-1)_+\,d\mu
+       =y-\mu\Big(\bigcup_i B_i(y)\Big).
+\]
+This is nondecreasing in $y$. Replacing it by the sum of all pair intersections would charge a point of multiplicity $k$ by $\binom{k}{2}$ instead of $k-1$.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $C>c>0$ such that for all $n\ge2$ and all $0<x\le1$,
+\[
+ \boxed{\displaystyle
+ c\left(\frac{x^2}{n}+e^{-C/x}\right)
+ \ \le\ \inf_{|V|=n}\Wi(x)\ \le\
+ C\left(\frac{x^2}{n}+e^{-c/x}\right).}
+\]
+\end{theorem}
+
+Thus at any fixed positive width parameter, these sets lose a positive amount uniformly in the number and sizes of the speeds. As $x$ decreases to zero the best possible uniform lower bound is smaller than any fixed positive power of $x$. The common origin is essential to the proof. The lonely runner conjecture asks for a point outside all the \emph{open} sets at $y=2n/(n+1)$. Our result does not settle that question.
+
+\paragraph{Outline.}
+We start at width parameter two, where at least one unit of length must be lost. A comparison of congruence classes lets us follow a hit with a neighbour through a contraction by any integer factor. If these contractions fail to explain the loss, many pairs have ratios of height $O(n/x)$. The graph estimate in Section~4 then yields a large matching at height $\exp(O(1/x))$. The matched pairs lose length even at their common centres alone.
+
+\newpage
+\section{Two ways to lift a pair of hits}
+A hit means $t\in B_i(y)$. For every hit let $a_i$ be the nearest integer to $v_i t$, using a real representative of $t$. For two hits put
+\[
+ m_{ij}=\frac{v_j a_i-v_i a_j}{(v_i,v_j)},\qquad
+ \HH(v_i,v_j)=\frac{\max(v_i,v_j)}{(v_i,v_j)} .
+\]
+Here $(v_i,v_j)$ is the greatest common divisor. The integer $m_{ij}$ is unchanged by adding an integer to $t$. In particular $m_{ij}=0$ for a common centre. We retain such pairs when testing divisibility.
+
+\subsection{An exact identity at a prime power}
+
+Fix $q=p^r$ with $p$ prime and $r\ge1$. Order the speeds by nonincreasing $p$-adic valuation, breaking ties in a fixed way. Mark a hit $i$ once if some earlier hit $j$ has $q\mid m_{ij}$. Write $A_q(t)$ for the number marked.
+
+\begin{prop}\label{prop:exact}
+For $0<y<n$ one has $\int A_q=q\Wi(y/q)$.
+\end{prop}
+
+\begin{proof}
+Work separately with each position $i$. Set $\ell=\nu_p(v_i)$, write the speeds up to and including that position as $p^\ell u_j$, and set $z=p^\ell t$. This is again uniform time. The reduced speeds and time give the same hits and the same integers $m_{ij}$. In this prefix $u_i$ is a unit modulo $q$.
+
+Suppose $i$ is hit at $z$, and let $b_i$ be the nearest integer to $u_i z$. Exactly one of the $q$ preimages $z'=(z+k)/q$ gives a hit of $i$ at the smaller width. It is specified by $b_i+k u_i\equiv0\pmod q$. An earlier $j$ is hit at this preimage precisely when it is hit at $z$ and $b_j+k u_j\equiv0\pmod q$. Since $(u_i,u_j)$ is a unit modulo $q$, this says $q\mid m_{ij}$. If $i$ is missed at $z$, it is missed at every preimage at the smaller width.
+
+Consequently the sum over the preimages of the indicator that $i$ is hit with an earlier hit equals the mark at $z$. Integration contributes a factor $q$. At the smaller width the joint distribution of the prefix is unchanged on restoring the common factor $p^\ell$. Sum over $i$. Each point with $k\ge1$ small hits contributes $k-1$ irrespective of the order.
+\end{proof}
+
+\subsection{A bound for every modulus}
+
+Now let $q\ge2$ be any integer. In any fixed order $\prec$, let $A_{q,\prec}$ count the hits having some earlier hit $j$ with $q\mid m_{ij}$. Let $C_q$ count hits with such a neighbour on either side of the order. As before, each qualifying position is counted only once.
+
+\begin{lemma}\label{lem:comp}
+For every integer $q\ge2$ and $0<y<n$,
+\[
+              \int A_{q,\prec}\le q\Wi(y/q),\qquad
+              \int C_q\le 2q\Wi(y/q).
+\]
+Both constants are best possible.
+\end{lemma}
+
+\newpage
+\begin{proof}
+We first compare unions of congruence classes. Given $h\mid v$ put
+\[
+          D(h,b)=\{z\bmod v:z\equiv b\pmod h\}.
+\]
+For any finite collection of such classes, allowing repetition, we have
+\[
+        \card{\bigcup_j D(h_j,qb_j)}
+         \le \card{\bigcup_j D(h_j,b_j)} .                          \tag{1}
+\]
+The modulus of each class stays fixed. When $q$ is a nonunit, the left class can be larger than the image of the right class under multiplication by $q$.
+
+Use the Chinese remainder theorem and change the specified residues in just one prime power coordinate $p^\ell\parallel v$ at a time. Fix all other coordinates. The indices of the classes meeting this fibre stay the same. In the fibre the classes are either nested or disjoint, since their moduli are powers of $p$. Multiplication of the specified residues preserves containment and each class retains its size. The distinct maximal classes before the change are disjoint, and their replacements cover every new class. The size of the union therefore cannot increase. Sum over fibres and repeat in each coordinate to obtain (1). For $v=1$ it holds directly.
+
+\smallskip\noindent\textbf{Apply the comparison at a hit.}
+Fix $i$ and a prescribed set of neighbours among the other positions. Write $v=v_i$. Conditional on a hit at $i$, write $vt=a+e$. Then $a$ is uniform modulo $v$ and independent of the uniform error $e\in[-y/(2n),y/(2n)]$. At the smaller width write $vt'=b+e/q$ with the same law of $e$ and $b$ uniform modulo $v$.
+
+Fix $e$. For a neighbour $j$, put $h=v/(v,v_j)$ and $u=v_j/(v,v_j)$. A hit of $j$ at the smaller width means that some integer $m'$ satisfies
+\[
+       m'\equiv ub\pmod h,\qquad |m'+u e/q|\le hy/(2nq).
+\]
+For each $m'$ in this interval take $b_0\bmod h$ with $ub_0\equiv m'\pmod h$, possible and unique since $(u,h)=1$. Thus the event of at least one neighbour at the smaller width is the union of $D(h,b_0)$ over these choices and all the prescribed neighbours.
+
+At the larger width a qualifying hit of $j$ means $m_{ij}=ua-ha_j=qm'$ for such an $m'$. This is precisely $a\in D(h,qb_0)$. In the reverse direction take $a_j=(ua-qm')/h$, which is integral and satisfies the hit condition. We have included $m'=0$.
+
+By (1), for each $e$ the larger-width conditional probability is at most the smaller-width one. Average over $e$ and multiply by the ratio $q$ of the two initial hit probabilities. When the prescribed neighbours are the earlier positions, summation over $i$ gives the first inequality. With all other positions as neighbours it gives
+\[
+           \int C_q\le q\int F_{y/q}\one_{\{F_{y/q}\ge2\}}
+                    \le2q\Wi(y/q).
+\]
+For sharpness take $V=\{1,2\}$ and $y$ sufficiently small that the only overlap is at the common centre. Both inequalities are equalities.
+\end{proof}
+
+\newpage
+\section{A sieve at width parameter two}
+We first prove an elementary estimate used in both directions.
+
+\begin{lemma}\label{lem:sieve}
+For real $A\ge Z\ge2$, at most $C_0 A/\log Z$ integers in $[1,A]$ have no prime factor at most $Z$, with $C_0$ absolute.
+\end{lemma}
+\begin{proof}
+Use squarefree indices up to $D=\lfloor Z^{1/8}\rfloor$. With $\mu_{\rm ar}$ the Möbius function and $\varphi$ Euler's totient, set
+\[
+ G=\sum_r\frac{1}{\varphi(r)},\qquad
+ Y_r=\frac{\mu_{\rm ar}(r)}{\varphi(r)G},\qquad
+ \lambda_d=d\sum_{d\mid r}\mu_{\rm ar}(r/d)Y_r.
+\]
+Then $\lambda_1=1$, $|\lambda_d|\le d$ and $\sum_{r\mid d}\lambda_d/d=Y_r$. Sum $(\sum_{d\mid a}\lambda_d)^2$ over $a\le A$. Using $(d,e)=\sum_{r\mid(d,e)}\varphi(r)$, the count in question is at most
+\[
+ A\sum_{d,e}\frac{\lambda_d\lambda_e}{[d,e]}+O(D^4)
+  =A\sum_r\varphi(r)Y_r^2+O(D^4)=A/G+O(\sqrt Z),
+\]
+where $[d,e]$ is the least common multiple. Splitting off the largest square divisor gives $\sum_{j\le D}1/j\le(\sum_{k\ge1}1/k^2)\sum_r 1/r$, so $G\gg\log(2D)$.
+\end{proof}
+
+Take $n>2$, $0<x\le1$, $s=\lceil 2/x\rceil$, $Z=s^b$ and $Q=sZ$, where $b$ is a large absolute integer. At $y=2$, delete every position counted by some $A_{q,\prec}$ with $s\le q\le Q$. For every pair of surviving hits, $m_{ij}\ne0$ and $|m_{ij}|$ has no divisor in $[s,Q]$. The product $u$ of all its prime factors up to $Z$, with multiplicity, must be less than $s$. Otherwise the first partial product reaching $s$ would be a forbidden divisor.
+
+Write the two speeds as $gH,gh$ with $(H,h)=1$ and $H>h$. Given a hit at the first position, write $gHt=a+e$. The possible integers $m=ha-Ha_j$ satisfy
+\[
+ |m+he|\le H/n,\qquad |m|\le L=2H/n .
+\]
+Each integer specifies one class of $a\bmod H$, which is uniform for fixed $e$. By Lemma~\ref{lem:sieve}, writing $|m|=ur$ with $r=1$ or $r>Z$, the number of possible positive integers is at most
+\[
+ s+\sum_{\substack{u<s\\L/u\ge Z}}\frac{C_0 L}{u\log Z}
+ \le s+\frac{C_0L(1+\log s)}{b\log s}.
+\]
+Choose $b$ and then $A_0$ large enough that this is at most $L/32$ for $L\ge A_0s$. Counting both signs gives a probability of surviving together at most $(2/n)L/(16H)=1/(4n^2)$. For every pair the crude bound from $0<|m|\le L$ is $8/n^2$.
+
+\newpage
+\begin{prop}\label{prop:sparse}
+If fewer than $n^2/32$ unordered pairs have $\HH<A_0sn$, then $\Wi(x)\gg s^{-2(b+1)}$.
+\end{prop}
+\begin{proof}
+After deletion, the excess is at most the number of surviving pairs. Each deletion costs at most one. By Lemma~\ref{lem:comp}, monotonicity and the preceding estimates,
+\[
+ 1\le \Wi(2)\le
+ \sum_{q=s}^Q q\Wi(x)+\tfrac18+\tfrac14.
+\]
+Use $\sum_{q=s}^Q q\le Q^2$ and $Q=s^{b+1}$.
+\end{proof}
+
+\section{A graph bound with multiplicative spacing}
+We give the arithmetic argument for the other case. A logarithmic gain from spacing will turn into the exponent $1/x$ in the final estimate. All constants in this section are absolute.
+
+\begin{lemma}\label{lem:graph}
+Let $N$ distinct positive integers have $\HH(u,v)>T\ge16$ for each pair. A simple graph on them has $2|E|=\rho N^2>0$ and $\HH(u,v)\le B$ on every edge. There is an induced subgraph on $M\ge\rho^2N$ vertices for which, with $L_0=\log(M\log T)$,
+\begin{align}
+ \log(M\log T)\le {}&\log B+O(1)
+     +O\big(M^{-1/4}(1+L_0)^{3/2}\big) \notag\\
+     &+O\left(\frac{(1+\log^+(B/M))\log\log T}{\log M}\right).
+                                                        \tag{G}\label{eq:graph}
+\end{align}
+In particular $\rho^2 N\log T\ll B$ when the two error factors are at most one.
+\end{lemma}
+
+\subsection{Selecting an induced subgraph}
+Maximise the number of oriented edges divided by the number of vertices to the power $3/2$ over nonempty induced subgraphs. Since the number of oriented edges is at most $M^2$, the maximiser has $M\ge\rho^2N$ vertices and $M\ge2$. Let $(X,Y)$ be a uniform oriented edge in it, with common marginal $\pi$.
+
+For a subset of these vertices write $a$ for its proportion, $t$ for its $\pi$-mass and $w$ for the probability that both endpoints belong to it. Maximality gives
+\[
+ w\le a^{3/2},\qquad 1-2t+w\le(1-a)^{3/2}.
+\]
+It follows that for $\kappa=2^{-1/2}$,
+\[
+ t\le4\sqrt a,\qquad w\le\min(\kappa t,4t^{3/2})\quad\text{if }t\le1/2. \tag{2}
+\]
+The first bound holds for all $t$. To see it for $0<a\le1/2$, add the same number of vertices chosen uniformly from outside. The expected internal edge proportion is at least $w+2(t-w)a/(1-a)\ge at$ and at most $(2a)^{3/2}$. For the second bound use $w^{2/3}+(1-2t+w)^{2/3}\le1$. At $w=\kappa t$ the left side is concave in $t$ and equals one at $0,1/2$. Also $a\le1-(1-2t)^{2/3}\le2t$.
+
+\newpage
+\subsection{Valuation cuts and entropy}
+
+For each prime $p$, put $Z_p=\nu_p(X)$, choose an integer median $k_p$, and write
+\[
+ m_p=\E|Z_p-k_p|,\quad \ell_p=m_p\log p,\quad
+ H_p=-\sum_j\Prob(Z_p=j)\log\Prob(Z_p=j).
+\]
+Use natural logarithms and the convention $0\log0=0$. Let $k_\infty$ be a median of $\log X$, $\ell_\infty=\E|\log X-k_\infty|$, and put
+\[
+ L=(1-\kappa)\ell_\infty+\sum_p\ell_p,\qquad
+ \lambda_p=\min(\kappa,4\sqrt{m_p}).
+\]
+Take the cuts in the two tails on either side of a median. Their masses $t$ are at most $1/2$, and the probability that an edge crosses any given cut is $2(t-w)$. At a finite place each tail beyond the median has mass at most $m_p$. Summing (2) over integer cuts there and integrating it over real cuts at infinity, the identity
+\[
+ 2\log\HH(X,Y)=|\log X-\log Y|+\sum_p|\nu_p(X)-\nu_p(Y)|\log p
+\]
+gives
+\[
+                      L\le\log B+\sum_p\lambda_p\ell_p .            \tag{3}
+\]
+
+We need only a subset of the primes to record an entropy cost. There exists a finite set $\Dcal$ such that, writing $J=\sum_{p\in\Dcal}(\ell_p-H_p)$, we have
+\[
+ \sum_p\lambda_p\ell_p\le0.9J+O(1),\qquad
+                 \sum_{p\in\Dcal}H_p\le4J+O(1).                    \tag{4}
+\]
+Indeed, comparison with the distribution on $\Z$ proportional to $z^{|j-k_p|}$ gives, by nonnegativity of relative entropy,
+\[
+ H_p\le m_p\log(1/z)+\log\frac{1+z}{1-z}\qquad(0<z<1).
+\]
+Include all primes below a sufficiently large absolute threshold. With $z=p^{-1/10}$, $H_p\le0.1\ell_p+O_p(1)$, enough for both bounds since $\kappa<0.81$. Above the threshold include just the primes with $m_p>p^{-3/4}$. The excluded terms cost at most $4\sum_{j\ge2}j^{-9/8}\log j$.
+
+For a large included prime with $m_p\le10^{-4}$, take $z=m_p$. Then $H_p\le(3/4+3/\log p)\ell_p\le0.8\ell_p$ and $\lambda_p\le0.04$. For $m_p>10^{-4}$ use $z=10^{-4}$, obtaining $H_p\le0.1\ell_p$ once the absolute threshold is large enough. These estimates prove (4). In particular $J$ is bounded below by an absolute constant.
+
+\subsection{Counting rational points within each group}
+Group the vertices by the exact values of $(Z_p)_{p\in\Dcal}$. Let $r$ be the $\pi$-mass of the group of $X$. Divide the integers within a group by the common number
+$\prod_{p\in\Dcal}p^{Z_p}\prod_{p\notin\Dcal}p^{k_p}$,
+and write the resulting fractions in lowest terms as $a/d$. Set
+\[
+             R=ad\exp((1-\kappa)|\log X-k_\infty|).
+\]
+Then $\E\log R=L-\sum_{p\in\Dcal}\ell_p$ and, by subadditivity of entropy, $-\E\log r\le\sum_{p\in\Dcal}H_p$.
+
+For $2^j\le X/\exp(k_\infty)<2^{j+1}$, the bound $R\le z$ implies
+\[
+ ad\le z_j=z\,2^{-(1-\kappa)(|j|-1)_+},\qquad U\le a/d\le2U
+\]
+for some $U$ depending on $j$ and the group. The possible numerators and denominators lie in the rectangle $a\le\sqrt{2Uz_j}$, $d\le\sqrt{z_j/U}$, of area $\sqrt2 z_j$. Summing over $j$ gives $O(z)$ points in a group, and none for $z<1$. Take $z=Mr e^{-u}$ in each group, sum over the groups, and apply the first bound of (2). We obtain
+\[
+ \Prob(R<Mr e^{-u})\ll e^{-u/2}\qquad(u\ge0).
+\]
+Integrating gives $\E(\log(Mr/R))_+=O(1)$, hence $L\ge\log M+J-O(1)$. By (3) and (4),
+\[
+          -\E\log r\le4J+O(1)\ll 1+\log^+(B/M).                    \tag{5}
+\]
+
+\subsection{The gain from spacing}
+
+An integer subset of $[1,A]$ with all pair heights greater than $T$ has $O(A/\log T)$ elements whenever $A\ge T^{1/4}$. To prove this, take the full product $d$ of prime factors at most $T^{1/4}$ of each element, with multiplicities. If $d\ge\sqrt T$, choose a partial product first reaching $\sqrt T$. It is at most $T$. The quotients after dividing by these products are distinct, since a collision would give a pair of height at most $T$. There are at most $A/\sqrt T$ such quotients. If $d<\sqrt T$, divide by $d$ itself. Again the quotients are distinct, and Lemma~\ref{lem:sieve} bounds their number.
+
+For the preceding rectangle, if $\sqrt2 z_j\le T$ then it contains at most one of the fractions. Indeed the ratio of two has numerator and denominator bounded by the area before reduction. Otherwise the longer side is at least $\sqrt T$. Fixing the shorter coordinate allows the last paragraph to be applied on the longer side. Summing over the $j$ with $z_j\ge1$, we get in each group
+\[
+                    \#\{R\le z\}\ll z/\log T+1+\log z\quad(z\ge1). \tag{6}
+\]
+Only the unweighted number of nonempty rectangles contributes to the last two terms.
+
+For groups of mass $r\ge M^{-1/2}$, of which there are at most $\sqrt M$, apply (6) at $z=Mr(\log T)e^{-u}$, $u\ge0$. By (2) the probability over these groups that $R<z$ is
+\[
+          O(e^{-u/2})+O\big(M^{-1/4}\sqrt{1+L_0}\big).
+\]
+Integrate up to $L_0$, beyond which the event is empty. The remaining groups have total mass at most $-2\E(\log r)/\log M$. Use the unweighted estimate from Section~4.3 on these groups, adding their total mass times $\log\log T$. Equation (5) now gives
+\[
+ \E\big(\log(Mr\log T/R)\big)_+
+ \ll 1+M^{-1/4}(1+L_0)^{3/2}
+       +\frac{(1+\log^+(B/M))\log\log T}{\log M}.
+\]
+Consequently $L$ is at least $\log(M\log T)+J$ minus this error. Combining with (3), (4) and the absolute lower bound on $J$ proves Lemma~\ref{lem:graph}.\hfill$\square$
+
+\newpage
+\section{Proof of the lower bound}
+Set $\delta=x/n$. Every pair has intersection measure at least $\delta^2/2$. In fact, with $H$ as in Section~3, the common centres already contribute $\delta/H$ when $H\delta\le2$. Otherwise the conditional interval for $m$ has length $H\delta$ and contains at least $\lfloor H\delta\rfloor$ integers representing distinct residues modulo $H$. Hence
+\[
+ \Wi(x)\ge\frac2n\int\binom{F_x}{2}\ge\frac{n-1}2\delta^2\ge\frac{x^2}{4n}.
+\]
+When $\log n<1/x$ this also supplies the exponential term, after adjusting constants.
+
+Suppose now $\log n\ge1/x$, with $x$ sufficiently small. If there are few pairs of height less than $A_0sn$, Proposition~\ref{prop:sparse} already gives a fixed power of $x$. Otherwise take a maximal matching among pairs with height at most $T=\exp(C_3s)$, where $C_3$ is a large absolute constant to be fixed.
+
+If the matching has fewer than $n/256$ edges, remove its endpoints. This leaves $N\asymp n$ vertices, mutually separated by height greater than $T$, with at least $n^2/64$ edges of height less than $B=A_0sn$. Apply Lemma~\ref{lem:graph}. Here $M\asymp n$, $\log^+(B/M)=O(1+\log s)$, and $\log M\ge1/x-O(1)$. For any fixed $C_3$ both error factors in \eqref{eq:graph} tend to zero as $x\downarrow0$. Thus $\log T\le C_4A_0s$ with $C_4$ absolute and independent of $C_3$. Choose $C_3>C_4A_0$ to obtain a contradiction.
+
+Each matched pair contributes common-centre intersection measure at least $x/(nT)$. At a point with $k$ hits at most $\lfloor k/2\rfloor\le(k-1)_+$ matched pairs are hit together. We get
+\[
+                       \Wi(x)\ge x/(256T).
+\]
+This proves the lower bound for small $x$. Monotonicity extends it to $0<x\le1$.
+
+\section{Constructions for the upper bound}
+Set $M=\lfloor n/x\rfloor$. For any $n$ distinct speeds at most $M$, retain only the arcs whose centre $a/v$ is reduced. Arcs belonging to the same speed have disjoint interiors. Between speeds $v,w$, two retained centres have circular distance at least $1/(vw)$ and the sum of the radii is at most that distance, since $x(v+w)\le2n$. Thus
+\[
+              \Wi(x)\le\frac xn\sum_{v\in V}\left(1-\frac{\varphi(v)}v\right).
+                                                               \tag{7}
+\]
+
+We use $\pi(Y)\asymp Y/\log Y$ for large $Y$, where $\pi$ counts primes. The upper bound follows by applying Lemma~\ref{lem:sieve} with $Z=\sqrt Y$ and adding $\sqrt Y$. For the lower bound put $k=\lfloor Y/2\rfloor$. Each prime power level contributes at most one to the corresponding valuation of $\binom{2k}{k}$. Hence $4^k/(2k+1)\le\binom{2k}{k}\le(2k)^{\pi(2k)}$. Choose absolute $a,\lambda>0$ so $(aY,Y]$ contains at least $\lambda Y/\log Y$ primes.
+
+\subsection{Smaller lists}
+Fix $0<\eta<\lambda/4$. For $\log n<\eta/x$ and sufficiently small $x$ we have $\log M\le2\eta/x$ and $M\ge n/(2x)$. Choose $n$ distinct primes from $(aM,M]$. Equation (7) yields $\Wi(x)\le x/(aM)\ll x^2/n$.
+
+\newpage
+\subsection{Larger lists}
+Suppose $\log n\ge\eta/x$. Put $Z=\exp(c_0/x)$ with $c_0$ small enough that $Z\le\sqrt M$. We first check the elementary bound
+\[
+                    \prod_{p\le Z}(1-1/p)^{-1}\le20\log Z
+\]
+for large $Z$. Take independent geometric variables with $\Prob(K_p\ge j)=p^{-j}$ for $j\ge0$ and set $S=\prod_{p\le Z}p^{K_p}$. With $m=\lfloor Z\rfloor$, the inequalities $\lfloor m/p\rfloor\ge m/(2p)$ for $p\le m$ and $\log(m!)\le m\log m$ give
+\[
+      \E\log S=\sum_{p\le Z}\frac{\log p}{p-1}\le4\log Z.
+\]
+At least half the mass lies on $S\le Z^8$. Each integer $j$ receives mass at most $j^{-1}\prod_{p\le Z}(1-1/p)$, so the harmonic sum gives the stated bound.
+
+For each $d\le M^{1/3}$ with no prime factor at most $Z$, use the numbers $dp$ with $\sqrt M<p\le M/d$ prime. They are all distinct since the prime above $\sqrt M$ is unique. There are at least $c_1M/(d\log M)$ choices of $p$, with $c_1$ absolute, since $M/d\ge M^{2/3}$. Splitting each integer into its factors supported on primes at most $Z$ and the remaining part gives
+\[
+ \sum_{j\le M^{1/3}}\frac1j
+ \le \prod_{p\le Z}(1-1/p)^{-1}
+        \sum_{\substack{d\le M^{1/3}\\p\mid d\Rightarrow p>Z}}\frac1d .
+\]
+Thus at least $c_2 M/\log Z$ numbers up to $M$ have no prime divisor at most $Z$, for an absolute $c_2>0$. Choose $c_0<c_2/2$ as well, so there are at least $n$ such speeds. For any $n$ of them, (7) gives
+\[
+       \Wi(x)\le \frac xn\sum_{p>Z}\frac{\lfloor M/p\rfloor}{p}
+          \le\sum_{j>Z}j^{-2}\le 2/Z .
+\]
+This proves the upper bound for small $x$. For the remaining $x\le1$ use $\Wi(x)\le1$ and adjust constants. This completes the proof of Theorem~\ref{thm:main}.\hfill$\square$
+
+\section*{Context}
+Hu and Jing \cite[Sections 5--7]{HJ} relate a dense graph of ratios of height $O(n)$ to loss at coincident centres. We use this distinction between types of overlap. The proof above supplies its own graph estimate with a spacing parameter and treats the other pairs by lifting. No claim of priority or formal verification is made.
+
+\begingroup\small\linespread{1.0}\selectfont
+
+\paragraph{Contribution and prior work.}
+The proposed contribution is the two-sided dependence on both $x$ and $n$, including the exponentially small term at small $x$. The estimates do not identify a common constant in the two exponents.
+
+\paragraph{Research process.}
+The author initiated the project. OpenAI Codex was used extensively for the mathematics,
+programming, drafting and internal checks. This report makes no claim of formal verification
+or publication priority.
+
+\begin{thebibliography}{1}
+\bibitem{HJ}
+X.~Hu and Y.~Jing, \emph{Near optimal gap in the Lonely Runner Conjecture} (2026), version 1.
+\url{https://arxiv.org/abs/2610.23790v1}
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,873 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=29mm,bottom=30mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\heading}[2]{%
+  \thispagestyle{start}
+  \noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill \paperid}\par
+  \vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{14pt}
+  \noindent{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{8pt}
+  \noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+  \vspace{12pt}
+  \noindent\begin{minipage}{\linewidth}\small\noindent{\color{accent}\sffamily\bfseries Abstract.}\enspace #2\end{minipage}\par
+  \vspace{10pt}{\color{quiet}\hrule height 0.35pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\running}{Choosing a primitive direction in a random plane lattice}
+\newcommand{\paperid}{STRUCTURE\enspace / \enspace S3}
+\hypersetup{pdftitle={Choosing a primitive direction in a random plane lattice},pdfauthor={Jiaxuan Ren}}
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\detp}[2]{[#1,#2]}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\heading{Choosing a primitive direction\\in a random plane lattice}{%
+Can one choose exactly one primitive direction of almost every
+unimodular plane lattice by testing each vector separately?
+We rule out a measurable rule even if each vector carries all its
+residues in an independent random profinite frame. The test may have
+unbounded support. A Fourier inversion on each congruence level
+makes certain conditional averages continuous. A second moment
+estimate bounds the mass of the test in every projective residue
+class. Together these give a continuous real function whose values
+are uniformly close to integers and which must cross a half-integer.
+Fractional weights admit a different behavior, as a Gaussian example
+shows.}
+%
+\vspace{6pt}\par\noindent{\footnotesize\sffamily\color{quiet}The author extends special thanks to ChatGPT 6.3.\hfill AI-assisted research. No external peer review.}\par
+
+\section{The selection problem}
+
+Write $\Zh=\prod_p\Z_p$ and
+$\Pp=\prod_p(\Z_p^2\setminus p\Z_p^2)$, with independent uniform
+labels at the primes. Let $\Gamma=\SL_2(\Z)$. Choose a Haar random
+lattice of covolume one, represented by $g$ in a measurable fundamental
+domain for $\Gamma\backslash\SL_2(\R)$. Use row vectors. Independently
+choose $R$ with Haar probability on $\GL_2(\Zh)$. Each primitive
+integer row $a$ gives a real vector $ag$ and a label $aR\in\Pp$.
+Replacing $g$ by $\gamma g$ and $R$ by $\gamma R$ just reindexes the
+rows. In particular the law of the marked lattice does not depend
+on the fundamental domain.
+
+\begin{theorem}\label{th:selection}
+There is no measurable $f:\R^2\times\Pp\to\{0,1\}$ satisfying
+$f(-x,-r)=f(x,r)$ and
+\begin{equation}\label{eq:selection}
+                   \sum_{a\in\Z^2_{\prim}} f(ag,aR)=2
+                      \quad\text{almost surely}.
+\end{equation}
+\end{theorem}
+
+Each direction is represented by two opposite primitive vectors.
+The rule can inspect the individual vector and its label but has
+no other input. The theorem includes a test depending only on the
+real vector. It does not prevent choosing the shortest vector up to
+sign when the entire lattice is available.
+
+One source of the question is the study of simultaneous avoidance
+for integer speeds. When several families of speeds are represented
+by two long arithmetic directions, a limiting first moment can be
+expressed as a sum over primitive directions of a horizontal lattice.
+A zero conditional overlap between nonparallel rows would lead to
+a selector of the form \eqref{eq:selection} if the total weight were
+constant and concentrated in one direction. The present paper
+addresses the selection problem itself. All theorems below are
+independent of any assumption on speeds.
+
+\subsection{Why the indicator hypothesis matters}
+
+There is a positive, strictly fractional, radial $f$ satisfying
+\eqref{eq:selection} without labels. Put
+\[
+   H(r)=(2\pi r^2-1)e^{-\pi r^2},\qquad
+   f(x)=2\sum_{j\ge1}H(j|x|)\quad (x\ne0).
+\]
+In two dimensions $H(|x|)$ has Fourier transform $-H(|x|)$ for
+the kernel $e(-x\cdot\xi)$, where $e(t)=\exp(2\pi i t)$.
+The dual of a plane lattice of covolume one is its quarter turn.
+Poisson summation therefore gives a sum of zero over the lattice.
+Removing $H(0)=-1$ and grouping by content gives
+\eqref{eq:selection}. In one dimension Poisson summation gives
+\[
+         f(x)=1-4\pi |x|^{-3}
+                   \sum_{j\ge1} j^2 e^{-\pi j^2/|x|^2}<1 .
+\]
+For $|x|\ge(2\pi)^{-1/2}$ positivity follows from the first series.
+For smaller $|x|$ put $u=1/|x|>2$. The subtracted quantity is at
+most $32\pi e^{-4\pi}\sum_{j\ge1} j^2e^{-4\pi(j^2-1)}<1$.
+The grouping is absolutely convergent, and the radial function is
+integrable by the sum of $j^{-2}$.
+
+\subsection{Plan and conventions}
+
+All label measures are probabilities. We use the primitive Siegel
+mean formula, in the normalization of \cite[(0.1)]{ky}. For any
+nonnegative test $h$, or any integrable test,
+\begin{equation}\label{eq:mean}
+       \E\Theta h=\frac1{\zeta(2)}\int h,\qquad
+       \Theta h=\sum_{a\in\Z^2_{\prim}}h(ag,aR).
+\end{equation}
+Indeed each $aR$ has the uniform primitive law, so that integrating
+$R$ first gives the ordinary formula. This also applies to tests on
+the projective quotient
+$\Rr=\prod_p\mathbf P^1(\Z_p)$ obtained by dividing the labels by
+units. The mean of a selector forces $\int f=2\zeta(2)$. Changes
+on null sets do not affect the sum almost surely.
+
+We first show that a hypothetical selector uses only projective
+labels. At each exact conductor we obtain a Fourier relation.
+In the unmarked case it already yields a contradiction. For the
+general case we prove a variance estimate uniform in the level.
+For background on the second moment of the primitive Siegel
+transform see \cite[Remark 0.4]{ky}. We need a
+version with the labels present. We then test the variance estimate
+against an individual projective class at an enlarged modulus.
+The resulting area estimate permits a passage to all primes
+preserving the integer obstruction.
+
+\section{Fourier inversion at one conductor}\label{sec:duality}
+
+Let $f$ satisfy the symmetry in Theorem~\ref{th:selection}, with
+constant sum $s$ in place of $2$. For this section $f$ need only
+be bounded and integrable. Thus $s=\int f/\zeta(2)$.
+For $c\ge1$ write $E_c$ for conditional expectation given the label
+modulo $c$, keeping the real variable fixed. Let $\mu$ denote the
+M\"obius function, $\varphi$ Euler's totient, and put
+\[
+ \Delta_c=\sum_{b\mid c}\mu(c/b)E_b,\qquad f_c=\Delta_c f,\qquad
+ F_c(x,r)=\sum_{(d,c)=1}\mu(d)f_c(d x,d r).
+\]
+Sums over divisors and dilation indices use positive integers.
+Modulo one there is a single label. The series converges absolutely
+in $L^1$ for each label, by the sum of $d^{-2}$. Put
+$\detp{x}{y}=\det\binom{x}{y}$ and
+$\widehat H(\xi)=\int_{\R^2} H(y)e(-\detp{\xi}{y})\,dy$.
+
+\begin{prop}\label{pr:fourier}
+Both $f_c$ and $F_c$ depend only on the projective class of $r$
+modulo $c$, and are even in $x$. For each primitive residue $r$
+one has
+\begin{equation}\label{eq:dual}
+              F_c(x,r)=-\frac1c\,\widehat{F_c}(x/c,r)
+                         \quad\text{for a.e. }x.
+\end{equation}
+The Fourier transform is in the real variable alone. In particular
+$F_c(\cdot,r)$ has a continuous version vanishing at infinity.
+\end{prop}
+
+\subsection{Passing to all lattice rows}
+
+Independence across primes gives $E_a E_b=E_{\gcd(a,b)}$.
+Each $\Delta_c$ is the product, at the primes $p^e\Vert c$, of
+the level $e$ average minus the level $e-1$ average, with other
+primes averaged out. These are orthogonal projections in $L^2$.
+We extend $f_c$ and $F_c$ by zero to nonprimitive residues modulo $c$.
+For either extended function $J$ we have, for $p\mid c$,
+\begin{equation}\label{eq:zero}
+            \sum_{z\bmod c:\ z\equiv z_0\bmod c/p} J(x,z)=0 .
+\end{equation}
+The primitive lifts are equally likely. A fibre with no primitive
+lifts is zero, and each allowed dilation permutes the primitive
+residues.
+
+Conditional on $R\bmod b$, a primitive row $aR$ is uniform among
+the primitive lifts of its residue. At a prime dividing $b$ this
+follows by completing any prescribed lift of a primitive first row
+to an invertible matrix with the given reduction. At other primes
+use transitivity. Taking conditional expectations and then the
+projection gives a constant primitive sum $s_c=s\one_{c=1}$ for
+$f_c$, for every invertible frame modulo $c$ and almost every $g$.
+This holds also on the full real group by reindexing. Hence
+\begin{equation}\label{eq:allrows}
+ \sum_{a\in\Z^2\setminus\{0\}}F_c(ag,aR)=s_c,\qquad
+        \frac1{c^2}\sum_{z\bmod c}\int F_c(y,z)\,dy=s_c .
+\end{equation}
+In the first identity, group the dilations by the resulting row.
+Rows whose content meets $c$ vanish, and otherwise the sum over
+all divisors of the content is zero unless it is one. Absolute
+integrability follows by \eqref{eq:mean} and two summations of
+inverse squares. The second identity follows from \eqref{eq:zero}
+for $c>1$, and from $\sum\mu(d)/d^2=1/\zeta(2)$ for $c=1$.
+
+\subsection{Averaging a shear}
+
+Take a primitive residue $r$ and complete it by $s_0$ with
+$\detp r{s_0}=1\bmod c$. Choose any unit $u$ modulo $c$.
+For the real rows use $x,z(x)+t x$ with $\detp{x}{z(x)}=1$.
+Haar measure has the class of $dx\,dt$ in these coordinates.
+For the frame rows use $r,u s_0$. Average over $0\le t<c$.
+The parallel rows contribute
+$2\sum_{k\ge1}F_c(kx,kr)=2 f_c(x,r)$ by M\"obius inversion.
+For a nonzero second coefficient $j$, each residue $a$ of the first
+coefficient supplies intensity $1/c$ on the line
+$\detp{x}{y}=j$, parametrized by $y=jz(x)+t' x$.
+The notation $\delta(\detp{x}{y}-j)\,dy$ means precisely $dt'$.
+
+Do this at $d x,d r$ for $(d,c)=1$, retaining second frame row
+$u s_0$. Reindex the first coefficient modulo $c$ by multiplication
+by $d$, and average over the units $u$. Put
+\[
+ G_b(y)=\av_{u\in(\Z/c)^\times}\sum_{a\bmod c}
+                    F_c(y,a r+b u s_0).
+\]
+For $\psi\in C_c^\infty(\R^2)$, $y=\rho\theta$, $\rho>0$, $|\theta|=1$,
+put
+\[
+ L_b(v,\theta)=\int\psi(x)\left(
+       \frac1c-\sum_{\substack{j\ne0\\ j\equiv b\bmod c}}
+                    \delta(v\detp{x}{\theta}-j)\right)dx.
+\]
+Using both identities of \eqref{eq:allrows}, the preceding average
+gives
+\begin{equation}\label{eq:shear}
+ 2\int f_c(d x,d r)\psi(x)\,dx
+      =\frac1c\sum_{b\bmod c}\int G_b(y)L_b(d\rho,\theta)\,dy .
+\end{equation}
+
+\subsection{An integrable bound for inversion}
+
+We use the unconditional estimate $\sum_{j\le X}\mu(j)\ll
+X/\log^6(2X)$, for example from \cite[Theorem 1.1, (9)]{ll}.
+For each fixed $c$ this implies
+\begin{equation}\label{eq:mertens}
+  \sum_{\substack{j\le X\\(j,c)=1}}\mu(j)\ll_c
+          \frac{X}{\log^6(2X)},\qquad
+                 \sum_{(j,c)=1}\frac{\mu(j)}j=0 .
+\end{equation}
+Indeed convolve $\mu$ with the indicator of integers supported
+on primes dividing $c$. The sum of the reciprocals of these
+integers is finite and its tail beyond $\sqrt X$ is $O_c(X^{-1/4})$
+by comparison with the sum of their inverse square roots.
+For the second identity use partial summation and take the limit
+of the Dirichlet series from the right of one.
+
+Write $\psi_\theta(t)=\int\psi(x)\delta(\detp{x}{\theta}-t)\,dx$.
+Its support and all smooth norms are uniformly bounded. Poisson
+summation on $c\Z+b$ gives
+\begin{equation}\label{eq:poisson}
+ L_b(v,\theta)=-\frac1c\sum_{h\ne0}e(hb/c)
+                      \widehat\psi_\theta(hv/c)
+             +\one_{b=0\bmod c}\frac{\psi_\theta(0)}v .
+\end{equation}
+The hat here is the ordinary one-dimensional Fourier transform.
+For small $v$ the original kernel is constant. At infinity it is
+a constant divided by $v$ plus a rapidly decreasing function, also
+after differentiation of that remainder. The nonzero-line sum
+integrated against a smooth majorant of $|\psi|$ is uniformly bounded.
+This justifies the integrations in \eqref{eq:shear}.
+
+Uniformly in the truncation $D$, partial summation in
+\eqref{eq:mertens} gives
+\[
+ \left|\sum_{\substack{d\le D\\(d,c)=1}}\mu(d)L_b(d\rho,\theta)\right|
+ \ll_{c,\psi}\frac1{\rho(1+\log^+(1/\rho))^3}.
+\]
+Indeed before $1/\rho$ use the bounded kernel and derivative
+$O(\rho)$ in the dilation variable. Beyond $\max(1,1/\rho)$
+use the bound $O(1/(d\rho))$ and derivative $O(1/(d^2\rho))$.
+The latter part costs at most a constant times
+$\rho^{-1}\int_{\max(1,1/\rho)}^\infty dt/(t\log^6(2t))$
+including the endpoint bounds.
+
+For $g_c(z)=\max_{r\bmod c}|f_c(z,r)|$ we have
+$|G_b(y)|\ll_c\sum_{k\ge1}g_c(k y)$. Integrability of the
+majorant against $|G_b|$ follows on putting $z=ky$ from
+\[
+ \int\frac{g_c(z)}{|z|}
+     \sum_{k\ge1}\frac1{k(1+\log^+(k/|z|))^3}\,dz
+       \ll\int g_c(z)\frac{1+\log^+|z|}{|z|}\,dz<\infty .
+\]
+Use boundedness near zero and integrability elsewhere.
+This avoids separately integrating the last term of
+\eqref{eq:poisson} against $G_b$ without cancellation.
+
+\subsection{The finite transform}
+
+Multiply \eqref{eq:shear} by $\mu(d)$ and sum over $(d,c)=1$.
+The preceding bound permits passing to the limit first at $y\ne0$.
+The last term of \eqref{eq:poisson} vanishes by \eqref{eq:mertens}.
+For fixed such $y$, the other terms are absolutely summable in
+$d,h$ by rapid decay. Set
+\[
+ B_h(y,r)=\frac1{c^2}\sum_{b\bmod c}e(hb/c)G_b(y)
+    =\frac1{c^2}\sum_{z\bmod c}F_c(y,z)
+                  \av_{u\in(\Z/c)^\times}e(hu\detp r z/c).
+\]
+The change of variables replaces the unit by its inverse.
+If $(h,c)>1$, \eqref{eq:zero} gives $B_h=0$, since the frequency
+reads a lower level. Otherwise $B_h=B_1$. Grouping by $|hd|$,
+the sum over $d$ now includes all divisors of any surviving
+frequency. Only $hd=\pm1$ remains. By joint sign symmetry and the
+unit average, $B_1$ is even in $y$. Thus
+\[
+          F_c(x,r)=-\int B_1(y,r)e(-\detp x y/c)\,dy
+                         \quad\text{a.e.}
+\]
+The right side is unchanged by unit multiples of $r$. By inversion,
+\[
+                 f_c(x,r)=\sum_{(k,c)=1}F_c(kx,kr)
+                         \quad\text{in }L^1 .
+\]
+Hence $f_c$ depends only on the projective class of $r$ as well.
+Both functions are even in $x$.
+
+Finally $\sum_{u\bmod c}^{*} e(ut/c)=\sum_{j\mid(c,t)}j\mu(c/j)$
+by the divisor expansion of the unit indicator. Terms with $j<c$
+in $B_1$ vanish by \eqref{eq:zero}. For $j=c$, the condition
+$\detp r z=0\bmod c$ on primitive $z$ leaves precisely the
+$\varphi(c)$ unit multiples of $r$. Consequently $B_1(y,r)=F_c(y,r)/c$,
+proving Proposition~\ref{pr:fourier}. The continuous version follows
+by the Riemann--Lebesgue lemma. Since $E_b f=\sum_{c\mid b}f_c$,
+taking $b$ through factorials shows that $f$ itself has a
+projective version. \hfill$\square$
+
+
+\section{A second moment uniform in the modulus}\label{sec:variance}
+
+We now work on $\Rr$ with its probability $\nu$. Write
+$N_d=d\prod_{p\mid d}(1+1/p)$ for the number of projective classes
+modulo $d$. We use $aR$ also for its projective class. The transforms
+$\Theta h$ and $\vartheta h=\Theta h/2$ count oriented rows and
+unoriented rows respectively, with $h$ even in the real variable.
+
+\begin{prop}\label{pr:variance}
+For every even $h\in L^1\cap L^2(\R^2\times\Rr)$,
+\begin{equation}\label{eq:variance}
+       \E\vartheta h=\frac1{2\zeta(2)}\int h,\qquad
+       \Var(\vartheta h)\le\frac1{\zeta(2)}\int |h|^2 .
+\end{equation}
+The same constant works with all prime powers present.
+\end{prop}
+
+\subsection{Unfolding}
+
+First work at finite level, with the real test smooth, compactly
+supported away from zero and a finite sum of angular modes.
+Unfold the first primitive row in $\E\overline{\Theta h}\,\Theta h$.
+Its real value $x$ has intensity $dx/\zeta(2)$ and its label $r$ is
+uniform. The second basis row is $z(x)+t x$ as above, with $t$
+uniform on $[0,1)$. Indeed primitive rows form the orbit of $(1,0)$
+under $\Gamma$, whose stabilizer shifts $t$ by integers and acts on
+the frame by the same change of basis. The frame law is Haar, and
+\eqref{eq:mean} fixes the constant. The two parallel rows contribute
+$2h(x,r)$ in the second factor.
+
+For a primitive integer row $(l,j)$ with $j\ne0$, conditional on $r$,
+the label $s$ of this row is uniform at every prime on
+\begin{equation}\label{eq:shell}
+                     v_p\detp r s=v_p(j),
+\end{equation}
+independently across primes. Valuations of determinants of
+projective rows always use primitive lifts. To see transitivity of
+the stabilizer, take $r=(1,0)$. At valuation zero the second row
+can be written $(u,1)$ and the stabilizer acts by translations.
+At positive valuation $k$ it can be written $(1,p^k u)$ with $u$ a
+unit, and diagonal units suffice. Denote the resulting averaging
+operator by $U_{|j|}$. It is independent of $l$. The product law
+comes from the frame, first on every finite set of primes.
+
+Summing $l$ in the reduced classes modulo $|j|$ and averaging $t$
+gives intensity $\varphi(|j|)/|j|$ in the coefficient $l+jt$.
+Thus, with $m(h)=\int h/\zeta(2)$,
+\[
+ Th(x,r)=\sum_{j\ne0}\frac{\varphi(|j|)}{|j|}
+       \int (U_{|j|}h)(y,r)\delta(\detp x y-j)\,dy
+\]
+satisfies
+\begin{equation}\label{eq:varianceidentity}
+ \Var(\Theta h)=\frac1{\zeta(2)}
+        \big(2\|h\|_2^2+\langle h,Th-m(h)\rangle\big).
+\end{equation}
+All integrations in the unfolding are legitimate for the absolute
+values, since on the two compact supports $|j|$ is bounded and
+$x$ stays away from zero. It suffices to prove
+\begin{equation}\label{eq:T}
+                    \|Th-m(h)\|_2\le2\|h\|_2 .
+\end{equation}
+
+\subsection{The local factors}
+
+On the exact conductor $c$ component, the local eigenvalue of $U_j$
+for $p^e\Vert c$ and $k=v_p(j)$ is
+\[
+ \lambda_{p,e}(k)=
+ \begin{cases}
+     1&k\ge e,\\
+     -1/p& k=e-1,\ e=1,\\
+     -1/(p-1)& k=e-1,\ e\ge2,\\
+     0&k<e-1 .
+ \end{cases}
+\]
+At $k=e-1$ one averages over all children except the prescribed
+child, in a family of size $p+1$ at the first level and $p$ later.
+At smaller $k$ one averages entire fibres of the previous level.
+The local eigenvalue is one at the other primes. Write
+\[
+ a_c(j)=\frac{\varphi(j)}j\prod_{p^e\Vert c}\lambda_{p,e}(v_p(j)),
+ \qquad D_c(z)=\sum_{j\ge1} a_c(j)j^{-z}.
+\]
+For $\Re z>1$, putting $t_p=p^{-z}$, local summation gives
+\begin{equation}\label{eq:euler}
+ D_c(z)=\frac{\zeta(z)}{\zeta(z+1)}
+      \prod_{p^e\Vert c} t_p^{e-1}
+                       \frac{t_p-1/p}{1-t_p/p}.
+\end{equation}
+Indeed the original local sum is $(1-t_p/p)/(1-t_p)$, and the
+modified sum is $t_p^{e-1}(t_p-1/p)/(1-t_p)$.
+The added rational factors have unit modulus on $\Re z=0$.
+
+We also have
+\begin{equation}\label{eq:partial}
+   \sum_{j\le X}a_c(j)=\kappa_c X+O_c(\log(2X)),\qquad
+                       \kappa_c=\one_{c=1}/\zeta(2).
+\end{equation}
+The product of eigenvalues is periodic modulo $c$. Expand
+$\varphi(j)/j=\sum_{d\mid j}\mu(d)/d$. The periodic average on
+the multiples of $d$ incurs an error $O_c(1)$ in the count.
+This gives the logarithmic error and an absolutely convergent
+main coefficient, which equals
+$\lim_{z\downarrow1}(z-1)D_c(z)$ by partial summation. For $c>1$
+the product in \eqref{eq:euler} has a zero at $z=1$.
+
+\subsection{Mellin calculation}
+
+Fix a unit vector in the label subspace of conductor $c$, choosing
+the constant $1$ for $c=1$. Take a
+real-variable mode $H(u)e^{i m\phi}$ in polar coordinates, with
+$m$ an even integer. The image has the same angular frequency and
+label vector. Let $V(R)$ be its radial coefficient under $T$, and
+$B$ the constant to be subtracted, zero except in the mode $c=1,m=0$.
+For small $R$ we have $V(R)=0$. At infinity
+\begin{equation}\label{eq:Mdecay}
+       V(R)=B+O_{c,H,m}(\log(2R)/R).
+\end{equation}
+Indeed at $x=(R,0)$ the expression is
+$R^{-1}\sum_{j\ne0}a_c(|j|)\eta(j/R)$ with $\eta$ the integral of
+the smooth planar mode in its first coordinate. Apply
+\eqref{eq:partial} and partial summation, noting that
+$\kappa_c\int\eta=B$.
+
+Let $\mathcal M H(s)=\int_0^\infty H(u)u^{s-1}du$. For $\Re s<0$
+integrate in $R$ first. The factor $\delta(Ru\sin\phi-j)$ gives
+$|j|^{s-1}|u\sin\phi|^{-s}$ when the signs agree and zero otherwise.
+Absolute convergence follows from the sum of $j^{\Re s-1}$. Thus
+\begin{equation}\label{eq:Mellin}
+ \begin{aligned}
+   \mathcal M V(s)&=A_m(s)D_c(1-s)\mathcal M H(2-s),\\
+   A_m(s)&=\int_0^{2\pi}|\sin\phi|^{-s}e^{i m\phi}\,d\phi .
+ \end{aligned}
+\end{equation}
+By \eqref{eq:Mdecay} the left side continues meromorphically to $\Re s<1$ as
+\[
+  \int_0^1 V(R)R^{s-1}\,dR+
+  \int_1^\infty (V(R)-B)R^{s-1}\,dR-B/s .
+\]
+This is $\mathcal M(V-B)(s)$ on $0<\Re s<1$. The beta integral
+and integration of the derivative of
+$(\sin\phi)^{1-s}e^{i(2j+1)\phi}$ over $[0,\pi]$ give
+\[
+ A_0(s)=2\sqrt\pi\,\frac{\Gamma((1-s)/2)}{\Gamma((2-s)/2)},\qquad
+ A_{\pm 2l}(s)=A_0(s)\prod_{j=0}^{l-1}\frac{s+2j}{2-s+2j}
+                   \quad(l\ge0).
+\]
+
+\subsection{The line of the norm}
+
+Put $\Lambda(z)=\pi^{-z/2}\Gamma(z/2)\zeta(z)$. Its functional
+equation gives
+\[
+ A_0(s)D_1(1-s)=2\frac{\Lambda(1-s)}{\Lambda(2-s)}
+               =2\frac{\Lambda(s)}{\Lambda(2-s)}.
+\]
+For completeness, if $P(t)=\sum_{j\ge1}e^{-\pi j^2t}$, apply
+Poisson summation to $1+2P(t)$ and split the Mellin integral at
+one. This gives
+\[
+ \Lambda(z)=\frac1{z-1}-\frac1z+
+       \int_1^\infty P(t)(t^{z/2}+t^{(1-z)/2})\,\frac{dt}{t},
+\]
+which gives both continuation and the stated symmetry.
+For $s=1+i\tau$ the two completed functions in the last ratio
+are conjugate. All the added factors in \eqref{eq:euler} and in
+the angular recurrence have unit modulus here. Consequently
+\begin{equation}\label{eq:unit}
+                   |A_m(1+i\tau)D_c(-i\tau)|=2,
+\end{equation}
+with the product continued across removable singularities.
+
+Here are details justifying the boundary passage. By
+\eqref{eq:mertens}, partial summation gives locally uniform
+convergence of $\sum\mu(n)n^{-w}$ on $\Re w\ge1$, and a bound
+$O(1+|w|)$. This series equals $1/\zeta(w)$ in the open half-plane.
+Taking limits from the right gives $\zeta(1+it)\ne0$ for $t\ne0$.
+The reciprocal bound holds on the boundary with value zero at $w=1$.
+At $s=1$ the ratio of simple poles
+is bounded. For $1/2\le\Re s\le1$, $|\Im s|\ge1$, the gamma ratio
+in $\Lambda(s)/\Lambda(2-s)$ grows at most polynomially by
+Stirling's formula. The same is true of $\zeta(s)$, for example by
+\[
+           \zeta(s)=\frac{s}{s-1}
+                -s\int_1^\infty(t-\lfloor t\rfloor)t^{-s-1}dt .
+\]
+The finitely many angular and local factors stay bounded.
+The factor $\mathcal M H(2-s)$ decays faster than any inverse
+power along vertical lines, uniformly on this strip.
+
+Mellin Plancherel for $s=\sigma+i\tau$, $1/2\le\sigma<1$, now gives
+\[
+ \int_0^\infty|V(R)-B|^2R^{2\sigma-1}dR
+   =\frac1{2\pi}\int_{\R}
+      |A_m(s)D_c(1-s)\mathcal M H(2-s)|^2d\tau .
+\]
+As $\sigma\uparrow1$, dominated convergence, \eqref{eq:unit} and
+Plancherel evaluate the limit on the right as
+$4\int_0^\infty|H(u)|^2u\,du$. Fatou's lemma on the left gives
+\eqref{eq:T} for this mode. Orthogonality gives the estimate for
+the whole test. Equations \eqref{eq:varianceidentity} and
+\eqref{eq:T} prove \eqref{eq:variance}.
+
+Finally the test class is dense for the sum of the $L^1$ and $L^2$
+norms, by truncation, finite-level conditional expectations,
+smoothing and angular Fej\'er means. The mean formula gives $L^1$
+convergence of the transforms, and the variance estimate gives
+$L^2$ convergence of the centered transforms. Their limits agree,
+proving Proposition~\ref{pr:variance}. \hfill$\square$
+
+\section{Area in a projective residue class}\label{sec:area}
+
+Return to the selector $f$ of \eqref{eq:selection} in its projective
+version. Put $m_f(r)=\int_{\R^2} f(x,r)\,dx$. An $L^1$ bound alone
+would allow very large conditional masses in small residue classes.
+
+\begin{prop}\label{pr:area}
+There exist finite $C,L$ depending on $f$ such that for every $q\ge1$
+and every projective class $\rho\bmod q$,
+\begin{equation}\label{eq:area}
+          E_q m_f(\rho)\le C\,4^{\omega(q)}(2+\log q)^L ,
+\end{equation}
+where $\omega(q)$ counts distinct prime factors.
+\end{prop}
+
+\subsection{Lifting the modulus}
+
+Almost surely there is a unique unoriented row $b$ selected by $f$.
+The label $r=bR$ of the selected row has density $m_f/(2\zeta(2))$
+with respect to $\nu$. Indeed its probability of lying in a set $B$
+is $\E\vartheta(f\one_B)$. By absolute continuity fix $\eta>0$ so
+that any event of $\nu$-probability below $\eta$ has selected-label
+probability below $1/4$.
+
+Fix $q\ge2$ and let $S$ be its prime divisors. Take $Q=q^k$, with a
+fixed $k$ so large that $\sum_p p^{-k}<\eta/2$. Fix \emph{any}
+projective class $\rho\bmod Q$ and primitive lifts $\rho_p$.
+For a label $r$ let
+\[
+ j_p=v_p\detp{r_p}{\rho_p},\quad e_p=v_p(Q),\qquad
+                   t=\prod_{p\in S}p^{j_p}.
+\]
+Under the uniform label law the probability of $j_p\ge j$ is
+$1/N_{p^j}$ for $j\ge1$, so $\E j_p=p/(p^2-1)\le2/p$.
+Thus the probability of any $j_p\ge e_p$ is below $\eta/2$. Also
+\[
+                   \E\log t\le2\sum_{p\mid q}\frac{\log p}p
+                                     \ll \log(2+\log q).
+\]
+Split at $Y=2+\log q$. The primes above $Y$ contribute at most
+$2(\log q)/Y$ and below $Y$ use the first Mertens estimate
+\cite{mertens}. Taking $D=(2+\log q)^{L_0}$ with $L_0$
+sufficiently large, Markov's inequality and absolute continuity
+give, under the law of the selected label,
+\begin{equation}\label{eq:event}
+       \Prob(\mathcal E)\ge3/4,\qquad
+       \mathcal E=\{j_p<e_p\ (p\in S),\quad t\le D\}.
+\end{equation}
+We have made no independence assumption for the selected label.
+
+\subsection{A simultaneous estimate for input classes}
+
+Split the frame into $R_S$ and $R_{-S}$ at the primes of $S$ and
+the remaining primes. Set
+\[
+ h(x,r_{-S})=\E_{r_S}\big(f(x,r_{-S},r_S)\mid r_S\bmod Q=\rho\big),
+ \qquad M=\frac1{2\zeta(2)}\int h(x,r_{-S})\,dx\,d\nu_{-S}.
+\]
+Then $0\le h\le1$ and $2\zeta(2)M=E_Qm_f(\rho)<\infty$.
+For $d\mid Q$ and input class $i\bmod d$ use unoriented primitive
+rows to form
+\[
+ T_{d,i}=\sum_{a\bmod d=i}h(ag,aR_{-S}),\qquad
+ X_d=\max_i|T_{d,i}-M/N_d|.
+\]
+The congruence on $a$ refers to its projective class. We claim
+\begin{equation}\label{eq:simultaneous}
+        \E X_d^2\le \E\sum_i|T_{d,i}-M/N_d|^2\le2M .
+\end{equation}
+Insert the independent $R_S$. Replacing the input condition by
+$aR_S\bmod d=i$ permutes the indices without changing the sum of
+squares. Each new term is governed by \eqref{eq:variance} for
+$h(x,r_{-S})\one_{\{r_S\bmod d=i\}}$. Its mean is $M/N_d$ and
+variance at most $2M/N_d$, since $h^2\le h$. Summing proves the claim.
+
+For any primitive $b$ and any allowed $t\le D$ with all $j_p<e_p$,
+let $U_{t,b}$ be the sum of $h(ag,aR_{-S})$ over unoriented primitive
+$a$ satisfying $v_p\detp a b=j_p$ for $p\in S$.
+Two primitive rows have the same projective class modulo $d$ if and
+only if their determinant is divisible by $d$. Inclusion--exclusion
+therefore gives, with $q_0=\prod_{p\mid q}p$,
+\[
+ U_{t,b}=\sum_{u\mid q_0}\mu(u)T_{tu,\,b\bmod tu},\qquad
+ w_t=\sum_{u\mid q_0}\frac{\mu(u)}{N_{tu}}
+       =\frac1{N_t}\prod_{\substack{p\in S\\p\nmid t}}\frac p{p+1}
+                     \prod_{p\mid t}(1-1/p).
+\]
+All these $tu$ divide $Q$. We have
+\[
+        w_t\ge\frac1t\prod_{p\mid q}\frac{p-1}{p+1}
+                    \ge\frac1{\zeta(2)D(1+\log q)^2},
+\]
+using $\prod_{p\mid q}(1+1/p)=\sum_{u\mid q_0}1/u\le1+\log q$.
+Thus simultaneously for every $t,b$,
+\begin{equation}\label{eq:low}
+ U_{t,b}\ge w_t M-Z,\qquad Z=\sum_{t\ {\rm allowed}}\sum_{u\mid q_0}X_{tu},
+ \qquad \E Z\le D\,2^{\omega(q)}\sqrt{2M}.
+\end{equation}
+This simultaneous bound allows $b$ and $t$ to be chosen after the
+frame has been observed.
+
+\subsection{Two rows cannot both qualify}
+
+For almost every fixed $(g,R_{-S})$ there is exactly one chosen
+direction for almost every $R_S$. Fix such outer data. Write
+$h_\alpha(a)$ for the value of the conditional average at
+$(ag,aR_{-S})$ using output class $\alpha\bmod Q$ instead of $\rho$.
+Almost surely the chosen $b$ has $h_\sigma(b)>0$ where
+$\sigma=bR_S\bmod Q$. For any fixed row the event of its being
+chosen within a class of zero conditional probability is null.
+There are only countably many rows.
+
+On $\mathcal E$, suppose $U_{t,b}>0$. Then there is an $a$ with
+$h_\rho(a)>0$ and
+\[
+          v_p\detp a b=j_p=v_p\detp{\rho_p}{\sigma_p}<e_p
+                              \qquad(p\in S).
+\]
+Here any lifts of $\sigma$ suffice. The two rows are nonparallel.
+Keep these two rows and all outer data fixed and resample $R_S$.
+At $p\in S$ the output pair is uniform on the orbit of pairs with
+this determinant valuation, by the transitivity used in
+\eqref{eq:shell}. This is also the law of two independent uniform
+labels conditional on that valuation. The condition has positive
+probability, and the compact group acts transitively. Every pair of
+lifts of $(\rho,\sigma)$ already satisfies the condition, since
+$j_p<e_p$. Hence these two output classes occur together with
+positive probability and their higher digits are independent under
+that conditioning. The conditional probability of choosing both
+rows is $h_\rho(a)h_\sigma(b)>0$, a contradiction.
+
+It follows that $U_{t,b}=0$ almost surely on $\mathcal E$.
+By \eqref{eq:event} and \eqref{eq:low},
+\[
+        \frac{3M}{4\zeta(2)D(1+\log q)^2}
+                   \le\E Z\le D\,2^{\omega(q)}\sqrt{2M}.
+\]
+Therefore $M\ll 4^{\omega(q)}D^4(1+\log q)^4$. Averaging over all
+lifts of the original class modulo $q$ proves \eqref{eq:area}.
+The case $q=1$ follows from the mean formula. \hfill$\square$
+
+
+\section{A continuous function close to integers}
+
+We finish the proof of Theorem~\ref{th:selection}.
+We use the same dilation coefficients at all conductors, putting
+\[
+       F(x,r)=\sum_{d\ge1}\mu(d) f(d x,r),\qquad
+       T_p H(x,r)=H(p x,r).
+\]
+The sum of the integrals of the absolute values is finite. Since
+$f$ takes values in $\{0,1\}$, only finitely many nonzero terms
+occur almost everywhere. Thus $F$ is an integrable integer-valued
+function. By projective invariance and the definitions in
+Section~\ref{sec:duality},
+\begin{equation}\label{eq:common}
+            \Delta_c F=\prod_{p\mid c}(1-T_p) F_c .
+\end{equation}
+Each term on the right has a continuous version vanishing at infinity.
+For $c=1$, \eqref{eq:dual} at zero gives $-\int F_1=-2$ by
+\eqref{eq:allrows}. For $c>1$, a factor $1-T_p$ vanishes at zero.
+Consequently
+\begin{equation}\label{eq:origin}
+                (\Delta_c F)(0,r)=-2\one_{c=1}.
+\end{equation}
+
+\subsection{Bounds by conductor}
+
+From \eqref{eq:dual} and \eqref{eq:common},
+\[
+ \sup_x|\Delta_c F(x,r)|
+ \le\frac{2^{\omega(c)}\zeta(2)}c
+                \sum_{a\mid c}|\mu(c/a)| E_a m_f(r).
+\]
+Indeed $\int|F_c(\cdot,r)|\le\zeta(2)\int|f_c(\cdot,r)|$, since
+unit multiples have the same projective label. At most
+$2^{\omega(c)}$ divisors occur. Proposition~\ref{pr:area} gives
+\begin{equation}\label{eq:w}
+   \sup_{x,r}|\Delta_c F(x,r)|\le C' w(c),\qquad
+            w(c)=\frac{16^{\omega(c)}(1+\log c)^L}c .
+\end{equation}
+Increase $L$ to a nonnegative integer if needed.
+
+For $P\ge3$ let $\mathcal D_P$ consist of positive integers whose
+prime factors are at most $P$, and $\mathcal E_P$ of those with all
+prime factors larger than $P$. Both contain one. We have
+\begin{equation}\label{eq:split}
+   S_P=\sum_{d\in\mathcal D_P}w(d)\ll_L(1+\log P)^{L+16},\qquad
+   V_P=\sum_{\substack{q\in\mathcal E_P\\q>1}}w(q)^2\ll_L P^{-1/2}.
+\end{equation}
+For $P\ge e^4$ put $\sigma=1/\log P$. Use
+$(1+\log d)^L\ll_L\sigma^{-L}d^\sigma$ and bound the product
+\[
+            \prod_{p\le P}\left(1+\frac{16}{p^{1-\sigma}-1}\right).
+\]
+Its logarithm differs from $16\sum_{p\le P}1/p$ by
+$O(1+\sigma\sum_{p\le P}\log(p)/p)=O(1)$, as $p^\sigma\le e$.
+The two Mertens estimates \cite{mertens} give the first assertion.
+For the second, $q>P$ and
+$\sum_{q\ge1}256^{\omega(q)}(1+\log q)^{2L}q^{-3/2}<\infty$
+by comparison with the Euler product at exponent $5/4$.
+
+\subsection{Small primes and large primes}
+
+Split the label as $(r_-,r_+)$ into the primes up to $P$ and the
+remaining primes, with probabilities $\nu_-,\nu_+$. In $r_-$ retain
+\emph{all} powers of every small prime. For $q\in\mathcal E_P$ put
+\[
+      G_q(x,r)=\sum_{d\in\mathcal D_P}\Delta_{dq}F(x,r),\qquad
+      H_P(x,r_-)=G_1(x,r).
+\]
+Since $w(dq)\le w(d)w(q)$ for these coprime factors, the series for
+each $q$ converges uniformly and absolutely, with
+$|G_q|\le C'S_P w(q)$. For each $r_-$ the function $H_P$ is
+continuous on the whole plane, tends to zero at infinity and has
+$H_P(0,r_-)=-2$ by \eqref{eq:origin}.
+
+For almost every $x,r_-$ the functions $G_q$ are the exact conductor
+projections of $F(x,r_-,\cdot)$ on the remaining primes. To see this
+first sum over $d\mid\prod_{p\le P}p^k$. The finite sum is the
+corresponding projection with only $k$ digits retained at the small
+primes. Now let $k\to\infty$ and use conditional expectation
+convergence together with uniform convergence of the series.
+These countably many assertions hold simultaneously. We can work
+on bounded regions of the plane when using probability measures.
+
+Project $F(x,r_-,\cdot)$ onto any finite modulus $Q\in\mathcal E_P$.
+The result is $\sum_{q\mid Q}G_q$. The terms are orthogonal in
+$L^2(\nu_+)$ and the constant term is $H_P$. Thus the squared distance
+to $H_P$ is at most $(C'S_P)^2 V_P=o(1)$, uniformly in $Q$.
+Let $Q$ increase by divisibility through all finite levels on these
+primes. Martingale convergence and Fatou's lemma give
+\begin{equation}\label{eq:varianceend}
+       \int |F(x,r_-,r_+)-H_P(x,r_-)|^2\,d\nu_+(r_+)
+                      \le (C'S_P)^2 V_P .
+\end{equation}
+This step does not require an initial $L^2$ assumption on $F$.
+
+Fix $P$ so large that the right side is below $1/16$. Fix $r_-$
+for which the conclusions hold for almost every $x$. The distance
+from $H_P(x,r_-)$ to the integers is then at most $1/4$ for almost
+every $x$, by integrality and \eqref{eq:varianceend}. Continuity gives
+the same restriction everywhere. But a continuous function starting
+at $-2$ and tending to zero must cross a half-integer. This proves
+Theorem~\ref{th:selection}. \hfill$\square$
+
+\paragraph{Scope.}
+The proof uses independence and the full general linear frame law
+at every prime. It gives no quantitative lower bound on the error
+of approximate selectors. In the unmarked case the same inversion
+immediately excludes any nonzero constant finite multiplicity for
+an even indicator, since then $F=F_1$ itself is continuous and
+integer-valued almost everywhere. The full labeled case used
+uniqueness in Section~\ref{sec:area}. This research draft makes
+no claim of formal verification, priority or a general solution
+of the lonely runner problem.
+
+
+\paragraph{Contribution and prior work.}
+The earlier theory of the primitive Siegel transform is discussed by Kelmer and Yu \cite{ky}. We use the stated number-theoretic estimates \cite{ll,mertens}. The question addressed here is whether a measurable test applied separately to each marked primitive direction can select exactly one. The result concerns that selection problem, with no unconditional implication for all runner sets.
+
+\paragraph{Research process.}
+The author initiated the project. OpenAI Codex was used extensively for the mathematics,
+programming, drafting and internal checks. This report makes no claim of formal verification
+or publication priority.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ky} D. Kelmer and S. Yu,
+\href{https://arxiv.org/pdf/1802.09645}{\emph{The second moment of
+the Siegel transform in the space of symplectic lattices}},
+arXiv:1802.09645.
+We refer to the preprint for the normalization of the primitive
+transform and the discussion of the plane case.
+\bibitem{ll} E. S. Lee and N. Leong,
+\href{https://arxiv.org/pdf/2208.06141\#page=2}{\emph{New explicit
+bounds for Mertens function and the reciprocal of the Riemann zeta
+function}}, arXiv:2208.06141, Theorem 1.1, (9).
+\bibitem{mertens} T. Tao,
+\href{https://terrytao.wordpress.com/2013/12/11/mertens-theorems/}{\emph{Mertens'
+theorems}}, 11 December 2013.
+\end{thebibliography}
+\end{document}

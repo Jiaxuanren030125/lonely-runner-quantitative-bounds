@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=29mm,bottom=30mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec,array}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\heading}[2]{%
+  \thispagestyle{start}
+  \noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill \paperid}\par
+  \vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{14pt}
+  \noindent{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{8pt}
+  \noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+  \vspace{12pt}
+  \noindent\begin{minipage}{\linewidth}\small\noindent{\color{accent}\sffamily\bfseries Abstract.}\enspace #2\end{minipage}\par
+  \vspace{10pt}{\color{quiet}\hrule height 0.35pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\running}{A height bound for every number of runners}
+\newcommand{\paperid}{HEIGHT\enspace / \enspace H}
+\hypersetup{pdftitle={The lonely runner bound up to height 2.00005 N for every N},
+ pdfauthor={Jiaxuan Ren},pdfsubject={Computer-assisted research report. Substantial use of OpenAI Codex.}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Ec}{\mathcal E}
+\newcommand{\ph}{\varphi}
+\newcommand{\wat}{\vartheta}
+\newcommand{\bad}{\mathcal B}
+\numberwithin{equation}{section}
+\begin{document}
+\heading{The lonely runner bound up to\\height 2.00005 N for every N}{%
+Let $N$ count the runners including the stationary observer. We obtain the conjectured distance for all $N\ge2$ when the largest of the $N-1$ distinct positive integer speeds, after division by their common divisor, is at most $2.00005\,N$. The argument uses a permutation of signed residue classes and a finite list of implications about multiples of one integer. Choosing primes in the four odd classes modulo eight permits a common count of repeated uses of those implications. The proof includes finite computations, with a replay package, and uses an explicit estimate for primes in progressions.}
+
+\section{Statement and comparison}
+On $\T=\R/\Z$ write $\|z\|$ for distance to the nearest integer. For a set $V$ of $n=N-1$ distinct positive integers define
+\[
+ M(V)=\max_{t\in\T}\min_{v\in V}\|tv\|,\qquad
+ H(V)=\frac{\max V}{\gcd(V)}.
+\]
+All runners start together. A common factor in the speeds can be removed because multiplication by a positive integer maps $\T$ onto itself.
+
+\begin{theorem}\label{main}
+For every integer $N\ge2$,
+\[
+                 20000 H(V)\le 40001 N\quad\Longrightarrow\quad M(V)\ge1/N.
+\]
+The following larger height factors also suffice under the indicated hypotheses.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Lower bound on $\log N$ &27&31&45&85&850\\
+Upper bound on $H(V)/N$ &2.00015&2.00020&2.00030&2.00040&2.00050\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+The distance is sharp. For $V=\{1,\ldots,N-1\}$ take $t=1/N$, and for the upper bound take the smallest circular gap between consecutive points among $0,t,\ldots,(N-1)t$, counting multiplicity. Optimality of the height factor remains open.
+
+\paragraph{Prior work.}
+Tao \cite{Tao} considered bounded speeds. For large $n$, Bohman and Peng \cite[Theorem 1.3]{BP} and Pomerance \cite[p.~2]{Pom} reached $2n$ minus a sublinear quantity. Bonfioli \cite{Bon} studied dense finite windows and special prime cases. The Math-Research project notes \cite{Kim} report a fractional hitting argument for $1.98n$. Silver \cite[Theorem 1.4]{Sil} uses signed classes, doubling orbits and a shift of a single obstruction for certain prime offsets. We use these ideas. Throughout, $n$ counts speeds and $N=n+1$.
+
+Two recent manuscripts reach beyond twice the number of speeds. Wu and Peng \cite[eq.~(1)]{WP} give an explicit $\eps>0$ and require $n\ge\lceil\exp(X^2)\rceil$ with $\eps=1/X$ and $X=(10^{10}P)^{1000}$ for a specified positive integer $P$. Their theorem uses $(2+\eps)n$. Dumitru and Nacu \cite[Theorems 1.1--1.3]{DN} give a sufficiently-large-$N$ result with an unspecified positive margin and prove stability statements. Their folding argument and their Proposition 3.1 helped shape our counting and local restrictions. Neither their asymptotic analysis nor their reported formalization is an input to our proof.
+
+\paragraph{Contribution of this paper.}
+Our claim concerns a particular numerical height for \emph{every} population, with no reliance on a smaller-dimensional lonely runner theorem. The arithmetic comparison with the explicit constants of \cite{WP} follows from $X\ge10^{10000}$. We make no comparison with the best possible unspecified constant in \cite{DN}. In particular, the qualitative existence of a positive margin is already in the literature. The proposed proof combines a fixed implication for 41 multipliers, control of the contributions of five simultaneous multipliers, and integer certificates that settle the smaller populations.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Population & Argument for the main bound\\
+\midrule
+$2\le N\le7841$ & small offsets and three exceptional populations, \S\ref{early}\\
+$7842\le N<20000$ & elimination at height $2N$, \S\ref{medium}\\
+$20000\le N<300000$ & a separate scan above $2N$, \S\ref{raised}\\
+$300000\le N\le2\cdot10^7$ & ordered multiplicities, \S\ref{order}\\
+$2\cdot10^7\le N\le6\cdot10^{11}$ & prime intervals by trial division, \S\ref{trial}\\
+$N\ge\exp(27)$ & an analytic prime estimate, \S\ref{tail}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Acknowledgements and review.}
+The author extends special thanks to ChatGPT 6.3.
+The author initiated this project. OpenAI Codex was used extensively to develop mathematical arguments, write programs, draft the text and carry out internal checks. These checks include separate AI-assisted readings. This report has not undergone external peer review. No claim of formal verification or priority is made.
+
+\paragraph{Reading the table.}
+The overlaps between population ranges are intentional. In particular $\exp(27)<6\cdot10^{11}$. Small numerical cases, the fixed implication, and the counting computations contribute to the proof. Section~\ref{check} identifies the files and the arithmetic used to check them.
+
+\section{Empty classes and missing speeds}\label{fold}
+From now on put $U=\max V$ after division by the common divisor. Suppose $M(V)<1/N$. Thus every time admits a speed at distance \emph{strictly} less than $1/N$. Write $A=1_V$, extended by zero outside $[1,U]$. In the lemmas that follow take $N\ge5$ and $U\le9N/4$.
+
+For a prime $p=2N+c>U$ with $1\le c\le N/4$, index opposite nonzero residues by $1\le b\le (p-1)/2$. Put
+\[
+ F_b=A(b)+A(p-b),\quad G_b=A(2b)+A(p-2b),\qquad
+ \W_p=\{b:F_b>0,\ G_b=2\}.
+\]
+Call $b$ exceptional if $F_b=0$ and $G_b<2$. We shall count positions in $\W_p$, retaining the prime as part of the label.
+
+\begin{lemma}\label{budget}
+The number of exceptional indices is $(c+1)/2+|\W_p|$. At an exceptional index exactly one of $2b,p-2b$ belongs to $V$. If it is $2b$, then $b<c$. If it is $p-2b$, then $p-2b<c$. Consequently
+\begin{equation}\label{fund}
+ 1+|\W_p|\ \le\ |\Ec_c|,\qquad
+ \Ec_c=\{b:0<b<c,\ 2\mid b,\ b\notin V,\ 2b\in V\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The successor map $b\mapsto |2b|_p$, where the right side denotes the least absolute residue in absolute value, permutes the indices. Thus the number of zeros of $F$ minus the number of twos of $G$ equals $(p-1)/2-|V|=(c+1)/2$. Cancelling the positions where $F_b=0$ and $G_b=2$ proves the count.
+
+Taking the inverse of $b$ modulo $p$ as numerator over $p$ leaves only residues $\pm1,\pm2$ that can obstruct. Hence at an exceptional index $G_b=1$. Call its speed $y$ and change the sign of the numerator $a$ so that $ay\equiv2\pmod p$. At
+\[
+                          t=\frac{a+c/(yN)}{p}
+\]
+this speed is exactly at distance $1/N$. A new obstructing speed $w$ must start at a signed residue $-j$ with $j\ge3$, taking the multiple of $p$ nearest after the shift. Indeed the shift is positive, and all residues with absolute value below three have already been accounted for. We have
+\begin{equation}\label{shift}
+  2w+jy=\ell p,\qquad |jy-\ell c|<2y,\qquad \ell\ge1.
+\end{equation}
+The congruence follows by multiplying by $y$. The inequality follows from $|jN-cw/y|<p$ after substitution. Thus $y<\ell c$ and $w>\ell N-y>\ell(N-c)$, whence $\ell\le2$. If $y$ is odd and $\ell=2$, parity gives $j\ge4$, so again $y<c$. If $y$ is even we have $y<2c$, as needed.
+
+For each positive odd $i<c$, at most one of $i$ and $(p-i)/2$ can be exceptional, since the former requires $A(i)=0$ and the latter $A(i)=1$. The remaining exceptional positions are even indices in $\Ec_c$. Subtract the $(c-1)/2$ odd groups from the count to get \eqref{fund}.
+\end{proof}
+
+\begin{lemma}\label{elementary}
+The following restrictions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $1\le d\le N/4$ at least one of $d,2d$ belongs to $V$.
+\item If $2\le d\le N/4$ is missing, every invertible class modulo $d$ contains a speed in $(2N-2d,2N+2d)$.
+\item If $2\le d\le N/4$ is missing, $3N/2<u\le2N$ and $\gcd(u,d)=1$, then some member of $\{u-d,u,u+d\}$ belongs to $V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i) use $(1+1/(3N))/d$. Any multiple $kd$ with $k\ge3$ has $1/N\le k/(3N)\le3/4$. For other speeds the shift in residue units is at most $3/4$, leaving distance at least $1/4\ge d/N$ in those units.
+
+For (ii) use $(a+1/(2N))/d$ with $a$ a unit modulo $d$. Present multiples have $k\ge2$ and $k/(2N)\le9/16$. A blocking nonmultiple must have $av\equiv-1\pmod d$ and $|v/(2N)-1|<d/N$. These classes run over all units. For (iii) choose $au\equiv-1\pmod d$ and use $(a+1/u)/d$. Multiples are safe since $1/N\le k/u\le3/4$ for those present. A nonmultiple must have $|s+v/u|<d/N$ for a nonzero integer $s\equiv av\pmod d$. As $0<v/u<3/2$, this forces $s=-1$, $v\equiv u\pmod d$ and $|v-u|<du/N\le2d$.
+\end{proof}
+
+\section{A finite implication independent of the population}\label{fixed}
+Suppose $U\le 2N+t<p=2N+c$ with $t\ge0$ and $c\le N/4$. In this section assume either $t=0$ or $c\le N/8$. Set
+\[
+ J=\{1,\ldots,28\}\cup\{30,31,32,34,36,40,42,46,48,50,52,54,60\}.
+\]
+\begin{lemma}\label{ray}
+If $x$ is a positive integer, $c\le x$ and $120x\le N-c$, then
+\[
+             p-8x\in V\quad\Longrightarrow\quad
+                       jx\in\W_p\text{ for some }j\in J.
+\]
+\end{lemma}
+\begin{proof}
+Write $A_j=A(jx)$ and $B_i=A(p-ix)$. Suppose $B_8=1$ and the conclusion fails. Here and below a clause asserts that at least one of its literals is true.
+
+\emph{Lower speeds.} We have $A_j\vee A_{2j}$ for $1\le j\le60$. If $d=jx\le N/4$ this is Lemma~\ref{elementary}(i). Otherwise $2d\le N-c$, $d>c+t$ and $D=p-d<2N$. Since $\gcd(d,D)=1$, take $bd\equiv-1\pmod D$. A blocker at $(b+1/N)/D$ must satisfy
+\[
+                 |mN+v|<D,\qquad v\equiv-md\pmod D
+\]
+for some integer $m$. Values $m\ge2$ or $m\le-4$ are impossible as $4N-D>U$. For $m=1$ we need $v<D-N$ but $v\ge D-d$, and $m=0$ would require a positive multiple below $D$. For $m=-3$ we have $3d<D$ and $3d+D>U$, but $v=3d$ fails the strict condition $v>3N-D\ge3d$. This leaves just $d,2d$, since $D+d=p>U$.
+
+\emph{Upper speeds.} Let $1\le j\le64$, $i\ge1$, $i+j\le120$, $d=jx$, $D=p-ix$. Then $N<D\le2N$, $d<D$, $2D-d>U$. When $\gcd(d,D)=1$, at time $b/D$ with $bd\equiv1\pmod D$ only residues $0,\pm d$ for the speed can obstruct. Thus we have the clause
+\begin{equation}\label{cap}
+             A_j\vee B_i\vee B_{i+j}\vee B_{i-j},
+\end{equation}
+with the last term removed if $i\le j$. To keep the clause valid without the coprimality hypothesis, include as alternatives the events
+\[
+ C_{q,r}=[p\equiv rx\bmod q],\qquad q\text{ prime},\
+ q\mid j,\quad r=i\bmod q\ne0.
+\]
+Indeed $\gcd(D,x)=1$ and $p>q$. For each $q$, at most one nonzero residue label can hold. This is a consequence of primality of $p$ and remains true when $q\mid x$.
+
+\emph{Forbidden repetitions.} For each $j\in J$, exclude both conjunctions
+\[
+               A_{2j} B_{2j} A_j,\qquad A_{2j} B_{2j} B_j.
+\]
+These exclusions express exactly the absence of a counted index $jx$.
+
+\emph{Certificate.} The script \path{P/ray.py} constructs the set of permitted clauses and checks membership of all 412 inputs in \path{P/ray.cnf}. The variable numbers for $A_j,B_i$ are $j$ and $128+i$, and the pairs $(q,r)$ have consecutive labels from 257 in increasing lexicographic order. To verify an added clause, negate all its literals and perform unit propagation using the earlier clauses in the listed order. A contradiction proves the added clause. All 509 lines in \path{P/ray.rup} pass this test, ending with the empty clause. This proves the implication.
+\end{proof}
+
+\subsection{How four primes use the same missing speed}
+Select four primes, one in each odd residue class modulo eight, all exceeding $\max(U,2N)$ and at most $2N+h$, where $h\le N/8$. Write $p_-$ and $p_+$ for their extremes. In the largest of the nested sets $\Ec_{p-2N}$ choose $e$ maximizing $\rho(e)=\ph(e)/e$, and set $R=\rho(e)$. Lemma~\ref{budget} guarantees a choice, and $e$ is even with $e\le h$.
+
+Take $0<a<1$, $2h\le aX$ and $120X\le N-h$. For integers $u$ in
+\begin{equation}\label{interval}
+               [p_+-8X+h,\ p_- -8aX-h),\qquad \gcd(u,e)=1,
+\end{equation}
+we have $3N/2<u\le2N$. By Lemma~\ref{elementary}(iii), each such $u$ supplies an odd speed $v\in\{u-e,u,u+e\}$. Choose the prime congruent to $v$ modulo eight and put $x=(p-v)/8$. Then $aX<x\le X$, so Lemma~\ref{ray} supplies $y=jx\in\W_p$. Each $v$ serves at most three $u$'s. For fixed $(p,y)$ each $j$ determines at most one $v$.
+
+If $j_*$ is the largest possible multiplier at such a $y$, each usable $j$ satisfies $aj_*<j\le j_*$. Counting in the displayed set $J$ gives at most seven choices for $a=3/4$ and ten for $a=2/3$. The lower bound for the count of $u$ in a half-open interval of length $L$ is $(L-e)R$, by taking whole blocks of length $e$. A second lower bound, by inclusion and exclusion, is $LR-2^{\omega(e)}$ with $\omega(e)$ the number of distinct prime divisors.
+
+\section{The infinite range}\label{tail}
+Let $g=0.000511$, $h=gN$, $a=2/3$, $X=(N-h)/120$ and $N\ge\exp(27)$. Thus $h>10^8$ and $aX>2h$. For each pair $(b,\delta)$ below, assume $\log N\ge b$ and $U\le(2+\delta)N$.
+\[
+ (27,.00015),\ (31,.00020),\ (45,.00030),\
+ (85,.00040),\ (850,.00050).
+\]
+We use Bennett, Martin, O'Bryant and Rechnitzer \cite[Theorem 1.2 and Table 1, pp.~431--432]{BMOR}. For each odd residue $r$ modulo eight and $z\ge2\,261\,078\,657$, their estimate gives
+\[
+                 |\wat(z;8,r)-z/4|<0.0005840\,z/\log z ,
+\]
+where $\wat$ sums the logarithms of the primes in the indicated class up to $z$. As $0.0005840(4+g+\delta)/b<(g-\delta)/4$, the interval $((2+\delta)N,(2+g)N]$ contains the four primes we need. The length in \eqref{interval} is at least
+\[
+                  L=8X/3-2h-.000361N.
+\]
+Since $2^{\omega(e)}\le 2\sqrt e$ and $1/R\le1+\log_2 N$, the count there is at least $(L-.000003N)R$. The former estimate follows by separating primes 2 and 3. For the latter, the $j$th prime is at least $j+1$. To check the error use $N\ge5\cdot10^{11}$ and the decrease of $(1+\log_2 N)/\sqrt N$.
+
+\subsection{The supply of indices}
+Define $T=1/(2R)\ge1$. Pair each positive integer $m\le h$ of odd 2-adic valuation with $2m$ if that integer is at most $h$. Each pair gives at most one element of the largest $\Ec_c$, since such an element is missing while its double is present. The smaller representative $m$ has the same $\rho$. Consequently each $|\Ec_c|$ is bounded by the number of these representatives with
+\[
+                 w(m)=\prod_{\substack{q\mid m\\q>2}}\frac q{q-1}
+                      =\frac1{2\rho(m)}\ge T,
+\]
+where products indexed by $q$ run over primes. Split according to divisibility by 3 and 5, and write $w(m)=w L_m$ where $w$ is the part from these two primes. The pairs consisting of $w$ and the number $b'$ of residue classes modulo 15 are
+\begin{equation}\label{groups}
+                (1,8),\quad (5/4,2),\quad (3/2,4),\quad (15/8,1).
+\end{equation}
+In a fixed group put $H_0=b'h/45$. For each $r$ coprime to 30 the number divisible by $r$ is at most
+\[
+               H_0/r+b'(1+\log_4 h).
+\]
+Indeed the densities for exact valuations $1,3,\ldots$ sum to $1/3$. On each nonempty level the error per residue class is at most one.
+
+The group contains at most $1.001H_0$ integers, and $\sum_m(L_m-1)\le .102H_0$. To see this, expand the product for $L_m-1$ over squarefree divisors $r>1$ coprime to 30, with weights $1/\ph(r)$. The main term coefficient is below $.10$ because
+\[
+ \log\prod_{q\ge7}\left(1+\frac1{q(q-1)}\right)
+ \le\sum_{q=7,11,13,17,19}\frac1{q(q-1)}+\frac1{22}
+ <.095\le\log(1.1).
+\]
+Expanding $r/\ph(r)$ as a divisor sum and using the harmonic sum gives
+\[
+ \sum_{r\le h,\ (r,30)=1}1/\ph(r)\le1.1(1+\log h).
+\]
+The error relative to $H_0$ is at most $45(1+\log_4 h)1.1(1+\log h)/h<.001$, a decreasing bound for $h\ge10^8$.
+
+For $\eta=.102$ put
+\[
+ f_w(t)=
+ \begin{cases}t&t\le(1+\eta)w,\\
+ \eta wt/(t-w)&t>(1+\eta)w,
+ \end{cases}
+ \qquad S(t)=\sum_{(w,b')\text{ in }\eqref{groups}}\frac{b'}{15}f_w(t).
+\]
+The total count and the bound on $\sum_m(L_m-1)$ give, for the number with $w(m)\ge T$, the upper bound $1.001H_0 f_w(T)/T$ in each group. Summing and using Lemma~\ref{budget} yields
+\begin{equation}\label{upper}
+                  |\W_p|\le \tfrac23(1.001)S(T)hR .
+\end{equation}
+
+\subsection{Counting high multiplicities}
+The function $S$ is convex between successive breakpoints and decreases after the last one. For $T\ge2$ evaluation at $2$ and $1653/800$ gives a right side of \eqref{upper} below $.31hR$. The ten-multiplier bound would imply $L-.000003N\le120\cdot.31h$, which fails.
+
+For $1\le T\le2$ count four uses per $(p,y)$ and estimate the excess separately. If $k>4$ multipliers can occur, then $k-4\le\binom{k}{5}$. Each five-element set $I$ of simultaneous multipliers requires
+\[
+           \tfrac23 X\max I<y\le X\min I,\qquad \lcm(I)\mid y.
+\]
+There are 1152 subsets $I\subset J$ of size five with $3\min I>2\max I$. Their total contribution above four uses is at most $CX+1152$ per prime, where
+\[
+ C=\sum_I\frac{\min I-\tfrac23\max I}{\lcm(I)}
+    =\frac{2219671999}{184423439200}.
+\]
+Indeed we count multiples of the indicated least common multiple in each interval, allowing one unit of rounding. Using at most three $u$'s per speed and summing \eqref{upper} over the four primes gives
+\begin{equation}\label{five}
+              L-.000003N
+ \le32(1.001)S(T)h+24TCX+12\cdot1152/R.
+\end{equation}
+The last term is below $.000001N$. At $1,551/500,551/400,1653/1000,2$, the sum of the first two terms is less than $L-.0001N$. Convexity gives this throughout $[1,2]$, a contradiction. The enumeration, fractions and endpoint comparisons are reproduced by \path{P/ray_plus.py}. This finishes the analytic range, including all five improvements in Theorem~\ref{main}.
+
+\section{Below the analytic cutoff}
+Here and below the finite calculations are parts of a computer-assisted proof. We specify the inequalities to verify and how the witnesses imply those inequalities. The smaller-population proof in Sections~\ref{early}--\ref{raised} uses no inference from a sample of speed sets.
+
+\subsection{Prime intervals from twenty million}\label{trial}
+For $2\cdot10^7\le N\le6\cdot10^{11}$ take $h=N/8000$, $a=3/4$ and $X=(N-h)/120$. Each odd class modulo eight has a prime in
+\[
+                  ((2+1/20000)N,(2+1/8000)N].
+\]
+To check this, for each class start at the smallest uncovered $N$ and test candidates in the interval downwards from its upper end. Each prime $p$ covers all integers from the current $N$ to $\lfloor(20000p-1)/40001\rfloor$ within the required range. The largest candidate is below $1200000^2$. A sieve generates all odd trial primes through $1200000$. Trial division through the square root suffices. The four classes $1,3,5,7$ require respectively $276070,276060,276069,276069$ consecutive blocks. The script runs both ordinary remainders and a faster divisibility test. For odd $q$ and unsigned $z<2^{64}$, the least residue of $zq^{-1}$ modulo $2^{64}$ is at most $\lfloor(2^{64}-1)/q\rfloor$ exactly when $q\mid z$. Multiplying a residue in this range by $q$ gives no overflow.
+
+For the four primes thus obtained, Lemma~\ref{budget} gives
+\[
+ |\W_p|\le R\sum_{\substack{b\le h\\2\mid b}}\frac1{\rho(b)}
+ \le Rh\prod_{q\ge3}\left(1+\frac1{q(q-1)}\right)<1.5hR .
+\]
+For the middle inequality, expand the odd part of the product into a sum over squarefree odd divisors. The logarithm of the product is at most $1/6+1/20+\sum_{j\ge7}1/(j(j-1))<\log1.5$. Whole blocks of length $e$ in \eqref{interval} give at least $(2X-4h)R$ integers. The seven-multiplier bound gives at most $3\cdot7\cdot4\cdot1.5hR$, strictly fewer.
+
+\subsection{Ordering the multiplicities}\label{order}
+For $300000\le N\le 2\cdot10^7$, the sieve in \path{P/ray_finite.py} works in consecutive blocks. At a block's left endpoint $N_0$, take the first prime in each odd class above $40001N_0/20000$. Use these four primes through $\lfloor(20000p_- -1)/40001\rfloor$ or the end of the range. Put $c_p=p-2N_0$, $h=\max c_p$, $c_*=\min c_p$. We use $120X\le N_0-h$. At the actual $N$ the offsets can only be smaller. The sets $\Ec_{p-2N}$ are nested inside the corresponding sets for $c_p$ for the same $V$. Thus the bounds below use the left endpoint without relating the speed sets at different populations. The choice of $e$ still uses the actual $N$.
+
+For each odd $c\le3001$ sort the list
+\[
+             P_c=(\rho(b):0<b<c,\ \nu_2(b)\text{ odd})
+\]
+in increasing order with repetitions. The maximum $h$ encountered is 1745. The pairing in Section~\ref{tail} shows that $R\in P_h$ and
+\[
+ |\W_p|\le k_p(R):=\#\{r\in P_{c_p}:r\le R\}-1.
+\]
+A negative bound excludes that $R$. With indices starting at zero one verifies $i\le .68 c P_c[i]$ for all the lists. Hence $k_p(R)\le .68 c_p R$ for feasible $R$.
+
+When $N_0>321h$ use $a=3/4$ and $X=(N_0-h)/120$, so $aX>2h$. Equation~\eqref{interval} gives at least $(2X-4h+c_*)R$ integers. If $2X-4h+c_*>21\cdot.68\sum_p c_p$, counting at most seven multipliers suffices. Otherwise the program can use the following second test, which also handles a failure of $N_0>321h$.
+
+Take $X=\lfloor(N_0-h)/120\rfloor$ and an integer $2h\le D<X$. For $D<x\le X$ the corresponding closed interval is
+\[
+                 p_+-8X+h\le u\le p_- -8(D+1)-h.
+\]
+Its number of integers coprime to $e$ is at least $(8(X-D-1)+1-4h+c_*)R$. For each $y$ compute the multiplicity $\#\{(j,x):j\in J,\ D<x\le X,\ jx=y\}$. Write $T_D(k)$ for the sum of the largest $k$ multiplicities, appending zeros as necessary. The upper bound for the same number of integers is $3\sum_p T_D(k_p(R))$. The check finds an admissible $D$ with strict contradiction for every feasible $R$ in each remaining block. Over $2384618$ blocks, the seven-multiplier test covers $19673562$ populations and the second test $26439$. Their sum is $19700001$.
+
+\section{Short prime offsets and small populations}\label{early}
+The calculations here give two interfaces. First, all $2\le N\le7841$ are settled for $U\le2N$. Second, for $N\ge7842$ a prime $2N+c$ with $1\le c\le29$ suffices for $U<2N+c$ and offsets 31 and 33 suffice for $U\le2N$. This section specifies the logical clauses used by the earlier programs, stored under \path{rounds/R004}. In the rest of this section let $U$ also denote an allowed upper bound on the largest speed.
+
+\subsection{Exceptional groups}
+Let $X_i$ denote the event that the small index $i<c$ is exceptional and $Y_i$ the event that $(p-i)/2$ is exceptional for odd $i<c$. In the first case $i,p-i,p-2i$ are absent and $2i$ is present. In the second case $(p-i)/2,(p+i)/2,p-i$ are absent and $i$ is present. Pair $X_i,Y_i$ for each odd $i<c$. Pair the smallest unused even $i<c$ with $2i$ when that member is still available below $c$, using a singleton otherwise. Repeat to exhaustion. Each group allows at most one true event. If $g_0$ counts the even groups and $z$ the groups with no true event, Lemma~\ref{budget} gives
+\begin{equation}\label{empty}
+                         z+|\W_p|=g_0-1 .
+\end{equation}
+In particular $c=1$ is impossible when the lemma applies. For $c=3,5$, we have $g_0=1$, so $\W_p$ is empty and each group contains a true event. This implies $U$ can be reduced to $2N$ whenever $N\ge4c$. Indeed all $p-i$ with odd $i<c$ are absent. If $X_2$ is true, $p-2$ and $p-4$ are absent. In the other case $c=5$ and $X_4$ holds. Then $4,p-4$ are absent and $2$ is present by Lemma~\ref{elementary}. If $p-2$ were present, $G_1=2$ would force $F_1=0$, so $Y_1$ is false and $X_1$ is true, excluding $p-2$.
+
+We may take only some of the predecessor positions. At a tested position, emptiness without exception forces both successors present. A full successor with a nonempty predecessor counts one unit in \eqref{empty}. For the count to be sound it suffices that the tested indices charged are distinct. Add a signal for a group with no exception by requiring a disjunction of the signal and all its event variables. Use the same principle for the units charged to $\W_p$. A counter records lower bounds on the number of true signals in a prefix. Pass the old thresholds forward, infer threshold one from a true new signal, and infer the next threshold from the preceding one together with that signal. Forbid threshold $g_0$ at the end. A genuine counterexample assigns the true counts and satisfies these clauses. Different primes share the speed variables, with distinct exception and counting variables.
+
+\subsection{Necessary disjunctions from test times}
+A membership variable for $v$ means $v\in V$. Values outside the allowed range are false. It is always permissible to retain extra candidates for a blocking speed. For clarity, here are the rules behind the tests. In the first three paragraphs $1\le x\le N$, and any parameter $r$ in a test is coprime to $x$.
+
+\paragraph{Multiples.}
+At $1/x$ the only possible blockers are multiples of $x$. This gives a two- or three-term disjunction if $3x>U$ or $4x>U$, respectively. If $3x\le 3N-U$, the time $(1+1/(3N))/x$ leaves only $x,2x$ as in Lemma~\ref{elementary}. Here the displacement is at most $U/(3N)\le 1-x/N$ in residue units for the nonmultiples.
+
+\paragraph{A sum of two representatives.}
+When $U<2r+x\le3N$, use $a/(2r+x)$ with $ar\equiv1\bmod(2r+x)$. The possible speeds are $x,r,r+x,2r$, by the residues $\pm1,\pm2$. When $r>N$ and $3N<2r+x\le4N$, include $r-x,r+2x$ as well, from residues $\pm3$.
+
+\paragraph{A shifted time.}
+For $2N-2x<r\le2N-x$ choose $ar\equiv-1\bmod x$ and use $(a+1/(2N))/x$. A blocker satisfies $|av-\ell x+v/(2N)|<x/N$. The integer part can be $0,-1,-2$. In the first case $v=x$. The second gives $v$ among $r,r+x,r+2x,r+3x$. The third requires $v>4N-2x$ in the class $2r$ modulo $x$. If $4N-2x<U\le9N/4$, then $x>7N/8$, so it suffices to include $2r+ix$ for $|i|\le4$. Under $U=2N$ the original list shortens to $x,r,r+x$.
+
+\paragraph{Nearby denominators.}
+For $D=2N+a$ with $N<D<3N$, $U<2D$, choose $0<x<D/2$ coprime to $D$ and $bx\equiv1\bmod D$. At $b/D$ take all positive representatives up to $U$ of $0,\pm x$ modulo $D$, and of $\pm2x$ as well if $a>0$. If $0<a\le N/4$ and $y=2x$ or $D-2x$, one can change the sign so $by\equiv2$. At $(b+a/(yN))/D$ remove $y$, retain all other original candidates, and add possible new blockers from \eqref{shift} with $(D,a)$ in place of $(p,c)$. Its derivation uses multiplication by two and is valid for even $D$ as a necessary condition. We need only $\ell=1,2$ if $U\le 3(N-a)$. For the shifted tests this bound is checked, and for each $\ell$ the test $|jy-\ell a|<2y$ gives at most four integers $j$. For $D=2N-j$ at height $2N$, the representative $x+D$ can be discarded if $x>j$.
+
+\paragraph{Middle positions.}
+For $U=2N$, $N/3<x<N/2$, and $2N-x<d\le3N-3x$ coprime to $x$, select $ax\equiv-1\bmod d$ and use $(a+1/N)/d$. Write $m=av-\ell d$. The condition $|mN+v|<d$ restricts $m$ to $1,0,-1,-2,-3$. The first two would require $v<d-N$ or $v<d$, whereas $v\ge d-x$ or $v\ge d$, respectively. For $m=-3$ the required $v>3N-d\ge3x$ is impossible since $3x+d>2N$ and $v\equiv3x\bmod d$. The remaining two cases leave $x,2x$.
+
+\subsection{From arithmetic to the finite verification}
+For small fixed $N$ the program may instead take reduced fractions $a/d\le1/2$, $2\le d\le 2U$, and form the sets
+\[
+ \{1\le v\le U:N\min(av\bmod d,(-av)\bmod d)<d\}.
+\]
+A counterexample must hit each such set with at most $N-1$ speeds. Branch on each member of the first unhit set, pruning when the number of disjoint unhit sets exceeds the remaining choices. These are necessary tests even without a theorem about denominators of maximizers. The cases $N=2,3$ also follow directly. For $N=3$ and reduced speeds $u<v$ use $t=a/(u+v)$ with $au$ equal to $\lfloor(u+v)/2\rfloor$ modulo $u+v$.
+
+For the infinite part of a fixed offset, the programs set $N=s+8k$, $k\ge0$, and use affine integer expressions for the speeds. Constant and slope comparisons certify range restrictions throughout each family. For two forms $a+bk$, $u+vk$, a common prime factor divides $av-bu$. For the forms used, the possible common prime divisors and simultaneous residue classes are enumerated, omitting any test with unresolved guards. Add the corresponding class literals as alternatives, with different classes for a prime mutually exclusive. A class forcing a smaller prime to divide $p$ can be dropped. When two different affine speeds coincide at an isolated $k$, give both their actual membership values. A position counted in \eqref{empty} is only used when its distinctness and its relation to all exceptional candidates are settled throughout the family.
+
+The computation either branches exhaustively with unit propagation or checks a sequence of consequences by reverse unit propagation (RUP) ending in a contradiction. The specific generator choices are supplied with the verifier. The following table states the interfaces actually used. It assumes $p=2N+c$ prime.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Odd $c$ & Range used & Allowed height\\
+\midrule
+1 & $N\ge5$ & $p-1$\\
+3, 5 & all $N\ge2$ & $p-1$\\
+7 through 21 & $N\ge4c$ & $p-1$\\
+23 through 29 & $N\ge320$ & $p-1$\\
+31 & $N\ge384$ & $2N$\\
+33 & $N\ge320$ & $2N$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The small-offset tests for $c=3,5$ include separate hitting tests below $4c$. Through $N=663$ the 13 cases left by offsets at most 13 also have a check using the first two primes above $2N$ together. From 664 through 7841, only $4776,6427,7054$ have first offset greater than 33. The primes used for them are respectively $(9587,9601)$, $(12889,12893,12899)$ and $(14143,14149)$. For $c=7,9,11,13$ the starts of the eight affine progressions have minimum $192,192,256,192$, respectively. The earlier fixed cases are checked individually. The largest ranges in the other rows use the same system with additional test times, as given in \path{WindowReview/extra.py} and \path{WindowReview/mix.py}.
+
+\section{Eliminating possible missing even speeds}\label{medium}
+This section uses $U\le2N$ and $7842\le N<300000$. Of these populations 8625 remain after short offsets. For each of them choose the first prime above $2N$ in each odd class modulo eight. Their increasing offsets satisfy $35\le c_1<\cdots<c_4\le N/4$.
+
+\subsection{Stronger bounds on the exceptional count}\label{exc}
+For $35\le c\le169$ and $U\le2N$ the verification in \path{A/budget.py} gives
+\begin{equation}\label{capbound}
+ |\W_p|\le
+ \begin{cases}
+ \lfloor c/6\rfloor &31\le c\le67,\\
+ \lfloor c/5\rfloor &69\le c\le113,\\
+ \lfloor c/4\rfloor &115\le c\le169.
+ \end{cases}
+\end{equation}
+A separate calculation in \path{A/budget4.py} gives the same bounds from $c=31$ through 169 for $U\le2N+4$ and $N\ge4c$. We give the reasoning for both, writing $t=0$ or 4 in $U\le 2N+t$.
+
+First let $2-c\le i<j\le c-2$ be odd with $i+j<2c-2t$. Put $u=(p-j)/2$, $v=(p-i)/2$, $d=v-u$. If $(d,v)=1$, then
+\[
+                       X_dY_{|i|}Y_{|j|}=0.
+\]
+Indeed $D=u+v$ lies strictly between $2N+t$ and $3N$. For $au\equiv1\bmod D$, a blocker at $a/D$ must be one of $u,v,2u,d$. The three events rule out $u,v,d$. If $j<0$, then $2u>p$, and if $j>0$ the event $Y_j$ rules out $2u=p-j$.
+
+Next take even $0<d<c$, $c<2i<c+d-t$, $j=i+d/2<c$, and $(d,p-2i)=1$. Then
+\[
+                         X_d X_i X_j=0.
+\]
+Otherwise $u=p-2i$ satisfies $2N+t-d<u<2N$. The unit class of $u$ in Lemma~\ref{elementary}(ii) leaves only $u,u-d$, both absent. The additional rule $X_i X_{3i/2}=0$ holds for even $i$ with $c<2i$ and $3i<2c$. Here $d=i$, coprimality is automatic and the possible additional candidate $u+d=p-i$ is excluded by $X_i$.
+
+To impose coprimality, a factor 2 in the first test occurs for even $d$ and $p\equiv i\bmod4$. In the second test $p-2i$ is odd. For each odd prime $q\mid d$ use the guard $p\equiv i\bmod q$ in the first test and $p\equiv 2i\bmod q$ in the second, unless the residue is zero, which is impossible. Nonzero classes for the same prime are mutually exclusive. Tests needing a guard beyond 17 can be omitted. If $B$ is the proposed bound in \eqref{capbound}, the assumption $|\W_p|\ge B+1$ allows at most $g_0-B-2$ empty groups in \eqref{empty}. A prefix counter enforces this. For every odd offset in the ranges stated the resulting formula gives a contradiction by RUP.
+
+\subsection{The 38 shorter tables}
+Besides Lemma~\ref{ray} use the 16 rows of \path{A/rays.txt} and the 22 rows of \path{D/roots.txt}. A row $(T_0,b,s,r,J')$ has the following meaning. Suppose $x\ge1$ is integral and
+\begin{equation}\label{short}
+         (s-1)x<c-t,\qquad c\le sx,\qquad T_0x\le N-c.
+\end{equation}
+Here $U\le2N+t<p$ and either $t=0$ or $c\le N/8$. When $r=-1$ there is no additional condition. For $r=0$ require $3\mid x$, and for $r=1,2$ require $p\equiv rx\bmod3$. Then
+\[
+          p-bx\in V\quad\Longrightarrow\quad jx\in\W_p
+                                     \text{ for some }j\in J'.
+\]
+To check each row, use $A_j,B_i$ as in Lemma~\ref{ray}. The inequalities \eqref{short} make $B_i$ false for $i<s$. For $2j\le T_0$ use $A_j\vee A_{2j}$ as before. For $s\le j\le T_0$ we have $jx\ge c$ and $p-2jx\ge3c$. Thus if $A_j,B_j$ are false the index cannot be exceptional, giving $A_j\vee B_j\vee B_{2j}$. For $1\le j\le T_0$, $s\le i$ and $2i+j\le2T_0$ we have $N<D=p-ix\le2N$ and $2D-jx\ge2N+4c$. Use \eqref{cap}, including the coprimality guards and omitting rows that would require a prime above 31. Specialize the guards for 3 when the residue condition is supplied. Add $B_b$ and the exclusions for $J'$ from Lemma~\ref{ray}. The two programs \path{A/rays.py} and \path{D/roots.py} check contradictions for the two tables. Every usable rule has thus been verified without any assumption of independence of the congruences.
+
+\subsection{Using a bound repeatedly}
+Maintain a superset of all missing even speeds below a cutoff. When extending this cutoff, first add every new possibility. For each $c$, include all unexamined even positions below $c$ as well, and compute the maximum size of a subset without a pair $d,2d$. This is a union of paths, one for each uninterrupted doubling chain, and the maximum on a path of $m$ vertices is $\lceil m/2\rceil$. Subtracting one gives an upper bound on $|\W_p|$ by \eqref{fund}. Call the minimum of this bound, the trivial $\lfloor c/2\rfloor$, and any applicable bound from \eqref{capbound} or below, $K_c$. Negative $K_c$ is already a contradiction.
+
+For a proposed missing even speed $e$ use test centers $u$ from Lemma~\ref{elementary}(iii). Each of the three candidate speeds for such a center must have an applicable rule if the test is to be used. Each rule assigns a present candidate to at least one label $(p,y)$ with $y\in\W_p$. Fix the subset $S$ of offsets used for this batch, and use rules only for those primes. Delete labels for any $c\in S$ with $K_c=0$, since those labels are impossible. Two tests conflict if their remaining potential labels intersect. Any collection of pairwise nonconflicting tests of size greater than $\sum_{c\in S} K_c$ rules out $e$. This only requires producing a collection of that size. Removing $e$ from the superset is then justified. If no possibility below $c_1$ remains, \eqref{fund} fails.
+
+The first pass with the 41 multipliers leaves 335 populations. The second pass using the two shorter tables leaves 62 populations with 915 candidate missing speeds across them. The programs \path{D/decrease.py} and \path{D/decrease2.py} reconstruct the lists and bound all missing positions under consideration. The next check uses overlapping tests with integer weights.
+
+\subsection{A certificate with integer weights}\label{pack}
+For fixed $N,e$, give tests nonnegative integer weights $a_u$. Give a rule $R'$ of prime offset $c(R')$, speed $v(R')$, and possible indices $S(R')$ weight $b_{R'}\ge0$. The first check is
+\[
+ \sum_{R':\,v(R')=v}b_{R'}\ \ge\
+ \sum_{u:\, v\in\{u-e,u,u+e\}}a_u \qquad (1\le v\le 2N).
+\]
+For $v>2N$ the candidate is absent. If $e$ were missing, each test would have a present candidate, and each rule on a present speed would have a counted label. Thus
+\begin{equation}\label{integer}
+  \sum_u a_u\le\sum_{R':\,v(R')\in V}b_{R'}
+       \le\sum_c K_c\max_y
+                 \sum_{\substack{R':\,c(R')=c\\y\in S(R')}} b_{R'} .
+\end{equation}
+The certificates make the outer inequality strictly false. The first batch rules out 742 candidates. For the remaining 173 candidates in 12 populations, further restrictions reduce the $K_c$'s.
+
+For each of the latter 48 prime/population pairs, enforce the presence of even speeds already proved present and use \eqref{empty}. At $1\le d\le c$ impose $A(d)\vee A(2d)$ and the test of Lemma~\ref{elementary}(iii) for coprime centers $2N-2c\le u\le2N$. Here $N>4c$. For $d=1$ the candidates $1,u-1,u,u+1$ follow directly at $1/u$. For $N<v<v+d\le N+c$ with $(v,d)=1$, use the sum of two representatives at denominator $2v+d$ to require one of $d,v,v+d$. Also apply \eqref{shift} to exceptional positions and the rule that empty nonexceptional positions have full successors. The program \path{D/feeproof.py} uses four existing bounds and checks 44 new ones by RUP. The final integer certificates now exclude all the remaining candidates. The two batches in 74 compressed files contain 113806 tests and 315063 rules. The separate checker \path{Q/pack-replay.py} verifies the integer comparisons and their order. No asserted optimal value from a linear solver is used.
+
+\section{The extra positions above twice the population}\label{raised}
+For $20000\le N<300000$ use $t=\lfloor N/20000\rfloor$ and start afresh at the new upper bound $2N+t$. If the first prime above that bound has offset at most 29, Section~\ref{early} applies. Otherwise select the first prime above this bound in each odd class modulo eight. The computation checks $31\le c_i\le N/8$. It uses \eqref{capbound} only for $t\le4$ in the range of offsets checked there. All other upper bounds use \eqref{fund} and the doubling paths. In particular no exclusions from the lower-height scan are assumed.
+
+The first pass of \path{P/extend.py} uses the tests with $v=p-8x$ from Lemma~\ref{ray}, requiring $x\ge c$ and $120x\le N-c$. It starts with all positive even numbers below $c_1$ and, when refining up to $c_3$, adds every newly admitted even number. The second pass uses the shorter tables with both inequalities involving $s$ in \eqref{short}. It parametrizes the odd speeds by $v=2N-1-2R'$ and uses a center only if the three indices $R',R'\pm e/2$ all have usable rules. In particular every accepted test has three candidates at most $2N$. Bounds are updated only after proved exclusions. The counts over the 280000 populations are
+\[
+            245431\ \text{by short offsets},\quad
+            34213\ \text{by pass one},\quad
+            356\ \text{by pass two}.
+\]
+The remaining count is zero. Together with the preceding ranges and $H(V)\in\Z$ this completes the proof of Theorem~\ref{main}.\hfill$\square$
+
+\section{Reproducing the finite steps}\label{check}
+In the source archive, change to \path{checks/height/} and run the following command.
+\begin{center}\small\ttfamily
+python -B -X utf8 rounds/R008/P/window\_replay.py --jobs 4
+\end{center}
+Use Python 3.10 or later with assertions enabled, a C11 compiler and CaDiCaL with textual LRAT output. The reference environment used Python 3.12.5, Clang and CaDiCaL 2.1.2. Set \texttt{CC} and \texttt{CADICAL} if necessary. The reference Windows binaries came with a Lean installation. No Lean proof of this theorem is asserted. We used a fresh replay of all ten groups. The optional flag \texttt{--only core} checks a subset. The archived RUP trace of Lemma~\ref{ray} can be checked with Python alone.
+
+Paths abbreviated by an initial \texttt{P}, \texttt{A}, \texttt{D} or \texttt{Q} below and in the preceding sections are relative to \path{rounds/R008/}. The generator for an integer certificate need not be trusted when checking \eqref{integer}. For Boolean computations there are two different tasks. A proposed proof must reach the empty clause by valid steps, and the clauses at the start must be necessary conditions for an actual counterexample. The arithmetic above is needed for the second task. A satisfiable weakened formula would give no counterexample.
+
+\begin{center}\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.63\linewidth}@{}}
+\toprule
+Verification group & Main task\\
+\midrule
+\texttt{offsets}, \texttt{old}, \texttt{mixed} & Small fixed cases, affine families and the combined offset tests in \path{rounds/R004/WindowReview/}.\\
+\texttt{extend}, \texttt{rest} & The higher bound from population 20000 through 299999.\\
+\texttt{budget} & Bounds on exceptional indices, including the final 44 checks, and shorter multiplier tables.\\
+\texttt{ranges} & Elimination passes, intermediate lists and verification of integer weights.\\
+\texttt{large}, \texttt{trial} & Sieve with multiplicities and two trial-division implementations.\\
+\texttt{core} & Fixed implications, endpoint arithmetic and independent checks of the weights.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The numerical theorem is conditional on the correctness of the finite verification and the cited prime estimate in precisely the usual sense of a computer-assisted proof. Replacing CaDiCaL can change the proposed derivations. The check requires a proof within the supported fragment, so an interrupted run or a solver's status alone does not suffice.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{BMOR}
+M.~A. Bennett, G.~Martin, K.~O'Bryant and A.~Rechnitzer,
+\href{https://doi.org/10.1215/ijm/1552442669}{\emph{Explicit bounds for primes in arithmetic progressions}},
+Illinois J. Math. \textbf{62} (2018), 427--532. \href{https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf\#page=6}{Table 1}.
+\bibitem{BP}
+T.~Bohman and F.~Peng,
+\href{https://doi.org/10.1112/mtk.12131}{\emph{Coprime mappings and lonely runners}},
+Mathematika \textbf{68} (2022). \href{https://arxiv.org/abs/2109.09860v1}{arXiv:2109.09860v1}.
+\bibitem{Bon}
+V.~Bonfioli, \emph{Instances of the lonely runner conjecture for integer speeds in $[1,2m]$}, Theorem 3 in the \href{https://github.com/ElVec1o/lonely-runner-covering/blob/343babb68238a795b131c7ae0b2f9daab1cd0a81/paper/dense-window/main.tex}{dense-window paper}. See the \href{https://doi.org/10.5281/zenodo.24088074}{2026 archive}.
+\bibitem{DN}
+B.~Dumitru and M.~Nacu, \href{https://hexagonmath.org/2612.01658v1}{\emph{The lonely runner conjecture for speeds slightly above twice the number of runners}}, Hexagon 2612.01658v1 (2026), Theorems 1.1--1.3 and Proposition 3.1.
+\bibitem{Kim}
+\texttt{jerryckim16/Math-Research},
+\href{https://github.com/jerryckim16/Math-Research/blob/a79c4cd829f799ff162aeb5685860d2fbba4ee9c/notes/lonely-runner/general-n-window.md}{\emph{Fractional hitting certificates}}, public research notes, 28 November 2026.
+\bibitem{Pom}
+C.~Pomerance, \href{https://math.colgate.edu/~integers/w2/w2.pdf}{\emph{Coprime matchings}}, Integers \textbf{22} (2022), A2.
+\bibitem{Sil}
+D.~H. Silver, \href{https://doi.org/10.5281/zenodo.24822932}{\emph{The lonely runner conjecture for 19 runners and unconditional Lean 4 companion theorems}}, v1.0.0 (2026), Theorem 1.4 and \S5. See also \href{https://github.com/silverdavi/lonely-runner/blob/ce90a919f375cc6b2a72b9d4efe2ee3a8791472a/lean/LonelyRunner/BoundedBeyond2K.lean}{BoundedBeyond2K.lean}.
+\bibitem{Tao}
+T.~Tao, \href{https://arxiv.org/abs/1701.02048v4}{\emph{Some remarks on the lonely runner conjecture}}, arXiv:1701.02048v4.
+\bibitem{WP}
+P.~Wu and Q.~Peng, \href{https://doi.org/10.5281/zenodo.25114713}{\emph{Lonely runners with speeds up to $(2+\varepsilon)n$}}, v1.0.0 (2026), equation (1) and Theorem 1.1. \href{https://github.com/zxcipo753/lonely-runner-beyond-2n-unconditional/blob/2b877e6f0d29ac0374eab5d47f0da733b4681fc6/main.tex}{Source}.
+\end{thebibliography}
+\end{document}

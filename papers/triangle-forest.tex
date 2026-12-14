@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=29mm,bottom=30mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\heading}[2]{%
+  \thispagestyle{start}
+  \noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill \paperid}\par
+  \vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{14pt}
+  \noindent{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{8pt}
+  \noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+  \vspace{12pt}
+  \noindent\begin{minipage}{\linewidth}\small\noindent{\color{accent}\sffamily\bfseries Abstract.}\enspace #2\end{minipage}\par
+  \vspace{10pt}{\color{quiet}\hrule height 0.35pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\running}{Four disjoint triples and a central relation}
+\newcommand{\paperid}{RELATIONS\enspace / \enspace T}
+\hypersetup{pdftitle={Four disjoint triples and a central relation in the lonely runner problem},pdfauthor={Jiaxuan Ren}}
+\newcommand{\Gc}{\mathcal G}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Or}{\mathcal O}
+\newcommand{\wt}{\widehat}
+\newcommand{\rs}{\rho_*}
+\newcommand{\signs}{\{0,\pm1\}}
+\newcommand{\co}{\mathsf C}
+\newcommand{\tabsize}{\small\renewcommand{\arraystretch}{1.1}}
+\newcommand{\nt}[3]{\put(#1,#2){\makebox(0,0){\color{ink}$\bullet$}}\put(#1,#2){\makebox(0,0)[l]{\hspace{5pt}\small\sffamily #3}}}
+\begin{document}
+\heading{Four disjoint triples and a central\\relation in the lonely runner problem}{%
+We prove a strict, quantitative lonely runner bound for twelve speeds with five specified three-term relations. The hypothesis only restricts a finite list of additional resonances. A local trigonometric polynomial charges a smaller amount to an odd speed near zero. Examining both preimages under doubling supplies the missing amount. With just two odd speeds we use four preimages and a half-period average. The continuous inequalities reduce to two small tables of rational computations.}
+%
+\vspace{6pt}\par\noindent{\footnotesize\sffamily\color{quiet}The author extends special thanks to ChatGPT 6.3.\hfill AI-assisted research. No external peer review.}\par
+
+\section{The configuration}
+Write $\T=\R/\Z$ with normalized length $\mu$, and let $\dist{s}$ denote distance to the nearest integer. Start from twelve distinct positive integer speeds, relative to one stationary runner. All runners start together. Divide by the common gcd and allow individual sign changes. Neither operation changes the joint law of the twelve distances at a uniform time.
+
+Label the coordinates $0,\ldots,9,A,B$, where $A=10$ and $B=11$. Suppose there are relations with coefficients $\pm1$ on the five triples in the diagram. Along the acyclic incidence graph we may successively choose row and coordinate signs so that each relation is a sum equal to zero. Write $v$ for the resulting signed vector.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(340,60)
+\linethickness{1.1pt}
+\color{ink}\put(20,6){\rule{1.1pt}{46pt}}\put(123,6){\rule{1.1pt}{46pt}}
+\put(212,6){\rule{1.1pt}{46pt}}\put(301,6){\rule{1.1pt}{46pt}}
+\color{accent}\linethickness{1.9pt}\put(123,29){\rule{178pt}{1.6pt}}
+\nt{20}{6}{2}\nt{20}{29}{1}\nt{20}{52}{0}
+\nt{123}{6}{4}\nt{123}{29}{}\nt{123}{52}{3}
+\nt{212}{6}{9}\nt{212}{29}{}\nt{212}{52}{8}
+\nt{301}{6}{B}\nt{301}{29}{}\nt{301}{52}{A}
+\put(117,29){\makebox(0,0)[r]{\small\sffamily\color{accent}5}}
+\put(205,37){\makebox(0,0)[r]{\small\sffamily\color{accent}7}}
+\put(308,29){\makebox(0,0)[l]{\small\sffamily\color{accent}6}}
+\end{picture}\par
+{\footnotesize\sffamily\color{quiet}The four vertical triples are disjoint. The central row joins the last three.}
+\end{center}
+Let $S$ be the rational span of the five rows. Write $\Or$ for the rational span of all $w\in\signs^{12}$ of odd support size satisfying $w\cdot v=0$.
+
+\begin{theorem}\label{thm}
+If $S=\Or$, then, with $D=7693/100000$,
+\[
+  \mu\{t\in\T:\min_i\dist{tv_i}>D\}
+   \ \ge\ \frac{1841}{1540960200}>1.19\cdot10^{-6}.
+\]
+In particular the maximum of the minimum distance exceeds $1/13$.
+\end{theorem}
+
+Section~\ref{sec:sign} gives a weaker sufficient hypothesis. Some restriction is essential. The table $1,\ldots,12$ admits the disjoint sums $1+5=6$, $2+8=10$, $3+9=12$, $4+7=11$ and the central sum $1+2=3$. The group $4+7=11$ is isolated. The maximum is $1/13$ by the circular gaps among $0,t,\ldots,12t$ and the choice $t=1/13$.
+
+\newpage
+\section{Local functions}
+A group is one of the four disjoint triples. The last three groups are arms, with respective centers $5,7,6$. A group is mixed if two of its speeds are odd. All other groups have only even speeds. There is at least one mixed group by the gcd normalization.
+
+Write $x,y,z$ for the three phases in a group, so $x+y+z=0$ in $\T$. Put $\co(s)=\cos(2\pi s)$ and $d_s=\dist{s}$. Define
+\[
+ \rho=\tfrac43\prod_{s=x,y,z}(1-\co(s)),\quad
+ X=\cos^2(\pi x),\quad Y=\cos^2(\pi(y-z)),\quad
+ \rs=\tfrac83(1-X)(X+Y).
+\]
+The last density is the average of $\rho$ at $(x,y,z)$ and $(x,y+1/2,z+1/2)$. The phases are cyclic differences of three points, so $3+2\sum_s\co(s)\ge0$ by taking the squared modulus of the sum of their unit vectors. The arithmetic-geometric mean inequality gives $0\le\rho,\rs\le9/2$.
+
+Use the following ordered basis on the two-dimensional torus of a group
+\[
+ \begin{gathered}
+ 1,\quad\co(x),\quad\co(y)+\co(z),\quad\co(2x),\quad\co(2y)+\co(2z),\\
+ \co(y-z),\qquad\co(x-y)+\co(x-z).
+ \end{gathered}
+\]
+The rows give coefficients of $10^5P_i$. Only the last uses the basis $1,X,X^2,Y,XY$.
+\[
+\begin{aligned}
+ P_0&:\quad(24850,-8902,-8902,8975,8975,-8244,-8244),\\
+ P_1&:\quad(22730,-5333,-8890,8123,8133,-6477,-7755),\\
+ P_*&:\quad(60730,-118723,73873,-53616,73073).
+\end{aligned}
+\]
+
+\begin{lemma}\label{loc}
+All three functions are nonnegative. With $\tau=37/250$, they satisfy the following bounds, including the boundary.
+\end{lemma}
+\begin{center}\tabsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Function & Condition & Lower bound\\
+\midrule
+$P_0$ & Some distance is at most $D$ & $\rho$\\
+$P_0,P_1$ & Some distance is at most $2D$ & $\tau\rho$\\
+$P_1$ & $d_x\le D$ & $\rho$\\
+$P_1$ & $d_y\le D$ or $d_z\le D$ & $(1-\tau)\rho$\\
+$P_1$ & Previous row and a different site within $2D$ & $\rho$\\
+$P_*$ & $d_x\le D$ & $\rs$\\
+$P_*$ & $X+Y\le\sin^2(2\pi D)$ & $(1-\tau)\rs$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sections~\ref{sec:rect} and~\ref{sec:curve} prove the lemma by rational inequalities.
+
+\subsection{The global test}
+If there are at least two mixed groups, choose any two of them for $P_1$. If there is only one, choose it for $P_*$. Use $P_0$ on all remaining groups. In each chosen group call the unique even site $x$. A chosen arm using $P_*$ has even center, since the other centers are even. Denote the selected functions by $T_i$, and set $R_i=\rs$ for $P_*$ and $R_i=\rho$ otherwise. Our test at the phases $tv$ is
+\[
+   G(t)=\sum_{i=1}^4 T_i\prod_{j\ne i}R_j-\prod_{i=1}^4R_i .
+\]
+One full contribution $T_i\ge R_i$ suffices for $G\ge0$. So do contributions of $1-\tau$ and $\tau$ from two different groups. This argument includes zero densities.
+
+\newpage
+\section{What the preimages supply}\label{pre}
+Let $\Ac=\{t:\min_i\dist{tv_i}>D\}$, $m=\mu(\Ac)$ and $P=9/2$. The doubling image $2\Ac$ has measure at most $2m$. Call a site bad if its distance is at most $D$. At every time $G\ge-P^4$.
+
+\subsection{At least two mixed groups}
+Take $t\notin\Ac\cup 2\Ac$. A bad site exists at $t$ and at each of its two preimages under doubling. A bad site at $t$ in a group using $P_0$, or at $x$ in a group using $P_1$, suffices by Lemma~\ref{loc}. Otherwise choose a bad odd site in a group using $P_1$. Its phases at the two preimages differ by half a turn. It cannot be bad at both. A different site is therefore bad at one preimage and has distance at most $2D$ at $t$. If it belongs to the same group, that group gives a full contribution. If it belongs to another group, we get the two required fractions.
+
+There is a useful improvement over the bound $3mP^4$ for the negative integral. Outside $\Ac$, any negative value requires a bad odd site in a group using $P_1$. This group contributes at least $1-\tau$ of its density, and that density is at most
+\[
+ \tfrac{16}{3}(1-\cos(2\pi D)) < 2/3
+\]
+since $2\pi^2D^2<1/8$. These negative values are confined to $2\Ac$. Thus
+\begin{equation}\label{multi}
+ -\int_\T G\le m\big(P^4+2\tau(2/3)P^3\big).
+\end{equation}
+
+\subsection{Only one mixed group}
+Now take $t$ outside the set
+\[
+  \Ac\ \cup\ (\Ac+1/2)\ \cup\ 2\Ac\ \cup\ (2\Ac+1/2).
+\]
+There are bad sites at $t,t+1/2$ and at their four preimages $t/2+j/4$ for $0\le j<4$. An even bad site at either of the first two times suffices at $t$. Otherwise the two odd sites must be bad at opposite times. After exchanging them, write $y=a$ and $z=1/2+b$ modulo one, with $|a|,|b|\le D$. Hence
+\[
+ X+Y=\sin^2\!\pi(a+b)+\sin^2\!\pi(a-b)
+     =1-\cos(2\pi a)\cos(2\pi b)\le\sin^2(2\pi D).
+\]
+This yields the fraction $1-\tau$. An odd site is bad at most once among the four preimages, since its four phases are spaced by $1/4>2D$. At least one of those preimages has an even bad site. Doubling, then using evenness, places this site within $2D$ at $t$. It is distinct from $x$, since $d_x\ge1/2-2D>2D$. Its group uses $P_0$, which supplies the other fraction $\tau$. Thus $G\ge0$ outside a set of measure at most $6m$, giving
+\begin{equation}\label{one}
+ -\int_\T G\le 6m P^4 .
+\end{equation}
+The averaging in $\rs$ occurs in just one group. The argument uses the same half-period shift for all twelve coordinates.
+
+\newpage
+\section{The sign of the additional terms}\label{sec:sign}
+Work first modulo the four group equations only. The character represented on one group by a ternary word $(a,b,c)$ has index $(a-c,b-c)$ since $z=-x-y$. Every frequency used above has a ternary representative. For example $2x=x-y-z$. The 27 words reduce to 19 characters. Expanding the product for $\rho$ gives the following coefficients per directed character.
+\begin{center}\tabsize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Class & Phases up to sign & Count & $\wt\rho$\\
+\midrule
+Zero & $0$ & 1 & $1$\\
+Single & $x,y,z$ & 6 & $-1/3$\\
+Double & $2x,2y,2z$ & 6 & $-1/6$\\
+Difference & $x-y,x-z,y-z$ & 6 & $1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the seven-term basis from Section~2 the coefficient rows of the averaged functions are
+\[
+ 3\rs:\ (3,-2,0,-1,-1,2,0),\qquad
+ 800000P_*:\ (164249,-33254,0,73873,73073,-68318,0).
+\]
+These follow from $2X=1+\co(x)$, $2Y=1+\co(y-z)$ and
+$2\co(x)\co(y-z)=\co(2y)+\co(2z)$. Whenever $\wt R_i=0$, the corresponding $\wt T_i$ vanishes too. For all remaining characters, direct comparison gives
+\[
+   \frac{\wt T_i}{\wt R_i}\le\frac{24850}{100000}.
+\]
+In particular, each character tuple with nonzero density coefficients has coefficient in $G$ equal to
+\begin{equation}\label{coeff}
+  -\left(1-\sum_{i=1}^4\frac{\wt T_i}{\wt R_i}\right)\prod_{i=1}^4\wt R_i,
+  \qquad 1-\sum_{i=1}^4\frac{\wt T_i}{\wt R_i}\ge \frac3{500}.
+\end{equation}
+
+Among the $19^4$ tuples, time integration retains just those represented by a word $w$ with $w\cdot v=0$. Call a tuple central if $w\in S$. Neither test depends on the representative chosen. We can replace the hypothesis $S=\Or$ of Theorem~\ref{thm} by the following condition.
+\begin{quote}\small
+Every retained tuple having an odd total number of single and double groups is central.
+\end{quote}
+Indeed, under this condition every retained noncentral tuple contributes at most zero by \eqref{coeff}. The multiplicities of ternary representatives have already been absorbed in the table.
+
+To see that $S=\Or$ suffices, take a ternary representative of a retained noncentral tuple. Its support must be even. If any group lacks one sign, we can add or subtract the whole group row, keeping the word ternary and reversing the parity of its support. This gives an odd relation still outside $S$, a contradiction. Thus each group is a difference or a double, of support two or three respectively. An even number are doubles. This proves the stated condition.
+
+\newpage
+\section{The central contribution}
+Each arm has one free phase besides its center, and the isolated group has two free phases. The three centers sum to zero, with any two of them free. Thus the central tuples have zero frequency in the isolated group and the same integer multiple $k$ of each center in all three arms. The only possibilities are $0,\pm1,\pm2$.
+
+The sum of the central coefficients of $\prod_iR_i$ is
+\[
+ J=1+2(-1/3)^3+2(-1/6)^3=11/12 .
+\]
+An arm with $\rs$ has $x$ as its center, so both required harmonics survive. For a replacement $T_i$, let $b_0$ be its constant term and $b_1,b_2$ its real cosine coefficients at the center and twice the center. The central sum for $T_i\prod_{j\ne i}R_j$, divided by $J$, is
+\[
+ \pi_i=b_0\quad\text{in the isolated group},\qquad
+ \pi_i=\frac{12}{11}\left(b_0+\frac{b_1}{9}+\frac{b_2}{36}\right)
+ \quad\text{in an arm}.
+\]
+For nonzero harmonics each direction takes half the cosine coefficient. Adding the two directions cancels this factor. Consequently $-\int G\ge J(1-\sum_i\pi_i)$.
+\begin{center}\tabsize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Special groups & $1-\sum_i\pi_i$\\
+\midrule
+$P_*$ on the isolated group & $1981/352000$\\
+$P_*$ on an arm & $2979/800000$\\
+$P_1$ on the isolated group and an even-center arm & $1781/660000$\\
+$P_1$ on two odd-center arms & $30277/3300000$\\
+$P_1$ on two even-center arms & $1841/3300000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $P_1$ an even center costs $268357/1100000$, more than the odd-center cost $790853/3300000$. Thus the last row gives a uniform minimum when we use two special groups. Substitution into \eqref{multi} gives $m\ge1841/1540960200$. The first two rows and \eqref{one} give $m\ge3641/2624400000$, which is larger. This proves the theorem subject to Lemma~\ref{loc}.
+
+\subsection{A strict enlargement of the hypothesis}
+Take the four groups, centers first in each arm, to be
+\[
+ (1,10,-11),\ (100,1000,-1100),\
+ (10000,10900,-20900),\ (-10100,100000,-89900).
+\]
+The first two arms have equal differences between their first and second entries. Adding the isolated row gives a seven-site odd relation outside $S$. Yet the weaker condition of Section~\ref{sec:sign} holds. Write the first two entries in each group as $(a,b),(p,c),(q,d),(r,e)$. Here $r=-p-q$, $d=q-p+c$, and $a,b,p,c,q,e$ are consecutive powers of ten. In a retained tuple their coefficients, of absolute value at most six, must vanish separately. The indices are therefore
+\[
+ (0,0),\quad(k+s,-s),\quad(k-s,s),\quad(k,0).
+\]
+Each local index has components differing by at most two. The two middle indices give $|k\pm2s|\le2$, hence $|k|+2|s|\le2$. Either $s=0$ and the tuple is central, or $k=0$, $|s|=1$ and there are two differences.
+
+\newpage
+\section{Proof of the local bounds on rectangles}\label{sec:rect}
+Change all signs if necessary and choose lifts with $x=d=d_x\in[0,1/2]$ and $y+z=-d$. Interchanging $y,z$ and adding opposite integers allows $\beta=y-z\in[0,1]$. Then
+\[
+ d_y=|\beta-d|/2\le d_z=\min\{(\beta+d)/2,1-(\beta+d)/2\}.
+\]
+Set $u=\cos(\pi d)$ and $w=\cos(\pi\beta)$. The ordered basis becomes
+\[
+ 1,\ 2u^2-1,\ 2uw,\ 8u^4-8u^2+1,\ 2(2u^2-1)(2w^2-1),\
+ 2w^2-1,\ 2(4u^3-3u)w.
+\]
+We have $\rho=\frac83(1-u^2)(u-w)^2$ and $X=u^2,Y=w^2$. For $i=0,1$ write $F_{i,t}=P_i-t\rho$. It has degree at most four in total and at most two in $w$.
+
+For $A(s)=\sum_{i=0}^n a_i s^i$ use its Bernstein coefficients on $[l,h]$,
+\begin{equation}\label{bern}
+ B_m=\sum_{i=0}^n\sum_{j=0}^{\min(i,m)}
+ a_i l^{i-j}(h-l)^j\binom ij\binom mj\Big/\binom nj,
+ \qquad 0\le m\le n .
+\end{equation}
+Indeed $A(l+(h-l)r)=\sum_m B_m\binom nm r^m(1-r)^{n-m}$, so the smallest coefficient is a lower bound on the interval.
+
+\subsection{Nineteen rectangles}
+Let $a=.9709366,\ b=.8854,\ c=.9659$, lower bounds for $\cos(\pi D),\cos(2\pi D),\cos(\pi/12)$ respectively. For consecutive endpoints in each row below, use \eqref{bern} in $u$ at degree four. The five coefficients are quadratics in $w$. Minimize each on $[w_0,1]$ using both endpoints and any interior convex vertex. The last column is $10^8$ times the least result, rounded down.
+\begin{center}\tabsize
+\begin{tabular}{@{}cccl r@{}}
+\toprule
+$i$&$t$&$w_0$& Endpoints for $u$ & Floor\\
+\midrule
+0&0&$-1$&$(0,8,12,14,15,16)/16$&8500\\
+0&1&$-1$&$a,(1+a)/2,1$&2770\\
+0&$\tau$&$-1$&$b,(1+b)/2,1$&21549\\
+1&0&$-1$&$(0,8,12,14,15,16,24,32)/32$&7844\\
+1&1&$-1$&$a,1$&24659\\
+1&$\tau$&$-1$&$b,1$&1394457\\
+1&1&$.7349$&$c,1$&1148281\\
+\bottomrule
+\end{tabular}
+\end{center}
+This covers $P_0$ by symmetry, and $P_1$ globally at $t=0$ and near $x=0$ at both positive levels. The last row covers $d\le1/12,\ d_y\le D$ since $\beta\le1/12+2D$.
+
+\subsection{The half-period function}
+The expression $P_*-t\rs$ is affine in $Y$. For $t=0$ take $0\le X\le1$, and for $t=1$ take $.9427\le X\le1$. Check $Y=0,1$ in both cases. For $t=1-\tau$ take $0\le X\le.21601$ and check $Y=0,.21601-X$. Each quadratic in $X$ has minimum greater than $.0004$ on its interval. The bounds $\cos^2(\pi D)>.9427$ and $\sin^2(2\pi D)<.21601$ justify these domains.
+
+\newpage
+\section{Proof on the remaining regions}\label{sec:curve}
+The coefficient of $w^2$ in $F_{1,t}$ is
+\[
+ (8e+8t/3)u^2-4e+2f-8t/3,\qquad (e,f)=(8133,-6477)/10^5 .
+\]
+For $t=\tau,1-\tau$ it is negative when $d\ge2D$, using $u\le.8855$. For $t=1$ it is negative when $d\ge1/12$, using $u\le.9660$. Concavity reduces each of these remaining cases to its two endpoints in $w$.
+\begin{center}\tabsize
+\begin{tabular}{@{}cll@{}}
+\toprule
+$t$ & Range of $d$ & Required interval of $\beta$\\
+\midrule
+$\tau$ & $[2D,1/2]$ & $[\max(0,d-4D),d+4D]$\\
+$1-\tau$ & $[2D,1/2]$ & $[d-2D,d+2D]$\\
+$1$ & $[1/12,2D]$ & $[0,d+2D]$\\
+$1$ & $[2D,3D]$ & $[d-2D,4D-d]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows concern $d_y\le2D$ and $d_y\le D$ respectively. The third gives a full contribution for $d_y\le D$ with $d\le2D$, together with the last rectangle. The fourth covers $d_y\le D,d_z\le2D$ with $d\ge2D$. Indeed $\beta+d\le3/2<2-4D$ forces $\beta+d\le4D$, hence $d\le3D$.
+
+Put $r=\tan(\pi d/2)$, so $u=(1-r^2)/(1+r^2)$. The code $k=0$ in the next table means $w=1$. For other $k$ use
+\[
+ w=\cos(\pi(d+kD))=\frac{(1-r^2)\cos(k\pi D)-2r\sin(k\pi D)}{1+r^2}.
+\]
+Use units of $10^{-9}$. Approximate the cosine and sine by $(885435810,464761688)$ for $k=2$ and $(567993147,823033283)$ for $k=4$. Reflect for negative $k$. Compute \eqref{bern} at degree eight for $(1+r^2)^4F_{1,t}$ after this substitution. The last column gives the least coefficient times $10^8$, rounded down.
+\begin{center}\tabsize
+\begin{tabular}{@{}ccl r@{}}
+\toprule
+$t$&$k$&Endpoints for $10^5r$&Floor\\
+\midrule
+$\tau$ & 4 & $24650,62325,100000$&629621\\
+$\tau$ & 0 & $24650,52490$&2353235\\
+$\tau$ & $-4$ & $52489,100000$&16590711\\
+$1-\tau$ & 2 & $24650,100000$&97341\\
+$1-\tau$ & $-2$ & $24650,100000$&446233\\
+1 & 2 & $13165,24651$&40542\\
+1 & 0 & $13165,24651$&1537683\\
+1 & $-4$ & $24650,37929$&53102\\
+1 & $-2$ & $24650,37929$&53390\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $d=1/12,2D,3D,4D$ the floors of $10^5r$ are $13165,24650,37928,52489$. Each trigonometric rounding error is below $10^{-9}$, so $w$ changes by at most $2\cdot10^{-9}$. On $0\le u\le1$, $|w|\le1.01$, the basis gives $|\partial_w F_{1,t}|<20$. Thus the true bound is greater than $.0004/16-40\cdot10^{-9}>10^{-5}$.
+
+For the constants, use 16 terms and the next term in $\pi=16\arctan(1/5)-4\arctan(1/239)$, then degree 18 and 20 cosine truncations on $[0,\pi/2]$. This completes Lemma~\ref{loc}. \hfill$\square$
+
+\smallskip
+{\footnotesize\sffamily\color{quiet}Exact arithmetic companion\quad\textbf{rounds/R004/Six/short.py}\quad Python standard library.}
+
+\paragraph{Contribution and prior work.}
+The non-strict bound for twelve speeds was already obtained by \href{https://arxiv.org/abs/2604.23906v3}{Sungkawichai and Trakulthongchai, Theorem 1.3}. The odd-support relation method has antecedents in \href{https://arxiv.org/abs/2610.40694v3}{Yi, Gill, Kim and Bu, Theorem 1.17}, and in \href{https://doi.org/10.5281/zenodo.23304361}{Allikvere's study of sixteen runners}. Our contribution here is a direct local argument for a larger radius and a uniform measure estimate under the stated resonance restriction. It requires no imported modular sieve. The code is in \path{checks/supplement/rounds/R004/Six/}.
+
+\paragraph{Research process.}
+The author initiated the project. OpenAI Codex was used extensively for the mathematics,
+programming, drafting and internal checks. This report makes no claim of formal verification
+or publication priority.
+
+\end{document}

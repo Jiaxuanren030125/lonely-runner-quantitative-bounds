@@ -1,0 +1,1311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={A logarithmic bound and a limit law for local lonely runner spectra},
+  pdfauthor={Jiaxuan Ren}}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.02}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries Local lonely runner spectra}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize Jiaxuan Ren}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Preprint\enspace /\enspace 13 December 2026}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\newcommand{\card}[1]{\left\lvert #1\right\rvert}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\V}{\mathcal V}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Spec}{\mathcal S}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\lbl}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\numberwithin{equation}{section}
+
+
+\begin{document}
+\thispagestyle{start}
+\begin{center}
+{\sffamily\bfseries\color{ink}\LARGE
+A logarithmic bound and a limit law\\[3pt]
+for local lonely runner spectra\par}
+\vspace{10pt}
+{\sffamily\large Jiaxuan Ren\par}
+\vspace{3pt}
+{\sffamily\small\color{quiet}13 December 2026\par}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+Let $n=N-1$ and let $M$ be the maximum over $t$ of the minimum of
+$\|vt\|$ over a set of $n$ distinct positive integer speeds $v$, where
+$\|\cdot\|$ denotes distance to the nearest integer. Suppose the speeds contain all but at most
+$\eps N$ terms of some $D,2D,\ldots,ND$, for an absolute $\eps>0$.
+We impose no height or divisibility restriction on the other speeds.
+For $N$ large and $M<1/n$ we prove $M\ge 1/N$. Write $M=a/(na+b)$
+in lowest terms. Outside the standard family $b=1$, we prove the sharp
+uniform bound $a+b\le(1+o(1))\log N$. The normalized pairs fill a
+triangle in the limit. The entire set of attainable nonstandard pairs
+has a limiting distribution as $N$ ranges over the integers. A model
+using residues modulo primes up to $H$ approximates this law within
+$O(e^{-cH})$ in total variation. Sampling $N$ uniformly up to $X$ gives total variation error
+$X^{-1+o(1)}$. Every record occurring at a sufficiently
+large $N$ recurs with positive natural density. The tail for
+$a+b\ge L$ is $\exp(-(1+o(1))L)$, even after restricting $a/(a+b)$
+to any fixed interval of positive length in $[1/2,1]$.
+\end{abstract}
+
+\section{The problem and the results}\label{sec:intro}
+Write $[x]=\{1,\ldots,\lfloor x\rfloor\}$, $\T=\R/\Z$, and let
+$\|y\|$ denote distance to the nearest integer. For a set $V$ of $n$
+distinct positive integers, put
+\[
+ N=n+1,\qquad
+ M(V)=\max_{t\in\T}\min_{v\in V}\|vt\|,\qquad
+ U(V)=\frac{\max V}{\gcd V}.
+\]
+There are $N$ runners including a stationary observer. They start
+together. The lonely runner conjecture predicts $M(V)\ge1/N$.
+The set $[n]$ attains equality. Indeed, two of the $N$ points
+$0,t,\ldots,nt$ have circular distance at most $1/N$, and $t=1/N$
+works. How much can the maximum change if a small proportion of
+these speeds is replaced by arbitrary integers?
+
+We study the first interval $[1/N,1/n)$ and allow the possibility
+$M(V)<1/N$ at the outset. For a fixed $\eps>0$ define
+\[
+ \V_N=\{V\subset\N:\ |V|=n,\ \exists D\in\N,\ 
+                            |D[N]\setminus V|\le\eps N\},
+\]
+where $\N$ starts at one. We impose no divisibility condition on the
+exceptional speeds. All logarithms are natural.
+
+\begin{theorem}[Local spectrum]\label{thm:main}
+There is an absolute $\eps>0$ such that the following holds for
+all sufficiently large $N$. If $V\in\V_N$ and $M=M(V)<1/n$, then
+$M\ge1/N$ and we can write uniquely
+\begin{equation}\label{eq:pair}
+ M=\frac{a}{na+b},\qquad \gcd(a,b)=1,\qquad 1\le b\le a.
+\end{equation}
+Every standard pair $(a,1)$, $a\ge1$, is attainable. For the
+nonstandard pairs, defined by $b>1$, one has uniformly
+\begin{equation}\label{eq:bound}
+                         a+b\le(1+o(1))\log N.
+\end{equation}
+The set of subsequential limits of $(a/\log N,b/\log N)$ for
+nonstandard pairs is exactly
+\begin{equation}\label{eq:triangle}
+ \{(X,Y):0\le Y\le X,\quad X+Y\le1\}.
+\end{equation}
+Every point of this triangle is attainable by changing only the
+speed $n-1$ in $[n]$.
+\end{theorem}
+
+For example, the largest possible $b$ has limsup $\frac12$ after
+division by $\log N$. We next vary $N$ and retain \emph{all} the
+possibilities at each $N$. Let $\A_N$ consist of the nonstandard
+pairs in \eqref{eq:pair} from $V\in\V_N$ with $M(V)<1/n$.
+We take all records below an absolute starting index to be empty.
+The notation $\dens$ means natural density on the positive integers.
+
+\begin{theorem}[Law of the spectrum]\label{thm:law}
+The laws of $\A_N$ for $N$ uniform on $[X]$ converge
+on the countable space of finite sets of pairs, with total
+variation error $X^{-1+o(1)}$. Their limiting law is approximated to within $O(e^{-cH})$
+in total variation, for an absolute $c>0$, by a finite model using
+independent uniform residues modulo the primes $p\le H$.
+Every full record $\A_{N_0}$ occurring at a sufficiently large $N_0$
+recurs with positive natural density.
+
+For every interval $I\subset[1/2,1]$ of positive length, as $L\to\infty$,
+\begin{equation}\label{eq:tail}
+ \dens\{N:\exists(a,b)\in\A_N,\ a+b\ge L,\ a/(a+b)\in I\}
+                      =\exp(-(1+o(1))L).
+\end{equation}
+For a maximum over the empty set use the value zero. Then
+\begin{align*}
+ \dens\{N:\max_{(a,b)\in\A_N}a\ge L\}&=\exp(-(1+o(1))L),\\
+ \dens\{N:\max_{(a,b)\in\A_N}b\ge L\}&=\exp(-(2+o(1))L).
+\end{align*}
+\end{theorem}
+
+The random choice here concerns the number of runners. There is no
+probability measure on the speed sets. We can also record the spectra
+visible under fixed bounds on $U(V)$. For $K\ge1$ put
+\[
+ \Spec_N(K)=\left\{N-\frac1{M(V)}:\ V\in\V_N,\ 
+                        U(V)\le KN,\ M(V)<1/n\right\}.
+\]
+The change of variable $d=N-1/M$ sends \eqref{eq:pair} to $1-b/a$.
+
+\begin{theorem}[Height bounds]\label{thm:capped}
+For fixed $K\ge1$ and $N$ sufficiently large in terms of $K$,
+\[
+ \{0\}\subseteq\Spec_N(K)\subseteq
+ \F_{\lfloor K\rfloor},\qquad
+ \F_s=\{u/v:u,v\in\Z,\ 0\le u<v,\ \gcd(u,v)=1,\ v\le s\}.
+\]
+Each member of $\F_{\lfloor K\rfloor}$ occurs for all sufficiently
+large $N$ in some arithmetic progression. For any fixed finite list
+of bounds $K$, the joint record of these sets together with $\A_N$
+has the convergence, finite approximation and positive recurrence
+properties of Theorem~\ref{thm:law}.
+\end{theorem}
+
+\subsection{Prior results and scope}
+Kravitz~\cite[Theorem 3.1]{Kra} gives the standard family by replacing
+$n$ with $an$, a case of work of Liu and Zhu~\cite[Theorem 2.1]{LZ}.
+Fan and Sun~\cite{FS} disprove the proposed restriction to standard
+values below $1/n$. Their Conjectures 3 and 29 ask for $b\le n$ and
+$b\le n/2$, respectively. Their Remark 30 includes the seven speeds
+$1,2,3,4,5,7,18$, which give $3/23$ and $(a,b)=(3,2)$.
+Theorem~\ref{thm:main} answers both bounds in the local class for
+large $N$. The general spectrum problem remains open here.
+Work on spectra in fixed dimension, such as Giri and
+Kravitz~\cite{GK}, concerns a different limit from the one in
+Theorem~\ref{thm:law}.
+
+Goddyn and Wong~\cite[Theorems 2.3 and 3.1]{GW} established a
+coprimality criterion for equality at $1/N$ under one acceleration and
+a sufficient condition for several accelerations. Besson~\cite{Bes,BesII}
+studies converses for uniform accelerations and bounded replacements.
+Zhang~\cite[Theorems 1.2 and 1.4]{Zha} classifies single replacements
+at equality and obtains a sharp asymptotic height result, including a
+construction using a product of small primes. Two further manuscripts
+address sparse replacements at equality.
+Theorem 1 of~\cite{Als} treats up to $cN/\log\log N$ replacements,
+and Alvarez~\cite{Alv} gives a classification for $256r\le N$ with $r$
+replacements of $[n]$. These results are relevant to the endpoint.
+Here we allow a general step $D$ and study the entire interval up to
+the strict cutoff $1/n$.
+
+Silver~\cite[p.~4, \S4.3]{Sil} records the single-acceleration
+formula used below. We include its short proof. The constructions for
+the lower bounds in \eqref{eq:triangle} and \eqref{eq:tail}, and for
+individual attainment in Theorem~\ref{thm:capped}, are consequences of
+that formula. The main issues are the uniform upper bound in the
+presence of simultaneous changes and the distribution of the full set
+of possibilities. The reduction to few changes is adapted from the
+argument of the companion manuscript~\cite[Theorem 1.1]{Local}.
+We supply the weaker reduction needed here, so the proofs of
+Theorems~\ref{thm:main}--\ref{thm:capped} require no companion result.
+Section~\ref{sec:ray} gives a separate consequence using the stability
+theorem of Dumitru and Nacu~\cite{DN}.
+
+\subsection{Acknowledgments and disclosure}
+The author extends special thanks to ChatGPT 6.3.
+The author initiated this project and set its research goal.
+OpenAI Codex contributed substantially to the mathematical derivations,
+writing, programming and internal review. The proofs of the three
+main theorems use no computational search. This preprint has not
+undergone peer review. No claim of priority is made.
+
+\section{From a linear neighborhood to few exceptions}\label{sec:few}
+
+We first prove the sparsity estimate needed for a direct assignment of
+speeds to positions. In Sections~\ref{sec:few} and~\ref{sec:pairing}
+we use the template $D[n]$ and write $r=n-q$. Later we switch to
+$h=N-q=r+1$.
+
+\begin{prop}\label{prop:few}
+Suppose $|V|=n$, $M(V)<1/n$ and $D$ is a positive integer. Set
+$k=|D[n]\setminus V|$. There is an absolute $\eps_0>0$ such that
+$k\le\eps_0 n$ implies $k<n^{1/1000}$ for all sufficiently large $n$.
+\end{prop}
+
+Call $q\in[n]$ missing if $Dq\notin V$. There are exactly $k$
+speeds outside $D[n]$. We will refer to the remaining speeds as
+base speeds. Our test times are
+\begin{equation}\label{eq:times}
+ t=\frac{a+s/n}{Dq},\qquad a\bmod Dq,\qquad 0<s<1.
+\end{equation}
+The symbol $a$ in these tests denotes a residue, independent of
+\eqref{eq:pair}. A speed $v$ blocks the threshold $1/n$ strictly,
+meaning $\|vt\|<1/n$, precisely when an integer $z$ satisfies
+\begin{equation}\label{eq:block}
+ z\equiv-av\pmod{Dq},\qquad |vs/n-z|<Dq/n.
+\end{equation}
+We use probability on uniform $a\bmod Dq$ and ordinary length on $s$.
+
+\begin{lemma}[Cost of nonzero residues]\label{lem:nonzero}
+For $0<F\le1$ the product measure of the tests with $0<s<F$ blocked
+by one speed via $z\ne0$ is $O(F/n)$, uniformly in $v,q,D$. At
+$s=0$ the corresponding probability is $O(1/n)$.
+\end{lemma}
+\begin{proof}
+Put $g=\gcd(v,Dq)$, $y=v/n$ and $R=Dq/n$. There are at most
+$2(Fy+R)/g$ nonzero multiples of $g$ in the required range, each
+with congruence probability $g/(Dq)$ and length at most
+$\min(F,2R/y)$. Splitting at $Fy=R$ gives the claim. At $s=0$
+there are at most $2R/g$ candidates.
+\end{proof}
+
+We usually require $\gcd(a,q)=1$. For a base speed $Di$, a nonzero
+obstruction then requires
+\begin{equation}\label{eq:base}
+                  ai\equiv-1\pmod q,\qquad is>n-q=r,
+\end{equation}
+since $0<is/n<1$. For any multiple $Di$ of $D$, a zero obstruction
+requires $i=jq$ and $js<1$.
+
+\subsection{Controlling the lifts of each unit}
+An outside speed $v$ can represent a missing $q$ if
+\begin{equation}\label{eq:rep}
+                 v=Djq,\qquad j(n-q)<n .
+\end{equation}
+Such a representative has $j\ge2$ and $q>n/2$. It can represent
+at most one position, since $v/(Dn)\le j<1+v/(Dn)$.
+Choose one representative where possible. Call a missing position
+without a representative empty, and write $E$ for their number.
+Exactly $E$ outside speeds remain unassigned.
+
+At any missing position, $s\ge1/2$ excludes zero obstructions from
+multiples of $D$. At an empty position, $s\ge1-q/n$ also suffices.
+Indeed, an unrepresented multiple with $jq>n$ has $j(n-q)\ge n$,
+and one with $jq\le n$ has $j\ge2$ and $j(n-q)\ge (j-1)n$.
+
+\begin{lemma}\label{lem:lifts}
+There are numbers $S_q\ge0$ with $\sum_{q\le n} S_q\le 2E$.
+If $S_q\le4$, at least a fraction $1/256$ of the $D$ lifts of each
+unit modulo $q$ avoid zero obstructions from all $v$ with $D\nmid v$
+for every $s$ in the ranges
+\[
+ s\ge1/2\quad(q\le n/2),\qquad
+ s\ge1-q/n\quad(q>n/2).
+\]
+\end{lemma}
+\begin{proof}
+Write $v/D=w/e$ in lowest terms, with $e>1$ and $e\mid D$.
+A zero obstruction requires $q\mid w$, $\gcd(q,e)=1$, $e\mid a$,
+and $js<e$ where $j=w/q$. For every $q\mid w$ add $1/e$ to
+$S_q$, initially zero, if $j<2e$ for $q\le n/2$ or
+$j<w/n+e$ for $q>n/2$. These alternatives include all possibilities
+in the stated ranges. The distinct integers $j$ lie between $w/n$
+and $\max(2e,w/n+e)$, with the upper endpoint excluded. There are at
+most $2e$ of them. Only unassigned speeds contribute.
+
+For a fixed unit modulo $q$, its lifts are uniform modulo the least
+common multiple of the recorded $e$, which divides $D$ and is coprime
+to $q$. By the Chinese remainder theorem the prime valuations truncated
+at the exponents of this modulus are independent. The events $e\nmid a$
+are decreasing in these valuations and hence positively associated.
+Indeed for two decreasing functions of one coordinate the covariance
+is nonnegative by averaging the product of their differences on
+independent copies. Conditioning gives the result for independent
+coordinates by induction, and one then intersects the events in turn.
+The retained fraction is at least
+$\prod_e(1-1/e)\ge4^{-S_q}$, even counting repeated $e$, by concavity
+of $\log(1-x)$ on $[0,1/2]$.
+\end{proof}
+
+\subsection{The distribution of the missing positions}
+
+Suppose Proposition~\ref{prop:few} fails. Passing to a sequence with
+$n\to\infty$, we may assume
+\begin{equation}\label{eq:largek}
+                 n^{1/1000}\le k=o(n).
+\end{equation}
+We record the elementary estimates used below. Put
+$\rho(q)=\varphi(q)/q$ and let $\omega(q)$ count distinct prime factors.
+Then $2^{\omega(q)}=n^{o(1)}$ uniformly for $q\le n$, by
+$\omega(q)!\le q$. Inclusion-exclusion counts the integers coprime to
+$q$ in an interval of length $Y$ as $Y\rho(q)+O(2^{\omega(q)})$.
+For every interval $\mathcal I\subset[1,n]$ we also have
+\begin{equation}\label{eq:moment}
+ \sum_{q\in\mathcal I\cap\Z}\rho(q)^{-2}
+                     \ll |\mathcal I|+(\log(2n))^{12},
+\end{equation}
+where $|\mathcal I|$ is its length. To see this, expand
+$\rho(q)^{-2}=\prod_{p\mid q}(1+c_p)$ with
+$c_p=(1-1/p)^{-2}-1\le6/p$. Counting multiples of squarefree
+integers gives an upper bound
+$|\mathcal I|\prod_{p\le n}(1+c_p/p)+\prod_{p\le n}(1+c_p)$.
+The first product is bounded. The second bound follows from
+$\sum_{p\le x}1/p\le2\log\log x+O(1)$ for $x\ge3$, by partial
+summation from the prime number theorem. We use the latter in the
+form $\vartheta(x)=\sum_{p\le x}\log p\sim x$ throughout, for example
+as in~\cite[Theorem 5.2]{Dus}. Here and below $p$ denotes a prime
+in a sum or product over primes.
+
+\begin{lemma}\label{lem:positions}
+Along \eqref{eq:largek}, $E=o(k)$. For every fixed $B\ge1$ there are at
+most $O(k/B)+o_B(k)$ missing positions with $r>Bk$, with an absolute
+coefficient of $k/B$. For an absolute $B_0$ at least $k/2$ missing
+positions satisfy
+\begin{equation}\label{eq:many}
+ k/4\le r\le B_0k,\qquad S_q\le4,\qquad \rho(q)\gg1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At an empty position with $r>0$ and $S_q\le4$, put $\beta=q/n$.
+For $\beta\le2/5$ take $F=1-\beta$ and $1/2<s<F$.
+For $\beta>2/5$ take
+\[
+                F=\frac{1-\beta}{1-\beta/2},\qquad
+                1-\beta<s<F.
+\]
+Both ranges retain an absolute positive fraction of $(0,F)$.
+All zero obstructions from multiples of $D$ are excluded.
+In the first case \eqref{eq:base} is impossible. In the second it
+requires $i>n-q/2$. Exclude the units for which $-a^{-1}\bmod q$
+has a representative in $(n-q/2,n]$. At most $1/2+o(1)$ of the units
+are lost by inclusion-exclusion. Indeed $\rho(q)\ge1/(1+\log_2 q)$
+by ordering the prime factors. Lemma~\ref{lem:lifts} leaves a product
+measure $\gg F\rho(q)$. Since $M<1/n$, Lemma~\ref{lem:nonzero}
+forces $\rho(q)\ll k/n$. By \eqref{eq:moment} this can happen at
+only $O(k^2/n)=o(k)$ positions. At most $E/2$ positions have $S_q>4$,
+and $r=0$ accounts for at most one. Thus $E=o(k)$.
+
+For a represented missing position with $r>0$ and $S_q\le4$, take
+\begin{equation}\label{eq:tests}
+ r<x\le 3r/2,\qquad \gcd(x,q)=1,\qquad ax\equiv-1\pmod q,\qquad
+                      .51<s<.52.
+\end{equation}
+The integers $x$ have distinct residues since $q>n/2$. A base speed in
+\eqref{eq:base} would have $i\le x$ since $x+q>n$, giving $is<r$.
+Only nonzero obstructions from outside speeds remain after we keep
+the lifts in Lemma~\ref{lem:lifts}. Each $x$ gives measure $\gg1/q$.
+Lemma~\ref{lem:nonzero} bounds the number of these $x$ by $O(k)$.
+Hence $r\rho(q)\ll k$ by inclusion-exclusion and \eqref{eq:largek}.
+
+For $Y\le r<2Y$, $Y\ge Bk$, estimate \eqref{eq:moment} bounds
+the number of these positions by $O(k^2/Y)$. Summing over dyadic
+$Y$ and restoring $o(k)$ omitted positions gives the upper tail.
+Choose $B_0$ to discard fewer than $k/10$ positions at the upper end.
+At most $k/4+1$ lie below $k/4$. Applying \eqref{eq:moment} in
+$r\le B_0 k$ shows that fewer than $k/10$ of these positions have
+$\rho(q)$ below a sufficiently small absolute constant. Since only
+$o(k)$ positions have $S_q>4$, the last assertion follows.
+\end{proof}
+
+\subsection{Counting all obstructions to the tests}
+\begin{proof}[Proof of Proposition~\ref{prop:few}]
+Fix $B>B_0+1$ and let
+\[
+     H=Bk,\qquad J_0=\lceil B^4\rceil,\qquad R=\prod_{p\le J_0}p.
+\]
+Use \eqref{eq:tests} at the positions in \eqref{eq:many}, requiring
+also $\gcd(x,R)=1$. Inclusion-exclusion gives $\gg k\rho(R)$ such $x$
+at each position, because $2^{\omega(qR)}=o_B(k)$ and
+$\rho(qR)\ge\rho(q)\rho(R)$. Count tests with weight equal to length
+in $s$ times the fraction of the $D$ lifts retained for that pair
+$(q,x)$. This is $q$ times the product measure used in
+Lemma~\ref{lem:nonzero} at a fixed $q$. The total weight after
+Lemma~\ref{lem:lifts} is
+\begin{equation}\label{eq:testweight}
+             \gg k^2\rho(R)\gg k^2/(\log(2B))^2,
+\end{equation}
+using the reciprocal prime sum above. The constants are absolute.
+
+Set aside all unassigned speeds and representatives $Dj y$ with
+$n-y>H$ or $j>Bn/k$. The latter inequality requires $n-y<k/B$
+by \eqref{eq:rep}. By Lemma~\ref{lem:positions}, at most
+$O(k/B)+o_B(k)$ speeds were set aside. Each costs $O(1)$ weight
+at each $q$ by Lemma~\ref{lem:nonzero}, since the $x$ give distinct
+units. Thus their total cost is $O(k^2/B)+o_B(k^2)$.
+
+For a remaining representative $Djy$, a nonzero obstruction gives
+\begin{equation}\label{eq:xy}
+ jy=wq+\ell x,\qquad |jys/n-\ell|<q/n,\qquad
+                           1\le\ell\le2j
+\end{equation}
+for integers $w,\ell$. Here $y,q\in[n-H,n]$ and $x\le3H/2$, so
+$|j(y-q)-\ell x|\le4jH$ and $|w-j|\le8jH/n$ for large $n$.
+If $j\le J_0$ then $w=j$ for large $n$ at fixed $B$.
+Now $\gcd(x,j)=1$ gives $j\mid\ell$, forcing $y-q\ge x>n-q$,
+an impossibility.
+
+Suppose $J_0<j\le Bn/k$. There are $O(1+jH/n)$ choices for $w$,
+each in $[j/2,2j]$. For fixed $w,\ell$, the possible $x$ lie in at
+most one residue class modulo $w/\gcd(w,\ell)$ and each determines $q$.
+Since
+\[
+             \sum_{\ell\le2j}\gcd(w,\ell)
+       \le\sum_{d\mid w}d\lfloor 2j/d\rfloor\ll j^{3/2}
+\]
+by pairing divisors, each $w$ yields $O(j+H\sqrt j)$ triples
+$(\ell,x,q)$. The second condition in \eqref{eq:xy} costs length
+$O(1/j)$ per triple. Even retaining every lift, the cost per
+representative is thus
+\[
+ \ll (1+jH/n)(1+H/\sqrt j)\ll k/B+o_B(k).
+\]
+Indeed $H/\sqrt j\le k/B$, $jH/n\le B^2$, and
+$H^2\sqrt j/n=O_B(k\sqrt{k/n})=o_B(k)$.
+The coefficient of $k/B$ is absolute. Summing over at most $k$
+representatives must cover \eqref{eq:testweight} since $M<1/n$.
+Letting $n\to\infty$ and then $B\to\infty$ would give
+$1/(\log(2B))^2\ll1/B$, a contradiction.
+\end{proof}
+
+\section{Pairing the speeds and bounding the multipliers}\label{sec:pairing}
+Choose $\eps>0$ small enough that the condition defining $\V_N$
+implies $k\le\eps_0 n$. In this section take any witnessing step $D$.
+We will prove the following structure theorem.
+\begin{prop}\label{prop:structure}
+For all sufficiently large $N$, if $V\in\V_N$ and $M(V)<1/n$,
+then $D=\gcd V$ and, with $q_h=N-h$,
+\begin{equation}\label{eq:structure}
+ V/D=\{j_h q_h:1\le h\le n\},\qquad
+ j_h\in\N,\quad
+ h\ge2,\ j_h>1\ \Longrightarrow\ j_hh\le C\log N
+\end{equation}
+for an absolute $C$. Put $J=j_1$. Then
+\begin{equation}\label{eq:J}
+ M(V)\ge\frac{J}{Jn+1}\ge\frac1N.
+\end{equation}
+If $J>2C\log N$, equality holds in the first inequality.
+\end{prop}
+
+\subsection{A preliminary power bound}
+By Proposition~\ref{prop:few}, $k<n^{1/1000}$.
+For each unit modulo $q$, at least $1/(k+1)$ of its lifts avoid
+every zero obstruction from $D\nmid v$, even at $s=0$.
+Indeed only the denominators $e$ with $q\mid w$ in the proof of
+Lemma~\ref{lem:lifts} matter. Choose one prime factor of each such
+$e$ and require that none of the chosen primes divide $a$. They
+divide $D$ and are coprime to $q$. Ordering the at most $k$ distinct
+primes and applying the Chinese remainder theorem gives the fraction.
+
+For a missing $q$ there must be a multiple of $Dq$ in $V$. Otherwise
+use $s=0$ and the lifts just kept. Base speeds have no nonzero
+obstruction at $s=0$. The probability $\rho(q)/(k+1)$ exceeds the
+$O(k/n)$ loss from all outside speeds for large $n$. This contradicts
+$M<1/n$. Write $j$ for the least multiplier with $Djq\in V$.
+At a missing position $j\ge2$. There are no missing $q\le2n/5$,
+as the same argument with $.51<s<.52$ excludes \eqref{eq:base}
+and all zero obstructions from multiples of $D$.
+
+Let $q>2n/5$ be missing, with $r=n-q>0$. Choose any integers $x>r$
+coprime to $q$ in distinct residue classes modulo $q$. Use
+$ax\equiv-1\bmod q$ and intervals $I_x\subset(0,F)$, $F\le1$, on which
+\[
+                           js\ge1,\qquad xs\le r .
+\]
+As in \eqref{eq:tests}, a base obstruction would require $i\le x$.
+The choice of $j$ excludes zero obstructions from all multiples of
+$D$. Each $x$ retains at least $1/(q(k+1))$ of all classes $a$.
+Lemma~\ref{lem:nonzero} consequently yields
+\begin{equation}\label{eq:cost}
+                   \sum_x|I_x|\ll k(k+1)F .
+\end{equation}
+If $r\ge n^{.01}$, take $F=1$ and all eligible $r<x\le1.5r$,
+with $I_x=(.51,.52)$. The interval has length $r/2<q$ and gives
+$\gg r/(1+\log n)$ choices by inclusion-exclusion. This contradicts
+\eqref{eq:cost}. Thus $r<n^{.01}$.
+
+If $jr\ge n^{.1}$, take $F=r/n^{.04}$ and primes
+$n^{.04}<p<n^{.07}$ not dividing $q$. Set $x=p$ and
+$I_p=(r/(4p),r/(2p))$. The conditions hold for large $n$. The sum of
+$1/p$ over the interval tends to $\log(.07/.04)>0$ by the prime
+number theorem and partial summation. At most $25$ primes in the
+interval divide $q$. Hence the left side of \eqref{eq:cost} is
+$\gg r$ and the right side is $o(r)$, a contradiction. We conclude
+\begin{equation}\label{eq:prebound}
+      0<r=n-q,\quad q\text{ missing}\quad\Longrightarrow\quad
+                            jr<n^{.1}.
+\end{equation}
+
+For $q$ present use multiplier $1$. Two distinct missing positions
+cannot share their chosen speed. Indeed their least common multiple
+is $\gg n^{1.99}$, since their difference is at most $n^{.01}$,
+and at least one position has positive $r$, giving a chosen speed
+below $Dn^{1.1}$. Their representatives also exceed $Dn$. Thus all
+$n$ choices are distinct and exhaust $V$. In particular $D\in V$
+and $D=\gcd V$. We may now divide by $D$ without changing $M$.
+
+\subsection{A prime test at the strict cutoff}
+Use the indexing in \eqref{eq:structure} and put
+\[
+ T=\max\bigl(\{j_hh:h\ge2,\ j_h>1\}\cup\{1\}\bigr).
+\]
+We have $T\le2n^{.1}$ by \eqref{eq:prebound}. For $T>1$ take a
+maximizer $h\ge2$, put $r=h-1$, $q=n-r$, $j=j_h$, and consider
+\begin{equation}\label{eq:coarseprime}
+             r<p<jr,\qquad p\text{ prime},\qquad p\nmid q.
+\end{equation}
+Choose $cq\equiv1\bmod p$ and test $t=(c-1/n)/p$.
+The speed $p$ is present and has distance $1/n$. A speed $v$ with
+$\|vt\|\le1/n$ must satisfy
+\[
+               z\equiv cv\bmod p,\qquad |z-v/n|\le p/n
+\]
+for an integer $z$. For unchanged $v$ the only possibilities are
+$z=0,1$. The first gives $v=p$. The second requires $v\equiv q\bmod p$
+and $v\ge n-p$. But $q$ is missing, $q+p>n$ and $q-p<n-p$.
+
+For a changed speed $v=j_iq_i$ with $i\ge2$ and $j_i>1$,
+\eqref{eq:prebound} forces $z=j_i$. Thus, writing $s=i-1$,
+\[
+                   p\mid j_i(r-s),\qquad j_i s\le p .
+\]
+If $s=r$ this contradicts $p<jr$. If $s>r$, then
+$p\le j_i(s-r)<j_i s$. If $0<s<r$, we must have $p\mid j_i$,
+so $s=1$ and $j_i=p$. This last possibility gives equality at
+$1/n$. The only speed left that can block strictly is $Jn$. Since
+$M<1/n$, this forces $p\mid J(cn-1)$ and hence $p\mid J$, as
+$cn-1\equiv cr\not\equiv0\bmod p$.
+
+For $J>4T^2$ one more step removes the dependence on $J$. Unless
+$p=j_2$, every speed other than $p$ and $Jn$ has distance strictly
+above $1/n$, with margin at least $1/(pn)$ by the test denominator.
+They are at most $Tn$. Decreasing $t$ by any amount in
+$(0,1/(2pTn^2))$ keeps them above $1/n$ and increases the distance
+of $p$. This whole interval would have to be blocked by $Jn$, whose
+individual blocking intervals have length $2/(Jn^2)$, a contradiction.
+
+Consequently the product of all primes in $(r,jr)$ divides $qJ$ if
+$J\le4T^2$ and divides $qj_2$ otherwise. In both cases it is at
+most $4nT^2$. As $T\to\infty$ the logarithm of the product is
+$jr-r+o(T)$ by the prime number theorem. Since
+$(j-1)(h-1)\ge T/2-1$ for $j,h\ge2$, we obtain $T\ll\log N$.
+Substituting this in
+$\log(4nT^2)=\log N+O(\log\log N)$ gives the more precise bound
+\begin{equation}\label{eq:Tsharp}
+                         T\le(2+o(1))\log N .
+\end{equation}
+In particular \eqref{eq:structure} follows.
+
+\subsection{The last speed}
+For the first inequality of \eqref{eq:J} test
+$t=J/(Jn+1)$. Each unchanged speed $v\le n-1$ has $vt\in[t,1-t]$,
+and $Jnt=J-t$. For every changed position $i\ge2$,
+\[
+ j_iq_i t\equiv-j_i(i-1+1/J)t\pmod1.
+\]
+Here $j_i(i-1+1/J)t$ lies in $[t,1/2)$ by \eqref{eq:structure}. This proves \eqref{eq:J}.
+
+At a maximum below $1/2$ and above zero, two speeds $v,w$ attaining
+the minimum must have opposite slopes. Otherwise a small move
+in one direction would increase the minimum. Thus
+\begin{equation}\label{eq:peak}
+                    A=(v+w)M\in\N .
+\end{equation}
+Suppose $J>2C\log N$, so every speed other than $Jn$ is below $Jn/2$.
+Writing $B=v+w-An$, the inequalities $J/(Jn+1)\le M<1/n$ imply
+$1\le B\le A/J$ and $A<2J$. Hence $B=1$ and $A\ge J$.
+Since $v+w\ge Jn+1$, one of the speeds must be $Jn$ and the other is
+$1\bmod n$. All changed speeds with $i\ge2$ have residue
+$-j_i(i-1)\bmod n$, which cannot be $1$ by \eqref{eq:structure}.
+Only speed $1$ remains. This proves the last assertion of
+Proposition~\ref{prop:structure}.
+
+\section{A prime interval at the true maximum}\label{sec:maximum}
+Continue with the reduced speeds of Proposition~\ref{prop:structure}.
+By \eqref{eq:J} and \eqref{eq:peak} we have \eqref{eq:pair} after
+reduction, with uniqueness since $\gcd(a,na+b)=\gcd(a,b)$. Write
+\[
+                    d=N-1/M=1-b/a\in[0,1).
+\]
+When $J\le2C\log N$ all modified positions satisfy $j_i i=O(\log N)$.
+
+\begin{lemma}[Active speeds]\label{lem:active}
+Suppose $J\le2C\log N$ and $d>0$. Exactly one of the two speeds in
+\eqref{eq:peak} is changed. Write it as $jq_h$ with $j=j_h$ and the
+unchanged one as $w$. Then
+\begin{equation}\label{eq:active}
+             A=j,\qquad w=j(h-d),\qquad a\mid j,\qquad J\le a/b .
+\end{equation}
+For a nonstandard pair one necessarily has $h\ge2$.
+\end{lemma}
+\begin{proof}
+If both speeds are unchanged then $A<2$ and $n<v+w<N$,
+impossible. If both are changed, their sum $S$ satisfies
+\[
+       (j_h+j_i)N-O(\log N)=S\le(j_h+j_i)n.
+\]
+No integer lies strictly between $S/N$ and $S/n$. With one changed
+speed we instead have $j-1<S/N<A<S/n\le j+1$. Hence $A=j$ and
+$w=j(h-d)$. Integrality of $w$ gives $a\mid j$ and \eqref{eq:J}
+gives $J\le a/b$. If $h=1$, then $w=Jb/a\le1$, so $w=1$
+and $M=J/(Jn+1)$.
+\end{proof}
+
+For nonstandard pairs $J\le2C\log N$ by Proposition~\ref{prop:structure}.
+Moreover $d>0$ since $\gcd(a,b)=1$. In particular \eqref{eq:active} gives
+\begin{equation}\label{eq:T}
+                    J\le a/b,\qquad a\le T\ll\log N .
+\end{equation}
+The next test works even at a changed position that does not participate
+in \eqref{eq:peak}.
+\begin{lemma}[Prime interval]\label{lem:prime}
+For any nonstandard pair, at every $h\ge2$ with $j_h>1$,
+\begin{equation}\label{eq:prime}
+           \prod_{h<p<j_h(h-d)}p\ \mid\ J(N-h).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix such a prime with $p\nmid q_h$ and take
+$cq_h\equiv1\bmod p$, $t=(c-M)/p$. The unchanged speed $p$ has
+distance exactly $M$. If $\|vt\|\le M$, then some integer $z$ satisfies
+\[
+                    z\equiv cv\bmod p,\qquad |z-vM|\le pM.
+\]
+For unchanged $v$ we have $z=0$ or $1$. The first gives $v=p$.
+The second requires $v\equiv q_h\bmod p$ and $v\ge N-d-p$,
+excluding every unchanged speed since $q_h+p>N$,
+$q_h-p<N-d-p$ and $q_h$ is missing.
+
+If every changed speed had distance strictly above $M$, decreasing
+$t$ slightly would increase the minimum. Some changed $v=j_iq_i$
+therefore satisfies the displayed test, with $z=j_i$ since
+$j_iq_iM=j_i-O(\log N/N)$. This implies
+\[
+                 p\mid j_i(h-i),\qquad j_i(i-d)\le p .
+\]
+The case $i=h$ violates the upper endpoint. For $i>h$ we have
+$p\le j_i(i-h)<j_i(i-d)$. For $i<h$ we get $p\mid j_i$ and then
+$i\le1+d<2$, giving $p\mid J$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:prime} at the active position in
+Lemma~\ref{lem:active}. The upper endpoint is exactly $w$, and
+\[
+ \begin{split}
+ u:=w-h&=j(h-1)+jb/a-h\\
+       &=j+jb/a-2+(h-2)(j-1)\ge a+b-2 .
+ \end{split}
+\]
+Since $w,h=O(\log N)$, the prime number theorem gives
+\[
+             w-h+o(\log N)\le\log(Jq_h)\le\log N+O(\log\log N).
+\]
+The error is uniform, as
+$\sup_{0\le y\le Y}|\vartheta(y)-y|=o(Y)$, and removing an endpoint
+prime costs at most $\log(2w)$. This proves \eqref{eq:bound}.
+\end{proof}
+
+\section{Single accelerations and attainability}\label{sec:construction}
+We recall the following formula from~\cite[p.~4, \S4.3]{Sil}.
+Its endpoint criterion is consistent with~\cite[Theorem 2.3]{GW}.
+\begin{lemma}\label{lem:single}
+Let $n\ge2$, $n/2<q\le n$, $h=N-q$ and $j\ge2$. Put
+$x_h=\min\{x\in\N:x\ge h,\ \gcd(x,q)=1\}$. Then
+\begin{equation}\label{eq:single}
+ M\bigl(([n]\setminus\{q\})\cup\{jq\}\bigr)
+            =\max\left\{\frac1N,\frac{j}{jq+x_h}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $x_h\le n$, since $q+1$ is eligible if $q<n$ and $x_1=1$
+otherwise. If $jh\le x_h$, the time $1/N$ gives at least $1/N$.
+In all cases put $R=jq+x_h$ and choose $cq\equiv1\bmod R$.
+At $t=c/R$, the speed $jq$ attains $j/R$.
+The residues of speeds at distance below $j/R$ are
+$0,\pm q,\ldots,\pm(j-1)q\bmod R$. Since $2q>n$ and
+$R-(j-1)q=q+x_h\ge N$, no unchanged speed is among them.
+
+Conversely, if all distances exceed $1/N$, applying the spacing
+argument to $[n]$ and reflecting time if necessary gives
+$qt=a+\theta$ with $0<\theta\le1/N$. We have $\gcd(a,q)=1$,
+since otherwise the smaller unchanged speed $q/\gcd(a,q)$ fails.
+Take the unique $y$ among the $q$ integers in $[h,n]$
+with $ay\equiv-1\bmod q$. It is coprime to $q$ and hence unchanged.
+The speeds $jq,y$ bound the minimum above by
+\[
+                 \min\{j\theta,(1-y\theta)/q\}
+                          \le\frac{j}{jq+y}\le\frac{j}{jq+x_h}.
+\]
+This proves the formula.
+\end{proof}
+
+\subsection{Standard values and the triangle}
+Taking $q=n$ gives every standard pair with $a=j\ge2$, and $[n]$
+gives $(1,1)$. For nonstandard pairs let $x$ tend to infinity through
+odd primes. Write
+\begin{equation}\label{eq:primorial}
+ P_x=\prod_{p<x}p,\qquad P_x\mid q,\quad x\nmid q,\qquad
+              N=q+2,\qquad x/2<j\le x-2 .
+\end{equation}
+Now $x_2=x$, and Lemma~\ref{lem:single} gives
+\[
+               M=\frac j{jq+x}=\frac j{nj+x-j}.
+\]
+As $x$ is prime, $(a,b)=(j,x-j)$ is already reduced, with $b\ge2$.
+
+To obtain a point $(X,Y)$ of \eqref{eq:triangle} put $s=X+Y$.
+For $s>0$ choose $j/x\to X/s$, possible also at both endpoints.
+Take $q=P_x2^\ell$, $\ell\ge0$, choosing $\ell$ so that
+$\log N\sim x/s$. This is possible since $\log P_x\sim x$.
+For the origin choose $\log N\sim x^2$. The reverse inclusion in
+\eqref{eq:triangle} follows from \eqref{eq:bound} and $b\le a$.
+This completes Theorem~\ref{thm:main}.
+
+\begin{cor}[Height of nonstandard witnesses]\label{cor:height}
+For sets in Theorem~\ref{thm:main} with a nonstandard pair,
+\[
+                  U(V)\le(1+o(1))N\log N ,
+\]
+and the leading constant is sharp.
+\end{cor}
+\begin{proof}
+By \eqref{eq:Tsharp}, each changed position $h\ge2$ has
+$j_h\le T/2\le(1+o(1))\log N$. The last multiplier
+$J\le a/b$ is at most $(1/2+o(1))\log N$ by \eqref{eq:bound}.
+Taking $q=P_x$ and $j=x-2$ in \eqref{eq:primorial} gives $b=2$
+and $U(V)/(N\log N)\to1$.
+\end{proof}
+
+\subsection{Keeping track of height}
+For each sufficiently large $N$ let $\C_N$ be the finite set of triples
+$(a,b,R)$ from \emph{nonstandard} pairs and the representation
+\eqref{eq:structure}, with $R=\max_i j_i$. Use the least multipliers
+in the construction of that representation. Then $\A_N$ is the
+projection onto the first two coordinates. Write $s=\lfloor K\rfloor$
+for a fixed $K\ge1$. Eventually we have
+\begin{equation}\label{eq:caprecord}
+ \Spec_N(K)=\{1-1/a:1\le a\le s\}\ \cup\
+ \{1-b/a:(a,b,R)\in\C_N,\ R\le s\}.
+\end{equation}
+Indeed, if $U(V)\le KN$, each changed speed has
+$j_h(N-O(\log N))\le KN$ by \eqref{eq:structure}, including $h=1$.
+Thus $j_h\le s$ eventually. Conversely that multiplier bound suffices.
+When $d>0$, Lemma~\ref{lem:active} implies $a\mid j_h$ for some
+changed position, since $J$ is bounded here. The standard values
+in the display are realized by changing only $n$, or by leaving
+$[n]$ unchanged. This also proves the inclusion in
+Theorem~\ref{thm:capped}.
+
+For any reduced target $1-b/j$ with $1\le b<j\le s$,
+choose a large fixed prime $x\equiv b\bmod j$ by Dirichlet's theorem
+on primes in arithmetic progressions~\cite[Theorem 18.1]{Dir}, and put $h=1+(x-b)/j$.
+Take $q=N-h$ with $P_x\mid q$ and $q\equiv1\bmod x$.
+These congruences give an arithmetic progression, and $x_h=x$.
+For large $q$, Lemma~\ref{lem:single} gives $M=j/(jn+b)$
+since $jh>x$. The height is below $KN$. This proves the assertion
+about individual attainment.
+
+\section{A finite model for the whole spectrum}\label{sec:model}
+We now work with $\C_N$, so that all fixed height bounds can be
+treated at once. Set $\C_N^{(H)}$ to be the triples witnessed by at
+least one admissible set with $T\le H$, for integer $H\ge2$.
+By \eqref{eq:T}, $J\le H$ for these witnesses. In particular every
+changed position, including $h=1$, satisfies $j_h h\le H$.
+
+\subsection{Cost of truncation}
+Suppose a nonstandard witness has $T>H$. At a position $h\ge2$
+attaining $T=jh$, Lemma~\ref{lem:prime} implies
+\begin{equation}\label{eq:interval}
+             \prod_{h<p<j(h-1)}p\ \mid\ J(N-h).
+\end{equation}
+The interval has length $T-j-h\ge T/2-2$ because
+$(j-2)(h-2)\ge0$. For $T$ large the product exceeds $\exp(.4T)$
+by the prime number theorem, uniformly in $h,j$. Removing factors
+of $J\le T$ still leaves a modulus exceeding $\exp(.3T)$.
+For fixed $T,h,j,J$, condition \eqref{eq:interval} therefore places
+$N$ in a single residue class with modulus at least $\exp(.3T)$.
+There are at most $O(T^3)$ choices for the last three parameters
+at each $T$. For $N\le X$ we need only $T\ll\log X$.
+Counting each class up to $X$ costs its reciprocal modulus in
+proportion, plus $O(1/X)$. Consequently
+\begin{equation}\label{eq:trunc}
+ \overline{\dens}\{N:\exists\text{ a nonstandard witness with }T>H\}
+                       \ll e^{-cH}
+\end{equation}
+for some absolute $c>0$. Indeed, the sum of the rounding errors is
+$O((\log X)^4/X)$. There is no factor for the number of ways to
+choose the rest of the speed set.
+
+\subsection{A residue test with linear prime cutoff}
+\begin{prop}\label{prop:model}
+There are absolute constants $C_1,C_2$ such that, for
+$N>C_1(H+1)^{C_2}$, the record $\C_N^{(H)}$ is a function only of
+the residues $N\bmod p$ for primes $p\le H$.
+\end{prop}
+\begin{proof}
+List all patterns $j_h$ in which every changed position satisfies
+$j_hh\le H$ and all omitted positions have $j_h=1$.
+These patterns are finite in number and produce distinct speeds for
+large $N$ relative to $H$. Indeed, a changed speed exceeds $n$ and
+a common multiple of two distinct changed positions would be at
+least $(N-H)^2/H>HN$. The same argument excludes any smaller
+multiplier for a missing position. The reduced sets all contain
+$1$ and belong to $\V_N$ once $H+1\le\eps N$. The time $1/N$
+gives at least $1/N$ since $1\le j_hh\le H<N$ for changed speeds.
+
+For each pattern it suffices to decide
+\begin{equation}\label{eq:decide}
+                      M\ge\frac1{N-d}
+\end{equation}
+for $d\in(\F_H\setminus\{0\})\cup\{1\}$. Discard the pattern if
+$d=1$ succeeds. Otherwise, if $M>1/N$, the peak argument of
+Lemma~\ref{lem:active} shows that $N-1/M\in\F_H$. Indeed its
+proof needs only that the sums of two changed offsets $j_i i+j_hh$
+are less than $N$, which holds for $N>2H$. Thus the largest
+successful $d$, or zero if none succeeds, determines $M$ and the
+reduced pair. Retain only $b>1$ and record $R=\max_i j_i$ as well.
+
+Fix one threshold in \eqref{eq:decide}. Its right side exceeds $1/N$.
+If a time passes, the spacing argument for $[n]$ supplies a missing
+$q=q_h$ with $\|qt\|\le1/N$. By reflection write
+\[
+              t=\frac{a+\sigma/N}{q},\qquad
+              0<\sigma\le1,\qquad \gcd(a,q)=1.
+\]
+The coprimality follows since otherwise $q/\gcd(a,q)\le n/2$ is present
+and fails. The changed speed $j_hq$ forces $\sigma\ge1/j_h$.
+Let $1\le x<q$ satisfy $ax\equiv-1\bmod q$. If $x$ is present,
+its distance is at most $(1-x\sigma/N)/q$, so
+\begin{equation}\label{eq:smallx}
+         x\sigma\le N(1-q/(N-d))\le h,\qquad x\le j_hh\le H .
+\end{equation}
+If $x$ is missing, it lies in $[N-H,n]$ and $|x-q|\le H$.
+In either case there is a signed representative
+\begin{equation}\label{eq:z}
+              0<|z|\le H,\qquad az\equiv-1\bmod q.
+\end{equation}
+Using the actual multiplier at $q$ in \eqref{eq:smallx} is what
+keeps the prime cutoff linear in $H$.
+
+Conversely, enumerate missing $q$ and integers $z$ as in
+\eqref{eq:z}. A residue $a$ exists precisely when $\gcd(z,q)=1$.
+For such a choice, look for $\sigma\in[1/j_h,1]$. A speed $v$
+blocks strictly if and only if some integer $\ell$ satisfies
+\[
+           v\equiv\ell z\bmod q,\qquad
+           |v\sigma/N-\ell|<q/(N-d).
+\]
+This follows by writing $\ell\equiv-av\bmod q$.
+We need only $|\ell|\le H+2$ and
+$v=wq+\ell z$ with $|w|\le H+2$, since $v\le HN$ and
+$N$ exceeds a sufficiently large constant times $(H+1)^2$.
+For every such candidate $v$ check membership in the pattern.
+For members, the forbidden open intervals have endpoints
+\begin{equation}\label{eq:endpoints}
+                 \frac{N}{v}\left(\ell\pm\frac{q}{N-d}\right).
+\end{equation}
+There is a passing time exactly when, for some choice of $q,z$,
+these intervals fail to cover $[1/j_h,1]$. Equality at the endpoints
+is retained.
+
+It remains to justify a uniform starting point. Membership in a
+pattern uses comparisons of affine functions of $N$ with integral
+coefficients $O((H+1)^2)$. Compare \eqref{eq:endpoints} with one
+another and with $1/j_h,1$ by clearing positive denominators.
+The signs needed are those of integer polynomials of bounded degree
+and coefficients $O((H+1)^{C_3})$ for an absolute $C_3$, since
+the numerator and denominator of $d$ are at most $H$.
+Every nonzero such polynomial has all its roots bounded in modulus
+by one plus its largest absolute coefficient. A zero polynomial
+gives permanent equality. All comparisons thus stabilize beyond one
+polynomial bound independent of how many patterns were tested.
+Only $\gcd(z,q)=1$ depends on residues, and \eqref{eq:z} uses only
+primes $p\le H$. This proves the proposition.
+\end{proof}
+
+\subsection{Convergence and recurrence}
+Write $F_H$ for the function in Proposition~\ref{prop:model} and
+$\mu_H$ for its distribution under independent uniform residues
+modulo the primes up to $H$. The Chinese remainder theorem gives
+convergence in total variation of the empirical laws of $F_H(N)$
+to $\mu_H$, by periodicity. For probability measures on the countable
+space of finite sets of triples write
+$\|\mu-\nu\|_{\TV}=\sup_E|\mu(E)-\nu(E)|$. If $\nu_X$ is the
+law of $\C_N$ for $N$ uniform on $[X]$, then \eqref{eq:trunc} gives
+\[
+            \limsup_{X\to\infty}\|\nu_X-\mu_H\|_{\TV}
+                          \ll e^{-cH}.
+\]
+Hence the $\mu_H$ are Cauchy in total variation, with limit $\mu$
+on this same space by completeness of $\ell^1$. We have
+$\|\mu-\mu_H\|_{\TV}\ll e^{-cH}$ and $\nu_X\to\mu$ in total variation.
+In particular every event defined by the record has a natural density.
+
+Recurrence of an individual full record requires a further argument.
+Fix a sufficiently large $N_0$ and take
+$H=\lceil A\log N_0\rceil$ with $A$ an absolute constant large
+enough to include all witnesses at $N_0$ and with $A>20$.
+Then $N_0>C_1(H+1)^{C_2}$. Restrict $N$ to
+\[
+                  N\equiv N_0\bmod \prod_{p\le H}p .
+\]
+On this progression all sufficiently large $N$ have the same
+truncated record as $N_0$. Consider a possible witness with $T>H$.
+Splitting the interval in \eqref{eq:interval} at $H$, one side has
+length at least $.2T$ for $H$ large. Its prime product exceeds
+$\exp(.15T)$ by the prime number theorem, still exceeding
+$\exp(.1T)$ after factors of $J$ are removed.
+
+If the long side is below $H$, then $T\le5H$, so $0<N_0-h\le N_0$.
+The remaining product would divide $N_0-h$ by the fixed congruences,
+yet it exceeds $N_0$. If the long side is above $H$, use primes
+strictly above $H$ to obtain a modulus coprime to the progression
+modulus. The conditional upper density within the progression of all
+such exceptions is $O(e^{-c'H})$ by the same sum over $T,h,j,J$
+as in \eqref{eq:trunc}. Here $H$ and the progression modulus are
+fixed before $X\to\infty$, so the total rounding error still vanishes.
+A positive proportion within the progression retains the entire
+record. Its unconditional natural density exists by the preceding
+convergence and is positive.
+
+\subsection{An error bound for sampling the number of runners}
+The linear prime cutoff gives a rate for the empirical laws.
+For any fixed $\gamma\in(0,1/2)$, the modulus left in
+\eqref{eq:interval} after removing factors of $J$ is at least
+$\exp((1/2-\gamma/2)T)$ for large $T$. Summing the polynomial
+number of choices at each $T$ as in \eqref{eq:trunc}, the proportion
+of exceptions among $N\le X$ is bounded by
+\[
+             O_\gamma(e^{-(1/2-\gamma)H})+O((\log X)^4/X).
+\]
+The same exponential term bounds
+$\|\mu-\mu_H\|_{\TV}$ by first holding $H$ fixed.
+The initial exceptions in Proposition~\ref{prop:model} account for
+$O((H+1)^{C_2}/X)$ in proportion.
+
+We will count the individual congruence tests needed for a record.
+The full period $P_H=\prod_{p\le H}p$ can be much larger than $X$.
+Nevertheless, for every event $E$ in the space of records, the indicator
+of $F_H(N)\in E$ is a sum of at most $\exp(o(H))$ signed residue-class
+indicators. This bound is uniform in $E$.
+
+\paragraph{Positions shared across different witnesses.}
+Let $I=[\lfloor H/2\rfloor]$. Fix an input residue $r$ modulo $P_H$
+and take $N\equiv r\bmod P_H$ so large that all the tests in
+Proposition~\ref{prop:model} have stabilized. Let $U_r$ be the union of
+the changed positions of \emph{all} patterns contributing a nonstandard
+triple to $F_H(r)$, including distinct patterns giving the same triple.
+Each position is in $I$. Suppose
+$2\le h<h'\le3h/2$ both belong to $U_r$. Take a witnessing pattern for
+each of them, allowing the two patterns to differ. Denote their last
+multipliers by $J,J'\le H$. Every prime $h'<p<2(h-1)$ divides both
+$J(N-h)$ and $J'(N-h')$ by Lemma~\ref{lem:prime}. Indeed, each changed
+multiplier is at least two and both offsets $d$ are less than one.
+Since $0<h'-h<p$, their prime product divides $JJ'\le H^2$.
+The logarithm of that product is at least $(1/2-o(1))h$, uniformly in
+$h'$ by the prime number theorem. Hence for large $H$ such a pair cannot
+occur with $h\ge10\log H$. Above this threshold successive positions have
+ratio greater than $3/2$. Including the smaller positions gives
+$|U_r|\le L_H=\lceil C\log H\rceil$ for an absolute $C$, for every $r$.
+
+\paragraph{A finite inclusion--exclusion.}
+For $A\subseteq I$ let $F_{H,A}$ retain all triples obtainable using
+patterns with every changed position in $A$. Write
+$f_A(r)=\mathbf{1}_{E}(F_{H,A}(r))$. Subset inversion gives
+\[
+ \mathbf{1}_{E}(F_H(r))=\sum_{S\subseteq I}b_S(r),\qquad
+ b_S(r)=\sum_{A\subseteq S}(-1)^{|S|-|A|} f_A(r).
+\]
+If $h\in S\setminus U_r$, the terms with and without $h$ cancel in
+$b_S(r)$, because permitting this position adds no contributing
+pattern. Thus $b_S$ vanishes identically for $|S|>L_H$. There are only
+$\sum_{j\le L_H}\binom{|I|}{j}2^j=\exp(O((\log H)^2))$ terms
+$(S,A)$ left to consider.
+
+For each such $A$ and prime $p\le H$, the only questions about the
+input are whether $N\equiv h\bmod p$ for $h\in A$. This is exactly
+the coprimality test for $z$ at a missing $q=N-h$ in
+\eqref{eq:z}. There are $k_p\le |A|$ distinct specified residues and
+one remaining category. Sum the indicators of the category vectors
+giving $f_A=1$. Expand each remaining category as one minus the sum
+of the specified residue indicators. Over all categories at $p$ this
+uses at most $2k_p+1$ terms. After multiplication, the Chinese
+remainder theorem makes each term a signed indicator of one class
+modulo a divisor of $P_H$, including the constant term modulo one.
+The number of terms per $A$ is bounded by
+\[
+          (2L_H+1)^{\pi(H)}=\exp(o(H)),
+\]
+where $\pi(H)$ counts primes up to $H$. This proves the assertion for
+every $E$.
+
+Each residue class has empirical frequency within $1/\lfloor X\rfloor$
+of its natural density. Combining the preceding estimate with truncation
+and the initial exceptions gives
+\[
+ \|\nu_X-\mu\|_{\TV}\ll_\gamma e^{-(1/2-\gamma)H}
+        +\frac{(\log X)^4+(H+1)^{C_2}+\exp(o(H))}{X}.
+\]
+Taking $H=\lceil4\log X\rceil$ and $\gamma=1/8$ gives an upper bound
+$X^{-1+o(1)}$.
+
+Projection to $\A_N$ and the maps in \eqref{eq:caprecord} do not
+increase total variation. The finitely many exceptions for fixed bounds contribute $O_K(1/X)$
+for one bound, and likewise for any fixed list. The same recurrence
+conclusion holds for
+the joint images once $N_0$ is beyond their fixed starting points.
+This proves the upper bound and recurrence assertions in
+Theorems~\ref{thm:law} and~\ref{thm:capped}. The lower bound for the
+sampling error will follow from the tail estimate below.
+
+\clearpage
+\section{The tail exponent}\label{sec:tail}
+We prove \eqref{eq:tail} using the stronger divisibility at an active
+position. For the upper bound discard the restriction on $I$.
+At the position from Lemma~\ref{lem:active}, recall that
+\[
+   u=w-h\ge a+b-2,\qquad w\le2u+2,\qquad J\le w.
+\]
+The second inequality follows from $w=j(h-d)>2(h-1)$,
+and the third from $J\le a/b\le j<w$.
+For fixed $u$ there are $O((u+1)^2)$ choices for $w,h,J$.
+By Lemma~\ref{lem:prime}, the product of primes in $(h,w)$
+after removing factors of $J$ divides $N-h$. Its logarithm is
+$u+o(u)$ uniformly as $u\to\infty$, by $w\le2u+2$ and the
+prime number theorem. When $N\le X$ we have $u=O(\log X)$.
+For every fixed $\delta\in(0,1)$ and sufficiently large $L$, counting
+the residue classes up to $X$ therefore bounds the proportion by
+\[
+ \ll\sum_{u\ge L-2}(u+1)^2e^{-(1-\delta)u}
+                         +O((\log X)^3/X).
+\]
+The density exists by Section~\ref{sec:model}. First let $X\to\infty$,
+then $L\to\infty$, and finally $\delta\downarrow0$. This gives the
+desired upper bound on the logarithmic scale.
+
+For the lower bound take the least prime $x\ge L$, so $x\sim L$.
+Choose $x/2<j\le x-2$ with $j/x\in I$, possible for all large $L$.
+Every $N$ in \eqref{eq:primorial} gives $a+b=x$ and $a/(a+b)=j/x$.
+The density of these $N$ is exactly
+\[
+                   \frac{1-1/x}{P_x}=\exp(-(1+o(1))L).
+\]
+This proves \eqref{eq:tail}.
+
+The marginal upper bounds follow from $a+b\ge a$ and $a+b\ge2b$.
+For the first lower bound use $I=[1-\delta,1]$ with threshold
+$L/(1-\delta)$ in \eqref{eq:tail}. For the second use
+$I=[1/2,1/2+\delta]$ with threshold $L/(1/2-\delta)$.
+Letting $\delta$ decrease to zero proves the remaining statements
+of Theorem~\ref{thm:law}.
+
+\subsection{Two consequences of the counting argument}
+The same estimates allow the threshold to grow with the sample size.
+Put
+\[
+ E(L,I)=\{N:\exists(a,b)\in\A_N,\ a+b\ge L,\ a/(a+b)\in I\}.
+\]
+Fix $0<\xi<1$ and an interval $I$ as in Theorem~\ref{thm:law}.
+Whenever $L\to\infty$ with $L\le(1-\xi)\log X$, we have
+\[
+             \frac{|E(L,I)\cap[X]|}{\lfloor X\rfloor}
+                          =\exp(-(1+o(1))L).
+\]
+Indeed the rounding error $O((\log X)^3/X)$ in the upper bound is
+$o(e^{-L})$ in this range. The lower construction counts multiples
+of $P_x$ after excluding multiples of $xP_x$, so it gives the same
+lower bound with additive error $O(1/X)$, negligible even relative to
+$(1-1/x)/P_x$.
+
+One can also ask about the largest multiplier in any nonstandard
+witness. Set $R_N^*=\max\{R:(a,b,R)\in\C_N\}$, with value zero when
+$\C_N$ is empty. Then
+\[
+             \dens\{N:R_N^*\ge L\}=\exp(-(1+o(1))L).
+\]
+Existence of the density follows from the law of $\C_N$.
+For a nonstandard pair, every changed $j_h$ with $h\ge2$ is at most
+$T/2$, and $J\le a/b\le T/2$ by \eqref{eq:T}.
+The truncation estimate of Section~\ref{sec:model} with
+$H=\lceil 2L\rceil-1$ and exponent $1/2-\gamma$ gives the upper bound
+after letting $\gamma\downarrow0$. For the lower bound use
+\eqref{eq:primorial} with the least prime $x\ge L+2$ and $j=x-2$.
+
+\paragraph{Sharpness of the sampling exponent.}
+Fix $\delta>0$ and consider the event that some nonstandard pair has
+$a+b\ge (1+\delta)\log X$. For all sufficiently large $X$ this event
+is empty among $N\le X$, by the uniform bound \eqref{eq:bound} and the
+finiteness of the records at the remaining initial values. In the limiting
+law its probability is $X^{-1-\delta+o(1)}$ by \eqref{eq:tail}, with the
+entire angular interval. This lower bound applies to the law of $\A_N$ and
+to every joint law here that retains $\A_N$. Letting $\delta\downarrow0$
+and using the preceding upper bound proves the exponent $-1$. The same
+lower bound need not hold for a projection that omits the nonstandard
+record.
+
+\section{A consequence of stability at height two}\label{sec:ray}
+This section alone uses a separate stability input. Write
+\[
+ G_N(W)=\operatorname{meas}\{t\in\T:\|wt\|>1/N\text{ for all }w\in W\},
+\]
+with normalized Lebesgue measure. Theorem 1.2 of Dumitru and
+Nacu~\cite{DN} states that if $|W|=N-1$,
+$|W\setminus[2N]|=o(N)$ and $G_N(W)\to0$ along a sequence
+$N\to\infty$, then
+\begin{equation}\label{eq:DN}
+      \min_{g\in\{1,2\}}\bigl|g[n]\setminus W\bigr|=o(N).
+\end{equation}
+
+\begin{cor}\label{cor:ray}
+Assume the stability result just stated. There are absolute
+$\eta,\delta>0$ such that all the results of
+Theorems~\ref{thm:main}--\ref{thm:capped} hold on replacing
+$V\in\V_N$ by
+\begin{equation}\label{eq:ray}
+           |V\setminus B[(2+\delta)N]|\le\eta N
+                    \quad\text{for some }B\in\N,\qquad |V|=N-1.
+\end{equation}
+For large $N$ and $M<1/n$ the step in Proposition~\ref{prop:structure}
+can be taken to be $B$ or $2B$. In particular for $1\le K\le2+\delta$
+the neighborhood hypothesis in the definition of $\Spec_N(K)$ can be
+dropped. The number $\delta$ here is unspecified.
+\end{cor}
+\begin{proof}
+Suppose no pair of positive constants ensures the defining neighborhood
+of $\V_N$ with $D=B$ or $2B$ when $M<1/n$. We could then choose a
+sequence of failures with $N\to\infty$ and $\eta,\delta\to0$.
+Distinctness gives $|V\setminus B[2N]|=o(N)$.
+Also, because $M(V)<1/n$, a union bound over the distance range
+$(1/N,1/n]$ gives
+\[
+                  G_N(V)\le2n(1/n-1/N)=2/N .
+\]
+Delete the $o(N)$ speeds outside $B[2N]$, divide the others by $B$,
+and add distinct speeds in $[2N]$ to restore $n$ terms. Each deletion
+increases $G_N$ by at most $2/N$, division preserves measure, and
+addition cannot increase it. The resulting $W$ satisfies
+\eqref{eq:DN}. Undoing the additions loses at most $o(N)$ terms,
+contradicting the choice of the sequence.
+
+Conversely \eqref{eq:structure} implies that every relevant local
+set has only $O(\log N)$ terms outside $D[n]$. Thus for all large $N$
+the classes give identical spectra, with or without the height
+restriction. For $U(V)\le KN$ and $K\le2+\delta$, simply choose
+$B=\gcd V$ in \eqref{eq:ray}.
+\end{proof}
+
+For instance, decrease $\delta$ if necessary to have $\delta<1$.
+Under the same stability input, for all sufficiently large $N$ the
+values below $1/n$ attainable with $U(V)\le(2+\delta)N$ are exactly
+\[
+                            \frac1N,\qquad \frac2{2N-1}.
+\]
+Indeed $\F_2=\{0,1/2\}$, and both possibilities in
+\eqref{eq:caprecord} are realized by the standard family.
+
+More generally, if \eqref{eq:DN} is available with $[2N]$ replaced by
+$[\lambda N]$ for a specified $\lambda\ge2$, the same argument with
+that cutoff gives \eqref{eq:ray} with coefficient $\lambda$.
+In particular a numerical coefficient such as $2.00051$ requires
+the corresponding stronger input. The stability theorem in~\cite{DN} alone does not specify this constant.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{7pt}
+
+\bibitem{Alv}
+A.~Alvarez,
+\href{https://delphi.science/r/palomar/PALOMAR-2026-12-13-000014}{Tight
+lonely runner sets near the consecutive speeds: classification when
+$256r\le N$}. Delphi Palomar, 13 December 2026.
+\href{https://github.com/Gusanidas/lonely-runner-classification/tree/05bdb432f9f07084948ce632e833b5ee309d1049}{Source revision 05bdb432}.
+
+\bibitem{Als}
+Alswek123,
+\href{https://github.com/Alswek123/lonely-runner-two-replacements/blob/b1b7374fad6a5b963052bef959ec501919f3559b/four-replacements/proof.pdf}{A
+gap in the number of changes to a tight lonely runner set}.
+Research draft, 26 November 2026, revision b1b7374f.
+
+\bibitem{Bes}
+R.~Besson,
+\href{https://doi.org/10.5281/zenodo.21339534}{A converse to the
+Goddyn--Wong acceleration theorem for tight instances of the lonely
+runner conjecture}. Preprint, 13 July 2026.
+
+\bibitem{BesII}
+R.~Besson,
+\href{https://doi.org/10.5281/zenodo.21393876}{A converse to the
+Goddyn--Wong acceleration theorem, II: uniform multipliers,
+prime-power witnesses, and the window $[n,2n]$}.
+Preprint, 16 July 2026.
+
+\bibitem{Dir}
+\href{https://math.mit.edu/classes/18.785/2018fa/LectureNotes18.pdf}{Dirichlet
+$L$-functions, primes in arithmetic progressions}.
+MIT 18.785, Number Theory I, Lecture 18, Fall 2018.
+
+\bibitem{DN}
+B.~Dumitru and M.~Nacu,
+\href{https://hexagonmath.org/pdf/2612.01658v1}{The lonely runner
+conjecture for speeds slightly above twice the number of runners}.
+Hexagon 2612.01658v1, 13 December 2026.
+
+\bibitem{Dus}
+P.~Dusart, \href{https://arxiv.org/abs/1002.0442}{Estimates of some
+functions over primes without R.H.} arXiv:1002.0442, 2010.
+
+\bibitem{FS}
+H.~T.~Fan and A.~Sun,
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p38}{Amending
+the lonely runner spectrum conjecture}.
+\emph{Electron. J. Combin.} \textbf{33} (2026), no.~1, P1.38.
+
+\bibitem{GK}
+V.~Giri and N.~Kravitz,
+\href{https://arxiv.org/abs/2304.01462v4}{The structure of Lonely
+Runner spectra}. arXiv:2304.01462v4, 2025.
+
+\bibitem{GW}
+L.~Goddyn and E.~B.~Wong,
+\href{https://doi.org/10.5281/zenodo.8275490}{Tight
+instances of the lonely runner}. \emph{Integers} \textbf{6} (2006), A38.
+
+\bibitem{Kra}
+N.~Kravitz, \href{https://doi.org/10.5070/C61055383}{Barely lonely
+runners and very lonely runners: a refined approach to the Lonely
+Runner Problem}. \emph{Combin. Theory} \textbf{1} (2021), Paper 17.
+
+\bibitem{LZ}
+D.~D.-F.~Liu and X.~Zhu,
+\href{https://doi.org/10.1002/jgt.20020}{Fractional chromatic number
+and circular chromatic number for distance graphs with large clique size}.
+\emph{J. Graph Theory} \textbf{47} (2004), 129--146.
+\href{https://www.calstatela.edu/sites/default/files/largecliquedensityjgt.pdf}{Author
+version, September 2003}.
+
+\bibitem{Local}
+\emph{Sharp local stability for the lonely runner problem}.
+Companion manuscript, 2026.
+
+\bibitem{Sil}
+D.~H.~Silver,
+\href{https://doi.org/10.5281/zenodo.24662550}{Unconditional
+computer-assisted proofs and Lean 4 verification of the lonely runner
+conjecture up to 18 runners}. Preprint, version 1.0.1, 29 November 2026.
+
+\bibitem{Zha}
+Y.~Zhang,
+\href{https://arxiv.org/abs/2608.13599v3}{Tight instances of the
+Lonely Runner Conjecture: one-entry modifications and the growth of speeds}.
+arXiv:2608.13599v3, 2026.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1505 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=14pt,headsep=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{18394B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Endpoint sums and a 0.508 bound for large sets of lonely runner speeds},
+  pdfauthor={Jiaxuan Ren}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Jiaxuan Ren}}
+\fancyhead[R]{\small\textsc{Endpoint sums and a 0.508 bound}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.5pt plus .3pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.02}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\,\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\kl}{\mathrm{kl}}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\newcommand{\Uset}{\mathcal U}
+\newcommand{\Out}{\mathcal F}
+\newcommand{\XX}{X}
+\newcommand{\YY}{Y}
+\newcommand{\cost}{\mathcal D}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\title{\vspace{-2.4em}\color{ink}\LARGE\bfseries Endpoint sums and a 0.508 bound\\[3pt]
+for large sets of lonely runner speeds}
+\author{Jiaxuan Ren}
+\date{\small December 13, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+For every $n\ge\exp(\exp(1000))$ and every set of $n$ distinct positive
+integer speeds, we give a computer-assisted proof that the proportion of
+times when every runner has distance greater than $0.508/n$ from the
+origin is greater than $10^{-18}$. The speeds have no height restriction.
+We compare two points on opposite sides of an interval endpoint and
+build a graph of pairs of speeds. Fixing one end of an edge and grouping
+by the sum of the two speeds after reduction gives an entropy bound
+sensitive to near contact of intervals. The proof includes explicit
+error estimates and a finite comparison by integer and rational arithmetic.
+\end{abstract}
+
+\section{The estimate and its scope}
+Write $\T=\R/\Z$ with its probability Lebesgue measure, and let
+$\dist{x}$ be distance to the nearest integer. The $n$ speeds in
+$V\subset\Z_{>0}$ are relative to one stationary runner. All $n+1$
+runners start together. Define
+\[
+ G_V(b)=\Prob_{t\in\T}\{\min_{v\in V}\dist{vt}>b/n\}.
+\]
+\begin{theorem}\label{th:large}
+For every integer $n\ge\exp(\exp(1000))$ and every set $V$ of $n$
+distinct positive integers, $G_V(127/250)>10^{-18}$.
+\end{theorem}
+In particular, on writing $b_*$ for the infimum of those $b$ for which
+$G_{V_i}(b)\to0$ along some sequence with $|V_i|\to\infty$, we obtain
+$b_*>0.508$. Indeed $G_V(b+\delta)\ge G_V(b)-2\delta$ for $\delta\ge0$,
+so any fixed $0<\delta<10^{-18}/2$ still gives a uniform positive lower
+bound at $0.508+\delta$ in this range. The conjectured distance
+$1/(n+1)$ remains out of reach.
+
+\paragraph{Related estimates.}
+For an earlier improvement over $1/(2n)$ see Tao~\cite[Theorem 1.2]{Tao}.
+Hu and Jing~\cite[Theorem 1.1 and \S8]{HJ} obtain a fixed proportional
+improvement for all $n\ge2$. Their proof also gives absolute $\kappa_0>0$
+with $G_V(1/2)\ge\kappa_0$ and
+$G_V((1+\kappa_0/2)/2)\ge\kappa_0/2$. Uyar~\cite[Theorem 1.1]{Uyar}
+reports the explicit bound $G_V(1/2)>2^{-117}$ and a Lean verification.
+Stronger conclusions for some restricted sets of speeds already follow
+from those works. For example, if at most $n^2/64$ unordered pairs have
+$\max(v,w)/\gcd(v,w)\le64n$, the sparse case of \cite[\S8]{HJ}
+gives $G_V(1/2)\ge5/96$, so $G_V(.508)\ge5/96-.016$ there.
+
+The question addressed here is the specific combination of a radius,
+a measure bound and a population cutoff for arbitrary speeds.
+The use of large greatest common divisors, prime valuations and
+spacing estimates has precedents in \cite{GW,HJ,Uyar}. The paired
+sampling argument is shared with a companion paper on all populations.
+We give its proof here. The present argument retains the
+sum of the two reduced speeds at each edge and uses a sieve for large
+denominators. That sieve accounts for the very large starting value of
+$n$. The proof invokes no earlier lonely runner bound.
+
+\paragraph{Acknowledgements and disclosure.}
+The author extends special thanks to ChatGPT 6.3.
+The author initiated the project. OpenAI Codex contributed substantial
+mathematical derivations, code, writing and internal checks. This
+manuscript has not undergone human peer review. No claim of priority or
+formal verification is made.
+
+\section{A test across an endpoint}\label{sec:test}
+All logarithms are natural. Terminating decimals denote exact rationals.
+Write $y_+=\max(y,0)$. Fix $n,V$ as in Theorem~\ref{th:large}
+and assume for a contradiction that
+\[
+ s=1.016,\quad c=s-1,\quad g=G_V(s/2)\le g_0=10^{-18},
+ \quad \eps=10^{-6},\quad D=c/s+\eps .
+\]
+The bad intervals on the line have centres $x/v$, $x\in\Z$, and
+radii $a_v=s/(2nv)$. On the circle their multiplicity has mean $s$.
+
+\subsection{The loss at an interval}
+Let $b_I$ be the right endpoint of a bad interval $I$ of speed $v$.
+For a uniform $0<U<1$ use the two points
+\[
+             b_I-2a_v U,\qquad b_I+a_v\,\frac{U}{2-U}.
+\]
+There is a loss if the outer point is uncovered or if the inner
+point belongs to an interval ending strictly to the right of $b_I$.
+Write $d(I)$ for the probability of a loss. For an integer $q\ge1$
+let $d_v(q)$ be its average when the centre label $x$ is uniform on
+the multiples of $q$ modulo $qv$, and set $d_v=d_v(1)$.
+
+\begin{lemma}\label{lem:loss}
+We have $\sum_v d_v/n < D$.
+\end{lemma}
+\begin{proof}
+Let $a$ be the probability of the inner event. Its points in $I$
+are the rightmost fraction $a$ of $I$, up to endpoints. Let $b$
+be the probability of the outer event without the inner event.
+If $a\ge1-\eps$, assign density $1/(1-\eps)$ to the rightmost
+fraction $a$ and zero elsewhere in $I$. Otherwise assign density
+$1$ to that fraction and $b/(1-a)$ to the rest. The integral on
+$I$ is at least $2a_v d(I)$.
+
+At every covered point select an interval ending furthest to the right,
+breaking ties consistently modulo one. All unselected intervals together
+contribute at most $(c+g)/(1-\eps)$ per period. If the selected
+density exceeds $y\in(0,1)$, the outer event has probability greater
+than $y\eps$. Its sampling point moves at speed at least $a_v/2$
+as a function of $U$. Thus the interval consisting of $I$ and the
+outer segment has length $3a_v$ and uncovered proportion greater
+than $y\eps/6$. From these arcs on the circle choose disjoint ones
+greedily in order of nonincreasing length. Their threefold
+expansions cover the original union, so its measure is at most
+$18g/(y\eps)$. Integrating this bound above $g_0$ and using
+one below $g_0$, we get
+\begin{equation}\label{eq:loss}
+  \frac{s}{n}\sum_v d_v\le
+   \frac{c+g_0}{1-\eps}+g_0+
+                \frac{18g_0\log(1/g_0)}{\eps}<sD .
+\end{equation}
+\end{proof}
+
+\subsection{The integer in the test}
+For $w\ne v$ put
+\[
+ a=\frac{w}{\gcd(v,w)},\quad b=\frac{v}{\gcd(v,w)},\quad
+ A'=\frac{sa}{2n},\quad B'=\frac{sb}{2n},\quad
+ R=A'+B',\quad t=\frac{B'}{A'}=\frac vw .
+\]
+Call $w$ a candidate if some interval of speed $w$ covers the outer
+point and starts strictly to the right of the inner one.
+This always happens for some $w$ when there is no loss.
+An interval of speed $v$ itself cannot qualify, by the separation of its centres.
+For the second label $y$, the integer $k=by-ax$ has to satisfy
+\begin{equation}\label{eq:window}
+ k>R-2UA',\qquad R+A'\frac U{2-U}-2B'\le k\le R+A'\frac U{2-U}.
+\end{equation}
+The first lower bound ensures $k>0$ for $t\ge1$ and the second does
+so for $t<1$. With the law of $x$ used to define $d_v(q)$, let
+$P_{vw}(q)$ be $n$ times the candidate probability and set $P_{vv}(q)=0$.
+The pointwise union bound, which also holds on restricting to an event, gives
+\begin{equation}\label{eq:row}
+                 1\le d_v(q)+\frac1n\sum_w P_{vw}(q).
+\end{equation}
+
+Let $\mathcal F_0(y)$ be $0$ for $y\le0$, $2y/(1+y)$ on
+$[0,1]$ and $1$ for $y\ge1$. This is the distribution function of
+$U/(2-U)$. Define
+\[
+ K_t(y)=\big[\mathcal F_0(y+2t)-\max\{\mathcal F_0(y),-y/2\}\big]_+,
+ \quad
+ f_t(Z)=\frac1Z\sum_{j\ge1}K_t\big((1+t)(j/Z-1)\big).
+\]
+With $d=\gcd(q,b)$ the residue of $ax$ modulo $b$ is uniform on
+multiples of $d$. For $k=dj$, the length of the allowed interval
+of $U$ is $K_t((k-R)/A')$. Each possible $k$ has congruence
+probability $d/b$. Summing gives
+\begin{equation}\label{eq:grid}
+           P_{vw}(q)\le\Lambda f_t(R/d),\qquad
+                 \Lambda=s(1+1/t)/2 .
+\end{equation}
+
+\begin{lemma}\label{lem:pair}
+For $t>0$ and $Z>0$,
+\[
+ \Lambda f_t(Z)\le\Phi(1/t),\qquad
+ \Phi(z)=\begin{cases}s(1+z)/2& z\le2,\\s(2-1/z)&z>2.\end{cases}
+\]
+If $t\ge1/2$ and $Z\ge1.2$ then $f_t(Z)\le3/4$.
+\end{lemma}
+\begin{proof}
+\noindent\textbf{Case $0<t\le1/2$.}
+Drop the restriction involving the inner point
+and write $x=(1+t)/Z$. To prove $\Lambda f_t(Z)\le s(2-t)$ it suffices to show
+\[
+ x\sum_{j\ge1} [\mathcal F_0(jx-1+t)-\mathcal F_0(jx-1-t)]
+ \le2t(2-t).
+\]
+As a function of $jx$ the difference is nonnegative and unimodal
+with integral $2t$ and maximum $4t/(1+2t)$, since the density on
+its support is decreasing. Counting the points in each superlevel
+interval gives an upper bound of the integral plus $x$ times the
+maximum for the left side. This suffices for $x\le1/2$, since
+$1+1/(1+2t)\le2-t$.
+
+For $x\ge1/2$ only $j\le4$ can contribute. As $jx$ passes
+$1-t,1+t,2-t,2+t$, the three successive pieces after multiplication
+by $x$ are
+\[
+ 2x-\frac{2x}{jx+t},\qquad \frac{4xt}{(jx)^2-t^2},
+ \qquad \frac{2x}{jx-t}-x .
+\]
+Each is convex in $x$, and the two exterior joins to zero preserve
+convexity. The sum vanishes for $x\ge5/2$. Apart from $1/2$, it
+suffices to check $x=(1+t)/j$ for $j=1,2$ and $x=(2-t)/j$ for
+$j=1,2,3$. The routine \texttt{fast} in \texttt{pair\_kernel.py}
+subdivides each line at the branch boundaries, giving ten segments.
+On each segment $[l,r]$ clear positive denominators in the desired
+difference to obtain a polynomial $P$ of degree at most $m$.
+All coefficients of $(1+y)^m P((l+ry)/(1+y))$ are nonnegative,
+which proves the comparison by taking $y\ge0$ and using continuity.
+
+\smallskip
+\noindent\textbf{Case $t\ge1/2$.}
+Here $\Phi(1/t)=\Lambda$. With $u=j/Z$ the kernel summand is at most
+\[
+ h_t(u)=
+ \begin{cases}
+ [1-(1-u)(1+t)/2]_+,&0\le u\le1,\\
+ [2/(1+(u-1)(1+t))-1]_+,&u>1.
+ \end{cases}
+\]
+For $u\le1$ another bound is $[(1+t)u-1/2]_+$,
+by $\mathcal F_0(y)\le(1+y)/2$ for $y\ge0$.
+For $Z<6/5$ only $j=1$ can contribute. On $[1,6/5)$ this gives
+$f_t(Z)\le1/Z$. For $Z\le1$ the second branch with $t=1/2$
+gives $f_t(Z)\le(5Z-3)_+/(Z(3-Z))\le1$.
+
+To prove $f_t\le3/4$ for $Z\ge6/5$, recall that for a
+nonnegative unimodal function of height one the sum on the grid
+$j/Z$, divided by $Z$, is at most the integral plus $1/Z$.
+This follows by counting points in its superlevel intervals.
+For $t\ge1$ use $h_1$ with integral $\log2<.694$.
+This suffices for $Z\ge20$. Between successive positive integers,
+each summand including the factor $1/Z$ is convex in $1/Z$.
+Indeed the left part gives a quadratic and the right part is
+of the form $2y/(cy-d)-y$ with $y=1/Z$, $c>0$ and $d>0$,
+truncated at zero. Check $6/5,2,3,\ldots,20$.
+
+For $1/2\le t\le1$ split into ten intervals $[a_0,b_0]$ of length
+$.05$. Use $h_{a_0}$ for $u>1$. For $u\le1$ take the positive part of
+the smaller of $1-(1-u)(1+a_0)/2$ and $(1+b_0)u-1/2$.
+The result is unimodal, with knots
+$v_0=1/(2+2b_0)$ and $u_0=(2-a_0)/(1+2b_0-a_0)$ on the left.
+Its integral is at most
+\[
+ I=(1+b_0)(u_0-v_0)^2/2+(1-u_0)
+       -(1+a_0)(1-u_0)^2/4 +.388/(1+a_0).
+\]
+Use the integral bound from $Z_*=\lceil1/(.75-I)\rceil$
+onwards. On $[1.2,1.9]\cup[2.1,Z_*]$ the only additional points
+to test besides endpoints and integers are $Z=j/u_0$ in the domain.
+Transitions to zero preserve convexity in $1/Z$.
+
+On $[1.9,2.1]$ use $[(1+t)u-1/2]_+$ for $j=1$
+and $h_t$ for all other terms, keeping the same $t$ throughout.
+The endpoints are bounded by these rules with $b_0$ in the first
+term and $a_0$ elsewhere. At $Z=2$ the three terms before
+division by two are at most $t/2,1,(1-t)/(3+t)$,
+whose sum is at most $3/2$. Convexity on either side finishes
+this interval. The $t\ge1$ check has maximum $3/4$.
+In the ten short intervals the 182 endpoint checks away from the
+separate $Z=2$ calculation have maximum $13/18$.
+For the logarithm, four terms of
+$2\sum_{j\ge0}3^{-2j-1}/(2j+1)$ and a geometric remainder suffice.
+These comparisons are checked by \texttt{sharp\_kernel.py}.
+\end{proof}
+
+\subsection{A saving determined by the sum of the reduced speeds}
+Put
+\begin{equation}\label{eq:psi}
+ \psi(R)=
+ \begin{cases}
+ \min\{1/2,(1-R)(2+R)/(R(2-R))\},&1/2\le R\le1,\\
+ 1-1/R^2,&1\le R\le1.2 .
+ \end{cases}
+\end{equation}
+For $5/8\le t\le8/5$ and $R\in[1/2,1.2]$ the only possible
+integer in \eqref{eq:window} is one since $1.2(1+8/13)<2$.
+In particular, for a prime $p$ with $\nu_p(v)>\nu_p(w)$ the test
+at $q=p$ cannot succeed. Here $\nu_p$ denotes prime valuation.
+We also have
+\[
+               1-\tfrac12(f_t(R)+f_{1/t}(R))\ge\psi(R).
+\]
+If one direction vanishes, the other contributes at most one.
+Otherwise, for $R\ge1$ use the first branch of $h_t$ and
+$t+1/t\ge2$. For $R<1$ put $a=(1-R)/R$ and use the second
+branch. As a function of $\log t$, $2/(1+a(1+t))-1$ is concave
+between the two reciprocal arguments, since $at\le1+a$ throughout
+by positivity at the endpoints. The midpoint $t=1$ gives the stated
+bound after division by $R$. For $R<1/2$ there is no positive
+integer candidate in either direction.
+
+\section{A graph on comparable speeds}\label{sec:graph}
+\subsection{Removing the fastest rows}\label{sec:trim}
+In the following estimates take $r=1$, $K=2s$ and
+\[
+ L=2.21,\qquad f_0=.071,\qquad T=2.70,\qquad k=.104,\qquad
+ J_0=s/4,\qquad H=c+TD.
+\]
+The symbols $r,K$ keep track of the coefficients in $\Phi$.
+Here $k$ is a fixed constant from now on.
+Starting with $V$, repeatedly remove the largest speed if it
+exceeds $L$ times the current arithmetic mean. At any stage
+write $W$ for the retained set, $\Out$ for the removed set,
+$f=|\Out|/n$, and $x_v$ for $v$ divided by the mean of $W$,
+including when $v\in\Out$. The set $W$ never becomes empty.
+The mean decreases at each removal, so $x_w>L$ for $w\in\Out$
+and $\sum_{v\in W}x_v=(1-f)n$. The variables $x_v$ are real
+weights, distinct in meaning from the integer label $x$.
+
+Define
+\begin{equation}\label{eq:trimdefs}
+\begin{aligned}
+ D_{\Out}&=\frac1n\sum_{w\in\Out}d_w,\qquad
+ B_f=\frac{s}{rn}\sum_{w\in\Out}(1-1/x_w),\\
+ A_f&=\frac1n\sum_{w\in\Out}\left(K-\frac s2-\frac{2s}{rx_w}\right),\\
+ C_f&=s+2B_f-2A_f,\qquad h_f=1-c-2A_f.
+\end{aligned}
+\end{equation}
+Since $x_w>L$, termwise comparison gives
+$0\le A_f\le (1+r/2)B_f$.
+
+\begin{lemma}\label{lem:trim}
+At the end of the procedure $f<f_0$ and
+\begin{equation}\label{eq:reverse}
+ D_{\Out}\ \ge\ (1-f)rB_f/2-cf-J_0f^2\ \ge\ \ell f,\qquad
+ \ell=\frac{s}{2}(1-1/L)(1-f_0)-c-J_0 f_0.
+\end{equation}
+For every $v\in W$ and every $q\ge1$, with
+$B_{vw}=s(x_v+x_w)/2$, we have
+\begin{equation}\label{eq:saving}
+ 0\le\frac1n\sum_{w\in W}\big(B_{vw}-x_vP_{vw}(q)\big)
+             \le\frac{C_f-h_fx_v}{2}+x_vd_v(q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $z\ge1$ the two branches give
+$\Phi(z)\le s+s(1-1/z)/r$, since on the first branch
+$z/2\le1/r$. Thus $\Phi(z)+\Phi(1/z)\le 2s+2J_0$.
+Apply \eqref{eq:row} with $q=1$ to the removed speeds at any
+stage. Their mutual contribution after summing and dividing by
+$n$ is at most $(s+J_0)f^2$. For a removed $w$, the average of
+$\Phi(v/w)$ over $v\in W$ is $s(1+1/x_w)/2$.
+Consequently
+\[
+ f\le D_{\Out}+(s+J_0)f^2+sf(1-f)-(1-f)rB_f/2 .
+\]
+This gives the first bound in \eqref{eq:reverse}, at least
+$f[s(1-1/L)(1-f)/2-c-J_0 f]$. At a first crossing of $f_0$,
+$f\le f_0+1/n$ and this last expression is at least $f_0\ell-2/n>D$,
+since $f_0\ell>D+10^{-6}$ by substitution. This contradicts
+Lemma~\ref{lem:loss}. Hence $f<f_0$ at the end.
+For each removed $w$, the function $x\Phi(x_w/x)$ is
+$Kx-sx^2/(rx_w)$ up to $x=rx_w/2$, then $s(x+x_w)/2$.
+The derivative drops from $s/r$ to $s/2$ at the join, so the
+function is concave. As $rL/2>1$, the tangent at $1$ gives
+\begin{equation}\label{eq:tangent}
+ x\Phi(x_w/x)\le
+ \frac{s(1+x)}2+
+ \left(K-\frac s2-\frac{2s}{rx_w}\right)(x-1)
+ +\frac sr(1-1/x_w).
+\end{equation}
+Multiply \eqref{eq:row} by $x_v$ and use \eqref{eq:tangent}
+for $w\in\Out$. The sum of the tangent bounds and of the
+$B_{vw}$ for $w\in W$, divided by $n$, is
+$s(1+x_v)/2+A_f(x_v-1)+B_f$. Subtracting $x_v$ gives
+$(C_f-h_fx_v)/2$. Each saving in \eqref{eq:saving} is
+nonnegative by Lemma~\ref{lem:pair}.
+\end{proof}
+
+From now on use the final $W$, so $x_v\le L$ there. Put
+\[
+\begin{gathered}
+ e_v=\frac{C_f-h_fx_v}{2}+x_vd_v,\qquad H_v=e_v+(T-x_v)d_v .
+\end{gathered}
+\]
+In particular $H_v\ge e_v\ge0$ for $v\in W$. Summing gives
+\[
+ \frac1n\sum_{v\in W} H_v
+ \le (1-f)(c+B_f)+T(D-D_{\Out}).
+\]
+Eliminate $(1-f)B_f$ using \eqref{eq:reverse}. Since
+\[
+           k+(2/r-1)c+2J_0 f_0/r < (T-2/r)\ell ,
+\]
+we obtain
+\begin{equation}\label{eq:H}
+               \frac1n\sum_{v\in W}H_v+k f\le H .
+\end{equation}
+In this way the loss on removed rows controls their effect on the
+other rows without requiring any upper bound on the removed speeds.
+
+\subsection{Width of the retained speeds}\label{sec:width}
+Set
+\[
+ \Uset=\{v\in W:H_v\le k\},\qquad M=|\Uset|/n.
+\]
+Then $M\ge1-H/k>.4$ and $\sum_{\Uset}H_v/n\le H-k(1-M)$.
+We will select $S\subseteq\Uset$ using the graph below. For any such
+subset put $b=\sum_{v\in S}d_v/(nD)\in[0,1]$ and let $0\le b_1\le b$.
+Then $D_{\Out}\le(1-b_1)D$. Define
+\begin{align*}
+ \bar f&=\min\{f_0,(1-b_1)D/\ell\},&
+ B&=\frac{2((1-b_1)D+c\bar f+J_0\bar f^2)}{1-\bar f},\\
+ C&=s-B,& h&=1-c-3B .
+\end{align*}
+By \eqref{eq:reverse} and \eqref{eq:trimdefs},
+$f\le\bar f$, $B_f\le B$, $C_f\ge C$ and $h_f\ge h$.
+Use
+\[
+ X(d)=\frac{h+2(c+B)}{h-2d},\qquad
+ d_L=\frac12\left(h-\frac{h+2(c+B)}L\right),\qquad
+ x_0=\frac{s-2k}{1-c}.
+\]
+Let $d_0$ be the first positive multiple of $10^{-3}$ for which
+$d_0(T-X(d_0))>k$. At $b_1=0$ we have $d_0=.079$,
+$C>2k$, $0<d_0<d_L<h/2$, $d_L(T-L)>k$ and
+\[
+ x_1=X(d_0)<L,\qquad
+ R_x=\frac1{(1-2k/C)(1-2d_0/h)}<1.554 .
+\]
+As $b_1$ increases, $B$ decreases, $C,h,d_L$ increase, and
+$X(d)=1+2(c+B+d)/(h-2d)$ decreases on the relevant interval.
+Consequently $d_0,x_1,R_x$ do not increase. We use $x_1(b_1)$
+when the argument matters. These comparisons are checked in
+\texttt{b508.py} by rational arithmetic.
+\begin{lemma}\label{lem:narrow}
+For $v\in\Uset$ we have $d_v<d_0$ and
+\[
+ x_0\le\frac{C_f-2k}{h_f}\le x_v\le
+                 \frac{C_f}{h_f-2d_0}\le x_1 .
+\]
+In particular $\max\Uset/\min\Uset\le R_x$.
+\end{lemma}
+\begin{proof}
+The inequality $e_v\ge0$ and the identity
+$C_f-h_f=2(c+B_f)$ give $x_v\le C_f/(h_f-2d_v)\le X(d_v)$
+if $d_v<h/2$. For $d_v\ge d_L$ we would have
+$H_v\ge (T-L)d_L>k$. On $[d_0,d_L]$ the function
+$d(T-X(d))$ is concave, since $d/(h-2d)$ is convex.
+At both endpoints it exceeds $k$, using $X(d_L)=L$.
+This excludes the whole interval and proves the upper bound.
+The lower bound follows from $e_v\le k$ and
+$(1-x_0)A_f\le B_f$, the latter by
+$(1-x_0)(1+r/2)<1$. In taking the ratio of the two bounds
+we retain the same $C_f,h_f$ in both before using $C,h$.
+\end{proof}
+
+\subsection{A second deletion and the distribution of edges}
+Join distinct $v,w\in\Uset$ when $1/2\le R\le1.2$ with $R$ from
+Section~\ref{sec:test}. By Lemma~\ref{lem:narrow} either ratio of
+speeds is in $[5/8,8/5]$. Write
+\[
+ \sigma=s/4=.254,\quad \sigma_0=\omega=.25,\quad
+ \gamma=.37,\quad A=(1-\gamma)^{-1}=100/63.
+\]
+The saving $B_{vw}-x_vP_{vw}(1)$ for distinct nonadjacent rows
+is at least $\omega B_{vw}\ge\sigma x_0\ge\sigma_0 x_0$.
+The diagonal saves $s x_v$. On an edge the mean of the two
+directional savings is at least $s x_0\psi(R)$.
+
+Delete a vertex whenever it lacks more than a fraction $\gamma$ of
+the current vertices as neighbors, counting itself as missing. Let
+$S$ be the remaining set, $m=|S|/n$, $\rho n^2$ its number of
+oriented edges. Fix $b$ by this $S$ and take $x_1=x_1(b)$ for
+the next definitions. By \eqref{eq:saving} and the diagonal,
+\[
+ 0<\sum_{\Uset} e_v/n\le E=kM-k+H-(T-x_1)Db,\qquad
+ 0< z=\frac{E}{\sigma x_0 M^2}
+ \le\frac{k^2}{4(k-H)\sigma x_0}<.285075<\gamma .
+\]
+The maximum here comes from differentiating $(kM-k+H)/M^2$.
+When deleting from $j$ vertices, count both orientations to each
+missing neighbor and count the diagonal at least twice at rate
+$\sigma x_0$. This charges more than $2\gamma j\sigma x_0$.
+Each pair is charged at its first deletion only. Thus at least
+$\gamma(M^2-m^2)\sigma x_0$ of the normalized saving is used up.
+In particular $m>0$, and the minimum degree inside $S$ is at least
+$(1-\gamma)mn$, so $\rho>0$. Put
+\[
+ t=\frac{\gamma(M^2-m^2)}{zM^2}\in[0,1],\qquad
+ e'=\frac{m^2}{\rho}-1,\qquad \kappa'=\rho/m,\qquad
+ f_*=\frac{z(1-t)}{1-zt/\gamma}.
+\]
+This $t$ is a deletion parameter. For a uniform oriented edge $(X,Y)$
+in $S$ denote either endpoint law by $\pi$. The remaining nonedges
+and edges cost at least
+$\sigma x_0(m^2-\rho)+s x_0\rho\,\E\psi(R)$, bounded by $(1-t)E$.
+Hence
+\begin{equation}\label{eq:edgebudget}
+ m^2=M^2(1-zt/\gamma),\qquad
+ \frac{e'}{1+e'}\le f_*\le z,\qquad
+ \E\psi(R)\le(\sigma/s)(f_*(1+e')-e').
+\end{equation}
+In particular $0<e'\le z/(1-z)<.4$. Strict positivity follows
+from the missing diagonal.
+
+\paragraph{Cuts.}
+Each vertex has degree between $mn/A$ and $mn$. In particular
+$\pi(v)\le1/(\kappa'n)$, and a subset of mass $u$ has between
+$u\kappa'n$ and $Au\kappa'n$ vertices. If $w$ is the probability
+of both endpoints lying in that subset, then
+\begin{equation}\label{eq:cut}
+ w\le\min\{A^2u^2,(u+e'/2)^2\}/(1+e').
+\end{equation}
+For the first bound square the upper bound on cardinality and
+divide by $\rho n^2$. For the second, bound the square roots of
+the two internal edge counts by the two cardinalities and add.
+This gives $\sqrt w+\sqrt{1-2u+w}\le\sqrt{1+e'}$.
+Isolating the second radical and squaring yields the claim.
+For $e'\le e\le.4$ put $U(0)=0$ and
+\begin{equation}\label{eq:U}
+ V_0(u)=\frac{A^2u}{1+2(A-1)u},\qquad
+ U(u)=
+ \begin{cases}
+ V_0(u),&0<u<e/2,\\
+ \min\{V_0(u),(u+e/2)^2/((1+e)u)\},&e/2\le u\le1.
+ \end{cases}
+\end{equation}
+For $0\le u\le1$ the two bounds in \eqref{eq:cut} decrease and
+increase respectively with $e'$, meeting at $2(A-1)u$. Maximizing
+the smaller one over $[0,e]$ gives $w\le uU(u)$, using $1<A<2$.
+The envelope is nondecreasing in $e$ and in $u$, since the second
+term in the minimum can take over only where its derivative in $u$
+is nonnegative. Thus
+\[
+ U(u)\le\min(2.53u,.70)\quad(0\le u\le1/2).
+\]
+For two sets of respective masses $u,v$, the probability that
+$X$ belongs to the first and $Y$ to the second is at most $A^2uv$,
+by the same cardinality bounds.
+
+\section{An entropy bound from the endpoint sum}\label{sec:entropy}
+From \eqref{eq:edgebudget}, $\kappa'=m/(1+e')>
+.4\sqrt{1-.285075/.37}/1.4>.10$. All vertex speeds belong to
+$[a_0,Ua_0]$ for $U=1.6$, $a_0=\min S$. The constant $U$
+in this section is distinct from the function $U(u)$.
+For a finite probability vector $p_i$ put
+$\Ent(p)=-\sum_i p_i\log p_i$, with $0\log0=0$.
+For another probability vector $q_i$ positive on the support of
+$p$, set $\KL(p\Vert q)=\sum_{p_i>0}p_i\log(p_i/q_i)$.
+Write $\kl(x\Vert y)$ for the Bernoulli case.
+We recall the elementary inequalities used in the proof.
+By $\log t\le t-1$, relative entropy is nonnegative, also when
+$q$ has countable support and $p$ finite support.
+Splitting the sum into groups expresses it as the relative
+entropy of the group masses plus a weighted sum of conditional
+relative entropies. Thus it decreases under projection.
+For a product reference law, expansion of the logarithm gives
+\[
+ \KL(\nu\Vert\textstyle\prod_i q_i)=
+ \KL(\nu\Vert\textstyle\prod_i\nu_i)+\sum_i\KL(\nu_i\Vert q_i)
+\]
+where $\nu_i$ are the marginals. The first term is
+$\sum_i\Ent(\nu_i)-\Ent(\nu)$, proving entropy subadditivity.
+Convexity in the first argument follows from convexity of
+$x\log x$.
+For a discrete random variable we use the entropy of its law.
+
+For each prime $p$ choose an integer median $k_p$ of $\nu_p(X)$
+and put
+\begin{align*}
+ Z_p^\pm(X)&=(\pm(\nu_p(X)-k_p))_+,&
+ t_p^\pm&=\Prob(Z_p^\pm>0),\\
+ l_p^\pm&=\E Z_p^\pm\log p,&
+ j_p&=\tfrac12\E|\nu_p(X)-\nu_p(Y)|\log p,\\
+ H_p^\pm&=\Ent(Z_p^\pm),&
+ H_p&=\Ent(\nu_p(X)),\qquad l_p=l_p^++l_p^- .
+\end{align*}
+The variables on $Y$ use the same median. In the two families of
+cuts $Z_p^\pm\ge i$ for $i\ge1$, write $u_i$ for the mass of a cut
+and $w_i$ for its joint endpoint probability, with both signs
+included in sums. Counting separating cuts gives
+\begin{equation}\label{eq:cuts}
+ l_p=\log p\sum_i u_i,\qquad j_p=\log p\sum_i(u_i-w_i),
+ \qquad l_p-j_p=\log p\sum_i w_i .
+\end{equation}
+In particular all $u_i\le1/2$ and
+$l_p-j_p\le l_p\min(2.53l_p/\log p,.70)$.
+By symmetry,
+\begin{equation}\label{eq:J}
+ J:=\sum_p j_p=\E\log\frac{\sqrt{XY}}{\gcd(X,Y)}
+ \le\log n+\log(1.2/s).
+\end{equation}
+
+Set $P=3000$ and $r_p=\log(p/(p-1))$. For each $p\le P$ choose
+either of the first two alternatives below, independently of the
+choices at other primes. The choices can depend on the distribution.
+\begin{equation}\label{eq:Dp}
+ \cost_p=
+ \begin{cases}
+ H_p-j_p-r_p & p\le P,\ \text{full valuation},\\
+ H_p^++l_p^--j_p-r_p+.82\ind_{\{p=2\}}t_p^-
+     &p\le P,\ \text{positive deviation only},\\
+ l_p-j_p-(l_p-H_p)\ind_{\{H_p\le.997l_p\}} &p>P .
+ \end{cases}
+\end{equation}
+All prime sums involving deviations have finite support for fixed $V$.
+
+\begin{proposition}\label{prop:shell}
+For any choices in \eqref{eq:Dp} and any $0\le\tau\le500$,
+\begin{equation}\label{eq:shell}
+ \sum_p\cost_p
+ \ \ge\ \log\kappa'+
+ \log\frac{s}{2\int_{1/2}^{1.2}\exp(-\tau\psi(R))\,dR}
+       -\tau\E\psi(R)-.0002 .
+\end{equation}
+\end{proposition}
+The proof occupies the rest of this section. We fix the second
+endpoint $Y$ and retain a short interval for $\log R$. The resulting
+restriction on the common divisor will let us sum over several
+possible denominators without recording them separately.
+
+\subsection{A bound on the entropy to be recorded}
+Let $B_*=\sum_p(l_p-H_p)_+$. For any fixed positive rational $D_0$
+write $X=D_0 u/b'$ in lowest terms for the fraction $u/b'$.
+For $y\ge1$, at most $1+(U-1)y$ such fractions have $ub'\le y$.
+Indeed they belong to $[T_0,UT_0]$, where $T_0=a_0/D_0$,
+their denominators are at most $\sqrt{y/T_0}$, and distinct
+fractions have separation at least $T_0/y$.
+
+First group $X$ by its valuations at the primes with $l_p>H_p$.
+In each group let $D_0$ have those exponents and the medians
+elsewhere. In a group of probability $r'$ put $q=r'\kappa'n$.
+Every conditional atom is at most $1/q$. If $q\ge1$, integrate
+the preceding count divided by $q$ against $dy/y$ from $1$ to $q$.
+This gives $\E(\log q-\log(ub'))_+<2$ within the group, and
+the bound is immediate for $q<1$. Averaging and using subadditivity,
+\[
+ \sum_{l_p\le H_p}l_p=\E\log(ub')
+ \ge\log(\kappa'n)-\sum_{l_p>H_p}H_p-2.
+\]
+Hence \eqref{eq:J} gives $B_*\le\sum_p(l_p-j_p)+10$.
+
+Put $Q=10^{14}$. For any $a>0$, comparison with the distribution
+on $\Z$ proportional to $p^{-a|i-k_p|}$ gives
+\begin{equation}\label{eq:geo}
+ H_p\le a l_p+\log\big((1+p^{-a})/(1-p^{-a})\big).
+\end{equation}
+Consider primes for which $l_p-j_p>.945(l_p-H_p)_+$.
+Write $u=\min(2.53l_p/\log p,.70)$. Then
+$H_p>(1-u/.945)l_p$.
+Using \eqref{eq:geo} with $a=1/4$ gives $l_p<375$, since
+$1-.70/.945-.25>.008$ and the logarithmic term is below 3.
+For $p>Q$ that term is at most $3p^{-1/4}$ and
+$l_p<375p^{-1/4}$, giving $u<.01$. Repeating with $a=.9$
+gives $l_p<40p^{-.9}$. Thus the sum of $l_p-j_p$ for these
+primes above $Q$ is below 1, by summing $2.53l_p^2/\log p$
+over integers. The remaining primes contribute at most $.945B_*$
+apart from the bound $375Q$ below $Q$. We get
+$.055B_*\le375Q+11$, so $B_*<10^{18}$.
+
+Temporarily extend the two small-prime alternatives to $P<p\le Q$,
+using the full valuation if $H_p\le.997l_p$ and only positive
+deviations otherwise. This can only decrease $\cost_p$ since
+$H_p^+\le l_p^++r_p$ by comparison with a geometric law of
+ratio $1/p$ on the nonnegative integers. Denote the modified terms
+by $\widetilde{\cost}_p$. Let $\mathcal L$ record the chosen variables
+of $X$ up to $Q$, and also the full valuation for $p>Q$ with
+$H_p\le.997l_p$. Then $\Ent(\mathcal L)<10^{22}$. The latter primes
+cost at most $(.997/.003)B_*$ in entropy, and \eqref{eq:geo} with
+$a=1/2$ gives $H_p\le4+(l_p-H_p)_+$ for $p\le Q$.
+
+For unrecorded primes $p>Q$ we have $l_p\le32p^{-.9}$ by
+\eqref{eq:geo}. Record also the vector $\mathcal C$ with coordinates
+$C_p=\min(Z_p^+(X),Z_p^+(Y))$ at these primes.
+By \eqref{eq:cuts}, $\E C_p\le2.53(l_p/\log p)^2$.
+Comparison to a geometric law of ratio $p^{-1.5}$ on nonnegative
+integers, and then integration over all integers beyond $Q$, gives
+\begin{equation}\label{eq:HC}
+ \Ent(\mathcal C)
+ \le \sum_{p>Q}\left(2p^{-1.5}+
+                \frac{3.8\cdot32^2}{\log p}\,p^{-1.8}\right)
+ \le4Q^{-1/2}+\frac{3.8\cdot32^2Q^{-.8}}{.8\log Q}<10^{-6}.
+\end{equation}
+
+\subsection{Conditioning on one neighbor}
+Now define $D_0=D_0(\mathcal L)$ by taking the actual valuation
+where recorded in full, $k_p+Z_p^+$ where only positive deviations
+are recorded, and $k_p$ otherwise. Write $X=D_0u/b'$ as above.
+Then $b'\mid D_0$ and $u$ has no prime factor $\le Q$.
+Fix $Y,\mathcal L,\mathcal C$. Taking minima of valuations gives
+\begin{equation}\label{eq:gcd}
+ \gcd(X,Y)=g_*/d,\qquad
+ g_*=\gcd(D_0,Y)\prod p^{C_p},\qquad
+ d=\frac{b'}{\gcd(b',D_0/\gcd(D_0,Y))}.
+\end{equation}
+The product is over the unrecorded primes. At a prime dividing
+$u$ the extra common exponent is exactly $C_p$. At a prime
+dividing $b'$ only the decrease beyond the exponent in
+$D_0/\gcd(D_0,Y)$ changes the gcd. These prime sets are disjoint.
+
+Divide $[\log(1/2),\log1.2]$ into $10^9$ equal intervals,
+half open except for the last endpoint. Also fix the interval
+$I$ containing $\log R$. Let $z$ be its lower endpoint, $\Delta$
+its length, $\eta=\exp(\Delta)-1$ and
+$\alpha=\prod_{p\le Q}(1-1/p)$. Thus
+\[
+ .5\cdot10^{-9}<\Delta<.9\cdot10^{-9},\quad
+ \alpha\ge1/Q,\qquad \log(1/(\alpha\eta))<56.
+\]
+The bound on $\alpha$ follows by including every integer from
+2 through $Q$ in the product. In a group with $Y,\mathcal L,
+\mathcal C,I$ fixed, $X$ is uniform on its $q$ possibilities,
+since every oriented edge had the same probability. By \eqref{eq:gcd},
+\[
+ T_d=\frac{2n g_*e^z}{sdD_0}
+ \le \frac{X+Y}{D_0}\le(1+\eta)T_d,\qquad
+ \frac{\max d}{\min d}\le e^\Delta\frac{Ua_0+Y}{a_0+Y}
+ \le e^\Delta(1+U)/2<2 .
+\]
+Consequently $\sum_{d\ {\rm possible}}1/d\le1$. If the least $d$
+is $j$, all lie among $j,\ldots,2j-1$.
+
+Define
+\[
+ Z=\log\left(\frac{X+Y}{D_0}(b')^2\right)+.82\ind_{\{2\mid b'\}}
+ \ge\log(ub')\ge0 .
+\]
+We claim that for $q\ge\sqrt n$,
+\begin{equation}\label{eq:capacity}
+     \E(Z\mid Y,\mathcal L,\mathcal C,I)
+     \ge \log q-\log(\alpha\eta)-10^{-6}.
+\end{equation}
+
+\paragraph{A denominator inequality.}
+If $h$ is a positive integer random variable and
+$\Prob(h=j)\le j/B$ for $B>0$, then
+\begin{equation}\label{eq:even}
+ \E(2\log h+.82\ind_{\{2\mid h\}})\ge\log B .
+\end{equation}
+To see this, use the smaller coefficient $2\log(3/2)<.82$.
+After multiplying mass by $B$, fill capacities $j$ in increasing
+order of the cost $2\log i$, where $i=j$ for odd $j$ and $i=3j/2$
+for even $j$. This minimizes total cost, which is piecewise linear in
+$B$. The cumulative capacity up to $i$ is
+\[
+ A_i=\lfloor(i+1)/2\rfloor^2+\lfloor i/3\rfloor(\lfloor i/3\rfloor+1).
+\]
+By convexity of $B\log B$ it suffices to check
+$\prod_{j\le i}j^{2(A_j-A_{j-1})}\ge A_i^{A_i}$ at those capacities.
+For $i\le17$ the integer check can be reproduced as follows.
+\begin{verbatim}
+a, prod = 0, 1
+for i in range(1, 18):
+    b = ((i+1)//2)**2 + (i//3)*(i//3+1)
+    prod *= i**(2*(b-a))
+    assert prod >= b**b
+    a = b
+\end{verbatim}
+For $i\ge18$ the six residues modulo six give
+$18(A_i+A_{i-1})\le13i^2+4i+1$.
+Since $\exp(1)<68/25$ and $900i^2>68(13i^2+4i+1)$,
+$1+\log((A_i+A_{i-1})/2)<2\log i$. By concavity of the
+derivative of $B\log B$, this bounds the mean slope on each
+nonempty step. Induction gives \eqref{eq:even}.
+
+\paragraph{Case $T_0=a_0/D_0\ge1$.}
+For a fixed $d$ and $b'=dh$, the possible numerators $u$
+lie in a translated interval of length $\eta T_d dh$ and are
+coprime to every prime up to $Q$. Inclusion and exclusion bounds
+their count by $\alpha\eta T_d dh+2\cdot2^Q$. We have $T_d\ge1$
+since $(X+Y)/D_0\ge2$ and $1+\eta<2$.
+
+As $2\cdot2^Q<n^{.01}$, for $b'\le n^{1/4}$ remove up to
+$n^{.01}$ units of excess mass per denominator, allowing fractional
+units. Each denominator belongs to just one $d$ by \eqref{eq:gcd}.
+For $b'>n^{1/4}$ the relative error is below $n^{-.2}$ by
+$\alpha\eta>e^{-56}$. Thus after removal at least
+$q'\ge q-n^{.26}$ units of mass remain, and in a subgroup with
+fixed $d$ and remaining mass $q'_d>0$, the conditional law of $h$
+satisfies \eqref{eq:even} with
+$B=q'_d/((1+n^{-.2})\alpha\eta T_d d)$. Using
+$\ind_{\{2\mid b'\}}\ge\ind_{\{2\mid h\}}$, the conditional mean of
+$Z$ on this mass is at least
+\[
+ \log T_d+2\log d+\log B
+ =\log\frac{d q'_d}{(1+n^{-.2})\alpha\eta}.
+\]
+Average with weights $q'_d/q'$. Relative entropy against the
+normalized weights $1/d$ and $\sum 1/d\le1$ give at least
+$\log(q'/((1+n^{-.2})\alpha\eta))$. Restore removed mass using
+$Z\ge0$. As $\sqrt n\le q\le n$, the loss relative to
+$\log(q/(\alpha\eta))$ is at most
+$n^{-.2}+n^{-.24}(\log n+56)+2n^{-.24}<10^{-6}$.
+
+\paragraph{Case $T_0<1$.}
+Here the pointwise loss bound on $S$ supplies a sieve for possible
+denominators. Put $Z_0=n^{1/48000}$. Choose primes $\mathcal P$
+in $[31,Z_0]$ with
+\[
+ 900\le M_0=\sum_{p\in\mathcal P}1/p\le901,
+ \qquad W_0(b)=\#\{p\in\mathcal P:p\mid b\}.
+\]
+Indeed the Euler product through $Z_0$ dominates the harmonic sum
+through $\lfloor Z_0\rfloor$. Taking logarithms and using
+$\sum_{j\ge2}1/(j(j-1))=1$ gives
+$\sum_{p\le Z_0}1/p\ge\log\log Z_0-1$.
+The hypothesis on $n$ leaves more than enough after discarding
+primes below 31. Stop on first reaching 900.
+
+For any fixed positive integer $B_0$ consider any set of divisors
+$b$ such that $B_0/b\in S$. Choose $J_0'$ uniformly modulo
+$B_0\prod_{p\in\mathcal P}p$. Conditional on $b\mid J_0'$,
+the label $J_0'/b$ is uniform modulo $B_0/b$. If a larger divisor
+from the set also divides $J_0'$, its interval about the same
+centre $J_0'/B_0$ strictly contains the first one. The inner point
+then incurs a loss for every sample. Since $d_{B_0/b}<.079$, the
+conditional probability that $b$ is the largest selected divisor
+of $J_0'$ exceeds $.9$. These largest-divisor events are disjoint.
+
+The prime indicators of $J_0'$ are independent. Thus Markov's
+inequality for $1.5^{W_0(J_0')}$ gives
+\[
+ \Prob(W_0(J_0')\ge1.5M_0)
+ \le\exp(-M_0(1.5\log1.5-.5))<10^{-40}.
+\]
+If $W_0(b)\ge.64M_0$, conditioning on $b\mid J_0'$ fixes those
+indicators and keeps the others independent. The mean exceeds
+$1.61M_0$, since $1+.64(1-1/31)>1.61$, and the variance is at most $M_0$.
+By Chebyshev's inequality the conditional probability of falling
+below $1.5M_0$ is at most $1/(.11^2M_0)<.1$. Each such divisor
+therefore contributes more than $.8/b$ to the preceding event.
+Their reciprocal sum is below $2\cdot10^{-40}$.
+
+For the other side, in an arbitrary interval of length $D_I$ the
+number of positive integers with $W_0(b)<a M_0$, $a=.64$, is at most
+\begin{equation}\label{eq:sieve}
+                 10^{-28}D_I+\exp(300)n^{.1}.
+\end{equation}
+Sum the majorant $a^{W_0(b)-aM_0}$. In
+$\prod_{p\in\mathcal P}(1-(1-a)\ind_{p\mid b})$ truncate at
+even order 4096, an upper bound by Bonferroni's inequality
+(or independent thinning with probability $1-a$). The coefficient
+of $D_I$ is at most
+\[
+ a^{-aM_0}\left(e^{-(1-a)M_0}+
+       \frac{((1-a)M_0)^{4097}}{4097!}\right)<10^{-28}.
+\]
+Indeed $M_0(1-a+a\log a)>66$, $a^{-aM_0}<\exp(260)$,
+and $j!\ge(j/\exp(1))^j$ bounds the second term inside parentheses
+by $2^{-4097}$. Rounding the counts of multiples costs at most
+$8194\exp(260) Z_0^{4096}<\exp(300)n^{.1}$.
+
+Return to the group of $q\ge\sqrt n$ neighbors. If $ub'\le y$,
+$y\ge\sqrt q$, then
+\[
+  u\le A'=\sqrt{UT_0 y},\qquad b'\le B'=\sqrt{Uy/T_0}.
+\]
+For each fixed $u$ apply the divisor estimate to $B_0=D_0u$,
+since $X=D_0u/b'\in S$. The high side has at most
+$2\cdot10^{-40}B'$ choices. Apply \eqref{eq:sieve} on $[1,B']$
+for the low side. As $A'B'=Uy$ and $A'/y\le2n^{-1/8}$,
+the total count is below $10^{-27}y$. For $y<\sqrt q$ use
+the spacing bound $1+(U-1)y$. Integrating the two counts divided
+by $q$ against $dy/y$ from $1$ to $q\,10^{27}$ gives
+\[
+ \E(\log(ub')\mid Y,\mathcal L,\mathcal C,I)
+       \ge\log q+27\log10-1-.001>\log q+56 .
+\]
+This proves \eqref{eq:capacity} also for $T_0<1$.
+
+\subsection{Averaging and converting to an integral}
+In groups with $q<\sqrt n$, spacing alone gives
+$\E(Z\mid Y,\mathcal L,\mathcal C,I)\ge\log q-2$.
+Their total mass is below $10^{-9}$. In fact the probability
+of $\deg Y<n^{3/4}$ is at most $10n^{-1/4}$ by counting edges.
+For other $Y$ such a group has conditional probability below
+$n^{-1/4}$. Its contribution to conditional entropy is at
+least that probability times $(\log n)/4$. So the latter groups
+have total mass at most $4(10^{22}+1+9\log10)/\log n$.
+
+Neighbors are uniform conditional on $Y$. By convexity of $x\log x$,
+$\E\log\deg Y\ge\log(\kappa'n)$ under the degree-weighted law.
+The entropy chain rule gives
+\[
+ \E\log q=\E\log\deg Y-\Ent(\mathcal L,\mathcal C,I\mid Y)
+ \ge\log(\kappa'n)-\Ent(\mathcal L)-\Ent(\mathcal C)-\Ent(I).
+\]
+Let $\lambda_p$ be $l_p,l_p^+,0$ for a full, positive-only or
+unrecorded valuation respectively. Direct expansion gives
+\[
+ \E Z=\log(2n/s)+\E\log R+
+       \sum_p(l_p-\lambda_p-j_p)+.82\Prob(2\mid b').
+\]
+Indeed $\E\log(ub')=\sum_p(l_p-\lambda_p)$ and
+$\E\log((X+Y)/X)=\log(2n/s)+\E\log R-J$ by symmetry.
+The even denominator occurs just when the positive-only choice
+at 2 leaves a negative deviation. Use \eqref{eq:capacity} and the
+small groups, then bound $\Ent(\mathcal L)$ by the sum of the
+recorded entropies. Since $\log\alpha=-\sum_{p\le Q}r_p$,
+\[
+ \sum_p\cost_p\ge\sum_p\widetilde{\cost}_p
+ \ge \log(s\kappa'/2)-\Ent(I)-\log\eta-\E\log R
+      -2\cdot10^{-6}-58\cdot10^{-9}.
+\]
+The error includes \eqref{eq:HC}. Compare the law of $I$ to weights
+proportional to $\int_{\exp I}\exp(-\tau\psi(u))\,du$.
+The length of $\exp I$
+is $\eta e^z$. Equation~\eqref{eq:psi} gives a Lipschitz constant
+at most 50 by differentiation on each branch. The combined
+oscillation of $\log R$ and $\tau\psi(R)$ in one interval is
+at most $(1+500\cdot50\cdot1.2)\Delta<.00003$. Thus
+\[
+ \Ent(I)+\log\eta+\E\log R
+ \le\log\int_{1/2}^{1.2}e^{-\tau\psi(u)}\,du+
+                         \tau\E\psi(R)+.00003 .
+\]
+The total error is below $.0002$, proving Proposition~\ref{prop:shell}.
+
+\section{The parameters of a cell}\label{sec:cell}
+We will compare the lower bound \eqref{eq:shell} with a sum of
+upper bounds for \eqref{eq:Dp}. The four coordinates
+\[
+        a=1-k(1-M)/H,\qquad b,\qquad t,\qquad e'/.4
+\]
+lie in the unit cube. On a closed rectangular cell denote the
+endpoints by $a_i,b_i,t_i,e_i/.4$ for $i=1,2$, with $i=1$ the
+lower endpoint. Write $M_-,M_+$ for the resulting bounds on $M$.
+In all cell formulas use $x_1=x_1(b_1)\ge x_1(b)$.
+The variables $E,z,t$ defined in the graph argument continue
+to use the actual $x_1(b)$.
+
+\paragraph{Edge and loss bounds.}
+Set
+\[
+ B(j)=k-H+(T-x_1)Dj,\qquad
+ Z=\max_{M_-\le y\le M_+}\frac{ky-B(b_1)}{\sigma x_0 y^2}.
+\]
+If $kM_+\le B(b_1)$ the cell is impossible since $E>0$.
+Otherwise the maximum is attained at $2B(b_1)/k$ clipped to the
+interval. Thus $0<z\le Z<\gamma$ using the global estimate on $z$
+also for $Z$. Since $f_*$ increases with $z$ and decreases with $t$,
+put
+\[
+ f=\frac{(1-t_1)Z}{1-Zt_1/\gamma},\qquad
+ e=\min\{e_2,f/(1-f)\},\qquad L_\psi=\frac{\sigma}{s}(f(1+e_1)-e_1).
+\]
+By \eqref{eq:edgebudget}, $e'\le e$ and $\E\psi(R)\le L_\psi$.
+An $e<e_1$ discards the cell. The $f$ here is a local bound,
+unrelated to the proportion removed in Section~\ref{sec:trim}.
+
+For the remaining cells set
+\begin{align*}
+ Q(j)&=\min_{M_-\le y\le M_+}
+  \left\{y^2-\frac{t_2}{\gamma\sigma x_0}(ky-B(j))\right\},\\
+ m_*&=\sqrt{Q(b_1)},\qquad \kappa=\frac{m_*}{1+e},\\
+ \theta&=\min\left\{\max_{j=b_1,b_2}\frac{Dj}{\sqrt{Q(j)}},
+              \frac{kM_+-k+H}{(T-x_1)m_*}\right\}.
+\end{align*}
+Square roots in the computation are rounded down to ten decimals.
+The minimizing $y$ is $k t_2/(2\gamma\sigma x_0)$ clipped to
+$[M_-,M_+]$, independent of $j$. Thus $Q$ is affine and
+nondecreasing. The relation for $m^2$ in \eqref{eq:edgebudget}
+gives $m^2\ge Q(b)$, hence $m\ge m_*$ and $\kappa'\ge\kappa$.
+The maximum of $j/\sqrt{Q(j)}$ is attained at an endpoint by
+differentiation. Together with $E>0$ this gives $Db\le m\theta$.
+The checks include $m_*>3D$, $\kappa>.10$ and $0<\theta<1/3$.
+The lower bound to use in the cell is consequently
+\begin{equation}\label{eq:lower}
+ \sum_p\cost_p\ge
+ \log\kappa+
+ \max_{\tau\in\mathcal T}
+ \left(\log\frac{s}{2\int_{1/2}^{1.2}e^{-\tau\psi(R)}\,dR}
+                           -\tau L_\psi\right)-.0002
+\end{equation}
+for any finite $\mathcal T\subset[0,500]$.
+
+\subsection{One family of divisibility tests}
+Define
+\begin{align}
+ W_r&=(1+x_0/x_1)/2,\qquad
+ r_v=\frac{2W_r x_v}{x_v+x_0},\qquad
+ B_1=\frac{\theta}{s W_r\kappa},\nonumber\\
+ a_*&=(1+e)Z\max_{i=1,2}
+      \frac{\sigma/s-t_i\omega/2}{1-Zt_i/\gamma}-\omega e_1/2 .
+ \label{eq:astar}
+\end{align}
+For $v\in\Uset$ we have $W_r\le r_v\le1$. Write
+$\delta_p=\Prob(\nu_p(X)>\nu_p(Y))$ and let $nL_v(p)$ count the
+neighbors of $v\in S$ in $S$ with lower valuation at $p$.
+Multiplying \eqref{eq:saving} with $q=p$ by $2W_r/(x_v+x_0)$
+and counting edges that require an impossible unit determinant gives
+\begin{equation}\label{eq:rv}
+ sW_r L_v(p)\le W_r e_v/x_0+r_v(d_v(p)-d_v).
+\end{equation}
+Indeed their individual weighted saving is at least $sW_r$.
+The sign of the second term is unrestricted.
+
+\begin{lemma}\label{lem:kl}
+There is one family $\xi_p\in[1/p,1]$, $p\le P$, satisfying
+\begin{equation}\label{eq:KL}
+ \delta_p\le a_*+B_1(p\xi_p-1),\qquad
+ \sum_{p\le P}\kl(\xi_p\Vert 1/p)\le\log(1/\theta).
+\end{equation}
+For this same family,
+$\sum_{v\in S} r_v d_v(p)\le mn\theta p\xi_p$.
+\end{lemma}
+\begin{proof}
+Choose $v$ uniformly in $S$, independently of a label $x$ uniform
+modulo $(\prod_{w\in V}w)(\prod_{p\le P}p)$.
+Divisibility by the indicated primes gives independent events
+of probabilities $1/p$, and conditioning on $p\mid x$ gives
+the law for $q=p$ in each row, even when $p\mid v$.
+Weight by $r_v d(I(v,x))\in[0,1]$, of mean
+$\eta\le Db/m\le\theta$. If $\eta>0$, the normalized law
+has density at most $1/\eta$. Let $\chi_p$ be its probability
+of $p\mid x$. Projection to the independent indicators gives
+$\sum_{p\le P}\kl(\chi_p\Vert1/p)\le\log(1/\eta)$.
+Put $\xi_p^0=(\eta/\theta)\chi_p+(1-\eta/\theta)/p$,
+or $1/p$ when $\eta=0$. By convexity and monotonicity of
+$u\log(1/u)$ for $0\le u\le1/3$, replacing $\chi_p$ by
+$\xi_p=\max(\xi_p^0,1/p)$ gives the entropy bound claimed.
+Moreover
+\[
+ \frac1{mn}\sum_{v\in S}r_v(d_v(p)-d_v)=\theta(p\xi_p^0-1),
+ \qquad
+ \frac1{mn}\sum_{v\in S}r_v d_v(p)=\eta p\chi_p\le\theta p\xi_p ,
+\]
+with $\eta\chi_p=0$ if $\eta=0$.
+
+For an additional saving, sum the same weighted inequalities
+over all $\Uset$, taking $q=p$ on $S$ and $q=1$ off $S$.
+On any unordered nonedge at least one direction retains savings
+of $\omega s W_r$. If both ends lie in $S$ take the direction
+with $\nu_p(v)\le\nu_p(w)$, for which $d=\gcd(p,v/\gcd(v,w))=1$
+in \eqref{eq:grid}. Otherwise start outside $S$.
+The diagonal covers two charges of $\omega s W_r/2$.
+Within $S$ there are $e'\rho n^2$ ordered nonedges including
+the diagonal. As in the deletion count, the deleted vertices
+account for at least $\gamma(M^2-m^2)n^2$ further ordered
+nonedges if a missing diagonal is counted twice. After division by
+$sW_r\rho n^2$ we obtain
+\[
+ \delta_p\le \frac E{s x_0\rho}
+ -\frac\omega2\left(e'+\frac{\gamma(M^2-m^2)}\rho\right)
+ +B_1(p\xi_p-1) .
+\]
+Here $\kappa'\ge\kappa$ is used only after ensuring $p\xi_p\ge1$.
+The first two terms equal
+$(1+e')z(\sigma/s-t\omega/2)/(1-zt/\gamma)-\omega e'/2$.
+The fraction increases with $z$ after including the factor $z$,
+and is linear fractional in $t$ with positive denominator.
+Its maximum at $z=Z$ is at one of the two endpoints, giving
+\eqref{eq:astar}.
+\end{proof}
+
+\subsection{Additional restrictions on the positive tail}
+Suppose the strict positive tail $T_p=\{v\in S:\nu_p(v)>k_p\}$
+is nonempty and $t_p^+\in[l,h']\subset[0,1/2]$. Put
+\[
+ q_0=m_*\max\left\{\frac{1-h'}{1+e},1-Ah'\right\},
+ \quad d_m=\min\{\gamma m_*,k/(\sigma_0 x_0)\},\quad
+ u_0=q_0-d_m,\quad e_b=d_m\sigma_0 x_0 .
+\]
+Two necessary restrictions are
+\begin{align}
+ p&\ge1+\frac{l(sW_r u_0-W_r k/x_0)}{(1+e)\theta},\label{eq:need1}\\
+ p&\ge1+(T-x_1)W_r\min\left\{\frac{s q_0}k,
+             \frac{s u_0-e_b/x_0}{k-e_b}\right\}
+       \quad\text{if }s u_0>k/x_0.\label{eq:need2}
+\end{align}
+Omit the second fraction when $e_b=k$. First work with $m$ in place
+of $m_*$. Each $v\in T_p$ has at least $q_0 n$ vertices of lower
+valuation by the two cardinality bounds for cuts. It misses at
+most $n\min(\gamma m,e_v/(\sigma_0x_0))$ neighbors. Thus
+$L_v(p)\ge u_0$. Since
+$r_v(d_v(p)-d_v)\le(p-1)d_v$, sum \eqref{eq:rv} over $T_p$,
+using $|T_p|\ge l\kappa'n$ and $\sum_{S}d_v\le mn\theta$.
+This gives \eqref{eq:need1} when its added term is positive,
+and otherwise the inequality is trivial.
+
+If $s u_0>k/x_0$, then $e_v=k$ is impossible in $T_p$ by
+\eqref{eq:rv} and $d_v\le(k-e_v)/(T-x_1)$. For $x=e_v<k$ this gives
+\[
+ p-1\ge(T-x_1)W_r
+ \frac{s(q_0-\min(\gamma m,x/(\sigma_0x_0)))-x/x_0}{k-x}.
+\]
+The minimum is bounded from below by evaluating at $0$ and $e_b$,
+since the fraction is linear fractional on each piece and increases
+after the breakpoint. For $e_b=k$ the numerator is positive at
+$k$, so only $0$ is needed. This proves \eqref{eq:need2}.
+Using $m_*$ in place of $m$ is safe. Once positive,
+$u_0$ is nondecreasing in the size parameter. In the range
+$d_m=\gamma m$ and $su_0>k/x_0$ the second fraction in
+\eqref{eq:need2} has positive numerator proportional to $m$
+and decreasing denominator. Its removal at $e_b=k$ is harmless.
+
+Finally let $z_+$ lower bound $\Prob(X\in T_p,Y\notin T_p)$.
+Sum \eqref{eq:rv} over $T_p$, dropping the negative loss term.
+Use Lemma~\ref{lem:kl} and $|T_p|\le Ah'\kappa'n$ to get
+\begin{equation}\label{eq:plus}
+ B_1(p\xi_p-1)\ge z_+-\frac{kAh'}{s x_0m_*}-B_1 .
+\end{equation}
+This holds also for the empty tail with $z_+=0$.
+
+\section{Upper bounds prime by prime}\label{sec:prime}
+\subsection{All primes above 3000}
+Let $\beta=.997$ and consider $p>P$ with $\cost_p>0$.
+Write $m'=l_p/\log p>0$ and let $u$ be the larger strict tail
+mass. From \eqref{eq:Dp} and \eqref{eq:cuts} we need
+\begin{equation}\label{eq:positive}
+           (\beta-U(u))\log p < H_p/m'\le\log(4/u).
+\end{equation}
+If $H_p\le\beta l_p$, use $H_p>j_p\ge(1-U(u))l_p$.
+For the other inequality reflect about the median to put the
+larger tail above it. On that tail compare the deviation with the
+geometric law of ratio $z=u/4$ on positive integers, and on its
+complement use absolute deviation and the law of the same ratio on
+nonnegative integers. Then
+\[
+ H_p\le h_2(u)-\log(1-z)-(m'-u)\log z,\qquad
+ h_2(u)=-u\log u-(1-u)\log(1-u).
+\]
+Now $h_2(u)\le u(1+\log(1/u))$, $-\log(1-z)\le u/(4-u)$
+and $1+2/7<\log4$, giving \eqref{eq:positive}.
+
+On $[.02,.2]$ use $U(u)\le2.53u$. The difference
+$(\beta-2.53u)\log P-\log(4/u)$ is concave and positive at
+both endpoints. On $[.2,.3],[.3,.4],[.4,.5]$ use the upper
+bounds $.60,.65,.70$ for $U$, obtained from \eqref{eq:U} at
+the right endpoints with $e=.4$. Each lower endpoint then gives
+a contradiction. Thus $u<.02$. If $m'\ge.02$, comparison to
+the two-sided geometric law of ratio $.01$ gives
+\[
+ H_p/m'\le50\log(101/99)+\log100<.797\log P
+                  <(\beta-U(u))\log p.
+\]
+So $m'<.02$.
+
+Write $m^+,m^-$ for the means of $Z_p^+$ and
+$Z_p^-$, and $v_*=\sqrt{(m^+)^2+(m^-)^2}$.
+Then $u\le v_*\le m'<.02$. A nonnegative integer random
+variable of mean $y$ has entropy at most
+\[
+ (1+y)\log(1+y)-y\log y\le y+y^2/2-y\log y .
+\]
+Compare with a geometric law of ratio $y/(1+y)$ for $y>0$,
+and integrate $\log(1+y)\le y$ for the second inequality.
+Apply this on each side and use subadditivity, since the pair
+of one-sided deviations determines $\nu_p(X)$.
+With $b=m^+/m'$ we get
+\begin{align*}
+ H_p/m'&\le1+v_*^2/(2m')-\log m'+h_2(b)\\
+        &\le1+v_*+\log(\sqrt2/v_*).
+\end{align*}
+Indeed $h_2(b)\le\log2-2(b-1/2)^2$ by its second derivative,
+and $v_*^2/(m')^2=(1+4(b-1/2)^2)/2$. Use
+$\log(1+x)\le x$ to combine the last terms.
+In fact $v_*<4.5p^{-\beta}$. Otherwise the concave function
+\[
+         (\beta-10v)\log p-1-v-\log(\sqrt2/v)
+\]
+is negative at $v_*$ by \eqref{eq:positive} and $U(u)\le10v_*$.
+But at $.02$ it is positive since $.797\log P>1.02+\frac12\log5000$.
+At $4.5p^{-\beta}$ it is positive because
+\[
+ \log(4.5/\sqrt2)-1>
+      \frac{4.5\cdot1.025}{P}(1+10\log P),\qquad P^{1-\beta}<1.025
+\]
+and $(1+10\log p)p^{-\beta}$ decreases for $p\ge P$.
+The lower endpoint is below $.02$. By \eqref{eq:cuts},
+$\cost_p\le l_p-j_p\le A^2v_*^2\log p$, summing squares of
+the cut masses separately on the two sides.
+
+For completeness, $\vartheta(y)=\sum_{p\le y}\log p\le y\log4$.
+Induct on integers, starting at $1,2$. At $2k+1$ the primes
+in $(k+1,2k+1]$ divide $\binom{2k+1}{k}$ in product.
+The two equal central binomial coefficients give
+$\binom{2k+1}{k}\le 2^{2k}$. Add the induction bound at
+$k+1$. No even integer above $2$ introduces a prime.
+Take $M_0=10^5$. Use $M_0^{2-2\beta}<1.072$ and integrate
+$p^{-2\beta}=\int_p^\infty2\beta x^{-1-2\beta}\,dx$ for
+$p>M_0$. The result is
+\begin{equation}\label{eq:tail}
+ \sum_{p>P}(\cost_p)_+
+ \le 4.5^2 A^2\cdot1.072
+ \left(\sum_{P<p\le M_0}\frac{\log p}{p^2}
+      +\frac{1.994\log4}{.994 M_0}\right)<.0076 A^2 .
+\end{equation}
+The finite sum is checked by sieving through $10^5$ in
+\texttt{tail\_bound}, using the log bounds below. The coefficient
+before $A^2$ rounds upwards to $.007561139$.
+
+\subsection{The two sides of a valuation at a small prime}
+For $p\le P$ choose the smaller of the two permitted expressions
+in \eqref{eq:Dp}. Write $t_\pm=t_p^\pm$ and enclose them separately
+in $[l_\pm,h_\pm]\subseteq[0,1/2]$. Set $U_\pm=U(h_\pm)$.
+By \eqref{eq:cuts},
+\begin{align}
+ \cost_p+r_p\le{}&
+ H_p^+-(1-U_+)l_p^+ \nonumber\\
+ &+\min\{H_p^--I_p-(1-U_-)l_p^-,
+                     \ U_- l_p^-+.82\ind_{\{p=2\}}t_-\},
+ \label{eq:small}
+\end{align}
+where $I_p=H_p^++H_p^--H_p$. The two strict tails are mutually
+exclusive. Expanding the entropies with $F(x)=(1-x)\log(1-x)$ gives
+\begin{equation}\label{eq:mutual}
+ I_p=F(t_++t_-)-F(t_+)-F(t_-)
+ \ge\sum_{i=2}^{36}\frac{(l_++l_-)^i-l_+^i-l_-^i}{i(i-1)} .
+\end{equation}
+Here $l_\pm$ denotes a probability endpoint, distinct from
+$l_p^\pm$. Each mixed polynomial has nonnegative coefficients.
+Continuity covers $t_++t_-=1$.
+
+For a bin $B=[l,h']$ and $d>0$ define
+\[
+ F_B(d)=\max_{x\in B}\{h_2(x)-x\log(\exp(d)-1)\}.
+\]
+Condition on a nonzero deviation and compare it to a geometric
+law on positive integers with ratio $\exp(-d)$. This gives
+$H_p^\pm-dl_p^\pm/\log p\le F_{B_\pm}(d)$.
+For a full entropy term take $d=(1-U_\pm)\log p$, keeping
+the subtraction of $I_p$ in the negative term. A second bound
+on the minimum in \eqref{eq:small} is
+\begin{equation}\label{eq:mix}
+ \lambda F_{B_-}(d)+.82\ind_{\{p=2\}}h_-,
+ \qquad 0<\lambda\le1,\qquad
+              \lambda(1-d/\log p)\ge U_- .
+\end{equation}
+Indeed take weights $\lambda,1-\lambda$ on the two expressions
+in the minimum, drop $-\lambda I_p$ and increase the last
+coefficient to $.82$. At mass zero the corresponding bound is zero.
+
+\paragraph{Lower bounds for the required divisibility.}
+For $B=[l,h']\subseteq[0,1]$ put
+\[
+ C(B)=\max\left\{0,\frac{\min(l(1-l),h'(1-h'))-e^2/4}{1+e}\right\},
+ \qquad z_\pm=\max\{C(B_\pm),l_\pm(1-U_\pm)\}.
+\]
+These are lower bounds on the probabilities of leaving the respective
+cuts by \eqref{eq:cut} and \eqref{eq:U}. In particular the second
+bound in \eqref{eq:cut} gives $C$ for any mass interval in $[0,1]$.
+With $z_0=C([l_++l_-,h_++h_-])$, take
+\[
+ \Delta_p=\max\{z_+,z_-,z_0,(z_++z_-+z_0)/2,
+                        z_++z_--A^2h_+h_-\}\le\delta_p.
+\]
+Leaving the upper tail, or entering the lower tail, forces a
+decrease. The probability of their intersection is at most
+$A^2h_+h_-$. Leaving their union has probability at most $\delta_p$
+by reversing the lower-to-median edges. The sum of the three
+exit probabilities equals the probability of different classes
+among the two tails and median, at most $2\delta_p$.
+
+By \eqref{eq:KL} and \eqref{eq:plus},
+\[
+ p\xi_p\ge
+ 1+\frac{\max\{0,\Delta_p-a_*,z_+-kAh_+/(s x_0m_*)-B_1\}}{B_1}.
+\]
+For any certified lower bound $1\le y\le p\xi_p$, monotonicity
+above $1/p$ and expansion of $F$ give
+\begin{equation}\label{eq:penalty}
+ \kl(\xi_p\Vert1/p)\ge
+ K_p(y):=\frac{y\log y-y+1}{p}
+   +\frac{p-1}{p}\sum_{i=2}^{12}
+       \frac{((y-1)/(p-1))^i}{i(i-1)} .
+\end{equation}
+These restrictions and \eqref{eq:need1}--\eqref{eq:need2}
+are imposed together. For any common price $\Lambda_0\ge0$,
+if $B_{p,\mathcal B}$ bounds \eqref{eq:small} on a rectangle $\mathcal B$
+and $y_{\mathcal B}$ is a valid lower bound there, then
+\begin{equation}\label{eq:dual}
+ \sum_{p\le P}\cost_p
+ \le\Lambda_0\log(1/\theta)
+   +\sum_{p\le P}\left[
+       \max_{\mathcal B}\{B_{p,\mathcal B}-\Lambda_0 K_p(y_{\mathcal B})\}-r_p\right].
+\end{equation}
+Here the maximum is over rectangles still allowed for that prime.
+This follows by summing and applying the single entropy bound of
+Lemma~\ref{lem:kl}.
+
+\section{Finite comparison and reproduction}\label{sec:cert}
+This section describes the arithmetic proving incompatibility of
+\eqref{eq:lower} with \eqref{eq:tail} and \eqref{eq:dual}.
+The supplementary programs form part of the proof. The partition
+uses four coordinates, irrespective of $n$ or the sizes of the speeds.
+
+\subsection{The lower bound and logarithms}
+In \eqref{eq:lower} the program uses
+\begin{align*}
+ \mathcal T=\{&5,8,11,14,17,20,23,26,29,32,36,40,45,\\
+              &51,58,66,75,85,98,112,130,155,190,240,360,500\}.
+\end{align*}
+For each of the 2800 intervals of length $1/4000$ in $[.5,1.2]$,
+take the value of $\psi$ at the endpoint nearer 1. It is a lower
+bound by \eqref{eq:psi}. For $y=\tau\psi$ bound $\exp(-y)$ above by
+$(1+y/2^{22})^{-2^{22}}$, rounding upwards to multiples of $10^{-16}$
+on taking the reciprocal and after every squaring. The resulting
+upper sum gives a lower bound for the log ratio. Round the log
+ratio and $\log\kappa$ down and $L_\psi$ up in units of $10^{-9}$.
+
+For completeness, the logarithms for positive rational inputs use
+powers of two to reduce to $[1,2)$, followed by an anchor $k/128$
+with $128\le k\le255$ rounded down. At these anchors and at 2 use
+the first 56 terms of $-\log(1-z)$, $z=(k-128)/k\le1/2$,
+rounding down each term to $10^{-16}$. The remaining tail is
+at most $2^{-56}/57<10^{-16}$, so 57 units cover all errors.
+For the final ratio $1+u$ with $0\le u<1/128$, use the alternating
+series through its fourth and third terms for the lower and upper
+bounds respectively, rounding outwards. The sign of the power of two
+determines which bound on $\log2$ to use.
+
+\subsection{The upper bound}
+The two strict tail masses range over separate grids in $[0,1/2]$,
+including the singleton zero. Begin with $[0,.0001]$ and multiply
+successive right endpoints by $1.055$ in the first pass and $1.035$
+in the second, rounding each up to $10^{-9}$ and capping at $1/2$.
+Shared endpoints are harmless. Positive-tail tests are used only on
+bins representing positive mass, with the singleton zero used for
+exactly zero.
+
+For each bin $B$ precompute an upper bound for $F_B(d)$ at
+$d=j/32$, $1\le j\le288$. A rational $z\in(0,1)$ is checked
+to have $\log z\ge-d$. Thus replacing the coefficient
+$-\log(\exp d-1)$ by an upper bound on $\log(z/(1-z))$ is valid.
+First use the exact coefficient $\log(z/(1-z))$ to locate its
+maximum with the binary entropy, at $z$ clipped to the bin.
+Evaluate there with outward rounding. Upper chords between the
+nodes are valid since $-\log(\exp d-1)$ is convex and the
+supremum defining $F_B$ preserves convexity.
+
+Write $L_p$ for $\log p$ rounded down and $\widehat U$ for the
+relevant $U_\pm$ rounded up, in units $10^{-9}$. Evaluate the
+full entropy bound by interpolation at $(1-\widehat U)L_p$,
+which is in the tabulated range and is conservative since
+$F_B$ is nonincreasing. For \eqref{eq:mix} the program chooses a
+node $d<L_p$ minimizing the tabulated value divided by $L_p-d$.
+Use it only if $d\le(1-\widehat U)L_p$ and then take
+$\lambda=\widehat U L_p/(L_p-d)$. This is an admissible choice
+regardless of optimality. The mutual information correction is
+applied only to the full negative term. The code takes the larger
+of a lower bound through degree three and a lower bound through
+degree 36 in \eqref{eq:mutual}. In the latter, round powers of the
+sum down and individual powers up, replacing a negative difference
+by zero. For each truncation the exact mixed polynomial is
+nondecreasing in both endpoints.
+
+For \eqref{eq:dual} round $a_*,B_1$ upwards, the crossing lower
+bounds downwards, and the positive-tail constraints
+\eqref{eq:need1}--\eqref{eq:need2} to the next integer above or
+equal to the rational bound, capped at 3001. Replace the required
+$y$ by the largest grid value not exceeding it, using the grid
+starting at 1 with successive factors $1.01$ rounded down to
+$10^{-9}$ and capped at 3000. Replace each resulting index by
+the minimum index over rectangles with both indices at least
+as large. This weakens the bound and makes it nondecreasing
+in both coordinates. Discard a rectangle when the resulting
+$y>p$. For \eqref{eq:penalty} round down $y\log y-y+1$ and
+$(y-1)^2/2$, then the combined first two terms. Starting with
+the separately rounded quadratic term and multiplying at step
+$i=3,\ldots,12$ by $(y-1)(i-2)/((p-1)i)$, round down at each step.
+
+\paragraph{Pruning and rounding.}
+A negative bin whose bound before the mutual information deduction
+is nonpositive may be replaced by zero mass for an upper estimate.
+A positive bin can be skipped if an earlier feasible bin gives at
+least as large a positive entropy bound. Use the earlier bin's
+mutual information deduction, which remains a lower bound on the
+true deduction for the skipped bin. Indeed every mixed polynomial
+in \eqref{eq:mutual} is nondecreasing in each exact lower endpoint.
+This argument does not require monotonicity of the rounded polynomial
+approximations. The alternative \eqref{eq:mix} is independent of
+the positive index, and the required $y$ can only decrease.
+For a fixed $y$ retain the largest joint bound, and skip one if a
+smaller $y$ already gives at least as much. The true penalty
+$K_p(y)$ is nondecreasing, so the weaker rounded penalty at the
+smaller index remains valid.
+
+In \eqref{eq:dual} minimize over $\Lambda_0$ with $1000\Lambda_0$ in the set below.
+\begin{align*}
+ &0,2,4,6,8,10,12,15,18,21,25,29,34,40,46,53,60,\\
+ &68,77,87,98,110,125,140,160,180,200,230,260,300,350,400,500,600.
+\end{align*}
+Subtract lower bounds on $r_p$ and on the price times the penalty,
+and use an upper bound on $\Lambda_0\log(1/\theta)$.
+The 430 primes through 3000 are generated by sieving.
+The C program uses signed integers with scale $S_0=10^9$,
+promoting large products to signed 128-bit arithmetic. For
+example the largest products in the mixed bound and the cubic
+correction have absolute value below $10^4 S_0^3$, the tabulated
+values have absolute value below $10 S_0$, and the stored
+penalties are below $5\cdot10^6 S_0$. The reference calculation
+also passed with signed overflow trapping enabled.
+
+\subsection{Partition and outcome}
+The initial grid has $6\times8\times4\times4$ cells. In normalized
+coordinates a cell is stored as $(i,j,h,u;d_i,d_j,d_h,d_u)$,
+with lower endpoints $i/d_i,\ldots,u/d_u$ and upper endpoints
+obtained by adding one to each numerator. Discard the two types
+of empty cell described in Section~\ref{sec:cell}. The reported
+margin is the computed right side of \eqref{eq:lower} before
+subtracting $.0002$, less the small-prime upper bound and the
+rounded large-prime bound $.019148401$. Accept a cell when the
+margin exceeds $.001$. Otherwise bisect in the first coordinate
+minimizing $(6d_i,4d_j,8d_h,6d_u)$, or pass the cell to the
+finer grid if its largest denominator has reached 32 on the first
+pass. On the second pass that limit is 64 and no further pass
+is needed.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Grid ratio & Visited & Empty & Reported & Carried forward\\
+\midrule
+1.055 & 5248 & 448 & 2560 & 31\\
+1.035 & 39 & 0 & 35 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 2564 accepted leaves and 448 empty cells cover the unit cube.
+Their volumes sum to one by recursive subdivision.
+The smallest accepted margin occurs at $(9,6,5,1;12,16,8,8)$.
+After the analytic error allowance the remaining margin is
+\[
+ (1543699290-1523428894-19148401-200000)\cdot10^{-9}
+                  =.000921995>0 .
+\]
+This contradicts \eqref{eq:lower} for every surviving cell and
+proves Theorem~\ref{th:large}.\hfill$\square$
+
+\newpage
+\subsection{Reproduction}
+From \path{checks/large/} in the accompanying archive use Python
+3.10 or later with assertions enabled and a C11 compiler supporting
+\texttt{\_\_int128}. With Clang and a POSIX shell one may run
+\begin{verbatim}
+p=rounds/R008/P
+clang -std=c11 -O3 -ftrapv rounds/R004/RowCharge/charge.c -o charge
+python -B -X utf8 "$p/pair_kernel.py"
+python -B -X utf8 "$p/sharp_kernel.py"
+python -B -X utf8 -u "$p/b508.py" ./charge 4 > rerun.txt
+python -B -X utf8 "$p/b508_check.py" rerun.txt
+\end{verbatim}
+The argument 4 is the number of worker processes. The Python
+imports also require \path{RowCharge/charge.py},
+\path{Denominator/check.py} and \path{EntropyReview/independent.py}
+relative to \path{rounds/R004/}. No third-party Python libraries
+are needed. The archived \path{b508-result.txt} in the same
+directory as \path{b508.py} has the following SHA-256 after
+normalizing to UTF-8 without BOM and with LF line breaks.
+\begin{center}\small\ttfamily
+d81409ff09378f883d1a77ab7a9829c259fa9489341c087fca59401951b4412a
+\end{center}
+The two kernel checks and the full computation were rerun with
+Python 3.12.5 and Clang using three worker processes.
+The regenerated transcript agreed after this normalization.
+The separate checker reconstructs the tree, empty cells and
+transfers, and verifies the integer subtractions. It uses the
+archived file when run without an argument. A check of the stored
+transcript alone leaves the prime optimizations unverified.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{GW} B. Green and A. Walker.
+\emph{Extremal problems for GCDs}. \arx{2012.02078v2}, 2020.
+\bibitem{HJ} X. Hu and Y. Jing.
+\emph{Near optimal gap in the Lonely Runner Conjecture}.
+\arx{2610.23790v1}, 2026.
+\bibitem{Tao} T. Tao.
+\emph{Some remarks on the lonely runner conjecture}.
+\arx{1701.02048v4}, 2017.
+\bibitem{Uyar} A. Uyar.
+\emph{An explicit universal Lonely Runner gap of $2^{-117}$ and a
+machine-checked proof in Lean 4}. Preprint, December 5, 2026.
+\href{https://doi.org/10.5281/zenodo.24852175}{doi:10.5281/zenodo.24852175}.
+\end{thebibliography}
+\end{document}

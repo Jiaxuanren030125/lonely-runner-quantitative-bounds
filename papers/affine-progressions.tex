@@ -1,0 +1,1506 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=29mm,bottom=30mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\heading}[2]{%
+  \thispagestyle{start}
+  \noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill \paperid}\par
+  \vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{14pt}
+  \noindent{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{8pt}
+  \noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+  \vspace{12pt}
+  \noindent\begin{minipage}{\linewidth}\small\noindent{\color{accent}\sffamily\bfseries Abstract.}\enspace #2\end{minipage}\par
+  \vspace{10pt}{\color{quiet}\hrule height 0.35pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\running}{Lonely runners in affine progressions}
+\newcommand{\paperid}{STRUCTURE\enspace / \enspace S2}
+\hypersetup{pdftitle={Lonely runners in affine progressions},pdfauthor={Jiaxuan Ren}}
+\newcommand{\Zh}{\widehat{\mathbb Z}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\cont}{\operatorname{cont}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\Lie}{\mathfrak l}
+\newcommand{\SLR}{\SL_m(\R)}
+\newcommand{\gprob}{\mathcal G}
+\begin{document}
+\heading{Lonely runners in affine progressions}{%
+We prove a positive-measure strengthening of the lonely runner bound
+for arbitrary subsets of sufficiently proper generalized arithmetic
+progressions of volume comparable to the number of speeds, when at
+least two side lengths tend to infinity. Bounded sides, offsets and
+a small proportion of arbitrary exceptions are allowed. For any fixed
+doubling constant, a sequence with vanishing good measure is consequently
+forced into boundedly many parallel one-dimensional progressions, with
+positive mass near zero on the central one. The main tool is a conditional
+first moment formula for arbitrarily marked lattice points. Averages over
+primes recover invariance under the real stabilizer of a point.
+For doubling up to $4+\eps$ with some absolute $\eps>0$ we also
+prove the lonely runner bound when
+the largest retained speed divided by the common gcd exceeds a
+suitable linear threshold.}
+%
+\vspace{6pt}\par\noindent{\footnotesize\sffamily\color{quiet}The author extends special thanks to ChatGPT 6.3.\hfill AI-assisted research. No external peer review.}\par
+
+\section{What the hypotheses mean}\label{sec:results}
+Let $\mu$ be probability length on $\T=\R/\Z$, let $\|t\|$ denote distance
+to the nearest integer, and let $V$ be a set of distinct positive integer
+speeds with common start. Put
+\[
+          \gprob_n(V,b)=\mu\{t\in\T:\|vt\|>b/n\text{ for every }v\in V\}.
+\]
+Our main result gives a bound at scale $n$, usually the number of
+nonzero speeds. In the usual lonely runner problem at that size,
+including the runner at rest, the desired distance is $1/(n+1)$.
+
+Fix integers $d\ge1$, $s\ge0$ and a constant $C\ge1$. Use real lengths
+$N_i>0$ with $\prod_{i=1}^d N_i=n$ and integer columns $D\in\Z^d$,
+$M\in\Z^s$. Write
+\[
+ \begin{aligned}
+ \mathcal B&=\{|uM+aD|:u\in\Z^s,\ a\in\Z^d,\ |u|_\infty\le C,\
+                                      |a_i|\le C N_i\},\\
+ \mathcal B_0&=\{|aD|: a\in\Z^d,\ |a_i|\le C N_i\}.
+ \end{aligned}
+\]
+The central slice is $\mathcal B_0$. A signed offset is encoded by a
+bounded coordinate such as $u=1$. For $J>0$ the required properness is
+the following absence of integral relations on a larger box:
+\begin{equation}\label{eq:proper}
+ \min_i N_i\ge J,\qquad
+ uM+aD\ne0\ \text{ if }\ (u,a)\in\Z^{s+d}\setminus\{0\},\
+                   |u|_\infty\le J,\ |a_i|\le J N_i .
+\end{equation}
+
+\begin{theorem}\label{th:box}
+There are $J<\infty$ and $\eta>0$ depending only on $d,s,C$ such that
+under \eqref{eq:proper}, whenever $|V|\le n$ and
+$|V\setminus\mathcal B|\le\eta n$, one has
+\begin{equation}\label{eq:gap}
+                             \gprob_n(V,1+\eta)>\eta
+\end{equation}
+if $d\ge2$, or if $d=1$ and $|V\cap\mathcal B_0|\le\eta n$.
+\end{theorem}
+
+The real scales of the long sides need not be comparable. There are no
+restrictions on the heights of the exceptions, the common divisor, or the
+set of holes in the coefficient box. For $k=|V|\le n$ this gives strict
+lonely runner directly when $n\le(1+\eta)(k+1)$.
+For instance, $N_1=N_2=L$ and $D=(1,L^2)^{\mathsf T}$ meet the condition
+for every fixed $J$ eventually. Any $L^2$ distinct speeds in the resulting
+box of radius $C\ge1$ work, including the whole positive grid with
+$1\le a_1,a_2\le L$. One growing side alone cannot give the same general
+conclusion, as the central set $[n]=\{1,\ldots,n\}$ shows by spacing.
+
+\begin{cor}[Bounded doubling]\label{cor:doubling}
+Fix $K<\infty$ and $\delta>0$. There exist $H<\infty$, $\eta>0$ and
+$n_0$ with the following property. Let $|V|=n\ge n_0$. Suppose that
+after deleting at most $\eta n$ terms and choosing a sign for each
+remaining term, the resulting set $A$ has $|A+A|\le K|A|$.
+Either \eqref{eq:gap} holds, or there is an integer $D>0$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item all retained speeds are in the union of at most $H$ arithmetic
+progressions of difference $D$, each with at most $Hn$ terms, and
+\item at least $\eta n$ retained speeds are in
+$D[\,\lfloor\delta n\rfloor\,]$.
+\end{enumerate}
+\end{cor}
+Here the retained speeds are the original positive integers. Neither
+this statement nor the box theorem asserts an effective threshold.
+The second outcome leaves a genuine one-dimensional problem.
+
+\begin{theorem}[Large normalized height]\label{th:four}
+There exist absolute constants $\eps,\eta>0$, $H,n_0<\infty$ as follows.
+Let $V$ consist of $n\ge n_0$ speeds. Suppose there is a subset
+$W\subset V$ of size $m\ge(1-\eta)n$ with
+\[
+       \max W> Hm\gcd(W),\qquad |A+A|\le (4+\eps)m ,
+\]
+where $A$ is obtained by choosing signs independently on $W$. Then
+\[
+                     \max_t\min_{v\in V}\|vt\|\ge 1/(n+1).
+\]
+With $N=n+1$, equality holds precisely when for some positive
+integers $D',j_1,\ldots,j_{N-1}$,
+\[
+ \begin{gathered}
+   V=D'\{j_h(N-h):1\le h<N\},\qquad j_hh<N ,\\
+   \gcd(b,N-h)>1\qquad(h\le b<j_hh,\ b\in\Z,\ 1\le h<N).
+ \end{gathered}
+\]
+\end{theorem}
+Both hypotheses concern the same retained set. The conclusion concerns
+every original speed. In particular a sufficiently large counterexample
+of doubling at most $4+\eps$ has height $O(n)$ after division by
+the common gcd. The near-progression and equality steps use the
+companion draft \cite{companion}. The general linear-height case
+at that doubling threshold remains open.
+
+\subsection{Proof strategy}
+If \eqref{eq:gap} fails for arbitrarily large $J$ and arbitrarily small
+$\eta$, then at radius $1/n$ the retained speeds hit with probability
+tending to one. We put the signed coefficients on a lattice and keep the
+basis modulo every integer. Section~\ref{sec:equid} proves equidistribution
+using Mozes--Shah \cite[Corollary~1.5]{ms}. Sections~\ref{sec:mark}
+and~\ref{sec:prime} prove the conditional first moment formula, including
+all residue information that persists in the limit. In
+Section~\ref{sec:horizontal} we use bases where only one horizontal
+layer can contribute. We average the translated slices exactly. For two
+or more long directions this would force a nonzero compactly supported
+radial profile to have a constant primitive lattice sum. The last occupied
+layer of a suitable lattice contradicts this. Section~\ref{sec:freiman}
+then applies Green--Ruzsa \cite[Theorem~1.1]{gr}. The argument never
+assumes conditional independence of the marks on different points.
+Sections~\ref{sec:four} and~\ref{sec:remove} use a path through the
+layers of a progression and a smoothing estimate to prove the height
+reduction.
+
+\section{Equidistribution with a frame}\label{sec:equid}
+Work along a sequence indexed by $j$ with \eqref{eq:proper} eventually
+true for every fixed $J$. Most indices $j$ will be suppressed. Put
+$m=d+1$. For rings $K$ used below write
+\[
+ H(K)=\left\{\begin{pmatrix}I_s&B\\0&g\end{pmatrix}:
+       B\in\Mat_{s,m}(K),\quad g\in\SL_m(K)\right\},\qquad \Gamma=H(\Z).
+\]
+Write $\Gamma(q)$ for the kernel of reduction modulo $q$, and set
+\[
+ U(t)=\begin{pmatrix}I_s&0&tM\\0&I_d&tD\\0&0&1\end{pmatrix},
+ \qquad A=\operatorname{diag}(I_s,N_1^{-1},\ldots,N_d^{-1},n).
+\]
+Rows have a slice index $u\in\Z^s$ and last $m$ coordinates
+$w=(x,y)\in\R^d\times\R$. In a real basis
+$h=\begin{psmallmatrix}I_s&B\\0&g\end{psmallmatrix}$, the points of
+slice $u$ are $w=uB+kg$, $k\in\Z^m$. We omit the zero row in slice zero.
+
+\begin{prop}\label{pr:eq}
+For fixed $q\ge1$ and $t$ uniform on $[0,q]$, the law of $U(t)A$
+in $\Gamma(q)\backslash H(\R)$ converges to Haar probability.
+For each fixed $u$ the point counts in any given compact set of last
+$m$ coordinates are uniformly integrable.
+\end{prop}
+
+At level one the invariant probability can be sampled by taking a
+Haar unimodular row lattice with basis $g$, then choosing the $s$ rows
+of $B$ independently and uniformly on $\R^m/\Z^m g$. This follows from
+right translations and invariance under the lower special linear group.
+Higher levels are finite covers. We use Mahler's compactness criterion
+and the finite covolume of $\SL_m(\Z)$ in $\SLR$ \cite{mahler}.
+
+\subsection{The first moment and a bounded representative}
+For any fixed slice and any compactly supported continuous test $\phi$
+of $(x,y)$, at all sufficiently large indices the expected point sum is
+\begin{equation}\label{eq:first}
+       \frac1n\sum_{\substack{a\in\Z^d\\(u,a)\ne(0,0)}}
+         \int_{\R}\phi((a_i/N_i)_i,y)\,dy
+                    \ \longrightarrow\ \int_{\R^m}\phi .
+\end{equation}
+Indeed $t(uM+aD)$ is uniform modulo one for all contributing nonzero
+rows by \eqref{eq:proper}. The remaining nonzero vertical points in the
+central slice leave every compact set. The limit follows by Riemann sums.
+The expected count in a sufficiently small ball about zero in the
+central slice is therefore less than one eventually. Choose $t_j$
+with no short nonzero central vector. By Mahler's criterion, the finite
+cover and the compact translation fibres, there are
+$\gamma_j\in\Gamma(q)$ such that
+\[
+                  h_j=\gamma_j U_j(t_j)A_j
+\]
+stay in a fixed compact set of real matrices. Here one can choose local
+representatives on finitely many neighborhoods covering the compact set.
+Write $V_j(z)=\gamma_j U_j(z)\gamma_j^{-1}=I+zT_j$. These are
+one-parameter unipotent groups with integral rank-one square-zero
+generators $T_j$. We show that \emph{any infinite subfamily} generates
+a dense subgroup of $H(\R)$.
+
+\subsection{Irreducibility on the lower block}
+Restrict to the infinite subfamily. Superscript $0$ denotes the lower
+$m$-by-$m$ block. Put $\delta_j=\gamma_j^0$ and $S_j=T_j^0$. These
+$S_j$ are also integral rank-one square-zero matrices. If a fixed
+nonzero proper rational row subspace $W$ of dimension $k$ is invariant,
+choose independent integral rows $w_1,\ldots,w_k$ spanning it.
+Whenever $W S_j=0$, write $w_1\delta_j=(a,b)$. Then $aD=0$ and
+$w_1h_j^0=((a_i/N_i)_i,bn)$ is bounded. Thus eventually $b=0$
+and \eqref{eq:proper} forces $a=0$, impossible.
+
+Otherwise $W\delta_j$ contains the last coordinate axis, the image of
+the original generator. Every nonzero $k$-row minor of the array of
+$w_i\delta_j$ uses the final column. After multiplication by $A_j^0$
+each such minor has modulus at least $(\min_iN_i)^{m-k}$, by integrality
+and the product of the omitted horizontal lengths. Yet the exterior
+product of the $w_i\delta_j A_j^0$ is the same as that of the $w_i h_j^0$,
+since $I+t_j S_j$ has determinant one on $W$. This is bounded, again
+impossible. Thus no such $W$ exists.
+
+For a real invariant subspace, if some $S_j$ acts nontrivially then
+its rational image line is contained in the subspace. The span obtained
+by acting on that line by finite words in the integral generators is
+a nonzero rational invariant subspace. If all generators vanish on it,
+the original subspace lies in the rational proper common kernel.
+Thus the lower action is irreducible over $\R$.
+
+\subsection{The transvection alternative}\label{sec:alternative}
+For completeness we prove the algebraic alternative we need. Regard
+the lower transvections as linear maps of $E=\R^m$ in functional notation
+and let $G_0$ be the ordinary closure of their generated group. It is a
+connected Lie group, since all the generating one-parameter groups are
+connected and contain the identity. Write $\mathfrak g_0$ for its Lie
+algebra and choose a generator $v_0\otimes f_0$, where
+$(v\otimes f)(w)=f(w)v$. For $v$ in the orbit $\mathcal O=G_0v_0$ put
+\[
+                  F_v=\{f\in E^*:v\otimes f\in\mathfrak g_0\}.
+\]
+These nonzero spaces have the same dimension $r$ and are contained in
+$v^\perp$ by trace zero. They transform under the dual action. The orbit
+spans $E$, the spaces $F_v$ span $E^*$ by irreducibility, and their
+common intersection is zero. We use continuity of these spaces in the
+group parameter and the fact that a nonzero real analytic function on
+a connected analytic group cannot vanish on a nonempty open set.
+
+If $f\in F_v$ and $f(w)\ne0$, bracketing $v\otimes f$ with $w\otimes h$
+for $h\in F_w\cap v^\perp$ gives $f(w)v\otimes h$ up to sign. Therefore
+$F_w\cap v^\perp\subset F_v$. For fixed $v$ this yields
+$\dim(F_v\cap F_w)\ge r-1$ first for generic $w$ and then for every
+$w$ by continuity. If $r\ge2$ choose distinct spaces $P,Q$ in the family.
+Every member contains $P\cap Q$ or lies in $P+Q$, by taking its
+intersections with $P$ and $Q$. A member outside $P+Q$ would intersect
+$P+Q$ exactly in $P\cap Q$, forcing all members in $P+Q$ to contain
+that intersection as well. This contradicts zero common intersection.
+Hence $P+Q=E^*$ and $r=m-1$. For $r=m-1$ take a basis in the orbit.
+All off-diagonal matrix units in this basis are in the Lie algebra,
+so $G_0=\SLR$. This also covers $m=2$.
+
+Suppose $r=1$, $m>2$. For nonzero representatives $f_v,f_w$,
+\[
+                         f_v(w)=0\quad\Longleftrightarrow\quad f_w(v)=0,
+\]
+since one-sided vanishing would identify the two lines by the bracket
+inclusion. When $f_0(v)\ne0$ normalize $f_v(v_0)=-f_0(v)$. For two
+vectors in this dense open part we have $f_w(v)=-f_v(w)$.
+Indeed for nonzero pairing act on $w$ by $I+t\,v\otimes f_v$ with
+$t=-f_0(w)/(f_v(w)f_0(v))$. Then $f_0$ vanishes on the new vector. Hence
+the transported functional $f_w-t f_w(v)f_v$ kills $v_0$, as required.
+
+Choose a basis in this open part and set $\Omega(v,\cdot)=f_v$ on
+that basis. The alternating identity gives the same formula throughout
+the open part, by evaluation on the basis vectors. The form is
+nondegenerate since the corresponding covectors span $E^*$. By
+continuity $\Omega(v,\cdot)$ spans $F_v$ on the whole orbit.
+Every element of $G_0$ preserves this form up to scalar. Indeed its
+pullback has the same lines there, so the endomorphism obtained by
+identifying via $\Omega$ has every vector of the orbit as an eigenvector.
+A finite union of proper eigenspaces cannot contain the orbit by real
+analyticity and spanning. The scalar equals one by determinant and
+connectedness. The invariance equations of the generating groups are
+rational linear equations in the form, by comparing powers of their
+parameters. Even an infinite system here has a finite spanning subsystem.
+Since nondegeneracy is open, a rational solution can be chosen and scaled
+to a nonsingular integral alternating matrix $J_0$.
+
+In row notation $V_j^0(z)J_0 V_j^0(z)^{\mathsf T}=J_0$. As
+$\delta_j A_j^0=V_j^0(-t_j)h_j^0$, the uniformly bounded forms
+\[
+                     (h_j^0)^{-1}J_0(h_j^0)^{-\mathsf T}
+\]
+take integral values on pairs of vectors of $\Z^m A_j^0$.
+The first $m-1$ rows of $A_j^0$ all tend to zero, so every mutual
+pairing vanishes eventually. They span a totally isotropic space of
+dimension $m-1>m/2$, impossible. Thus the lower group is dense in $\SLR$.
+
+\subsection{The translation ideal}
+The real Lie algebra $\Lie$ generated by $T_j$ is rational, being
+spanned by iterated brackets of integral matrices. Its projection on
+the lower block is stable under the adjoint action of the projected
+one-parameter groups and hence under $\SLR$ by density. It is a nonzero
+ideal of the simple Lie algebra $\mathfrak{sl}_m(\R)$, hence the full
+algebra.
+
+The translation ideal $\Lie\cap\Mat_{s,m}(\R)$ is stable under right
+multiplication by $\mathfrak{sl}_m$ and the identity, hence by all
+matrices. By matrix units it consists of all arrays whose columns
+lie in a fixed rational subspace $W\subset\R^s$. If $W$ is proper,
+take $0\ne u\in\Z^s$ annihilating it. For an element of $\Lie$ with
+upper-right block $Y$ and lower block $X$, put $\phi(X)=uY$.
+This map is well defined, rational linear, and satisfies
+\[
+                   \phi([X,Z])=\phi(X)Z-\phi(Z)X .
+\]
+Choose a rational traceless diagonal $T$ with nonzero entries $t_i$
+such that $t_i-t_j+t_k\ne0$ whenever $i\ne j$, for all $k$. These
+exclusions are finitely many proper hyperplanes, also for $m=2$.
+Subtract the map $X\mapsto\phi(T)T^{-1}X$. The remainder vanishes
+on $T$, hence on every diagonal element by the identity, and on
+every off-diagonal $E_{ij}$ by using $[T,E_{ij}]=(t_i-t_j)E_{ij}$.
+Thus $\phi(X)=vX$ for a rational row $v$.
+
+Clear denominators in $(u,-v)$ to get an integral row $w$ with nonzero
+first part $u'$ and $wT_j=0$ for all $j$ in the subfamily. Writing
+$w\gamma_j=(u',a,b)$ gives $u'M+aD=0$ and
+$w h_j=(u',(a_i/N_i)_i,bn)$ bounded, violating \eqref{eq:proper}.
+Thus $W=\R^s$ and $\Lie$ is the full algebra. By connectedness this
+proves the required density for every infinite subfamily.
+
+\subsection{The dynamical input and intensity}
+We apply Mozes--Shah \cite[Corollary~1.5]{ms} to the identity coset
+of $H(\R)/\Gamma(q)$ with the groups $V_j(-z)$. The group is connected,
+the quotient has invariant probability, and matrix unipotents here
+are Ad-unipotent. The corollary's regularity hypothesis asks that no
+proper closed subgroup with closed orbit through this point contain
+infinitely many of the given one-parameter groups. We have proved
+the stronger exclusion without the closed-orbit restriction. The
+corollary gives convergence of normalized time averages for every
+bounded continuous test when the averaging lengths exceed suitable
+sequence-dependent thresholds. Choose these lengths to be multiples
+of $q$. Since $V_j(q)\in\Gamma(q)$ each such average equals the
+one-period average. Inversion now gives convergence for
+$\Gamma(q)V_j(z)$ on the left quotient. Right multiplication by the
+precompact $h_j$ preserves this conclusion, by taking convergent
+subsequences and using compactly supported tests. Finally
+$V_j(z)h_j=\gamma_j U_j(z+t_j)A_j$. Periodicity proves the asserted
+equidistribution.
+
+Under Haar the nonzero central point intensity is Lebesgue measure.
+Indeed \eqref{eq:first}, using bounded truncations of nonnegative
+continuous sums, gives an upper bound by Lebesgue measure.
+Invariance on the nonzero vectors makes the intensity a constant
+multiple of Lebesgue measure by uniqueness of invariant measure.
+The count on expanding balls divided by volume tends to one for each
+unimodular lattice by comparison with translates of a bounded
+fundamental parallelepiped. Fatou's lemma gives the reverse bound.
+This proves the same fact in every dimension $m\ge2$, since we can
+take $s=0$, all $N_i=L\to\infty$ integral, and $D_i=(L^2)^{i-1}$.
+By the same invariance on primitive vectors and decomposition by
+positive integral multiples, primitive intensity in dimension $m$ is
+$1/\zeta(m)$ times Lebesgue measure. These are the usual Siegel mean
+formulas. For $u\ne0$ averaging the translates directly gives Lebesgue
+intensity. Since the nonnegative continuous compactly supported point
+sums converge in distribution with converging expectations, they
+are uniformly integrable. Continuous majorants give uniform integrability
+of the counts on compact sets. This proves Proposition~\ref{pr:eq}.
+\hfill$\square$
+
+\section{A conditional first moment for marked points}\label{sec:mark}
+Use $t$ uniform on $[0,j!]$. This leaves all integer-speed probabilities
+unchanged. Write $\Zh=\prod_p\Z_p$ with its Haar probability and use
+hats for diagonal integral embeddings. Every fixed congruence level
+is eventually sampled for full periods. We obtain simultaneously
+a real basis and a profinite frame
+\[
+        (h,F)\in H(\R)\times H(\Zh),\qquad (h,F)\sim(\gamma h,\gamma F)
+                                      \quad(\gamma\in\Gamma).
+\]
+The original pair before changes of basis is $(U(t)A,I)$. In a local
+real basis the limiting frame is independent Haar. Indeed reduction
+from $\Gamma$ to $H(\Z/q)$ is onto, by elementary operations over prime
+powers and the Chinese remainder theorem, together with the free
+translation block. A uniform lift to each finite cover therefore gives
+exactly this law.
+
+Mark the row $(u,a,b)$ in the original basis by any number
+$\chi_j(u,a)\in\{0,1\}$ independent of $b$. Its real position and label are
+\[
+     (u,x,y)=\big(u,(a_i/N_i)_i,n(t(uM+aD)+b)\big),\qquad
+     (u,r,l)=(u,\widehat a,\widehat b).
+\]
+In a changed basis the row $(u,k)$ has real position $(u,k)h$ and
+label $(u,k)F$. Marks move with the row. Retain all marks as a countable
+compact product of two-point spaces in each chart. Under a change of
+integral basis the coordinates are permuted. Tightness follows from
+the unmarked base by local trivializations and compact fibres.
+Pass to a subsequential marked limit and, simultaneously for each fixed
+$u$, to local weak limits
+\begin{equation}\label{eq:profiles}
+           \frac1n\sum_a\chi_j(u,a)\delta_{((a_i/N_i)_i,\widehat a)}
+                        \ \longrightarrow\ f_u(x,r)\,dx\,dr .
+\end{equation}
+Here $0\le f_u\le1$, since the full grid has that limit with density one
+by Riemann sums on fixed residue classes.
+
+\begin{theorem}[Incidence formula]\label{th:incidence}
+In any such limit, conditional on the entire unmarked real and profinite
+base, the expected mark of the point $(u,k)$ at $(x,y)$ with label
+$(r,l)$ is $f_u(x,r)$ almost surely. This holds simultaneously for all
+points, omitting the zero row.
+\end{theorem}
+
+\subsection{The incidence measures}
+Fix $u$. Over the unmarked Haar law distinguish a point by counting all
+points of this slice, obtaining a locally finite incidence measure $\nu$.
+Repeat with the marked law counting only marked points and then forgetting
+the marks, to obtain $\nu_1\le\nu$. Write $h_1=d\nu_1/d\nu$. Local
+enumeration of the countably many rows shows it suffices to prove
+$h_1=f_u(x,r)$ almost everywhere. The projections to $(x,y,r,l)$ are
+\begin{equation}\label{eq:marg}
+                  dx\,dy\,dr\,dl,\qquad f_u(x,r)\,dx\,dy\,dr\,dl .
+\end{equation}
+Indeed given a fixed residue of $b\bmod q$, the expected sum for a
+given contributing $(u,a)\ne0$ of a compact test of $y$ is $1/(qn)$
+times its integral, by integrating $t(uM+aD)$ over a multiple of $q$.
+Use \eqref{eq:profiles} and the uniform integrability of
+Proposition~\ref{pr:eq}. Remaining nonzero vertical points over $u=a=0$
+go to infinity.
+
+\subsection{A real shear and a reduction of the shifts}\label{sec:shear}
+Let $L=\max(\max_i|N_iD_i|,\max_i|M_i|)$ with empty maximum zero.
+Pass to a subsequence with $M/L\to h_0$ and $(N_i D_i)_i/L\to c$.
+At least one limit is nonzero. Translating time by $\sigma/(nL)$ shows
+that $\nu$ and $\nu_1$ are invariant under the real shear
+\begin{equation}\label{eq:shear}
+    U_\sigma:(u,x,y)\longmapsto (u,x,y+\sigma\omega(x)),
+       \qquad \omega(x)=uh_0+xc ,
+\end{equation}
+where the frame and marks are transported. End effects vanish for
+bounded chart tests, then uniform integrability handles point sums.
+
+We may reduce to $\omega(x)\ne0$ for a.e. $x$, separately for each
+distinguished slice. Only $c=0$, $uh_0=0$ requires an argument.
+Choose an integral unimodular change of the $s$ free rows making the
+first $e\ge1$ components of $h_0$ rationally independent and the rest
+zero. This is obtained by extending a basis of the saturated module of
+integral relations. Transform $M$ accordingly and $u$ contragrediently.
+The asymptotic condition \eqref{eq:proper} survives and the first $e$
+entries of $u$ are zero.
+
+Forget these $e$ free shifts and their frame rows. At level $q$, over
+the remaining data in a lower basis $g$, their fibre is the torus of
+$e$ rows modulo $q\Z^m g$. Indeed an integral translation changes a free
+real row by $kg$ and its profinite row by $kF_g$, where $F_g$ is the
+lower block of the frame. Set that profinite row to zero modulo $q$
+first. The distinguished point uses none of the forgotten shifts. Hence
+the conditional incidence law on the fibre is Haar. In torus coordinates
+the shear there is along the rows
+\[
+                        (h_0)_i\,e_m g^{-1},\qquad 1\le i\le e ,
+\]
+where $e_m$ is the last unit row. For a.e. $g$ this flow is ergodic
+at every finite level. Each nonzero integral array of frequencies yields
+a pairing of $e_m g^{-1}$ with a nonzero real column by rational
+independence, and its zero set is Haar-null. The same null set of bases
+is null for incidences by counting. The finite levels generate the fibre
+sigma-algebra. Thus shear invariance forces $h_1$ to be independent of
+these rows, by conditional expectation at each level.
+
+The pushforwards of $\nu,\nu_1$ are precisely the incidence measures
+for the shorter column, retaining the corresponding marks on slices
+with these entries zero. The projections commute with the original
+construction and passage to the limit by local bases and uniform
+integrability. The profile of the distinguished slice is unchanged.
+Recompute the normalized shear along a further subsequence and repeat.
+This strictly reduces $s$ each time and ends with $c\ne0$ or $uh_0\ne0$.
+
+\subsection{What is fixed by a point stabilizer}\label{sec:stabilizer}
+We disintegrate $\nu$ over $w=(x,y)$ in the fixed slice. The conditional
+base probability is invariant under the real right stabilizer of
+$(u,w)$ with the frame transported. The functions fixed by this whole
+stabilizer depend only on $(r,l)$. We justify these assertions to include
+nonprimitive slice indices.
+
+Partition the integral rows $(u,k)$ into $\Gamma$-orbits. If $u=0$,
+nonzero $k$ are classified by their positive content, the gcd of their
+entries. At $k=b_0e_1$ the stabilizer has all free translations and
+the lower special linear block fixing $e_1$. Its integral points are
+a lattice, dense in its profinite points, by the elementary block
+description with the remaining $\SL_{m-1}$ and a free column below
+the first entry. This includes $m=2$ with $\SL_1$ trivial.
+
+If $u\ne0$, take integral free coordinates with $u=a_0 e_1$, where
+$a_0$ is its positive content. The orbit of $k$ consists of $kg+a_0z$,
+$g\in\SL_m(\Z)$, $z\in\Z^m$. It is classified by
+$\gcd(a_0,k_1,\ldots,k_m)$, by reduction modulo prime powers dividing
+$a_0$. Over each such ring a vector is a power of the prime times a
+primitive vector or zero. The special linear group acts transitively
+on primitive vectors by elementary operations, adjusting the determinant
+in a spare coordinate. The stabilizer has $a_0 B_1=k(I-g)$, with other
+translation rows arbitrary. Over $\R$ this is conjugate by translation
+to the group with first translation row zero. The integral lower block
+must stabilize $k\bmod a_0$, a finite-index condition. This gives a
+lattice in the real stabilizer, dense in its profinite points. Indeed
+approximate a profinite lower block modulo $q a_0$ to obtain the correct
+first translation row modulo $q$, and freely approximate the other rows.
+
+For each orbit, unfolding a sum over integral rows replaces the integral
+quotient by the quotient by the integral stabilizer of a representative,
+with the same simultaneous frame convention. Integrating first along
+the real stabilizer and then against Lebesgue measure on $w$ reconstructs
+Haar measure up to a scalar. The real action is transitive on all $w$
+if $u\ne0$, and on nonzero $w$ if $u=0$. The orbit weights are therefore
+constant in $w$ almost everywhere, and this construction gives equivariant
+versions of the fibre probabilities. In a fibre a real-invariant function
+lifts to a function independent of the real variable and invariant under
+the integral stabilizer on frames. By density and continuity of translations
+in $L^2$ it is invariant under the profinite stabilizer. The label
+determines the integral orbit by content together with $u$, and equality
+of labels is exactly equality of the corresponding profinite cosets.
+This proves the claimed description.
+
+\section{Averaging prime contractions}\label{sec:prime}
+\subsection{Transporting an incidence}
+For any prime $p$ put $P=\operatorname{diag}(I_{s+d},p)$.
+Define a map on the base by
+\[
+       S_p(h,F)=(B_* hP,B_* F P),\qquad
+       \mathcal K=\{k\in p^{-1}\Z^{s+m}: k F P\in\Zh^{\,s+m}\},
+\]
+where $B_*$ is a positively oriented row basis of $\mathcal K$
+whose first $s$ columns are the first $s$ standard columns. Its
+determinant is $1/p$. Any two such bases differ on the left by an
+element of $\Gamma$.
+The first $s$ entries of each such $k$ are integral. All original free
+rows are present, so $B_*=\operatorname{diag}(I_s,B_0)$ is possible.
+The lower coefficient lattice contains $\Z^m$ with index $p$, since
+the first $d$ columns of $F_g\bmod p$ have a one-dimensional left
+kernel. Choose the lower basis using only $F_g\bmod p$. The map is
+independent of these choices and the original representative on the
+quotient. A simultaneous integral change of basis merely changes the
+basis of the same enlarged coefficient lattice with its labels.
+Its inverse retains the sublattice where the last profinite coordinate
+is divisible by $p$, then divides the last real and profinite coordinates
+by $p$. A lower row may be added to each free row to obtain the required
+divisibility. These operations are continuous in local charts by the
+finite residue conditions.
+
+On an incidence transport the distinguished row by $P$, sending $y$
+to $py$ and $l$ to $pl$. This is bijective onto the incidences with
+$p\mid l$. Before passage to the limit one may take $F=I$, $B_*=P^{-1}$.
+The operation changes $t$ to $pt$, and $b$ to $pb$, without changing
+the mark on the transported row. The law at $pt$ has the same limit by
+periodicity at each fixed frame level, also with marks since these are
+independent of $b$. Using tests localized in $w$ and uniform integrability
+as before yields
+\begin{equation}\label{eq:prime}
+     (S_p)_*\nu=\one_{\{p\mid l\}}\nu,\qquad
+     (S_p)_*\nu_1=\one_{\{p\mid l\}}\nu_1,\qquad
+     h_1\circ S_p=h_1\quad \nu\text{-a.e.}
+\end{equation}
+In particular there is no factor $p$ on the full incidence space.
+No mark at a point outside the image sublattice is prescribed.
+
+Identify the fibre at $(x,y)$ with that at $(x,0)$ by
+$U_{-y/\omega(x)}$ in \eqref{eq:shear}. Section~\ref{sec:shear} ensures
+$\omega(x)\ne0$ a.e. The equivariant disintegration of
+Section~\ref{sec:stabilizer} in these coordinates is
+$dx\,dy\,\rho_x$ with $\rho_x$ a probability on the identified fibre.
+Shear invariance makes $h_1=H_x$ there independent of $y$ a.e.,
+using the countable dense group of rational shear parameters.
+The relation $U_z P=P U_{pz}$ implies that $S_p$ acts on the identified
+fibre independently of $y$, together with $y\mapsto py$.
+Equations~\eqref{eq:marg} and~\eqref{eq:prime} give for a.e. $x$,
+simultaneously for all primes,
+\begin{equation}\label{eq:density}
+      (S_p)_*\rho_x=D_p\rho_x,\qquad
+      D_p=p\one_{\{p\mid l\}},\qquad
+      H_x\circ S_p=H_x\quad\rho_x\text{-a.e.}
+\end{equation}
+The factor $p$ comes from scaling Lebesgue measure in the $y$ variable.
+The labels $(r,l)$ have Haar law under $\rho_x$ since the shear
+leaves them unchanged.
+
+\subsection{Two directions of contraction}
+Fix an admissible $x$ and suppress its subscript. Let $z\mapsto zQ$
+denote the real right action of a stabilizer element at $(u,x,0)$.
+It preserves $\rho$ and the last label $l$. As the basis adjustment
+depends only on the frame,
+\begin{equation}\label{eq:conjugate}
+                         S_p(zQ)=(S_p z)(P^{-1} Q P).
+\end{equation}
+Choose finite intervals of primes whose lower endpoints tend to infinity
+and for which $A=\sum_p1/p\to\infty$, possible by divergence of the
+prime reciprocal sum. Set $\alpha_p=1/(pA)$. By independence of the
+prime coordinates of $l$,
+\begin{equation}\label{eq:l2}
+       \overline D=\sum_p\alpha_p D_p,\qquad
+       \|\overline D-1\|_{L^2(\rho)}^2
+                     =\sum_p\alpha_p^2(p-1)\le1/A .
+\end{equation}
+
+For a shear $Q=I+\sum_{i=1}^d b_i E_{s+m,s+i}$, adding a multiple
+of the last coordinate to horizontal coordinates, the conjugates
+$Q_p=P^{-1}QP$ tend to $I$. By \eqref{eq:density}--\eqref{eq:conjugate},
+\[
+     \int|H(zQ)-H(z)|^2\,d\rho(z)
+      =\sum_p\alpha_p\int D_p(z)|H(zQ_p)-H(z)|^2\,d\rho(z)\ \longrightarrow\ 0.
+\]
+For the limit, approximate $H$ in $L^2(\rho)$ by a continuous compactly
+supported function $H'$ with $0\le H'\le1$. Its oscillation under these
+translations tends uniformly to zero by compact support.
+Both squared errors in the weighted sum from replacing $H$ by $H'$
+are bounded, before a fixed triangle inequality factor, by
+\[
+     \int \overline D|H-H'|^2\,d\rho
+           \le\|H-H'\|_2^2+\|\overline D-1\|_1 ,
+\]
+since each $Q_p$ preserves $D_p\,d\rho$. This proves the limit even
+though individual densities $D_p$ have unbounded norms.
+
+For a shear $Q$ adding $u'b+x'c'$ to the last coordinate of a row
+$(u',x',y')$, where $ub+xc'=0$, take $Q'_p=PQP^{-1}\to I$. Now
+\[
+    \int\overline D(z)|H(zQ)-H(z)|^2\,d\rho(z)
+      =\sum_p\alpha_p\int |H(zQ'_p)-H(z)|^2\,d\rho(z)\ \longrightarrow\ 0
+\]
+by strong continuity of translations in $L^2(\rho)$.
+Equation~\eqref{eq:l2} thus also gives invariance under $Q$.
+These are statements in $L^2$ on the fixed fibre, so no uncountable
+intersection of exceptional sets is needed.
+
+The two families generate the real stabilizer. For $u\ne0$ take
+real free coordinates along the first row and a horizontal translation
+sending $x$ to zero. These changes commute with $P$ and transport the
+families accordingly. All lower elementary shears involving the last
+direction in both senses generate $\SLR$. The remaining free rows
+translate in the last direction and hence, by conjugation, in all
+directions. For $u=0$ take horizontal coordinates with $x$ along the
+first coordinate, ignoring $x=0$ which has measure zero.
+The lower block includes $\SL_d$ on coordinates $2,\ldots,m$
+and all entries below the top of the first column. For $d=1$ only
+the lower shear is needed in that block. Free translations in the last
+direction give the others by the first family. This proves the generation
+claim in both cases.
+
+By Section~\ref{sec:stabilizer}, $H_x$ is a function only of the point
+label on the identified fibre. Transport by the shear and \eqref{eq:marg}
+therefore give $h_1=f_u(x,r)$ a.e. This proves
+Theorem~\ref{th:incidence}. \hfill$\square$
+
+\section{Reduction to a horizontal layer}\label{sec:horizontal}
+\subsection{From near covering to a point sum}
+Argue by contradiction to Theorem~\ref{th:box}, taking $J\to\infty$,
+$\eta\downarrow0$. Remove all exceptional speeds and lower the test
+radius to $1/n$. The good probability increases by at most
+$2(1+\eta)\eta+2\eta$, so it still tends to zero. Mark both coefficient
+signs of every remaining speed. For large $J$ these representations
+are unique up to sign by \eqref{eq:proper}. The functions $f_u$ in
+\eqref{eq:profiles} are supported in $|x|_\infty\le C$ and vanish for
+$|u|_\infty>C$. Put
+\[
+       m_u=\int f_u(x,r)\,dx\,dr,\qquad
+       m_*=\sum_{u\ne0}m_u,\qquad m_0+m_*\le2.
+\]
+If $\mathcal B_0$ has a vanishing proportion of speeds then $m_0=0$.
+
+In a real basis $(B,g)$ with independent frame $F$, put $(x,y)=uB+kg$
+and let $r$ be the horizontal part of the label $(u,k)F$.
+We have almost surely
+\begin{equation}\label{eq:sum}
+               \sum_{\substack{(u,k)\ne0\\ |y|\le1}} f_u(x,r)\ge2 .
+\end{equation}
+Indeed, with probability tending to one there are at least two opposite
+marked points in the closed region. Its boundary has zero limiting
+point intensity in each relevant slice. The test thus passes to the
+limit by local charts and the inverse bound on the finitely many
+possible rows there. Take conditional expectation given the full
+unmarked base and apply Theorem~\ref{th:incidence}.
+
+For $d=1$ we claim that for every $\delta>0$ the central profile must
+have positive mass in $|x|<\delta$. Suppose this mass vanished. The corresponding central
+terms would be zero a.s. by \eqref{eq:marg}. Choose $\theta\in\R^s$
+such that $u\theta\notin\Z$ for all finitely many relevant $u\ne0$.
+Take
+\[
+         g=\begin{pmatrix}1/T&H/T\\0&T\end{pmatrix},\qquad
+         B=(0,T\theta),\qquad H>2/\delta .
+\]
+The last coordinate is $Hx+T(j+u\theta)$ for $j\in\Z$. Take $T$ large
+enough that on $|x|\le C$ only $u=0$, $j=0$, $|x|<\delta$ are possible
+for a hit. These exclusions persist in a neighborhood by bounding
+the possible rows there. This contradicts \eqref{eq:sum} on a set
+of positive probability. In particular it proves the whole $d=1$
+assertion and the location refinement needed for
+Corollary~\ref{cor:doubling}. For $d\ge2$ we only need to rule out
+$m_0=0$ at this step. With the same choice of $\theta$, take
+$g=\operatorname{diag}(T^{-1/d}I_d,T)$ and the final column of $B$
+equal to $T\theta$. For $T$ large every noncentral slice misses, also
+on an open neighborhood, contradicting \eqref{eq:sum} if $m_0=0$.
+
+\subsection{Averaging the noncentral slices}
+We now have $d\ge2$ and $m_0>0$. Use the open real chart
+\[
+ g=\begin{pmatrix}\alpha A&v\\z&\alpha^{-d}+z(\alpha A)^{-1}v\end{pmatrix},
+ \qquad B=(Z\alpha A,\beta),\qquad A\in\SL_d(\R),\quad\alpha>0 .
+\]
+Here $v,\beta$ are columns, $z$ is a row, and we take
+$Z\in[0,1)^{s\times d}$. For $0<\alpha<1$, at $v=z=\beta=0$
+only $k=(a,0)$ can contribute to \eqref{eq:sum}, by strict vertical
+spacing. The exclusion holds uniformly for $\alpha,A$ in compact subsets
+of this range, all the indicated $Z$ and sufficiently small $v,z,\beta$,
+using the inverse bound on $k$. Haar measure is equivalent to smooth
+product measure in these coordinates. Lift \eqref{eq:sum} to real
+representatives with independent frame, restrict to this neighborhood
+and drop the vertical condition on the remaining rows. Their horizontal
+coordinates are exactly $\alpha(a+uZ)A$. Fubini and compact exhaustion
+give the resulting inequality for a.e. $\alpha,A,Z,F$. This passage
+avoids evaluating a measurable inequality on a null slice.
+
+Fix $P>C$ and condition the frame on the upper left $d$-by-$d$ block
+$R$ of its \emph{lower} $\SL_m$ block being invertible modulo every
+prime $\le P$. This event has positive probability. The free horizontal
+frame block $T$ has independent uniform entries in $\Zh$ and is independent
+of $R$. The label in the sum is $r=aR+uT$.
+For $u\ne0$ put $q=\cont(u)=\gcd_i|u_i|$. Then $uT$ is uniform on
+$q\Zh^{\,d}$, and $uZ$ is uniform modulo $q\Z^d$ since $u/q$ is a primitive
+integral row. Split $a$ into classes $a\equiv h\bmod q$.
+Within each class the law of $r$ is uniform on
+$hR+q\Zh^{\,d}$ independently of $a,Z$. For every nonnegative test $\phi$,
+\[
+  \E_Z\sum_{a\equiv h\bmod q}\phi(\alpha(a+uZ)A)
+                       =\frac{\alpha^{-d}}{q^d}\int_{\R^d}\phi(x)\,dx .
+\]
+Since $R$ is invertible modulo $q$, its action permutes the $q^d$ classes.
+Consequently the entire contribution of $u$ after averaging $T,Z$ is
+$\alpha^{-d}m_u$ for each allowed $R$, even for nonprimitive $u$.
+Only linearity is used across the slices.
+
+\subsection{The central slice}
+For every nonzero horizontal integer row $a$ of content $k$, write
+$F_{P,k}(x)$ for the conditional average of $f_0(x,aR)$ given the
+finite event above. It depends on $k$ alone among rows of this content.
+Indeed at $p\le P$ the invertible block is Haar in $\GL_d(\Z_p)$ by
+invariance under multiplication with determinant compensated in the
+last entry. A primitive input thus gives a uniform primitive $d$-tuple.
+At $p>P$ it gives the projection of a uniform primitive $(d+1)$-tuple.
+All prime coordinates are independent. We have proved for almost every
+$0<\alpha<1$ and $A$,
+\begin{equation}\label{eq:sumP}
+      \sum_{0\ne a\in\Z^d} F_{P,\cont(a)}(\alpha aA)
+                            +\alpha^{-d}m_*\ \ge\ 2 .
+\end{equation}
+
+For $p>P$ the probability of failure of primitivity in the projection
+is at most $p^{-d}/(1-p^{-d-1})$. The tail is summable since $d\ge2$.
+Conditional on being primitive, the projection has the uniform primitive
+law. Hence $F_{P,k}$ tends to
+\[
+              F_k(x)=\E_{r\ {\rm primitive}} f_0(x,kr),
+\]
+with error bounded by the indicated tail independently of the chosen
+bounded profile. A primitive row in $\Zh^d$ is a row nonzero modulo
+every prime, an event of probability $1/\zeta(d)$. We have only
+conditioned the matrix at finitely many primes at a time.
+
+Pass first to the countable limit $P\to\infty$ in \eqref{eq:sumP}.
+On compact subsets and with $\alpha$ bounded below the sums have only
+finitely many possible nonzero terms. We can then pass to
+$\alpha\uparrow1$ along a full-measure selection in local $L^1(dA)$.
+Indeed $A\mapsto aA$ is a submersion onto the nonzero rows for $d\ge2$.
+Smooth measure on a compact set pushes forward with bounded density
+there, uniformly also for the maps $A\mapsto\alpha aA$ near $\alpha=1$.
+Approximate each $F_k$ in $L^1$ by continuous functions to justify
+the passage. This yields
+\begin{equation}\label{eq:horizontal}
+               \sum_{a\ne0}F_{\cont(a)}(aA)
+                      \ge 2-m_*\ge m_0>0
+                \quad\text{for Haar-a.e. } A.
+\end{equation}
+
+The sum descends to the unimodular lattice space of dimension $d$.
+By the primitive intensity formula proved in Section~\ref{sec:equid}
+its mean is
+\[
+             \frac1{\zeta(d)}\sum_{k\ge1} k^{-d}\int F_k(x)\,dx
+                  =\int f_0(x,r)\,dx\,dr=m_0 .
+\]
+The equality is the partition of a Haar row in $\Zh^d$ by content.
+Indeed its common prime valuations are almost surely finite and nonzero
+at only finitely many primes, by summability of $p^{-d}$. Content $k$
+has probability $k^{-d}/\zeta(d)$ and the conditional row is $k$ times a
+uniform primitive row. Equation~\eqref{eq:horizontal} therefore attains
+its mean almost everywhere.
+
+\subsection{The outermost layer}
+Put $G(x)=\sum_{k\ge1}F_k(kx)$. This is a nonnegative integrable profile
+of bounded support and positive integral. Its sum over primitive rows
+of almost every unimodular lattice is the same positive constant $m_0$.
+Average on the right over rotations using Fubini. The resulting radial
+profile $G_0(|x|)$ still has this property and has a positive finite
+essential outer radius $R$. Use a representative zero for radii above $R$.
+
+Parametrize a unimodular matrix by its first $d-1$ independent rows,
+generating a lattice $\Lambda$ in their real hyperplane, and a last row
+$z+t e$ with $e$ the oriented unit normal, $z$ tangential,
+$t=1/\covol(\Lambda)$. These are smooth local coordinates with Lebesgue
+measure class on the first rows and $z$. Choose a small neighborhood of
+first rows with $t=R$ in which the shortest length in $\Lambda$ is
+uniformly at least $a>0$. Restrict to the nonempty open part where
+$R/2<t<R$ and $\sqrt{R^2-t^2}<a/5$.
+
+For almost every such choice of first rows the sum is constant for
+a.e. $z$. Points whose last coefficient has modulus at least two lie
+outside the support. Those with last coefficient zero contribute
+independently of $z$. Points with last coefficient one are all primitive,
+with lengths $\sqrt{t^2+|z+v|^2}$ for $v\in\Lambda$. The negative layer
+gives the opposites. On a positive-measure set with
+$\operatorname{dist}(z,\Lambda)>a/5$ both layers vanish, for instance
+in a small ball about a point at distance $a/3$ from the origin.
+But for every $t<R$ the radial profile is positive on a set of radii of
+positive measure between $t$ and $R$. Already $v=0$ gives a positive
+contribution for a positive-measure set of $z$ by polar coordinates
+in dimension $d-1\ge1$. This contradicts constancy, completing
+Theorem~\ref{th:box}. \hfill$\square$
+
+\section{The inverse step for bounded doubling}\label{sec:freiman}
+We prove Corollary~\ref{cor:doubling}. Here we need the constants
+$C,d,s$ to be fixed along a subsequence, and \eqref{eq:proper} to hold
+eventually on that same subsequence for every fixed $J$.
+
+\begin{lemma}[Progression reduction]\label{lem:gr}
+Let $A_j\subset\Z$ have cardinality $n_j+o(n_j)$ with $n_j\to\infty$,
+and $|A_j+A_j|\le K|A_j|$. Along a subsequence there are $d\ge1$,
+$s\ge0$, $C<\infty$ and boxes as above with $\prod_i N_i=n_j$ such
+that each $A_j$ is contained in the signed coefficient box
+$\{uM+aD:|u|_\infty\le C,\ |a_i|\le CN_i\}$, and \eqref{eq:proper}
+holds eventually for every fixed $J$.
+\end{lemma}
+\begin{proof}
+By the theorem of Green and Ruzsa \cite[Theorem~1.1]{gr}, since $\Z$
+has no nontrivial finite subgroup, each set lies in a proper generalized
+arithmetic progression of bounded rank and size $O_K(n_j)$. Add the
+initial offset as one more generator with bound one and enlarge the
+coefficient intervals symmetrically. Thus there is a signed box
+\[
+          A_j\subset\{zv:z\in\Z^m,\ |z_i|\le L_i\},\qquad
+          L_i\ge1,\qquad P=\prod_i L_i=O(n_j)
+\]
+for an integral column $v$. Here $m$ denotes the total number of
+generators. Choose the smallest possible fixed $m$ among all such
+subsequences and boxes. The implied constant may depend on this choice.
+The cardinality bound $|A_j|\le3^mP$ gives $P\asymp n_j$.
+
+Write $S=\operatorname{diag}(1/L_i)$, $\Lambda=\Z^m S$. Suppose along
+a further subsequence there is a nonzero integral relation $zv=0$
+with $\|zS\|_2$ bounded by a fixed $R$, where $\|\cdot\|_2$ here denotes
+Euclidean length. Choose the shortest such nonzero relation. Then
+$\rho=zS$ is primitive in $\Lambda$. Project orthogonally by $\pi$ to
+$\rho^\perp$. The projected lattice $\Lambda'$ has covolume
+\[
+                    \covol(\Lambda')=\frac{1}{P\|\rho\|_2}.
+\]
+Indeed complete $\rho$ to a lattice basis and factor the volume along
+the first edge. The integer map $\pi(wS)\mapsto wv$ is well defined
+since $\Lambda\cap\R\rho=\Z\rho$.
+
+A rank-$k$ lattice generated by vectors of length at most one has a
+basis $b_1,\ldots,b_k$ with lengths $O_k(1)$ and
+$\prod_i\|b_i\|_2\ll_k\covol(\Lambda')$, using $\Lambda'$ for that
+lattice. Take a shortest nonzero vector as $b_1$, project orthogonally
+and proceed by induction. Lift projected vectors with parallel component
+of length at most $\|b_1\|_2/2$. Every nonzero projected vector has
+length at least $\sqrt3\|b_1\|_2/2$ by minimality, so lifting costs at
+most a factor $2/\sqrt3$. The volume factorization proves the product
+bound, and the lifted basis together with $b_1$ generates the lattice.
+
+Apply this to the projected lattice of rank $m-1$, generated by the
+projected coordinate vectors of lengths at most one. Every original
+box point projects to length at most $\sqrt m$. By Cramer's rule and
+the product bound, the $i$th integral coefficient of any such point in
+the chosen basis is $O_m(1/\|b_i\|_2)$. Choose these bounds at least
+one. Their product is $O_m(1/\covol(\Lambda'))=O_m(P\|\rho\|_2)=O(n_j)$,
+using the lower bound on a basis length product by the covolume.
+Taking the integer images of the basis as generators contradicts
+minimality. Rank one could have a nonzero relation only for the zero
+generator, already impossible by cardinality.
+
+Thus the scaled length of the shortest nonzero relation tends to infinity.
+Pass to a further subsequence on which every $L_i$ either tends to
+infinity or stays bounded. There is at least one long direction.
+The product of the long lengths is comparable to $n_j$. Rescale them
+all by a common factor bounded above and below to have product exactly
+$n_j$. Assign the long coordinates to $a$, the bounded ones to $u$,
+and absorb the constants into $C$. This preserves the divergence of
+the shortest scaled relation and proves the lemma.
+\end{proof}
+
+This rank reduction is related to properization by projecting a primitive
+kernel vector, as in Tao--Vu \cite[Corollary~1.11 and Lemma~4.1]{tv}.
+In particular one cannot simply let the dilation parameter grow inside
+a statement with a size constant depending on that parameter.
+
+Suppose Corollary~\ref{cor:doubling} fails, taking $H,n_0\to\infty$
+and $\eta\to0$. Discard the exceptional speeds, lower the radius to
+$1/n$ and apply Lemma~\ref{lem:gr} to the signed retained set.
+The good probability still tends to zero by the union bound. As
+$d\ge2$ is impossible by Theorem~\ref{th:box}, we have $d=1$ with
+$N_1=n$. Make $D$ positive by a change of signs in its coefficient.
+Each fixed short index gives one progression of length at most $2Cn+1$
+before taking absolute values, hence at most two progressions of that
+difference afterwards. There are boundedly many short indices. Finally
+the location argument following \eqref{eq:sum} at $\delta/2$ gives a
+fixed positive proportion of retained speeds in $D[\lfloor\delta n\rfloor]$
+on a further subsequence. Indeed the central empirical measures in
+\eqref{eq:profiles} count both signs, and the limiting profile gives
+positive mass to this smaller open interval. Both requirements of the
+second outcome are met eventually, a contradiction. \hfill$\square$
+
+\section{A height reduction at doubling four}\label{sec:four}
+
+We prove Theorem~\ref{th:four}. First consider a sequence without
+deletions, writing $n=|A|=|V|\to\infty$. Suppose that
+\begin{equation}\label{eq:tall}
+ |A+A|\le (4+o(1)) n,\qquad
+ \frac{\max V}{n\gcd(V)}\longrightarrow\infty,\qquad
+ \gprob_n(V,1)\longrightarrow0 .
+\end{equation}
+Our intermediate goal is
+\begin{equation}\label{eq:one}
+          \min_{D'\in\Z_{>0}} |V\triangle D'[n]|=o(n).
+\end{equation}
+Working inside every subsequence, we need only prove this on a further
+subsequence. Use Lemma~\ref{lem:gr} and Theorem~\ref{th:box}, which
+exclude $d\ge2$ since
+$\gprob_n(V,1)\ge\gprob_n(V,1+\eta)>\eta$ in that case for fixed
+$\eta>0$. Thus $d=1$. Take $D>0$. Use the \emph{signed} representation
+$aD+uM$ of each member of $A$. There are boundedly many nonempty
+layers indexed by the vectors $u$, which can be fixed along a
+subsequence. There must be a nonzero index by the height condition.
+
+\subsection{The span of the central layer}
+
+Write $S$ for the signed long coefficients in the central layer $u=0$,
+and $|S|/n\to c$. As in Section~\ref{sec:horizontal} use both signs
+to define $f_u$, irrespective of the initial signs in $A$. Then
+$m_0=2c$ and $m_*=2(1-c)$.
+For every $\delta>0$ and every fixed integer $q\ge1$ one has
+\begin{equation}\label{eq:eachmod}
+         \int_{|x|<\delta,\ r\in q\Zh} f_0(x,r)\,dx\,dr>0.
+\end{equation}
+Indeed use the location argument following \eqref{eq:sum} with the
+additional condition that the upper left entry $R$ of the lower frame
+block belongs to $q\Zh$. This has positive probability, since at every
+prime dividing $q$ a primitive column can have first element zero
+modulo the required prime power. Only central points indexed by
+$(a,0)$ can contribute there, all with $r=aR\in q\Zh$.
+If the integral vanished their total contribution would vanish
+almost surely by the intensity formula. This contradicts \eqref{eq:sum}.
+
+It follows that $c>0$ and $\min_{a\in S}|a|=o(n)$.
+The common difference $q_{\rm c}=\gcd(S-S)$ is bounded since $|a|\le Cn$
+and $|S|\sim cn$. Pass to a subsequence with $q_{\rm c}$ constant.
+All of $S$ lies in a single class modulo $q_{\rm c}$. By \eqref{eq:eachmod}
+with $q=q_{\rm c}$ that class is zero, so $q_{\rm c}\mid a$ for every $a\in S$.
+
+We claim that
+\begin{equation}\label{eq:wide}
+                 \liminf\frac{\operatorname{diam}S}{nq_{\rm c}}\ge1.
+\end{equation}
+Otherwise on a further subsequence every $a\in S$ satisfies
+$|a|\le (1-\delta)q_{\rm c}n$ for some $\delta>0$, using the point near zero.
+Use the horizontal argument of Section~\ref{sec:horizontal} through
+\eqref{eq:sumP} in dimension one, with $A$ there the identity matrix
+and $P>\max(C,q_{\rm c})$. This part of the calculation works in dimension
+one because it uses only the noncentral average, before any averaging
+over horizontal lattice shapes. For
+$\max(1-\delta,1-c)<\alpha<1$, a nonzero central coefficient $a$
+in that sum must have $q_{\rm c}\mid aR$, hence $q_{\rm c}\mid a$. But then
+$|\alpha a|>(1-\delta)q_{\rm c}$, outside the central support. These
+assertions about densities hold for almost all horizontal parameters
+and frames by Fubini or the intensity formula. The remaining terms
+have average $2(1-c)/\alpha<2$, a contradiction.
+
+\subsection{The additive cost of a long span}
+
+Order the short indices by a real linear functional separating them,
+and number their coefficient sets $A_0,\ldots,A_{t-1}$ in that order.
+Here $t\ge2$ and the central set $S$ may have any index. Take limits
+along a subsequence and put
+\[
+ \begin{aligned}
+ x_i&=\lim |A_i|/n,& e_i&=\lim |A_i+A_i|/n-2x_i,\\
+ q_i&=\gcd(A_i-A_i),&
+ \ell_i&=\lim\operatorname{diam}A_i/(n q_i),\\
+ d_{ij}&=\lim |A_i+A_j|/n-x_i-x_j &&(i\ne j).
+ \end{aligned}
+\]
+Here $q_i$ is defined at each finite stage and for a singleton set
+we put $q_i=1$. We have $\sum x_i=1$ and $d_{ij},e_i\ge0$.
+Call a layer wide if $\ell_i\ge1$. Such a layer has bounded $q_i$.
+At least the central layer is wide by \eqref{eq:wide}.
+For the central index $i$ we thus have $q_i=q_{\rm c}$.
+
+\begin{lemma}\label{lem:wide}
+For a wide layer $i$ the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $e_i\ge\min(x_i,1-x_i)$.
+\item If $j$ is not wide then $d_{ij}\ge x_j$.
+If $j\ne i$ is wide then $d_{ij}\ge\min(x_i,x_j)$.
+\item For every $j\ne i$, $d_{ij}+e_j\ge x_j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the following inequality of Lev and Smeliansky \cite[Lemma~1]{ls}.
+For finite nonempty sets $X,Y$ of integers with
+$\gcd(X-X)=1$ and $\operatorname{diam}X\ge\operatorname{diam}Y$,
+\begin{equation}\label{eq:ls}
+  |X+Y|\ge |Y|+\min(\operatorname{diam}X,|X|+|Y|-3).
+\end{equation}
+The singleton case for $Y$ is immediate. Taking two copies of each
+layer after dividing differences by their gcd gives
+$e_i\ge\min(\ell_i-x_i,x_i)$ for every layer, proving (i).
+For two wide layers translate separately and divide out the joint
+gcd of their differences. The larger diameter is at least
+$n-o(n)\ge |A_i|+|A_j|-o(n)$. Theorem~3 of \cite{ls} then gives the
+required gain $\min(x_i,x_j)$. Indeed the dense alternative adds the
+larger diameter to the size of the other set, and the sparse
+alternative adds at least the smaller cardinality minus three to the
+sum of cardinalities.
+
+For the rest we may take $x_j>0$. If $A_i$ meets more than one class
+modulo $q_j$, add each class separately to $A_j$. The sums are
+disjoint and the total size is at least $|A_i|+2|A_j|-2$. Otherwise
+$q_j\mid q_i$. Suppose first that $\ell_j<1$. Split $A_j$ into classes
+$B$ modulo $q_i$. Their sums with $A_i$ are disjoint. After separate
+translations divide by $q_i$. The diameter of each resulting class is
+eventually smaller than that of the wide layer. Thus \eqref{eq:ls} gives
+\[
+   |A_i+B|\ge |B|+\min(\operatorname{diam}A_i/q_i,|A_i|+|B|-3)
+                          \ge |A_i|+2|B|-o(n).
+\]
+There are boundedly many classes, proving (ii).
+
+In (iii) we may suppose $e_j<x_j$, so $\ell_j\le x_j+e_j$.
+Keep only the initial part of $A_j$ within distance
+$q_j\lfloor(1-\eps)n\rfloor$ of its minimum. The preceding class
+argument applies to this part for fixed $0<\eps<1$, still using
+$q_j$ from the entire layer. At most
+$((x_j+e_j-1+\eps)_++o(1))n\le(e_j+\eps+o(1))n$ elements were
+omitted, with $z_+=\max(z,0)$. Each omitted element added to
+$\max A_i$ gives a new sum beyond the counted range. Hence
+$d_{ij}\ge x_j-e_j-\eps$, which gives (iii).
+\end{proof}
+
+\subsection{A path through the layers}
+
+On a lattice path from $(0,0)$ to $(t-1,t-1)$ increasing one index by
+one at each step, the short label sums have strictly increasing
+projections. Different labels cannot collide in the original integer
+sums by \eqref{eq:proper}. Consequently four is at least the total
+cost of the path, where cell $(i,j)$ costs $x_i+x_j+d_{ij}$ for
+$i\ne j$ and $2x_i+e_i$ on the diagonal. Every layer is nonempty at
+finite stages, including those of zero limiting mass.
+
+Suppose that $e_i\ge x_i$ at every wide layer. Start with the
+staircase path alternating $(i,i),(i,i+1),(i+1,i+1)$. The base costs
+count every interior mass four times and the endpoint masses three
+times each. Retain the diagonal gains at wide endpoints to make up
+their deficits.
+
+If some layers lie to the right of the rightmost wide layer $w$, take
+$k>w$ with largest $x_k$ among them. Replace the path from $(w,w)$ to
+$(k,k)$ by the two straight segments through $(w,k)$. Write $r=k-w$.
+Each layer $w<j<k$ now contributes twice instead of four times in the base
+cost, and $d_{wj}\ge x_j$ restores one copy. The mass at $k$ occurs
+$r$ times before $(k,k)$ on this part of the path, compared with
+one previously. The extra $d_{wk}\ge x_k$ brings the gain to at least
+$r x_k$. The number of copies at $w$ has not decreased. Thus the gain
+over the original base cost is at least
+\[
+                 r x_k-\sum_{w<j<k}x_j\ge x_k\ge x_{t-1}.
+\]
+Apply the reflected operation to the left of the leftmost wide layer.
+The interiors of the two changes are disjoint. We have reached total
+cost at least four, so equality must hold.
+
+Under this assumption $e_i=x_i$ at the central layer. Indeed a strict inequality there
+leaves positive unused diagonal gain, whether at an endpoint or in
+the interior, because its diagonal cell was retained.
+
+Since $c>0$, if $c>1/2$ we conclude that $e_i\le c$ for the central
+layer $i$. Otherwise $e_i>c$ would imply $e_j\ge x_j$ at every wide
+layer by Lemma~\ref{lem:wide}(i), and the preceding strictness gives a
+contradiction. We will treat this majority case in
+Section~\ref{sec:remove}.
+
+Suppose henceforth that $0<c\le1/2$. We can omit every layer of
+zero limiting mass before applying the path argument. This removes
+$o(n)$ points, so \eqref{eq:sum} and the upper bound of four for
+the limiting doubling ratio remain valid. At least two layers survive.
+If $e_i\ge x_i$ at every wide layer, then $t\le2$. To see this,
+suppose $t\ge3$. An interior wide layer gives unused positive
+diagonal gain. If both endpoints are wide and no interior layer is
+wide, the unmodified staircase already has a positive additional
+gain on the first off-diagonal cell. If there is only one wide
+layer, put it at the left endpoint by reversal. In the correction
+above, $x_k>x_{t-1}$ gives a strict gain. Otherwise take $k=t-1$,
+which gains at least one additional copy of $x_0>0$ since $r\ge2$.
+All three possibilities contradict the upper bound.
+
+If instead a wide layer $i$ has $e_i<x_i$, write $z=x_i>1/2$.
+For $t\ge3$ use the path along the straight segments through
+$(i,0)$ and $(i,t-1)$. Its total cost is at least
+\[
+  2+(t-1)z+i x_0+(t-1-i)x_{t-1}+e_i
+            \ge3+(t-2)z+i x_0+(t-1-i)x_{t-1}.
+\]
+For $t\ge4$ this exceeds four. For $t=3$ the two off-diagonal
+gains in this row add at least $1-z$ by Lemma~\ref{lem:wide}(ii).
+The endpoint terms are positive, so again the cost exceeds four.
+Thus we are reduced to two layers in the minority case.
+
+\subsection{Two layers at equality}\label{sec:twoheight}
+
+Continue to assume $c\le1/2$. Write $S$ for the signed central
+coefficients and $B$ for those in the remaining layer, of limiting
+mass $y=1-c\ge1/2$. Subscripts $S,B$ denote the two layers.
+Since $S$ is wide, the three sums give
+\begin{equation}\label{eq:budget}
+  4\ge 3+e_S+e_B+d_{SB}\ge3+c+y=4.
+\end{equation}
+In fact $e_B=0$. We have $d_{SB}>0$ by Lemma~\ref{lem:wide}(ii),
+so $e_B<y$. By the truncation estimate in the proof of (iii),
+\[
+   d_{SB}+e_B\ge y+e_B-(y+e_B-1)_+=\min(y+e_B,1).
+\]
+This forces $e_B=0$ as $y<1$. Thus $B$ lies in a progression of
+bounded difference $q=\gcd(B-B)$ and length $(y+o(1))n$, with
+$o(n)$ holes, by \eqref{eq:ls}. Take $q$ fixed on a subsequence.
+The mixed sum satisfies
+\[
+                          |S+B|/n\longrightarrow c+2y .
+\]
+
+Split $S$ into its occupied classes modulo $q$, fixed along a further
+subsequence. For each such class $b$, let $c_b$ be its limiting mass
+and let $L_b\subset\R$ be a Hausdorff limit of its coefficients
+divided by $qn$. These finite sets stay in a fixed compact interval.
+By spacing $|L_b|\ge c_b$, where bars for compact subsets of the
+line denote length. Indeed the scaled points with their intervals of
+length $1/n$ stay inside shrinking neighborhoods of $L_b$.
+Class zero occurs, $0\in L_0$, and $c_0>0$ by
+\eqref{eq:eachmod}. Here $c_0$ is the mass in residue zero.
+For each occupied class, its contribution to the mixed sum, divided
+by $n$, has lower limit at least
+\[
+                |L_b+[0,y]|=y+|L_b|+\sum_I\min(|I|,y),
+\]
+where $I$ runs over the bounded complementary intervals in the convex
+hull of $L_b$. For the lower bound first use finitely many limiting
+translates of $B$, after subtracting $\min B$. Each costs only
+$o(n)$ holes. Take successively denser translates in $L_b$.
+This union can miss only the outer endpoints of the thickened set
+and endpoints arising from gaps of length at least $y$, including
+possible interior contact points. There are finitely many such gaps.
+The length formula follows by subtracting the remaining gaps.
+The different residue contributions are disjoint. Thus there are
+at most two occupied classes. If there are two, each $L_b$ is an
+interval of length $c_b$. If there is one, either its diameter is
+at most $c+y=1$ or it consists of two intervals of total length $c$.
+Indeed, in the absence of a gap larger than $y$ the length formula
+gives the diameter bound. One larger gap uses the whole remaining
+budget and precludes any further gaps.
+
+We give the denominator test needed to exclude these possibilities.
+If all central coefficients are divisible by a fixed $g\mid q$,
+replace $D$ by $gD$ and use one free row with offset
+$M'=uM+b'D$, where $u\ne0$ is the other short index and $b'$ is a
+bounded representative of the class of $B$ modulo $g$.
+The new central coefficients are $S/g$ and all the other ones have
+free index $1$ before taking both signs. This satisfies
+\eqref{eq:proper} for each fixed $J$ eventually, by expansion in the
+original coordinates. We may repeat the limit argument of
+Section~\ref{sec:horizontal} with these coordinates. Because the free
+indices are now $\pm1$, the noncentral average uses \emph{no}
+restriction on the lower frame. For the new two-sided central profile
+$f$ we obtain
+\begin{equation}\label{eq:forced}
+           \sum_{h\ge1} f(h\alpha,hR)\ge 1
+     \quad\text{for a.e. }\alpha\in(y,1)
+               \text{ and Haar-a.e. }R\in\Zh .
+\end{equation}
+We justify this stronger conclusion using the fact that the
+noncentral profile is now an indicator function. In the new
+coordinates, the slice of index $1$ is an arithmetic progression of
+step $Q=q/g$ with $o(n)$ holes. Pass to a subsequence for its
+scaled endpoints and residue $b_0$ modulo $Q$. By Riemann sums on
+each fixed residue class its profile is
+\[
+    f_1(x,r)={\bf1}_I(x){\bf1}_{r\equiv b_0\bmod Q},\qquad |I|=yQ.
+\]
+The opposite slice has the reflected profile. We may use symmetric
+versions for all pairs of opposite terms in \eqref{eq:sum}.
+
+Restrict to the open horizontal chart of
+Section~\ref{sec:horizontal} with $d=s=1$ and $y<\alpha<1$.
+As there, drop the vertical condition on the remaining rows.
+After pairing opposite signs and dividing by two we have
+\[
+ \sum_{h\ge1} f(h\alpha,hR)+
+ \underbrace{\sum_{a\in\Z}{\bf1}_{I}(\alpha(a+Z))
+     {\bf1}_{aR+T\equiv b_0\bmod Q}}_{L}
+ \ \ge\ 1
+\]
+for a.e. $\alpha,R,Z,T$. Here $Z$ is uniform on $[0,1)$ and the
+free horizontal label $T$ is Haar on $\Zh$, independently of each
+other and of the lower horizontal label $R$. For almost every fixed
+$\alpha,R$ the nonnegative integer $L$ has mean
+\[
+  \E_{T,Z}L=\frac{1}{Q}\sum_{a\in\Z}\int_0^1
+     {\bf1}_I(\alpha(a+Z))\,dZ
+       =\frac{|I|}{Q\alpha}=\frac y\alpha<1 .
+\]
+Thus $L=0$ with positive probability. The first sum does not depend
+on $T,Z$, and must itself be at least one. This proves
+\eqref{eq:forced}. The law of $R$ is equivalent to Haar on
+$\Zh$. Indeed its density is
+$\zeta(2)\prod_{p\mid R}(1-1/p)$ by conditioning the column on
+primitivity. This is positive almost everywhere since
+$\E_R\sum_{p\mid R}1/p=\sum_p1/p^2<\infty$ for Haar $R$.
+
+If there is just the zero class, choose $g=q$. In case $L_0$ has
+diameter at most one, $0\in L_0$ puts the support of $f$ in $|x|\le1$.
+Only $h=1$ contributes to \eqref{eq:forced} for $\alpha>y\ge1/2$.
+Integrating uses central mass at least $1-y=c$ on $(y,1)$, in
+contradiction with the positive mass near zero. In the two-interval
+case one interval contains zero and has positive length by
+\eqref{eq:eachmod}. It cannot contribute since its length is at
+most $c\le y$. The other interval, after reflection if needed,
+has length strictly less than $c$ on the positive axis. Its dilates
+by $1/h$ cannot cover $(y,1)$ up to null sets. Indeed for $v>0$,
+\[
+                  \sum_{\substack{h\ge1\\v<h<v/y}}\frac1h\le1 .
+\]
+There are at most $\lceil v\rceil$ integers in $(v,2v)$ and each
+is at least $\lceil v\rceil$. Integration over the other interval
+now proves the assertion, again contradicting \eqref{eq:forced}.
+
+For two classes $0,b$, take $g=\gcd(b,q)$ and set $Q=q/g>1$,
+$b_*=b/g$. The signed supports in the new long coordinate lie in
+$Q L_0$ and $Q L_b$, with residues $0,b_*$ modulo $Q$, respectively.
+Their negatives also occur in the two-sided profile. Hence
+\eqref{eq:forced} requires for each residue $r$ modulo $Q$ and
+almost all $\alpha\in(y,1)$ a signed integer $h\ne0$ with
+\[
+ \begin{cases}
+  h\alpha\in Q L_0,\quad hr\equiv0\pmod Q,\quad\text{or}\\
+  h\alpha\in Q L_b,\quad hr\equiv b_*\pmod Q .
+ \end{cases}
+\]
+This follows by restricting $R$ to the specified residue class and
+using the closed supports. There are boundedly many possible $h$.
+For unit $r$ the first option is impossible since $Q\mid h$
+whereas $L_0$ contains zero and has length $c_0\le c\le y$.
+The second interval therefore has positive length $Q c_b$.
+Sending $\alpha$ to one shows that it contains representatives
+of every unit modulo $Q$. For any prime $p\mid Q$, choose $r$ with
+$\gcd(r,Q)=p$. Now the second option is impossible, while the first
+requires $Q/p\mid h$. Letting $\alpha$ tend to one yields $c_0\ge1/p$.
+For $Q$ even this contradicts $c_0+c_b=c\le1/2$. For $Q$ odd the units
+$1,(Q+1)/2$ are at circular distance $(Q-1)/2$ in residue coordinates.
+Thus $c_b\ge (Q-1)/(2Q)$, which together with $c_0\ge1/Q$ gives the
+same contradiction. This excludes the minority case.
+
+\section{Removing the noncentral layers}\label{sec:remove}
+
+\begin{lemma}\label{lem:smooth}
+Let $X\subset D[\lfloor Cn\rfloor]$ and let $Y$ be another set of
+positive integer speeds, both of size at most $n$.
+For $v\in Y$ reduce $v/D=a_v/q_v$ with $a_v,q_v>0$. Suppose each
+numerator occurs at most twice and
+$\min_{v\in Y}\max(a_v/n,q_v)\to\infty$. Then
+\[
+        \gprob_n(X\cup Y,1)\ge
+          (1-2|Y|/n)\gprob_n(X,1)-o(1).
+\]
+\end{lemma}
+\begin{proof}
+Set $u=Dt\bmod 1$ and let $S(u)$ be the expected number of hits in
+$Y$ given $u$. Since $q_v\mid D$, averaging all lifts of $u$ gives
+\[
+       S(u)=\sum_{v\in Y}\frac1{q_v}\sum_{m\in\Z}
+                      \one_{\{|a_v u-m|\le q_v/n\}} .
+\]
+The summands count disjoint lifts for each $v$ when $n>2$.
+Smooth by the uniform probability kernel on $[-\sigma/n^2,\sigma/n^2]$,
+with $\sigma>0$ fixed, to obtain $F$. We claim
+\[
+                  \|F-\lambda\|_1=o(1),\qquad \lambda=2|Y|/n .
+\]
+
+Write $F$ as a periodized sum of profiles $f_v$ centered at $m/a_v$.
+The line profile is even and nonincreasing on the positive ray, with
+integral $2/(na_v)$ and supremum at most
+$\min(1/q_v,n/(\sigma a_v))$. In a dyadic block
+$R\le\max(q_v,a_v/n)<2R$ the supremum is $O_\sigma(1/R)$.
+
+In the second moment the cost of different centers is at most
+$\lambda^2$. Indeed, with $a=a_v$, $b=a_{v'}$, $d=\gcd(a,b)$ and
+$\Delta=d/(ab)$, differences of centers run over $j\Delta$ for
+$j\in\Z$, each with $d$ solutions up to simultaneous integer
+translation. The off-center integral for this pair is bounded by
+\[
+ d\sum_{j\ne0}(f_v*f_{v'})(j\Delta)
+       \le (d/\Delta)\int_{\R} f_v*f_{v'}=4/n^2.
+\]
+Here convolution preserves the same symmetry and monotonicity by
+decomposition into centered intervals. Positivity preserves the
+upper bound after any periodic deletion of profiles.
+
+In each block discard centers with $\gcd(m,a_v)>\sqrt R$.
+The lost fraction of centers at $a$ is at most
+$L_R(a)=\sum_{d\mid a,\ d>\sqrt R}1/d$. For fixed integer $k\ge1$,
+\[
+    \sum_{a\le A} L_R(a)^k\ll_k A R^{-k/4}.
+\]
+Indeed $L_R(a)\le R^{-1/4}\sum_{d\mid a}d^{-1/2}$ and the mean of
+the $k$th power of the divisor sum is bounded by
+$\sum_{d_1,\ldots,d_k}(d_1\cdots d_k)^{-1/2}/\lcm(d_1,\ldots,d_k)$.
+Its Euler product converges, since the terms at $p$ with maximum
+exponent $j\ge1$ total at most $(j+1)^k p^{-3j/2}$.
+As $a_v<2Rn$ and numerators have bounded multiplicity, H\"older's
+inequality with $k=8$ gives lost integral $O(R^{-1/8})$ in the block.
+Summing the geometric series over growing dyadic scales gives $o(1)$.
+
+At a retained center with reduced denominator $l$, all contributing
+numerators in the block are $d l$ with $d\le\sqrt R$. Hence the
+combined supremum there is $O_\sigma(R^{-1/2})$ in that block and
+$o(1)$ over all blocks, uniformly in the center. For the remaining
+sum $F'$ it follows that the equal-center contribution is at most
+$o(1)\int F'$. Together these estimates give
+$\int F'=\lambda-o(1)$ and $\int (F')^2\le\lambda^2+o(1)$.
+This proves the claim by Cauchy--Schwarz and the triangle inequality.
+
+Write $E(u)$ for the indicator of avoiding $X$. Its $L^1$ change
+under translation by $w$ is at most $2Cn^2|w|$. Smooth this indicator
+first against the probability of the \emph{union} of hits in $Y$.
+Only then bound that union by the expected count. Thus
+\[
+    \Pr(E=1,\ Y\text{ has a hit})\le 2C\sigma+\int EF
+                   \le 2C\sigma+\lambda\int E+o(1).
+\]
+First pass to the limit and then let $\sigma$ decrease to zero.
+\end{proof}
+
+We can now finish the case $c>1/2$. Take $X$ to be the central
+speeds and $Y$ all other speeds. The numerator multiplicity in the
+lemma need only be bounded by a fixed constant, as the proof shows.
+In each of our finitely many noncentral layers the denominator is
+constant because the signed offset is fixed. Each absolute numerator
+occurs there at most twice. The required escape of the relative
+height follows from \eqref{eq:proper} by clearing any bounded
+denominator with numerator $O(n)$. Apply Lemma~\ref{lem:smooth} using
+the original $D$. As $|Y|/n\to1-c<1/2$, the probability
+$\gprob_n(X,1)$ tends to zero.
+
+We have $|S+S|\le(3+o(1))|S|$ since $e_S\le c$.
+By the stability theorem of \cite[Theorem~1.2]{companion}, after
+dividing $X$ by $D$ and using the signs from $S$, the positive
+central speeds differ from a dilate of $[|X|]$ in $o(n)$ places.
+Indeed at radius $1/(|X|+1)$ the good probability still tends to
+zero by monotonicity and, when needed, a union bound of $2/(n+1)$.
+If $c<1$, however, the set $[|X|]$ has a positive lower limit of good
+probability at radius $1/n$. Choose $c<a<b<1$. At every reduced
+fraction with denominator in $(an,bn)$ all distances for this
+initial segment are at least $1/(bn)$. There are $\gg_{a,b} n^2$
+such fractions by elementary coprime counting, and they have spacing
+at least $1/n^2$. Disjoint intervals of a fixed small multiple of
+$1/n^2$ around them retain distances greater than $1/n$. This
+positive bound persists under dilation and $o(n)$ changes by the
+union bound. Hence $c=1$, proving \eqref{eq:one}.
+
+To finish Theorem~\ref{th:four}, suppose there were counterexamples
+as $\eps,\eta\downarrow0$, $H,n_0\to\infty$. The stated representation
+is sufficient for equality by \cite[Section~8]{companion}.
+Thus the maximum for $V$ is at most $1/(n+1)$.
+Write $m=|W|=n-o(n)$. The probability $\gprob_m(W,1)$ is at most
+$2(n-m)/(n+1)$, by testing the omitted speeds at radius $1/(n+1)$.
+Applying \eqref{eq:one} to these sets of size $m$ and restoring the
+omissions, the full sets $V$ satisfy \eqref{eq:one}. The sequence
+arguments in \cite[Sections~7--8]{companion} now give the required
+lower bound and the stated necessary condition at equality, a
+contradiction. \hfill$\square$
+
+\paragraph{Scope and verification.}
+This draft uses the stated external theorems on unipotent flows and
+additive structure. All convergence statements allow taking subsequences.
+There is no uniform conclusion for a growing number of generators.
+The central one-dimensional obstruction remains, including sets of
+positive density in a single long interval. The arguments do not rely
+on numerical fitting or enumeration. No claim of formal verification,
+publication or priority is made.
+
+
+\begingroup\small
+
+\paragraph{Contribution and prior work.}
+We rely on the results of Mozes and Shah \cite{ms} on invariant measures and of Green and Ruzsa \cite{gr} and Tao and Vu \cite{tv} on additive structure. Our proposed contribution is the marked first-moment argument and its use for subsets of proper progressions with two growing sides. The one-dimensional input is study S1 \cite{companion}.
+
+\paragraph{Research process.}
+The author initiated the project. OpenAI Codex was used extensively for the mathematics,
+programming, drafting and internal checks. This report makes no claim of formal verification
+or publication priority.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{mahler} M. Einsiedler and T. Ward,
+\href{https://metaphor.ethz.ch/x/2017/hs/401-3375-67L/sc/Volume3.pdf\#page=42}{\emph{Homogeneous Dynamics and Applications}},
+monograph draft, 15 December 2016, Sections~1.3.3--1.3.4, Theorems~1.17--1.18.
+\bibitem{gr} B. Green and I. Z. Ruzsa,
+\href{https://arxiv.org/pdf/math/0505198v2\#page=2}{\emph{Freiman's theorem in an arbitrary abelian group}},
+arXiv:math/0505198v2, Theorem~1.1.
+\bibitem{ms} S. Mozes and N. Shah,
+\emph{On the space of ergodic invariant measures of unipotent flows}.
+\href{https://doi.org/10.1017/S0143385700008282}{Published article}.
+We use \href{https://people.math.osu.edu/shah.595/limitmeasures.pdf\#page=4}{the authors' text, p.~4, Corollary~1.5},
+including the definitions of regular and generic points there.
+\bibitem{tv} T. Tao and V. Vu,
+\href{https://arxiv.org/pdf/math/0701005v2\#page=5}{\emph{John-type theorems for generalized arithmetic progressions and iterated sumsets}},
+arXiv:math/0701005v2.
+\bibitem{ls} V. F. Lev and P. Y. Smeliansky,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa70/aa7016.pdf\#page=1}{\emph{On addition of two distinct sets of integers}},
+Acta Arith. \textbf{70} (1995), pp.~85--91, Lemma~1 and Theorem~3.
+\bibitem{companion} J.~Ren,
+\emph{Lonely runners and small sumsets}, study S1 in this collection,
+December 2026, Theorem~1.2 and Sections~7--8.
+\end{thebibliography}
+\endgroup
+\end{document}

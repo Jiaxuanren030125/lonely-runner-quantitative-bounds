@@ -1,0 +1,581 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=29mm,bottom=30mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec,graphicx}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\heading}[2]{%
+  \thispagestyle{start}
+  \noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill \paperid}\par
+  \vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{14pt}
+  \noindent{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{8pt}
+  \noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+  \vspace{12pt}
+  \noindent\begin{minipage}{\linewidth}\small\noindent{\color{accent}\sffamily\bfseries Abstract.}\enspace #2\end{minipage}\par
+  \vspace{10pt}{\color{quiet}\hrule height 0.35pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\running}{Missing residues and the distribution of speeds}
+\newcommand{\paperid}{PRIME SPLITS\enspace / \enspace P3}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ee}{\mathrm e}
+\hypersetup{pdftitle={Missing residues and the distribution of runner speeds},
+ pdfauthor={Jiaxuan Ren}}
+\begin{document}
+\heading{Missing residues and the distribution of runner speeds}{%
+Let $p$ be prime. Suppose that between one and $(1/2-\eps)p$ of the
+$p-1$ relative speeds are multiples of $p$. Let $v$ be the least such speed. If there is no lonely time, then for every large $X\le p$ at least
+$X\exp\{-O_\eps(((\log X)^2\log\log X)^{1/3})\}$ of the other speeds exceed $v/X$.
+The argument only tests a specified family of times. A construction with
+$2X-1$ such speeds shows that the exponent of $X$ is sharp for this local test.}
+%
+\vspace{6pt}\par\noindent{\footnotesize\sffamily\color{quiet}The author extends special thanks to ChatGPT 6.3.\hfill AI-assisted research. No external peer review.}\par
+
+\section{A necessary condition for failure}
+Let $V$ consist of $p-1$ distinct positive integers. The runners start together.
+Write $\dist{y}$ for distance to the nearest integer and let
+\[
+ M(V)=\max_{t\in\R/\Z}\min_{w\in V}\dist{wt}.
+\]
+The lonely runner target for this table is $M(V)\ge 1/p$. We fix $\eps>0$ and study the split
+\[
+ V=U\sqcup pW,\qquad p\nmid u\ (u\in U),\qquad
+ 1\le r=|W|\le (1/2-\eps)p,\qquad v=p\min W .
+\]
+No common divisor normalization is required. Put
+$K(X)=\#\{u\in U:u>v/X\}$.
+
+\begin{theorem}\label{main}
+There are $C,X_0>0$ depending only on $\eps$ with the following property.
+Suppose $X_0\le X\le p$. If all the times
+\[
+ t=\frac{-b+x/v}{p},\quad b\in(\mathbb Z/p\mathbb Z)^\times,\quad 1\le x\le X
+\]
+give $\min_{w\in V}\dist{wt}<1/p$, then, with $L=\log X$,
+\[
+ \boxed{\displaystyle K(X)\ \ge\ X\exp\{-C(L^2\log L)^{1/3}\}.}
+\]
+\end{theorem}
+In particular, $M(V)<1/p$ requires $K(p-1)\ge p^{1-o(1)}$. The conclusion
+holds for one multiple of $p$ regardless of the position of that speed in
+the table. It does not imply a fixed positive proportion. Neither the
+theorem nor its proof assumes the conjecture for fewer runners.
+
+\clearpage
+\section{Lifts and missing residues}
+We argue by contradiction along a sequence $X\to\infty$. Throughout the
+proof $G=\Fp^\times$. For $u\in U$ set $c_u=u^{-1}\bmod p$ and $s_u=v/u$.
+The speed $u$ blocks a nonzero label $b$ precisely when
+\begin{equation}\label{lift}
+ b=jc_u\pmod p,\qquad |x/s_u-j|<1
+\end{equation}
+for some integer $j\ge1$. At most two labels are blocked per speed at any
+time. For each speed in $pW$, the status is the same across all lifts.
+
+Let $\mathcal D$ be the set of $x\ge0$ passing every speed in $pW$.
+For $Y>0$,
+\begin{equation}\label{bg}
+ |\mathcal D\cap[0,Y]|\ge Y(1-2r/p)-1 .
+\end{equation}
+Indeed for $q\in pW$ the intervals of failure have centres $jp s$ and
+half-length $s=v/q\le1$. All zero-centred intervals together cost at most
+one. For positive centres, subtract $2Y/p$ from the cumulative length.
+The difference decreases between successive intervals and is negative
+at each right endpoint $(jp+1)s$. This proves \eqref{bg}.
+Since $\mathcal D$ misses $[0,1)$, it meets $[1,X]$ for large $X$.
+
+Write $F=\{u:s_u<X\}$, $k=|F|$ and $\Gamma=\{c_u:u\in F\}$.
+Rows outside $F$ can only use $j=1$ on $[1,X]$. Counting labels at a
+point of $\mathcal D$ gives $p-1\le |U|-k+2k$, hence $k\ge r$.
+Choose as representative of each occurring $c$ the slowest speed giving $c$.
+Let $e_c$ count the remaining speeds giving $c$, called extra speeds. Set
+\[
+ H=G\setminus\{c_u:u\in U\},\qquad
+ h=|H|=r+\sum_c e_c,\qquad 1\le h\le 2k .
+\]
+Only speeds in $F$ can block $H$, giving the last inequality.
+
+\subsection{Why paths appear}
+When a representative blocks $b$ with index $j$, follow the edge from $b$
+to $c_u=b/j$. Once $x\ge 2s_u$, the new label cannot use $j=1$ since
+every speed in that class has $s\le s_u$. The assumed cover must therefore
+supply new edges. At a fixed label, any index $j$ specifies at most one
+representative. This is why paths can be counted by integer products.
+The main difficulty is that extra speeds might supply the cover instead.
+We control their available times in Section~\ref{windows}.
+
+\clearpage
+\section{Logarithmic time and the error budget}
+Failure of the theorem would allow a sequence on which $k\le X\ee^{-D}$,
+where $D=o(L)$ and $D^3/(L^2\log L)\to\infty$. Indeed, truncate
+$\log(X/k)$ at $L^{9/10}$. We use the parameters
+\begin{equation}\label{vars}
+ R=D/100,\qquad B=\sqrt{D\log L},\qquad a=\tfrac12\log h .
+\end{equation}
+In particular,
+\[
+ \frac{DB}{L\log L}\to\infty,\quad\frac{DR}{L(\log L)^2}\to\infty,\quad \frac{BL}{R^2}\to0,\quad
+ B=o(R),\qquad 2a\le L-D+\log 2 .
+\]
+Write $\tau=\log x\in[0,L]$. Time always means length in this variable.
+The background loss from $pW$ is at most $(2r/p)(1+L)$ by
+\eqref{bg} and integration by parts. For $j\ge2$ a hit in \eqref{lift} lasts at most
+\begin{equation}\label{lengths}
+ \lambda_j=\log\frac{j+1}{j-1}\le\frac4j,\qquad
+ \sum_{j=2}^m\lambda_j=\log\frac{m(m+1)}2 .
+\end{equation}
+
+For fixed $u,b$ the indices $j\ge p$ form part of an arithmetic progression
+with step $p$. Among those meeting $[1,X]$ in the original variable, the
+last index is at most $X$ times the first plus $X+1$. The first term
+and an integral bound the total time by $4(1+\log(2X))/p$.
+Only $k$ speeds can contribute. Also discard $X^2<j<p$, costing at most
+$4k/X^2$ per label. All these losses together are $o(L^{-40})$ per label.
+
+\subsection{Restricting integer products}
+Call $2\le j<p$ with $j\le X^2$ ordinary. Keep an ordinary index if
+$\Omega(j)$, its number of prime factors with multiplicity, is at most
+$J_*=\lceil200\log L\rceil$. In fact
+\[
+ \sum_{j\le X^2}\frac{(3/2)^{\Omega(j)}}{j}
+ \le\prod_{\ell\le X^2,\ \ell\ \mathrm{prime}}
+ (1-3/(2\ell))^{-1}\ll(1+2L)^{3\ee/2}.
+\]
+For the last bound, $\sum_{\ell\le X^2}1/\ell\le\ee\log(1+2L)$ over primes
+follows from the Euler product at $1+1/(2L)$ and the integral test.
+The higher terms in the logarithm contribute $O(1)$.
+Thus $\sum 4/j=O(L^{-60})$ over discarded ordinary indices.
+This bounds the loss per label for representatives. For extra speeds
+sum over all labels first, giving total loss $O(hL^{-60})$.
+
+\clearpage
+\section{Averages on the multiplicative group}
+Use counting norms. For $Y\ge1$ write
+\[
+ P_Y f(b)=Y^{-1}\sum_{1\le j\le Y,\ p\nmid j} f(jb).
+\]
+The adjoint uses $b/j$. These maps are diagonal in the same orthonormal
+basis of multiplicative characters. For any product of such averages,
+including restrictions on the allowed indices, the output norm in
+$\ell^2$ is unchanged if any subset of the maps is replaced by its adjoint.
+
+\begin{lemma}\label{fourth}
+For $S\subseteq G$, $s=|S|$,
+\[
+ \|P_Y\one_S\|_2\ll (1+\log(2Y))^{1/4}
+       \left(\frac{s}{\sqrt p}+\frac{s^{3/4}}{\sqrt Y}\right).
+\]
+\end{lemma}
+\begin{proof}
+For $Y\ge p/2$ count the number of integers per residue directly.
+For $Y\le\sqrt p$, the fourth moment of the eigenvalues, averaged over
+characters, is at most $2(1+\log Y)/Y^2$. Indeed the congruence
+$ab\equiv cd$ for positive integers at most $Y$ is an equality. Write
+$a/c=d/b$ in lowest terms. If the larger entry is $w$, there are at most
+$2w$ choices for the fraction and $(Y/w)^2$ choices for the two scales.
+The fourth moment of the unnormalized character sums on $S$ is at most
+$s^3$, by the second moment $s$ and the bound $s$ on each sum.
+Parseval and Cauchy--Schwarz now give the claim.
+
+For $\sqrt p<Y<p/2$ take $M=\lfloor p/(2Y)\rfloor$ and use the weight
+\[
+ W(z)=\frac1{pM}\left|\sum_{a=0}^{M-1}\exp(2\pi i a z/p)\right|^2.
+\]
+It has mass one on $\Fp$, and $W(z)\ge1/(\pi^2Y)$ for $1\le z\le Y$
+by the sine quotient and $M\ge p/(4Y)$. Thus $P_Y\one_S$ is pointwise
+bounded by $\pi^2$ times the corresponding weighted sum on $G$.
+For a nonprincipal character $\chi$ the modulus of its eigenvalue is
+\[
+ p^{-1/2}\left|\sum_{0<|j|<M}(1-|j|/M)\overline{\chi(j)}\right|.
+\]
+This follows by expanding the square. The Gauss sum has modulus
+$\sqrt p$ by expanding its squared modulus and summing first at fixed
+ratio of the two indices. The fourth moment over nonprincipal characters,
+with divisor $p-1$, is $\ll M^2(1+\log M)/p^2$ by the same count with
+signs, since $2M^2<p$. The principal part costs at most $s^2/(p-1)$ in
+squared norm. Apply Cauchy--Schwarz as before, using $M\le Y$.
+\end{proof}
+
+\clearpage
+\section{Counting weighted paths}
+Each step uses a kept index $j$ with weight $1/(jL)$ and replaces the
+current label by its quotient or product with $j$. Fix the directions at
+each step. Count a given initial label and ordered index string at most
+once. Paths have at most $3\log L$ steps. We use two estimates.
+
+\subsection{Mass at the endpoints}
+Start with weight one on each element of $S$. For a fixed sequence of
+dyadic bins $N\le j<2N$, write $Y$ for the product of their upper ends.
+If $\mu$ is the resulting endpoint mass then
+\begin{equation}\label{pathest}
+ \|\mu\|_2\le \exp(o(R))
+       \left(\frac{|S|}{\sqrt p}+\frac{|S|^{3/4}}{\sqrt Y}\right).
+\end{equation}
+Indeed, remove all restrictions involving previous steps and dominate
+the weight in each bin by $2/(2NL)$ on kept indices up to $2N$.
+In the norm, reverse directions so the averages all act by forward
+multiplication. An integer product of $l$ factors has at most $l^{lJ_*}$
+allowed representations, by assigning each prime factor to a position.
+This costs $\exp(O((\log L)^2\log\log L))=\exp(o(R))$. The resulting
+function is bounded pointwise by this loss times $P_Y\one_S$.
+Apply Lemma~\ref{fourth}, using $\log Y=O(L\log L)$. Even the number
+of bin sequences is just $\exp(O((\log L)^2))$.
+
+\subsection{Exceptional endpoints}
+An endpoint is exceptional if it is hit by extra speeds with ordinary
+indices for more than $\sigma/2$ time, where $\sigma=R/(100\log L)$.
+Here we count \emph{all} ordinary indices, including those dropped
+by the $\Omega$ cutoff. There are at most $4hL/\sigma\le hL^3$ such
+labels, because each extra speed hits at most two labels at a time.
+
+For paths from $H$ we need to avoid any such small endpoint set. For
+the first edge choose a prime factor greater than $Y_0=\ee^{H_0}$,
+where $H_0=B/(32C_0)$ and $C_0\ge1$ satisfies
+\begin{equation}\label{smooth}
+         \sum_{P^+(j)\le Y} j^{-1}
+       =\prod_{\ell\le Y,\ \ell\ \mathrm{prime}}(1-1/\ell)^{-1}
+       \le C_0\log Y\qquad(Y\ge2).
+\end{equation}
+Here $P^+(j)$ is the largest prime divisor, with $P^+(1)=1$.
+For completeness, the product of the primes in $(n,2n]$ divides
+$\binom{2n}{n}\le4^n$. Summing on dyadic intervals gives
+$\sum_{\ell\le Y}(\log\ell)/(\ell-1)=O(\log Y)$ over primes.
+This bounds the absolute derivative of the logarithm of the finite Euler
+product on $[1,1+1/\log Y]$. At the right endpoint the product is at
+most $1+\log Y$, proving \eqref{smooth}. The discarded first indices
+cost at most $4C_0H_0=B/8$ time per root by \eqref{lengths}.
+
+\clearpage
+\subsection{The first and subsequent deletions}
+At the first step, write $j=d\ell$ with $\ell>Y_0$ prime. Partition
+the primes into bins $P\le\ell<2P$ starting at $P=Y_0$, allowing an
+integer to be counted more than once. For fixed $d\le X^2/P$ with
+$p\nmid d$, the weights are majorized by the following average or its
+adjoint, composed with a unitary shift and multiplied by $1/(dL)$, where the average is
+\[
+ Q_P f(b)=\frac1P\sum_{\substack{P\le\ell<2P\\
+                      \ell\ \mathrm{prime},\ \ell\ne p}} f(\ell b).
+\]
+The factors $1/(dL)$ sum to at most 3 in each bin. Set
+$m=\lceil4L/H_0\rceil$. A product of $m$ primes has at most $m!$
+ordered representations. Each nonzero residue corresponds to at most
+$1+(2P)^m/p$ possible integer products. Normality, the power mean
+inequality on squared eigenvalue moduli, and the bounds on the first
+and supremum norms give
+\[
+ \begin{aligned}
+ \frac{\|Q_P\one_H\|_2^2}{h}
+ &\le\left(\frac{\|Q_P^m\one_H\|_2^2}{h}\right)^{1/m}\\
+ &\le 2m\left(h^{1/m}/P+2(h/p)^{1/m}\right)
+ \le 2m\left(\ee^{-3H_0/4}+4\ee^{-D/m}\right).
+ \end{aligned}
+\]
+Indeed $\|Q_P^m\one_H\|_1\le2^m h$. Both $H_0$ and $D/m$ divided by
+$\log L$ tend to infinity. Summing $O(L)$ bins and using Cauchy--Schwarz
+on any $hL^3$ endpoints, the first deletion costs at most $hL^{-100}$.
+
+Suppose now a path has at least two edges, and the second index
+is at least $\ee^{R/3}$. Dominate all steps except the second by
+unrestricted averages with weights $1/(jL)$, each of norm at most 3.
+They commute, so apply the second step to $\one_H$ first.
+In its bin with upper end $Y_2$, let $P'$ be the sum over kept
+indices up to $Y_2$ divided by $Y_2$. With $m'=\lceil8L/R\rceil$,
+the representation bound $(m')^{m'J_*}$ gives
+\[
+ \frac{\|P'\one_H\|_2^2}{h}\le(m')^{J_*}
+ \left(\frac{h^{1/m'}}{Y_2}+(h/p)^{1/m'}\right)
+ \le \ee^{O((\log L)^2)}\big(\ee^{-R/6}+2\ee^{-D/m'}\big).
+\]
+As $D/m'\ge DR/(9L)$, the total weight landing in any $hL^3$
+endpoints after two or more steps is bounded by
+\begin{equation}\label{diffuse}
+              h\exp(-\omega((\log L)^2)).
+\end{equation}
+Here the ratio of the positive exponent to $(\log L)^2$ tends to infinity.
+The bin count and all $3^{3\log L}$ factors are included.
+\clearpage
+\section{When representatives can first supply the cover}
+For $b\in H$, let $R_b(t)$ denote the length of the union of times in
+$[0,t]$ when a representative hits $b$ with a kept index.
+
+\begin{lemma}\label{delay}
+For $0\le t\le L-R$ the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item If $t\le a+D-4R$, at most $hL^{-20}$ roots $b\in H$ have $R_b(t)\ge B$.
+\item Let $y>0$ and $t\le a+D+y-4R$. At most $hL^{-20}$ roots have both
+$R_b(t)\ge B$ and at least $R/2$ time anywhere in $[0,L]$ covered by
+extra speeds with kept indices $j\ge e_{c_u}\ee^y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose more roots qualify. From each take the representative edges
+occurring by $t$, requiring $P^+(j)>Y_0$ as in \eqref{smooth}.
+This costs at most $B/8$. The remaining first edges have total weight
+at least $B/(8L)$ per root. The representative at their endpoint satisfies
+$s_u\le\ee^t$.
+
+The number of extensions may grow with the table. Set
+\[
+ z_0=L-t,\quad l=\lceil\log_2(4z_0/R)\rceil,\quad
+ \sigma=R/(100\log L),\qquad z_i=z_{i-1}/2-\sigma .
+\]
+Here $l\le2\log L$. Since $R/8<z_0 2^{-l}\le R/4$ and
+$z_i=z_0 2^{-i}-2\sigma(1-2^{-i})$, we have $z_l>0$ and
+$\sum_{i=1}^l z_i>z_0-R$.
+Before each extension discard paths whose endpoint has more than
+$\sigma/2$ time of ordinary hits from extra speeds throughout $[0,L]$.
+There are at most $4hL/\sigma\le hL^3$ such labels since each extra
+speed hits at most two at a time. The first such deletion costs at most $hL^{-100}$ from a starting mass
+of at least $hL^{-22}$. Later deletions obey \eqref{diffuse} because the
+second index is at least $\exp(z_1)\ge\exp(R/3)$.
+
+For extension $i$, the current label has no $j=1$ hit in
+$[L-z_{i-1}+\log 4,L]$. For $i=1$ this follows from the first edge.
+In later steps it follows from the previous index bound, as shown below.
+After subtracting the background, discarded indices, extra hits and
+the time $2z_i+O(1)$ from indices smaller than $\ee^{z_i}$, there is still
+at least $\sigma$ time of kept representative hits. Take the corresponding
+edges with $j\ge\ee^{z_i}$. Their total weight per surviving path is at
+least $\sigma/(4L)$, and each leads to the slowest representative
+of its class with
+\[
+                     s_u<X/(j-1)\le 2\ee^{L-z_i}.
+\]
+This establishes the required absence of $j=1$ hits at the next step.
+\clearpage
+Every extension factor is at least $L^{-2}$. If $W_i$ is the current weight
+and $E_i$ the mass lost at deletion, then
+$W_{i+1}\ge L^{-2}(W_i-E_i)$. After the first deletion we still have at least
+$hL^{-22}/2$. The remaining errors in \eqref{diffuse} are negligible even
+compared with $hL^{-22-2l}$. Thus the total weight after all extensions
+is at least $h\exp(-O((\log L)^2))$.
+Each path ends in $\Gamma$ and the product of its indices is at least
+$\exp(L-t-R)$.
+
+In case (i), apply \eqref{pathest} with $S=H$, then Cauchy--Schwarz
+on $\Gamma$. Summing over all bins, the total weight divided by $h$ is at most
+\[
+ \ee^{o(R)}\left(\sqrt{k/p}+\sqrt{k/\exp(L-t-R+a)}\right)
+       \le \ee^{-R+o(R)} ,
+\]
+a contradiction.
+
+In case (ii), precede each path by one step from $c$ to $b=jc$ with
+weight $e_c/(jL)$. Use a pair $(c,j)$ only once for this root, requiring
+at least one of its extra speeds to give a hit as in (ii).
+By \eqref{lengths} the sum of these incoming weights is at least $R/(8L)$
+for every qualifying root. The incoming and outgoing hits at the root
+need not occur at the same time.
+
+Group the incoming steps by $q\le e_c<2q$ for dyadic $q$.
+There are at most $h/q$ initial labels in such a group. The upper end
+of the added index bin is at least $q\ee^y$. The map for this step
+has reversed direction, which is harmless in \eqref{pathest}.
+Cauchy--Schwarz bounds the total weight per root, averaged over $H$, by
+the sum of contributions
+\[
+ \begin{aligned}
+ &\ee^{o(R)}\frac{q\sqrt k}{h}
+   \left(\frac{h/q}{\sqrt p}+
+   \frac{(h/q)^{3/4}}{\sqrt{q\exp(L-t-R+y)}}\right)\\
+ &\hspace{8mm}\le \ee^{o(R)}
+   \left(\sqrt{k/p}+q^{-1/4}\sqrt{k/\exp(L-t-R+a+y)}\right).
+ \end{aligned}
+\]
+Even after summing the bins this is at most $\ee^{-R+o(R)}$.
+The incoming factor preserves the lower bound up to $L^{-2}$.
+This proves (ii).
+\end{proof}
+
+The gain in (ii) will allow us to use the same argument at successively
+later times. Each incoming step contributes a large index. The
+multiplicity $e_c$ of choices of the speed is offset by the small number
+of possible starting labels and the factor $q$ in the lower bound on
+that index.
+
+\clearpage
+\section{Two time windows for extra speeds}\label{windows}
+Put $w_u=\log(s_u e_{c_u})$ for every extra speed.
+Except on a set of label--time pairs in $H\times[0,L]$ of total
+measure $O(hL^{-40})$, all extra hits that we need have kept indices
+and satisfy
+\begin{equation}\label{window}
+                      w_u-R\le\tau\le w_u+a+R .
+\end{equation}
+The measure is counting measure on labels times length in $\tau$.
+Indeed $|\tau-w_u-\log(j/e_{c_u})|\le\log2$ by \eqref{lift}.
+For $j<e_c\ee^{-R/2}$, merge all extra speeds with that $c$. Over
+all $c$ this uses at most $h\ee^{-R/2}$ labels. For
+$j>e_c\ee^{a+R/2}$ take bins $q\le e_c<2q$, $N\le j<2N$.
+Use \eqref{pathest} from the at most $h/q$ starting labels to $H$.
+Since $2N\ge q\ee^{a+R/2}$, time divided by $h$ costs at most
+\[
+ \ee^{o(R)}\frac{q\sqrt h}{h}
+ \left(\frac{h/q}{\sqrt p}+\frac{(h/q)^{3/4}}{\sqrt{2N}}\right)
+ \le\ee^{o(R)}\left(\sqrt{h/p}+\ee^{-R/4}\right).
+\]
+The conversion from weights back to lengths costs at most $4L$,
+absorbed in $\ee^{o(R)}$. The same holds for summation over bins.
+Including all earlier errors, the required cover on $H$ is therefore
+provided by kept representatives and the extra hits in \eqref{window},
+outside an exceptional set of measure $O(hL^{-40})$.
+
+\begin{center}
+\includegraphics[width=.95\linewidth]{two-windows.pdf}
+\end{center}
+By Lemma~\ref{delay}(i), all but $hL^{-20}$ roots receive less than $B$
+representative time by $a+11R$. Consider the two intervals $[0,R]$
+and $[a+5R,a+6R]$. In the first, any usable extra speed must have
+$w_u\le2R$. In the second, it must have $4R\le w_u\le a+7R$.
+Each group must supply at least $hR-O(hB)$ label--time measure.
+Each speed supplies at most $2R$. As the two groups are disjoint and
+there are at most $h$ extra speeds, at most $O(hB/R)$ extra speeds
+lie outside the groups.
+
+\clearpage
+\section{Propagation to the last interval}
+Let $\mathcal B_t=\{b\in H:R_b(t)\ge B\}$. Starting at $t=a+11R$,
+increase $t$ by $R$ at each step until $L-R$, allowing a shorter last
+step. The speeds outside the two groups provide $O(hB)$ label--time
+measure in $[t-R,t]$. Hence, apart from $O(hB/R)$ labels, their
+contribution together with the exceptional times is less than $R/4$.
+
+For any remaining label outside $\mathcal B_t$, since $B=o(R)$,
+at least $R/2$ time must come from extra speeds with $w_u\le a+7R$.
+All the corresponding hits satisfy
+\[
+                \log(j/e_{c_u})\ge t-a-9R=:y>0 .
+\]
+With $t'\le t+R$ the next time, we have $t'\le a+D+y-4R$.
+Lemma~\ref{delay}(ii) now implies
+\[
+          |\mathcal B_{t'}|\le|\mathcal B_t|+O(hB/R)+hL^{-20}.
+\]
+There are at most $2L/R$ steps and $BL/R^2\to0$. Consequently
+$|\mathcal B_{L-R}|=o(h)$.
+On $[L-2R,L-R]$, neither group can contribute through \eqref{window},
+since its latest possible time is $2a+8R<L-2R$.
+Representatives supply at most $hB+o(hR)$. The remaining extra speeds
+and the exceptions supply only $O(hB)+o(hR)$. This contradicts the
+required $hR$ and proves Theorem~\ref{main}.
+
+\subsection{Reading the quantifiers}
+For any $T\to\infty$ take $X=\min(T,p)$ and use $K(T)\ge K(X)$.
+Along every sequence of strictly failing tables in the stated range,
+\[
+             \liminf\frac{\log K(T)}{\log\min(T,p)}\ge1 .
+\]
+For example, fix $\eta>0$. For sufficiently large primes, if fewer than
+$p^{1-\eta}$ nonmultiples exceed $v/(p-1)$, there is a time at which
+all distances are at least $1/p$. The conclusion allows equality.
+For rational $X$ a witness, when guaranteed by the local test, can
+be sought at finitely many rational endpoints. For each nonzero label, cut at
+the boundaries of \eqref{lift} and at the background boundaries.
+An unblocked open interval has unblocked endpoints by closedness.
+Isolated endpoints must also be tested.
+
+\clearpage
+\section{A family showing the local exponent is sharp}
+For each prime $p\ge5$ put
+\[
+  v=p^3(p-1)!,\qquad
+  u_m=m+2v/m,\quad 2\le m\le p-1,\qquad V=\{v\}\cup\{u_m\}.
+\]
+Here $u_m\equiv m\bmod p$, the $u_m$ decrease strictly, $u_2=v+2$,
+and $u_3$ is odd, so the table is primitive.
+Write $s_m=v/u_m=m/(2+m^2/v)$. For integers $1\le X\le(p-2)/2$,
+\[
+                          K(X)=2X-1 .
+\]
+Indeed, $m\le2X$ gives $s_m<X$, while $m\ge2X+1$ gives
+$m-2X\ge1>Xm^2/v$ and $s_m>X$.
+
+All lifts are blocked for $0\le x<s_{p-1}$. For $x<1$ use $v$.
+For $1\le x<s_{p-1}$, speed $u_{p-1}$ blocks label zero. Write each
+nonzero label as $b=a^{-1}$ with $1\le a\le p-1$. The speeds having
+$m=aj$, $2\le aj\le p-1$, block this label on the intervals
+\[
+                  \big((j-1)s_{aj},(j+1)s_{aj}\big).
+\]
+Consecutive intervals overlap strictly because $s_m/m$ decreases.
+The first interval starts at zero for $a\ge2$ and at $s_2<1$ for $a=1$.
+For the last $j=\lfloor(p-1)/a\rfloor$, one has $(j+1)aj\ge p$,
+so its right endpoint exceeds $s_{p-1}$. This proves the local cover.
+Also $s_{p-1}>(p-2)/2$, as $v>p^3$.
+
+At the endpoint $x=s_{p-1}$ the zero label gives the lonely time
+\[
+                             t=\frac1{p u_{p-1}}.
+\]
+In fact $1\le w/u_{p-1}\le u_2/u_{p-1}<p-1$ for all $w\in V$.
+For each fixed $0<\alpha<1$, choosing $X=\lfloor p^\alpha\rfloor$
+therefore rules out a larger power of $X$ based solely on coverage of
+the indicated lifts. These tables satisfy the lonely runner inequality.
+
+\subsection{Scope of the result}
+The proof uses no hypothesis on the height of the speeds and no
+large numerical certificate. It leaves open the general conjecture,
+including dense configurations of fast speeds. The quantitative loss
+does not yield a numerical starting prime. This is a project research
+draft. No priority or external peer review is claimed.
+
+\paragraph{Contribution and prior work.}
+The decomposition into multiples and nonmultiples is familiar from \href{https://github.com/silverdavi/lonely-runner/blob/ce90a919f375cc6b2a72b9d4efe2ee3a8791472a/proofs/THEOREMS_K18.md}{D.~H. Silver, Theorem 1.3}. The contribution proposed here is the lower bound for $K(X)$ from the specified lifts, including the one-multiple case. The construction at the end limits this particular test. It does not produce a counterexample to the conjecture.
+
+\paragraph{Research process.}
+The author initiated the project. OpenAI Codex was used extensively for the mathematics,
+programming, drafting and internal checks. This report makes no claim of formal verification
+or publication priority.
+
+\end{document}

@@ -1,0 +1,629 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Sharp Fourier ratios for ternary sections of ranks three, four and five},pdfauthor={Jiaxuan Ren}}
+\frenchspacing
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt plus .4pt minus .4pt}
+\linespread{1.035}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.8em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries Sharp Fourier ratios for ternary sections}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize Jiaxuan Ren}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Research preprint\enspace /\enspace 13 December 2026}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dist}[1]{\lVert #1\rVert_{\T}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ML}{ML}
+\newcommand{\kin}[1]{\ensuremath{\mathsf{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\noteurl}[2]{\href{https://github.com/jerryckim16/Math-Research/blob/a79c4cd829f799ff162aeb5685860d2fbba4ee9c/notes/lonely-runner/#1.md}{#2}}
+\begin{document}
+\thispagestyle{start}
+\noindent{\sffamily\small\color{accent}\bfseries DISCRETE MATHEMATICS\enspace / \enspace PREPRINT}\par
+\vspace{10pt}
+\noindent{\sffamily\fontsize{23}{27}\selectfont\color{ink}\bfseries
+Sharp Fourier ratios for ternary sections\\of ranks three, four and five\par}
+\vspace{7pt}
+\noindent{\sffamily\large Jiaxuan Ren}\hfill{\small\color{quiet}13 December 2026}\par
+\vspace{3pt}\noindent{\color{accent}\rule{\linewidth}{.8pt}}
+\begin{abstract}
+Let $S\subseteq\Q^n$ be spanned by ternary vectors of odd support size.
+Assume that every nonzero ternary vector in $S$ has at least three nonzero entries.
+For the support enumerator $P_S(z)$ of the complete ternary section, we determine the maximum of $P'_S(-1/2)/P_S(-1/2)$ in dimensions three, four and five.
+The respective values are $28/3$, $20$ and $26$. In each dimension there is one equality space up to signed coordinate permutations and zero coordinates. The proof pairs repeated odd supports with even vectors and reduces the remaining cases to exact finite computations.
+All three maxima occur for the odd relation spaces of distinct positive integer speeds in the lonely runner problem.
+\end{abstract}
+
+\section{The extremal problem}\label{sec:intro}
+A ternary vector is a vector in $\{-1,0,1\}^n$.
+Write $h(m)=|\supp m|$ and call $m$ odd or even according to the parity of $h(m)$.
+For a rational subspace $S\subseteq\Q^n$ put
+\[
+ \cT(S)=S\cap\{-1,0,1\}^n,\qquad
+ P_S(z)=\sum_{m\in\cT(S)} z^{h(m)} .
+\]
+We include zero, both signs and all ternary vectors from fractional row combinations. Write
+\begin{equation}\label{eq:AB}
+ A_S=P_S(-1/2),\qquad B_S=\sum_{m\in\cT(S)}h(m)(-1/2)^{h(m)},
+ \qquad K(S)=\frac{-2B_S}{A_S}.
+\end{equation}
+For $A_S\ne0$ we have $K(S)=P'_S(-1/2)/P_S(-1/2)$.
+
+Call $S$ \emph{admissible} if it is spanned over $\Q$ by its odd ternary vectors and if $\cT(S)$ contains no vector of support size one or two.
+A coordinate is \emph{active} if some vector of $S$ is nonzero there.
+Deleting inactive coordinates and applying signed coordinate permutations preserve the problem.
+
+\begin{theorem}\label{th:main}
+For every admissible $S$ of dimension $d\in\{3,4,5\}$, in any ambient dimension, $K(S)\le C_d$ as given below.
+Equality holds exactly when, after the coordinate operations above, the orthogonal complement of $S$ is the indicated space. The parameters $x,y$ range independently over $\Q$.
+\[
+\begin{array}{ccl}
+\toprule
+d & C_d & S^\perp\text{ on the active coordinates}\\
+\midrule
+3 & 28/3 & \{(x,y,x+y,2x+y,x+2y)\}\\
+4 & 20   & \{(x,y,x+y,x-y,2x-y,x-2y)\}\\
+5 & 26   & \Q(1,3,4,5,7,11)\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\noindent\textbf{Acknowledgments and status.}
+The author initiated this project. OpenAI Codex was used extensively for mathematical derivations, programming, writing and internal review.
+The author extends special thanks to ChatGPT 6.3.
+This preprint has not been peer reviewed. No priority claim is made.
+
+
+\subsection{The relation with lonely runners}
+For distinct positive integers $v_1,\ldots,v_n$ let
+\[
+ \ML(v)=\max_{t\in\T}\min_{1\le i\le n}\dist{v_it},
+ \qquad
+ O(v)=\operatorname{span}_{\Q}\{m\in\cT(v^\perp):h(m)\text{ odd}\}.
+\]
+Here $\T=\R/\Z$ and the norm denotes distance to the nearest integer.
+The space $O(v)$ is admissible. It may be smaller than $v^\perp$, and only the odd relations are required to generate it.
+The following consequence explains the normalization in \eqref{eq:AB}.
+
+\begin{cor}\label{cor:lrc}
+If $\dim O(v)=d\in\{3,4,5\}$, then
+$\cot^2(\pi\ML(v))<n+C_d$.
+The constants in Theorem~\ref{th:main} are sharp for $K(O(v))$.
+\end{cor}
+\begin{proof}
+Put $\delta=\ML(v)>0$ and $\lambda=(\cot^2(\pi\delta)-n)/2$.
+If $\lambda<0$ the strict bound follows immediately.
+Otherwise put $f_i(t)=1-\cos(2\pi v_i t)$.
+Away from the finitely many zeros, at least one $f_i(t)$ is at most $2\sin^2(\pi\delta)$ and every $f_i(t)$ is at most $2$. Hence
+\[
+ \sum_i f_i(t)^{-1}\ge
+ \tfrac12(1+\cot^2(\pi\delta))+\tfrac12(n-1)=n+\lambda .
+\]
+The inequality is strict for all sufficiently small $t>0$.
+Multiply by $\prod_i f_i$ and integrate over the circle.
+In the sum of products omitting one factor, the term indexed by $m$ occurs $n-h(m)$ times. Integrating the Fourier expansion therefore gives
+\[
+ 0<-\sum_{m\in\cT(v^\perp)}(\lambda+h(m))(-1/2)^{h(m)} .
+\]
+All relations outside $O(v)$ are even and $\lambda\ge0$, so $\lambda A_{O(v)}+B_{O(v)}\le\lambda A_{v^\perp}+B_{v^\perp}<0$. Now use Theorem~\ref{th:main} and positivity of $A_{O(v)}$. The examples of Section~\ref{sec:sharp} prove sharpness for the ratio.
+\end{proof}
+
+The lonely runner conjecture asks for $\ML(v)\ge1/(n+1)$ for every such $v$. A sharp ratio in the Fourier estimate need not yield equality for $\ML(v)$. We study the ratio only.
+
+\subsection{Prior work and scope}\label{sec:prior}
+The product in the proof above appears in Bedert's argument for dissociated speeds \cite[Lemma~4.1]{Bedert}. Yi, Gill, Kim and Bu give the signed inequality for the full relation set \cite[Theorem~1.17]{Yi}. With $w=\tan^2(\pi\delta)$ and $nw<1$, dividing their weights by $2w$ gives $\lambda+h$ in our notation. Allikvere \cite[Appendix~B]{All} explicitly passes to the complete section of the rational span of the odd relations, uses the lattice modulo two, chooses short independent rows greedily and computes rational sections by column multiplicities. These methods are part of the starting point here.
+
+For clarity, write $S_{\rm old}(t)$ for Allikvere's odd weight minus even weight, with a pair of opposite vectors counted once and zero omitted. Then
+\begin{equation}\label{eq:old}
+ S_{\rm old}(t)-t=-tA_S-B_S=A_S(K(S)/2-t).
+\end{equation}
+For fifteen speeds his rank-three table gives $(5t+14)/8$ as the maximum of $S_{\rm old}(t)$ for three rows of support three, on the interval with endpoints $5137/1000$ and $2569/500$. Its crossing with $t$ already suggests $14/3$. The crossing lies outside that interval, so we check the section at $14/3$ directly. Allikvere also makes substantial rank-four and rank-five computations for determinant bounds at the fifteen-speed parameter.
+
+There is a particularly close precedent at rank four. The public notes of \texttt{jerryckim16} \cite{J4,J4x} record a complete census at the seventeen-speed parameter $t=1/(1-\cos(\pi/9))-9$ and list the three admitted kernels. They all have the first four forms $x,y,x+y,x-y$. Their last pairs, with the values obtained by substituting the forms in \eqref{eq:AB}, are
+\[
+\begin{array}{ccl}
+\toprule
+\text{Kernel label in \cite{J4x}} & \text{Last two forms} & K\\
+\midrule
+48  &(2x-y,\ x-2y)&20\\
+55  &(x+2y,\ x-2y)&17\\
+133 &(3x-y,\ x-3y)&78/5\\
+\bottomrule
+\end{array}
+\]
+Thus the equality kernel at rank four is already explicit there.
+In fact, Section~\ref{sec:low} reduces every possible $K\ge20$ to at most sixteen active coordinates. Padding by zeros and using \eqref{eq:old}, such a section passes that census threshold, since $t<10$. Consequently that prior census could supply the remaining rank-four calculation once the reduction is made.
+
+The rank-five census in \cite{J5} covers at most nine active coordinates at the seventeen-speed parameter. The further work in \cite{J5x} treats selected determinant ranges at larger supports. The rank-five equality example here lies in the small-support domain. We give a separate calculation that bounds the ratio over all supports and imposes no determinant cutoff. Our reductions use repeated-support cancellation with an intact lower-dimensional section. None of the external enumerations or any earlier verification of the lonely runner conjecture is needed for the proof.
+
+
+\section{Ternary vectors and their supports}\label{sec:basic}
+We use the word \emph{line} for a pair $\{m,-m\}$ with $m\in\cT(S)\setminus\{0\}$. Write $\cL(S)$ for all these lines and $\cH(S)$ for the set of supports of its odd lines. Several lines can have the same support.
+
+\begin{lemma}\label{lem:positive}
+If $S$ contains none of the standard basis vectors, then $A_S>0$.
+Every admissible $S$, up to coordinate signs, is the odd relation space of distinct positive integer speeds whose entire ternary relation set is its section.
+\end{lemma}
+\begin{proof}
+In the quotient $\Q^n/S$, denote the images of the basis vectors by $a_i$. For each subset sum $z$ set
+\[
+ c_z=\sum_{\substack{I\subseteq\{1,\ldots,n\}\\ \sum_{i\in I}a_i=z}}(-1)^{|I|}.
+\]
+Pairs of subsets $I,J$ with the same sum have $m=\mathbf 1_I-\mathbf 1_J\in\cT(S)$. For a given $m$ there are $2^{n-h(m)}$ such pairs and their signs are $(-1)^{h(m)}$. It follows that $2^n A_S=\sum_z c_z^2$. A rational linear functional nonzero on each $a_i$ exists by avoidance of finitely many proper hyperplanes. The subset of its positive entries uniquely maximizes its value on subset sums, so one $c_z$ is $\pm1$.
+
+For realization choose $v\in S^\perp$ outside all hyperplanes $m\cdot v=0$ with $m\in\{-1,0,1\}^n\setminus S$. Each cuts a proper subspace of $S^\perp$. A rational choice exists, and clearing denominators makes $v$ integral. The exclusions at sizes one and two ensure that its coordinates have nonzero, distinct absolute values. Changing coordinate signs to make them positive transforms the section by the same signs. Its odd vectors span the resulting space by admissibility.
+\end{proof}
+
+For $\lambda\ge0$ write
+\[
+ \Phi_\lambda(S)=\lambda A_S+B_S,\qquad
+ w_\lambda(h)=(\lambda+h)2^{1-h}.
+\]
+The contribution to $\Phi_\lambda$ is $\lambda$ from zero and $(-1)^h w_\lambda(h)$ from each line of size $h$. The weights decrease for integers $h\ge3$.
+Since $A_S>0$, the test $\Phi_\lambda(S)\ge0$ is equivalent to $K(S)\le2\lambda$.
+
+\subsection{Binary supports and multiplicities}
+For a rational subspace $U$ of dimension $r$, the lattice $L_U=U\cap\Z^n$ is free of rank $r$. Indeed a rational basis can be cleared of denominators and a subgroup of a free abelian group is free. If $\ell\in L_U$ has all coordinates even, then $\ell/2\in L_U$. Thus its reduction
+\[
+ \mathcal C(U)=(L_U\bmod 2)\subseteq\F_2^n
+\]
+is isomorphic to $L_U/2L_U$ and has dimension $r$. Whenever $U$ contains an odd ternary vector, precisely $2^{r-1}$ codewords have odd weight, by the nonzero coordinate-sum functional. The reduction of a ternary vector is exactly its support indicator. In particular,
+\begin{equation}\label{eq:count}
+ |\cH(U)|\le 2^{r-1}.
+\end{equation}
+For fixed support there are at most $2^{r-1}$ lines. To see this, choose $r$ coordinate functionals independent on $U$. The values there determine the vector, and on a given support they allow only signs at the nonzero entries, modulo simultaneous negation.
+
+\begin{lemma}[Repeated supports]\label{lem:repeat}
+Suppose $S$ is admissible of dimension $d\le4$. For all $\lambda\ge0$,
+\begin{equation}\label{eq:charge}
+ \Phi_\lambda(S)\ge\lambda-\sum_{H\in\cH(S)} w_\lambda(|H|),
+ \qquad
+ A_S\ge1-\sum_{H\in\cH(S)}2^{1-|H|}.
+\end{equation}
+In any dimension an odd support of size three or five carries at most one line.
+\end{lemma}
+\begin{proof}
+Fix one representative line for each odd support $H$ and choose a vector $x$ on it. For each other line on $H$ take a vector $y$. The two vectors
+\[
+ (x+y)/2,\qquad (x-y)/2
+\]
+are nonzero and ternary, with disjoint supports partitioning $H$. They belong to $S$ by rational linearity. One is odd, say $u$, and the other even, say $e$. Write $j=h(u)\ge3$ and $k=h(e)\ge4$. In particular $|H|\ge7$.
+
+Use the contribution of the even line of $e$ to offset the extra negative term for $y$. For given $H$ and $e$ at most one such line of $y$ occurs. Up to overall sign, it is obtained from $x$ by reversing just the entries on $\supp e$. For fixed $e$, at most $2^{d-2}$ odd supports contain $\supp e$ when $d\ge2$. Indeed translation by the nonzero even codeword $\supp e$ pairs the odd codewords of $\mathcal C(S)$, and at most one of each pair contains that support. In dimension one no repetition is possible.
+
+The fraction of the even weight used for each extra line is
+\begin{equation}\label{eq:cost}
+ \frac{w_\lambda(k+j)}{w_\lambda(k)}
+ =2^{-j}\left(1+\frac{j}{\lambda+k}\right)
+ \le\frac18\left(1+\frac3{\lambda+4}\right)\le\frac7{32}.
+\end{equation}
+Here the expression decreases as the integer $j\ge3$ increases. For $d\le4$ at most four such fractions are needed per even line. The first inequality of \eqref{eq:charge} follows. Divide it by $\lambda$ and let $\lambda\to\infty$ for the second.
+\end{proof}
+
+\subsection{Keeping the entire contribution of earlier rows}
+For admissible $S$ of dimension $d$, choose an odd line of least size outside the rational span of those already chosen. Continuing gives a \emph{greedy basis} with row sizes $s_1\le\cdots\le s_d$. Let $S_r$ be the span of the first $r$ rows, extended by zero on unused coordinates. Shorter odd lines are already present in the sense that
+\[
+ m\in\cT(S)\text{ odd},\quad h(m)<s_{r+1}\quad\Longrightarrow\quad m\in S_r .
+\]
+Any permutation among rows of equal size preserves the greedy property. Each $S_r$ is admissible.
+
+\begin{lemma}[Extension estimate]\label{lem:prefix}
+Let $1\le r<d\le4$, $T=S_r$, $b=s_{r+1}\ge7$ and $p$ be the number of active coordinates of $T$. Put
+\begin{equation}\label{eq:slots}
+ M=M(d,r,p,b)=2^{d-1}-
+ \begin{cases}
+    2^{r-1},&p<b,\\
+    r,&p\ge b .
+ \end{cases}
+\end{equation}
+Then
+\begin{equation}\label{eq:prefix}
+ \Phi_\lambda(S)\ge\Phi_\lambda(T)-M w_\lambda(b),
+ \qquad
+ A_S\ge A_T-M2^{1-b}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The chosen rows have distinct supports. Indeed, if two share an odd support, the shorter odd vector $u$ in the half-sum argument belongs to the span before the later row. The later row is a linear combination of the earlier one and $u$, a contradiction. The same argument excludes an odd line outside $T$ with the support of one of its basis rows, since then its size is at most $b$ and $h(u)<b$. This leaves at most $2^{d-1}-r$ supports outside. When $p<b$, all $2^{r-1}$ odd codewords of $\mathcal C(T)\subseteq\mathcal C(S)$ have weight below $b$. This proves the upper bound $M$ for the number of supports of exterior odd lines.
+
+For each such support of size $b$ or $b+2$, apply the argument of Lemma~\ref{lem:repeat} to exterior lines only. The resulting odd vector $u$ has size at most $b-2$, so lies in $T$. The even vector $e$ must be outside $T$, since $x$ is outside and $x=u+e$. This uses no positive contribution of $T$. Each of these supports therefore costs at most $w_\lambda(b)$.
+
+For a larger odd support, the total weight of all its lines is at most
+\[
+ 8 w_\lambda(b+4)
+ =\tfrac12\left(1+\frac4{\lambda+b}\right)w_\lambda(b)
+ < w_\lambda(b).
+\]
+Thus we may retain every term in $\Phi_\lambda(T)$, giving \eqref{eq:prefix} and again taking a limit for $A$.
+\end{proof}
+
+
+\section{Ranks three and four}\label{sec:low}
+
+\subsection{The short profiles}
+We first give the exact finite data needed in these ranks. A string such as $\kin{335}$ records the successive row sizes of a greedy basis. Table~\ref{tab:low} counts matrices after choosing representatives as described below. Two different bases of the same space may still be counted separately. The parameter in the $\Phi$ column is $14/3$ for three rows, and $10$ for four.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Profile & Generated & Retained & $\min A$ & $\min\Phi$ & $\max K$ & $\Phi=0$\\
+\midrule
+$\kin{333}$  & 30 & 11 & $3/8$ & $0$ & $28/3$ & 1\\
+$\kin{335}$  & 67 & 49 & $7/16$ & $11/48$ & $58/7$ & 0\\
+$\kin{3333}$ & 235 & 61 & $3/16$ & $0$ & $20$ & 2\\
+$\kin{3335}$ & 1,000 & 645 & $5/16$ & $17/16$ & $66/5$ & 0\\
+$\kin{3355}$ & 7,682 & 4,631 & $5/16$ & $11/16$ & $78/5$ & 0\\
+\bottomrule
+\end{tabular}
+\caption{Short greedy profiles. Generated matrices extend retained prefixes. The minima, maxima and equality counts refer to retained matrices.}\label{tab:low}
+\end{table}
+
+One additional fact from the $\kin{3333}$ row will be needed. The largest number of lines of size three in any of the $61$ retained sections is six.
+
+\paragraph{Generating the matrices.}
+Start from the empty matrix, extending one row at a time. Orient each nonzero column by making its first nonzero entry positive. Group equal columns of the current matrix. For a group of multiplicity $k$, try every split of $k$ among the new entries $-1,0,1$. If the prescribed row size is $s$, use at most $s$ nonzero entries on the old columns and fill the shortfall with new columns supported on this row alone, all positive. Any extension has such a description after coordinate permutations and sign changes.
+
+For each generated matrix, minimize its sorted list of oriented columns over row sign changes and permutations preserving the sizes. One row sign can be fixed since simultaneous negation of all rows is absorbed by column signs. Keep just one copy of the result. These operations preserve all relevant properties. In particular, any extension of another representative can be carried to an extension of the stored representative by applying the old row operations and the corresponding signed column permutation. All independent greedy prefixes of a valid final basis pass the filters below. Induction therefore proves completeness.
+
+\paragraph{Testing the rational section.}
+Let $R$ be an $r$-row candidate. Reject it if the rows are dependent. Otherwise reduce $[R\mid I_r]$ to $[P\mid L]$ by invertible rational row operations with a common denominator cleared so that $P=LR$ has selected columns $D I_r$ for some $D>0$.
+For each nonzero ternary assignment $y$ to those columns modulo simultaneous negation, the only possible vector and its row coefficients are
+\begin{equation}\label{eq:pivot}
+ m=yP/D,\qquad \alpha=yL/D .
+\end{equation}
+Keep the vector exactly when it is ternary in every column. There are $(3^r-1)/2$ assignments, each giving at most one line, and the zero assignment gives just zero. Reject the matrix if any line has size one or two. For every odd line of size $h$, also require
+\begin{equation}\label{eq:greedy}
+ \alpha_i=0\qquad\text{whenever }s_i>h.
+\end{equation}
+This is equivalent to greediness. Necessity follows by looking just before the first row longer than $h$. Conversely, a shorter available odd vector at any step would violate \eqref{eq:greedy}. The coefficients in this test may be fractional. For example, the rows $(1,1,1,0,0,0)$ and $(1,-1,-1,0,0,0)$ have a half-sum of size one, which their integer span misses.
+
+For the retained matrices let $L_h$ be the number of lines of size $h$ from \eqref{eq:pivot}. The sums for Table~\ref{tab:low} are
+\begin{equation}\label{eq:hist}
+ A=1+\sum_{h\ge3}(-1)^h2^{1-h}L_h,\qquad
+ B=\sum_{h\ge3}h(-1)^h2^{1-h}L_h .
+\end{equation}
+The supplied programs \texttt{odd\_rank.py} and \texttt{check\_tables.py} implement and verify this table, including the triple count and the equality kernels.
+
+\subsection{Excluding all other profiles}
+\begin{prop}\label{prop:low}
+For admissible spaces of rank three, $A\ge3/8$ and $K\le28/3$.
+For rank four, $A\ge3/16$ and $K\le20$.
+At rank four with $s_4\ge7$ we also have $A\ge19/64$ and $\Phi_{13}\ge25/16$.
+\end{prop}
+\begin{proof}
+In rank three set $\lambda=14/3$. If there is at most one triple (a line of size three), Lemma~\ref{lem:repeat} gives $A\ge1-1/4-3/16=9/16$ and
+\[
+ \Phi_\lambda\ge\lambda-w_\lambda(3)-3w_\lambda(5)=15/16>0 .
+\]
+Otherwise $s_1=s_2=3$. When $s_3\ge7$, the rank-two prefix has at most two odd supports. Its mass is at least $1/2$ and its $\Phi_\lambda$ is at least $\lambda-2w_\lambda(3)=5/6$. Lemma~\ref{lem:prefix} now gives
+\[
+ A\ge \tfrac12-\tfrac2{64}=\tfrac{15}{32},\qquad
+ \Phi_\lambda\ge\tfrac56-2w_\lambda(7)=\tfrac{15}{32}>0 .
+\]
+This leaves precisely the two three-row entries of Table~\ref{tab:low}.
+
+In rank four with at most one triple, $A\ge1-1/4-7/16=5/16$ and
+\[
+ \Phi_{10}\ge 10-w_{10}(3)-7w_{10}(5)=3/16>0 .
+\]
+Whenever $s_4\ge7$, use the rank-three result and $M\le 5$ in Lemma~\ref{lem:prefix}. For every $\lambda\ge14/3$ we obtain
+\[
+ A\ge\tfrac38-\tfrac5{64}=\tfrac{19}{64},\qquad
+ \Phi_\lambda\ge(\lambda-14/3)\tfrac38-5w_\lambda(7).
+\]
+At $\lambda=10$ the right side is $43/64$, and at $\lambda=13$ it is $25/16$. The cases with at least two triples and $s_4\le5$ are the three four-row entries of Table~\ref{tab:low}. In particular they use at most $3+3+5+5=16$ active coordinates.
+\end{proof}
+
+\paragraph{Equality in the two lower ranks.}
+Table~\ref{tab:low} leaves one matrix in rank three and two in rank four. Solving for their kernels in the stored column order gives, up to common sign,
+\[
+\begin{array}{cl}
+3 & (2a+3b,\ a+2b,\ a+b,\ -a,\ -b),\\
+4 & (a+3b,\ 2a+3b,\ a+2b,\ a+b,\ -a,\ -b).
+\end{array}
+\]
+Both rank-four matrices give the same kernel.
+For rank three put $x=a+2b$, $y=-b$. For rank four put $x=a+b$, $y=-b$. Signed permutations give exactly the two spaces in Theorem~\ref{th:main}.
+
+\begin{cor}\label{cor:triples}
+In an admissible rank-five space $S$, at most six triples can be disjoint from a given nonempty set of active coordinates.
+\end{cor}
+\begin{proof}
+Their span has dimension at most four, since it vanishes on an active coordinate. A span of dimension at most three has at most four odd supports by \eqref{eq:count}, and no triple support repeats. A four-dimensional span of triples has profile $\kin{3333}$, so the additional check in Table~\ref{tab:low} applies.
+\end{proof}
+
+
+\section{Reduction in rank five}\label{sec:five}
+In rank five the binary code allows sixteen odd supports. The calculation in \eqref{eq:cost} alone would permit eight charges of size slightly larger than $1/8$ against a single even line. The bound on disjoint triples supplies the needed saving.
+
+\begin{lemma}\label{lem:five}
+Let $S$ be admissible of rank five. Either $K(S)\le10$, or for every greedy prefix $T=S_r$ with $b=s_{r+1}\ge7$ and $p$ active coordinates,
+\begin{equation}\label{eq:five}
+ \Phi_{13}(S)\ge\Phi_{13}(T)-M(5,r,p,b)w_{13}(b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First consider an odd support with more than twelve lines. Select five independent coordinate functionals on $S$. They must all lie in the support, as four free signs give at most eight lines. Thus more than $24$ strings in $\{\pm1\}^5$ occur when both signs are included. Each remaining coordinate is a rational linear form in the five selected ones.
+
+Any coordinate outside the support vanishes identically on $S$. Otherwise the coefficient of some variable is nonzero and fixing the other four signs gives at most one choice for a zero, hence at most $16$ zeros. On the support each form takes values $\pm1$ on more than $24$ strings. If two of its coefficients were nonzero, fixing the other three signs would give at least three distinct values on the four remaining choices. At most three of those choices could give $\pm1$. The total would be at most $24$. Therefore each nonzero coordinate is a signed copy of a single selected coordinate.
+
+In this case $S$ is the direct sum of five disjoint one-dimensional blocks. Each block has size $h\ge3$, since assigning $1$ to its selected coordinate and $0$ to the others produces a ternary vector. Its support polynomial is $1+2z^h$. Its ratio at $-1/2$ is nonpositive for even $h$, and for odd $h$ it equals
+\[
+ \frac{2h}{2^{h-1}-1}\le2.
+\]
+The section polynomial multiplies under a direct sum on disjoint coordinates, so the logarithmic derivatives add, giving $K(S)\le10$.
+
+We may thus assume that every odd support carries at most twelve lines.
+The argument of Lemma~\ref{lem:prefix} gives the same bound $M$ on exterior supports. Each support of size at least $b+4$ contributes a total negative weight of magnitude at most
+\[
+ 12w_{13}(b+4)=
+ \tfrac34\left(1+\frac4{13+b}\right) w_{13}(b)<w_{13}(b).
+\]
+
+For a support $H$ of size $b$ or $b+2$, pair extra exterior lines with exterior even lines as before. Fix the even line of $e$, of size $k\ge4$. It receives at most eight charges and the accompanying odd vector $u$ has support $H\setminus\supp e$. Different charged supports $H$ yield different such supports. By Corollary~\ref{cor:triples}, at most six of them can have size three. Formula~\eqref{eq:cost} with $\lambda=13$ bounds the total fraction of the weight of $e$ used by
+\[
+ \frac68\left(1+\frac3{17}\right)
+ +\frac2{32}\left(1+\frac5{17}\right)
+ =\frac{131}{136}<1 .
+\]
+All positive terms used are outside $T$. This proves \eqref{eq:five}.
+\end{proof}
+
+\subsection{The finite list of profiles}\label{sec:profiles}
+We now exclude profiles for which $\Phi_{13}(S)>0$ follows directly. Throughout we may assume $K(S)>10$, so that Lemma~\ref{lem:five} applies.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $s_5\ge13$, Proposition~\ref{prop:low} gives
+$\Phi_{13}(S_4)\ge3A_{S_4}\ge9/16>12w_{13}(13)$. Take $r=4$ in \eqref{eq:five}.
+\item If $s_4\ge7$ and $s_5\ge9$, the improved prefix estimate gives
+$\Phi_{13}(S_4)\ge25/16>12w_{13}(9)$.
+\item If $s_4=s_5=7$ and $s_2\ge5$, there is at most one triple in $S_3$. Hence
+\[
+ \Phi_{13}(S_3)\ge13-w_{13}(3)-3w_{13}(5)=45/8>13w_{13}(7).
+\]
+Take $r=3$ in \eqref{eq:five}.
+\end{enumerate}
+
+It suffices to examine $24$ profiles. They are $\kin{33333}$, the twenty profiles formed by appending one of $5,7,9,11$ to one of
+\begin{equation}\label{eq:prefixlist}
+ \kin{3333},\quad\kin{3335},\quad\kin{3355},\quad\kin{3555},\quad\kin{5555},
+\end{equation}
+and the three profiles $\kin{33377},\kin{33577},\kin{33777}$.
+The list is deliberately redundant. For instance, the first estimate also works at $s_5=11$.
+
+\paragraph{A test on individual prefixes.}
+For reproducibility we retain the following conservative test in the supplied scan. If $s=s_5\ge7$, set $T=S_4$, let $p$ count its active coordinates and take $M=M(5,4,p,s)$. Skip this prefix for this particular $s$ if
+\begin{equation}\label{eq:skip}
+ \Phi_{\lambda_0}(T)>M w_{\lambda_0}(s),
+ \qquad \lambda_0=\frac{417}{40}.
+\end{equation}
+Indeed $\Phi_\lambda(T)-M w_\lambda(s)$ is affine with slope
+\[
+ A_T-M2^{1-s}\ge\tfrac{3}{16}-\tfrac{12}{64}=0.
+\]
+Since $\lambda_0<13$, the strict inequality remains true at $13$. It then suffices to use \eqref{eq:five} at $13$. In particular no estimate for repeated supports at $\lambda_0$ is required. No prefix is skipped by this rule for $s=3$ or $5$.
+
+
+\section{The rank-five calculation}\label{sec:scan}
+We specify the final extension separately so that the larger computation can be checked without implementing the earlier symmetry reduction in C. All steps use exact integers or rational numbers.
+
+\subsection{Extending a four-row matrix}\label{sec:extend}
+Use Section~\ref{sec:low} to generate every needed prefix of four rows, including the longer profiles in the last three cases of Section~\ref{sec:profiles}. Apply \eqref{eq:skip}. For each surviving prefix let $p$ be its active width and $s$ the prescribed size of the last row.
+
+A private column of a row is a coordinate used by that row alone.
+Among rows of maximum size choose one having the most private columns to be last. Such a row can always be put last by permuting rows of equal size. The remaining ordered prefix is greedy and is represented in the four-row enumeration. If a representative is skipped, the estimate already proves the desired strict bound for every extension of that representative.
+
+Give the last row $t$ new private columns, $0\le t\le s$, orienting their entries positively. Choose $s-t$ of the $p$ old positions and all their signs. When $t=0$, fix the leftmost selected sign to be positive by reversing the last row if needed. Skip a choice if some old row of size $s$ would retain more than $t$ private columns after this extension. This rule keeps a representation of every necessary space. Old positions are distinguished even when their columns agree.
+
+There is an independent count of the resulting trials for each prefix. Let $c_i$ be the numbers of private columns in the prefix for the old rows of size $s$, and $f=p-\sum_i c_i$. The selected positions must include $j_i\ge c_i-t$ in each of these disjoint sets. Thus the count is
+\begin{equation}\label{eq:trial}
+ \sum_{t=0}^{s} 2^{s-t-\mathbf1_{\{t=0\}}}
+ \sum_{\substack{\max(0,c_i-t)\le j_i\le c_i\\\text{for all }i}}
+ \binom f{s-t-\sum_i j_i}\prod_i\binom{c_i}{j_i},
+\end{equation}
+where out-of-range binomial coefficients are zero. The inner sum has one term when there are no such old rows.
+
+\subsection{Computing exactly the lines outside the prefix}
+Reorder old coordinates and transform the four old rows to $[D I_4\mid Q]$, where $D$ is positive. Append zeros to these rows on the $t$ new positions. Write $w$ for the proposed fifth row, $I$ for the four old pivot coordinates, and $Q_j$ for the column at old nonpivot position $j$. Put
+\[
+ z_j=Dw_j-w_I Q_j .
+\]
+Every vector outside the prefix in an independent extension has a nonzero coefficient $\alpha$ on the new row. If its old pivot values are $y\in\{-1,0,1\}^4$, its entries on the other old coordinates are necessarily
+\begin{equation}\label{eq:outside}
+ \frac{y Q_j+\alpha z_j}{D},
+\end{equation}
+since the old rows must supply $y-\alpha w_I$ on the pivots. Its entries on new positions are all $\alpha$.
+
+\paragraph{At least one private column.}
+If $t>0$, the extension is independent and a ternary line outside the prefix has $\alpha=1$ up to overall sign. Test all $81$ assignments $y$ in \eqref{eq:outside}. At a given old position the admissibility of the entry depends only on $y$, $w_I$ and $w_j$ once the prefix is fixed. The C program uses masks of $81$ bits to identify valid assignments and their nonzero entries.
+
+\paragraph{No private column.}
+If $t=0$, all $z_j$ vanish precisely when the extension is dependent. Otherwise fix a $j_0$ with $z_{j_0}\ne0$ and let $q$ denote the value of the ternary vector there. Then
+\begin{equation}\label{eq:alpha}
+ \alpha=\frac{Dq-y Q_{j_0}}{z_{j_0}} .
+\end{equation}
+Use $q=1$ with all $81$ choices of $y$, and $q=0$ with the $40$ nonzero choices of $y$ whose first nonzero entry is positive. This exhausts the nonzero assignments up to reversal. Remove $\alpha=0$ and test \eqref{eq:outside} at the remaining positions by clearing denominators. These steps allow arbitrary rational $\alpha$.
+
+\paragraph{Acceptance.}
+Reject a trial if it is dependent or if an exterior line has size one or two, or is odd of size below $s$. For a line inside the prefix, all necessary tests have already passed. Since every row has size at most $s$, the exterior test is exactly \eqref{eq:greedy}. Add the accepted exterior lines to the prefix totals using \eqref{eq:hist}. This counts every line in the section once, even if several have identical supports.
+
+\subsection{Bounds on the arithmetic}
+For the old pivot submatrix $U$, the normalized old columns are given by $U^{-1}$ applied to the original ones. Cramer's rule gives a common denominator $|\det U|$ and numerators bounded by $16$ in absolute value, by Hadamard's inequality for four ternary columns. The program checks $1\le D\le16$, $|Q_{ij}|\le16$ and $p+s\le27$ on the actual inputs, aborting on violation. In particular $|yQ_j|\le64$ and $|z_j|\le80$. After \eqref{eq:alpha}, the integral numerator used to test \eqref{eq:outside} has magnitude at most $64\cdot80+80^2=11\,520$, well within a signed 32-bit integer. The old column selections also fit in 32 bits.
+
+The C program stores $A$ and $B$ multiplied by $2^{28}$. Each line contributes $\pm2^{29-h}$ to the scaled $A$. There are at most $(3^5-1)/2=121$ lines, by projection onto five independent coordinates. Even allowing $h=1$ in an absolute bound, intermediate sums for the scaled $A$ and $B$ have magnitudes at most $122\cdot 2^{28}$ and $121\cdot27\cdot 2^{28}$, respectively. The linear tests, including $417A+40B$, fit in signed 64-bit arithmetic. Products for ordering ratios use signed 128-bit arithmetic and the masks use unsigned 128-bit arithmetic. The Python portions use unbounded integers.
+
+\subsection{Results}\label{sec:results}
+Table~\ref{tab:five} reports every profile with a surviving prefix. Each minimum is restricted to successful trials of the scanned prefixes. Skipped prefixes already give strict positivity at $\lambda=13$. The nine profiles for which every prefix was skipped are
+\[
+\begin{gathered}
+ \kin{55557},\quad
+ \kin{33359},\quad\kin{33559},\quad\kin{35559},\quad\kin{55559},\\
+ \kin{3335}{\cdot}11,\quad\kin{3355}{\cdot}11,\quad
+ \kin{3555}{\cdot}11,\quad\kin{5555}{\cdot}11 .
+\end{gathered}
+\]
+The dot separates a two-digit final size. Counts refer to matrix presentations and can include several representatives of a single rational space.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Profile & Prefixes & Trials & Successful & $\min\Phi_{13}$ & $\Phi_{13}=0$\\
+\midrule
+$\kin{33333}$ & 61 & 4,037 & 2,890 & $3/16$ & 0\\
+$\kin{33335}$ & 61 & 185,815 & 137,627 & $0$ & 2\\
+$\kin{33355}$ & 645 & 1,215,717 & 977,939 & $9/16$ & 0\\
+$\kin{33555}$ & 4,631 & 9,866,219 & 8,549,910 & $3/16$ & 0\\
+$\kin{35555}$ & 17,684 & 45,189,766 & 41,124,587 & $31/16$ & 0\\
+$\kin{55555}$ & 28,315 & 90,872,477 & 85,587,692 & $59/16$ & 0\\
+\midrule
+$\kin{33337}$ & 43 & 513,227 & 324,287 & $1/4$ & 0\\
+$\kin{33357}$ & 281 & 4,564,063 & 3,197,285 & $11/8$ & 0\\
+$\kin{33557}$ & 383 & 6,475,963 & 4,977,177 & $1$ & 0\\
+$\kin{35557}$ & 16 & 41,308 & 28,602 & $13/4$ & 0\\
+$\kin{33339}$ & 3 & 2,187 & 1,037 & $61/128$ & 0\\
+$\kin{3333}{\cdot}11$ & 2 & 1,458 & 682 & $69/128$ & 0\\
+$\kin{33377}$ & 317 & 4,917,469 & 4,134,796 & $35/16$ & 0\\
+$\kin{33577}$ & 549 & 8,800,539 & 7,657,189 & $21/8$ & 0\\
+$\kin{33777}$ & 98 & 1,435,746 & 1,266,058 & $55/16$ & 0\\
+\midrule
+Total & & 174,085,991 & 157,967,758 & $0$ & 2\\
+\bottomrule
+\end{tabular}
+\caption{All rank-five extensions after the prefix test. The number of successful trials is counted before any identification of equal rational spans.}\label{tab:five}
+\end{table}
+
+The maximum-ratio witness in each scanned profile, every record with $K>417/20$ and the trials numbered $1+100\,003j$ for integers $j\ge0$ in each profile are checked in Python by the full pivot method \eqref{eq:pivot}. There are $388$ records above that threshold and $1\,750$ periodic checks. For a rejected sampled trial the verifier confirms rejection. The independent count \eqref{eq:trial} agrees with the C totals profile by profile. These are consistency checks. The proof uses the exhaustive traversal, including the trials that are never sampled.
+
+The two equality records have profile $\kin{33335}$, six active coordinates and $(L_3,L_4,L_5)=(4,3,3)$, with no other lines. Their one-dimensional kernels are recovered from \eqref{eq:pivot}. For the single free column $q$ of the reduced matrix $[DI_5\mid q]$, take the vector $(-q,D)$ and divide by the gcd of its entries. In both records the resulting absolute values in increasing order are $(1,3,4,5,7,11)$. This proves the upper bound and the necessary equality condition at rank five.
+
+
+\section{Equality at actual speed sets}\label{sec:sharp}
+For each $v$ in the following table the odd ternary relations span a space of the indicated dimension containing all the ternary relations. Here $L_h$ counts pairs of signs. Unlisted sizes have count zero.
+\[
+\begin{array}{clcccc}
+\toprule
+ d&v &(L_3,L_4,L_5,L_6)& A &B &K\\
+\midrule
+ 3&(1,4,5,6,9)   &(3,1,0,0)&3/8&-7/4&28/3\\
+ 4&(1,3,4,7,10,11)&(5,3,0,2)&3/16&-15/8&20\\
+ 5&(1,3,4,5,7,11)&(4,3,3,0)&3/16&-39/16&26\\
+\bottomrule
+\end{array}
+\]
+For the first example the independent relations are $1+4=5$, $1+5=6$ and $4+5=9$. The only further relation up to sign is $1+9=4+6$, a difference of the last two. These three odd relations define the first kernel of Theorem~\ref{th:main}.
+
+For the second example use $1+3=4$, $3+4=7$, $3+7=10$ and $4+7=11$. These four equations solve successively for four coordinates, and the kernel is
+\[
+ (a,b,a+b,a+2b,a+3b,2a+3b).
+\]
+This is the second kernel up to signed permutation, with $x=a+b$ and $y=-b$. The actual speeds correspond to $a=1,b=3$.
+For the last example the four independent triples are $1+3=4$, $1+4=5$, $3+4=7$ and $4+7=11$. With first two coordinates $a,b$ these give
+$(a,b,a+b,2a+b,a+2b,2a+3b)$. The additional odd relation $1+4+5=3+7$ forces $b=3a$, giving rank five.
+
+For an explicit check of both the counts and the span condition, enumerate the $3^n$ ternary vectors for each displayed list. Keep those orthogonal to $v$. Count them by size, omit zero and divide by two. Row reduction over $\Q$ gives the same rank for this set and its odd subset, namely $3,4,5$ in order. The function \texttt{examples} in \texttt{check\_tables.py} gives this check with at most $729$ assignments per list. Formula~\eqref{eq:hist} yields the stated ratios. Appending a speed larger than the sum of all earlier speeds introduces no ternary relation involving it, so the examples persist with any number of further coordinates. Together with Sections~\ref{sec:low}--\ref{sec:scan} this proves Theorem~\ref{th:main}.
+
+\section{Reproducibility}\label{sec:replay}
+The accompanying source files require Python 3.10 or later with the standard library and assertions enabled. The rank-five scan also requires GCC or Clang with 128-bit integers and the bit-counting builtins used in the source. From the directory containing the supplied files, the following commands reproduce the calculations on a compatible system.
+\begin{verbatim}
+python3 -B check_tables.py
+cc -O3 -std=c11 rank_five.c -o rank_five
+python3 -B rank_five.py ./rank_five > replay.txt
+python3 -B check_tables.py replay.txt
+\end{verbatim}
+The first command regenerates Table~\ref{tab:low}, its equality kernels and the three speed examples. The second and third perform the complete rank-five computation, with no input tables of admissible sections. The last command additionally compares all summary counts and minima with Table~\ref{tab:five}. A reference output, \texttt{rank\_five.txt}, is supplied for comparison. Reading it alone does not repeat the scan.
+
+As an extra check, \texttt{python3 -B rank\_three.py} runs a separate enumeration with labelled rows and no greedy filter for five rank-three profiles, including both profiles used in Table~\ref{tab:low}. Its larger counts reflect the different equivalence and filtering rules. No modular prime sieve or lower-dimensional lonely runner theorem enters these computations.
+
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem{All}
+J.~Allikvere.
+\emph{Sixteen lonely runners}.
+Manuscript and supporting files, 11 October 2026.
+\doi{10.5281/zenodo.23304361}.
+\href{https://zenodo.org/api/records/23304361/files/sixteen_runners_manuscript_source.zip/content}{Manuscript source archive}.
+See especially \texttt{proof\_relations.tex}, \texttt{proof\_rank4.tex} and \texttt{proof\_rank5.tex}.
+
+\bibitem{Bedert}
+B.~Bedert.
+\emph{Riesz products and the Lonely Runner Conjecture: A wider gap of loneliness}.
+\arx{2511.16636v1}.
+
+\bibitem{J4}
+\texttt{jerryckim16}.
+\noteurl{bound-rank4}{\emph{Lonely runner: rank-4 complete-section classification at $n=17$}}.
+\texttt{Math-Research}, snapshot \texttt{a79c4cd829f7}, Sections 1--5.
+
+\bibitem{J4x}
+\texttt{jerryckim16}.
+\noteurl{bound-rank4-exclusion}{\emph{Lonely runner: a deep-point bound for the binding rank-4 cases of LRC(17)}}.
+\texttt{Math-Research}, same snapshot, Section 1.
+
+\bibitem{J5}
+\texttt{jerryckim16}.
+\noteurl{bound-rank5}{\emph{Lonely runner: rank-5 section census at $n=17$ and the cap on the bound track}}.
+\texttt{Math-Research}, same snapshot, Sections 1--4.
+
+\bibitem{J5x}
+\texttt{jerryckim16}.
+\noteurl{bound-rank5-deep}{\emph{Lonely runner: the second gate cap at ranks 5 and 6 by near-Hadamard windows}}.
+\texttt{Math-Research}, same snapshot, Sections 2--5.
+
+\bibitem{Yi}
+H.~Yi, K.~Gill, R.~Kim and B.~Bu.
+\emph{Barely lonely runners: four to seven speeds and short odd relations}.
+\arx{2610.40694v3}.
+
+\end{thebibliography}
+\end{document}

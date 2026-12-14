@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=29mm,bottom=30mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,mathrsfs}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\usepackage{xcolor,fancyhdr,booktabs,enumitem,titlesec}
+\definecolor{ink}{HTML}{12394D}
+\definecolor{accent}{HTML}{08786E}
+\definecolor{quiet}{HTML}{445D6C}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\frenchspacing
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.6pt plus .4pt minus .4pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em,parsep=1pt}
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1.6em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize\bfseries \running}
+\fancyhead[R]{\color{accent}\sffamily\footnotesize \paperid}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancyfoot[L]{\color{quiet}\sffamily\footnotesize Lonely Runner Project\enspace /\enspace Research report\enspace /\enspace v1.0}
+\fancyfoot[R]{\color{ink}\sffamily\small\bfseries \thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\color{ink}\sffamily\bfseries}{\textcolor{accent}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\normalsize\color{ink}\sffamily\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{blue}{7pt plus 2pt}{6pt plus 1pt}{\itshape}{}{\color{ink}\sffamily\bfseries}{.}{.55em}{}
+\theoremstyle{blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{rem}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\heading}[2]{%
+  \thispagestyle{start}
+  \noindent{\color{accent}\sffamily\bfseries\small LONELY RUNNER PROJECT\hfill \paperid}\par
+  \vspace{3pt}{\color{accent}\hrule height 1pt}\vspace{14pt}
+  \noindent{\color{ink}\fontsize{24}{28}\selectfont\bfseries #1\par}
+  \vspace{8pt}
+  \noindent{\color{quiet}\sffamily\small Jiaxuan Ren\enspace /\enspace With OpenAI Codex\enspace /\enspace December 2026\par}
+  \vspace{12pt}
+  \noindent\begin{minipage}{\linewidth}\small\noindent{\color{accent}\sffamily\bfseries Abstract.}\enspace #2\end{minipage}\par
+  \vspace{10pt}{\color{quiet}\hrule height 0.35pt}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\lcm}{lcm}
+
+\newcommand{\running}{Prime divisibility and the lonely runner problem}
+\newcommand{\paperid}{PRIME SPLITS\enspace / \enspace P1}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\GG}{\mathbb F_p^\times}
+\newcommand{\epp}{\mathrm e_p}
+\DeclareMathOperator{\ord}{ord}
+\hypersetup{pdftitle={Prime divisibility and the lonely runner problem},pdfauthor={Jiaxuan Ren}}
+\begin{document}
+\heading{Prime divisibility and the lonely runner problem}{For a prime total of $p$ runners, suppose that exactly $(p-3)/2$ of the nonzero relative speeds are multiples of $p$. We prove the lonely runner bound when none of their quotients is divisible by three, or when none is divisible by four, subject to the small lower limits on $p$ below. For large $p$ we permit an arbitrary missing divisor up to $p^\delta$ for each fixed $\delta<1/6$. We use exact partitions of the nonzero residues, estimates for character sums sampled at prime indices, and a simultaneous division and lifting argument.}
+%
+\vspace{6pt}\par\noindent{\footnotesize\sffamily\color{quiet}The author extends special thanks to ChatGPT 6.3.\hfill AI-assisted research. No external peer review.}\par
+
+\section{The split and the main results}
+Write $\dist{x}$ for distance to the nearest integer. For a finite set $V$ of distinct positive integers put
+\[
+          M(V)=\max_{t\in\R/\Z}\min_{v\in V}\dist{vt}.
+\]
+We work with the following assumptions throughout, where $p$ is prime.
+\begin{equation}\label{eq:split}
+ V=U\sqcup pW,\quad p\nmid u\ (u\in U),\quad
+ |U|=(p+1)/2,\quad |W|\le(p-3)/2 .
+\end{equation}
+Call $d\ge2$ missing if $d$ divides no member of $W$. All runners start at the same point. At $|V|=p-1$, the bound $M(V)\ge1/p$ is precisely the desired inequality for the chosen runner. For shorter lists our threshold stays fixed at $1/p$.
+
+\begin{theorem}\label{th:fixed}
+Under \eqref{eq:split}, each of the following hypotheses implies $M(V)\ge 1/p$.
+\begin{enumerate}[label=(\roman*)]
+\item $p\ge5$ and $2$ is missing.
+\item $p\ge11$ and $3$ is missing.
+\item $p\ge19$ and $4$ is missing.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}\label{th:scale}
+For every $0<\delta<1/6$ there is a $p_0(\delta)$ such that for $p\ge p_0(\delta)$, \eqref{eq:split} and the existence of a missing integer $2\le d\le p^\delta$ imply $M(V)\ge1/p$.
+\end{theorem}
+The two theorems above require no height bound and no induction hypothesis. The split and the dyadic grids were motivated by the public project \cite{silver}. The proofs here are independent of its computational and formal verification claims. This is a research draft and no priority claim is intended.
+
+\section{Labels and divisibility}
+Suppose $M(V)<1/p$, and let $d<p$ be missing. For $d\mid h$, $h<p$, and $(a,d)=1$, consider $t=a/h+s/p$ with $s\bmod p$. All speeds $pw$ are safe since $d\nmid paw$. Taking $a=1,s=0$ forces an $h$-multiple in $U$. Each such row blocks only $s=0$ and every other row blocks at most two $s$. For $h=d$ this gives a unique multiple $B$, necessarily divisible by every such $h$. Write $U'=U\setminus\{B\}$. For each $u\in U'$ the two blocked labels, after multiplying $s$ by $h$, are
+\begin{equation}\label{eq:labels}
+          b/u\in\GG,\qquad -h<b<h,\qquad b\equiv pau\pmod h .
+\end{equation}
+Indeed the numerator of $ut$ modulo $hp$ must have absolute representative less than $h$. Since $d\nmid u$, both representatives are nonzero. The $p-1$ labels partition $\GG$ exactly. Changing a speed's sign has no effect on its labels.
+
+\begin{lemma}\label{lem:clean}
+Fix $h$ as above. Let $\ell$ be a prime with $h<\ell<p/h$ and
+$\lfloor(\ell-1)/h\rfloor>\sqrt p(1+\log p)$.
+Then $\ell$ either divides every member of $U$ or divides no member of $U'$.
+\end{lemma}
+\begin{proof}
+At denominator $h$ and $pa\equiv1\bmod h$, let $X$ be the labels contributed by $\ell\nmid u$. At denominator $h\ell$ take $pa\equiv\ell\bmod h$ and allow all residues modulo $\ell$. The other rows of $U'$ always contribute $\ell(\GG\setminus X)$. If $0<k<\ell$ and $k\equiv\ell\bmod h$, each $b/u\in X$ can be made to contribute $kb/u$ by choosing $a\bmod\ell$. Thus $kX=\ell X$ by inclusion and size.
+
+A proper stabilizer of $X$ would admit a nonprincipal multiplicative character trivial on it. This character would be constant on $\ell-ht$ for $1\le t\le\lfloor(\ell-1)/h\rfloor$. The sum there has modulus at most $\sqrt p(1+\log p)$. Indeed the normalized additive Fourier coefficients of an interval at $0<|v|\le(p-1)/2$ have modulus at most $1/(2|v|)$ by geometric summation, and the complete character transforms have modulus $\sqrt p$ off frequency zero and vanish at zero, by orthogonality. The same bound holds after an invertible affine substitution. This contradicts the length assumption. Thus $X$ is empty or full.
+\end{proof}
+We call the second alternative in Lemma~\ref{lem:clean} clean. For clean $\ell$, sum any nonprincipal character $\chi$ over \eqref{eq:labels} at denominator $h\ell$, with $pa\equiv1\bmod h$ and all $\ell$ choices modulo $\ell$. Each row visits all representatives congruent to $u\bmod h$ in $(-h\ell,h\ell)$. Consequently
+\begin{equation}\label{eq:F}
+ F_\chi(\ell)=0,\qquad F_\chi(x)=\sum_{1\le j<hx}D_{j\bmod h}(\chi)\chi(j),\quad
+ D_r(\chi)=\sum_{u\equiv r}\chi(1/u)+\sum_{u\equiv-r}\chi(-1/u).
+\end{equation}
+Both row sums are over $U'$ modulo $h$. Characters are extended by zero at zero.
+
+\section{A descent common to the three arguments}\label{sec:descent}
+Take a counterexample of minimum sum at fixed $p,d$, allowing the full range of $|W|$ in \eqref{eq:split}. Suppose a set $I$ of distinct primes greater than $p/C$ and less than $p$ divides all of $U$. The following sufficient conditions yield a contradiction. Put $x=2(C+2)/p<1$, choose $\eta>0$, and take $b$ with $-\log(1-x)\le b/(3p)$. Require
+\begin{equation}\label{eq:conditions}
+ |I|>(1+\eta^{-1})\log(2p),\quad
+ 2b\eta<\log 2,\quad 4b\eta<2,\quad b\eta+C^3/(2p)<3 .
+\end{equation}
+For $w\in W$ let $J_w=\{\ell\in I:\ell\nmid w\}$, $k_w=|J_w|$, and $P=1+\sum_w(4-k_w)_+$. Call $1\le k_w\le3$ low. If a prime occurs in more than $\eta P$ low sets, delete it and recompute. This multiplies $P$ by more than $1+\eta$ and $P\le 2p$. Since $\log(1+\eta)\ge\eta/(1+\eta)$, a nonempty set remains.
+
+Write $D=\prod_{\ell\in I}\ell$ for the remaining product and $W_0=\{w:k_w=0\}$. By minimality there is a good time $t_0$ for $(U/D)\sqcup p(W_0/D)$, as $d$ remains missing. Lift to $t=(t_0+j)/D$ with $j$ uniform modulo $D$. Its residues modulo the primes in $I$ are independent. The bad event for a remaining $pw$ depends only on $J_w$. Fixing all coordinates except any $r\ge1$ of those in $J_w$, the phase traverses an equally spaced translated grid of size equal to their product. The conditional bad probability is at most $2/p+(C/p)^r$.
+
+A low event has probability at most $x/2$ and shares coordinates with at most $3\eta P$ others among the low events. As $(1-x)^{3\eta P}\ge\exp(-b\eta P/p)>1/2$, its conditional probability given avoidance of any other low events is at most $x$. To see this, induct on the number of conditions. Smaller sets guarantee positivity of the conditioning event by the chain rule. Drop the neighbors, apply independence, and restore them one at a time. Each restoration costs a denominator of at least $1-x$ by induction. In particular all low events can be avoided.
+
+Condition on this avoidance. For each $k_w\ge4$, free three coordinates by dropping the low conditions that use any of them. Apply the grid bound and then restore at most $3\eta P$ conditions as before. With $m_0=\#\{w:k_w\le3\}$, a union bound gives at most
+\[
+ (|W|-m_0)(2/p+C^3/p^3)(1-x)^{-3\eta P}
+ \le \exp\left(\frac{-3-2m_0+b\eta(1+4m_0)}p+\frac{C^3}{2p^2}\right)<1.
+\]
+This proves the descent. For $p\ge10^8$ we may take $C=27$, $x=58/p$, $b=175$, $\eta=1/550$ whenever $|I|>551\log(2p)$.
+
+
+\section{Dyadic structure and finite tests}\label{sec:dyadic}
+Write $H$ for the largest power of two below $p$, $p-1=2^\tau w$ with $w$ odd, $e=2^{\tau-1}$, and $\psi$ for the quadratic character. We first treat a missing $2$ or $4$. For a missing $2$, denominator $2$ forces the odd rows $U'$ to represent every sign class modulo $p$ once. For a missing $4$ write $U'=U_0\sqcup 2U_1$ with both sets of parameters odd.
+
+For a dyadic $h\ge4$ write $M=h/4$ and
+\[
+ b\equiv\epsilon(b)5^{l(b)}\pmod h,\quad
+ \epsilon(b)=(-1)^{(b-1)/2},\quad l(b)\bmod M \quad(b\ {\rm odd}).
+\]
+Indeed $v_2(5^{2^j}-1)=j+2$ by squaring. For odd multiplicative characters $\chi$ modulo $p$ and $\eta$ modulo $h$ put
+\[
+ A_i(\eta)=\sum_{u\in U_i}\chi(u)^{-1}\eta(u)^{-1},\qquad
+ C_h(\eta)=\sum_{0<b<h,\ b\ {\rm odd}}\chi(b)\eta(b).
+\]
+For missing $2$ put $U_0=U',U_1=\varnothing$. Sum $\chi$ on the labels and weight each odd $a$ by $\eta(pa)$. With $b=pau\bmod h$, the two representatives $b,b-h$ give equal sums by reflection. For $2u$ divide numerator and denominator by two. The two lifts of $a\bmod h/2$ cancel unless $\eta$ descends, in which case they give a factor two. Thus
+\[
+             A_0(\eta)C_h(\eta)+2A_1(\eta)C_{h/2}(\eta)=0 ,
+\]
+with the second term zero if $\eta$ does not descend. Starting at the conductor of $\eta$ and lifting successively proves $A_i(\eta)C_h(\eta)=0$ for both $i$ up to $h=H/2$. Indeed if $A_0\ne0$, every $C_h$ vanishes by induction, and if $A_0=0$, the next layer gives the assertion for $A_1$. For missing $2$ we have $A_0 C_h=0$ through $H$.
+
+\subsection{A restriction from reduction at two}
+Take $\chi$ of order $2^\tau$, with values generated by a primitive root $\zeta$, and $\eta(b)=\epsilon(b)\xi^{l(b)}$ with $\xi^M=1$. Use the polynomials $A_i(X),C_h(X)$ given by these formulas with exponents reduced modulo $M$, including negative exponents. Suppose $A_i(1)$ has valuation less than one at a prime over two, normalized by $\nu(2)=1$. Then at any available $h\ge8$,
+\begin{equation}\label{eq:quartic}
+    \psi\big(b(h-b)(h/2-b)(h/2+b)\big)=1
+                      \quad(0<b<h/2,\ b\text{ odd}).
+\end{equation}
+Indeed an exact $2^j$-th root $\xi\ne1$ costs $\nu(1-\xi)=2^{1-j}$, by evaluating its cyclotomic polynomial at one and comparing odd powers. Each root of $A_i$ among the $M$-th roots thus costs at least $2/M$ at one. Division by monic linear factors preserves integrality. Hence $C_h$ has more than $M/2$ such roots.
+
+The coefficient of $X^{l(b)}$ in $C_h$ is $\epsilon(b)(\chi(b)-\chi(h-b))$. Divide by $1-\zeta$. All coefficients remain integral. After extracting the root factors in characteristic zero, reduction at two gives divisibility by $(X-1)^{M/2}=1+X^{M/2}$. The reduced coefficient is the parity of the difference of the exponents of $\chi(b),\chi(h-b)$, by geometric summation. It records the sign $\psi(b)\psi(h-b)$. Exponents separated by $M/2$ have equal reduced coefficients, giving \eqref{eq:quartic} since $5^{M/2}\equiv1+h/2\bmod h$.
+
+For clarity, $\nu(\sum_{j<e}c_j\zeta^j)<1$ for integer coefficients indexed from zero if at least one is odd. The change to powers of $1-\zeta$ is invertible modulo two and the least index with odd coefficient gives the unique term of lowest valuation. For missing $2$ all coefficients of $A_0(1)$ in this basis of powers of $\zeta$ are odd, by the sign class count and odd $w$.
+
+Let $P(X)=X(h-X)(h/2-X)(h/2+X)$. The roots are distinct. For distinct shifts $2i,2j\bmod p$ the root sets differ, since the additive group has prime order. Removing $c$ shared roots in the product of the two translates leaves a squarefree monic polynomial of degree $8-2c$. The Weil bound \cite[Theorem 4.5]{fw} gives correlation at most $(7-2c)\sqrt p+c\le7\sqrt p$, including the cost of restoring zeros. Squaring the sum of $T$ translates and summing over the field now gives
+\[
+        h/4-T+1\le p/T+(1-1/T)7\sqrt p .
+\]
+For $h=H,T=32$ this is impossible for $p\ge10000$. For $h=H/2,T=64$ it is impossible for $p\ge65536$.
+
+For $5\le p<10000$ the full-height test leaves exactly $5,7,13,23$, taking $h=4$ as vacuous. But $C_h(1)$ maps to $\sum_{b<h,\ b\text{ odd}}\epsilon(b)b^w\bmod p$ under $\zeta\mapsto g^w$ for a compatible generator $g$ of $\GG$. At $h=4,4,8,16$ the four values are $3,2,3,4$, respectively, contradicting $A_0(1)C_h(1)=0$. This proves Theorem~\ref{th:fixed}(i), with a witness on the grid of denominator $pH$.
+
+\subsection{When four is missing}
+Let $p\ge19$. In sign classes $z\in\GG/\{\pm1\}$ let $f_i(z)$ count $2^i/u$ with $u\in U_i$. Denominator four gives
+\[
+                 f_0(z)+f_0(z/3)+2f_1(z)=2 .
+\]
+If $3$ has odd order, take $\chi$ of order $2^\tau$. Since $\chi(3)=1$, projecting this equality by the values of $\chi$ modulo sign gives total count $w$ from the two lists in each projected class. Multiplication by two permutes the projected classes. At least one $A_i(1)$ therefore has an odd coefficient. Apply \eqref{eq:quartic} at $H/2$. Below $65536$ only $23,53,59,127,181$ survive from $p\ge19$. For $53,127,181$ the preceding modular test at $4,4,8$ gives $24,2,163$. For $23,59$ we have $e=1$, so $A_i(1)$ is a unit at two and $C_h$ vanishes identically, since its degree is below $M$ and every $M$-th root is a zero. The pairs $(h,b)=(8,1),(16,3)$ respectively have $\psi(b)\ne\psi(h-b)$, a contradiction.
+
+If $3$ has even order, every odd $\chi$ has $\chi(3)\ne1$. Since $C_4(\epsilon)=1-\chi(3)$, all odd character sums of the multisets $\epsilon(u)/u$ vanish separately in the two groups. Each multiset is invariant under negation by character orthogonality. Two rows of $U_1$ in a common sign class would give repeated labels at four, so $U_1$ is empty. The values of $f_0$ alternate between zero and two along multiplication by three. Hence $4\mid\ord_p(3)$.
+
+Orient the odd rows to be $1\bmod4$ and put $A=\{1/u:u\in U'\}$ after orientation. Then
+\[
+                     A\sqcup(-3)A=\GG,\qquad -A=A.
+\]
+The second identity also follows from $9A=A$ and $-1\in\langle9\rangle$.
+
+\section{Two finite certificates}\label{sec:finite}
+In the missing-three case orient $U'$ to be $1\bmod3$ and again put $A=\{1/u:u\in U'\}$. Then $A\sqcup(-2)A=\GG$. In either case put $z=-2$ for three and $z=-3$ for four. The order of $z$ must be even. Set $r=v_2(\ord_p z)$, $s=\tau-r$, and choose $\chi(g)=\zeta$ of order $2^{s+1}$ for a generator $g$. Then $\chi(z)=-1$ and $S=\sum_{a\in A}\chi(a)\ne0$. To see this, let $F_j$ count exponents of $A$ modulo $2^\tau$. Then $F_j+F_{j-\log_g z}=w$, so $F$ has period $2^{s+1}$ and $F_j+F_{j+2^s}=w$. Thus
+\[
+           S=2^{r-1}\sum_{j=0}^{2^s-1}(2F_j-w)\zeta^j\ne0
+\]
+by odd coefficients and the degree of $\zeta$. In the case of four the character is even, since $r=v_2(\ord_p3)\ge2$.
+
+For $d=3,4$ define periodic character weights on integers by
+\[
+ a_j=\begin{cases}
+  \chi(j)&d=3,\ j\equiv1\bmod3,\\
+  \chi(-j)&d=3,\ j\equiv-1\bmod3,\\
+  \chi(j)&d=4,\ j\text{ odd},\\
+  0&\text{otherwise}.
+ \end{cases}\qquad F(x)=\sum_{1\le j<dx}a_j .
+\]
+For each $h<p$ that is a power of three for $d=3$, or a power of two at least four for $d=4$, sum \eqref{eq:labels} with $pa\equiv1\bmod d$. The oriented rows are units modulo $h$. This gives $S F(h/d)=0$, using evenness in the second case. For clean primes with base $h=d$, \eqref{eq:F} likewise gives $F(\ell)=0$.
+
+Here is reproducible pseudocode for the finite test to $10^8$. Project $\zeta$ to $g^k$ in $\Fp$ for $k=w2^{r-1}$. The order of $z^w$ is found by successive squaring, so no primitive root has to be computed.
+\begin{quote}\small
+Enumerate primes by the sieve of Eratosthenes. For four start at $19$ and discard $\ord_p(3)$ not divisible by four. For three start at $5$ and discard odd $\ord_p(-2)$. For each allowed power $h<p$ add $j^k$ for positive odd $j<h$ in case four, or $b^k$ for $-h<b<h$, $b\equiv1\bmod3$ in case three. Discard the prime if any sum is nonzero modulo $p$.
+\end{quote}
+In case four no prime survives among $5\,761\,448$ primes. In case three the survivors are $5,7,17,23,53$. The first two lie below our stated range. Take $(p,h)=(17,9),(23,9),(53,27)$. Let $G$ be the group of units $1\bmod3$ modulo $h$ and $C_b=\chi(b)+\chi(b-h)$ for its representatives in $(0,h)$. The translations $T_u C(b)=C(bu)$ on $G$ satisfy
+\[
+                  \left(\sum_{u\in U'}\chi(1/u)T_u\right)C=0.
+\]
+The operator is invertible. Indeed, reduce modulo three in $\Z[i]$. The $|G|$-th power becomes $S^{|G|}\operatorname{Id}$ by Frobenius. For $23,53$, the orders of $-2$ are $22,52$, and $S=\pm11,\pm26$. For $17$ the order is eight and $S=4(\pm1\pm i)$. All are nonzero modulo three. The determinant is therefore nonzero in characteristic zero. But the projections of $C_b$ at $b=4,4,10$ are $14,2,2$ respectively, a contradiction.
+
+
+\section{Prime samples for three and four}
+Let $p\ge10^8$, $Y=p/d$, $L=\log Y>17$ and $a=1/9$ for three or $1/6$ for four. Lemma~\ref{lem:clean} applies to $h=d$ and $aY<\ell<Y$, since the length is at least $p/96-1$. We prove that more than $.007Y/L$ primes there have $F(\ell)\ne0$. All must divide every member of $U$. In either case $.007Y/L>551\log(2p)$, by checking $10^8$ and monotonicity of $p/(\log(p/d)\log(2p))$. This will finish Theorem~\ref{th:fixed} by Section~\ref{sec:descent}.
+
+Use the measure $\mu=\sum_{aY<\ell<Y}(\log\ell/Y)\delta_{\ell/Y}$ on prime indices. As $aY>3\,594\,641$, Dusart \cite[Theorem 5.2]{du} gives
+\[
+ E(t)=\frac{\vartheta(Yt)-Yt}{Y},\qquad |E(t)|<.2t/\log^2(Yt),\qquad
+ \vartheta(x)=\sum_{\ell\le x,\ \ell\ {\rm prime}}\log\ell .
+\]
+Thus $\mu([a,1])<1$. If $|E(t)|\le e\,w(t)$ on $[a,1]$, partial summation bounds the difference of the integrals of $u$ against $\mu$ and $dt$ there by
+\begin{equation}\label{eq:error}
+ e\left(w(1)|u(1)|+w(a)|u(a)|+w(1/2)|\Delta u(1/2)|
+                        +\int_a^1w(t)|u'(t)|\,dt\right),
+\end{equation}
+for piecewise smooth functions with a possible jump at $1/2$. None of these endpoints is a sample point.
+
+Write $f(t)=F(Yt)/(R\sqrt p)$ with $R$ specified below and $g$ for a partial sine sum. At each sample $t_\ell=\ell/Y$ the open interval of radius $1/p$ contains no jump of $f$ because $a_{d\ell}=0$. These intervals are disjoint and contained in $[0,1]$. Averaging on each, using Cauchy and the triangle inequality, gives
+\begin{equation}\label{eq:tail}
+ \|f-g\|_{L^2(\mu)}\le\sqrt{dL/2}\,\|f-g\|_{L^2[0,1]}+\|g'\|_\infty/p .
+\end{equation}
+Let $T$ be the sample points with $f\ne0$. On its complement in the samples one has $g=g-f$.
+
+\subsection{The period for four}
+Here $R=1$. On $[0,1]$ the coefficients $c_k=2\int f(t)\sin(k\pi t)\,dt$ satisfy
+\[
+     c_k=\frac{(-1)^k\chi(2)\tau_\chi\overline{\chi(k)}}{\pi k\sqrt p},
+     \qquad \tau_\chi=\sum_{j\bmod p}\chi(j)e^{2\pi i j/p}.
+\]
+Indeed the sum over odd $1\le j<p$ vanishes by evenness. Integrating each jump leaves cosines and $j=p-2u$ gives half a complete Gauss sum. Orthogonality gives $|\tau_\chi|=\sqrt p$.
+For $J=\lceil64L\rceil$, take the first $J$ terms for $g$ and put $q(t)=\sin(\pi t)$. Then
+\[
+ |\textstyle\int_0^1gq|=1/(2\pi),\quad
+ \|g\|_2\le1/\sqrt{12},\quad \|f-g\|_2\le1/(\pi\sqrt{2J}),
+\]
+\[
+ \|g'\|_2\le\sqrt{J/2},\quad \|g'\|_\infty\le J,\quad
+ \|g\|_\infty\le B=(1+\log J)/\pi\le L/(2\pi).
+\]
+Since $tY/\log^2(tY)$ increases, use $w(t)=1,e=.2/L^2$ in \eqref{eq:error}. With $J\le65L$ the following bounds follow by Cauchy.
+\[
+\begin{aligned}
+ |\textstyle\int gq\,d\mu-\int_a^1gq|&\le e(B+\sqrt{J/2}+\pi/\sqrt{12})<.020,\\
+ \int |g|^2\,d\mu&\le 1/12+e(B^2+\sqrt{J/6})<.100,\\
+ \int q^2\,d\mu&\le1/2+3e<.503 .
+\end{aligned}
+\]
+In \eqref{eq:tail} the right hand side is below $.040$. Also $|\int_0^a gq|\le\pi a^{3/2}/6<.036$. Therefore
+\[
+ \sqrt{.100\,\mu(T)}\ge\left|\int_Tgq\,d\mu\right|
+ \ge1/(2\pi)-.036-.020-.040\sqrt{.503}>.074 .
+\]
+In particular $\mu(T)>.05$.
+
+\subsection{Folding a period of length three}
+Take $R=1$ for even $\chi$ and $R=\sqrt3$ for odd $\chi$. The sequence $a_j$ is even of period $3p$, has sum zero over a period, and satisfies $a_{2j}=-a_j$ because $\chi(-2)=-1$. Thus $f$ is odd almost everywhere with period three. The sine coefficients on $[0,3/2]$ are
+\[
+ c_k=\frac1{\pi k R\sqrt p}\sum_{j\bmod3p}a_j e^{2\pi i k j/(3p)}
+                 \quad\text{for the basis }\sin(2\pi kt/3).
+\]
+The Chinese remainder theorem yields a Gauss sum of modulus $\sqrt p$ or zero and the factor $z+\chi(-1)z^{-1}$ with $z=\exp(2\pi i k(p^{-1}\bmod3)/3)$. Hence
+\[
+ |c_1|=1/\pi,\qquad |c_k|\le(1+\one_{3\mid k})/(\pi k),\qquad c_{2k}=-c_k/2 .
+\]
+Keeping the even frequencies shows $f(t)+f(t+3/2)=-f(2t)$ in $L^2$. Thus $f(3/2-t)=f(t)+f(2t)$. Reflecting the part of the first sine integral beyond one and then changing variables gives
+\[
+ \int_0^1 f q=3c_1/4,\qquad
+ q(t)=(1+\one_{t<1/2})\sin(2\pi t/3)+\tfrac12\sin(\pi t/3).
+\]
+For $J=\lceil144L\rceil$, take the first $J$ sine terms for $g$. On $[0,3/2]$ Parseval gives
+\[
+ \|f\|_2,\|g\|_2\le1/\sqrt6,\quad
+ \|f-g\|_2\le1.23/(\pi\sqrt J),\quad
+ \|g'\|_2\le d_1=\sqrt{2J/3}.
+\]
+Here $\sum_{k>J}(1+3\one_{3\mid k})/k^2\le1/J+1/(J-2)$. Also $\|g'\|_\infty\le4J/3$ and $\|g\|_\infty\le B=.225L$, by bounding the harmonic sums by $(1+\log J+(1+\log(J/3))/3)/\pi$.
+
+Use $w(t)=t$ and $e=.2/(L-2.2)^2$ in \eqref{eq:error}. The function $q$ is at most $\min(2,1.5\pi t)$ on the first half and $1.5$ on the second. On $[0,1]$, $\|tq\|_2\le.91$ and $\|tq'\|_2\le2.73$, with piecewise derivative. The weighted endpoint and jump terms for $q$ total less than $1.81$. Its squared integral is at most $(1.5\pi)^2/24+1.125$, with extra cost below $.03$ for prime sampling. Thus
+\[
+\begin{aligned}
+ \|q\|_{L^2(\mu)}&<1.5,\\
+ |\textstyle\int gq\,d\mu-\int_a^1gq|&\le e(1.81B+.91d_1+2.73/\sqrt6)<.042,\\
+ \textstyle\int |g|^2\,d\mu&\le1/6+e((1+a)B^2+2d_1/\sqrt6)<.213 .
+\end{aligned}
+\]
+For the numerical bounds substitute $J\le145L$ and $L\ge17$. Equation \eqref{eq:tail} gives $\|f-g\|_{L^2(\mu)}<.041$. The losses from $\int_0^a f q$ and $\int_a^1(f-g)q$ are below $1.5\pi a^{3/2}/\sqrt{18}<.042$ and $1.5\cdot1.23/(\pi\sqrt J)<.012$, respectively. Consequently
+\[
+ 2\sqrt{.213\,\mu(T)}
+ \ge\left|\int_Tgq\,d\mu\right|
+ \ge 3/(4\pi)-.042-.012-.042-1.5\cdot.041>.081.
+\]
+This gives $\mu(T)>.007$. Each point weighs at most $L/Y$, proving the claimed count in both cases and completing Theorem~\ref{th:fixed}.
+
+
+\section{A divisor that may grow with the prime}
+We prove Theorem~\ref{th:scale}. Take $h=2d$, $Y=p/h$ and $\ell$ prime in $(Y/2,Y)$. Lemma~\ref{lem:clean} applies for large $p$ since $p/h^2\gg p^{1-2\delta}$. We show that at least $Y/(10\log p)$ of the primes divide all of $U$.
+
+\subsection{Choosing a family of tests}
+For $r\bmod h$ let $f_r$ count the multiset in the two sums defining $D_r$ in \eqref{eq:F}, including the signs. No row occurs at $r=0,d$, so in any one $f_r$ a row occurs at most once. The total mass across $r$ is $p-1$ and each mass is at most $(p-1)/2$. Let $m$ be the number of nonempty classes and fix a large integer $R$ to be specified later.
+
+If $m\le2R+2$, some nonprincipal $\chi$ has $D(\chi)\ne0$, as a nonempty $f_r$ cannot be constant. Use just this character. Otherwise take a class of least positive mass, with support size at most $(p-1)/m$. Orthogonality and Cauchy give
+\[
+ (p-1)\sum_y f_r(y)^2=\sum_\chi |D_r(\chi)|^2
+ \le \#\{\chi:D_r(\chi)\ne0\}\left(\sum_y f_r(y)\right)^2.
+\]
+There are at least $m$ such characters. Discarding the principal and quadratic characters and selecting from conjugate pairs gives $R$ nonreal characters, distinct and pairwise nonconjugate.
+
+For each selected $\chi_i$ normalize $D(\chi_i)$ to Euclidean norm one, writing its entries as $d_{i,r}$. For integers $1\le a\le16\log p$ put
+\[
+ Z_i(x)=\frac{b_i}{\sqrt a}\sum_{j=1}^{ha}
+     \Re\big(d_{i,j\bmod h}\chi_i(hx+j)\big),\qquad
+ b_i=\begin{cases}1&\chi_i\text{ quadratic},\\\sqrt2&\text{otherwise}.\end{cases}
+\]
+The endpoint weights vanish. If $x,x+a$ are both clean primes, every $Z_i(x)$ is zero.
+
+In a comparison model $Z^*$, replace $hx+j$ by independent uniform elements $T_j$ of $\GG$, using the \emph{same} $T_j$ for all characters at a given $j$. Write $Z^*$ as the sum of $a$ independent period vectors divided by $\sqrt a$. Each vector has mean zero and covariance the identity by character orthogonality. Quadratic weights are real. Every fixed even moment of each coordinate is bounded uniformly in $h$. In the expansion all singleton indices disappear and each multiplicity $e\ge2$ costs at most $\sum_r|d_{i,r}|^e\le1$.
+
+Given $\varepsilon>0$, we need a fixed nonnegative real polynomial $Q$ such that
+\begin{equation}\label{eq:Q}
+      Q(0)=1,\qquad \E Q(Z^*)\le\varepsilon+O_Q(1/a).
+\end{equation}
+For one character, moments of order $2v$ equal $(2v-1)!!+O_v(1/a)$, since pairings of $v$ distinct periods give the leading term. Use the Hermite polynomials generated by $\exp(tx-t^2/2)=\sum H_j(x)t^j/j!$. For a standard normal $G$, multiplying generating functions gives $\E H_i(G)H_j(G)=\one_{i=j}j!$. Put
+\[
+ R_N(x)=\sum_{j=0}^N H_{2j}(0)H_{2j}(x)/(2j)!,\qquad
+ Q(x)=\big(R_N(x)/R_N(0)\big)^2 .
+\]
+Its Gaussian mean is $1/R_N(0)$, tending to zero since $R_N(0)=\sum_{j=0}^N\binom{2j}{j}/4^j$. This proves \eqref{eq:Q}.
+
+For $R\ge2/\varepsilon$ characters use $Q(z)=(1-R^{-1}\sum_i z_i^2)^2$. Pairing the period indices gives
+$\E (Z_i^*)^2(Z_j^*)^2=1+2\one_{i=j}+O(1/a)$.
+The term with four equal period indices is bounded using the uniform fourth moments. Hence $\E Q(Z^*)=2/R+O(1/a)$. This keeps the degree at four when the number of residue classes is large.
+
+\subsection{Controlling the errors on progressions}
+For distinct roots $\alpha_j$ and nonprincipal characters $\lambda_j$, $1\le j\le b$, the sum of $\prod_j\lambda_j(t-\alpha_j)$ over a consecutive interval of length at most $p$ is $O_b(\sqrt p\log p)$. Indeed write all characters as powers of a generator, with exponents $1,\ldots,p-2$, obtaining a polynomial with $b$ distinct roots. The complete sum against $\exp(2\pi i vt/p)$ costs at most $b\sqrt p$ by Fu and Wan \cite[Theorems 4.5 and 4.6]{fw} with extension degree one. At zero frequency the polynomial is not a $(p-1)$-st power. At nonzero frequency $vt$ has a simple pole at infinity and cannot be $r^p-r$. The four degree parameters are $(b,1,0,0)$. Complete the interval as in Lemma~\ref{lem:clean}.
+
+For $k=\deg Q$, any modulus $1\le M<p$ and any residue $c$, this gives
+\begin{align}
+ \sum_{\substack{Y/2<x<Y\\x\equiv c\ (M)}}Q(Z(x))
+ &=\frac{Y}{2M}\E Q(Z^*)+O_{Q,R}(\mathcal E),\label{eq:AP}\\
+ \mathcal E&=\sqrt p\log p\,\big((1+a)^{k/2}+(1+ah)^2\big).\nonumber
+\end{align}
+Indeed substitute $x=c+Mt$ and expand real parts. Combine all factors at the same $j$ into one character. Removing trivial factors costs at most $k$ exceptional roots. The other roots are distinct as $ha<p$ and $p\nmid hM$. If no factors remain the model expectation of that character product is one, otherwise zero. The coefficient sum in each linear form is at most $\sqrt{2a}\sum_r|d_{i,r}|$. This is $O_R(\sqrt a)$ in the first case and at most $\sqrt{2ah}$ in the quartic case, proving \eqref{eq:AP}.
+
+\subsection{Prime pairs and descent}
+Choose $\beta>0$ so $6\beta+3\delta<1/2$, and put $s=\lfloor p^\beta\rfloor$. Fix even $a\le16\log p$. Work with squarefree integers. Let $g(n)$ be the fraction of residues satisfying $n\mid x(x+a)$, and let $l(n)=\prod_{q\mid n}g(q)/(1-g(q))$ over primes $q$. All $g(q)<1$ because $a$ is even. Write $G_s=\sum_{n\le s}l(n)$ and define weights by
+\[
+ y_r=\sum_{r\mid b,\ b\le s}\lambda_b g(b)=\mu_{\rm Mob}(r)l(r)/G_s .
+\]
+Inversion gives $\lambda_1=1$ and $|\lambda_b|\le1/g(b)\le b$. Expanding $1/g((b,c))=\sum_{r\mid(b,c)}1/l(r)$ yields
+\[
+     \sum_{b,c\le s}\lambda_b\lambda_c g([b,c])
+        =\sum_{r\le s}y_r^2/l(r)=1/G_s .
+\]
+At prime pairs with both entries greater than $s$ the square of the sum of $\lambda_b$ over $b\le s$ dividing $x(x+a)$ is one. Multiply this square by $Q(Z(x))$ and sum over $Y/2<x<Y$. Equations \eqref{eq:Q} and \eqref{eq:AP} bound the number of clean prime pairs by
+\[
+ \frac Y{2G_s}\left(\varepsilon+O_Q(1/a)\right)+O_{Q,R}(s^6\mathcal E).
+\]
+There are at most $s^2$ pairs of weights, each product bounded by $s^2$, and at most $s^2$ roots for the modulus $[b,c]$.
+
+For $B(a)=\prod_{q\mid a}(1+2/q)$ one has $G_s B(a)\gg\log^2 s$. Indeed the product dominates the squarefree sum of $2^{\omega(n)}/n$ up to $s$ by separating primes dividing $a$, where $\omega$ counts distinct prime factors. This sum in turn dominates a constant times the unrestricted sum of the divisor count divided by $n$. Factor off the part supported on prime powers of exponent at least two, whose weighted divisor sum converges by the Euler product. The unrestricted sum is $\gg\log^2s$ by taking both divisors in an ordered factorization at most $\sqrt s$. Also $\sum_{a\le X}B(a)\ll X$ by expanding the product.
+
+Summing over even $a\le16\log p$ gives
+\[
+ O_\beta(\varepsilon Y/\log p)+O_{\beta,Q}(Y\log\log p/\log^2p)+o_{Q,R}(Y/\log p).
+\]
+The last term follows from $6\beta+3\delta<1/2$. First choose $\varepsilon$ small enough that the first term is below $.05Y/\log p$, then fix $R,Q$, and finally let $p$ grow. If fewer than $Y/(10\log p)$ primes in our interval divide all of $U$, the prime number theorem gives at least $.3Y/\log p$ clean primes for large $p$. The sum of consecutive gaps is below $Y/2$, giving at least $.2Y/\log p$ pairs in the tested range, a contradiction.
+
+Finally use Section~\ref{sec:descent} with $C=2h$, $b=36h$, $\eta=1/(1000h)$. For large $p$, $x\le6h/p<1/2$, and \eqref{eq:conditions} follows from $h^2\log^2p=o(p)$ and $h^3=o(p)$. This proves Theorem~\ref{th:scale}.
+
+\section{Verification and remaining cases}
+The finite tests are integer computations over primes, with no enumeration of speed magnitudes. From \path{checks/} run \texttt{python -B run.py supplement}. The pertinent scripts in \path{supplement/rounds/R005/P/} are \texttt{quartic.py}, \texttt{even\_test.py} and \texttt{triadic.py}. The small-prime and large-prime arguments overlap at the stated cutoffs. The general exponent has no practical cutoff here. The assumptions \eqref{eq:split} and a missing divisor are substantive. In particular these arguments do not rule out lists where different rows supply multiples of all small divisors.
+
+
+\paragraph{Contribution and prior work.}
+Silver \cite[\S3, Theorem~1.3(b,c)]{silver} gives the odd and mixed dyadic cases for $p\equiv3\bmod4$ in the indicated ranges, together with a moment test and finite verification for odd quotients. Here we give proofs for all prime residue classes at the stated cutoffs, a test for the missing divisor three and an asymptotic range of missing divisors. The finite claims concern the listed integer tests.
+
+\paragraph{Research process.}
+The author initiated the project. OpenAI Codex was used extensively for the mathematics,
+programming, drafting and internal checks. This report makes no claim of formal verification
+or publication priority.
+
+\begin{thebibliography}{9}
+\bibitem{silver} D.~H. Silver, \emph{Lonely Runner}, revision ce90a919, \href{https://github.com/silverdavi/lonely-runner/blob/ce90a919f375cc6b2a72b9d4efe2ee3a8791472a/proofs/THEOREMS_K18.md}{theorem catalogue}, section 3, and \href{https://github.com/silverdavi/lonely-runner/blob/ce90a919f375cc6b2a72b9d4efe2ee3a8791472a/lean/LonelyRunner/DyadicCriticalSplit.lean}{DyadicCriticalSplit.lean}.
+\bibitem{du} P. Dusart, \emph{Estimates of Some Functions Over Primes without R.H.}, \href{https://arxiv.org/pdf/1002.0442}{arXiv:1002.0442}, Theorem 5.2.
+\bibitem{fw} L. Fu and D. Wan, \emph{A Class of Incomplete Character Sums}, \href{https://arxiv.org/pdf/1303.3650v3}{arXiv:1303.3650v3}, Theorems 4.5 and 4.6.
+\end{thebibliography}
+\end{document}
