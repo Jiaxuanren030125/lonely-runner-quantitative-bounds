@@ -1,0 +1,57 @@
+3 1 0 0 0 1 27/4 2 3/4 39/8 0
+33 6 1 2 0 3 7/2 6 1/2 9/4 0
+333 30 3 16 0 11 2 28/3 3/8 17/16 0
+3333 235 20 154 0 61 0 20 3/16 -15/32 2
+335 67 0 14 4 49 41/16 58/7 7/16 47/32 0
+  cross-checks 1 high [('116/5', 40), ('22', 2), ('230/11', 12), ('314/13', 4)]
+scan 33333 prefixes 61 total 4037 kept 2890 K 314/13 minPhi13 3/16 equal 0 argmax 55 hist ((3, 5), (4, 7), (5, 6), (7, 3)) rows 000+++0 00+-0+0 0+--000 +-0-000 +00+00+
+  cross-checks 2 high [('128/5', 24), ('146/7', 4), ('152/7', 12), ('158/7', 8), ('160/7', 20), ('22', 24), ('232/11', 24), ('240/11', 12), ('26', 2), ('306/13', 2), ('326/15', 8), ('480/23', 24), ('64/3', 24)]
+scan 33335 prefixes 61 total 185815 kept 137627 K 26 minPhi13 0 equal 2 argmax 55 hist ((3, 4), (4, 3), (5, 3)) rows 000+++ 00+-0+ 0+--00 +-0-00 ++++0-
+3335 1000 2 237 116 645 17/16 66/5 5/16 9/32 0
+  cross-checks 13 high [('106/5', 2), ('85/4', 22)]
+scan 33355 prefixes 645 total 1215717 kept 977939 K 85/4 minPhi13 9/16 equal 0 argmax 610 hist ((3, 3), (4, 3), (5, 6), (6, 1), (7, 2)) rows 000+0++ 00+-00+ 0+--000 +--++00 ++0++0+
+3355 7682 57 2054 940 4631 11/16 78/5 5/16 -3/32 0
+  cross-checks 99 high [('122/5', 12), ('22', 34)]
+scan 33555 prefixes 4631 total 9866219 kept 8549910 K 122/5 minPhi13 3/16 equal 0 argmax 4544 hist ((3, 2), (5, 4), (7, 1)) rows 000+++0 00+-0+0 0+--+-0 +---0+0 0+--0++
+35 6 0 1 0 5 93/16 34/11 11/16 131/32 0
+355 231 5 63 8 155 63/16 6 9/16 81/32 0
+3555 27308 259 6916 2449 17684 175/64 270/31 31/64 195/128 0
+  cross-checks 452 high []
+scan 35555 prefixes 17684 total 45189766 kept 41124587 K 350/23 minPhi13 31/16 equal 0 argmax 17372 hist ((3, 1), (5, 6), (7, 1)) rows 000+0++ 00+-+-+ 0+--0+- +-0--0+ +-0-0+-
+5 1 0 0 0 1 145/16 2/3 15/16 215/32 0
+55 12 1 3 0 8 65/8 10/7 7/8 95/16 0
+555 291 8 71 8 204 25/4 10/3 3/4 35/8 0
+5555 39411 486 8171 2439 28315 35/8 6 5/8 45/16 0
+  cross-checks 909 high []
+scan 55555 prefixes 28315 total 90872477 kept 85587692 K 334/31 minPhi13 59/16 equal 0 argmax 27963 hist ((5, 8), (7, 1)) rows 00+++++ 0+---0+ 0--0--+ +--+00- +++0-0+
+  cross-checks 6 high [('254/11', 48), ('492/23', 24)]
+scan 33337 prefixes 43 total 513227 kept 324287 K 254/11 minPhi13 1/4 equal 0 argmax 32 hist ((3, 5), (4, 3), (6, 2), (7, 1)) rows 000+++0 00+-0+0 0+--000 +-00-00 +++++-+
+  cross-checks 46 high []
+scan 33357 prefixes 281 total 4564063 kept 3197285 K 146/9 minPhi13 11/8 equal 0 argmax 266 hist ((3, 3), (4, 1), (5, 1), (7, 2)) rows 000+++00 00+-0+00 0+--0000 +---0+00 +0-+-+++
+  cross-checks 65 high []
+scan 33557 prefixes 383 total 6475963 kept 4977177 K 170/9 minPhi13 1 equal 0 argmax 348 hist ((3, 2), (5, 3), (7, 2)) rows 000+++00 00+-0+00 0+---+00 +-0-+-00 ++0+-+++
+  cross-checks 1 high []
+scan 35557 prefixes 16 total 41308 kept 28602 K 78/7 minPhi13 13/4 equal 0 argmax 13 hist ((3, 1), (5, 4), (7, 4)) rows 000+0++0 00+-+-+0 0+--0-+0 +-0-0+-0 +++-0+++
+55557 all prefixes safe by estimate
+  cross-checks 1 high []
+scan 33339 prefixes 3 total 2187 kept 1037 K 978/47 minPhi13 61/128 equal 0 argmax 0 hist ((3, 5), (4, 3), (6, 2), (9, 1)) rows 000+++000 00+-0+000 0+--00000 +-00-0000 +++++-+++
+33359 all prefixes safe by estimate
+33559 all prefixes safe by estimate
+35559 all prefixes safe by estimate
+55559 all prefixes safe by estimate
+  cross-checks 1 high []
+scan 333311 prefixes 2 total 1458 kept 682 K 3862/191 minPhi13 69/128 equal 0 argmax 0 hist ((3, 5), (4, 3), (6, 2), (11, 1)) rows 000+++00000 00+-0+00000 0+--0000000 +-00-000000 +++++-+++++
+333511 all prefixes safe by estimate
+335511 all prefixes safe by estimate
+355511 all prefixes safe by estimate
+555511 all prefixes safe by estimate
+3337 1259 2 48 401 808 111/64 238/23 23/64 107/128 0
+  cross-checks 50 high []
+scan 33377 prefixes 317 total 4917469 kept 4134796 K 38/3 minPhi13 35/16 equal 0 argmax 298 hist ((3, 3), (4, 1), (7, 3)) rows 000+00++0 00+-000+0 0+--00000 +---++0+0 +0-++0-++
+3357 19176 8 808 5180 13180 65/32 10 13/32 65/64 0
+  cross-checks 89 high []
+scan 33577 prefixes 549 total 8800539 kept 7657189 K 12 minPhi13 21/8 equal 0 argmax 304 hist ((3, 2), (5, 1), (7, 4)) rows 000+00++0 00+-000+0 0+--0+0+0 +---+0+-0 +---0+0++
+337 70 0 1 12 57 207/64 206/31 31/64 259/128 0
+3377 23710 75 1278 7122 15235 173/64 234/29 29/64 201/128 0
+  cross-checks 15 high []
+scan 33777 prefixes 98 total 1435746 kept 1266058 K 262/27 minPhi13 55/16 equal 0 argmax 24 hist ((3, 2), (7, 5)) rows 000+000++0 00+-0000+0 0+--0+++-0 +---+-00+0 ++--00+0++
