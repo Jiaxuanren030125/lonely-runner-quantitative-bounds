@@ -1,0 +1,29 @@
+constants, concavity, boundary rounding PASS
+rect O 0 5 floor(1e8 lower) 8500
+rect O 1 2 floor(1e8 lower) 2770
+rect O 37/250 2 floor(1e8 lower) 21549
+rect M 0 7 floor(1e8 lower) 7844
+rect M 1 1 floor(1e8 lower) 24659
+rect M 37/250 1 floor(1e8 lower) 1394457
+rect M 1 1 floor(1e8 lower) 1148281
+edge 37/250 4 24650 62325 floor(1e8 lower) 5485851
+edge 37/250 4 62325 100000 floor(1e8 lower) 629621
+edge 37/250 0 24650 52490 floor(1e8 lower) 2353235
+edge 37/250 -4 52489 100000 floor(1e8 lower) 16590711
+edge 213/250 2 24650 100000 floor(1e8 lower) 97341
+edge 213/250 -2 24650 100000 floor(1e8 lower) 446233
+edge 1 2 13165 24651 floor(1e8 lower) 40542
+edge 1 0 13165 24651 floor(1e8 lower) 1537683
+edge 1 -4 24650 37929 floor(1e8 lower) 53102
+edge 1 -2 24650 37929 floor(1e8 lower) 53390
+H 0 floor(1e10 lower) 6161787
+H 1 floor(1e10 lower) 4498968
+H 213/250 floor(1e10 lower) 5217354
+coarse measure at least 1841/4428675000
+uniform measure at least 1841/1540960200
+U 01 margin 1981/352000
+U 34 margin 2979/800000
+U 0134 margin 1781/660000
+U 3578 margin 30277/3300000
+U 3489 margin 1841/3300000
+PASS
