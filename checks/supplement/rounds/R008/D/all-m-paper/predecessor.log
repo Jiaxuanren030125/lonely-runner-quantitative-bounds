@@ -1,0 +1,7 @@
+six primes in (x,1.3x), 120 <= x < 10^6: 78469 pieces
+r= 2, P=  1: 866 triples
+r= 3, P=  2: 1267 triples
+r= 5, P=  6: 1863 triples
+r= 7, P= 30: 1630 triples
+r=11, P=210: 859 triples
+PASS: 6485 triples, digit 3 added only at (2, 14, 2)
