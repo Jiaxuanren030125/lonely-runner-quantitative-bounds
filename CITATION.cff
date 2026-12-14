@@ -4,7 +4,7 @@ title: "Quantitative Bounds and Local Spectra for the Lonely Runner Problem"
 authors:
   - family-names: "Ren"
     given-names: "Jiaxuan"
-version: "1.0"
+version: "1.1"
 repository-code: "https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds"
 license:
   - CC-BY-4.0
@@ -21,5 +21,5 @@ preferred-citation:
     - family-names: "Ren"
       given-names: "Jiaxuan"
   year: 2026
-  version: "1.0"
-  url: "https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds"
+  version: "1.1"
+  url: "https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/tag/v1.1"

@@ -1,8 +1,10 @@
 # Quantitative Bounds and Local Spectra for the Lonely Runner Problem
 
-**Jiaxuan Ren** · Research report · Version 1.0 · December 2026
+**Jiaxuan Ren** · Research report · Version 1.1 · Black-and-white edition · December 2026
 
-[Main report](Ren-Lonely-Runner-Report.pdf) · [Volume I](Ren-Lonely-Runner-Volume-I.pdf) · [Volume II](Ren-Lonely-Runner-Volume-II.pdf) · [All LaTeX sources and checks](Ren-Lonely-Runner-LaTeX-and-Checks.zip) · [SHA-256](SHA256SUMS.txt)
+[**Download LaTeX**](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/download/v1.1/Lonely-Runner-Black-and-White.tex) · [**Read the PDF**](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/download/v1.1/Lonely-Runner-Black-and-White.pdf) · [Checksums](SHA256SUMS.txt)
+
+The report and 22 studies are collected in a single 399-page volume. Both diagrams and all bibliographies are included in the editable source. The tables of contents on pages 12 and 182 link to each study. Version 1.1 changes the presentation only. [Version 1.0](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/tag/v1.0) preserves the separate volumes, programs and certificates.
 
 ## Introduction
 
@@ -65,7 +67,19 @@ Start with the 11-page report. The page ranges below count the contents page of 
 | L5 | 177–201 | [Single replacements in the lonely runner problem](papers/single-replacement.tex) |
 | L6 | 202–218 | [A logarithmic bound and a limit law for local lonely runner spectra](papers/local-spectrum.tex) |
 
-## Reproduce the edition
+## Compile the black-and-white edition
+
+Download [the single LaTeX file](Lonely-Runner-Black-and-White.tex) and run
+
+```sh
+tectonic --untrusted Lonely-Runner-Black-and-White.tex
+```
+
+Alternatively, run XeLaTeX until the cross-references settle. Use a TeX distribution with TeX Gyre Pagella and Heros. No separate figures or bibliography files are needed. The published PDF includes additional Unicode mappings for searching and copying mathematical symbols.
+
+## Reproduce the original separate volumes (v1.0)
+
+[Report](Ren-Lonely-Runner-Report.pdf) · [Volume I](Ren-Lonely-Runner-Volume-I.pdf) · [Volume II](Ren-Lonely-Runner-Volume-II.pdf) · [LaTeX sources and checks](Ren-Lonely-Runner-LaTeX-and-Checks.zip)
 
 The repository contains the full articles in [papers/](papers/) and the [verification suites](checks/). For the checksummed archival version, extract [the source archive](Ren-Lonely-Runner-LaTeX-and-Checks.zip), open the `lonely-runner-v1` directory and run the commands there. The internal SHA-256 manifest covers every other file inside the archive. The two citation files and this guide include repository information in the GitHub edition. Run the checksum command inside the extracted archive. Additional files created during compilation are ignored.
 
@@ -111,7 +125,7 @@ The replays do not prove the reduction to the finite cases. External mathematica
 
 ## Citation and licenses
 
-Ren, Jiaxuan (2026). *Quantitative Bounds and Local Spectra for the Lonely Runner Problem*. Research report, version 1.0. [GitHub](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds).
+Ren, Jiaxuan (2026). *Quantitative Bounds and Local Spectra for the Lonely Runner Problem*. Research report, version 1.1 (black-and-white edition). [GitHub](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/tag/v1.1).
 
 Use [CITATION.bib](CITATION.bib) or [CITATION.cff](CITATION.cff). For a specific claim, add the study code and theorem or section number, and cite the relevant original sources directly. See [references.bib](references.bib) and the bibliography of each study.
 

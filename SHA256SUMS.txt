@@ -1,3 +1,5 @@
+484a4f6eb1ab481f9dc6de9d098c2cbb9b45107d2351cc900e4ebeb499983a4f  Lonely-Runner-Black-and-White.tex
+64b662c2505a8cda2a4dc109c24075b4a4d53c9e9a7e2086104365b33da2c7cf  Lonely-Runner-Black-and-White.pdf
 ed71fd658942076c4ea12f9a0df91bdbaae85e9811f4ae12c57fe7b6ebc9e1a7  Ren-Lonely-Runner-LaTeX-and-Checks.zip
 949d91162e6dbe75d50bd3c3bedf2fdd1cf457db7634ad3b3da7c4c0229a6d74  Ren-Lonely-Runner-Report.pdf
 8b2050c5c650b5d5b1bfa731d52914162e8431ee75c53de369a7bacd057e9da1  Ren-Lonely-Runner-Volume-I.pdf
