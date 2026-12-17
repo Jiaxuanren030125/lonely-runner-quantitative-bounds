@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "tests": [
+    {
+      "path": "upstream/centres.py",
+      "description": "Pair integrals, centre ownership and reduced denominators",
+      "source_sha256_lf": "7b7e0667aa2a6579d3546cec6694f15c04cf21acd1fb1b3f042920807908a264",
+      "output_sha256_lf": "95b6f0604cc0ea9400a0479ef1ac810b12cfd0e95f00b16ddf0a697a2f774d1d"
+    },
+    {
+      "path": "upstream/historical_scalar.py",
+      "description": "Dyadic certificate for the earlier variable-span scalar inequality",
+      "source_sha256_lf": "795283492cd3cec2b8844aa016b7ebd170e12876435217a53cf07711140768da",
+      "output_sha256_lf": "240dc935f8fe3fd2339c7dc0fcfc64471327293e7279391fa8273cea307c1f07"
+    },
+    {
+      "path": "upstream/local_sieve.py",
+      "description": "Prime determinants, kernel lines and integral frame quotients",
+      "source_sha256_lf": "1c06cdbc724d1a1b5a6fa0da328693e7a14eefc8ee6835c2c1e0455bb40a6c6a",
+      "output_sha256_lf": "097064714562174aa4ad9e1ba2b9bf29719ae87010613614368aaa33ecc832e6"
+    },
+    {
+      "path": "upstream/four_rows.py",
+      "description": "Balanced sections, small determinants and earlier exponent margins",
+      "source_sha256_lf": "28b621f183d49394c36c406fa1e90d9b49348e6fe220a7ca0a407a09cc70f06d",
+      "output_sha256_lf": "2b8abad138de0a4a8816d86652a9d98492fdea0c21c4e8e44833c1658d60cecf"
+    },
+    {
+      "path": "upstream/resultant.py",
+      "description": "Two prescribed common points, content and degree drops",
+      "source_sha256_lf": "eead37ca7e8a4be4b41bc19fa6861d45905aa26a0f9d853291df16f4b454ac6e",
+      "output_sha256_lf": "55a8d7d5935262291cc335850682ae5da3dd57776e6990bebd100bbec7e0c02e"
+    },
+    {
+      "path": "upstream/axis.py",
+      "description": "One-axis reconstruction and eighth moments of unit products",
+      "source_sha256_lf": "726877ad144774b8535845dde35e8e4d0d8b9815fbb9dabae81730098acb41d0",
+      "output_sha256_lf": "0bafe1e4ff9906230cb7f3b27100a07112959cb7612ed59b9bd73a9051d1fadd"
+    },
+    {
+      "path": "historical/cells.py",
+      "description": "Actual closed triple cells and affine fourth-row overlaps",
+      "source_sha256_lf": "4b1b168b8df624d4ea6c2b1ab23454bf6b3a21432d6813486aa963e22d54b5c0",
+      "output_sha256_lf": "d0068c9afb6edd36dbaa64604db1ec2ef01e4800fd33c79e8bdc56628eb7da28"
+    },
+    {
+      "path": "historical/lattice.py",
+      "description": "Integral kernel reduction and projected divisibility",
+      "source_sha256_lf": "5f5c205ef6a9cb9d73a06ebb2ecd4386b3f27c8f24145c294c7fa46fe75c37e2",
+      "output_sha256_lf": "ac567925c512643ce7bd4869369d4bc4d45371e32b486ed153971e5b9094c043"
+    },
+    {
+      "path": "historical/crt.py",
+      "description": "Chinese remainder obstruction and separate time sweeps",
+      "source_sha256_lf": "56fefd39423e13ecfff57430db10b5e377634e5fb5b30f78fd554838452be83b",
+      "output_sha256_lf": "6f12a2aec59fc3e0670afdf7da8f2baccefda8315ac7f6258bbb18400769a549"
+    },
+    {
+      "path": "historical/digits.py",
+      "description": "First digits and simultaneous comparisons over prime windows",
+      "source_sha256_lf": "f8c1bf48c13c7e9a7e652aaa1b6e39edcf933f02cf8f856686fae9e52cca2a6f",
+      "output_sha256_lf": "e61e340fc14bc57bbb67dab25c97ef75edca02f91429d004e3ebe168be2bd60d"
+    },
+    {
+      "path": "historical/basis.py",
+      "description": "Unimodular binomial bases and shifted total degrees",
+      "source_sha256_lf": "ec257dc3f309821a9d66de8e806ffae8040e08a8110e30015da0713869ab51ce",
+      "output_sha256_lf": "f9036e58bc1d358bddfa48639f0f912912c0e145ac56cb8d59246a8b35689c49"
+    },
+    {
+      "path": "historical/ceiling.py",
+      "description": "Finite full-section ceiling and four parity patterns",
+      "source_sha256_lf": "a6273ea0066c390d0aee4a62133b5161e6e12b7f7f37f1cba1492003b5d03f5f",
+      "output_sha256_lf": "8bacc6358977645b2a38fa53df0670af074946604a54d5373c78ec50b182238c"
+    },
+    {
+      "path": "historical/capacities.py",
+      "description": "Seven four-row witnesses and the restriction at 2.856",
+      "source_sha256_lf": "53970d9b5c3e80f2ad04719646ca2136369374f7a2843f45f4811dbc99d7e1e4",
+      "output_sha256_lf": "34984ea99b2ef9f2f6c8e77a2a6b97b3be8850e0fae40f8057eb15f796dc4746"
+    },
+    {
+      "path": "historical/surfaces.py",
+      "description": "Historical unequal-width profiles and projected margins",
+      "source_sha256_lf": "0ec713aa3c0288abdbbce4ea43df622c01a1fff191e479622755eed7fd66dc01",
+      "output_sha256_lf": "e1c23ece7cac37a53e5dd7f534e5844c4d57687379130b0e48c6fab24db5979f"
+    },
+    {
+      "path": "historical/slices.py",
+      "description": "Degree-28 count, signed quotient offsets and cyclic averages",
+      "source_sha256_lf": "a60c91199d81245c55cd10e84fbdecbe519fb1bbfe9bdeea83732a8f501e472b",
+      "output_sha256_lf": "1eef6c014cab7204a307c31169aefc1662f4e4433d687b12db427ece1b8ae327"
+    },
+    {
+      "path": "historical/kernel.py",
+      "description": "Opposite edges, even moduli and normalized unit kernels",
+      "source_sha256_lf": "974fe98ac8025696eb9aeb85395b92fca88fab0b362c0e96b1732e7fd9d54b75",
+      "output_sha256_lf": "97b881429118e62557cfbba0b7fa35f60e1ddc1cfd46e13147574a2ff11cca09"
+    },
+    {
+      "path": "historical/cubics.py",
+      "description": "Sampled cubic Taylor identities at composite and prime moduli",
+      "source_sha256_lf": "e419a8377622e7abaa75136e7b98f14463ee4a50987d57c2443ef82a2d56bdd2",
+      "output_sha256_lf": "186e92783c3311847caddc514a0dc6a099bae79da8f37e2647995b748df03af2"
+    },
+    {
+      "path": "historical/quartics.py",
+      "description": "Quartic matching models and their perturbations",
+      "source_sha256_lf": "ecca37b961159c8b31b6989f52087a027375978e15627a0e63acd8e2acfbb8c4",
+      "output_sha256_lf": "80f4ead8527507c9484231d2598394540c62ef00e2cdb47bb0dbf79acaf74e5d"
+    },
+    {
+      "path": "sampling/endpoints.py",
+      "description": "Exit ownership, Fourier signs and two centred lift examples",
+      "source_sha256_lf": "2d0df5ef302b4a3f4a872799e1f79bcebc7888323ccd5bc4270b00f1b339175a",
+      "output_sha256_lf": "a2638b6d30a8fda11db1f5ab3a18e60b63707d4e112d06c3be41d60b98c3270c"
+    },
+    {
+      "path": "sampling/odd_kernel.py",
+      "description": "Odd primitive, narrow and wide arcs and frozen representatives",
+      "source_sha256_lf": "c1288cbf1c4cbf7da210cf4c87da3efa9663765273558899a4e0368e454395c0",
+      "output_sha256_lf": "7b848aeb11c647c44c023d60adc57f3969282ceb496217da58e48b9d3880f474"
+    },
+    {
+      "path": "sampling/fibres.py",
+      "description": "Joint residue labels, unit digits and actual endpoint lifts",
+      "source_sha256_lf": "6b8c44f330a35ddc5aa69318b3a2971677a33c9b2753c18dbf5d40069e50773b",
+      "output_sha256_lf": "f270bd0355b4d82bc606088b25ead42d0927de4fc8dfd09f3fb42926aec9864c"
+    },
+    {
+      "path": "sampling/blockers.py",
+      "description": "Union of blockers, derivative integrals and matching deficits",
+      "source_sha256_lf": "c45dea9d2659d9fe8ec28370bb59417c72e0302b011d8a61e1eb14fb3a4bd2ee",
+      "output_sha256_lf": "e54d475aee6cb969467c4594f7225e83c2e33a0b4dc817a89b85a6b6c0614f36"
+    },
+    {
+      "path": "sampling/matching.py",
+      "description": "Gap colours, third-row charges and finite arrays",
+      "source_sha256_lf": "4353f8926ef4f52b52bb6b955598254a7c86ddbde8f6d442fab4dfa805043825",
+      "output_sha256_lf": "313a6dbf56ee10f53e6d02356f03d50246a74b55620cb370f98723f5dabb73d5"
+    },
+    {
+      "path": "sampling/sparse.py",
+      "description": "Signed record subsets, sign reversal and permutation blocks",
+      "source_sha256_lf": "b02e50301685659211ea37c372b3e28e24d3d5d3f46e59556af4430f3d8a6c80",
+      "output_sha256_lf": "21b47307803282b65c5cd785d6a7ef8c42598092c696b78d0e209c12b448ccff"
+    },
+    {
+      "path": "sampling/interpolation.py",
+      "description": "Perturbed nodes, factorial bound and common-point constants",
+      "source_sha256_lf": "7016d6a2dc8bde6dda4091ce5dd7dd32fc9bbc7fa283194ecbd2edbc5ca0b29d",
+      "output_sha256_lf": "946ea68b76d0fc55b7bc38d5640624583d45c0747f91ddda42dfea362ac36e46"
+    },
+    {
+      "path": "sampling/probe_moments.py",
+      "description": "Covariances, both probe means and variance bounds",
+      "source_sha256_lf": "da78d5d5864d9cb088bbc548ce2d4d0c8badb8e48ae8c7093aebba9c552321fd",
+      "output_sha256_lf": "d7f2a823941dd6f546220e15aed0627f3b78f339b6e4096914b01a4b8190ed67"
+    },
+    {
+      "path": "sampling/elimination.py",
+      "description": "Elimination vectors with repeated rows and signed labels",
+      "source_sha256_lf": "6a461e03b3899eeeac0c0d1ba68abb0a1252dbaaeb0bc1e8d80a5abaa6c929f6",
+      "output_sha256_lf": "c7ed69124538e43c23e9b8552cecc369b327e58c1c6fb5788f98189b47447322"
+    },
+    {
+      "path": "sampling/grids.py",
+      "description": "Translated single offsets and parallel lifts with multiplicities",
+      "source_sha256_lf": "58c5409498fc662709139c7f48a4c0a70a48710c439676a39138a0d805ec3c37",
+      "output_sha256_lf": "c89bdc9c8efcf7d2e9fe9635538d8f5d0c4f53e05625589f9d6b5437dd64dd6e"
+    },
+    {
+      "path": "sampling/translation.py",
+      "description": "Exact continuous integrals and paired directional sums",
+      "source_sha256_lf": "e3717f98cc818bd9724bb48e9a77ea21ad54ad14fdf856e2b3d068357cd4d440",
+      "output_sha256_lf": "a06493769b948d4e619c7a75f3907f3d8fe05d2db6ba472e03ec53ab7e787daa"
+    }
+  ]
+}
