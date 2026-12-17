@@ -1,0 +1,493 @@
+\documentclass[11pt]{article}
+\input{../typesetting/lrc-style.tex}
+\renewcommand{\ShortTitle}{Arithmetic structure and height bounds}
+\begin{document}
+\ResearchTitle{Arithmetic Structure and Height Bounds\\in the Lonely Runner Conjecture}{Research monograph}
+\begin{abstract}
+For a finite set \(V\) of at most \(N\) distinct positive integers, let \(G_N(V)\) be the measure of times \(t\) modulo one for which every \(vt\) is at distance strictly greater than \(1/N\) from the integers. We give a proof that, for an absolute \(c>0\) and all sufficiently large \(N\), the inequality \(G_N(V)<c\) forces at least \(cN^2\) ordered pairs of distinct speeds with \(\max(u,v)/\gcd(u,v)<N^{2.856}\). No bound on the original speeds is imposed. The argument extracts a subfamily of polynomial height, separates additive structure, and turns a weighted excess of triple hits into equations on rational points. We compare the divisibility of determinants with the loss of rank caused by an equation through those points. The derivative at an actual rational zero limits the possible local divisibility. A four-row estimate restricts the coefficients. A fresh selection of five rows yields the contradiction. The result constrains near covers. The linear scale for prescribed subsets and the exact Lonely Runner Conjecture remain open in this project.
+\end{abstract}
+\ResearchNote
+
+\medskip\begingroup\ResearchLinks\endgroup\vfill
+\noindent{\color{Lagoon}\rule{\linewidth}{.6pt}}\par\smallskip
+\noindent{\sffamily\small\bfseries\color{Night}Reading guide}\par\smallskip
+{\small\noindent
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{\quad}r@{}}
+\hyperref[lead:main]{Theorem and examples}& The scope of the exponent & p.~\pageref{lead:main}\\
+\hyperref[entry:triples]{Simultaneous hits}& The analytic input to the arithmetic proof & p.~\pageref{entry:triples}\\
+\hyperref[force:exclude]{The final estimates}& Four rows followed by five & p.~\pageref{force:exclude}\\
+\hyperref[lead:deduction]{Proof of the theorem}& Assembly of the three inputs & p.~\pageref{lead:deduction}
+\end{tabular*}\par}
+\vspace{12pt}
+\clearpage\begingroup\renewcommand{\numberline}[1]{\makebox[2.25em][l]{#1}}\tableofcontents\endgroup\clearpage
+\section{A restriction on integer speeds}\label{lead:start}
+
+\subsection{The question and the result}
+Fix a runner and subtract its velocity from all the others. On a
+circle of circumference one, with all starts coincident, the distance
+of a runner of relative velocity \(v\) from the chosen runner at time
+\(t\) is \(\|vt\|=\min_{a\in\Z}|vt-a|\). The sign of \(v\)
+does not matter. This paper concerns the integer formulation, with
+\(n\) distinct positive relative speeds \(V\) and \(n+1\) runners
+including the chosen one. The distance in question is
+\[
+           M(V)=\max_{t\in\R/\Z}\min_{v\in V}\|vt\|.
+\]
+The Lonely Runner Conjecture asks whether \(M(V)\ge1/(n+1)\).
+The survey of Perarnau and Serra~\cite{lead-survey} discusses the
+relationship to other formulations. We study a necessary condition
+for a set of speeds to leave very little time at a slightly different
+type of threshold, in which the number of rows and the denominator are
+allowed to vary separately.
+
+\begin{definition}[Near cover and pair count]\label{lead:definitions}
+Take an integer \(N\ge3\) and a set \(V\subset\Z_{>0}\) with
+\(n=|V|\le N\). Use normalized Haar measure on \(\T=\R/\Z\).
+Define
+\[
+ \begin{aligned}
+ B_v&=\{t\in\T:\|vt\|\le 1/N\},&
+ G_N(V)&=\meas\!\left(\T\setminus\bigcup_{v\in V}B_v\right),\\
+ L(u,v)&=\frac{\max(u,v)}{\gcd(u,v)},&
+ P_b(V)&=\#\{(u,v)\in V^2:u\ne v,\ L(u,v)<N^b\}.
+ \end{aligned}
+\]
+A sequence with \(N\to\infty\) and \(G_N(V)\to0\) is a near cover.
+A row means one speed and its family of intervals. We always count
+both orders of a pair. Subsets keep the original \(N\).
+\end{definition}
+
+\begin{theorem}[Reduced pair height]\label{lead:main}
+There are absolute constants \(c>0\) and \(N_0\) such that for every
+\(N\ge N_0\) and every set \(V\) as in \cref{lead:definitions},
+\begin{equation}\label{lead:bound}
+             G_N(V)<c\quad\Longrightarrow\quad
+             P_{2.856}(V)\ge cN^2 .
+\end{equation}
+There is no restriction on \(\max V\) or \(\gcd V\).
+\end{theorem}
+
+The main question here is an inverse problem for overlapping
+families of intervals. Each row has measure \(2/N\).
+The hypothesis imposes a lower bound on the measure of the union,
+whereas the conclusion concerns the reduced numerator and denominator
+of a quotient of speeds. The exponent in \eqref{lead:bound} is the
+exact rational number \(357/125\). The proof does not specify \(N_0\)
+or \(c\). For real \(N\) one may use the integer result at
+\(\lfloor N\rfloor\) and reduce \(c\) by a factor of four. The
+avoidance measure can only decrease when the denominator is rounded
+down and the resulting qualifying pairs obey the original strict
+height bound.
+
+\begin{corollary}\label{lead:counter}
+Any set of \(n\) speeds violating the conjectured bound, for
+sufficiently large \(n\), has at least \(c(n+1)^2\) ordered pairs as
+in \eqref{lead:bound} with \(N=n+1\). One speed has at least \(c(n+1)\)
+distinct partners among these pairs.
+\end{corollary}
+\begin{proof}
+A violation has \(M(V)<1/(n+1)\), so \(G_{n+1}(V)=0\).
+Apply the theorem and average the degrees over the \(n\) choices of
+first speed.
+\end{proof}
+
+\begin{example}[Two boundary tests]\label{lead:tests}
+Take \(V=\{1,\ldots,N-1\}\). Two of the \(N\) points
+\(0,t,\ldots,(N-1)t\) are at circular distance at most \(1/N\).
+Consequently \(G_N(V)=0\), but \(t=1/N\) attains the conjectured
+distance. Thus absence of a positive measure of strictly good times
+does not imply failure of the distance bound.
+
+The cutoff on \(N\) also matters in the broader range \(n\le N\).
+For \(N=4\) take \(V=\{1,53,54,55\}\). If the three large speeds
+all lay in the open phase interval \((1/4,3/4)\), consecutive
+differences of their representatives there would be congruent to
+\(t\) modulo one and lie strictly between \(-1/2\) and \(1/2\).
+They are therefore equal, and twice their magnitude is less than
+\(1/2\). This contradicts \(\|t\|>1/4\). Yet every pair is coprime
+and \(L\ge53>4^{2.856}\), the last comparison following also from
+\(53^{125}>4^{357}\). This rules out a version of the theorem for
+all \(N\ge4\). Here \(n=N\), so this example is not at the denominator
+of the exact four-speed question.
+\end{example}
+
+\subsection{Background and comparison with earlier bounds}
+
+Two uses of arithmetic in the lonely runner problem should be
+distinguished. Estimates for \(M(V)\) give a good time. Inverse
+estimates for \(G_N(V)\) impose structure on tables that leave few
+strictly good times. Tao's work~\cite{lead-tao} gives quantitative
+bounds for the distance and a finite reduction. The large-gcd
+inequalities of Green and Walker~\cite{lead-gw} control the sizes of
+two sets with many pairs sharing a large common factor. Their
+hypothesis concerns a positive density of such pairs in prescribed
+size intervals. It does not supply that density from the measure
+condition in \eqref{lead:bound}.
+
+Hu and Jing~\cite{lead-hj} combine a refinement of this arithmetic
+method with estimates for overlapping intervals. We use their fixed
+positive avoidance bound at radius \(1/(2n)\) in the extraction
+of a large subfamily. We specify the input from their preprint in
+the proof of \cref{base:majority}. The earlier project
+collection~\cite{lead-v1} develops measure bounds and local
+classifications. Two of its proofs used here are included in
+Appendices A and B for convenience. The
+\RepoFile{references/literature-review.md}{literature review}
+distinguishes numeric comparisons, overlapped results, and
+unverified claims. No claim of priority or of an improved universal
+distance constant follows from this paper.
+
+\subsection{The architecture of the proof}
+
+The negation of \cref{lead:main} gives a single sequence on which
+both \(G_N(V)\) and \(P_{2.856}(V)/N^2\) tend to zero.
+The proof has three principal interfaces.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.3em]
+\item \textbf{An actual subfamily.}
+\Cref{base:power,base:minimal} extract a near cover \(W\subseteq V\)
+of fixed polynomial height after dividing by its common gcd. It is
+minimal against deletion of a positive proportion. This step permits
+divisor estimates with losses \(N^{o(1)}\). A separate proof is
+essential because the input integers can grow arbitrarily fast.
+\item \textbf{A weighted family of triples.}
+\Cref{entry:triples} produces a family of ordered triples with
+integrated mass at least \(1/8000\). At any common time and for
+any choice of two fixed positions and speeds, the sum over the
+remaining position is at most \(9\). On each triple both the speeds
+and their actual nearest integers satisfy the same nontrivial
+primitive linear equation. A uniform power of \(N\) is a lower
+bound for the maximum absolute coefficient, and \(10^5N\) is an
+upper bound. The analytic work leading to this statement uses
+\cref{boxes:decomposition,weak:energy}.
+\item \textbf{A contradiction in rational arithmetic.}
+\Cref{force:exclude} shows that such a family cannot have even
+\(N^{-o(1)}\) integrated mass if each triple contains a pair of
+height at least \(N^{2.856-o(1)}\). \Cref{entry:triples} provides
+this for all three pairs. The argument uses projective ratios across
+several rows, counts the original column labels, and bounds the
+height of equations through the resulting rational points.
+\end{enumerate}
+
+\begin{figure}[htbp]\centering
+\input{../figures/proof-dependency-graph/main.tex}
+\caption{Main logical dependencies. The reduction concerns a sequence
+violating the claimed lower bound for the pair count. The two
+appendices supply earlier results used in the initial comparisons.}
+\label{lead:dag}
+\end{figure}
+
+\subsection{Where the first-order information enters}
+
+For each selected triple, put \(h=(h_1,h_2,h_3)\) for its relation.
+Within a class of comparable weights and sizes write
+\(\|h\|_\infty=N^{1-\lambda+o(1)}\).
+The estimates for paths and for common columns in
+\cref{graph:params,graph:grid} produce the inequalities
+\begin{equation}\label{lead:preview}
+ 2\lambda+\ell+2c_1\le .144,\qquad
+ Q'=2.856-\ell+E\le3,\qquad
+ L_r=1-r\lambda-(\ell+c_1)/2 .
+\end{equation}
+Here \(\ell,c_1,E\ge0\) track arithmetic losses and excess modulus
+size. In the detailed proof \(c_1\) is denoted by \(c\), locally
+unrelated to the constant in \cref{lead:main}. The modulus is
+\(q=N^{Q'+o(1)}\), and \(L_r\) is a lower exponent for the number
+of labels remaining after an upper bound for multiplicity has been
+divided out. It is distinct from \(L(u,v)\).
+
+The labels give columns of rational entries \(t_i=A_i/B_i\) whose
+pairwise ratios have fixed residues modulo \(q\).
+A large determinant of monomial evaluations gains divisibility at
+the primes of \(q\). If its rank falls, a homogeneous equation
+\(F(t)=0\) must be accounted for on both sides of the height estimate.
+Let \(M=\sum_i\deg_i F\), let \(N^{\gamma+o(1)}\) be its coefficient
+height and let \(N^{J_F+o(1)}\) denote the local content defined in
+\cref{quotient:sec}. At a smooth point in the relevant coordinate
+choose \(i\) with \(\partial_iF(t)\ne0\). After the other entries are
+substituted, the primitive linear factor \(B_iX-A_iY\) divides the
+cleared binary form. Its removal before evaluation saves a factor
+from the real size estimate. The exact divisibility argument in
+\cref{quotient:gradient} gives
+\[
+                    J_F-\gamma\le Q'+M-2 .
+\]
+At the five-row stage a quotient determinant gives the incompatible
+inequality \(J_F-\gamma>6M/5\), since \(M\ge5\) and \(Q'\le3\).
+The order of selection matters. The four rows constrain the class
+of triples before a new five-tuple is chosen. Their contributing
+triples need not all meet at one time. The actual time and the
+actual integers were essential on each triple before the passage
+to columns.
+
+The emphasis on retaining first-order data was prompted in part by
+the OpenAI manuscripts discussed in the
+\RepoFile{papers/arithmetic-methods.pdf}{companion technical report}.
+The determinant and derivative estimates here are proved over
+integers and rational points. The proof does not invoke an adelic
+comparison theorem, an ABC inequality or the auxiliary
+Vojta-type hypothesis explored in earlier work.
+
+\subsection{Reading conventions}
+All \(O\)-constants and limiting statements are uniform in the
+current family unless a parameter is fixed explicitly. A succession
+of subsequences is always taken inside the preceding one. A positive
+quantity written \(N^{a+o(1)}\) has logarithm divided by \(\log N\)
+tending to \(a\). A lower bound \(N^{-o(1)}\) means at least
+\(N^{-\eta_N}\) for some \(\eta_N\to0^+\). Labels on a graph keep
+their multiplicity even if rational values coincide. Unless a
+different measure is specified, an integral is over one common
+time with probability Haar measure. The indicator of a set and the
+set itself may have the same letter when used in an integral.
+Auxiliary results on integer vectors and strips use their own list
+size, which can include repetitions. Each part states this notation
+locally. The proof of the main theorem is assembled in
+\cref{lead:deduction}. The subsequent historical comparisons
+do not enter that proof.
+
+\clearpage
+\part{One direction in a near cover}
+\input{../proofs/main-theorem/01-direction-comparison.tex}
+\input{../proofs/main-theorem/02-rational-approximation.tex}
+\input{../proofs/main-theorem/03-rank-two-sieve.tex}
+\input{../proofs/main-theorem/04-multiple-lifts.tex}
+\input{../proofs/main-theorem/05-periodic-projections.tex}
+\input{../proofs/main-theorem/06-centered-progressions.tex}
+
+\clearpage
+\part{Extraction at bounded polynomial height}
+\input{../proofs/main-theorem/07-integer-decoding.tex}
+\input{../proofs/main-theorem/08-sparse-speeds.tex}
+\input{../proofs/main-theorem/09-polynomial-separation.tex}
+\input{../proofs/main-theorem/10-representative.tex}
+
+\clearpage
+\part{Simultaneous tests and additive structure}
+\input{../proofs/main-theorem/11-pair-integrals.tex}
+\input{../proofs/main-theorem/12-affine-lattices.tex}
+\input{../proofs/main-theorem/13-rational-sampling.tex}
+\input{../proofs/main-theorem/14-affine-recovery.tex}
+\input{../proofs/main-theorem/15-remote-rows.tex}
+\input{../proofs/main-theorem/16-polynomial-averages.tex}
+\input{../proofs/main-theorem/17-retained-fibres.tex}
+\input{../proofs/main-theorem/18-divided-times.tex}
+\input{../proofs/main-theorem/19-gowers-slice.tex}
+\input{../proofs/main-theorem/20-prime-determinants.tex}
+\input{../proofs/main-theorem/21-vertical-strip.tex}
+\input{../proofs/main-theorem/22-joint-transfer.tex}
+\input{../proofs/main-theorem/23-energy-decomposition.tex}
+
+\clearpage
+\part{Controlling the relation coefficients}
+\input{../proofs/main-theorem/24-fixed-ratios.tex}
+\input{../proofs/main-theorem/25-rational-vectors.tex}
+\input{../proofs/main-theorem/26-alternating-walks.tex}
+\input{../proofs/main-theorem/27-large-logarithmic-part.tex}
+\input{../proofs/main-theorem/28-subpower-coefficients.tex}
+
+\clearpage
+\part{From measured intersections to arithmetic constraints}
+\input{../proofs/main-theorem/29-common-time-triples.tex}
+\input{../proofs/main-theorem/30-weighted-array.tex}
+\input{../proofs/main-theorem/31-quadratic-deletion.tex}
+
+\clearpage
+\part{Determinants and the height budget}
+\input{../proofs/main-theorem/32-plane-projections.tex}
+\input{../proofs/main-theorem/33-quotient-determinants.tex}
+\input{../proofs/main-theorem/34-surface-count.tex}
+\input{../proofs/main-theorem/35-four-coordinate-exclusion.tex}
+\input{../proofs/main-theorem/36-forcing-equations.tex}
+
+\section{Proof of the reduced pair-height theorem}\label{lead:deduction}
+
+\begin{proof}[Proof of \cref{lead:main}]
+Suppose no pair of absolute constants works.
+For each integer \(j\ge1\) choose an integer \(N=N_j\ge j\), successively
+increasing, and at most \(N\) distinct positive integer speeds \(V\)
+with
+\[
+         G_N(V)<1/j,\qquad P_{2.856}(V)<N^2/j .
+\]
+The sequence is a near cover. By \cref{base:power,base:minimal}
+we may pass to a subsequence and select \(U\subseteq V\) such that
+\(G_N(U)\to0\), \(\max U/\gcd U\le N^C\) for a fixed \(C\), and
+\eqref{base:deletion} holds for \(U\). In particular \(U\ne\varnothing\)
+eventually. Divide all of \(U\) by \(\gcd U\) to form \(W\).
+The map \(t\mapsto(\gcd U)t\bmod1\) preserves Haar measure, so for
+every subset of \(W\) the avoidance probability equals that of its
+preimage in \(U\). The pair heights are unchanged. In particular,
+\[
+   G_N(W)\to0,\qquad \max W\le N^C,\qquad
+   P_{2.856}(W)\le P_{2.856}(V)=o(N^2).
+\]
+Condition \eqref{base:deletion} rules out a further subsequence along
+which deleting a fixed proportion leaves a near cover.
+
+All hypotheses of \cref{entry:triples} now hold. Take the resulting
+subsequence with a fixed \(\kappa>0\), and use the weights there
+as \(\omega_e\) in \cref{force:exclude}. There is one full-support
+primitive relation per selected ordered triple. It annihilates both
+the speeds and the three actual nearest integers on the support of
+the weight, by \eqref{entry:common}. The simultaneous centres are
+distinct. Every pair has height at least \(N^{2.856}\), which
+supplies the required maximum. The upper coefficient bound
+\(10^5N=N^{1+o(1)}\) and the pointwise completion bound \(9=N^{o(1)}\)
+are uniform. The integrated mass is at least \(1/8000=N^{-o(1)}\).
+This contradicts \cref{force:exclude} and proves the assertion.
+\end{proof}
+
+\subsection{An arithmetic reading of the contradiction}
+
+For clarity, the inequalities used at the last elimination stage
+can be compared without rounding any square roots. Write
+\(\lambda,\ell,c,E\) as in \eqref{graph:exp}, with \(c\) a local
+loss parameter. If \(\lambda\ge 3/1000\), the surplus for four
+positions is at least \(218932280\) by \cref{force:lambda} and
+its proof. This would force a polynomial relation ruled out by
+the four-coordinate exclusion. For the surviving class
+\(\lambda<3/1000\), select five positions afresh. The surplus is
+\[
+ \frac{453999}{50}+231798\lambda+69027\ell+241647c+172620E>0 .
+\]
+In the quotient by a resulting irreducible equation, the lower
+bound for \((J_F-\gamma)/M\) is at least
+\(614632/510000\), whereas the upper bound is at most \(6/5\).
+Their difference is at least \(329/63750>0\).
+These are margins in fixed inequalities of limiting exponents.
+They give no effective value of \(c\) or \(N_0\) in the main theorem.
+
+\begin{figure}[htbp]\centering
+\input{../figures/arithmetic-method-transfer/four-five.tex}
+\caption{The two selections in the contradiction at \(2.856\).
+The dimension \(R\) counts monomials. The argument uses rank and
+divisibility estimates, so the large matrix need never be stored.}
+\label{lead:twoselections}
+\end{figure}
+
+\subsection{What is and is not excluded}
+
+The result rules out a sequence of near covers with
+\(o(N^2)\) distinct ordered pairs below \(N^{2.856}\).
+It permits the pairs to lie in a proper subset, and it does not
+prevent all their reduced heights from exceeding \(KN\) for a
+prescribed \(K\). At the level of the estimate alone the ratio
+of these scales is \(N^{1.856}/K\). A lower bound for pair counts
+and a statement about every subset of size \(\lceil N/2\rceil\)
+have different quantifiers. Neither an improvement in a universal
+lower bound for \(M(V)\) nor the loss of all near covers follows
+from the theorem.
+
+\clearpage
+\part{Scope and quantitative history}
+\input{../proofs/main-theorem/37-quantitative-history.tex}
+
+\section{Verification, related questions and limitations}\label{lead:limits}
+
+\subsection{Independent routes to the next problem}
+
+The \emph{half-table assertion} asks for absolute constants
+\(c_0,\rho_0,K>0\) such that, for all large \(N\), if
+\(G_N(V)<c_0\), then \emph{each} \(A\subseteq V\) with
+\(|A|=\lceil N/2\rceil\) contains at least \(\rho_0N^2\)
+ordered distinct pairs with \(L(u,v)\le KN\).
+It remains open in this work. The
+\RepoFile{open-problems/residual-discrepancy.pdf}{residual discrepancy paper}
+gives a necessary condition for its failure. Here is the distinction
+between two scales in that reduction.
+
+A hit of speed \(x\) ends at \(t=(m+1/N)/x\) modulo one.
+Write \(x=gq\), \(y=gp\), with \((p,q)=1\). As \(m\) runs modulo \(x\),
+each residue \(pm\bmod q\) occurs exactly \(g\) times. This remains
+an equality of counts before the left or right state of the other
+intervals is inspected. Selecting the endpoints at which a gap
+actually starts can change the counts. The resulting bias, measured
+after subtracting the mean over all \(m\) in each row, is the
+quantity to control. A Fourier multiplier \(k\) in an interval
+\([dN,CN]\) describes a harmonic \(ky\) of the probe event. It does
+not bound \(q\) or \(L(x,y)=\max(p,q)\).
+
+The \RepoFile{papers/sparse-sampling.pdf}{sampling paper} gives
+a second test. Given a minimal near cover and a positive proportion
+of probes having few nearby partners, a single marked subset of a
+random sparse sample produces two simultaneous lower bounds for
+almost all those probes. The sample comes from the entire table.
+The proof has no initial height cap and does not use
+\cref{lead:main}. In contrast, the reduction from failure of the
+half-table assertion to appropriate probes uses extraction results.
+These are distinct uses of the theory.
+
+\subsection{Verification record}
+
+The \RepoFile{verification/README.md}{reproduction suite} checks the
+integer and rational arithmetic of the proof. It includes the
+polynomial inequalities for \cref{entry:scalar}, the dimension and
+weight counts in \cref{force:sec}, and tests of small modular
+configurations. The two large dimension counts use finite sums or
+coefficient identities. No calculation on a sampled family replaces
+a limit argument. A failure of the estimates at a finite \(N\) below
+an unspecified cutoff would not by itself refute the asymptotic
+result. \Cref{lead:tests} illustrates this point.
+
+The \RepoFile{PROOF_DEPENDENCIES.md}{dependency guide} and the
+\RepoFile{EXTERNAL_DEPENDENCIES.md}{external-input register} separate
+results proved here from the cited literature. The proof uses
+established tools from additive combinatorics, ergodic theory and
+algebraic geometry and invokes specified results from research
+preprints. In particular, the strict positive measure estimate of Hu
+and Jing is a cited input. The long comparison argument for several
+families of strips and the accounting of multiplicities in the
+arithmetic part merit independent scrutiny. An
+\RepoFile{VERIFICATION_STATUS.md}{audit record} gives the checks
+and the extent to which they were independently repeated.
+
+\subsection{Acknowledgements and AI assistance}
+
+This is an independent project by Jiaxuan Ren. The author thanks
+the researchers who made the cited articles, preprints and proof
+materials publicly accessible, including the authors of the OpenAI
+arithmetic manuscripts. The institutional affiliation identifies
+the author. It does not imply sponsorship, approval or assessment by
+the University of California, Santa Barbara or by OpenAI.
+
+OpenAI models, used through a multi-agent research workflow, played
+a substantial role in discovering and developing arguments,
+checking proposed proofs, constructing counterexamples, writing
+programs and drafting this manuscript. The research questions and
+publication brief were set by the author. Separate model sessions
+checked arguments and recomputed constants. These checks are
+internal to the project. They do not constitute external peer review
+or formal proof verification. The
+\RepoFile{methodology/multi-agent-research.pdf}{methodology report}
+records the division of work and its limitations.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{lead-survey} G. Perarnau and O. Serra,
+\emph{The Lonely Runner Conjecture turns 60},
+\href{https://arxiv.org/abs/2409.20160}{arXiv:2409.20160}.
+\bibitem{lead-tao} T. Tao, \emph{Some remarks on the lonely runner
+conjecture}, Contributions to Discrete Mathematics \textbf{13}
+(2018), no.~2, 1--31.
+\href{https://arxiv.org/abs/1701.02048v4}{Preprint, version 4}.
+\bibitem{lead-gw} B. Green and A. Walker,
+\emph{Extremal problems for GCDs},
+\href{https://arxiv.org/abs/2012.02078}{arXiv:2012.02078}.
+\bibitem{lead-hj} X. Hu and Y. Jing,
+\emph{Near optimal gap in the Lonely Runner Conjecture},
+\href{https://arxiv.org/abs/2610.23790v1}{arXiv:2610.23790v1}
+(2026), p.~3 and Section~8.
+\bibitem{lead-v1} J. Ren,
+\emph{Quantitative Bounds and Local Spectra for the Lonely Runner
+Problem}, \href{\RepoHome/releases/tag/v1.1}{research edition 1.1}
+(2026), especially Studies S4 and S5.
+\bibitem{lead-oai} OpenAI,
+\emph{Simultaneous adelic comparison and arithmetic tensor geometry}
+and companion manuscripts,
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676}{public
+repository at revision \texttt{d8a83e95f2}}.
+The precise locations and the scope of the comparison are given in
+the \RepoFile{papers/arithmetic-methods.pdf}{arithmetic report}.
+\end{thebibliography}
+\input{../proofs/auxiliary-lemmas/appendix-a.tex}
+\input{../proofs/auxiliary-lemmas/appendix-b.tex}
+\end{document}

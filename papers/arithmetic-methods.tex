@@ -1,0 +1,2007 @@
+\documentclass[11pt]{article}
+\input{../typesetting/lrc-style.tex}
+\renewcommand{\ShortTitle}{First-order arithmetic information and joint heights}
+\begin{document}
+\ResearchTitle{From Arithmetic Tensor Geometry\\to the Lonely Runner Conjecture}{Technical report}
+\begin{abstract}
+A common time couples the integer approximations to different runner
+speeds. We ask which parts of arithmetic tensor geometry preserve that
+coupling. We compare seven manuscripts with the arithmetic argument in
+the companion paper, tracing the distinction between a shared input, a
+local rank loss and an actual rational zero. A first arithmetic digit
+recovers a residue modulo \(p^2\) but introduces carries. A separate
+application of an absolute spectral height inequality bounds deep
+divisibility on one rational line. The determinant argument itself uses
+integer lattices. We derive its two divisibility contributions, track the
+cost of factoring out an equation, and calculate why four rows restrict
+the parameters and five yield a contradiction. The application to pairs
+of reduced height below \(N^{2.856}\) uses additional geometric and
+combinatorial results in the companion paper. It does not establish the
+Lonely Runner Conjecture.
+\end{abstract}
+\ResearchNote
+
+\medskip\ResearchLinks\clearpage\tableofcontents
+
+\clearpage
+
+\section{What must remain common}\label{arith:question}
+
+Three runners with speeds \(8,27,35\) are close to their starting
+point at time \(3/8\). Their nearest integers are respectively
+\(3,10,13\). The two equalities
+\[
+                 8+27=35,\qquad 3+10=13
+\]
+involve the \emph{same} three labels. This simple fact has consequences
+at every prime. For instance, given the first two residues of the
+nearest integers, the third is already determined. What information
+survives if those residues are lifted, tested at several frequencies,
+or assembled into a large determinant?
+
+This report compares three kinds of argument. One can apply an external
+height inequality after checking its hypotheses. One can adapt a
+question about a tensor to a question about an integer matrix and prove
+the resulting statement directly. One can also establish that the
+data required by a proposed comparison are missing. Keeping these
+outcomes separate matters for the quantitative application.
+
+\subsection{The target and the scope of the calculation}
+
+Let \(V\) consist of \(n\) distinct positive integer relative speeds
+starting together. With \(1\le n\le N\) and \(\|x\|\) the distance
+to the nearest integer, write
+\begin{align*}
+ G_N(V)&=\meas\{t\in\R/\Z\mid \|vt\|>1/N\text{ for every }v\in V\},\\
+ L(x,y)&=\frac{\max(x,y)}{\gcd(x,y)},\\
+ P_b(V)&=\#\{(x,y)\in V^2\mid x\ne y,\ L(x,y)<N^b\}.
+\end{align*}
+Measure is normalized Haar measure. A hit uses \(\le 1/N\). The
+Lonely Runner Conjecture at \(N=n+1\) accepts distance \emph{equal}
+to \(1/N\). In the example above, \(N=4\) gives three hits with
+distinct centres \(3/8,10/27,13/35\). A single such record does not
+assert near coverage.
+
+The \RepoFile{papers/main-paper.pdf}{companion paper} studies the
+following implication for some absolute \(c_*>0\) and all sufficiently
+large \(N\), with no bound on the original speeds and no restriction
+on their common factor.
+\begin{equation}\label{arith:target}
+              G_N(V)<c_*\quad\Longrightarrow\quad
+              P_{2.856}(V)\ge c_*N^2.
+\end{equation}
+Pairs are ordered. The strict inequality in the definition of \(P_b\)
+is essential when one passes to the contrary assumption. A table with
+\(G_N=0\) may satisfy the conjecture. For \(V=\{1,\ldots,N-1\}\),
+two of \(0,t,\ldots,(N-1)t\) have circular distance at most \(1/N\),
+yet \(t=1/N\) attains the required bound.
+
+Our contribution here is to give the arithmetic calculation and to
+identify exactly where the companion arguments enter. In particular,
+we do not reprove the reduction of an unrestricted table to weighted
+triples, or the geometric estimates for low-dimensional projections.
+The determinant calculation requires neither the \(abc\) conjecture
+nor the Vojta-type input called D1 in earlier work. None of the
+four manuscripts in Family 385 serves as a premise for it. The optional conclusions in
+Sections~\ref{arith:narrow} and~\ref{arith:applications} are expressly
+conditional on the indicated external statements. All comparisons refer
+to the fixed editions listed at the end.
+
+\subsection{A map of the methods}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.19}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.226\linewidth}
+ >{\raggedright\arraybackslash}p{.343\linewidth}
+ >{\raggedright\arraybackslash}p{.387\linewidth}@{}}
+\toprule
+Source object & Question for runner data & Result and dependence\\
+\midrule
+\endfirsthead
+\toprule
+Source object & Question for runner data & Result and dependence\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Euclidean costs of shared indices \cite{arEG,arATG}
+& Are three incident labels independent, or do they share a common input?
+& Inspiration. An exact kernel equation limits the residue choices.
+No tensor power approximation is assumed.\\
+Simultaneous adelic comparison \cite{arAH,arSim}
+& Can different primes charge their losses to the same object?
+& Adaptation. The index of one integer lattice bounds a sum over all
+primes. The comparison theorem is unnecessary here.\\
+Exterior powers and rank \cite{arATG,arSim}
+& Can rank modulo \(p\) measure repeated divisibility?
+& Independent calculation. Smith factors over all powers and
+determinants retain the depth that a single rank loses.\\
+Fontaine's ring and multiplicative lifts \cite{arSpec}
+& Does a first-order lift preserve an integer relation?
+& Adaptation. An explicit digit recovers the second residue digit.
+A carry term obstructs additivity.\\
+Frequency windows and kernels \cite{arSim,arSpec}
+& Which different readings of one input can be added?
+& No general transfer. Multiplicative frequency orbits and additive
+time characters obey different identities.\\
+Absolute spectral height \cite{arSpec}
+& Can one charge high prime orders to a single rational point?
+& Conditional use. A narrow interval and a stability check give a
+moving-target estimate, with a sharp leading constant.\\
+Auxiliary covers \cite{arEMW,arBeal}
+& Which primitive sums retain the required orders?
+& Conditional use. The progression bound pays for the step.
+The order-three estimate needs fullness after division.\\
+Polynomial expansions at a zero
+& How much local content can an actual column support?
+& Independent proof. A primitive linear factor saves a denominator.
+Four and five rows use separate counts of original labels.\\
+\end{longtable}
+\endgroup
+
+\begin{figure}[htbp]\centering
+\input{../figures/arithmetic-method-transfer/route.tex}
+\caption{Conceptual influence and mathematical dependence. The proof also needs the structural reductions in the main article.}
+\end{figure}
+
+\section{Shared indices and a common integer matrix}\label{arith:tensors}
+
+\subsection{The tensor question}
+
+For sites in a real Hilbert space consider the tensor
+\(\sum_{j=1}^d\bigotimes_{x\in S}e_j\). The repeated index is a
+single \(d\)-valued choice. Theorem~1.1 of \cite[p.~2]{arEG}
+assigns this tensor the cost \(W(S)\log_2 d\), where \(W\) is mean
+width normalized to give a segment its length. The spectral functional
+before taking logarithms is additive on direct sums, multiplicative on
+products and monotone under local linear maps. In the plane \(W\) is
+half the perimeter of the convex hull. For the vertices of a right
+triangle with legs \(3,4\), one shared bit costs \(6\). Three
+independent bits, one on each side, cost \(12\). Thus specifying
+only the pairwise distances leaves out essential information.
+
+For a fixed planar placement, the results of \cite[Theorem~1.1
+and Corollary~1.2, pp.~2--3]{arATG} concern approximation of the
+\(j\)th tensor power of a fixed product \(Y\) of shared indices. The input decomposition
+has a dyadic approximant of denominator dividing \(2^{b_j}\), an
+error divisible entrywise by \(2^{q_j}\), and a separate error of
+Frobenius norm \(o(\|Y\|_F^j)\). If \(b_j/q_j\to0\) and the
+approximant is the sum of \(2^{o(j)}\) local restrictions of products
+of wires, some product must have at least the target cost per copy
+up to \(o(1)\). A collection of simultaneous hits supplies no such
+decomposition. Even if we vary the time while requiring the relation
+in our opening example, the three nearest integers are confined to a
+proper subgroup modulo every modulus greater than one.
+
+A closer parallel occurs in \cite[Theorem~2.1, p.~6]{arATG}.
+For a cut of the tensor into two sets of sites, the resulting matrix
+has identity blocks. A relative norm estimate leaves a nonzero
+minor of a perturbed block. Expanding it by rows bounds its
+divisibility from below, and singular values bound its magnitude
+from above. In Section~\ref{arith:det} we begin directly with a
+matrix of integer monomials. Its divisibility comes from two exact
+congruences. This change removes the need to model either tensor
+approximation error.
+
+\begin{lemma}[Two free residue coordinates]\label{arith:free}
+Let \(h\in\Z^3\) be primitive and \(Q\ge1\). The integer lattice
+\(\Lambda=\{m\in\Z^3\mid h\cdot m=0\}\) reduces onto exactly the
+\(Q^2\) solutions of \(h\cdot m=0\bmod Q\), with kernel
+\(Q\Lambda\).
+\end{lemma}
+\begin{proof}
+A primitive row can be completed to a unimodular matrix by the
+Euclidean algorithm. In its coordinates the first component must
+vanish and the last two are free, over both \(\Z\) and \(\Z/Q\Z\).
+\end{proof}
+
+The lemma describes possible residues of the lattice. Actual hit times
+may select only some of them, and a weight on times may concentrate
+further. Even surjectivity of the full lattice says nothing about
+uniform sampling by a restricted set of times.
+
+\subsection{Which comparison is simultaneous?}
+
+Theorem~A.1 of \cite[pp.~5--6]{arAH} fixes a totally imaginary
+number field and gives local laws at a specified positive scale.
+Its arithmetic transport theorem, Theorem~H.1 on p.~182, has
+additional hypotheses on two packets of complex embeddings, arcs,
+grids and the displacement scale. All complex embeddings agree on
+a rational speed ratio. A complex embedding and a finite place do
+not supply those two packets.
+
+For planar placements \cite[Theorem~1.3, pp.~2--3]{arSim}
+gives a common geometric
+functional \(H\) and a law at each prime on a place of
+\(\overline{\Q}\) together with a scale-one functional. The
+place marginal on a number field \(K\) is weighted by local degrees.
+One can evaluate different placed tensors and scales at the same
+realization. With natural logarithms and
+\(P_\lambda(T,x)=\lambda P_1(T,x/\lambda)\), each nonzero integral
+placed tensor over \(K\) satisfies
+\[
+  P_\lambda(T,x)\le H(T,x),\qquad
+  \sum_p\E\big[H(T,x)-P_\lambda(T,x)\big]
+    \le\frac{\lambda}{[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}
+                       \log\|\sigma T\|_F .
+\]
+The bound is on an expected loss for a specified tensor. Maximizing
+separately over tensors at each prime would require another estimate.
+For the two-site matrix \(\operatorname{diag}(1,p^j)\) at distance
+one the loss at \(p\) is \(\log(2/(1+p^{-j\lambda}))\). It stays
+below \(\log 2\) even as the determinant valuation tends to infinity.
+
+\subsection{Keeping every prime-power layer}
+
+The exterior-power calculation of \cite[Appendix~B, Theorem~B.1,
+p.~97]{arATG} retains the signs of determinant terms across copies.
+With natural-log scores its limiting optimization averages a
+maximum-weight column basis over one random linear functional. A unit
+projection has tail \(1/(1+e^u)\). In contrast the symmetric-power
+construction of \cite[Definition~7.11, Theorem~7.12 and (7.9), pp.~78, 80]{arSim}
+uses a measure with positive projection tail \(1/(e^u-1)\) for
+\(u>0\). The latter is unbounded near zero. Neither expression gives a
+probability law for runner hits. For an integer matrix we can
+count the loss one prime-power layer at a time.
+
+\begin{lemma}[One matrix at all depths]\label{arith:smith}
+Let \(A\) be an integer matrix of rational rank \(h>0\). Let
+\(\Delta_h\) be the positive gcd of its \(h\)-rowed minors and let
+\(a_{p,e}\) be the minimum number of generators of its image modulo
+\(p^e\) as a \(\Z/p^e\Z\)-module. Then
+\begin{equation}\label{arith:depth}
+ \sum_p\sum_{e\ge1}(h-a_{p,e})\log p
+     =\log\Delta_h
+     \le \log|\det B|
+\end{equation}
+for every nonsingular \(h\)-rowed square submatrix \(B\).
+\end{lemma}
+\begin{proof}
+Write \(d_1,\ldots,d_h\) for the nonzero Smith factors. Each factor
+with \(v_p(d_i)<e\) contributes a nonzero cyclic summand and the
+others contribute zero. Reducing the image modulo \(p\) times
+itself shows that the number of nonzero summands is minimal.
+Thus \(\sum_e(h-a_{p,e})=\sum_i v_p(d_i)\). Unimodular operations
+preserve the ideal generated by the maximal minors, so
+\(\Delta_h=\prod_i |d_i|\). Factorization proves the identity and
+divisibility gives the inequality.
+\end{proof}
+
+For example, \(\operatorname{diag}(1,12)\) loses one generator
+at each of \(2,4,3\), giving \(2\log2+\log3\). Only looking at ranks
+over fields would give \(\log2+\log3\). There is also a limit to
+changing the matrix. For the one-row matrix \((2\ \ 3)\) the gcd is
+one. Choosing the entry \(2\) at one prime and \(3\) at another
+would spuriously charge \(\log6\). Later we will make two coprime
+moduli divide the \emph{same} determinant or gcd of minors.
+
+The tensor comparison itself has a way to recover depth.
+Corollary~2.2 of \cite[p.~14]{arSim} takes the one-sided limit of
+the loss divided by \(\lambda\) as \(\lambda\downarrow0\).
+For a matrix of rank \(h\), differentiating
+\(\log h-\log\sum_i p^{-\lambda v_p(d_i)}\) at zero gives
+\((\log p)\sum_i v_p(d_i)/h\). Formula~\eqref{arith:depth} gives
+the same total depth after multiplication by \(h\), with the
+additional freedom to bound it by a particular nonzero minor.
+
+\section{First-order information and integer carries}\label{arith:digits}
+
+Three operations will occur. Differentiation with respect to a
+scale measures a weighted loss, as above. Comparing two lifts of a
+number gives an arithmetic first-order coefficient. Ordinary partial
+differentiation of an integral polynomial at a rational zero gives
+a third quantity. They have different domains and different
+integrality properties.
+
+\subsection{A digit from Fontaine's ring}
+
+Use \(v_p(p)=1\) for an ordinary valuation and \(\nu_p=v_p\log p\)
+for its logarithmic version. We recall the data of
+\cite[pp.~7--8, 12]{arSpec}. Let \(\C_p\) be the completed algebraic
+closure of \(\Q_p\), and put
+\[
+ A_{\inf}=W(\mathcal O_{\C_p^\flat}),\qquad
+ \theta\colon A_{\inf}\longrightarrow\mathcal O_{\C_p},\qquad
+ \xi=p-\langle p\rangle .
+\]
+Here \(W\) denotes the \(p\)-typical Witt ring of the tilt. A
+compatible system of \(p\)-power roots of \(t\) gives a
+Teichm\"uller representative \(\langle t\rangle\). We use
+\(\theta\langle t\rangle=t\), \(\ker\theta=\xi A_{\inf}\)
+and Witt Frobenius \(\varphi\), which fixes \(\Z_p\) and sends
+\(\langle t\rangle\) to \(\langle t\rangle^p\). Brackets multiply
+for compatible choices. Addition requires a correction.
+
+For an algebraic integral argument \(t\) one compares its algebraic
+lift \(\widetilde t\) modulo \(\xi^2\) with the bracket by setting
+\(\partial t=\theta((\widetilde t-\langle t\rangle)/\xi)\).
+At \(t\in\Z_p\) the algebraic lift is the constant \(t\).
+With the stated generator \(\xi\) we obtain the following concrete
+description.
+
+\begin{lemma}[Recovering one further digit]\label{arith:carry}
+For \(t\in\Z_p\), set
+\[
+     Y_t=\frac{t-\langle t\rangle}{\xi},\qquad
+     \delta_p(t)=\frac{t-t^p}{p}.
+\]
+Then \(Y_t\in A_{\inf}\) and
+\[
+    (1-p^{p-1})\theta\varphi Y_t=\delta_p(t).
+\]
+The residue of \(\partial t\) in the residue field of \(\C_p\)
+equals \(\overline{\delta_p(t)}\in\mathbb F_p\).
+The two residues \((\bar t,\overline{\delta_p(t)})\)
+specify \(t\bmod p^2\) uniquely.
+\end{lemma}
+\begin{proof}
+Divisibility follows by applying \(\theta\). Applying
+\(\theta\varphi\) to \(\xi Y_t=t-\langle t\rangle\) gives the
+identity since \(\theta\varphi\xi=p-p^p\). Frobenius modulo \(p\)
+is the \(p\)th power map, so reducing further modulo the maximal
+ideal gives \(\overline{\partial t}^{\,p}=\overline{\delta_p(t)}\).
+The right side lies in \(\mathbb F_p\), where its unique \(p\)th
+root is itself. Finally, writing \(t=a+pb\bmod p^2\) with
+\(0\le a,b<p\) gives \(\delta_p(t)=\delta_p(a)+b\bmod p\).
+\end{proof}
+
+The equality before reduction uses the full \(Y_t\). A first jet
+modulo \(\xi^2\) determines \(Y_t\) only modulo \(\xi\).
+Moreover, the isolated two-layer statistic of
+\cite[\S1.1 and Lemma~2.4, pp.~2, 12]{arSpec} uses
+\(c=\nu_p(t)\) and \(d=\min(c,\nu_p(\partial t))\).
+For \(v_p(t)=m\ge0\) finite at an unramified place,
+\(d=(m-\ind_{p\nmid m})\log p\).
+Units have \(c=d=0\). For example \(-1\) and \(2\) are congruent
+modulo \(3\) and both give \(c=d=0\), yet their \(\delta_3\)
+residues are \(0\) and \(1\). Ramification can change even the sign.
+For \(t^2=p\) with \(p\) odd and compatible brackets,
+\(2t\partial t=1\) and \(d=-(\log p)/2\). Taking roots of a rational
+ratio changes the data to be estimated.
+
+The first-order polynomial rule in \cite[Lemma~4.1, pp.~17--18]{arBeal}
+makes \(\sum_i Q_{X_i}(t)\partial t_i\) integral for integral
+algebraic arguments satisfying \(Q(t)=0\) over \(\Z_p\). It does
+not force this sum to vanish. For rational inputs the carry is explicit.
+\begin{align*}
+ \delta_p(x+y)&=\delta_p(x)+\delta_p(y)
+                  +\frac{x^p+y^p-(x+y)^p}{p},\\
+ \delta_p(xy)&=x\delta_p(y)+y\delta_p(x)-p\delta_p(x)\delta_p(y).
+\end{align*}
+In our opening example, at \(p=7\) the nearest integers \(3,10,13\)
+have \(\delta_7\) residues \(3,4,2\). Applying the coefficients of the original relation gives
+\(3+4-2=5\bmod7\) on these digits. This is an obstruction even
+when the original centres come from one actual time.
+
+\subsection{What the carry rows know about a pair}
+
+There is an elementary way to recover all the minors associated
+with a binary homogeneous power. The full integers are required
+for this step.
+
+\begin{proposition}[Carried powers]\label{arith:veronese}
+For primitive integral columns \(u_i=(x_i,y_i)^{\mathsf T}\),
+\(1\le i\le k\), with no two proportional, write
+\(D_{ij}=x_i y_j-x_j y_i\). Apply the following functions as rows
+across the columns.
+\begin{equation}\label{arith:rows}
+\begin{aligned}
+ &\delta_p(px)-p\delta_p(x),\qquad
+   \delta_p(py)-p\delta_p(y),\\
+ &\delta_p(y+jx)-\delta_p(y)-\delta_p(jx)
+                         &&(1\le j<p).
+\end{aligned}
+\end{equation}
+For \(1\le l\le\min(k,p+1)\), the minimum \(p\)-adic valuation
+among their \(l\)-rowed minors is
+\begin{equation}\label{arith:minor}
+          \min_{|I|=l}\ \sum_{\substack{i<j\\ i,j\in I}}v_p(D_{ij}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first two rows are \(x^p,y^p\) times the unit
+\(1-p^{p-1}\). The mixed rows have coefficients
+\(-\binom{p}{r}j^r/p\) on \(x^r y^{p-r}\), \(1\le r<p\).
+The binomial factors divided by \(p\) are units, and
+\((j^r)_{1\le j,r<p}\) is invertible modulo \(p\) by the
+Vandermonde determinant. Thus over \(\Z_p\) the rows differ from
+all binary monomials of degree \(p\) by an invertible change of basis.
+
+For a fixed set \(I\), each monomial minor is divisible as an integer
+polynomial by \(\prod_{i<j,\ i,j\in I}D_{ij}\). Indeed, invert the
+\(y_i\), divide each column by \(y_i^p\), and factor an alternating
+polynomial in the \(x_i/y_i\). No factor \(D_{ij}\) divides a
+\(y_i\), so this divisibility holds before localization.
+If \(l\le p\), at least one of the \(p+1\) projective directions
+over \(\mathbb F_p\) is unused. A common invertible coordinate
+change over \(\Z_p\) makes every selected \(y_i\) a unit. The
+induced change on degree-\(p\) forms is invertible too. The minor
+using powers \(0,\ldots,l-1\) of \(x_i/y_i\) then attains the
+bound. For \(l=p+1\) the full homogeneous Vandermonde determinant
+already equals the product of differences up to sign.
+\end{proof}
+
+If \(k\le p+1\), the full-column valuation is exactly
+\(\sum_{i<j}v_p(D_{ij})\). Scaling column \(i\) by an integer
+\(d_i\ne0\) adds \(p\sum_{i\in I}v_p(d_i)\) \emph{inside} the
+minimum. The rows of \eqref{arith:rows} include deliberately chosen
+sums and dilations. They are not additional observations of the
+original time. The calculation recovers the given differences and
+does not force them to have large prime factors.
+
+\section{Frequency windows and common kernels}\label{arith:windows}
+
+\subsection{Three meanings of frequency}
+
+In a finite-field reading of \cite[Definition~10.11 and
+Theorem~10.12, p.~102]{arSim}, fix a common sector and floor \(a\),
+write \(r=\xi\cdot e>0\) for the component along the chosen vertical
+\(e\) as in \cite[Definition~7.14, p.~80]{arSim},
+and take \(q\) a power of \(p\). The permitted excess energy
+satisfies \(r(f(\xi)-a)\le k(p)\), with \(k(p)\) the rescaled
+valuation of \(p\). The relevant profile is
+\[
+                         f^\circ(\xi)=\max_{j\in\Z}f(q^j\xi).
+\]
+It is periodic in \(\log r\) with period \(\log q\). Reading
+the same height on two bands related by multiplication by \(q\)
+therefore need not double the contribution.
+
+Two further restrictions matter in translating this result.
+\begin{itemize}
+\item Corollary~11.13 on p.~113 of \cite{arSim} appends coordinate
+rows to a matrix of algebraic integers. The resulting optimization
+over nonzero minors uses independent variables, each ranging over
+zero and all \((q_j-1)\)st roots of unity. Each \(q_j\) is a power
+of \(p\) at least the ratio of the band endpoints. The polynomial
+result, Theorem~13.7 on p.~131, uses independent ring variables in
+a common sector at floor zero. There the least rescaled valuation
+\(\beta\) of a nonconstant coefficient gives an integrand
+\((F-\beta/r)_+\) against angular measure times \(dr/r\).
+An exact relation on the inputs can annihilate the polynomial.
+For example \(X+Y-Z\) vanishes on every admissible residue in the
+opening example, although its coefficients are units.
+\item Theorem~15.5 of \cite[pp.~140--143]{arSim} uses a fixed
+unramified ring modulo \(p^L\), with \(L>k+E/v\) for maximum
+order \(k\), energy bound \(E\) and rescaled valuation \(v\) of
+\(p\). For an admissible band \([r_-,r_+]\) the ratio is at most
+\(q\) and \(r_+(t-a)\le E\). Identifying order \(j\) with the
+first \(j\) digits on the full residue period requires the smaller
+bound \(r_+(t-a)\le v\). The conversion between distinct arguments
+in part (vi) requires a specified Frobenius relation on their residues.
+No such relation follows from proximity in real time.
+\end{itemize}
+
+A related comparison on the projective line groups \(z=p^s u\),
+\(1\le u<p\), in a single orbit and tests successive layers on
+the common kernel. The finite-place correction is given below.
+In the time variable of the runner problem the corresponding exact
+calculation for trigonometric polynomials \(f_i\) is instead
+\begin{equation}\label{arith:time}
+ \int_0^1 \prod_i f_i(v_i t)\,dt
+    =\sum_{\sum_i k_i v_i=0}\ \prod_i\widehat f_i(k_i).
+\end{equation}
+Indeed the integral of a character of nonzero integer frequency
+vanishes. For \(8,27,35\) the tuple \((1,1,-1)\) survives.
+An orbit of dilations alone neither supplies this additive relation
+nor determines the phases of the surviving terms.
+
+\subsection{The finite-place subtraction}
+
+We recall the normalization in \cite[\S2.1, pp.~7--9]{arSpec}.
+For a finite Galois extension \(K/\Q\), use weights
+\(n_v=[K_v:\Q_p]/[K:\Q]\) at \(v\mid p\). Choose a common
+\(L_0\in{\rm SL}_2(\R)\) and write
+\[
+ h_{L_0}([x])=\frac1{[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}
+     \log\|\sigma(x)L_0\|_2-\sum_v n_v\min_i\nu_v(x_i).
+\]
+At each \(v\) take a basis of \(\Z^2\) with first row \(\alpha_v\)
+and a weight \(w_v\ge0\), supported on finitely many places.
+A step function \(a(z)\) of nonnegative integer orders has compact
+support inside \((0,\infty)\). Where the order is positive, the
+marked point \(P(z)\) is also given in steps. Write
+\(dR=dz/z^2\) and \(dB=dz/z\).
+
+For each \(u\in[1,p)\), evaluate the successive layers of the
+mark at \(p^s u\) on the kernel of all earlier readings. If
+\(m_{s,j}(u)\) is the minimum logarithmic valuation of a nonzero
+output in layer \(j\), then the source defines
+\begin{align*}
+ D_v^0&=\int_{[1,p)}\sum_s p^{-s}\sum_{0\le j<a(p^su)}m_{s,j}(u)\,dR(u),\\
+ C_p^0&=(\log p)\sum_{k\ge1}\int a(z)a(z/p^k)\,dR(z),\qquad
+ G_v=D_v^0-\tfrac12 C_p^0 .
+\end{align*}
+Here \(G_v\) is a local gain, separate from \(G_N(V)\).
+The coefficient \(1/2\) is consequential. By (2.7) on p.~12
+of \cite{arSpec}, separating groups of slots can reduce the pivot
+sum by at most the cross contact bound and cannot increase it.
+For a concrete case take order one on \(I,pI\) with
+\(I\subset[1,p)\), marks \([1:0]\), \([1:t]\) for \(t\in\Z\),
+and zero weight at \(p\). In the coordinate basis the first kernel
+has first component in \(\xi A_{\inf}\). The other reading then
+has image \(p\mathcal O_{\C_p}+t\mathcal O_{\C_p}\) since
+\(\theta\varphi\xi=p-p^p\). The two separate pivots vanish,
+whereas the joint gain equals
+\[
+                \frac{R(I)\log p}{2p}
+                \begin{cases}
+                 1 & p\mid t,\\
+                -1 & p\nmid t .
+                \end{cases}
+\]
+This is the local calculation of Example~2.3 on pp.~11--12.
+Its sign depends on the shared input even when the two marks are
+distinct.
+
+\section{A conditional estimate for a narrow interval}\label{arith:narrow}
+
+This section takes an external preprint theorem as a hypothesis.
+Theorem~2.1 of \cite[p.~9]{arSpec} distributes
+\(a(z)dR\) equally among the Galois conjugates of \(P(z)\)
+and assigns \(n_v w_v\) to the flag line at \(v\). When no line
+receives more than half the total, including equality, it states
+\begin{equation}\label{arith:spec}
+ \sum_v n_v\big(G_v-w_v h_{L_0}(\alpha_v)\big)
+ \le \int a(z)h_{L_0}(P(z))\,dR(z)
+              +\tfrac12\big(C_P(a)+D_P(a)\big).
+\end{equation}
+The quadratic forms are (2.3)--(2.4) there. In reciprocal frequency
+the two interactions use kernels \(1/|s-s'|\) and \(1/(s+s')\),
+with signs depending on equality and complex conjugation of marks.
+Below we give all terms needed for one rational mark. The
+unrestricted-weight formula (3.8) in Theorem~3.3, p.~18, assumes
+that every mark is nonrational. Passing from \(\Q\) to \(\Q(i)\)
+leaves a rational point rational. That theorem also has a separate
+case (3.9) for an overweight line distinct from all marks. We
+handle the unstable cases directly.
+
+\begin{proposition}[One rational point, many targets]\label{arith:narprop}
+Assume \eqref{arith:spec} and the local definitions and continuity
+of \cite[\S2 and Lemma~2.2, pp.~7--11]{arSpec}. Let \(P\in\Z^2\)
+be primitive and \(L_0\in{\rm SL}_2(\R)\). Take any finite set of
+primitive integer rows \(\alpha\) not proportional to \(P\).
+Write \(h=\log^+\|P L_0\|_2\), \(k_\alpha=\log^+\|\alpha L_0\|_2\),
+where \(\log^+ x=\max(0,\log x)\). Fix \(1<T\le2\) and an integer
+\(r\ge1\). Put
+\[
+ \ell_T=1-1/T,\qquad b_\alpha=\left(1-\frac{2k_\alpha}{r\log T}\right)_+,
+ \qquad m_{p\alpha}=v_p(|\det(\alpha,P)|).
+\]
+With an empty maximum taken as zero, one has
+\begin{equation}\label{arith:narroweq}
+ \sum_p\max_\alpha b_\alpha(m_{p\alpha}-r+1)_+\log p
+ \le \max\left\{r(T-1),\
+ \frac{T-1}{\log T}\left(2h+\frac r2\log\frac{e}{\ell_T}\right)\right\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use \(K=\Q\), the constant mark \([P]\) and order
+\(a(z)=r\ind_{[1,T)}(z)\). At each prime with positive contribution
+choose a maximizing \(\alpha_p\) and set
+\(w_p=(m_{p\alpha_p}-r+1)\log p/T\). At the other primes set the
+weight to zero and use \(P\) as flag. In each multiplicative
+\(p\)-orbit the half-open interval gives at most the single slot
+\(s=0\), even when \(T=p=2\). Thus \(C_p^0=0\).
+
+At a positive-weight prime complete \(\alpha_p\) to an integral
+basis \(\alpha_p,\beta_p\). The primitive row \(P\) is a local
+unit multiple of \(\alpha_p+t\beta_p\), with
+\(v_p(t)=m=m_{p\alpha_p}\ge r\). For \(1\le u<T\) first take a
+bracket \(U\) of logarithmic valuation \(uw_p/2\) when this is in
+the available value group. In \(A_{\inf}[1/p]/(\xi^r)\),
+\[
+ t=\frac{t}{p^m}\sum_{i=0}^{r-1}
+          \binom mi\langle p\rangle^{m-i}\xi^i .
+\]
+Here \(t/p^m\in\Z_p^\times\). Every bracket power in the sum is
+divisible by \(U^2\) already in \(A_{\inf}\), since the tilt is a
+valuation ring and
+\((m-i)\log p\ge(m-r+1)\log p\ge uw_p\).
+Consequently \(t/U^2\) has an integral representative \(f\) in
+that quotient. The input in flag coordinates is
+\((U z_1,U^{-1}z_2)\), \(z_i\in A_{\inf}\). The reading is
+\(U(z_1+fz_2)\). This triangular change of coordinates is invertible
+over \(A_{\inf}\). After \(j\) earlier zero readings the first new
+coordinate is in \(\xi^j A_{\inf}\), and the pivot at this layer is
+\(uw_p/2\). This follows successively from \(\ker\theta=\xi A_{\inf}\)
+and \(\theta U\ne0\). Continuity gives the same pivots at every real
+shift. Hence \(G_p=rw_p\log T/2\), also valid at zero-weight primes.
+
+Put \(W=\sum_p w_p\), \(R_0=r\ell_T\), and let \(S\) be the left
+side of \eqref{arith:narroweq}. We always have \(S\le TW\).
+If \(W<R_0\), this proves \(S<r(T-1)\). If one flag line has
+mass \(W_\alpha>(W+R_0)/2\), all its primitive representatives agree
+up to sign. The product formula for its nonzero integer determinant
+and \(b_\alpha>0\) give
+\[
+ \begin{aligned}
+ TW&<2TW_\alpha-TR_0
+ \le 2\log|\det(\alpha,P)|-r(T-1)\\
+ &\le 2h+2k_\alpha-r(T-1)
+ \le 2h+r\log T-r(T-1)\le 2h.
+ \end{aligned}
+\]
+Otherwise every line, including the mark, satisfies the half-mass
+bound. The constant rational mark has negative reflection sign,
+so \(D_P(a)\le0\). For \(q_T=1/T\), the one-interval term is
+\[
+ C_P(a)=\frac{r^2}{2}
+   \big(-q_T\log q_T-\ell_T\log\ell_T
+                      -(\gamma_{\rm E}+\log(2\pi))\ell_T\big)
+ \le\frac{r^2}{2}\ell_T\log(e/\ell_T),
+\]
+where \(\gamma_{\rm E}\) is Euler's constant. Each primitive row
+has no finite-place height correction. Thus the left side of
+\eqref{arith:spec} is at least \(Sr\log T/(2T)\), while the
+right side is at most \(r\ell_T h+C_P(a)/2\). Rearranging proves
+\eqref{arith:narroweq}.
+\end{proof}
+
+\begin{corollary}[Deep orders]\label{arith:deep}
+Under the same external hypothesis let \(h\to\infty\), \(K_0\ge1\)
+and \(R_*/(1+\log K_0)\to\infty\). For primitive targets with
+\(\|\alpha L_0\|_2\le K_0\), one per line and excluding \([P]\),
+\[
+        \sum_\alpha\sum_{p:\ m_{p\alpha}\ge R_*}
+                m_{p\alpha}\log p\le (2+o(1))h .
+\]
+\end{corollary}
+\begin{proof}
+Fix \(0<\epsilon\le1/4\), set \(T=1+\epsilon\), and choose
+\(r=1+\lceil4\log K_0/\epsilon^2\rceil\). Then
+\(b_\alpha\ge1-\epsilon\) and \(2^r>K_0^2\).
+If \(p^r\) divides two target determinants with \(P\), completing
+\(P\) to a unimodular basis shows that \(p^r\) divides the determinant
+between the targets. This is impossible for distinct lines since
+that nonzero determinant has absolute value at most \(K_0^2\).
+For sufficiently large \(h\), \(R_*\ge r/\epsilon\). Each selected
+term is therefore counted by \eqref{arith:narroweq} with factor at
+least \((1-\epsilon)^2\). On any subsequence with a nonempty sum,
+\(R_*\log2\le h+\log K_0\), so \(\log K_0=o(h)\).
+Apply \eqref{arith:narroweq}, let \(h\to\infty\) first and then
+\(\epsilon\downarrow0\).
+\end{proof}
+
+For \(P=(2^j,3^{\lfloor j\log2/\log3\rfloor})\), \(L_0=I\),
+\(K_0=1\), and \(R_*=\lceil\sqrt j\rceil\), the coordinate targets
+alone give \(2h-O(1)\). The leading constant is sharp. On a speed
+pair put \(P=(x,y)/\gcd(x,y)\). The coordinate targets measure
+differences of prime orders and \((b,-a)\) tests
+\((ax+by)/\gcd(x,y)\). This gives one joint estimate for many
+linear combinations on that pair. It gives no reason for deep orders
+to occur on many different pairs.
+
+\section{Auxiliary covers and primitive sums}\label{arith:applications}
+
+Let \(P_1(z)=\prod_{p\parallel |z|}p\) for \(z\ne0\), where
+\(p\parallel |z|\) means that \(p\) divides \(|z|\) exactly once.
+Given a full-support relation \(\sum_{i=1}^3 h_i v_i=0\), first
+divide the three terms by \(\gcd_i|h_i v_i|\). Up to signs and
+order they give \(A+B=C\) with positive pairwise coprime integers,
+because any common divisor of two would divide the third.
+When all \(h_i m_i\) are nonzero and sum to zero, the same procedure
+can be used on them, with their own gcd.
+
+\subsection{The cost of the step}
+
+Theorems~1.1--1.2 of \cite[p.~1]{arEMW} concern three powerful
+integers \(x-D,x,x+D\), meaning that each prime divisor of each
+term occurs at least twice. For \(x>D>0\) they assert
+\(D\ge3\) and \(D>x^{1-3/\sqrt{10}}/52\). A more flexible input
+is Theorem~15.3 and Corollary~15.14 of
+\cite[pp.~159--160, 172]{arEMW}. The cover in (15.3) is
+\(z^6-z^{-6}=2i x/D\). It separates twelve simple points above zero
+and has order-two ramification above \(1,-1\). These have distinct
+effects on the contributions of a centre and its neighbours. The
+window comparison in \cite[\S6, pp.~43--45]{arEMW} uses a common
+polynomial tensor and averaged size controls. Those inputs are built
+into the external result.
+
+Here is a direct conditional application of (15.21) there.
+Take \(A>B\), excluding the exceptional \(A=B=1\), and write
+\[
+ e_0=\gcd(C,A-B)\in\{1,2\},\quad x=C/e_0,\quad D=(A-B)/e_0,\quad
+ \chi=\tfrac53-\sqrt{5/2}.
+\]
+Then \(x>D>0\), \(\gcd(x,D)=1\), and the two neighbours are
+\(2B/e_0,2A/e_0\). Dropping factors at least one in the cited
+inequality gives
+\[
+ \frac{2x^\chi}{2345D^{5/3}}
+  <P_1(x-D)P_1(x)P_1(x+D)\le2P_1(ABC).
+\]
+Indeed odd prime orders match directly. If \(e_0=2\) both neighbours
+are odd. If \(e_0=1\) exactly one neighbour has order one at \(2\)
+and the centre is odd. This proves the factor \(2\) without treating
+the product of the three separate functions \(P_1\) as automatically
+equal to \(P_1\) of the product.
+
+For a reduced \(0<a/b<1\) with \(2a\ne b\), take \(A,B\) to be
+\(a,b-a\) in descending order. Then \(e_0=\gcd(b,2)\) and
+\(D=|2a-b|/e_0\). The resulting lower bound for
+\(P_1(ab(b-a))\) is useful only if the cost \(D^{5/3}\) is small
+enough. More generally a simple prime of \(ABC\) outside
+\(h_1h_2h_3\) witnesses one speed having valuation exactly one
+higher than the equal valuations of the other two. Excluding primes
+in the coefficients may cost a further factor
+\(\rad(|h_1h_2h_3|)\). A short step and small coefficient cost do
+not follow from a common time.
+
+\subsection{A necessary fullness condition}
+
+Theorem~1.1 of \cite[p.~1]{arBeal} addresses sums of powers with
+positive bases and exponents at least three. For a different
+question, Theorem~1.2 there starts with a primitive signed sum
+\(T_1+T_2+T_3=0\), all terms nonzero and each \(3\)-full. This
+means every prime dividing any term has order at least three in it.
+With \(P_3(z)=\prod_{p\ge5,\ v_p(z)=3}p\), it gives, for every
+\(i\ne j\),
+\[
+             \max_k |T_k|<2^{65}P_3(T_iT_j)^{37500/5027}.
+\]
+The proof strategy uses covers of degrees six and twelve with six
+common target lines. It verifies nonrationality of the resulting
+marks in separate ranges before applying unrestricted weights
+\cite[Lemma~3.1 and (4.3), pp.~8--9, 14]{arBeal}.
+For instance the degree-six case there takes an integer sum
+\(A=B+C\) with \(|A|\le\min(|B|,|C|)\). These checks explain
+why simply viewing an original rational ratio over a larger field
+cannot replace the cover.
+
+In \(8+27=35\) the third term has simple primes \(5,7\). Multiplying
+all speeds by \(35^3\) and dividing the time by \(35^3\) makes the
+unreduced speeds \(3\)-full while preserving every hit. Primitive
+reduction still returns \(8,27,35\). Thus even pre-normalization
+fullness does not supply this input. Neither external application is
+used in the argument that follows.
+
+\section{From a common time to a common modulus}\label{arith:array}
+
+We now give the part of the argument for \eqref{arith:target} that
+uses actual integer data. We mark the inputs from the
+\RepoFile{papers/main-paper.pdf}{companion paper} explicitly.
+All \(o(1)\) in exponents are uniform within a table. The symbol
+\(N^{-o(1)}\) in a lower bound allows subpower losses. We pass to
+subsequences to fix limiting exponents, while the integers, forms and
+labels may vary with \(N\).
+
+\subsection{The reduction used in the companion paper}
+
+Failure of \eqref{arith:target} would give \(N\to\infty\),
+\(G_N\to0\), \(P_{2.856}=o(N^2)\). The first input is the
+reduction in \emph{From a near cover to weighted triples} in the
+companion paper.
+Its hypotheses include the selection of a suitable representative
+of polynomial height and the exclusion of the subpower range of
+coefficients. In particular the bound \(N^C\) below is a conclusion
+needed from that reduction. Dividing by the gcd of an arbitrary
+original table alone would not justify it.
+
+\begin{assumption}[Weighted triples]\label{arith:weighted}
+Fix \(C,\kappa>0\). On a table of at most \(N\) distinct positive
+integer speeds bounded by \(N^C\), assign to each ordered triple
+\(e=(x,y,z)\) of distinct speeds at most one primitive integer
+relation \(h=(h_x,h_y,h_z)\) satisfying
+\[
+ \sum_i h_i v_i=0,\qquad h_xh_yh_z\ne0,\qquad
+ N^\kappa\le H=\max_i|h_i|\le N^{1+o(1)},
+ \qquad (v_x,v_y,v_z)=(x,y,z).
+\]
+At least one pair in every assigned triple has
+\(L\ge N^{2.856-o(1)}\). A measurable weight \(\omega_e(t)\ge0\)
+is supported on simultaneous hits with distinct centres
+\(m_i/v_i\bmod 1\) and \(\sum_i h_i m_i=0\), using the actual
+nearest integers \(m_i\). At every time and for every two fixed
+positions with fixed speeds the sum of weights over completions is
+at most \(K_N=N^{o(1)}\). Finally
+\[
+                 \sum_e\int_0^1\omega_e(t)\,dt\ge N^{-o(1)} .
+\]
+\end{assumption}
+
+A pointwise bound permits summation on a fixed pair event before
+integration. A separate integral estimate for each completion would
+lose this information.
+
+\begin{lemma}[A divisibility bound on actual hits]\label{arith:gap}
+Put \(g=\gcd(x,y,z)\) and for any permutation \(i,j,k\) set
+\[
+ d_k=\frac{\gcd(v_i,v_j)}g,\qquad r_k=h_k/d_k,\qquad
+ X_k=\frac{v_k}{g d_i d_j},\qquad W_e=N^2\int_0^1\omega_e .
+\]
+Then \(r_k,X_k\) are integral, \(\sum_i r_i X_i=0\), and
+\begin{equation}\label{arith:div}
+              W_e\le\frac{8K_N}{H},\qquad
+              \sum_{k:\ D\mid r_k} W_e\le\frac{8K_N}{D}.
+\end{equation}
+The second sum fixes the two other positions and speeds and ranges
+over all completions in position \(k\), for any fixed integer \(D\ge1\).
+\end{lemma}
+\begin{proof}
+The \(d_i\) are pairwise coprime and \(d_k\) is coprime to
+\(v_k/g\). The speed relation gives \(d_k\mid h_k\). Also
+\(d_id_j\mid v_k/g\), so dividing the relation by \(g d_x d_y d_z\)
+proves the asserted identity.
+
+Write \(v'=(x,y,z)/g\), \(u=gt\bmod1\), and subtract
+\(\lfloor gt\rfloor v'\) from the nearest-integer vector to form
+\(m'\). On the support of the weight,
+\[
+       v'\times m'=\tau h,\qquad 0<|\tau|H\le 2\|v'\|_\infty/N .
+\]
+The cross product is nonzero by distinctness of centres. It is a
+multiple of \(h\) by the two relations, with integral multiplier by
+primitivity. The bound follows from the hit errors. Each \(\tau\)
+specifies one possible class of \(m'\) modulo \(\Z v'\), since
+\(v'\) is primitive. Its largest speed coordinate confines \(u\)
+to an arc of length at most \(2/(N\|v'\|_\infty)\). Multiplication
+by \(g\) preserves Haar measure, giving the first bound.
+
+The pair determines the nonzero integer
+\[
+        J_{ij}=\frac{v_i m_j-v_j m_i}{\gcd(v_i,v_j)}
+                   =\pm\tau r_k,\qquad
+        |J_{ij}|\le 2L(v_i,v_j)/N .
+\]
+For a positive integer \(D\mid r_k\) there are at most \(4L(v_i,v_j)/(ND)\) nonzero
+multiples to consider. Each occupies measure at most
+\(2/(NL(v_i,v_j))\) by the same argument for the primitive pair.
+The event \(D\mid J_{ij}\) belongs to the fixed pair. Summing the
+weights at each time before integrating proves the second bound.
+\end{proof}
+
+\subsection{The rectangular array}
+
+The next input is the companion paper's section
+\emph{From weighted triples to a rectangular array}. It fixes a
+class with \(W_e=N^{-w+o(1)}\), \(H=N^{1-\lambda+o(1)}\), and
+chooses an anchor \(x\). Two applications will use the same
+parameter class. We state the quantitative data and explain how
+the modular equation arises.
+
+After fixing the gcd labels, the \(X_i\) are pairwise coprime and
+each depends only on its own speed. The construction fixes integers
+\(D_{ix}\mid r_i\) depending only on the indicated pair, for
+\(i=y,z\), and then \(d_0=\gcd(r_y,r_z)=N^{o(1)}\).
+Here the \(D_{ix}\) are divisors from the graph argument, distinct
+from the minors in \eqref{arith:minor}. Write
+\[
+ \begin{gathered}
+ q=X_x/d_0,\qquad D'_{ix}=D_{ix}/\gcd(D_{ix},d_0),\\
+ A=-r_z/(d_0D'_{zx}),\qquad B=r_y/(d_0D'_{yx}),\qquad t=A/B .
+ \end{gathered}
+\]
+We use \(t\) for a rational entry from now on. The \(r_i\) have
+gcd one, and \(\sum r_iX_i=0\) implies
+\(\gcd(r_y,r_z)=\gcd(r_y,X_x)=\gcd(r_z,X_x)\). For instance a
+common divisor of \(r_y,r_z\) is coprime to \(r_x\) and so divides
+\(X_x\). A common divisor of \(r_y,X_x\) divides \(r_zX_z\)
+and is coprime to \(X_z\). Thus \(q\) is integral and the reduced
+numbers \(r_y/d_0,r_z/d_0\) are coprime to it. The product
+\(d_0D'_{ix}=\lcm(d_0,D_{ix})\) divides \(r_i\). Dividing the
+relation by \(d_0\) gives
+\begin{equation}\label{arith:unit}
+ \begin{gathered}
+ \gcd(A,B)=\gcd(AB,q)=1,\qquad t\equiv u_y v_z'\pmod q,\\
+ u_y=X_yD'_{yx},\qquad v_z'=(X_zD'_{zx})^{-1}\pmod q.
+ \end{gathered}
+\end{equation}
+The numerator, denominator and both factors are units modulo \(q\).
+In particular this works for composite \(q\) without any assumption
+that \(d_0\) is coprime to \(q\).
+
+Let \(\ell\) be the sum of the two losses from the exponent
+\(1-\lambda\) in \(|r_y|,|r_z|\), and \(c\) the exponent of
+\(D_{yx}D_{zx}\). Name the slots so that
+\(|A|=N^{a+o(1)}, |B|=N^{b+o(1)}\), \(a\ge b\). The graph
+estimates give, with \(q=N^{Q'+o(1)}\),
+\begin{equation}\label{arith:data}
+ \begin{gathered}
+ \lambda,\ell,c,E\ge0,\quad 2\lambda+\ell+2c\le .144,\quad
+ 1-\lambda\le w\le1,\\
+ 1-\lambda\ge a\ge b\ge 1-\lambda-\ell-c\ge .856+\lambda,\qquad
+ d=a+b=2-2\lambda-\ell-c,\\
+ Q_0=2.856-\ell,\qquad Q'=Q_0+E\le 1+2d-2w\le 3 .
+ \end{gathered}
+\end{equation}
+The restrictions on \(Q'\) and on the sum of the losses require
+the path counts in the companion argument. They do not follow
+from a single congruence \eqref{arith:unit}.
+
+\subsection{Which labels are counted?}
+
+The companion extraction gives active columns \(z\) with \(m_z\)
+available row labels, \(m_z\ge N^{w-o(1)}\) and
+\(\sum_z m_z\ge N^{1+w-o(1)}\). It removes \(o(m_z^r)\)
+ordered \(r\)-tuples within each column before choosing common
+rows, for \(r=4,5\). This allows the gcd restrictions, the
+exclusion of compatible shortest directions and the quadratic
+deletion described in Section~\ref{arith:projection}. By convexity
+\[
+  (1-o(1))\sum_z m_z^r
+       \ge (1-o(1))\frac{(\sum_z m_z)^r}{N^{r-1}}
+       \ge N^{1+rw-o(1)} .
+\]
+There are at most \(N^r\) ordered tuples. Some fixed tuple therefore
+has \(N^{m-o(1)}\) or more common column labels, with
+\begin{equation}\label{arith:labels}
+ m=rw-(r-1),\qquad m_0=w-a,\qquad
+ m_*=m-m_0\ge L_r=1-r\lambda-(\ell+c)/2.
+\end{equation}
+For the last inequality use \(w\ge1-\lambda\) and \(a\ge d/2\).
+In each chosen column all \(2r\) numerator and denominator entries
+have pairwise gcds at most \(N^{o(1)}\). The two multiplicity bounds
+serve different purposes.
+\begin{itemize}
+\item Within one column a fixed rational \(t\) has at most
+\(N^{w-b+o(1)}\) row labels. Its denominator divides \(r_y\),
+so \eqref{arith:div} applies at the fixed \(x,z\).
+\item Across columns a fixed ratio \(t_i/t_j\), \(i\ne j\), occurs
+on at most \(N^{m_0+o(1)}\) labels. Indeed its reduced numerator
+retains a divisor of \(A_i\) of size \(N^{a-o(1)}\), because the
+gcd conditions allow only subpower cancellation. The numerator
+has \(N^{o(1)}\) divisors since it is of polynomial size.
+Each candidate large divisor divides \(r_z\) at fixed \(x,y_i\),
+and \eqref{arith:div} bounds the number of completions.
+\end{itemize}
+Thus \(m_*\) measures the exponent left after allowing repetitions
+of a rational ratio. The rational columns in \eqref{arith:unit}
+share a projective reduction. Their edges need positive integrals
+separately. The extraction does not supply a single hit time shared by
+the entire rectangle.
+
+\section{Two divisors of one determinant}\label{arith:det}
+
+This section works directly with the rational arrays just described.
+Write \(t_{ij}=A_{ij}/B_{ij}\), where \(i\) indexes fixed rows
+and \(j\) original column labels. For capacities
+\(\mathbf c=(c_i)_{i=1}^r\) of sum \(C\), define
+\[
+ {\cal E}(\mathbf c,s)=\{e\in\Z_{\ge0}^r\mid e_i\le c_i,\ |e|=s\},
+ \qquad R_j=[X^j]\prod_i(1+X+\cdots+X^{c_i}).
+\]
+The set of monomials in this section has size \(R=R_s\). For
+\(0\le s\le C\), let \(v=\min(s,C-s)\) and define
+\begin{equation}\label{arith:indices}
+ T=vR-\sum_{0\le j<v}R_j,\qquad
+ B=\sum_{e'}\binom{n_{e'}}2,\qquad e'=(e_3,\ldots,e_r),
+\end{equation}
+where \(n_{e'}\) counts the elements of \({\cal E}\) with the given
+tail. Here \(B\) is an index, distinct from the denominators \(B_{ij}\).
+We initially use a central section \(C=2s\). Its integral evaluation
+at label \(j\) is the vector
+\[
+      V_j=\left(\prod_i A_{ij}^{e_i}B_{ij}^{c_i-e_i}
+                                      \right)_{e\in{\cal E}}.
+\]
+The determinant \(\mathcal D\) of any \(R\) such vectors satisfies
+\(|\mathcal D|\le R!N^{sdR+o(1)}\) for fixed capacities.
+
+\subsection{The original modulus}
+
+At \(p\mid q\), divide each evaluation by its local unit
+\((v_j')^s\prod_i B_{ij}^{c_i}\), using unit lifts in \(\Z_p\).
+The resulting coordinates are evaluations at a point \(U+qZ_j\)
+with \(U=(u_i)\) fixed and \(Z_j\in\Z_p^r\) by
+\eqref{arith:unit}. After removing row units \(U^e\), each vector
+is an integral linear combination of the vectors
+\[
+ q^{|\alpha|} b_\alpha,\qquad
+ b_\alpha(e)=\prod_i\binom{e_i}{\alpha_i}.
+\]
+In characteristic zero the \(b_\alpha\) of degree at most \(j\le s\)
+have rank at most \(R_j\). Indeed
+\begin{equation}\label{arith:raise}
+ (s-|\alpha|)b_\alpha
+           =\sum_i(\alpha_i+1)b_{\alpha+\mathbf e_i}
+\end{equation}
+raises degrees, and indices beyond the capacities give zero.
+In any nonzero term of the determinant expansion at most \(R_j\)
+of the selected vectors have degree at most \(j\). Hence the sum
+of their degrees is at least \(\sum_{j<s}(R-R_j)=T\).
+The rank test alone was over characteristic zero. No division by
+\(s-|\alpha|\) enters the integral expansion. Thus
+\(q^T\mid\mathcal D\) including all small-prime powers.
+
+\subsection{A second modulus and the need to remove it}
+
+Let \(D\) be coprime to \(q\) and to all numerator and denominator
+entries on the chosen labels, with the ratios \(u_j^*=t_{1j}/t_{2j}\)
+in one class modulo \(D\). For a fixed tail the first exponent
+runs over \(n_{e'}\) consecutive integers. At \(p\mid D\) removing
+a unit in each column of this block gives powers \(0,\ldots,n_{e'}-1\)
+of \(u_j^*\). Every maximal minor of the block is divisible locally
+by the \(p\)-part of \(D^{\binom{n_{e'}}2}\), by Vandermonde.
+Expansion by blocks and the disjoint prime supports prove
+\begin{equation}\label{arith:joint}
+                     q^T D^B\mid\mathcal D.
+\end{equation}
+
+Taking \(D=N^{\delta+o(1)}\) gives a strict inequality that
+forces the determinant to vanish,
+\begin{equation}\label{arith:surplus}
+                       Q'T+\delta B-sdR>0 .
+\end{equation}
+If this holds, each such class lies on a homogeneous equation.
+A single residue class may still contain far too few labels.
+The following dimension argument recovers one equation on many
+of the original labels. It also explains the large, fixed numbers
+of auxiliary prime factors in the numerical choices below.
+
+\begin{lemma}[Removing the auxiliary modulus]\label{arith:erase}
+Let \(M_0\le N^{O(1)}\) labels carry vectors in \(\Q^R\), \(R\ge2\),
+and rationals of polynomial height with multiplicity at most
+\(B_0\le N^{\rho+o(1)}\). Suppose
+\(M_0\ge N^{\mu+\rho-o(1)}\). With each label \(j\) associate a
+nonzero integer \(b_j\) of polynomial size divisible by the reduced
+denominator of its rational. Take fixed parameters
+\begin{equation}\label{arith:layers}
+     0<\delta<\mu,\qquad (4R+1)\delta/J<\mu-\delta,\qquad
+     P=N^{\delta/J},\qquad J\in\N .
+\end{equation}
+For each product \(D\) of \(J\) distinct primes in \([P,2P]\),
+keep labels with \(\gcd(D,b_j)=1\). Suppose the vectors in each
+rational residue class modulo \(D\) among them lie in a proper
+rational hyperplane. Then some proper rational hyperplane contains
+at least \(M_0/(\log N)^{O(1)}\) original labels.
+\end{lemma}
+\begin{proof}
+Organize the congruences into a tree. At depth \(h\) the modulus
+uses \(h\) primes, and a node specifies one residue and all the
+corresponding coprimality tests. For each available next prime \(p\),
+there are at most \(2P\) child residues. The number \(T_0\) of
+available primes is \(\gg P/\log P\) by the elementary prime count
+in the companion proof of \emph{Removal with multiplicities}.
+
+Suppose every child has a cover by at most
+\(L\le(\log N)^{O(1)}\) proper hyperplanes with at most \(E_0\)
+exceptions. Consider a subset of the parent with
+\[
+                     M'\ge32PE_0+B_0P^{4R+2}
+\]
+labels. For each pair \(j,p\) choose a covering hyperplane \(H_{j,p}\)
+containing the vector, using \(\Q^R\) for an ineligible or uncovered
+label. The full-space probability under uniform independent \(j,p\)
+is at most \(2PE_0/M'+O(1/T_0)<1/8\) for large \(N\), since
+each \(b_j\) has only \(O(1)\) prime divisors in this interval.
+
+Sample \(4R\) primes independently with replacement from the available
+ones, intersecting the successive spaces for each label. There are
+at most \(R\) strict dimension drops. Averaging over the step and its
+prefix fixes a prefix such that a fresh \(p\) gives a proper \(H_{j,p}\)
+containing the preceding intersection with probability at least
+\(1-1/4-1/8=5/8\). This sampling compares different children of a
+node. Primes down a single path in the tree are still distinct.
+
+Group labels by the prefix of chosen spaces. The intersection \(F_A\)
+on a group \(A\) contains all its vectors. There are at most
+\((1+2PL)^{4R}\) groups, so those of size below \(B_0P\) account
+for \(o(M')\) labels. Groups of at least this size with conditional
+success probability at least \(1/4\) account for \(\gg M'\) labels.
+For each such group record the successful triples consisting of prime,
+residue and assigned hyperplane, with multiplicities \(n_\tau\).
+Then
+\[
+ \sum_\tau n_\tau\ge |A|T_0/4,\qquad
+ \sum_\tau n_\tau^2\le B_0|A|T_0+O(|A|^2)\ll |A|^2 .
+\]
+Equal rationals give the first term. For unequal rationals a common
+residue makes \(p\) divide a nonzero cross difference of polynomial
+size, giving only \(O(1)\) choices. Thus \(\gg T_0^2\) triples
+occur per group, by Cauchy--Schwarz. Each of their hyperplanes
+contains all of \(F_A\). Counting with weight \(|A|\) over the groups
+and using at most \(2PT_0L\) triples overall, one hyperplane contains
+\(\gg M'/(L\log N)\) labels.
+
+Remove the labels on this hyperplane and repeat until the threshold
+for \(M'\) fails. This needs \(O(L(\log N)^2)\) hyperplanes.
+Starting at the leaves with \(L=1,E_0=0\), each level replaces the
+exception bound by \(32PE_0+B_0P^{4R+2}\). The root has a
+polylogarithmic cover and at most
+\[
+ O_J(B_0P^{J+4R+1})
+    \le N^{\rho+\delta+(4R+1)\delta/J+o(1)}=o(M_0)
+\]
+exceptions. Its largest cover member proves the claim.
+\end{proof}
+
+Apply the lemma to the vectors \(V_j\), the rational \(u_j^*\),
+\(\rho=m_0\) and any \(\delta<\mu<m_*\) with \(\delta>0\).
+The integer to exclude is \(b_j=q\prod_i |A_{ij}B_{ij}|\).
+It is tested \emph{separately for each label}. There is no requirement
+that a prime avoid all columns of the original table. By
+\eqref{arith:surplus} and \eqref{arith:joint}, each eligible class
+has rank less than \(R\), including classes of size below \(R\).
+The resulting hyperplane on \(N^{m-o(1)}\) labels gives a nonzero
+homogeneous form of total degree \(s\) in the \(t_i\) after
+dividing out \(\prod_i B_{ij}^{c_i}\). Its coefficients can be
+chosen integral of polynomial size by taking signed minors of a
+maximal independent set of the vectors. All dimensions are fixed
+before \(N\to\infty\).
+
+\section{Content and a derivative at an actual zero}\label{arith:root}
+
+An equation on many columns reduces the rank that the determinant
+must test. The next step compares its coefficient height with its
+local coefficient content. The fact that a rational point lies
+\emph{on} the equation supplies an extra factor. This is where
+ordinary polynomial differentiation enters.
+
+\subsection{Selecting the equation}
+
+Call a label family large if it has at least \(N^{m-o(1)}\)
+members for the current extraction. Suppose no homogeneous equation
+of bounded degree on a proper subset of the coordinates can hold on
+a large family along any subsequence. Coefficients may vary with
+\(N\). If a bounded-degree equation holds on a large family, one
+absolutely irreducible factor \(F\) over \(\C\) holds on a large
+subfamily and involves every coordinate. Any further homogeneous
+equation of bounded degree on a large subfamily of those labels
+must be a multiple of \(F\). Indeed, eliminating one coordinate
+between relatively prime equations gives a nonzero homogeneous
+resultant of bounded degree vanishing on a proper projection.
+If the second equation omits that coordinate, it is itself forbidden.
+For positive last-variable degrees \(u,v\) and total degrees
+\(f,g\), the resultant has total degree \(vf+ug-uv\), obtained
+by summing coefficient degrees in a Sylvester determinant term.
+
+Consequently the evaluation kernel in total degree \(f=\deg F\)
+has dimension one. Signed minors on the rational columns give a
+primitive integral choice for \(F\) of coefficient height
+\(H_F=N^{O(1)}\). Also a nonzero partial derivative has smaller
+degree, so it cannot vanish at every retained point. This is the
+argument in the companion lemma \emph{Reduction to a single equation}.
+Write \(m_i=\deg_{X_i}F\), \(M=\sum_i m_i\). We have
+\(1\le f\le M-1\), since \(f=M\) would permit just one monomial,
+nonzero at all these points.
+
+\subsection{A coefficient minimum at the original modulus}
+
+At each \(p\mid q\) lift the common projective unit vector to
+\(U\in(\Z_p^\times)^r\) and define
+\begin{equation}\label{arith:content}
+ j_p=\min_\alpha v_p\bigl([Z^\alpha]F(U+qZ)\bigr),\qquad
+ \mathcal J=\prod_{p\mid q} p^{j_p},\qquad
+ J_F=\lim\log_N\mathcal J,\quad\gamma=\lim\log_N H_F.
+\end{equation}
+The limits are taken on a subsequence of fixed degrees. If a column
+\(t\) equals \(uU+qW\) locally for a unit \(u\), then
+\(F(t+qZ)=u^f F(U+q(W+Z)/u)\). The change of variables and its
+inverse are integral, so the minimum is independent of the column.
+The top degree term \(q^f F(Z)\) gives \(j_p\le f v_p(q)\).
+The reciprocal form
+\(F^\vee(X)=\prod_i X_i^{m_i}F(X_1^{-1},\ldots,X_r^{-1})\)
+of degree \(M-f\) gives a second bound. Its minimum at \(U^{-1}\)
+is unchanged, because
+\[
+   (U_i^{-1}+qZ_i)^{-1}=U_i+
+          q\frac{-U_i^2 Z_i}{1+qU_i Z_i}
+\]
+defines an invertible integral substitution in formal power series,
+and the extra monomial factor is a unit series. It follows that
+\begin{equation}\label{arith:top}
+                   \mathcal J\mid q^{\min(f,M-f)}.
+\end{equation}
+
+\begin{lemma}[The denominator saved at a root]\label{arith:gradient}
+Let \(t_i=A_i/B_i\) be in lowest terms with \(B_i>0\), all
+\(A_iB_i\) coprime to \(q\), and \(F(t)=0\) as an equality in
+\(\Q\). At every \(p\mid q\) assume that \(t=u_pU+qW_p\)
+for the representative \(U\) in \eqref{arith:content}, with
+\(u_p\in\Z_p^\times\) and \(W_p\in\Z_p^r\). For \(m_i\ge1\),
+\begin{equation}\label{arith:integer}
+  E_i=B_i^{m_i-2}\prod_{j\ne i} B_j^{m_j}\,\partial_i F(t)
+     \ \in\ \frac{\mathcal J}{\gcd(\mathcal J,q)}\,\Z .
+\end{equation}
+With the common entry scales of \eqref{arith:data} and some nonzero
+partial at an actual column, this yields
+\begin{equation}\label{arith:upper}
+      J_F-\gamma\le Q'+(f-1)a+(M-f-1)b\le Q'+M-2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keeping the other coordinates fixed, form the integral binary form
+\[
+  P_i(X,Y)=Y^{m_i}\prod_{j\ne i}B_j^{m_j}
+         F(t_1,\ldots,t_{i-1},X/Y,t_{i+1},\ldots,t_r).
+\]
+It vanishes at \((A_i,B_i)\), so its primitive linear divisor
+\(B_iX-A_iY\) over \(\Q\) divides it over \(\Z\) by Gauss's lemma.
+Write \(P_i=(B_iX-A_iY)K_i\), taking \(K_i=0\) when \(P_i=0\).
+Differentiate in \(X\) and evaluate at the root. Then
+\[
+      K_i(A_i,B_i)=\frac{\partial_X P_i(A_i,B_i)}{B_i}=E_i .
+\]
+This proves integrality even when \(m_i=1\). At \(p\mid q\),
+the prescribed unit rescaling and translation give coefficient
+minimum \(j_p\) for \(F(t+qZ)\). The coefficient of \(Z_i\) is
+\(q\partial_i F(t)\). Since the denominators are units there,
+\(v_p(E_i)\ge (j_p-v_p(q))_+\), giving \eqref{arith:integer}.
+
+For a nonzero \(E_i\), we have \(\mathcal J/q\le |E_i|\).
+Each differentiated monomial after scaling in \eqref{arith:integer}
+has total numerator exponent \(f-1\) and total denominator exponent
+\(M-f-1\). An individual denominator exponent may be \(-1\), which
+is why a common lower as well as upper scale is needed for the
+denominators. Taking logarithms proves \eqref{arith:upper}.
+\end{proof}
+
+\begin{example}[A nonintegral coordinate and nontrivial content]
+\label{arith:worked}
+Take \(q=5\) and \(U=t\), where
+\[
+ F(X,Y,Z)=(Y-Z)^2+5(2X-3Y)Y,\qquad t=(3/2,1,1).
+\]
+This primitive form has \(m_X=1\), \(m_Y=m_Z=2\). Its expansion is
+\[
+ F(t+5(u,v,w))=25\big(2u-3v+(v-w)^2+5(2u-3v)v\big).
+\]
+The coefficient of \(w^2\) inside the parentheses is one, so
+\(\mathcal J=25\). At this root
+\(\partial_X F(t)=10\) and \(E_X=10/2=5\), attaining
+\(\mathcal J/\gcd(\mathcal J,q)\). In binary coordinates the
+specialization is \(P_X(S,T)=5(2S-3T)\), which exhibits the
+integer quotient directly. Merely clearing the denominator of the
+derivative would not have justified the extra division by \(2\).
+For example at \(X=3/4\) with \(Y=Z=1\) this form is nonzero and
+\(10/4\) is not integral. This is an example for the local lemma,
+without any claim about its occurrence in an extracted array.
+\end{example}
+
+The projective class in Lemma~\ref{arith:gradient} is essential.
+For \(q=5\) and \(F=(Y-Z)(X-Y)+25Y^2\), the rational zero
+\(U=(6,1,6)\) gives \(\mathcal J=25\). Indeed every coefficient
+of \(F(U+5Z')\) is divisible by \(25\), with equality in valuation
+for the mixed term in the first two variables. At the zero
+\(t=(26,1,2)\) in a different projective class, \(E_X=1-2=-1\).
+Thus using the first class's content at the second zero would
+incorrectly predict divisibility by \(5\).
+
+\begin{figure}[htbp]\centering
+\input{../figures/arithmetic-method-transfer/root.tex}
+\caption{Local divisibility and ordinary size are measured on a common integer. The variable \(M\) is the sum of the separate degrees.}
+\end{figure}
+
+\section{What remains after factoring out an equation}\label{arith:quotient}
+
+Use the monomial space \(L=L(\mathbf c,s)\) on
+\({\cal E}(\mathbf c,s)\) and the smaller space
+\(L'=L(\mathbf c-\mathbf m,s-f)\), assuming the latter is feasible.
+Write \(R',T',B'\) for the indices \eqref{arith:indices} of the
+smaller space and \(h=R-R'>0\). The multiples of \(F\) in \(L\)
+are exactly \(FL'\), by additivity of individual degrees as well as
+total degree. We need a determinant on \(L/FL'\). In this section
+\(h\) denotes the quotient dimension.
+
+\subsection{Why the local index is exact}
+
+For any section, including a shifted section off the centre, let
+\(\Lambda\) be its monomial lattice over \(\Z_p\). Enlarge it to
+\[
+ \widehat\Lambda=\{P\in L(\Q_p)\mid
+                        P(U+qZ)\in\Z_p[Z]\}.
+\]
+At \(p^\nu\parallel q\) the index is
+\begin{equation}\label{arith:index}
+                   [\widehat\Lambda:\Lambda]=p^{\nu T}.
+\end{equation}
+For a quotient, a lower bound on the index of the full space alone
+would be insufficient. One must control the index on the kernel in
+the opposite direction.
+
+Here is the integral basis argument. In \(\Z^{\mathcal E}\) one
+can select a unimodular basis with \(R_j-R_{j-1}\) elements of
+assigned degree \(j\), \(0\le j\le v\), \(R_{-1}=0\), such that
+the initial degrees through \(d\) span exactly the lattice generated
+by \(b_\alpha\) with \(|\alpha|\le d\). Integer-valued polynomials
+on \(\Z^r\) have integral Newton expansions in these binomials by
+successive forward differences. Thus integral affine substitutions
+preserve the degree filtration. Reflecting \(e_i\) to \(c_i-e_i\)
+reduces the assertion to \(s\le C/2\).
+
+For one variable use the constant basis. For the induction group
+\(e_1,e_2\) by their sum \(n_0\) and fix the other coordinates.
+The first exponent runs over consecutive integers of length
+\(1+l(n_0)\), where
+\[
+             l(n_0)=\min(n_0,c_1,c_2,c_1+c_2-n_0).
+\]
+The functions \(\binom{e_1}{j}\), \(0\le j\le l(n_0)\), give
+a unimodular basis on this run by consecutive differences. For
+\(0\le j\le\min(c_1,c_2,s)\) take the inductive basis for
+capacities \((c_1+c_2-2j,c_3,\ldots,c_r)\) at level \(s-j\).
+For each representative \(P\) of degree \(d_P\) use the vector
+\[
+                 \binom{e_1}{j}P(n_0-j,e_3,\ldots,e_r)
+\]
+of assigned degree \(j+d_P\). Runs with \(l(n_0)\ge j\)
+give the inductive section exactly, with only component \(j\)
+in their local bases. All other runs use smaller indices. This is
+a triangular change of basis with unimodular diagonal blocks.
+The identity
+\[
+ (1+\cdots+X^{c_1})(1+\cdots+X^{c_2})
+  =\sum_{j=0}^{\min(c_1,c_2)}
+           X^j(1+\cdots+X^{c_1+c_2-2j})
+\]
+shows that through degree \(d\le s\) there are \(R_d\) such
+basis vectors. By \eqref{arith:raise} they exhaust the rational
+span. They also span a saturated lattice, being part of a full
+integral basis. This proves the filtered assertion.
+
+Up to row and column units the expansion matrix of \(P(U+qZ)\)
+has rows \(q^{|\alpha|}b_\alpha\). By the filtered assertion, its
+row lattice has the basis just constructed with each degree \(j\)
+vector multiplied by \(q^j\). Taking the dual lattice gives
+\eqref{arith:index} since
+\(\sum_{j=0}^v j(R_j-R_{j-1})=T\). No large-prime assumption is
+needed.
+
+\subsection{The signed content correction}
+
+\begin{proposition}[The same gcd at the two moduli]\label{arith:quot}
+Take \(h\) rational zeros of the primitive form \(F\) satisfying
+the unit and projective class conditions of Lemma~\ref{arith:gradient}
+with the same representative at each prime. Assume evaluation rank
+\(h\) on \(L\). Let \(\Delta\) be the positive gcd
+of all maximal minors of the integer evaluation matrix, with the
+\(V_j\) as rows. Write
+\(\mathcal A=\max_{i,j}|A_{ij}|\),
+\(\mathcal B=\max_{i,j}|B_{ij}|\). Then
+\begin{align}
+ \Delta&\le h!\,2^{R/2}\mathcal A^{sh}
+             \mathcal B^{(C-s)h}(2^M/H_F)^{R'},\label{arith:real}\\
+ \prod_{p\mid q}p^{v_p(\Delta)}
+       &\ge q^{T-T'}\mathcal J^{-R'}.\label{arith:local}
+\end{align}
+Suppose \(F\) has no factor \(X_1-\alpha X_2\) over \(\C\).
+There is a nonzero integer \(C_F\) of polynomial size in \(H_F\)
+at fixed degree such that, whenever the ratios \(t_1/t_2\)
+agree modulo \(D\) and \(D\) is coprime to \(q C_F\) and to
+the entries' numerators and denominators,
+\begin{equation}\label{arith:aux}
+           \prod_{p\mid D}p^{v_p(\Delta)}\ge D^{B-B'} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Form a matrix \(K\) with the \(R'\) rows of coefficients of \(F\)
+times the monomials of \(L'\). Its rows generate the rational
+kernel of evaluation. They are independent modulo every prime
+because the primitive polynomial \(F\) remains nonzero and
+multiplication by it is injective. Hence \(K\) is a basis of a
+saturated sublattice. Complete it to a unimodular matrix with \(K\)
+as its last rows. Multiplying the evaluation matrix by the transpose
+of this completion gives \((A\ \ 0)\) with \(|\det A|=\Delta\).
+By the complementary-minor formula for the inverse completion,
+each evaluation minor is, up to sign, \(\Delta\) times the
+corresponding complementary minor of \(K\).
+
+To see the height saving, write \(\mathfrak M(P)\) for the
+exponential of the mean of \(\log|P|\) on the product of unit
+circles. It is multiplicative and bounded above by the Euclidean
+norm of the coefficient vector by the quadratic mean inequality and
+orthogonality. The one-variable formula for a polynomial with leading
+coefficient \(a\) and roots \(\alpha\) gives
+\(\mathfrak M(P)=|a|\prod_\alpha\max(1,|\alpha|)\).
+This follows by averaging each linear factor using the series of
+\(\log(1-z)\) inside the disk and the integrability of the logarithm
+at a boundary zero. Each coefficient of a polynomial of degree \(m\)
+is thus at most \(2^m\mathfrak M(P)\) in magnitude, and the leading
+coefficient at most \(\mathfrak M(P)\). Iterating in the variables
+gives \(H_F\le2^M\mathfrak M(F)\) and \(\mathfrak M(P)\ge1\)
+for a polynomial with leading lexicographic coefficient one.
+The iterated logarithms are integrable by induction using the
+nonzero leading coefficient polynomial in the remaining variables
+for a lower bound on each inner mean.
+
+Order the multiplier monomials lexicographically. Each successive
+Gram--Schmidt residual of a row of \(K\) represents \(FP\) with
+leading coefficient of \(P\) equal to one. Its norm is at least
+\(H_F/2^M\). Cauchy--Binet, with at most \(2^R\) minors, gives
+some minor of size at least
+\(2^{-R/2}(H_F/2^M)^{R'}\). The ordinary expansion bound on the
+complementary evaluation minor proves \eqref{arith:real}.
+
+For \(p^\nu\parallel q\), the minimum coefficient valuation is
+additive under polynomial products, by scaling each polynomial to
+have nonzero reduction. Applying this before and after the
+substitution \(U+qZ\) gives
+\[
+ \Lambda\cap FL'(\Q_p)=F\Lambda',\qquad
+ \widehat\Lambda\cap FL'(\Q_p)=p^{-j_p}F\widehat\Lambda'.
+\]
+Taking the index in the quotient subtracts the base-\(p\) logarithm
+of the index on the kernel. By \eqref{arith:index} the difference is
+\[
+                   \nu(T-T')-j_p R' .
+\]
+The larger lattice evaluates integrally at each column because
+the column can be rescaled by a unit into \(U+q\Z_p^r\).
+The original lattice image in \(\Z_p^h\) has index
+\(p^{v_p(\Delta)}\) by Smith form. The index just computed cannot
+exceed that index, proving \eqref{arith:local}.
+
+For the other modulus expand \(F(ZX_2,X_2,X_3,\ldots,X_r)\) in
+the last \(r-1\) variables. Its coefficients in \(\Z[Z]\) have
+no common complex zero, by the linear-factor hypothesis. The
+univariate B\'ezout identity gives an integral polynomial combination
+equal to a nonzero integer \(C_F\). At fixed degree the Euclidean
+algorithm bounds the degrees needed for a rational combination
+equal to one. Solving the resulting linear system by minors and
+clearing denominators gives \(|C_F|\ll H_F^{O(1)}\).
+
+For \(p^\nu\parallel D\) let \(u\) lift the common unit ratio.
+Substitute \(X_1=(u+p^\nu Y)X_2\). Distinct tails remain in
+distinct monomials of \(X_2,\ldots,X_r\). In a block of length
+\(l\), remove the common initial power of \(u+p^\nu Y\), whose
+coefficient minimum is zero. The remaining consecutive powers
+have a unimodular triangular change to
+\(1,p^\nu Y,\ldots,(p^\nu Y)^{l-1}\). Thus the two full-space
+indices have logarithms \(\nu B,\nu B'\). The substituted \(F\)
+has minimum zero because \(p\nmid C_F\), so there is no content
+correction here. The same quotient argument proves
+\eqref{arith:aux}.
+\end{proof}
+
+\begin{example}[A quotient with five independent evaluations]
+Continue Example~\ref{arith:worked}. Use capacities \((1,2,3)\)
+and \(s=3\), so \((R,T,B)=(6,9,2)\) and
+\((R',T',B')=(1,0,0)\). Take the five points
+\[
+    (X,Y,Z)=((3-245j^2)/2,1,1+35j),\qquad -2\le j\le2 .
+\]
+They satisfy \(F=0\). All entries are units modulo \(5\) and \(7\).
+The points have the same reduction modulo \(5\), and \(X/Y\) is
+constant modulo \(7\). The coefficient of \(Z^2\) after substituting
+\(X=uY\) is one, so we may take \(C_F=1\). The two lower bounds
+predict \(5^{9-2}7^2\mid\Delta\).
+
+For an exact check use the monomials
+\(Z^3,YZ^2,Y^2Z,XZ^2,XYZ,XY^2\) in that order. Their relation
+\(FZ\) has coefficient vector \((1,-2,-14,0,10,0)\). Omit the
+first monomial. With \(Y=1\) the other five are polynomials of
+\(Z\), where \(X=(14+2Z-Z^2)/10\). Their coefficient determinant
+has absolute value \((14/10)(1/10)^2=7/500\), by first using the
+monomials \(Z,Z^2\). The five reduced denominators of \(X\) have
+product \(8\). The resulting minor is nonzero, and is the gcd of
+the maximal minors in magnitude because its complementary kernel
+coefficient is one. Vandermonde gives
+\[
+      \Delta=8\cdot\frac7{500}\cdot35^{10}
+                      \prod_{k=1}^4 k!
+             =2^6\,3^2\,5^7\,7^{11}.
+\]
+At \(5\) the bound is exact, while \(7\) contributes more than the
+guaranteed two powers. The term \(-j_p R'\) is indispensable at
+\(5\). Charging the full \(T-T'=9\) would give a false bound.
+\end{example}
+
+\section{The four-coordinate exclusion}\label{arith:projection}
+
+We specify the two geometric inputs from the companion paper that
+make the determinant useful. They concern the chosen arrays with
+the gcd restrictions, label bounds and deletions of
+Section~\ref{arith:array}. A congruence of the shape
+\eqref{arith:unit} alone would allow whole columns to coincide.
+Throughout this section \(r=4\), or \(r=5\) with
+\(\lambda\le .003\). A large family always uses \(m=rw-(r-1)\),
+including when one projects five coordinates to four.
+
+\subsection{The required surface estimate}
+
+Put
+\[
+ \beta=d-Q_0/2,\qquad \zeta=.57-\ell/5,\qquad \sigma=\zeta/8.
+\]
+Then \(Q_0-5\zeta=.006\). For every pair of rows use a shortest
+nonzero vector in the lattice
+\(\{(P,R)\in\Z^2\mid P\equiv u_i u_j^{-1}R\bmod q\}\)
+with the choices fixed under reversal. If \(f_{ij}\) denotes its
+rational direction, the construction has discarded triples with
+\(f_{ij}f_{jk}=f_{ik}\). On the surviving arrays the companion
+proposition \emph{Three ratios} excludes a homogeneous equation of
+bounded degree on at most three positions on a large family.
+It bounds the number of labels on a fixed-degree plane curve in
+two ratios \(t_i/t_j,t_i/t_k\) by \(N^{m_0+\beta+o(1)}\).
+The gap is
+\[
+   m_*-\beta\ge L_r-\beta=.428-(r-2)\lambda+c/2\ge .212 .
+\]
+
+For a hypothetical equation in four positions, reduce to a single
+factor as in Section~\ref{arith:root}. The companion proposition
+\emph{Four-variable count} gives
+\begin{equation}\label{arith:surface}
+ A_s=\frac{\big(3d-\tfrac52Q'+2(J_F-\gamma)/M\big)_+}{\sqrt M},
+ \qquad m_*\le\max\{2A_s,A_s+\beta-\sigma,\beta\}.
+\end{equation}
+The origin of the first expression can be seen from equal capacities
+\(k,k,k,k\), \(s=2k\). The quotient has
+\(R'=\tfrac23 k^3+O(k^2)\), \(h=\tfrac M2 k^2+O(k)\),
+\(T-T'=\tfrac{5M}6 k^3+O(k^2)\), as also follows from the section
+calculation in Section~\ref{arith:limit}. Thus after dividing by
+\(k^3\log N\) the real bound contributes \(Md-2\gamma/3\)
+at leading order, and the original modulus
+\(5MQ'/6-2J_F/3\). The companion proof estimates the additional
+divisibility in nested congruence classes on the surface. In its
+notation the cost at a prime \(p_0\) and depth \(j\) includes
+\((M^{3/2}/3)\log_N(k p_0^j)\). The difference between the first two
+contributions divided by \(M^{3/2}/3\) gives the untruncated
+expression for \(A_s\). The count in \eqref{arith:surface} uses
+finite-field point bounds, nonsingular local coordinates and a count
+of the nested plane curves. We use that result with its hypotheses,
+without claiming it follows from the two-modulus argument alone.
+
+\subsection{The exceptional quadratic}
+
+The other input is the companion section
+\emph{Removing exceptional quadruples in a single column}. Before
+choosing common rows it discards \(o(m_z^r)\) tuples per active column
+for the following test. For an absolutely irreducible primitive
+quadratic \(F=\sum_{i<j}C_{ij}X_iX_j\) in four positions, let \(C\)
+be the symmetric matrix of the \(C_{ij}\) with zero diagonal. Set
+\(u_4=\lambda\), \(u_5=0\). The discarded tuples have some such
+\(F\) and \(G\mid q\) with
+\[
+ F(t)=0,\qquad Ct\equiv0\bmod G,\qquad
+ G/H_F\ge N^{1.421+4u_r+\ell+5c+4E-10^{-4}} .
+\]
+The deletion bound counts matrices and actual row labels together
+and includes ranks three and four. It needs the within-column
+multiplicity bound of Section~\ref{arith:array}. Extending each bad
+quadruple by a fifth label costs at most \(m_z\) choices. One must
+apply the test before using convexity to select the common rows.
+
+Write \(G_*=\gcd(q,Ct)\), clearing unit denominators, and
+\(g_*=\lim\log_N G_*\) on a subsequence. At an actual zero
+\[
+                F(t+qZ)=q(Ct)\cdot Z+q^2F(Z).
+\]
+Thus \(J_F=Q'+g_*\), including at \(2\), by primitivity of the
+quadratic part. Survivors satisfy
+\begin{equation}\label{arith:quad}
+          g_*-\gamma<1.421+4u_r+\ell+5c+4E .
+\end{equation}
+
+\subsection{Checking the two numerical ranges}
+
+We show how these inputs exclude any four-coordinate equation on a
+large family. Since \(m_*\ge L_r>\beta\), \eqref{arith:surface}
+requires
+\begin{equation}\label{arith:need}
+        A_s\ge\min(D_{r,1},D_{r,2}),\qquad
+        D_{r,1}=L_r/2,\qquad D_{r,2}=L_r-\beta+\sigma.
+\end{equation}
+For \(r=4\) the two bounds are \(.5-2\lambda-(\ell+c)/4\)
+and \(.49925-2\lambda-\ell/40+c/2\). For \(r=5\) they decrease
+by \(\lambda/2,\lambda\), respectively.
+
+Put \(b_-=1-\lambda-\ell-c\). For the cases outside the exceptional
+quadratic the following table gives an upper bound \((U_i)_+/\sqrt i\)
+for \(A_s\).
+\[
+\begin{array}{@{}lcl@{}}
+\toprule
+ \text{Degrees} & i & U_i\\
+\midrule
+ M=4,\ f\ne2&4&3d-2Q_0\\
+ M=5&5&3d-\tfrac{17}{10}Q_0-\tfrac25 b_-\\[3pt]
+ M\ge6&6&3d-\tfrac{13}{6}Q_0+\tfrac43\\
+\bottomrule
+\end{array}
+\]
+For \(M=4,\ f\ne2\) use \eqref{arith:top}. For \(M\ge6\)
+the numerator in \eqref{arith:surface} before truncation is at
+most \(3d-\tfrac52Q'+2+2(Q'-2)/M\) by
+\eqref{arith:upper}. This decreases with both \(Q'>2\) and \(M\).
+
+For \(M=5\) the individual degrees are \(2,1,1,1\) after a
+permutation. The first variable occurs squared but does not divide
+\(F\), so \(f=2\) or \(3\). For \(f=2\) its square has a nonzero
+coefficient \(C_*\). Clearing \(B_1^2 B_2 B_3 B_4\) and reducing
+modulo \(B_1\) gives \(B_1\mid C_* B_2 B_3 B_4\).
+The within-column gcd bounds imply \(\gamma\ge b\).
+For \(f=3\) apply the same argument to \(F^\vee\) at the
+reciprocal point, giving \(\gamma\ge a\). Hence in both cases
+\(J_F-\gamma\le2Q'-b_-\) by \eqref{arith:top}.
+
+All three bounds satisfy
+\[
+     (U_i)_+/\sqrt i < H_0=.468-2\lambda-(\ell+c)/4 .
+\]
+Indeed \(H_0\ge.324\). At the origin the three numerators are
+\(.288,.7448,859/750\), with
+\(6(.468)^2-(859/750)^2=53/22500>0\). The coefficients
+subtracted per unit of \(\lambda,\ell,c\) are at least
+\(28/5,5/6,13/5\), respectively. Upon dividing by
+\(\sqrt i<5/2\) these exceed \(2,1/4,1/4\).
+Yet
+\[
+       \min(D_{r,1},D_{r,2})-H_0\ge 1/32-(r-4)\lambda>0,
+\]
+using \(\lambda\le .003\) only in the second extraction.
+
+Finally \(M=4,f=2\) is exactly the zero-diagonal quadratic.
+Here \(A_s=(3d/2-Q'+(g_*-\gamma)/4)_+\).
+Substituting the two positive thresholds from \eqref{arith:need}
+shows that \(g_*-\gamma-4E\) must be at least the smaller of
+the entries on its row.
+\[
+ \begin{array}{@{}cll@{}}
+ \toprule
+ r & \text{First threshold} & \text{Second threshold}\\
+ \midrule
+ 4 & 1.424+4\lambda+\ell+5c & 1.421+4\lambda+1.9\ell+8c\\
+ 5 & 1.424+2\lambda+\ell+5c & 1.421+1.9\ell+8c\\
+ \bottomrule
+ \end{array}
+\]
+Both entries contradict \eqref{arith:quad}. This completes the numerical
+exclusion on four or fewer coordinates, conditional on the specified
+companion inputs. The first pass retains the \(4\lambda\) term
+throughout. Assuming a small \(\lambda\) there would be circular.
+
+\section{Four rows first, five rows afresh}\label{arith:forcing}
+
+The comparison in \eqref{arith:surplus} is purely numerical once
+the count of original labels has been fixed. All terminating decimals
+below denote exact rational numbers.
+
+\subsection{Four rows restrict the coefficient scale}
+
+For \(r=4\) take capacities \((K,K,L,L)\), \(1\le L\le K\)
+and \(s=K+L\). A tail with \(e_3+e_4=L+j\) has \(K+1-|j|\)
+choices for \(e_1\). There are \(L+1-|j|\) such tails for
+\(-L\le j\le L\). Let
+\[
+ D_0=(L+1)^2,\qquad D_1=\frac{L(L+1)(L+2)}3,\qquad
+ D_2=\frac{L(L+1)^2(L+2)}6
+\]
+denote the sums of \(1,|j|,j^2\) with these multiplicities.
+By \eqref{arith:indices} and symmetry about the central section,
+\begin{align*}
+ R&=(K+1)D_0-D_1,\\
+ 2T&=(2s+1)R-(K+1)^2D_0,\\
+ 2B&=K(K+1)D_0-(2K+1)D_1+D_2.
+\end{align*}
+Use the fixed choices
+\[
+ \begin{gathered}
+      K=1000,\quad L=600,\quad s=1600,\quad
+      \delta=L_4-.0005,\quad\mu=L_4-.00025,\quad J=20000R,\\
+      R=289201801,\qquad T=281905600900,\qquad B=119256670400 .
+ \end{gathered}
+\]
+They satisfy \eqref{arith:layers} since \(L_4\ge .712\),
+\(\delta<1\) and \((4R+1)/J<.00025\). In particular \(\mu<m_*\).
+The surplus in \eqref{arith:surplus} expands to
+\begin{equation}\label{arith:four}
+ \begin{aligned}
+ Q'T+\delta B-sdR
+   &=-5631624824/5+448419081600\lambda\\
+   &\quad+121188945500\ell+403094546400c+281905600900E .
+ \end{aligned}
+\end{equation}
+For instance the coefficient of \(\lambda\) is \(2sR-4B\),
+since its contribution to \(\delta\) is \(-4\lambda\).
+At \(\lambda\ge.003\), the right side is at least
+\(218932280>0\). Lemma~\ref{arith:erase} would yield a forbidden
+four-coordinate equation on a large family. Consequently
+\begin{equation}\label{arith:lambda}
+                              \lambda<.003.
+\end{equation}
+The constant term of \eqref{arith:four} is negative. This particular
+four-row comparison has therefore restricted the range of coefficients
+without eliminating the full parameter region.
+
+\subsection{Five rows force an equation of degree 28}
+
+Return to the same weight class, now with \eqref{arith:lambda},
+and perform a fresh extraction after the deletions. The selected
+rows and columns may change. This time
+\[
+        m=5w-4,\qquad m_0=w-a,\qquad
+        m_*\ge L_5=1-5\lambda-(\ell+c)/2 .
+\]
+Each of the five four-row projections has the five-row count of
+labels. The second calculation in Section~\ref{arith:projection}
+excludes a bounded-degree relation on any proper subset. We can
+therefore use a new equation involving all five coordinates.
+
+The capacities are \((16,16,8,8,8)\), with \(s=28\).
+For tail \((i,j,k)\in\{0,\ldots,8\}^3\), put
+\(n_{ijk}=17-|i+j+k-12|\). Hence
+\[
+  R=\sum n_{ijk}=9753,\qquad
+  T=28R-\tfrac12(17^2\,9^3-R)=172620,\qquad
+  B=\sum\binom{n_{ijk}}2=62874.
+\]
+Choose \(\delta=L_5-.01\), \(\mu=L_5-.005\), \(J=1000R\).
+Since \(L_5\ge .64\) and \((4R+1)/J<.005\),
+\eqref{arith:layers} holds. This time the surplus is
+\begin{equation}\label{arith:five}
+ \begin{aligned}
+ Q'T+\delta B-28dR
+  &=453999/50+231798\lambda+69027\ell\\
+  &\qquad+241647c+172620E>0 .
+ \end{aligned}
+\end{equation}
+Thus a nonzero degree-\(28\) equation holds on \(N^{m-o(1)}\)
+original labels. The coefficient \(453999/50\) is positive even at
+the origin. At that same point dropping the auxiliary contribution
+would give \(2.856T-56R=-53165.28<0\). The second modulus is
+quantitatively essential for this choice.
+
+By the reduction of Section~\ref{arith:root} one primitive absolutely
+irreducible factor \(F\) holds on a large family and involves all
+five coordinates. Its total degree may be less than \(28\).
+The next calculation allows arbitrary individual degrees of this
+factor. In particular it does not assume \(2f=M\).
+
+\section{The five-coordinate quotient and the limiting inequality}
+\label{arith:limit}
+
+\subsection{Forcing a second equation if the budget fails}
+
+The ratios of every two coordinates have multiplicity at most
+\(N^{m-L_5+o(1)}\). Take any sufficiently large \emph{fixed}
+central section with capacities \(\mathbf c\) and \(h=R-R'\ge2\).
+For the selected factor \(F\), Proposition~\ref{arith:quot} forces
+\begin{equation}\label{arith:nec}
+       Q'(T-T')-J_F R'+L_5(B-B')
+                     \le sd h-\gamma R' .
+\end{equation}
+Indeed, if the inequality failed strictly, choose \(0<\delta<L_5\)
+close enough to \(L_5\) that it still failed with \(\delta\)
+in its place. Forbid divisors of
+\(\lvert q C_F\rvert\prod_i|A_{ij}B_{ij}|\) separately at each
+label. The integer \(C_F\) exists since the factor is irreducible
+and depends on all five variables. For every eligible residue class
+of the ratio \(t_1/t_2\) modulo \(D=N^{\delta+o(1)}\), the
+real and local bounds \eqref{arith:real}--\eqref{arith:aux}
+would make rank \(h\) impossible for large \(N\). Choose \(h\)
+monomials representing a basis of \(L/FL'\), the same representatives
+for every modulus on this array. Their evaluations preserve ranks
+on each subfamily because all points are zeros of \(F\).
+
+Apply Lemma~\ref{arith:erase} in dimension \(h\) with
+\(\rho=m-L_5\) and \(\delta<\mu<L_5\), taking \(J\) large
+enough for \eqref{arith:layers}. It gives a nonzero equation on
+a large subfamily, formed from the basis representatives. This
+equation cannot be a multiple of \(F\), contrary to the reduction
+of Section~\ref{arith:root}. Hence \eqref{arith:nec} is necessary.
+We have taken the \(N\) limit with the section fixed. Only now do
+we let its capacities grow.
+
+\subsection{Central sections with a bounded shift}
+
+For \(r=4,5\) take fixed positive rational widths \(\mathbf x\),
+\(s_0=\sum_i x_i/2\), and integers \(k\) making
+\(\mathbf c=k\mathbf x\), \(s=ks_0\) integral. Write \(x_S\)
+for the sum over \(S\). Define
+\[
+  \mathcal V(\mathbf x)
+    =\frac1{(r-1)!}\sum_{S\subseteq\{1,\ldots,r\}}
+       (-1)^{|S|}(s_0-x_S)_+^{r-1},\qquad
+  \mathcal T(\mathbf x)=s_0\mathcal V(\mathbf x)-\tfrac12\prod_i x_i .
+\]
+Let \(\partial_{\mathbf m}\) denote the directional derivative in
+the direction \((m_i)_i\). The section differences satisfy
+\begin{equation}\label{arith:diff}
+ \begin{aligned}
+ R'&=k^{r-1}\mathcal V+O(k^{r-2}),\\
+ h=R-R'&=k^{r-2}\partial_{\mathbf m}\mathcal V+O(k^{r-3}),\\
+ T-T'&=k^{r-1}\partial_{\mathbf m}\mathcal T+O(k^{r-2}).
+ \end{aligned}
+\end{equation}
+
+For completeness, inclusion and exclusion gives
+\[
+ R(\mathbf c,s)=\sum_S(-1)^{|S|}
+             \binom{s-c_S-|S|+r-1}{r-1}
+\]
+where a top entry below the bottom gives zero. For \(R'\) the top
+entry changes by \(m_S-f\). The leading coefficient of \(R-R'\)
+at order \(k^{r-2}\) is
+\[
+          \frac1{(r-2)!}\sum_S(-1)^{|S|}
+                      (s_0-x_S)_+^{r-2}(f-m_S).
+\]
+Replacing \(s_0\) by a variable \(z\) in \(\mathcal V\)
+gives the density of the sum of coordinates in
+\(\prod_i[0,x_i]\) for ordinary volume, by differentiating the
+corresponding formula for the sublevel volume. Reflection makes
+the density symmetric about \(s_0\), and the derivative there
+vanishes. Consequently we may replace \(f\) by \(M/2\) in the last
+display. This produces \(\partial_{\mathbf m}\mathcal V\) even
+when \(2f\ne M\). The expansion is uniform for widths in bounded
+boxes at feasible sections. At a knot with \(k|s_0-x_S|\) bounded,
+the individual term and its approximations are bounded. Away from
+such knots use the binomial polynomial or zero. For the positive
+widths in use, the section volume increases weakly with each
+centered width and is homogeneous of degree \(r-1\). Since all
+\(m_i>0\), its directional derivative is positive.
+
+For either section, using its own \(C\) and \(R\), symmetry of the
+level sizes gives
+\[
+      T=\frac{C+1}{2}R-\frac12\prod_i(c_i+1)+O(k^{r-2}).
+\]
+Indeed only a bounded number of central levels are affected by
+the shift, each differing from the shifted level by \(O(k^{r-2})\).
+Subtract the two expressions, including the change of \(C\) by
+\(M\), to get the last line of \eqref{arith:diff}. For example
+at four unit widths \(\mathcal V=2/3,\mathcal T=5/6\).
+By symmetry and homogeneity their derivatives are \(M/2,5M/6\),
+respectively, as used in Section~\ref{arith:projection}.
+
+For \(r=5\) and \(x_1=x_2=x\), we also need
+\begin{equation}\label{arith:bdiff}
+ B-B'=k^4\int_0^x
+   (\partial_{\mathbf m}\mathcal V)
+           (\mathbf x-u(\mathbf e_1+\mathbf e_2))\,du+O(k^3).
+\end{equation}
+To see this, count pairs in a tail by the positive difference \(l\)
+of their first exponents. The smaller first exponent and smaller
+second exponent, with the fixed tail, give an element of
+\({\cal E}(\mathbf c-l(\mathbf e_1+\mathbf e_2),s-l)\).
+Conversely one recovers the pair by increasing either of those
+two exponents by \(l\). Thus \(B\) is the sum of these section
+sizes over \(1\le l\le\min(c_1,c_2)\). Pair the terms with the
+same \(l\) for \(B'\) and use the second line of
+\eqref{arith:diff} uniformly. Only \(O(1)\) terms are left over
+near the endpoint. Each has both first widths bounded, hence size
+\(O(k^2)\). The derivative in the display is Lipschitz on the
+compact interval, giving the claimed integral by a Riemann sum.
+
+\subsection{Averaging on the same factor}
+
+Take widths \((x,x,y,y,y)\) with \(x>3y/2\), and put
+\[
+ \begin{gathered}
+ V(x,y)=\mathcal V(x,x,y,y,y),\quad s_0=x+3y/2,\\
+ T_0(x,y)=s_0 V(x,y)-x^2 y^3/2,\qquad
+ B_0(x,y)=\int_0^x V(u,y)\,du .
+ \end{gathered}
+\]
+Use a dot for \(\partial_x+\partial_y\).
+Apply \eqref{arith:nec} to the five cyclic orders of the coordinates
+of the same \(F\). Each slot then has average individual degree
+\(M/5\). The content and the coefficient height do not change.
+One averages necessary inequalities, so no intersection of five
+different residue classes is required. Divide by \(k^4\), use
+\eqref{arith:diff}--\eqref{arith:bdiff} and let \(k\to\infty\).
+In the auxiliary integral the derivative in the first two widths
+integrates to \(V(x,y)-V(0,y)=V(x,y)\). We obtain
+\begin{equation}\label{arith:average}
+   (J_F-\gamma)V\ge
+    \frac{M}{5}\left(Q'\dot T_0+L_5\dot B_0-s_0 d\dot V\right).
+\end{equation}
+
+To evaluate the coefficients, let \(z\) be the sum of three
+coordinates on \([-y/2,y/2]^3\) and \(dv\) the ordinary volume
+element. The first two coordinates give
+\(V(u,y)=\int(u-|z|)_+\,dv\).
+At \(y=1\) convolution gives the even density \(3/4-z^2\)
+for \(0\le z\le1/2\) and \((3/2-z)^2/2\) for
+\(1/2\le z\le3/2\). Integrating and rescaling gives
+\(\int|z|\,dv=13y^4/32\), \(\int z^2\,dv=y^5/4\).
+Thus
+\[
+ V=xy^3-\tfrac{13}{32}y^4,\qquad
+ B_0=\tfrac12\big(x^2y^3-\tfrac{13}{16}xy^4+y^5/4\big).
+\]
+At \((x,y)=(1,1/2)\) we have
+\[
+ s_0=\tfrac74,\quad V=\tfrac{51}{512},\quad
+ \dot V=\tfrac{43}{64},\quad
+ \dot T_0=\tfrac{947}{1024},\quad
+ \dot B_0=\tfrac{159}{512}.
+\]
+Substitution in \eqref{arith:average} gives the lower bound
+\begin{equation}\label{arith:lower}
+ \begin{aligned}
+ J_F-\gamma
+  &\ge \frac{M}{510}\big(947Q'+318L_5-1204d\big)\\
+  &=\frac{M}{510}
+    \big(614.632+818\lambda+98\ell+1045c+947E\big)
+     >\frac65 M .
+ \end{aligned}
+\end{equation}
+The constant exceeds \(510\cdot6/5=612\) by \(2.632\).
+The selected factor involves all five variables, so \(M\ge5\).
+The excess over \(6M/5\) is at least
+\(5\cdot2.632/510=329/12750\).
+At a retained rational zero with a nonzero partial,
+Lemma~\ref{arith:gradient} gives the opposite estimate
+\[
+               J_F-\gamma\le Q'+M-2\le M+1\le\tfrac65 M .
+\]
+This is the contradiction. The common factor, actual root, shared
+modulus and original label count have all been retained through the
+calculation. Replacing the root by a generic point of a residue class
+would lose the division by \(B_i\) in \eqref{arith:integer}.
+
+\section{Consequences and limits}\label{arith:limits}
+
+The algebraic exclusion just derived uses the graph extraction,
+the exceptional-quadruple estimate and the projection and surface
+counts of the \RepoFile{papers/main-paper.pdf}{companion paper}.
+With these inputs, the weighted triples of
+Assumption~\ref{arith:weighted} cannot exist. The companion
+reduction from a contrary sequence of tables then gives
+\eqref{arith:target}. The role of the two fixed determinant sizes
+is different from that of the later limiting calculation. The first
+two force equations. The last one tests the content of a factor of
+the equation already obtained.
+
+The precise contributions can now be separated. The determinant argument
+bounds the number of columns on a common algebraic relation using
+both their sizes and their residues. The external estimate in
+Section~\ref{arith:narrow} controls deep prime orders for one
+rational row and many targets. It supplies no lower bound on how
+often those orders appear, and the covers in
+Section~\ref{arith:applications} retain their step and fullness
+conditions. No use of those preprint bounds is needed to obtain
+\eqref{arith:lower}.
+
+Two gaps remain even if the whole-table conclusion
+\eqref{arith:target} is granted. It gives a bound with
+\(N^{2.856}\) in place of the desired fixed multiple of \(N\),
+and it counts pairs in the entire table. Counting all pairs gives no assurance that a prescribed subfamily
+of at least \(N/2\) rows contains many of them. The argument does not establish either
+linear height in every such subfamily or a universally admissible
+time. The \RepoFile{open-problems/current-bottlenecks.pdf}{report on
+current bottlenecks} discusses these distinctions further.
+
+\begin{thebibliography}{EMW}
+\small\raggedright
+\item[]\raggedright The seven manuscripts are linked at the
+\href{https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676}{OpenAI mathematics repository commit}
+\texttt{d8a83e95f2784780115951f4e26343f0de305676}. Dates refer to the title pages, with distinct edition dates
+where applicable. Each entry includes the SHA-256 of the PDF. Page
+references follow the printed numbers in these files. We have compared
+the cited statements and hypotheses, without verifying every proof or
+rebuilding the associated formal developments.
+
+\bibitem[EG]{arEG} OpenAI.\enspace
+\href{https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}.
+24 November 2026, 86~pp.\par
+{\footnotesize\ttfamily 7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5}
+
+\bibitem[ATG]{arATG} OpenAI.\enspace
+\href{https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}.
+9 December 2026, edition of 11 December, 104~pp.\par
+{\footnotesize\ttfamily 532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68}
+
+\bibitem[AH]{arAH} OpenAI.\enspace
+\href{https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}}.
+9 December 2026, edition of 11 December, 218~pp.\par
+{\footnotesize\ttfamily aba24566c27884a0f6a8759927da9ba260f192465ff43f74e4b3d2bd9ab4b7d9}
+
+\bibitem[Sim]{arSim} OpenAI.\enspace
+\href{https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}.
+14 December 2026, 162~pp.\par
+{\footnotesize\ttfamily d400b721522aebdc2983d95606d46dbabc8948c830ad9e5718b8d01ff70caa02}
+
+\bibitem[Spec]{arSpec} OpenAI.\enspace
+\href{https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{\emph{Absolute spectral height inequalities on the projective line}}.
+14 December 2026, 207~pp.\par
+{\footnotesize\ttfamily ceb103a5340739235684658f612f1eeebae88ffa1ba492c72710cf0fd58598b1}
+
+\bibitem[EMW]{arEMW} OpenAI.\enspace
+\href{https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{\emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful progressions}}.
+14 December 2026, 187~pp.\par
+{\footnotesize\ttfamily e761086241d8bdd6d9fd0009a4fec6be7eae86393e5eb5a9598257ac16d8d6ce}
+
+\bibitem[Beal]{arBeal} OpenAI.\enspace
+\href{https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{\emph{Beal's conjecture and primes of order three}}.
+14 December 2026, 45~pp.\par
+{\footnotesize\ttfamily 3f090021c5c0f91171a41263b1286b29cba1c7c12d13b3a15ac820b7330389fe}
+\end{thebibliography}
+\end{document}

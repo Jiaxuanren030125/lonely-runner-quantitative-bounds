@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\input{../typesetting/lrc-style.tex}
+\renewcommand{\ShortTitle}{Sparse sampling of minimal near covers}
+\begin{document}
+\ResearchTitle{Sparse Sampling of Minimal Near Covers\\in the Lonely Runner Problem}{Research article}
+\begin{abstract}
+Consider a sequence of sets of at most \(N\) distinct positive integer speeds for which the measure of times when every distance exceeds \(1/N\) tends to zero. Suppose that deleting any fixed positive fraction of \(N\) rows leaves this measure uniformly bounded away from zero. From a random sample of density \(1/r\), with \(r\to\infty\) and \(r=o(\log N)\), one can mark a single subset that confines all but \(o(N)\) of the speeds to a set of at most \(N^{1+o(1)}\) candidates. This is a bound on cardinality, with no cap on the original integers. Under a further pair sparsity hypothesis, one marking forces simultaneous biases in two observables on almost all probe rows, even after omitting the nearby ratios separately for each probe. We give elementary proofs and isolate a remaining uniformity question. The marking may use the full speed set. No algorithm for recovering it from the sample alone is asserted.
+\end{abstract}
+\ResearchNote
+
+\section{Two statements about one sample}\label{sample:start}
+
+Let \(N\ge3\) be an integer, and let \(W\) be a set of at most \(N\)
+distinct positive integers. On the unit circle \(\T=\R/\Z\), write
+\(\|x\|=\dist(x,\Z)\) and take \(\E_t\) with respect to normalized
+Lebesgue measure. All runners start together. For every \(v\ge1\)
+integral and \(S\subseteq W\) put
+\[
+ B_v(t)=\ind_{\{\|vt\|\le 1/N\}},\qquad
+ Z_S=\sum_{v\in S}B_v,\qquad F_S=\ind_{\{Z_S=0\}},\qquad
+ G_N(S)=\E_t F_S .
+\]
+Write \(M_S=(Z_S-1)_+\). Thus \(M_S\) counts all hits after the first,
+including repetitions at a common rational centre. We have exactly
+\(M_S=Z_S-1+F_S\). The convention on the boundary is immaterial for
+integration. For the original Lonely Runner Conjecture with \(n\)
+relative speeds, the desired distance is \emph{at least} \(1/(n+1)\).
+The integrals above measure strict avoidance. In particular,
+\(G_{n+1}(W)=0\) need not give a counterexample.
+
+Use the reduced height \(L(v,x)=\max(v,x)/\gcd(v,x)\), including
+\(L(v,v)=1\), and the signed linear functional
+\[
+ \mathcal C_i(f)=N\E_t\big[(B_i-2/N)f\big].
+\]
+When we use \(i\) as a row index, \(i\) is the speed itself.
+No gcd normalization is needed. The two parameters
+\(0<b,\delta<1\) in the following condition are fixed.
+\begin{equation}\label{sample:stable}
+ G_N(W)\le be^{-2}/2,\qquad
+ G_N(A)\ge b\quad\text{if }A\subseteq W,\ |W\setminus A|\ge\delta N .
+\end{equation}
+We call a sequence a \emph{minimal near cover} if \(G_N(W)\to0\)
+and for each fixed \(\delta>0\) the second inequality holds eventually
+for some \(b=b(\delta)>0\), possibly depending on the sequence.
+This is minimality on a proportional scale. It says nothing about
+deleting just one runner. Condition \eqref{sample:stable} implies
+\(|W|\ge(1-be^{-2}/2)N/2\) by the union bound.
+
+In both theorems \(r=r_N\to\infty\), \(r=o(\log N)\).
+Let \(E\) be a uniform subset of \(W\) of size
+\(\lfloor |W|/r\rfloor\), or include each speed independently with
+probability \(1/r\). A marking is a subset \(S\subseteq E\) with
+\begin{equation}\label{sample:size}
+             \frac{|W|}{40r}\le |S|\le\frac{|W|}{2r}.
+\end{equation}
+The choice of a marking is allowed to use \(W\). The candidate set
+below can then be defined from \(S,N,r,K\) alone.
+\begin{align}
+ \mathcal D_K(S)
+ & =\{v\in\N:\exists x\in S,\ L(v,x)\le e^{Kr}\}\notag\\
+ &\quad{}\cup\{v\in\N:|\mathcal C_v(F_S)|\ge e^{-Kr}\}.
+ \label{sample:list}
+\end{align}
+Here and below \(\N=\{1,2,\ldots\}\), and all logarithms are natural
+unless a base is displayed.
+
+\begin{theorem}[A short list without a height cap]\label{sample:listthm}
+For fixed \(b,\delta\) there is a constant \(K=K(b,\delta)\) such
+that, under \eqref{sample:stable}, with probability tending to one
+there is a marking \(S\) satisfying
+\[
+ |W\setminus\mathcal D_K(S)|\le2\delta N,\qquad
+ |\mathcal D_K(S)|\le
+ N\exp\!\left(O_{b,\delta}\!\left(r+
+             \sqrt{\log N\log\log N}\right)\right).
+\]
+The size bound holds for every such \(S\). There is no upper bound
+on \(\max W\) in the hypotheses or in the displayed cardinality bound.
+\end{theorem}
+
+If \(R\subseteq W\) is a set of probes and \(D_N\to\infty\), consider
+the additional assumption
+\begin{equation}\label{sample:far}
+       \#\{(i,v)\in R\times W:L(i,v)\le D_N N\}=o(N^2).
+\end{equation}
+This counts ordered pairs. For each \(i\in R\), set
+\(S_i=\{v\in S:L(i,v)>D_N N\}\). The set of admissible partners is
+computed separately for each \(i\), always using the same \(S\).
+
+\begin{theorem}[Simultaneous biases after removing neighbours]\label{sample:two}
+Suppose \eqref{sample:stable} and \eqref{sample:far} hold and
+\(|R|\gg N\). For some \(K=K(b,\delta)\), with probability tending
+to one there exists a marking \(S\) for which all but at most
+\(2\delta N\) of the rows \(i\in R\) satisfy
+\begin{equation}\label{sample:bias}
+      \min\{|\mathcal C_i(F_{S_i})|,\,
+                     |\mathcal C_i(M_{S_i})|\}\ \ge e^{-Kr}.
+\end{equation}
+The signs may vary. In particular, the members of \(S_i\) need not
+have large reduced height relative to one another.
+\end{theorem}
+
+These results have separate existence quantifiers for the marking.
+They are proved below without the structural height theorem of
+the companion paper. In either theorem, on a minimal near cover we
+may let \(\delta\downarrow0\) sufficiently slowly. Indeed, for
+\(\delta=1/j\), \(j\ge2\), fix the associated \(b_j,K_j\) and the
+implied constant in the size estimate. Choose increasing cutoffs so
+that all required estimates hold, the failure probability is below
+\(1/j\), and the relevant exponents divided by \(\log N\) are at
+most \(1/j\). This is possible for every fixed \(j\).
+The exceptions are then \(o(N)\), the lower threshold is
+\(N^{-o(1)}\), and the list in \cref{sample:listthm} has cardinality
+at most \(N^{1+o(1)}\). There is no assertion of a common rate for all
+sequences.
+
+\section{Producing many polynomial witnesses}\label{sample:witness}
+
+Start with a set \(R'\subseteq W\). For \(i\in R'\) let \(H_i\subseteq W\)
+contain \(i\), with \(h=\max_{i\in R'} |H_i|=o(N)\), interpreting
+the maximum as zero when \(R'\) is empty.
+For \cref{sample:listthm} take \(R'=W\) and
+\[
+             H_i=\{v\in W:L(i,v)\le e^{Kr}\}.
+\]
+For any fixed \(K\), \(|H_i|\le e^{2Kr}=N^{o(1)}\), since the
+reduced numerator and denominator of \(v/i\) determine \(v\).
+The constants in the argument below will be independent of this
+choice of \(K\). For \cref{sample:two} use
+\(H_i=\{v\in W:L(i,v)\le D_N N\}\).
+Writing the left side of \eqref{sample:far} as \(\epsilon_N N^2\),
+exclude from \(R\) those \(i\) with
+\(|H_i|>\sqrt{\epsilon_N}\,N\) to obtain \(R'\).
+We discard at most \(\sqrt{\epsilon_N}\,N\) probes.
+Their speeds remain in \(W\).
+
+\begin{lemma}[Selection before sampling]\label{sample:batches}
+There are constants \(a,\xi>0\) and an integer \(d\), depending
+only on \(b\), and a partition \(W=I_1\sqcup\cdots\sqcup I_d\),
+allowing empty parts, with the following property. Except for fewer
+than \(\delta N\) members of \(R'\), each \(i\in R'\) has a point
+of \([0,1-\xi]^d\) at which the polynomial
+\begin{equation}\label{sample:polynomial}
+ U_i(\mathbf z)=
+  \mathcal C_i\!\left(\prod_{\ell=1}^d
+                     z_\ell^{Z_{I_\ell\setminus H_i}}\right)
+\end{equation}
+has value at least \(a\). For all \(|z_\ell|\le1\),
+\(|U_i(\mathbf z)|\le4\).
+\end{lemma}
+\begin{proof}
+Use \(0^0=1\) throughout. Start with \(A=W\setminus R'\).
+If \(I=W\setminus A\) has at least \(\delta N\) elements, put
+\(\mu=2|I|/N\) and
+\[
+ f(z)=\E_t F_A z^{Z_I},\qquad
+ h_i(z)=\mathcal C_i\!\left(F_{A\setminus H_i} z^{Z_{I\setminus H_i}}\right)
+ \quad(i\in I).
+\]
+For \(0\le z\le1\),
+\begin{equation}\label{sample:diff}
+ \frac1N\sum_{i\in I}h_i(z)
+             \ge f'(z)-\mu f(z)-4h/N.
+\end{equation}
+In the positive part, on \(B_i=1\), deleting \(H_i\) leaves at most
+\(Z_I-1\) hits in \(I\) and can only increase the avoidance indicator
+on \(A\). Thus the positive term dominates
+\(B_i F_A z^{Z_I-1}\), interpreted as zero where \(B_i=0\).
+The individual negative term differs from its comparison term only
+if some member of \(H_i\) hits, an event of measure at most \(2h/N\).
+Multiplication by \(2/N\) and summation gives the stated error.
+
+Integrate \eqref{sample:diff} against \(e^{-\mu z}\) from zero to one.
+The main term is
+\[
+ e^{-\mu} f(1)-f(0)=e^{-\mu}G_N(A)-G_N(W)\ge be^{-2}/2.
+\]
+The total variation of the signed measure \(N(B_i-2/N)\,dt\) is
+at most \(4\). Hence each \(|h_i|\le4\), as is \(|U_i|\) on the
+closed unit polydisc. Removing the interval \([1-\xi,1]\) costs
+at most \(4\xi\). Choose \(\xi=be^{-2}/64\), \(a=be^{-2}/8\).
+For large \(N\), at some \(z_*\in[0,1-\xi]\) the average on the
+left of \eqref{sample:diff} is at least \(2a\). At least \(aN/4\)
+of the rows then have \(h_i(z_*)\ge a\). Make all these rows one
+part and move them into \(A\). Repeat until fewer than \(\delta N\)
+rows remain.
+
+Use one part for the initial \(A\), one for each selected batch and
+one for the remainder. Pad out to \(d=\lceil4/a\rceil+2\).
+For a row selected in a given batch, set the coordinates for earlier
+parts to zero and the rest to the corresponding \(z_*\).
+The value in \eqref{sample:polynomial} is exactly \(h_i(z_*)\).
+\end{proof}
+
+We also need a second polynomial for \cref{sample:two}.
+The following estimate holds for every pair of positive integers.
+\begin{equation}\label{sample:cov}
+ |\operatorname{Cov}_t(B_i,B_v)|\le\frac4{N L(i,v)}.
+\end{equation}
+Indeed, condition on the phase of the larger speed. The phase of the
+smaller speed is uniform on \(L(i,v)\) equally spaced points, since
+the inverse branches of the larger speed occur with equal weights.
+Counting points in a closed arc differs from length times cardinality
+by at most two. Integrate the resulting error over the event that the
+larger speed hits, of measure \(2/N\). This also covers the diagonal.
+
+For the second choice of \(H_i\) put
+\begin{equation}\label{sample:second}
+ V_i(\mathbf z)=U_i(\mathbf z)+N\sum_{\ell=1}^d(1-z_\ell)
+      \sum_{v\in I_\ell\setminus H_i}\operatorname{Cov}_t(B_i,B_v).
+\end{equation}
+Then \(|V_i-U_i|\le8/D_N=o(1)\) on the closed unit polydisc.
+At the individual point in \cref{sample:batches} the product \(U_iV_i\)
+is at least \(a^2/2\) for large \(N\), and throughout that polydisc
+\(|U_iV_i|\le20\). We interpolate the product itself. Subtracting
+\(8/D_N\) \emph{after} interpolation would require an unavailable rate
+of growth for \(D_N\).
+
+\section{One choice of probabilities for all batches}\label{sample:common}
+
+\begin{lemma}[A common interior point]\label{sample:compact}
+Fix \(d\in\N\), \(0<\xi<1\), and positive \(a_0,B,\eta\).
+Consider any finite family of polynomials bounded in absolute value
+by \(B\) on the closed unit polydisc, each with absolute value at
+least \(a_0\) somewhere on \([0,1-\xi]^d\). There is
+\(0<u\le1\) depending only on the indicated parameters and one point
+\(\mathbf z^0\in[1/4,1/2]^d\) where all but at most an \(\eta\)
+fraction of the family have absolute value at least \(u\).
+\end{lemma}
+\begin{proof}
+For each polynomial the relative measure of its sublevel set
+\(\{|P|<u\}\) in the smaller box tends uniformly to zero as
+\(u\downarrow0\). Otherwise a sequence with measures at least a
+fixed positive constant would have a subsequence converging uniformly
+on compact subpolydiscs to a holomorphic function. To see the
+compactness directly, apply the Cauchy coefficient bound \(B\),
+select a diagonal subsequence of Taylor coefficients, and bound
+the tails on each smaller polydisc by convergent geometric series.
+By compactness of the first real box the limit still attains modulus
+at least \(a_0\) there. On the second real box its zero set has positive
+measure, by uniform convergence and continuity from above of measure.
+By Fubini's theorem and the one-variable identity theorem this forces
+the function to vanish identically. Indeed it vanishes along the
+entire first complex disc for a set of the remaining real coordinates
+of positive measure. Fixing any first coordinate, induction in the
+remaining coordinates completes the argument. This contradiction
+gives the uniform bound. Integrate the number of failures over the
+second box to choose \(\mathbf z^0\).
+\end{proof}
+
+\begin{lemma}[Interpolation near the boundary]\label{sample:grid}
+Let \(0<u\le1\) and \(0<\delta<1\) be fixed. Given at most \(N\)
+polynomials \(g_i\) with \(|g_i|\le20\) on the closed unit disc and
+\(|g_i(0)|\ge u\), there is one \(p\in[1/(8r),1/(4r)]\) such that
+\[
+        |g_i(1-p)|\ge e^{-C r}
+\]
+for all but at most \(\delta N/8\) indices, with \(C=C(u,\delta)\).
+\end{lemma}
+\begin{proof}
+Use the integers
+\[
+ m=\lceil8r\log(80/u)\rceil,\qquad l=\lceil8m/\delta\rceil.
+\]
+Place \(l\) equally spaced points including the endpoints of the
+interval for \(p\). Choose any \(m\) of the corresponding points
+\(t_j=1-p_j\), ordered increasingly. Then
+\(\prod_j t_j\le e^{-m/(8r)}\le u/80\). With
+\(B_*(z)=\prod_j(z-t_j)/(1-t_jz)\), integrate
+\(g_i(z)/(zB_*(z))\) on the unit circle. Its normalized contour
+integral has modulus at most \(20\) since \(|B_*|=1\) there.
+The residues at zero and the nodes give
+\[
+ u\le 20\prod_j t_j+
+ \sum_j |g_i(t_j)|(1-t_j^2)
+       \prod_{k\ne j} t_k\frac{1-t_jt_k}{|t_j-t_k|}.
+\]
+Here \(1-t_jt_k\le1/(2r)\) and
+\(|t_j-t_k|\ge |j-k|/(8rl)\). The sum of coefficients of the
+node values is bounded by
+\[
+ \sum_{j=1}^m\frac{(4l)^{m-1}}{(j-1)!(m-j)!}
+      =\frac{(8l)^{m-1}}{(m-1)!}
+      \le \exp(O_{u,\delta}(r)).
+\]
+The last inequality uses \(\log(s!)\ge s\log s-s\), obtained by
+integration. The first term in the residue estimate is at most
+\(u/4\). For \(C\) sufficiently large, fewer than \(m\) nodes
+can fail for any one polynomial. Average over the nodes, using
+\(m/l\le\delta/8\).
+\end{proof}
+
+For the first theorem apply \cref{sample:compact} to \(P_i=U_i\).
+For the second use \(P_i=U_iV_i\). In both cases take
+\(\eta=\delta/8\), \(a_0=a^2/2\), \(B=20\). For each retained
+polynomial use
+\[
+ g_i(t)=P_i\big(\mathbf z^0+(\mathbf1-\mathbf z^0)t\big).
+\]
+The affine map sends the closed unit disc into the closed polydisc.
+Crucially the interpolation degree in \cref{sample:grid} is determined
+by the lower bound \(u\) at the \emph{common} interior point. The
+earlier bound \(a^2/2\) need only hold at points that depend on the row.
+
+Let \(p_\ell=(1-z^0_\ell)p\).
+Then \(1/(16r)\le p_\ell\le 1/(4r)\).
+Apart from the initial discarded probes, the final incomplete batch
+and at most \(\delta N/4\) further indices, we have
+\[
+ |U_i(\mathbf1-\mathbf p)|\ge e^{-C_0 r},
+ \qquad
+ |V_i(\mathbf1-\mathbf p)|\ge e^{-C_0 r}
+        \quad\text{when the second polynomial is used}.
+\]
+This follows from the product estimate and the bounds \(4,5\)
+on the factors, enlarging \(C_0=C_0(b,\delta)\) if necessary.
+For an empty family take any admissible points and probabilities.
+
+\section{Variance at two actual times}\label{sample:variance}
+
+Generate a preliminary sample \(E_0\) with independent inclusion
+probability \(1/(2r)\). Thin it independently in \(I_\ell\) at rate
+\(2r p_\ell\) to obtain \(S\). Each speed in that part is now selected
+independently with probability \(p_\ell\). The mean of \(|S|\) lies
+in \([|W|/(16r),|W|/(4r)]\) and its variance is at most \(|W|/(4r)\).
+As \(|W|\gg N\), \eqref{sample:size} holds with probability tending
+to one.
+
+Write \(S_i=S\setminus H_i\) in both proofs and
+\(X_i=\mathcal C_i(F_{S_i})\). The expectation over sampling is
+\(U_i(\mathbf1-\mathbf p)\), by multiplying the exclusion probabilities
+of the rows actually hitting at time \(t\). In the second proof,
+\(Y_i=\mathcal C_i(M_{S_i})\) has mean \(V_i(\mathbf1-\mathbf p)\)
+by \eqref{sample:second} and \(M_{S_i}=Z_{S_i}-1+F_{S_i}\).
+
+\begin{lemma}[Variance of a common avoidance test]\label{sample:var}
+If \(v\notin H_i\) implies \(L(i,v)>D\), then
+\[
+                 \operatorname{Var}(X_i)\ll r(N^{-1}+D^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+Let \(\nu_i=N|B_i-2/N|\,dt\). It has mass at most \(4\), and
+by \eqref{sample:cov}
+\[
+ \int B_v\,d\nu_i\le N\E_t B_i B_v+2\E_t B_v\le 8/N+4/D
+                 \qquad(v\notin H_i).
+\]
+For \(t\in\T\) put \(A_t=\{v\in W\setminus H_i:B_v(t)=1\}\).
+The covariance over random choices of the two indicators
+\(F_{S_i}(t),F_{S_i}(t')\) is nonnegative. The probability of
+avoiding their union is the product of the exclusion probabilities
+over \(A_t\cup A_{t'}\), whereas the product of the two individual
+probabilities counts the intersection twice. The covariance is zero
+for disjoint sets, and in general is at most
+\[
+      (1-1/(16r))^{|A_t|}\sum_{v\in A_t} B_v(t').
+\]
+Integrate this upper bound first in \(d\nu_i(t')\) and then in
+\(d\nu_i(t)\). This bounds the variance of the signed integral by
+absolute values. The assertion follows from
+\(\sup_{k\ge0}k(1-1/(16r))^k\ll r\).
+\end{proof}
+
+For the first theorem choose \(K>2C_0+3\), hence \(D=e^{Kr}\).
+All estimates before this choice were uniform for families with
+\(h=o(N)\), once \(h/N\) is sufficiently small in terms of \(b\).
+Chebyshev's inequality bounds the probability of a deviation of
+\(\frac12 e^{-C_0 r}\) or more by
+\[
+                 O\!\left(r e^{2C_0r}(N^{-1}+e^{-Kr})\right)=o(1).
+\]
+If \(S\cap H_i\ne\varnothing\) then \(i\) is already in the first
+part of \eqref{sample:list}. Otherwise \(S_i=S\) and a successful
+test puts it in the second part. Thus the expected number of new
+exceptions is \(o(N)\).
+
+For the second theorem take \(D=D_NN\). The extra random linear
+term \(Y_i-X_i\) has variance
+\[
+ \sum_{v\in W\setminus H_i} p_{\ell(v)}(1-p_{\ell(v)})
+       N^2\operatorname{Cov}_t(B_i,B_v)^2
+        \le\frac{16}{N D_N^2},
+\]
+where \(\ell(v)\) is the index of the part containing \(v\).
+Consequently the variances of \(X_i\) and \(Y_i\) are \(O(r/N)\),
+using \(\operatorname{Var}(U+V)\le2\operatorname{Var}(U)+
+2\operatorname{Var}(V)\). Each deviation probability at the same
+threshold is at most \(N^{-1+o(1)}\), and \(K>C_0+1\) suffices.
+This estimate needs no independence among different probes.
+
+Markov's inequality shows that the extra exceptions number at most
+\(\delta N/2\) with probability tending to one. Together with the
+discarded \(o(N)\) probes, fewer than \(\delta N\) unselected rows
+and at most \(\delta N/4\) interpolation exceptions, the total is
+at most \(2\delta N\) for large \(N\). The existence of an admissible
+marking is increasing as a property of the sample. An unsuccessful
+\(E_0\) necessarily makes the joint experiment fail. Couple \(E_0\)
+to the fixed-size sample by taking the first \(K_0\) entries of a
+uniform permutation, with \(K_0\) independent and binomial of
+parameters \((|W|,1/(2r))\). With probability tending to one
+\(K_0\le\lfloor |W|/r\rfloor\). The independent sample of rate \(1/r\)
+can instead be coupled using the same uniform random numbers for
+each speed. This proves \cref{sample:two} and the coverage assertion
+of \cref{sample:listthm}.
+
+\section{Counting the candidates at arbitrary height}\label{sample:trace}
+
+The first part of \eqref{sample:list} has at most \(|S|e^{2Kr}\)
+members. The second part requires a count that is uniform over the
+positions of the integers.
+
+\begin{lemma}[An elementary gcd sum bound]\label{sample:gcd}
+For a finite set \(A\subset\N\) of cardinality \(m\ge3\),
+\[
+ \sum_{v,w\in A}\frac{1}{L(v,w)}
+   \le m\exp\!\left(O\!\left(\sqrt{\log m\log\log(3m)}\right)\right).
+\]
+\end{lemma}
+\begin{proof}
+Dominate the kernel by \(\gcd(v,w)/\sqrt{vw}\).
+In the latter symmetric matrix replace entries less than \(1/m\)
+by zero to form \(T\). The deleted sum is at most \(m\).
+For \(k\ge1\), expand \(\operatorname{tr}(T^{2k})\) over closed
+walks with a specified starting vertex. Label a step by the reduced
+ratio \(a_j/b_j\) of the next vertex to the preceding one.
+Every nonzero step has \(a_j b_j\le m^2\).
+Closure forces \(\prod_j a_j=\prod_j b_j=P\le m^{4k}\).
+The weight is \(1/P\), and the starting vertex and the two ordered
+factorizations of \(P\) determine the entire walk. With
+\(\tau_s(P)\) denoting the number of ordered factorizations into
+\(s\) positive factors, we obtain
+\[
+ \operatorname{tr}(T^{2k})
+ \le m\sum_{P\le m^{4k}}\frac{\tau_{2k}(P)^2}{P}
+ \le m(1+4k\log m)^{4k^2}.
+\]
+Indeed \(\tau_s(P)^2\le\tau_{s^2}(P)\). For each prime, two ordered
+lists of exponents with the same total can be the row and column
+sums of a nonnegative integer matrix, as one sees by matching units.
+Choose one such matrix by a fixed rule. The resulting \(s^2\)
+factors recover both lists through their margins. For the final
+inequality bound the harmonic sum for each factor separately.
+The sum of all entries of \(T\) is at most \(m\|T\|_{\rm op}\),
+and \(\|T\|_{\rm op}^{2k}\le\operatorname{tr}(T^{2k})\).
+Take \(k=\lceil\sqrt{\log m/\log\log(3m)}\rceil\) to conclude.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{sample:listthm}]
+Take any \(m\) distinct integers \(v\) passing the second test in
+\eqref{sample:list}, and choose signs to make their correlations
+nonnegative. Cauchy--Schwarz and \(\|F_S\|_2\le1\) give
+\[
+ \frac{m^2e^{-2Kr}}{N^2}
+  \le \sum_{v,w}|\operatorname{Cov}_t(B_v,B_w)|
+  \le\frac4N\sum_{v,w}\frac1{L(v,w)}.
+\]
+For \(m\ge3\), \cref{sample:gcd} first gives
+\(\log m\le\log(4N)+2Kr+O(\sqrt{\log m\log\log(3m)})\),
+hence \(\log m=O(\log N)\). Substitute this back into the inequality
+to obtain the claimed bound. It applies to every finite selection
+of candidates, which also proves finiteness.
+\end{proof}
+
+\begin{remark}[Enumeration and information]\label{sample:enumerate}
+The periodic zero-mean function \(B_v-2/N\) has a periodic primitive
+of supremum norm at most \(2/(Nv)\), by integrating over one period
+of length \(1/v\). The total variation of \(F_S\) is at most
+\(2\sum_{x\in S}x\). Integration by parts thus bounds every speed \(v\)
+in the second test by \(4e^{Kr}\sum_{x\in S}x\).
+The first test is enumerated by reduced fractions. Thresholds may
+be relaxed by rounding \(e^{Kr}\) upwards to a power of two and
+using the reciprocal for the correlation test. The proof still gives
+the same size estimate. The integrals for fixed integer inputs and
+integer \(N\) can be computed using rational endpoints. This finite
+enumeration need not be fast.
+\end{remark}
+
+\begin{corollary}[Counting sets in a bounded interval]\label{sample:entropy}
+Let \(H\ge N\) be an integer. For fixed \(b,\delta\) the base-two
+logarithm of the number of sets \(W\subseteq[1,H]\cap\N\) with
+\(|W|\le N\) satisfying \eqref{sample:stable}, if nonempty, is at most
+\[
+ (2\delta N+N/r)\log_2 H
+       +O_{b,\delta}\!\left(N\sqrt{\log N\log\log N}\right),
+ \qquad r=\lceil\sqrt{\log N}\rceil .
+\]
+\end{corollary}
+\begin{proof}
+A successful marking exists for each such \(W\) once \(N\) is
+large enough. The bounds for the sampling error are uniform here.
+Record \(S\) and the at most \(2\delta N\) omitted speeds as lists
+in \([1,H]\), with their lengths. No positions in \(E\) are needed.
+For the remaining members record a subset of at most \(N\) entries
+in the ordered candidate set of size \(M\). If \(M\le 2N\), at most
+\(2N\) bits suffice. Otherwise
+\(\sum_{j\le N}\binom Mj\le(N+1)(eM/N)^N\).
+Use the size bound and absorb the length information into the error.
+\end{proof}
+
+\section{What a uniform obstruction would imply}\label{sample:next}
+
+For a sequence satisfying the hypotheses of \cref{sample:two} for
+every sufficiently small fixed \(\delta\), consider the following
+test. Choose \(r\sim\log N/(\log\log N)^2\) and a uniformly random
+sample of size \(\lfloor |W|/r\rfloor\). Seek fixed
+\(\alpha,\rho>0\) for which the following event has probability with
+positive limit superior.
+\begin{equation}\label{sample:desired}
+ \begin{gathered}
+ \text{For every marking \(S\subseteq E\) satisfying \eqref{sample:size},}\\
+ \#\{i\in R:|\mathcal C_i(M_{S_i})|\le N^{-\alpha}\}
+                  \ge\rho N .
+ \end{gathered}
+\end{equation}
+Taking \(2\delta<\rho\) contradicts \cref{sample:two} because
+\(Kr=o(\log N)\). The same contradiction follows if one uses the
+minimum of the two readings in \eqref{sample:bias} on the left.
+Crucially, a bound for a marking fixed before \(E\) is sampled would
+leave open the choice of \(S\) depending on \(W\) and \(E\).
+For \(k=|E|=\lfloor|W|/r\rfloor\), all \(\lfloor k/2\rfloor\)-subsets
+are admissible for large \(N\), already giving at least
+\(2^k/(k+1)\) choices.
+
+The companion \RepoFile{open-problems/residual-discrepancy.pdf}{paper
+on residual discrepancy} explains how failure of the half-table
+assertion leads to a minimal near cover and a positive-density
+residual \(R\) satisfying \eqref{sample:far}. In that application a
+proof of \eqref{sample:desired} along a subsequence for every such
+failure would exclude that failure. This implication uses the
+companion extraction. The two sampling theorems above require only
+their stated assumptions. The random experiment here draws from
+\(W\), whereas the endpoint test there samples dynamic blockers after
+a cut. We have no equivalence between the tests.
+
+The current bounds leave two distinct freedoms. A candidate list of
+size \(N^{1+o(1)}\) can contain integers spread over an arbitrary
+range. Even the low-ratio test by itself supplies at most an existence
+claim for a neighbour of each covered row. Also, \eqref{sample:far}
+does not exclude repeated concentric hits within \(S_i\).
+Neither the linear pair-height conclusion nor the general Lonely
+Runner Conjecture follows from the sampling statements alone.
+
+\section*{Provenance and scope}
+These arguments form part of an independent research project.
+OpenAI models assisted with discovery, counterexample analysis,
+mathematical drafting, computing and internal checks. A second reading
+identified the need to use the shared value \(u\) in
+\cref{sample:grid}. The arguments use elementary analysis and
+linear algebra. No conjectural number-theoretic estimate or result
+from arithmetic tensor geometry enters the sampling theorems.
+For details of the internal checks see the
+\RepoFile{VERIFICATION_STATUS.md}{verification record}.
+\end{document}
