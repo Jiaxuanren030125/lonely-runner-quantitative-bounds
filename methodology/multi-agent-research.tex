@@ -1,0 +1,899 @@
+\documentclass[11pt]{article}
+\input{../typesetting/lrc-style.tex}
+\renewcommand{\ShortTitle}{AI-assisted mathematical research}
+\begin{document}
+\ResearchTitle{AI-Assisted Mathematical Research\\A Multi-Agent Case Study on the\\Lonely Runner Conjecture}{Methodology report}
+\begin{abstract}
+An exact rational computation in a project on the Lonely Runner
+Conjecture passed all its checks. A second implementation, built from
+the preceding lemma, rejected four of the eight parameter choices.
+The proof and its first program had copied the same incorrect factor.
+This case study follows the correction and two other decisions in
+research conducted with OpenAI models through Codex. One concerned
+which columns could enter a determinant. The other concerned how much
+of a correlation survived the choice of a common sampling probability.
+We give the calculations needed to examine each decision, distinguish
+an idea suggested by arithmetic tensor geometry from a theorem used
+as a premise, and specify what a finite replay can establish. The
+evidence comes from one project. It supports no estimate of agent
+accuracy or speedup. The general conjecture remains open in this work.
+\end{abstract}
+\ResearchNote
+
+\medskip\ResearchLinks
+
+\section{What survived a second calculation?}\label{methods:question}
+
+An early argument claimed that a generalized arithmetic progression
+of bounded rank would contain at least $0.01390N$ speeds unless many
+pairs already had small reduced ratios. A program checked
+both relevant intervals with exact fractions. A reviewer obtained a
+negative number at their common endpoint. Both computations were
+correct evaluations of their respective formulas. Which formula did
+the preceding proof actually give?
+
+That question led to a weaker guarantee of $0.01380N$ in this case.
+The difference of $0.00010N$ matters because the argument needs a
+strictly positive margin. This article traces the change from the
+source inequality to the revised table. Two further episodes concern
+a choice of auxiliary primes and a choice of sampling probabilities.
+In each, a single change in what could be chosen, or when, altered
+what the next part of the argument could use.
+
+\subsection{Sources of evidence and attribution}\label{methods:scope}
+
+This retrospective study compares a submitted argument, a separate
+reading and an editorial decision for each selected claim. The cases
+were chosen for effects a reader can check mathematically. That
+selection favors visible discrepancies and successful repairs. It
+cannot reveal how often reviews found errors or how many remain.
+
+Jiaxuan Ren initiated the project, set its research goals, suggested
+sources to investigate and made the publication decisions. OpenAI
+models working through Codex contributed to mathematical discovery,
+proof construction, counterexamples, program design, computation,
+review and writing, including the preparation of this account. The
+earlier report explicitly thanks ChatGPT 6.3 \cite{methods:prior}.
+That acknowledgement does not identify the model used for each
+individual derivation. The agents were assigned mathematical and
+editorial roles. Responsibility for the published account rests with
+the author.
+
+The numbered entries cited below can be located in the
+\RepoFile{THEOREM_INDEX.md}{research index}. We distinguish historical
+decisions from the claims in this edition. Each case includes the calculation
+at issue. The \RepoFile{VERIFICATION_STATUS.md}{verification record}
+describes the extent of the checks on the research manuscripts.
+
+\subsection{Why the wording of the target matters}\label{methods:setup}
+
+All runners start together. Fix one runner at rest and let $V$ be the
+set of $n$ distinct positive integer relative speeds. No bound on the
+speeds or assumption on their common divisor is implicit. We call a
+speed a row, and a set of rows a table. With $\|x\|$ the distance to
+the nearest integer, the target is
+\[
+ M(V)=\max_{t\in\T}\min_{v\in V}\|vt\|\ \ge\ \frac1{n+1},
+ \qquad \T=\R/\Z .
+\]
+The research also uses an integer $N\ge n$ held fixed when rows are
+removed. For $N\ge 2$ put
+\[
+ B_v(t)=\ind_{\{\|vt\|\le 1/N\}},\qquad
+ F_A(t)=\prod_{v\in A}(1-B_v(t)),\qquad
+ G_N(A)=\int_\T F_A(t)\,dt .
+\]
+The integral uses normalized length. A hit includes the endpoints.
+Strict avoidance requires all distances to exceed $1/N$. At
+$N=n+1$ the conjecture accepts equality. For instance, the speeds
+$1,\ldots,N-1$ attain $1/N$ at $t=1/N$. Among the $N$ points
+$0,t,\ldots,(N-1)t$ on the circle, two indexed points are at distance
+at most $1/N$. Their index difference gives a speed in the table,
+so $G_N(V)=0$ in this example. A test based only on $G_N$ would miss
+the distinction between equality and a strict counterexample.
+
+Define the reduced height and an ordered pair count by
+\[
+ L(x,y)=\frac{\max(x,y)}{\gcd(x,y)},\qquad
+ P_b(A)=\#\{(x,y)\in A^2:x\ne y,\ L(x,y)<N^b\}.
+\]
+The \RepoFile{papers/main-paper.pdf}{main paper} studies the claim
+that for some $c>0$ and all sufficiently large $N$,
+\begin{equation}\label{methods:whole}
+       G_N(V)<c \quad\Longrightarrow\quad P_{2.856}(V)\ge cN^2 .
+\end{equation}
+The historical record is L-452. The open half-table question,
+denoted by H, asks for constants $K,\rho,c>0$ such that the same
+hypothesis forces \emph{every} $X\subseteq V$ with
+$|X|=\lceil N/2\rceil$ to contain at least $\rho N^2$ ordered distinct
+pairs of height $\le KN$. Both the location of the pairs and the scale
+of their heights change. Neither H nor the conjecture is proved in this
+project. We use \eqref{methods:whole} to identify the argument under
+discussion. The case study does not certify its full proof.
+
+\section{How the work was divided}\label{methods:organization}
+
+A shared blackboard held the current question, the strongest statement
+carried forward, links to the relevant arguments and the unresolved
+step. A task card assigned one writer to a particular question.
+The writer reported a quantified statement or a counterexample,
+its evidence, the inputs left out and a proposed test. A separate
+decision recorded the range accepted for use. This explains how
+a manuscript could be complete as an assignment and still await
+mathematical review.
+
+The early assignments in arithmetic, coverage estimates and checking
+overlapped. In one round the checking agent reported on a branching
+pattern in short integer relations while a separate rank-four
+classification still awaited a stable draft.
+
+Later, the coordinator divided the half-table problem into questions
+about common subsets, conditional moments, arithmetic sieves and
+counterexamples. Each agent worked on its own draft. A source review
+could proceed while a construction was being tested, but a new claim
+could enter the shared argument only with its hypotheses and a
+specified scope of review. The configured ceiling was 128 subagents.
+It gives no measure of actual concurrency. We report no estimates of
+elapsed work, token use or productivity.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Examples of the information needed to combine separate tasks.}
+\label{methods:handoffs}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.205\linewidth}
+ >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Task & Object supplied & Question for a separate reader \\
+\midrule
+Quantitative estimate &
+A function of an exponent and a table of rational parameters &
+Does the function agree with the preceding inequality before any
+numbers are substituted? \\
+\addlinespace
+Determinant &
+Rational columns indexed by actual choices of speeds &
+Which labels survive a coprimality test, and can equal ratios have
+different labels? \\
+\addlinespace
+Sampling argument &
+A large polynomial value for each batch of rows &
+Can many rows use a common point, and what lower bound survives there? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{When a reviewer supplied part of the next proof}
+
+The sampling study illustrates a complication of role assignments.
+An early draft allowed several overlapping subsets of the same sample
+to generate lists of candidate speeds. The reviewer proposed that a
+single subset might suffice. A separate derivation removed the
+neighbours of each probe speed before computing a correlation.
+A count using powers of a matrix built from $\gcd(v,w)/\sqrt{vw}$
+removed a restriction on the largest speed. The coordinator combined
+these ideas in L-482 (Figure~\ref{methods:roles}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,
+ box/.style={align=left,inner sep=7pt,text width=177pt,
+             minimum height=50pt,fill=Fog,draw=Slate!25,
+             font=\small,text=Ink},
+ result/.style={box,fill=Mist,draw=Lagoon!45,text width=386pt},
+ edge/.style={-{Latex[length=5pt,width=4pt]},line width=.75pt,draw=Slate}]
+ \node[box] (old) at (-104,0)
+   {\textbf{Initial sampling argument}\\Fixed sampling fraction, several
+      subsets and a speed bound.};
+ \node[box] (probe) at (104,0)
+   {\textbf{A second argument}\\A shrinking sampling fraction and
+      a different filter for each probe.};
+ \node[box] (review) at (-104,-76)
+   {\textbf{Reviewer proposal}\\Use one interior point to coordinate
+      the selection probabilities.};
+ \node[box] (count) at (104,-76)
+   {\textbf{Counting argument}\\Bound the number of candidates
+      without imposing a speed limit.};
+ \node[result] (final) at (0,-152)
+   {\textbf{Combined claim, L-482}\\One marked subset generates a list
+     covering almost all speeds of a minimal near cover.};
+ \draw[edge] (old.south)--(review.north);
+ \draw[edge] (review.south)--(review.south|-final.north);
+ \draw[edge] (count.south)--(count.south|-final.north);
+ \draw[edge] (probe.east)--++(10,0)|-(final.east);
+\end{tikzpicture}
+\caption{Development of the sampling argument. Arrows show mathematical
+contributions. Several arguments can come from a single assignment.}
+\label{methods:roles}
+\end{figure}
+
+The agent that suggested the common point later reviewed the combined
+claim. Another agent checked the common-point method separately.
+When the idea was reused for two correlations, that second reader
+identified a loss in the interpolation step discussed in
+Section~\ref{methods:sampling}. The first review was useful for
+discovery, yet it would be misleading to describe it as a blind test
+of the reviewer's own proposal. Throughout this account, separate
+review means another assignment examined the specified steps.
+
+\subsection{How a decision was recorded}
+
+For consequential changes, the project retained the submitted version
+and a correction. In the first case below, the reviewer recorded
+SHA-256 digests for two drafts and two programs. In the second case,
+the adopted text added a qualification to the version already read.
+In the third, the decision explicitly replaced one formula in a
+preserved draft. In all three cases a reference to the earliest file
+alone would give an incomplete account.
+
+The same distinction applies to the project history. The sequence
+of reported whole-table exponents included $2.93832$, then $2.90718$
+after a supplementary review, and then $2.856$. The supplementary
+review examined the new derivations and their connection to the
+earlier argument. It did not reopen every inherited lemma. A later
+numerical improvement therefore carries a separate obligation to
+identify which earlier assumptions it still uses.
+
+\subsection{What the computer was asked to decide}
+
+Two published systems illustrate different ways to specify a check.
+FunSearch evaluates programs proposed by a language model using a
+given scoring procedure \cite[Fig.~1]{methods:funsearch}.
+AlphaProof searches for proofs by proposing tactics in a Lean
+environment \cite[Fig.~1a]{methods:alphaproof}. In the present
+project the agents also wrote and revised the checking programs.
+A program might receive a proposed table of fractions, recompute a
+margin and reject the table. There was no corresponding automatic
+check that the margin was the one required by the proof. The next
+case shows the consequence of leaving that question to a separate
+reader.
+
+\section{A proof and a program shared the same error}\label{methods:factor}
+
+The first case, L-397, arose during work on an alternative to finding
+many pairs with $L<N^D$. The alternative put at least $qN$ speeds in
+one set
+\[
+  b+\left\{\sum_{i=1}^{s}d_i j_i:0\le j_i<\ell_i,\ j_i\in\Z\right\},
+  \qquad s\le R,\qquad \prod_i\ell_i\le RN .
+\]
+Here $b,d_i$ are integers and the $\ell_i$ are positive integers.
+Representations can coincide. The statement concerns sufficiently
+large $N$ and sufficiently small $G_N(V)$, with $R$ fixed for the
+chosen parameters. This was an intermediate result with a structural
+alternative. Its numerical certificate is a convenient example because
+the error can be reproduced without the earlier structural argument.
+
+\subsection{The calculation that changed the claim}
+
+Write $\xi=3-D$. An earlier estimate for the contribution of large
+prime factors supplied the function
+\begin{equation}\label{methods:psi}
+ \Psi(\xi)=0.627\xi+\frac{(2\xi/3)^2}{2(1-2\xi/3)}
+          =0.627\xi+\frac{2\xi^2}{9-6\xi}.
+\end{equation}
+The initial draft and its checking program used the numerator of
+the first fraction with the denominator of the second. Thus their
+quadratic contribution was only $2/9$ of the required one. Running
+that program again could reproduce all its numbers without exposing
+the discrepancy.
+
+Here is the full scalar test. For $k=3,4$ set
+\[
+  d=d_k,\quad K=2k-1,\quad H_k=k(k+1),\quad
+  M=2-d,\quad \lambda=M-v,\quad r=2q .
+\]
+The proof needed the following margin to be positive on $[0,v_*]$
+when $k=3$ and on $[v_*,1]$ when $k=4$.
+\begin{equation}\label{methods:margin}
+\begin{aligned}
+ A_k(v)={}&H_k(1-\lambda-d^2/2)+K\lambda^2-M^3+6v(\lambda-1)\\
+          &-K\Psi(\xi)\lambda(3M-2\lambda)-Mr(K-r).
+\end{aligned}
+\end{equation}
+In particular, $\Psi$ enters with a negative coefficient throughout
+these tests. Underestimating it makes the certificate easier to pass.
+
+Take $D=2.980$, $d_3=0.41$, $d_4=0.38$ and $v_*=0.231$.
+Table~\ref{methods:sign} evaluates the two branches at precisely the
+same $v_*$. All decimals specifying inputs denote exact rationals.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The certificate at the common endpoint for $D=2.980$.}
+\label{methods:sign}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Expression used & $q$ & $A_3(v_*)$ & $A_4(v_*)$ \\
+\midrule
+Initial draft & $0.01390$ & $7309221/9250000000$ & $1711962349/2775000000000$ \\
+\eqref{methods:psi} & $0.01390$ & $-1728129/9250000000$ & $-741410717/925000000000$ \\
+\eqref{methods:psi} & $0.01380$ & $128164119/92500000000$ & $1339885903/925000000000$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The middle line refutes a specific assertion of positive margins.
+It leaves open the possibility of proving the stronger box fraction
+by other means. In the last line, reducing $q$ decreases the subtracted
+term $Mr(K-r)$, since $r<K/2$ here. The question for the reviewer
+then became whether the revised parameters worked across both closed
+intervals in every case.
+
+\subsection{What to check after repairing a parameter}
+
+The reviewer started from \eqref{methods:psi}, read the parameters from
+the frozen tables and checked the derivative of each quadratic at
+both endpoints. The last four rows of the old table failed. The
+revision changed all four fractions, and in the last row also changed
+$d_3$ and the location of the split. Table~\ref{methods:params} gives
+enough information to repeat both calculations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The eight tests in L-397. The last three columns give the
+revised settings. The initial values of $d_3,d_4,v_*$ agree with these except in
+the last row, which used $d_3=0.42$ and $v_*=0.233$.}
+\label{methods:params}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$D$ & Initial $q$ & Revised $q$ & $d_3$ & $d_4$ & $v_*$ \\
+\midrule
+$2.99993$ & $0.02515$ & $0.02515$ & $0.40$ & $0.37$ & $0.230$ \\
+$2.999$ & $0.02460$ & $0.02460$ & $0.40$ & $0.37$ & $0.230$ \\
+$2.995$ & $0.02230$ & $0.02230$ & $0.41$ & $0.37$ & $0.230$ \\
+$2.990$ & $0.01950$ & $0.01950$ & $0.41$ & $0.37$ & $0.230$ \\
+\addlinespace
+$2.980$ & $0.01390$ & $0.01380$ & $0.41$ & $0.38$ & $0.231$ \\
+$2.970$ & $0.00830$ & $0.00810$ & $0.42$ & $0.38$ & $0.232$ \\
+$2.960$ & $0.00270$ & $0.00250$ & $0.42$ & $0.39$ & $0.233$ \\
+$2.956$ & $0.00050$ & $0.00020$ & $0.43$ & $0.39$ & $0.234$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For this case study we repeated the check using three evaluations on
+each interval $[a,b]$. With $A=A_k$, define
+\[
+  c_0=A(a),\qquad c_2=A(b),\qquad
+  c_1=2A((a+b)/2)-(c_0+c_2)/2 .
+\]
+For $t\in[0,1]$ the quadratic is exactly
+\[
+ A(a+t(b-a))=c_0(1-t)^2+2c_1t(1-t)+c_2t^2.
+\]
+The coefficients decrease strictly for every first interval and
+increase strictly for every second interval. Differentiating the
+display shows that the minimum on each interval occurs at $v_*$.
+The least of the sixteen revised values is
+\[
+          \frac{5795587505359}{44997900000000000}>0 .
+\]
+Three evaluations suffice here because the degree is known and the
+coefficient order was checked. A grid of three positive values alone
+would give no such assurance. The conclusion is confined to
+\eqref{methods:margin}. The passage from actual speeds to that
+inequality still needs a mathematical argument.
+
+\subsection{A second error with a different consequence}
+
+A separate review of an earlier logarithm estimate found that a
+Python comparison intended to use exact arithmetic had formed
+\texttt{1/S} by division of integers, giving a floating-point number.
+The reviewer had written a separate check from the mathematical
+description before examining the program. The relevant comparison
+reduces to
+\[
+  \frac{2}{3^{33}}\frac{9}{8\cdot33}<10^{-12}
+  \quad\Longleftrightarrow\quad
+  18\cdot10^{12}<8\cdot33\cdot3^{33}.
+\]
+The integer inequality holds. Replacing the threshold by an exact
+fraction preserved the decision. The two reviews therefore ended
+differently. The logarithm check needed a more faithful implementation.
+The box argument needed weaker numerical claims.
+
+\section{How an external idea entered the project}\label{methods:family}
+
+A suggestion to examine a recent set of arithmetic preprints led to
+separate tasks. Some agents checked the statements in the sources.
+Others asked what could be measured on actual speeds and the nearest
+integers attained at a common time. Work also continued on the
+determinant argument. The important editorial question was which external results
+would still be needed if the last argument succeeded.
+
+The project fixed the 14 December 2026 release of OpenAI's four
+manuscripts on arithmetic tensor geometry and its applications,
+listed as Family 385 \cite{methods:family}. A repository revision
+identified the source tree and file digests identified the PDFs.
+The source readers examined the relevant hypotheses and proof steps.
+This did not establish the correctness of all four manuscripts.
+The \RepoFile{papers/arithmetic-methods.pdf}{arithmetic methods paper}
+gives the detailed comparison. Two short calculations show why the
+classification of dependencies matters.
+
+\subsection{What a local loss measures}
+
+The simultaneous comparison in \cite[Theorem 1.3, p.~3]{methods:sim}
+assigns a common probability law at each prime. It works across
+positive scales and nonzero tensors with algebraic integer entries
+whose indices are placed in the plane. The bound on the sum of expected local losses takes
+one specified tensor as input. The availability of the same laws
+does not justify choosing a different tensor at each prime and then
+charging the resulting sum to the height of a single one. Even for two
+objects and two nonnegative loss functions, the values $(1,0)$ and
+$(0,1)$ have individual sums one and a sum of coordinatewise maxima
+equal to two.
+
+There is a second distinction between measuring a loss and measuring
+the depth of divisibility. In the matrix example on pages 1 and 3
+of \cite{methods:sim}, take $T=\operatorname{diag}(1,p^m)$, where
+$p$ is prime and $m\ge1$. At scale $\lambda>0$ the loss at $p$ is
+\[
+             \log\frac{2}{1+p^{-m\lambda}}<\log 2 .
+\]
+Yet $\log|\det T|=m\log p$ grows without bound for fixed $p$.
+No constant multiple of the loss at one fixed scale can bound this
+logarithm uniformly in $m$. This example concerns the proposed use
+of the estimate and is consistent with the source theorem.
+
+\subsection{What can be proved directly at a rational point}
+
+The project could ask instead how much divisibility is visible in
+the coefficients and derivatives of a polynomial at an actual
+rational zero. The following elementary step, used in L-450, was
+checked in two ways. It uses no comparison theorem.
+
+Let $F\in\Z[T_1,\ldots,T_s]$ have degree $m_j$ in $T_j$, and let
+$t_j=a_j/b_j$ be reduced with $b_j>0$. Assume $F(t)=0$ in $\Q$.
+For an index with $m_i\ge1$ the number
+\begin{equation}\label{methods:root}
+       E_i=b_i^{m_i-2}\prod_{j\ne i}b_j^{m_j}\,\partial_i F(t)
+\end{equation}
+is an integer, even when $m_i=1$. To see this, form the integral
+binary polynomial
+\[
+ G(X,Y)=Y^{m_i}\prod_{j\ne i}b_j^{m_j}\,
+ F(t_1,\ldots,t_{i-1},X/Y,t_{i+1},\ldots,t_s).
+\]
+One proof factors $G=(b_iX-a_iY)K$. The factor is primitive and
+$K$ has integer coefficients by Gauss's lemma, with $K=0$ allowed.
+Differentiating in $X$ and evaluating at $(a_i,b_i)$ gives
+$E_i=K(a_i,b_i)$.
+
+A second reader obtained the same result by differentiating in
+\emph{both} variables. The term containing $F(t)$ disappears at the
+zero, giving
+\[
+            \nabla G(a_i,b_i)=(b_i,-a_i)E_i .
+\]
+Each entry is integral and $\gcd(a_i,b_i)=1$, so an integral linear
+combination recovers $E_i$. For example,
+$G=(3X-2Y)(X+Y)$ has gradient $(15,-10)$ at $(2,3)$, giving $E_i=5$.
+
+The second derivation makes it particularly easy to test the
+hypothesis. For $F(T_1,T_2)=T_1+T_2$ and $t=(3/2,1)$ both
+coordinates are units modulo $5$ and $F(t)=5/2\equiv0\pmod5$,
+yet \eqref{methods:root} gives $E_1=1/2$. An argument requiring the
+integer in \eqref{methods:root} must first produce a genuine zero.
+The local divisibility calculation, the construction of the equation
+and the existence of a nonvanishing derivative are separate steps.
+The source comparison motivated a question about measuring arithmetic
+information. The argument presented for \eqref{methods:whole} does not
+invoke a main theorem of Family 385, the $abc$ conjecture or the
+conditional Diophantine estimate called D1 in the historical work.
+Its other mathematical inputs are tracked in the
+\RepoFile{PROOF_DEPENDENCIES.md}{proof dependencies}.
+
+\section{A change in which columns can be used}\label{methods:columns}
+
+To use the rational-zero argument, the researchers needed an equation
+vanishing on sufficiently many columns. The proof of \eqref{methods:whole} passes through a weighted
+count of triples of speeds. For a retained triple the same primitive
+integer relation must annihilate both the speeds and the nearest
+integers at the time being counted. With two speeds and their positions
+fixed, the sum of the weights over completions is bounded at each
+time. An integral bound alone would not express that restriction.
+
+The algebraic argument arranges data from the triples into arrays of
+rational numbers $t_{ij}=A_{ij}/B_{ij}$ with original column labels
+$j$. The label identifies a choice from the speed data. Distinct
+labels can yield the same rational ratio. Likewise, requiring several
+entries of a column to have positive integrated weights need not
+produce a single time common to all those entries. These distinctions
+determine what the counting argument may pass on.
+
+\subsection{How a fifth row became usable}
+
+A four-row determinant comparison reached a limit within the particular
+choice of monomials and divisibility bounds studied in L-447. The
+coordinator proposed allowing a fifth variable. One working argument
+used only a small degree in that variable. Later tasks reconsidered
+the exponent bounds in the four-row projections, the divisibility of
+the new determinant and the cost of passing to a quotient by the
+equation it produced. The final argument retained two selections of
+rows.
+
+The first selection bounds a parameter of the chosen class of triples
+under study. For relations of size $N^{1-\lambda+o(1)}$ it forces
+$\lambda<0.003$. The second selection returns to that class and
+chooses five rows afresh. Requiring the previously chosen four rows
+to admit a fifth would be a stronger extension property. Moreover,
+every four-row projection of the second selection needs a bound at the
+\emph{new} column count. In the notation of the main paper, the lower
+exponent for the number of column labels is $rw-(r-1)$ for $r$ rows,
+where each triple has integrated weight $N^{-2-w+o(1)}$ in the class. Passing
+from $r=4$ to $r=5$ loses $1-w$. Failing to change the count could
+make the projection argument appear stronger than it is.
+
+\subsection{An ambiguity in the submitted proof}
+
+Let $q$ now denote a common integer modulus in the array. The
+entries have nonzero numerators and denominators coprime to $q$.
+A second modulus $D$ groups columns by the residue of
+$U_j=t_{1j}/t_{2j}$. The submitted wording could be read as asking
+that $D$ be coprime to all the numerators and denominators in the
+original array. A reviewer traced the argument back to the lemma that
+removes auxiliary primes. The adopted wording makes the order explicit.
+For each admissible $D$, form
+\begin{equation}\label{methods:filter}
+  b_j=q\prod_i|A_{ij}B_{ij}|,\qquad
+  \mathcal C(D)=\{j:\gcd(D,b_j)=1\}.
+\end{equation}
+Only within $\mathcal C(D)$ does one group by $U_j\bmod D$.
+The eligible labels can change with $D$.
+
+For a small illustration take $q=5$, $b_1=10$, $b_2=15$, and
+candidate moduli $2$ and $3$. Each modulus keeps one column. Neither
+is coprime to $b_1 b_2$. More generally, if $b_j\le N^C$ and the
+primes being considered are at least $N^\eta$ for fixed $\eta>0$,
+then at most $C/\eta$ of them can divide $b_j$. This follows by
+multiplying the distinct prime divisors. There is no corresponding
+constant bound on the union of these forbidden sets over a growing
+number of labels. The example isolates the quantifier issue. The
+lemma in the main paper is needed to recover a common equation on
+many original labels after applying \eqref{methods:filter}.
+
+\subsection{A count that can be checked in isolation}
+
+The five-row calculation uses exponent bounds $(16,16,8,8,8)$ and
+total degree $28$. Put
+\[
+ R_h=[X^h](1+X+\cdots+X^{16})^2(1+X+\cdots+X^8)^3 .
+\]
+For fixed last three exponents $i,j,k$ in $\{0,\ldots,8\}$, the
+first two must sum to $28-i-j-k$. The number of choices at degree 28
+is $a_{ijk}=17-|i+j+k-12|$. The values used in the determinant are
+\begin{equation}\label{methods:counts}
+\begin{aligned}
+ R&=R_{28}=\sum_{i,j,k}a_{ijk}=9753,\\
+ T&=28R-\sum_{h<28}R_h
+   =28R-(17^2\,9^3-R)/2=172620,\\
+ B&=\sum_{i,j,k}\binom{a_{ijk}}2=62874 .
+\end{aligned}
+\end{equation}
+The symmetry $R_h=R_{56-h}$ gives the expression for $T$. One
+program enumerated all $17^2\,9^3=210681$ exponent vectors. A
+separate check grouped the calculation into $9^3=729$ choices of
+the last three exponents. Both give \eqref{methods:counts}.
+
+In the proof, $R$ is the size of the determinant, $T$ measures
+divisibility at the original modulus, and $B$ comes from Vandermonde
+factors at the auxiliary modulus. Counting monomials cannot show that
+the determinant is divisible by $q^T D^B$, nor that enough eligible
+labels exist. Those were distinct review tasks. The finite computation
+would have returned exactly the same three integers under the
+incorrect global reading of the coprimality condition.
+
+\section{The cost of choosing a common witness}\label{methods:sampling}
+
+The third case returns to Figure~\ref{methods:roles}. We record
+the scope of L-482 and L-483 to show why the correction was needed.
+Their proofs are in the
+\RepoFile{papers/sparse-sampling.pdf}{sparse sampling paper}.
+
+Let $W=W_N$ be a table of at most $N$ speeds. Call it a
+\emph{minimal near cover} along a sequence if $G_N(W)\to0$ and, for
+each fixed $\delta>0$, there is a $b=b(\delta)>0$ such that eventually
+\[
+      G_N(A)\ge b
+      \qquad(A\subseteq W,\ |W\setminus A|\ge\delta N).
+\]
+This condition concerns deletions of a positive proportion of the
+rows. Let $r\to\infty$ with $r=o(\log N)$. Choose a uniform subset
+$E$ of $W$ of size $\lfloor|W|/r\rfloor$. The argument is allowed to
+mark a subset $S\subseteq E$ after seeing both $E$ and $W$, with
+\[
+             |W|/(40r)\le |S|\le |W|/(2r).
+\]
+L-482 gives, with probability tending to one, a marking from which
+a list of at most $N^{1+o(1)}$ positive integers can be specified
+using $N,r$ and a sufficiently slowly growing parameter chosen for
+the sequence. It contains all but $o(N)$ rows of $W$. Its size
+bound puts no restriction on $\max W$.
+
+L-483 concerns a set $R\subseteq W$ with $|R|\gg N$ and, for some
+$D_N\to\infty$,
+\[
+         \#\{(i,v)\in R\times W:L(i,v)\le D_NN\}=o(N^2).
+\]
+For a probe speed $i\in R$ define
+\[
+ S_i=\{v\in S:L(i,v)>D_NN\}, \qquad
+ Z_A=\sum_{v\in A}B_v,\qquad M_A=(Z_A-1)_+ .
+\]
+Here $Z_A$ counts all rows that hit, even if their arcs have the same
+centre. Two signed statistics are
+\begin{equation}\label{methods:scores}
+ X_i=N\int_\T(B_i-2/N)F_{S_i},\qquad
+ Y_i=N\int_\T(B_i-2/N)M_{S_i}.
+\end{equation}
+For fixed small $\delta>0$, with probability tending to one there is
+a marking for which $\min(|X_i|,|Y_i|)\ge e^{-Kr}$ for all but at
+most $2\delta N$ probes. Here $K$ may depend on $\delta$ and the
+deletion margin $b$. The same $S$ works across those probes. The
+filtered sets $S_i$ may differ, and the signs need not agree. The
+marking in L-482 has a separate existence quantifier.
+
+\subsection{Why two correlations led to one polynomial}
+
+There is a useful exact identity
+\[
+ M_A=Z_A-1+F_A,\qquad
+ Y_i-X_i=N\sum_{v\in S_i}\operatorname{Cov}_t(B_i,B_v).
+\]
+For completeness, conditioning on the phase of the larger speed in
+a pair leaves the other phase uniform on $L(i,v)$ equally spaced
+points. The fraction hitting a closed arc differs from its length by
+at most $2/L(i,v)$. The larger speed hits for a fraction $2/N$ of
+the time. Thus
+\[
+     |\operatorname{Cov}_t(B_i,B_v)|\le\frac4{N L(i,v)} .
+\]
+It follows that $|Y_i-X_i|\le4/D_N$. This tends to zero, but it may
+exceed $e^{-Kr}$. Proving a small lower bound for $|X_i|$ and then
+subtracting $4/D_N$ need not yield any positive bound for $|Y_i|$.
+
+The proof uses independent selection in a fixed number $d$ of
+batches as an intermediate construction. In batch $\ell$ write
+$z_\ell$ for the probability of omission. If $I_\ell$ denotes that
+batch and $H_i=\{v\in W:L(i,v)\le D_NN\}$, the mean of $X_i$ in
+this construction is the polynomial
+\[
+ U_i(\mathbf z)
+  =N\int_\T(B_i-2/N)
+               \prod_{\ell=1}^d z_\ell^{Z_{I_\ell\setminus H_i}}.
+\]
+The mean $V_i$ of $Y_i$ adds the linear correction from the covariance
+identity with coefficient $1-z_\ell$ for a row in batch $\ell$.
+On the closed unit polydisc, $|U_i|\le4$ by integration, and
+$|V_i-U_i|\le8/D_N$. Hence $P_i=U_iV_i$ has modulus at most $20$
+for sufficiently large $N$. Interpolating the product keeps both
+measurements tied to the same selection probabilities.
+
+\subsection{The correction and its derivation}
+
+The batching argument gives, for each selected probe, a point in
+$[0,1-\xi]^d$ where $|P_i|\ge h=a^2/2>0$, for fixed $a,\xi>0$.
+The point can depend on the batch. Here $0<\xi<1$ is fixed
+independently of $N$. To use one marking across the
+probes the proof first selects a common point
+$\mathbf z^0\in[1/4,1/2]^d$. At that point it has a lower bound
+$u>0$ for all but $\delta N/8$ of the selected probes, with
+$u\le1$. The first draft used the old $h$ to choose the degree of
+the next interpolation. The review found no justification for carrying
+that value over.
+
+Here is a small example of the loss. For $0<h\le1$ take
+$h(1-z)^4$ and $h(4z/3)^4$. They are bounded by $20$ on the unit
+disc and attain $h$ at $0$ and $3/4$ respectively. On $[0,1]$ the
+maximum of their pointwise minimum is $h(4/7)^4<h/4$. Taking equal
+numbers of copies shows that the issue persists for many polynomials.
+This illustrates the analytic inference only. We make no claim that
+these two polynomials arise from a speed table.
+
+The common lower bound $u$ follows from compactness. If no uniform
+threshold made the fraction of the second box with $|P_i|<u$ at
+most $\delta/8$ for each polynomial, take a sequence violating this
+as $u\downarrow0$. The bound $20$ on the polydisc gives bounded
+Taylor coefficients. A diagonal subsequence converges uniformly on
+compact interior polydiscs by the geometric bound on the tails. Its
+limit still attains modulus at least $h$ in the first real box.
+Uniform convergence and continuity of measure from above imply that
+the limit vanishes on a positive-measure subset of the second box.
+Fubini's theorem and the one-variable identity theorem, applied one
+coordinate at a time, force the limit to vanish everywhere. This
+contradiction gives a uniform $u$, and averaging the exceptional
+counts gives one common point.
+
+Now set $g_i(t)=P_i(\mathbf z^0+(\mathbf1-\mathbf z^0)t)$.
+For the retained probes $|g_i(0)|\ge u$, and $|g_i|\le20$ on the
+closed unit disc. The corrected choice is
+\begin{equation}\label{methods:grid}
+       m=\lceil8r\log(80/u)\rceil,\qquad
+       l=\lceil8m/\delta\rceil .
+\end{equation}
+Place $l$ equally spaced points $p$ in $[1/(8r),1/(4r)]$, including
+the endpoints. For any $m$ of these points the nodes $t_j=1-p_j$
+satisfy
+\[
+             20\prod_j t_j\le20e^{-m/(8r)}\le u/4 .
+\]
+Using $h$ in \eqref{methods:grid} would have given only $h/4$ as
+the guaranteed bound for the remainder.
+
+For clarity, let $B(z)=\prod_j(z-t_j)/(1-t_jz)$. Its modulus is one
+on the unit circle. Applying the residue formula to $g_i(z)/(zB(z))$
+and multiplying by $|B(0)|$ gives
+\[
+ u\le20\prod_j t_j+
+ \sum_j|g_i(t_j)|(1-t_j^2)
+       \prod_{k\ne j}t_k\frac{1-t_jt_k}{|t_j-t_k|}.
+\]
+After ordering the nodes, $1-t_jt_k\le1/(2r)$ and
+$|t_j-t_k|\ge |j-k|/(8rl)$. The sum of coefficients of the node
+values is at most
+\[
+  (4l)^{m-1}\sum_{j=1}^{m}\frac1{(j-1)!(m-j)!}
+    =\frac{(8l)^{m-1}}{(m-1)!}
+    \le\exp(O_{u,\delta}(r)).
+\]
+The factorial is important here. Since $l/m$ stays bounded for fixed
+$\delta$, the elementary bound $s!\ge(s/e)^s$ gives the last step.
+For a sufficiently large fixed $C=C(u,\delta)$, fewer than $m$ nodes
+can have $|g_i(t_j)|<e^{-Cr}$ for any retained probe. Averaging over
+nodes loses at most $Nm/l\le\delta N/8$ further probes. This recovers
+a common choice of $p$, hence inclusion probabilities
+$(1-z_\ell^0)p$ for the batches. Concentration and the passage to a
+subset of the original sample are additional arguments. The repair
+changed the dependence of a constant while preserving the sample size
+and the range of $r$.
+
+\subsection{What the finite replay actually covered}
+
+An audit of the testing code uncovered a smaller reporting issue.
+The earlier test computed both signed means and accumulated a second
+moment for $X_i$ alone. The revised verification suite also checks
+the variance of $Y_i$ and that of $Y_i-X_i$. The test uses
+$N\in\{5,9,14\}$ and the five tables
+\[
+\begin{gathered}
+ \{1,2,3,4\},\quad\{2,4,7,9,13\},\quad\{3,5,8,10,17\},\\
+ \{11,13,17,19,23\},\quad\{6,10,15,21,35\}.
+\end{gathered}
+\]
+The integration splits the circle at every $(j\pm1/N)/v$ modulo
+one. Hit sets are constant between consecutive endpoints. Exact
+lengths of the intervals give the full distribution of hit sets
+for these integrals. There are $348$ ordered covariance entries,
+including $72$ diagonal entries. For each probe the test deletes
+partners of height at most $D$, for $D=1,2,4$, and enumerates all
+subsets of the remaining rows using inclusion probabilities
+$(1+(v\bmod4))/7$. These $216$ probability laws involve $2802$
+subset evaluations. This experiment can detect a reversed sign in
+the covariance correction or the loss of simultaneous hits. It
+cannot validate compactness or a probability tending to one.
+
+\section{What remained open after review}\label{methods:limits}
+
+The sampling study began with a different question about blocking
+one speed at a time near an endpoint of a hit interval. In the
+\RepoFile{open-problems/residual-discrepancy.pdf}{residual discrepancy
+paper}, a fixed division of the speeds produces signed weights $w_a$
+on endpoint records. Two disjoint sets of possible blockers $R_a,Q_a$
+are attached to each record. For a sample $E$ of blockers the statistic
+has the form
+\[
+ \Xi(E)=\sum_a w_a\,
+    \ind_{\{E\cap R_a=\varnothing\}}\ind_{\{E\cap Q_a\ne\varnothing\}} .
+\]
+For the blocker set $C$, put
+$r=2\lfloor\log N/(2(\log\log N)^2)\rfloor$. Choose an integer $s$
+uniformly from $\{-r^4,\ldots,r^4\}$. Conditional on $s$, let $E_1$
+be a uniform subset of $C$ of size $\lfloor|C|(1/r+s/r^6)\rfloor$.
+The question is whether along each proposed failure sequence for H
+one can choose an admissible division so that for some fixed
+$\alpha>0$
+\[
+          \limsup_{N\to\infty}
+          \Pr\{|\Xi(E_1)|\le N^{-\alpha}\}>0 .
+\]
+A positive answer would contradict a consequence of failure of H.
+For each such division the residual discrepancy argument gives
+$|\Xi(E_1)|\ge\exp(-Ar\log r)=N^{-o(1)}$ with probability tending
+to one for some fixed $A$. In \eqref{methods:scores} the sample
+comes from the entire table $W$ and can be marked after selection.
+That result leaves the question open. Even a very small variance
+for $\Xi$ at fixed sample size would leave its signed mean to be
+controlled.
+
+One counterexample search tested how much of the original question
+could survive after dropping near coverage. The construction recorded
+in L-477 uses actual positive integer speeds with small additive
+energy, meaning $o(N^3)$ ordered solutions to $x+y=z+w$, and
+$o(N^2)$ pairs of height at most $KN$ for each fixed $K$. In the
+regime of nearly equal divisions specified there, each division is
+fixed before the sample is drawn. The construction prevents the
+proposed power saving. Its avoidance fraction satisfies
+$G_N(W)\ge e^{-8}/4$, disqualifying it as a minimal near cover.
+The example rules out this inference from sparsity and low energy
+alone. It leaves H open.
+
+\subsection{A review procedure suggested by the cases}
+
+Four questions capture the useful parts of these reviews.
+
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textbf{Which expression must the program evaluate?}
+Derive it from the last accepted inequality before comparing code.
+A regression test for \eqref{methods:margin} should reproduce both
+the old negative margins and the revised positive ones.
+
+\item \textbf{Which objects may vary?}
+Specify the order of the choices in a sentence. In
+\eqref{methods:filter} the modulus is given first and the eligible
+columns follow. In \eqref{methods:scores} one marking must work across
+probes even though filtering depends on the probe.
+
+\item \textbf{What survives each change of witness?}
+Record the lower bound again at the new point. In
+\eqref{methods:grid} the degree depends on $u$.
+An existence argument for $u$ is enough for the asymptotic
+conclusion but supplies no practical value for the degree.
+
+\item \textbf{What was the scope of the check?}
+Name the input version and the assertions actually evaluated.
+Separate arithmetic checks from the proof that the checked inputs
+exhaust the necessary cases. Record any earlier theorem assumed
+without a fresh review.
+\end{enumerate}
+
+\subsection{Limits of the evidence}
+
+These cases cannot isolate the effect of parallelism. There was no
+comparison group solving the same tasks without agents, no random
+assignment to review strategies and no systematic sample of undetected
+errors. A shared source can propagate the same mistake across several
+roles. A reviewer who contributed a proof idea may also share its
+assumptions. Code and prose can agree perfectly while the mathematical
+reduction fails.
+
+The decisive step in the opening example was to start the check
+one lemma earlier. That small change let a second calculation detect
+a mistake shared by the first calculation and the draft. It still
+left the earlier lemma itself to be examined. The
+\RepoFile{open-problems/current-bottlenecks.pdf}{companion paper on
+open problems} describes the unresolved mathematical questions.
+
+\begin{thebibliography}{9}
+\small
+
+\bibitem{methods:prior}
+Jiaxuan Ren.
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/tag/v1.1}{\emph{Quantitative Bounds and Local Spectra for the Lonely Runner Problem}}.
+Research report, version 1.1, December 2026. See the acknowledgements.
+
+\bibitem{methods:funsearch}
+Bernardino Romera-Paredes et al.
+\href{https://doi.org/10.1038/s41586-023-06924-6}{Mathematical discoveries from program search with large language models}.
+\emph{Nature} \textbf{625} (2024), 468--475.
+
+\bibitem{methods:alphaproof}
+Thomas Hubert et al.
+\href{https://doi.org/10.1038/s41586-025-09833-y}{Olympiad-level formal mathematical reasoning with reinforcement learning}.
+\emph{Nature} \textbf{651} (2026), 607--613. Published online in 2025.
+
+\bibitem{methods:family}
+OpenAI.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/history.md}{\emph{OpenAI Math Release history}}.
+Entry for 14 December 2026, Family 385.
+The link fixes the revision used in this study.
+
+\bibitem{methods:sim}
+OpenAI.
+\href{https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}.
+Preprint, 14 December 2026, pp.~1 and 3, Theorem 1.3 and the
+matrix example.
+\href{https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{Source at the same revision}.
+
+\end{thebibliography}
+\end{document}
