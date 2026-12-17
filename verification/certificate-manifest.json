@@ -1,0 +1,219 @@
+[
+  {
+    "program": "computational-certificates/companions/case_checks.py",
+    "source_sha256_lf": "1d467dd3a9a3b267e50cce09c94a26e466555200abfd846b53f679fb4cb777e0",
+    "stdout_sha256_lf": "1577b99336235f4c52a5245c625fab419d1972078bd67b86446bf24672c76f97",
+    "output_lines": 31,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/companions/check_example.py",
+    "source_sha256_lf": "ec06fc3e0192517c7aae7bbd43eb34131ac1b90b84d4dd62699530256fd1152c",
+    "stdout_sha256_lf": "5d1fb1db1da9c9bc2a7e2f29309785256867210a5a31bf92edfd6dbf788fbe8a",
+    "output_lines": 9,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/companions/check_obstacles.py",
+    "source_sha256_lf": "ce353f1d5cf715462502e40eee979b5ace4878da463b299863c538586774957f",
+    "stdout_sha256_lf": "828a349e084dacc23da5883110732771905308a087ff7121a6f7728484045b59",
+    "output_lines": 10,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/companions/check_residual.py",
+    "source_sha256_lf": "1f117140068a3ed0a06ff360ee01852bf3676fba9617e0f142dfce8015f54d13",
+    "stdout_sha256_lf": "61b2830c6dafcb8a6df13c75230ea4819a65e2652b636049d5b6ddb92a769974",
+    "output_lines": 7,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/companions/check_tools.py",
+    "source_sha256_lf": "15ae442d6fb022921901a20ec3520af6e764d2988787436bae6a2c11210ee8fe",
+    "stdout_sha256_lf": "0b5a732778508406d33294cffe4113faa59f48094f532b9aab3646959d085c57",
+    "output_lines": 7,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/determinants/budget.py",
+    "source_sha256_lf": "dfa1337758c0046d9b7b31a134cff608478d2fdf88606361ed32f128d95f0efc",
+    "stdout_sha256_lf": "97c12630885f9fce0eff0a333a6f4851cae9d3e64d44f517adaa0160ed129e47",
+    "output_lines": 6,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/determinants/check.py",
+    "source_sha256_lf": "9abd5081ae1b74335cfa7995591afad7ce0373fbd3c0be258adbb1656029db24",
+    "stdout_sha256_lf": "68f66fbe7e6fc84a2ead4dc28eb4e6663adacaf2ee0f6a5d19041c1fed52f306",
+    "output_lines": 3,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/determinants/check_arithmetic.py",
+    "source_sha256_lf": "21458e4d94a29abbc4d32b99019d8cd45c4b41c4f6d9f1a3bed0814566ff3d20",
+    "stdout_sha256_lf": "8443bb42ccb2c21a98202a9221150ebb816685ac2a64e724919734a088d6978d",
+    "output_lines": 9,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/determinants/check_force.py",
+    "source_sha256_lf": "03069f3c4c419b50848233f1969223944f29049eed2935e8f1587e0ab6ef9a82",
+    "stdout_sha256_lf": "623900a282bc538a6965a53ed20a42ad202be90f9dda010b224b4b387bf05552",
+    "output_lines": 5,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/determinants/check_history.py",
+    "source_sha256_lf": "5b5f644a9321a5127adadfb58b084d6680b871acab5fa8883cb78ca9c54e6bc7",
+    "stdout_sha256_lf": "f52eefb25c0819342b65ab1a2962e16a485ecefbaa18f69ca36fa4fff372eebd",
+    "output_lines": 16,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/determinants/check_quad.py",
+    "source_sha256_lf": "5143241306725752ed9342bb04ee56c6bcbeb5501591d230e0bd41810b51a211",
+    "stdout_sha256_lf": "5fe37d961fe9c635af91b365588c4039ddd4c4b890d31fb065f0400dae42d51e",
+    "output_lines": 4,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/determinants/check_quotient.py",
+    "source_sha256_lf": "3e87326c6d54725f51451742fda16b29a0dc8af7ff42b74539adcee0c16c009c",
+    "stdout_sha256_lf": "e32695e8bdbbdcee42d66354e9d9ada281b6c385c9c49dc9afe50c6987f85497",
+    "output_lines": 4,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/foundation/check_direction.py",
+    "source_sha256_lf": "204e8b1edb1f859fe6ca840e6988d89d9e29f441573f4521200ba4f4869cf967",
+    "stdout_sha256_lf": "c94378920f31e41d69129403cb7315f6ea8732bdcc2c17ffab011dfedd5ab81c",
+    "output_lines": 10,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/foundation/check_frames.py",
+    "source_sha256_lf": "d08428a825e1cf466c5d80ab498bd9a9826e92a21a6c3821c75df84ade55d244",
+    "stdout_sha256_lf": "0aa66f66d33ec10af58adfd1eac487ce4f861912f549be20031dd6e74d672ae1",
+    "output_lines": 1,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/foundation/check_interfaces.py",
+    "source_sha256_lf": "e9a07d26d2b3f503edaabb09a93ff8cbcb01098bfa7996978f0b092d904462d3",
+    "stdout_sha256_lf": "3d59a560c18f98e704f43fb9682f46ecaec137ddd5a4b702fc7379deb2870354",
+    "output_lines": 4,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/foundation/check_projection.py",
+    "source_sha256_lf": "86e7fc4c3030436c7a73d3ae52e68e31e5c5b219b0e27c9b626930852aad1729",
+    "stdout_sha256_lf": "dfe60b20a782669f6b79b2394c59138c3b8deaacd5555c981a984d74919087c1",
+    "output_lines": 3,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/foundation/check_transfer.py",
+    "source_sha256_lf": "592f692d69ff17398386232ceb12bb728d9e12baff2e2114f9b6e4471971aa15",
+    "stdout_sha256_lf": "37270672d2ae2d29606c9ee0c610aaaf33c907dfdd42f0873ae80f317f4892fa",
+    "output_lines": 3,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/foundation/check_weak.py",
+    "source_sha256_lf": "6aa3b1b94f867b27e0abf8596aec548418daa0d4e4bfdd1372db5563eadfd747",
+    "stdout_sha256_lf": "d4b2cbf7dda81edcaf32084aea341d8a47c0c84ce570df0ff12230e7882a0193",
+    "output_lines": 5,
+    "exit_status": 0
+  },
+  {
+    "program": "computational-certificates/foundation/scalar.py",
+    "source_sha256_lf": "9be9001d49a13068674837a92efa349a8e1dd6a13c91909a5078afa2a0c07726",
+    "stdout_sha256_lf": "f802cd8096eeedc72a26cfbfd064487ee4b42093507e625edd5684abdb17bf58",
+    "output_lines": 10,
+    "exit_status": 0
+  },
+  {
+    "program": "counterexamples/rotation_addendum.py",
+    "source_sha256_lf": "b862f43ed8366bce8e0938addce29bd9e86f20996a0ab00faef820093777021a",
+    "stdout_sha256_lf": "623596801a01a1b816b7ff56d1e551c6bc0738f73d32f3a1f04cfa1a26b7b36f",
+    "output_lines": 3,
+    "exit_status": 0
+  },
+  {
+    "program": "counterexamples/whole_table_stress.py",
+    "source_sha256_lf": "c53f8c876e59f00bbbc0168e8f1432b1ec3f37aaa71b0ebedb9fafce05bcabf0",
+    "stdout_sha256_lf": "ad28a79611fd43f072f4bc1d64b88a2ead891ad25c3d5ba89daf19487cb89f40",
+    "output_lines": 49,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/02-height-extraction/check_foundations.py",
+    "source_sha256_lf": "a7bda91b8d202a74d25b203b29079457348d65ab91c4c2dc9f22406ea3954538",
+    "stdout_sha256_lf": "745d1141ef0e7e9bc8e3f31c12cb5ac9f43dcc5f4017663e01c37bc9b69908d5",
+    "output_lines": 7,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/04-common-time/check_arithmetic.py",
+    "source_sha256_lf": "b5ef5d1d29e405e51df090601fe7839bae3d80d32611f94d5dd387d8be75ca95",
+    "stdout_sha256_lf": "ebfdad2321afa209fd418b64c39d00ada3231ee4b2db02982a7ca4244bc34819",
+    "output_lines": 3,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/05-triple-extraction/check_extraction.py",
+    "source_sha256_lf": "048ca2892c48eefe5fce43355157ba277f12c6a0ebb5405fbdfd5222bbf6395f",
+    "stdout_sha256_lf": "d28b76508ccc7da2249269494c09839f754d6a306917d464cb770c5ec6cfc2b8",
+    "output_lines": 5,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/07-weighted-graph/check_graph.py",
+    "source_sha256_lf": "6d60f800deebd263cad32a6b6e02e964c5e080b510ae83b422c66591d645a9a6",
+    "stdout_sha256_lf": "c4b3203555dc8a865153491b362786b640c7308449bf5229cfedbf9fe7c7a80c",
+    "output_lines": 14,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/08-four-rows/check_four.py",
+    "source_sha256_lf": "7efa6f99701a17088eacc634b09e7633ade17590cd34c999f2e543c5ab9b7e05",
+    "stdout_sha256_lf": "a4232d21485b4e9708cd5068a307c086b938939a7a26441ee011f5a7058a21d0",
+    "output_lines": 26,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/09-five-rows/check_audit.py",
+    "source_sha256_lf": "11e6ee76b123281438124dd584126aa6f3cee94924b8c3e7c91c9ab0be4b7742",
+    "stdout_sha256_lf": "11280caac445ab373b7b73aa341a385d443ce751534cbb290d2bb5d735201e39",
+    "output_lines": 10,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/09-five-rows/check_quotient_examples.py",
+    "source_sha256_lf": "c67b6fd351639ab571e97faaee2a5658d990db3f12612984fab555e79efe86fd",
+    "stdout_sha256_lf": "fea6ce1aee5ffc0eef84a8e8070ff45d2413a3152b8a55f62b7317e450e2e424",
+    "output_lines": 4,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/10-discrepancy/check_residual_audit.py",
+    "source_sha256_lf": "e80063e71bda95619a08313b5899c57d894ee50f3d9cadd9a3c811f1743d70ba",
+    "stdout_sha256_lf": "67bc3cdd000271cab9826295fb0027fe11ab2a3bfa5616eb0e5d5030d719d124",
+    "output_lines": 8,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/11-sampling/check_sampling_audit.py",
+    "source_sha256_lf": "8b6a3cc0f338957547ce87d12fde12d455c870f9617985227a59382b2c6d9198",
+    "stdout_sha256_lf": "26b01138d07c30458c298d431569185b0bb3867fdab493650e39a5c7d8468c77",
+    "output_lines": 15,
+    "exit_status": 0
+  },
+  {
+    "program": "independent-audits/13-arithmetic/check_independent.py",
+    "source_sha256_lf": "297ba3b91391f1c4a49c286111ec7e9bf967464920c0261ce3a4238b8ce116de",
+    "stdout_sha256_lf": "cab39a0091d9eedc01385f29962c737d1aa9e5996ce79e05977479a606d57c4e",
+    "output_lines": 11,
+    "exit_status": 0
+  }
+]

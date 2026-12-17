@@ -1,0 +1,58 @@
+{
+  "methodology/multi-agent-research.pdf": {
+    "pages": 14,
+    "internal_links": 28,
+    "web_links": 19,
+    "embedded_fonts": 23,
+    "sha256": "64bda8b72cea5bbc698815d1556e3ae47daab192758459264a3c57de996d0e72"
+  },
+  "open-problems/current-bottlenecks.pdf": {
+    "pages": 27,
+    "internal_links": 88,
+    "web_links": 16,
+    "embedded_fonts": 25,
+    "sha256": "801f80df490085dd757b4e2d4a68962493128a363268fed31572eba3dae9b739"
+  },
+  "open-problems/residual-discrepancy.pdf": {
+    "pages": 58,
+    "internal_links": 336,
+    "web_links": 6,
+    "embedded_fonts": 28,
+    "sha256": "51cb2fc449ab5c4f2c6a6d3f3b373a625f8b2fa9c6612fe049b3e364946d0e3e"
+  },
+  "papers/arithmetic-methods.pdf": {
+    "pages": 30,
+    "internal_links": 132,
+    "web_links": 15,
+    "embedded_fonts": 29,
+    "sha256": "4172ab22e6f6bc1cb2a3c6366d5827ec950afadf2376289f5233fda4443c560a"
+  },
+  "papers/auxiliary-tools.pdf": {
+    "pages": 27,
+    "internal_links": 71,
+    "web_links": 19,
+    "embedded_fonts": 26,
+    "sha256": "a14e436fdc7d4bf3f743749927467cbafb31d7aa3adfd80f1801a3b33e55aa39"
+  },
+  "papers/main-paper.pdf": {
+    "pages": 342,
+    "internal_links": 1659,
+    "web_links": 64,
+    "embedded_fonts": 37,
+    "sha256": "8dae332416670bda75f1352bb5bea580fb7cf91e53a705b7196237a3025c96a9"
+  },
+  "papers/sparse-sampling.pdf": {
+    "pages": 8,
+    "internal_links": 34,
+    "web_links": 2,
+    "embedded_fonts": 23,
+    "sha256": "14f11abe7a05d7ba46d15158851efd4fa594bd3112102e54dccb0f63c8c3eae1"
+  },
+  "research-summary/Jiaxuan_Ren_LRC_Research_Summary.pdf": {
+    "pages": 4,
+    "internal_links": 0,
+    "web_links": 13,
+    "embedded_fonts": 25,
+    "sha256": "17ff7e9a90f5dcae67b2b7b3adaf8f6377d5dde3385264d0ea9ffd58d569e3bd"
+  }
+}
