@@ -23,5 +23,5 @@ A power saving for one randomly chosen block of endpoint obstructions, with the 
 
 ## Boundaries of the evidence
 
-The exact small counterexamples in the [stress report](verification/counterexamples/audit.md) refute broadened formulations. They do not refute the large-$N$ theorem. The [failed approaches register](FAILED_APPROACHES.md) distinguishes examples with actual speeds from abstract relaxations. The absence of an argument here does not establish that a different argument cannot work.
+The exact small counterexamples in the [stress report](verification/counterexamples/audit.md) refute broadened formulations. They leave the theorem for sufficiently large $N$ intact. The [failed approaches register](FAILED_APPROACHES.md) distinguishes examples with actual speeds from abstract relaxations. The absence of an argument here does not establish that a different argument cannot work.
 

@@ -62,5 +62,5 @@ The first two require only Python. The full run includes C11 programs with 128-b
 
 ## Interpretation
 
-A matched transcript verifies the specified finite calculation on its inputs. The passage from arbitrary speeds to those inputs belongs to the written proof. No script verifies a universal large-$N$ statement by exhaustive search. No proof assistant is required or claimed.
+A matched transcript verifies the specified finite calculation on its inputs. The passage from arbitrary speeds to those inputs belongs to the written proof. No script verifies a universal large-$`N`$ statement by exhaustive search. No proof assistant is required or claimed.
 
