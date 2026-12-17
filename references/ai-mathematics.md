@@ -10,14 +10,14 @@ An arithmetic theorem can bound the size of a solution to a prescribed equation.
 | Earlier arithmetic results and conditional improvements | Precise abc and Vojta statements supply height inequalities. | The conversion to integer relations, control of exceptional sets, and estimates for how often the relations occur are separate research claims. The result with an unspecified exponent below $5/2$ for general tables retains a stated external hypothesis. |
 | Models and searches | GCD graphs, finite-field covering inequalities and probabilistic constructions suggest tests. | Each transfer needs a proof for the integer circle. No finite-field constant or stochastic sampling rule is a bound for this problem by itself. |
 
-Throughout, $V$ consists of $1\le n\le N$ distinct positive integer relative speeds starting together. We use normalized measure on the unit circle and write
+Throughout, $V$ consists of $`1\le n\le N`$ distinct positive integer relative speeds starting together. We use normalized measure on the unit circle and write
 
-$$
-G_N(V)=\Pr_t\bigl(\forall v\in V,\ \|vt\|>1/N\bigr),
+```math
+G_N(V)=\Pr_t\bigl(\forall v\in V,\ \|vt\|\gt 1/N\bigr),
 \qquad L(a,b)=\frac{\max(a,b)}{\gcd(a,b)}.
-$$
+```
 
-No size bound on the speeds or normalization of their common factor is implicit. Multiplying every speed by a common positive integer preserves both quantities. A near cover has small $G_N$. Exact loneliness at $N=n+1$ accepts equality. Thus $G_N=0$ can include equality cases. The whole-table conclusion under discussion is that for some $c>0$, all sufficiently large $N$ and every $V$ with $G_N<c$, at least $cN^2$ ordered distinct pairs have $L(a,b)<N^{2.856}$. The open half-table assertion asks for at least $\rho N^2$ such pairs with $L(a,b)\le KN$ in **every** $X\subseteq V$ of size $\lceil N/2\rceil$, with absolute $K,\rho,c>0$. This requires improvements in both the scale and the location of the pairs.
+No size bound on the speeds or normalization of their common factor is implicit. Multiplying every speed by a common positive integer preserves both quantities. A near cover has small $`G_N`$. Exact loneliness at $N=n+1$ accepts equality. Thus $`G_N=0`$ can include equality cases. The whole-table conclusion under discussion is that for some $`c\gt 0`$, all sufficiently large $N$ and every $V$ with $`G_N\lt c`$, at least $`cN^2`$ ordered distinct pairs have $`L(a,b)\lt N^{2.856}`$. The open half-table assertion asks for at least $`\rho N^2`$ such pairs with $`L(a,b)\le KN`$ in **every** $`X\subseteq V`$ of size $`\lceil N/2\rceil`$, with absolute $`K,\rho,c\gt 0`$. This requires improvements in both the scale and the location of the pairs.
 
 ## 1. Scope of the external checks
 
@@ -50,151 +50,151 @@ Historical numbers of the form L-318 identify project results in `THEOREM_INDEX.
 
 ### One relation and many relations
 
-For coprime positive integers $u,v$ with $u+v=w$, let $\operatorname{rad}(m)$ be the product of distinct primes dividing $m$. The [classical abc challenge](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/ClassicalABC.lean#L51-L57) supplies, for each fixed $\epsilon>0$, a multiplier $K_\epsilon$ independent of the triple with
+For coprime positive integers $u,v$ with $u+v=w$, let $`\mathrm{rad}(m)`$ be the product of distinct primes dividing $m$. The [classical abc challenge](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/ClassicalABC.lean#L51-L57) supplies, for each fixed $`\epsilon\gt 0`$, a multiplier $`K_\epsilon`$ independent of the triple with
 
-$$
-w\le K_\epsilon\operatorname{rad}(uvw)^{1+\epsilon}.
-$$
+```math
+w\le K_\epsilon\mathrm{rad}(uvw)^{1+\epsilon}.
+```
 
-[Item 4](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/AbcInequalityRationals.lean#L15-L47) suffices for this use. It gives $\epsilon=1/(m+1)$ and a tower of three powers of two starting at $12m+90$. Choose a smaller or equal exponent increment and use $\operatorname{rad}(uvw)\ge1$. The [effective OpenAI version](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/EffectiveABC.lean#L17-L69) gives its own explicit cutoff for every positive real increment. Either route bounds an existing primitive relation. The constants offer little help in a finite search. Items 5–6 change the field and include extra costs. They do not convert arbitrarily many summands into three.
+[Item 4](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/AbcInequalityRationals.lean#L15-L47) suffices for this use. It gives $`\epsilon=1/(m+1)`$ and a tower of three powers of two starting at $12m+90$. Choose a smaller or equal exponent increment and use $`\mathrm{rad}(uvw)\ge1`$. The [effective OpenAI version](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/EffectiveABC.lean#L17-L69) gives its own explicit cutoff for every positive real increment. Either route bounds an existing primitive relation. The constants offer little help in a finite search. Items 5–6 change the field and include extra costs. They do not convert arbitrarily many summands into three.
 
-**The gain from a joint radical.** The [higher abc challenge, `sharp_higher_abc`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/SharpHigherABC.lean#L32-L63) applied over $\mathbb Q$ with relative degree bound one counts each prime where the coordinate valuations differ once. For primitive nonzero integer coordinates summing to zero this gives a bound for the largest absolute coordinate by a constant times the radical of their product to power $1+\epsilon$, **off a fixed exceptional hypersurface**. Excluding vanishing proper subsums is insufficient to remove the polynomial condition. The challenge labels this statement “Theorem B” internally. In the [abc manuscript, p. 2](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf#page=2), Theorem B concerns moving binary forms. In the [Vojta manuscript, p. 4](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=4), Theorem B concerns height on the geometric open set. We identify the input by its Lean declaration.
+**The gain from a joint radical.** The [higher abc challenge, `sharp_higher_abc`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/SharpHigherABC.lean#L32-L63) applied over $`\mathbb Q`$ with relative degree bound one counts each prime where the coordinate valuations differ once. For primitive nonzero integer coordinates summing to zero this gives a bound for the largest absolute coordinate by a constant times the radical of their product to power $`1+\epsilon`$, **off a fixed exceptional hypersurface**. Excluding vanishing proper subsums is insufficient to remove the polynomial condition. The challenge labels this statement “Theorem B” internally. In the [abc manuscript, p. 2](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf#page=2), Theorem B concerns moving binary forms. In the [Vojta manuscript, p. 4](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=4), Theorem B concerns height on the geometric open set. We identify the input by its Lean declaration.
 
-The following calculation explains the use in L-318. Fix $C,\delta>0$ and one prime set $S$ with $\prod_{p\in S}p\le N^C$. Write $r_S(m)=\prod_{p\mid m,\ p\notin S}p$. Consider the distinct fractions
+The following calculation explains the use in L-318. Fix $`C,\delta\gt 0`$ and one prime set $S$ with $`\prod_{p\in S}p\le N^C`$. Write $`r_S(m)=\prod_{p\mid m,\ p\notin S}p`$. Consider the distinct fractions
 
-$$
-t=u/w,\qquad u+v=w\le N^C,\quad u,v>0,\quad \gcd(u,v)=1,\qquad
+```math
+t=u/w,\qquad u+v=w\le N^C,\quad u,v\gt 0,\quad \gcd(u,v)=1,\qquad
 w\ge N^\delta r_S(uvw).
-$$
+```
 
-Under `sharp_higher_abc` there are at most $N^{o(1)}$ such fractions, uniformly in $S$. Suppose instead that for some fixed $\xi>0$ there were at least $N^\xi$ along a sequence. Color primes independently red or blue with equal probabilities. Retain fractions with every numerator prime red and every denominator prime blue. The number of distinct prime factors of $uw\le N^{2C}$ is $O_C(\log N/\log\log N)$ by the factorial lower bound on a product of distinct primes. Some coloring therefore keeps at least $N^{\xi-o(1)}$ fractions with all cross numerator–denominator pairs coprime.
+Under `sharp_higher_abc` there are at most $`N^{o(1)}`$ such fractions, uniformly in $S$. Suppose instead that for some fixed $`\xi\gt 0`$ there were at least $`N^\xi`$ along a sequence. Color primes independently red or blue with equal probabilities. Retain fractions with every numerator prime red and every denominator prime blue. The number of distinct prime factors of $`uw\le N^{2C}`$ is $`O_C(\log N/\log\log N)`$ by the factorial lower bound on a product of distinct primes. Some coloring therefore keeps at least $`N^{\xi-o(1)}`$ fractions with all cross numerator–denominator pairs coprime.
 
-Choose a fixed number $r$ of retained fractions $t_j=u_j/w_j$, put $s_0=1$ and $s_j=\prod_{i\le j}t_i$, and clear the denominators in
+Choose a fixed number $r$ of retained fractions $`t_j=u_j/w_j`$, put $`s_0=1`$ and $`s_j=\prod_{i\le j}t_i`$, and clear the denominators in
 
-$$
+```math
 1+\sum_{j=1}^r(s_j-s_{j-1})-s_r=0
-$$
+```
 
-by $Q=\prod_j w_j$. The first and last coordinates are coprime, the maximum absolute value is $Q$, and the joint radical is at most $N^C\prod_j r_S(u_jv_jw_j)$. The exceptional polynomial in the first $r+1$ coordinates remains nonzero after substitution. Homogeneity permits setting the first coordinate to one. The consecutive differences recover the partial products and then $t_j=s_j/s_{j-1}$. Thus the substitution has a rational inverse on a dense open set. A large Cartesian power of the retained set cannot lie in that fixed polynomial's zero set, by successive univariate root counts. At a permitted tuple `sharp_higher_abc` gives
+by $`Q=\prod_j w_j`$. The first and last coordinates are coprime, the maximum absolute value is $Q$, and the joint radical is at most $`N^C\prod_j r_S(u_jv_jw_j)`$. The exceptional polynomial in the first $r+1$ coordinates remains nonzero after substitution. Homogeneity permits setting the first coordinate to one. The consecutive differences recover the partial products and then $`t_j=s_j/s_{j-1}`$. Thus the substitution has a rational inverse on a dense open set. A large Cartesian power of the retained set cannot lie in that fixed polynomial's zero set, by successive univariate root counts. At a permitted tuple `sharp_higher_abc` gives
 
-$$
+```math
 1\ll N^{(1+\epsilon)C-r\delta(1+\epsilon)+rC\epsilon}.
-$$
+```
 
-Choose $\epsilon C<\delta/2$ first and then $r$ large enough for the exponent to be negative. The contradiction comes from paying for $S$ once. Repeated applications of three-term abc would pay for it $r$ times.
+Choose $`\epsilon C\lt \delta/2`$ first and then $r$ large enough for the exponent to be negative. The contradiction comes from paying for $S$ once. Repeated applications of three-term abc would pay for it $r$ times.
 
-The historical L-319 argument combines this counting step with separate near-cover estimates. For fixed $D>0$ and $0<\epsilon<1/6$, it obtains positive constants $c,\rho$ such that, for sufficiently large $N$ with $G_N<c$, **each** $S$ with $\prod_{p\in S}p\le N^D$ admits at least $\rho N^2$ ordered distinct pairs satisfying both
+The historical L-319 argument combines this counting step with separate near-cover estimates. For fixed $`D\gt 0`$ and $`0\lt \epsilon\lt 1/6`$, it obtains positive constants $`c,\rho`$ such that, for sufficiently large $N$ with $`G_N\lt c`$, **each** $S$ with $`\prod_{p\in S}p\le N^D`$ admits at least $`\rho N^2`$ ordered distinct pairs satisfying both
 
-$$
+```math
 R_S(a,b)=\prod_{\substack{p\notin S\\\nu_p(a)\ne\nu_p(b)}}p
 \ \ge N^{2-\epsilon},
 \qquad
 R_S(a,b)\ge L(a,b)^{2/3-\epsilon}.
-$$
+```
 
 This is an external-input result. One set of pairs satisfies both inequalities for a given $S$. The set may change with $S$. The extra condition in L-319 on differences of valuations equal to one or two uses a further elliptic-curve counting input. Large radicals alone place no upper bound of order $N$ on $L(a,b)$.
 
 ### Specializations of the bounded-degree Vojta statement
 
-The relevant source is the bounded-degree clause, the **first conjunct** of [item 24, `VojtaBothDegrees`](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean#L347-L354). The [proof wrapper](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/06-vojta/src/Statements/VojtaConjectureProved.lean#L4-L5) targets the full statement. See also [the exposition, pp. 14–15](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf#page=14). We need only rational points. Fix a smooth projective geometrically integral variety $Y$ over $\mathbb Q$, a canonical divisor $K_Y$, a reduced normal-crossings divisor $D$, a big divisor $A$ and $\epsilon>0$. Take the degree bound to be one. The proper closed exceptional set $Z$ contains the three supports and is selected **before** the excluded places and Weil functions. Exclude just the infinite place, fix the heights and take the point field to be $\mathbb Q$. Its logarithmic root discriminant vanishes. The [height definitions](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean#L164-L186) and [inequality](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean#L322-L325) yield, on $Y(\mathbb Q)\setminus Z$,
+The relevant source is the bounded-degree clause, the **first conjunct** of [item 24, `VojtaBothDegrees`](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean#L347-L354). The [proof wrapper](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/06-vojta/src/Statements/VojtaConjectureProved.lean#L4-L5) targets the full statement. See also [the exposition, pp. 14–15](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf#page=14). We need only rational points. Fix a smooth projective geometrically integral variety $Y$ over $`\mathbb Q`$, a canonical divisor $`K_Y`$, a reduced normal-crossings divisor $D$, a big divisor $A$ and $`\epsilon\gt 0`$. Take the degree bound to be one. The proper closed exceptional set $Z$ contains the three supports and is selected **before** the excluded places and Weil functions. Exclude just the infinite place, fix the heights and take the point field to be $`\mathbb Q`$. Its logarithmic root discriminant vanishes. The [height definitions](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean#L164-L186) and [inequality](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean#L322-L325) yield, on $`Y(\mathbb Q)\setminus Z`$,
 
-$$
+```math
 h_{K_Y}(y)+h_D(y)
-\le \sum_{p<\infty}\min\{\lambda_{D,p}(y),\log p\}
+\le \sum_{p\lt \infty}\min\{\lambda_{D,p}(y),\log p\}
 +\epsilon h_A(y)+O(1).
-$$
+```
 
-The truncation applies once to the **whole boundary** at $p$. For instance, in good integral coordinates with boundary equation $xy=0$, contact of orders two and three with the two axes contributes $\min(5\log p,\log p)=\log p$. Truncating the two summands separately would charge twice as much.
+The truncation applies once to the **whole boundary** at $p$. For instance, in good integral coordinates with boundary equation $xy=0$, contact of orders two and three with the two axes contributes $`\min(5\log p,\log p)=\log p`$. Truncating the two summands separately would charge twice as much.
 
-**Relation to the higher abc input.** This specialization also recovers the rational inequality used in L-318, with its exceptional locus. Take $Y=\mathbb P^{r-1}$ for fixed $r\ge2$ and let $D$ consist of the $r$ coordinate hyperplanes together with $\sum_{i=1}^r X_i=0$. Any $r$ of the $r+1$ forms are independent. Thus the hyperplanes meet normally and $K_Y+D$ has class $\mathcal O(1)$. Take $A$ of that class. For primitive integral coordinates and $X_{r+1}=-\sum_{i=1}^r X_i$, the standard local height of $D$ at $p$ is $\nu_p(\prod_{i=1}^{r+1}X_i)\log p$. The truncation gives
-$$
+**Relation to the higher abc input.** This specialization also recovers the rational inequality used in L-318, with its exceptional locus. Take $`Y=\mathbb P^{r-1}`$ for fixed $`r\ge2`$ and let $D$ consist of the $r$ coordinate hyperplanes together with $`\sum_{i=1}^r X_i=0`$. Any $r$ of the $r+1$ forms are independent. Thus the hyperplanes meet normally and $`K_Y+D`$ has class $`\mathcal O(1)`$. Take $A$ of that class. For primitive integral coordinates and $`X_{r+1}=-\sum_{i=1}^r X_i`$, the standard local height of $D$ at $p$ is $`\nu_p(\prod_{i=1}^{r+1}X_i)\log p`$. The truncation gives
+```math
 (1-\epsilon)\log\max_{i\le r}|X_i|\le
-\log\operatorname{rad}\left(\left|\prod_{i=1}^{r+1}X_i\right|\right)+O(1).
-$$
-Since $|X_{r+1}|\le r\max_{i\le r}|X_i|$, taking $\epsilon=\delta/(1+\delta)$ gives exponent $1+\delta$ for the largest coordinate. A nonzero homogeneous polynomial can be chosen to vanish on $Z$. When $r=2$ the proper closed set is finite and its off-boundary points can be absorbed in the constant. In higher dimensions the avoidance argument in L-318 still matters. This is a mathematical comparison of the inputs. The historical calculation cites `sharp_higher_abc` directly.
+\log\mathrm{rad}\left(\left|\prod_{i=1}^{r+1}X_i\right|\right)+O(1).
+```
+Since $`|X_{r+1}|\le r\max_{i\le r}|X_i|`$, taking $`\epsilon=\delta/(1+\delta)`$ gives exponent $`1+\delta`$ for the largest coordinate. A nonzero homogeneous polynomial can be chosen to vanish on $Z$. When $r=2$ the proper closed set is finite and its off-boundary points can be absorbed in the constant. In higher dimensions the avoidance argument in L-318 still matters. This is a mathematical comparison of the inputs. The historical calculation cites `sharp_higher_abc` directly.
 
-**With boundary, L-328 and L-337.** The project applies the inequality on fixed products and converts it to a statement about varying matrices. To describe the conversion, fix $k\ge r\ge2$. Let $A_0$ be an integral $k\times r$ matrix of rank $r$ with nonzero rows, $L_i$ the corresponding linear forms and $x$ a primitive integer vector with every $L_i(x)\ne0$. The projective height $H$ of a rational vector is the largest absolute coordinate after clearing denominators and removing the common factor. Write $H_x,H_0$ for the largest absolute entries of $x,A_0$, and $S_0$ for the prime factors of all nonzero entries and nonzero maximal minors of $A_0$. L-328, conditional on the height input, bounds
+**With boundary, L-328 and L-337.** The project applies the inequality on fixed products and converts it to a statement about varying matrices. To describe the conversion, fix $`k\ge r\ge2`$. Let $`A_0`$ be an integral $`k\times r`$ matrix of rank $r$ with nonzero rows, $`L_i`$ the corresponding linear forms and $x$ a primitive integer vector with every $`L_i(x)\ne0`$. The projective height $H$ of a rational vector is the largest absolute coordinate after clearing denominators and removing the common factor. Write $`H_x,H_0`$ for the largest absolute entries of $`x,A_0`$, and $`S_0`$ for the prime factors of all nonzero entries and nonzero maximal minors of $`A_0`$. L-328, conditional on the height input, bounds
 
-$$
+```math
 H\left(\left[\frac{\det (A_0)_J}{\prod_{i\in J}L_i(x)}\right]_{J:\,\det (A_0)_J\ne0}\right)
 \le C H_x^\alpha H_0^\eta \left(\prod_{p\in S}p\right)^\beta
  r_{S\cup S_0}\left(\left|\prod_i L_i(x)\right|\right).
-$$
+```
 
-For each fixed $\alpha,\eta,\beta>0$, $C$ and a degree bound $d$ are uniform. The inequality excludes the zeros of a nonzero homogeneous polynomial of degree at most $d$ chosen **for each** $A_0$ and finite prime set $S$. The determinants cancel all individual row scalings on the left. For a given matrix and prime set, a fixed exceptional polynomial costs at most $d n^{r-1}$ points of $V^r$. A new polynomial for each tuple would defeat that count. The prime set $S$ here enters the project's arithmetic argument. In the displayed Vojta inequality the finite primes remain in the sum.
+For each fixed $`\alpha,\eta,\beta\gt 0`$, $C$ and a degree bound $d$ are uniform. The inequality excludes the zeros of a nonzero homogeneous polynomial of degree at most $d$ chosen **for each** $`A_0`$ and finite prime set $S$. The determinants cancel all individual row scalings on the left. For a given matrix and prime set, a fixed exceptional polynomial costs at most $`d n^{r-1}`$ points of $`V^r`$. A new polynomial for each tuple would defeat that count. The prime set $S$ here enters the project's arithmetic argument. In the displayed Vojta inequality the finite primes remain in the sum.
 
-One downstream conclusion, L-337, needs further counts on the speeds. Given $\gamma>0$ and $0<\epsilon<1$, there are $c,\rho,\xi>0$ such that for all sufficiently large $N$, if $G_N<c$ then at least one alternative holds.
+One downstream conclusion, L-337, needs further counts on the speeds. Given $`\gamma\gt 0`$ and $`0\lt \epsilon\lt 1`$, there are $`c,\rho,\xi\gt 0`$ such that for all sufficiently large $N$, if $`G_N\lt c`$ then at least one alternative holds.
 
-* At least $\rho N^2$ ordered distinct pairs have $L<N^{3+\gamma}$.
-* For every prime set $S$ of size at most $(\log N)^{1+\xi}$, at least $\rho N^2$ ordered distinct pairs have $L\ge N^{3+\gamma}$ and
-  $$
+* At least $`\rho N^2`$ ordered distinct pairs have $`L\lt N^{3+\gamma}`$.
+* For every prime set $S$ of size at most $`(\log N)^{1+\xi}`$, at least $`\rho N^2`$ ordered distinct pairs have $`L\ge N^{3+\gamma}`$ and
+  ```math
   \min\{B_S(a,b),B_S(b,a)\}\ge L^{1-\epsilon},\qquad
   B_S(a,b)=\prod_{\substack{p\notin S\\ \nu_p(a)-\nu_p(b)=1}}p.
-  $$
+  ```
 
 The second alternative identifies large products of primes occurring to the first power on **both** sides of a reduced ratio. It allows the pairs to vary with $S$. At a possibly smaller near-cover threshold the present $2.856$ theorem already supplies the first alternative. This disjunction therefore gives no first-power guarantee on the pairs found by that theorem.
 
 **With empty boundary, D1.** The [local normal-crossings definition](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean#L90-L97) permits an empty parameter list. Use the local equation $1$ for $D=0$ and zero local heights. The resulting input is
-$$
+```math
 h_{K_Y}(y)\le\epsilon h_A(y)+O(1)\quad(y\in Y(\mathbb Q)\setminus Z).
-$$
+```
 
-In the historical application the three ratios $U=z_1/z_2$, $V'=z_2/z_3$ and $W=z_1/z_3$ give a point on the smooth surface $X$ obtained by closing $UV'=W$ in $(\mathbb P^1)^3$. Its anticanonical class is $\mathcal O_X(1,1,1)$. Blow up the small diagonal of $X^m$ for fixed $m\ge2$. The center has codimension $2m-2$. With $E$ the exceptional divisor and $A$ the pullback of the sum of the anticanonical classes, the canonical class of the blowup is $-A+(2m-3)E$. Thus D1 bounds the height measuring simultaneous congruence and real proximity by
-$$
+In the historical application the three ratios $`U=z_1/z_2`$, $`V'=z_2/z_3`$ and $`W=z_1/z_3`$ give a point on the smooth surface $X$ obtained by closing $`UV'=W`$ in $`(\mathbb P^1)^3`$. Its anticanonical class is $`\mathcal O_X(1,1,1)`$. Blow up the small diagonal of $`X^m`$ for fixed $`m\ge2`$. The center has codimension $2m-2$. With $E$ the exceptional divisor and $A$ the pullback of the sum of the anticanonical classes, the canonical class of the blowup is $`-A+(2m-3)E`$. Thus D1 bounds the height measuring simultaneous congruence and real proximity by
+```math
 (2m-3)h_E\le(1+\epsilon)h_A+O(1)
-$$
+```
 off the exceptional set. The gain depends on counting a **common** modulus on points of a fixed product. Moving from this inequality to a bounded-degree curve in each box requires a further interpolation argument.
 
-With this input and separate counting arguments, the project first reached every exponent $b>5/2$ in the whole-table pair conclusion. Its supplement obtained **some** $b<5/2$ under the same external hypothesis. It gave no numerical value for that $b$. For a prescribed subtable whose complement is covered up to small error by boundedly many progressions of bounded rank and linear volume, the amount below $5/2$ may depend on the fixed complexity. Here the complement must have at most $N/2$ rows and the progressions are translated generalized arithmetic progressions. The error is at most $\eta N$ rows with $\eta$ sufficiently small for that complexity. For a dispersed remainder it may depend on the sequence. The main paper uses a different argument for $2.856$ without D1.
+With this input and separate counting arguments, the project first reached every exponent $`b\gt 5/2`$ in the whole-table pair conclusion. Its supplement obtained **some** $`b\lt 5/2`$ under the same external hypothesis. It gave no numerical value for that $b$. For a prescribed subtable whose complement is covered up to small error by boundedly many progressions of bounded rank and linear volume, the amount below $5/2$ may depend on the fixed complexity. Here the complement must have at most $N/2$ rows and the progressions are translated generalized arithmetic progressions. The error is at most $`\eta N`$ rows with $`\eta`$ sufficiently small for that complexity. For a dispersed remainder it may depend on the sequence. The main paper uses a different argument for $2.856$ without D1.
 
 ### Four terms, power restrictions and the price of a common factor
 
 The following three bounds answer different questions about a sum of four terms.
 
-* [Item 35](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/FourTermEquation.lean#L22-L35) works over number fields with a **common** exponent $k\ge7$, $k\ne8$. Coefficients are nonzero and every two-term subsum is nonzero. The bound concerns projective height and includes coefficient and field costs.
-* The editor's [mixed-exponent statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/further/statements/FourTermMixedExponents.lean#L19-L27) permits all $k_i\ge7$, including eight, for integer terms $c_i x_i^{k_i}$. It requires nonzero terms, nonzero pair sums, zero total and $\gcd_i x_i=1$. Each term is bounded in absolute value by $(3|\prod_i c_i|)^{\operatorname{ack}(13,29)}$.
-* The editor's [many-term abc statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/further/statements/ManyTermAbc.lean#L31-L44) requires every nonempty proper subsum to be nonzero. For four terms over $\mathbb Q$ it gives radical exponent $3+1/(t+1)$, $t\in\mathbb N$. The sharp higher abc bound needs a separate polynomial exclusion.
+* [Item 35](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/FourTermEquation.lean#L22-L35) works over number fields with a **common** exponent $`k\ge7`$, $`k\ne8`$. Coefficients are nonzero and every two-term subsum is nonzero. The bound concerns projective height and includes coefficient and field costs.
+* The editor's [mixed-exponent statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/further/statements/FourTermMixedExponents.lean#L19-L27) permits all $`k_i\ge7`$, including eight, for integer terms $`c_i x_i^{k_i}`$. It requires nonzero terms, nonzero pair sums, zero total and $`\gcd_i x_i=1`$. Each term is bounded in absolute value by $`(3|\prod_i c_i|)^{\mathrm{ack}(13,29)}`$.
+* The editor's [many-term abc statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/further/statements/ManyTermAbc.lean#L31-L44) requires every nonempty proper subsum to be nonzero. For four terms over $`\mathbb Q`$ it gives radical exponent $3+1/(t+1)$, $`t\in\mathbb N`$. The sharp higher abc bound needs a separate polynomial exclusion.
 
-**A concrete consequence.** For $s\in\mathbb Z^4$ primitive, with nonzero terms and pair sums and zero total, the [internal integer lemma](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/12-four-term-equation/src/P/DiophantineApplications/PlaneOcticHeights/MixedExponentBounds.lean#L101-L105), its [prime product](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/12-four-term-equation/src/P/DiophantineApplications/PolynomialValueRadicals/Frame.lean#L31-L32) and [nondegeneracy definition](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/12-four-term-equation/src/P/DiophantineApplications/FourTermFunctionFields/IsNondegenerateZeroSum.lean#L21-L22) give
-$$
+**A concrete consequence.** For $`s\in\mathbb Z^4`$ primitive, with nonzero terms and pair sums and zero total, the [internal integer lemma](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/12-four-term-equation/src/P/DiophantineApplications/PlaneOcticHeights/MixedExponentBounds.lean#L101-L105), its [prime product](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/12-four-term-equation/src/P/DiophantineApplications/PolynomialValueRadicals/Frame.lean#L31-L32) and [nondegeneracy definition](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/12-four-term-equation/src/P/DiophantineApplications/FourTermFunctionFields/IsNondegenerateZeroSum.lean#L21-L22) give
+```math
 \max_i |s_i|\le(3P(s))^{A_*},\qquad
 P(s)=\prod_{p:\,\exists i,\ 1\le\nu_p(|s_i|)\le6}p,
-\qquad A_*=\operatorname{ack}(13,29).
-$$
+\qquad A_*=\mathrm{ack}(13,29).
+```
 The cited lines are in the proof sources. We have no separate comparison report for the intended meaning of this internal lemma.
 
-Suppose for every pair of speeds $x,y$ the product of primes with $1\le|\nu_p(x)-\nu_p(y)|\le6$ is at most $R$. Fix four nonzero integer coefficients $h_i$. For any nondegenerate relation $\sum h_i v_i=0$ divide the terms by their common factor to form $s$. Every prime counted by $P(s)$ leaves at least two coordinates nonzero modulo $p$. Indeed at least one is nonzero by primitivity, and exactly one would contradict the zero sum. Unless $p$ divides a coefficient, a coordinate of valuation one through six therefore pairs with two distinct zero valuations. Multiplying the bounds on the six pairs counts that prime at least twice. It follows that
+Suppose for every pair of speeds $x,y$ the product of primes with $`1\le|\nu_p(x)-\nu_p(y)|\le6`$ is at most $R$. Fix four nonzero integer coefficients $`h_i`$. For any nondegenerate relation $`\sum h_i v_i=0`$ divide the terms by their common factor to form $s$. Every prime counted by $P(s)$ leaves at least two coordinates nonzero modulo $p$. Indeed at least one is nonzero by primitivity, and exactly one would contradict the zero sum. Unless $p$ divides a coefficient, a coordinate of valuation one through six therefore pairs with two distinct zero valuations. Multiplying the bounds on the six pairs counts that prime at least twice. It follows that
 
-$$
-P(s)\le \operatorname{rad}\left(\left|\prod_i h_i\right|\right)R^3,\qquad
-T=\left(3\operatorname{rad}\left(\left|\prod_i h_i\right|\right)R^3\right)^{A_*}.
-$$
+```math
+P(s)\le \mathrm{rad}\left(\left|\prod_i h_i\right|\right)R^3,\qquad
+T=\left(3\mathrm{rad}\left(\left|\prod_i h_i\right|\right)R^3\right)^{A_*}.
+```
 
-Every pair in the relation has $L(v_i,v_j)\le T\max_i |h_i|$ by the quotient $s_i h_j/(s_j h_i)$. There are at most $nT^3$ ordered relations for the given coefficients. Choose the first speed and the first three absolute primitive coordinates. Their signs are known, the sum fixes the fourth coordinate, and the first speed fixes the scale. This estimates relations **already present**. The exponent is enormous and nothing in the lemma supplies a positive proportion of pairs in these relations.
+Every pair in the relation has $`L(v_i,v_j)\le T\max_i |h_i|`$ by the quotient $`s_i h_j/(s_j h_i)`$. There are at most $`nT^3`$ ordered relations for the given coefficients. Choose the first speed and the first three absolute primitive coordinates. Their signs are known, the sum fixes the fourth coordinate, and the first speed fixes the scale. This estimates relations **already present**. The exponent is enormous and nothing in the lemma supplies a positive proportion of pairs in these relations.
 
-The gcd restriction matters even at the level of modelling. Give arbitrary positive integer speeds pairwise coprime exponents $k_i\ge7$. For each prime dividing the table, solve $\nu_p(D)\equiv-\nu_p(v_i)\pmod{k_i}$ for all $i$ by the Chinese remainder theorem, choosing a nonnegative solution. Then $Dv_i$ is a $k_i$-th power for every $i$. One can multiply $D$ further by arbitrary powers with exponent $\operatorname{lcm}_i k_i$. Both $G_N$ and the reduced heights stay fixed. The bare existence of a mixed-power representation after scaling imposes no restriction on the table.
+The gcd restriction matters even at the level of modelling. Give arbitrary positive integer speeds pairwise coprime exponents $`k_i\ge7`$. For each prime dividing the table, solve $`\nu_p(D)\equiv-\nu_p(v_i)\pmod{k_i}`$ for all $i$ by the Chinese remainder theorem, choosing a nonnegative solution. Then $`Dv_i`$ is a $`k_i`$-th power for every $i$. One can multiply $D$ further by arbitrary powers with exponent $`\mathrm{lcm}_i k_i`$. Both $`G_N`$ and the reduced heights stay fixed. The bare existence of a mixed-power representation after scaling imposes no restriction on the table.
 
-**An independent count on pairs.** A comparison in L-470 starts from the $2.856$ theorem and the extraction of a subtable $W$ of polynomial height after removing its gcd. In the whole-table case, for sufficiently small $G_N$ and sufficiently large $N$, the extraction and the theorem together give at least $cN^2$ ordered distinct pairs in $W$ with $L(x,y)<N^{2.856}$. Fix $K>0$. For each anchor $y$ choose any set $S_y$ of at most $K(\log N)^{3/2}$ primes, using the same list for all its partners. For every fixed $\epsilon>0$, all but $o(N^2)$ of these pairs satisfy
-$$
+**An independent count on pairs.** A comparison in L-470 starts from the $2.856$ theorem and the extraction of a subtable $W$ of polynomial height after removing its gcd. In the whole-table case, for sufficiently small $`G_N`$ and sufficiently large $N$, the extraction and the theorem together give at least $`cN^2`$ ordered distinct pairs in $W$ with $`L(x,y)\lt N^{2.856}`$. Fix $`K\gt 0`$. For each anchor $y$ choose any set $`S_y`$ of at most $`K(\log N)^{3/2}`$ primes, using the same list for all its partners. For every fixed $`\epsilon\gt 0`$, all but $`o(N^2)`$ of these pairs satisfy
+```math
 \prod_{\substack{p\notin S_y\\\nu_p(x)-\nu_p(y)\in\{1,2\}}}p
 \ge N^{0.072-\epsilon}
-$$
-in both directions, using $S_x$ for the reverse direction.
+```
+in both directions, using $`S_x`$ for the reverse direction.
 
-Here is the count. Normalize $W$ by its gcd, so its largest entry is at most $N^C$ for fixed $C$. Put $u=x/\gcd(x,y)$ and
-$$
+Here is the count. Normalize $W$ by its gcd, so its largest entry is at most $`N^C`$ for fixed $C$. Put $`u=x/\gcd(x,y)`$ and
+```math
 M_y(u)=u^{1/3}\prod_{\substack{p\notin S_y\\p\mid u}} p^{\max(0,1-\nu_p(u)/3)}.
-$$
-For fixed $y,u$ there are at most $N^{o(1)}$ possible $x$ by the divisor bound on $y$. For fixed $0<z<2/3$, replacing $M_y(u)^{-1}$ by $N^{Cz}u^{-z}M_y(u)^{-1}$ in the sum over $u\le N^C$ gives an upper bound. Outside $S_y$ the resulting Euler factors are $1+O_z(p^{-1-z})$. On $S_y$ the log of their product is
-$$
+```
+For fixed $y,u$ there are at most $`N^{o(1)}`$ possible $x$ by the divisor bound on $y$. For fixed $`0\lt z\lt 2/3`$, replacing $`M_y(u)^{-1}`$ by $`N^{Cz}u^{-z}M_y(u)^{-1}`$ in the sum over $`u\le N^C`$ gives an upper bound. Outside $`S_y`$ the resulting Euler factors are $`1+O_z(p^{-1-z})`$. On $`S_y`$ the log of their product is
+```math
 O_z\left(\sum_{p\in S_y}p^{-1/3-z}\right)=O_{K,z}\bigl((\log N)^{1-3z/2}\bigr).
-$$
-Taking $z$ arbitrarily small after the large-$N$ limit bounds $\sum_{x\in W}M_y(u)^{-1}$ by $N^{o(1)}$ uniformly in $y$ and its prime list. For any fixed $\delta>0$, at most $N^{2-\delta+o(1)}$ pairs have $M_y(u)<N^{1-\delta}$. On the other low pairs $u<N^{2.856}$, so the product in $M_y$ is at least $N^{0.048-\delta}$. Each exponent in it is at most $2/3$, giving the asserted result by taking $\delta=2\epsilon/3$ and exchanging the anchors. This proof permits valuation difference two and is independent of the four-term lemma, abc and D1.
+```
+Taking $z$ arbitrarily small after the large-$`N`$ limit bounds $`\sum_{x\in W}M_y(u)^{-1}`$ by $`N^{o(1)}`$ uniformly in $y$ and its prime list. For any fixed $`\delta\gt 0`$, at most $`N^{2-\delta+o(1)}`$ pairs have $`M_y(u)\lt N^{1-\delta}`$. On the other low pairs $`u\lt N^{2.856}`$, so the product in $`M_y`$ is at least $`N^{0.048-\delta}`$. Each exponent in it is at most $2/3$, giving the asserted result by taking $`\delta=2\epsilon/3`$ and exchanging the anchors. This proof permits valuation difference two and is independent of the four-term lemma, abc and D1.
 
-**Cases where the arithmetic does help.** Two historical results concern $v_i=D q_i x_i^k$ with positive rational factors and a single integer $k$.
+**Cases where the arithmetic does help.** Two historical results concern $`v_i=D q_i x_i^k`$ with positive rational factors and a single integer $k$.
 
-* The item 35 version of L-339 assumes $N=n+1$, $n\ge2$, pairwise distinct $x_i$ and numerators and denominators of the $q_i$ bounded by $Q\ge1$. It obtains $G_N>1/80$ for all $k$ beyond an explicit Ackermann-scale threshold depending only on $Q$. The distinctness assumption belongs to this version.
-* The rational abc version of L-340 allows repeated bases, $n\le N$ and no height limit. Fix $k_0\ge6$ and $s,t,\alpha\ge0$. Suppose $k\ge k_0$, the reduced numerators and denominators of $q_i$ are at most $N^s,N^t$, and there are at most $N^\alpha$ different $q_i$. If $\alpha+(2+2s+t)/(k_0-3)<1$, the project obtains $G_N\ge c>0$ for all sufficiently large $N$. Taking $k_0=6$, $s=t=\beta$ and $\alpha=2\beta$ gives $\beta<1/9$.
+* The item 35 version of L-339 assumes $N=n+1$, $`n\ge2`$, pairwise distinct $`x_i`$ and numerators and denominators of the $`q_i`$ bounded by $`Q\ge1`$. It obtains $`G_N\gt 1/80`$ for all $k$ beyond an explicit Ackermann-scale threshold depending only on $Q$. The distinctness assumption belongs to this version.
+* The rational abc version of L-340 allows repeated bases, $`n\le N`$ and no height limit. Fix $`k_0\ge6`$ and $`s,t,\alpha\ge0`$. Suppose $`k\ge k_0`$, the reduced numerators and denominators of $`q_i`$ are at most $`N^s,N^t`$, and there are at most $`N^\alpha`$ different $`q_i`$. If $`\alpha+(2+2s+t)/(k_0-3)\lt 1`$, the project obtains $`G_N\ge c\gt 0`$ for all sufficiently large $N$. Taking $`k_0=6`$, $`s=t=\beta`$ and $`\alpha=2\beta`$ gives $`\beta\lt 1/9`$.
 
 ### Further tests of applicability
 
@@ -203,68 +203,68 @@ Taking $z$ arbitrarily small after the large-$N$ limit bounds $\sum_{x\in W}M_y(
 | [1, extended Riemann hypothesis](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/ExtendedRiemannHypothesis.lean#L8-L12) | The zeros concern the entire continuation of the regularized Dedekind zeta function. Forcing a prime that obeys prescribed residue conditions and leaves a common time would additionally require quantitative distribution and a count of permitted classes. |
 | [12, effective Ridout](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/EffectiveRidout.lean#L30-L36) | The real target must be a root of an irreducible polynomial of degree at least two. The rational center of a bad arc fails this hypothesis. |
 | [13, effective subspace theorem](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/EffectiveSubspace.lean#L33-L68) | At each place one selects independent forms from one list. A small normalized product and a point height large relative to the list, field and places are hypotheses. A varying collection of short relations supplies neither estimate automatically. |
-| [39, sum–product](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/ErdosSzemeredi.lean#L43-L61) | The alternative is between growth of sums and products of sets of bounded field degree. If $A\subset[1,N^C]$ has size comparable to $N$, any positive-density set of pairs already has $N^{2-o(1)}$ products by the divisor bound, since each product is at most $N^{2C}$. The product alternative alone gives no short reduced ratios or control of an exceptional graph of pairs. |
+| [39, sum–product](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/ErdosSzemeredi.lean#L43-L61) | The alternative is between growth of sums and products of sets of bounded field degree. If $`A\subset[1,N^C]`$ has size comparable to $N$, any positive-density set of pairs already has $`N^{2-o(1)}`$ products by the divisor bound, since each product is at most $`N^{2C}`$. The product alternative alone gives no short reduced ratios or control of an exceptional graph of pairs. |
 
-One can see the residual obstruction even with the extra prime-distribution input. In L-341 write $v=d_v x_v^2$ with $d_v$ positive squarefree. Fix $0<\delta\le1$ and let $I$ contain at least $\delta N$ speeds. Let $r$ be the dimension of the span of their square classes over $\mathbb F_2$, $H=\log\operatorname{rad}(\prod_{v\in I}d_v)$ and $H'$ the largest $\log d_v$ outside $I$, or zero if there are no other rows. Using item 1 with [Grenié–Molteni, Corollary 1.2, p. 3](https://arxiv.org/pdf/1709.07609v3#page=3), the project obtains the following alternative along sequences satisfying
-$$
+One can see the residual obstruction even with the extra prime-distribution input. In L-341 write $`v=d_v x_v^2`$ with $`d_v`$ positive squarefree. Fix $`0\lt \delta\le1`$ and let $I$ contain at least $`\delta N`$ speeds. Let $r$ be the dimension of the span of their square classes over $`\mathbb F_2`$, $`H=\log\mathrm{rad}(\prod_{v\in I}d_v)`$ and $H'$ the largest $`\log d_v`$ outside $I$, or zero if there are no other rows. Using item 1 with [Grenié–Molteni, Corollary 1.2, p. 3](https://arxiv.org/pdf/1709.07609v3#page=3), the project obtains the following alternative along sequences satisfying
+```math
 2^r(H+H'+\log N)\log N=o(\sqrt N).
-$$
-For large $N$ either a time $a/p$ gives strict avoidance with a prime $p\in((2-\delta)N,(2-\delta/2)N)$, or at least $\gg_\delta N/(2^r\log N)$ different primes of this interval split completely in $\mathbb Q(i,\sqrt{d_v}:v\in I)$ and divide some speed. A candidate prime dividing a speed blocks every numerator. A theorem counting splitting primes alone cannot remove this alternative.
+```
+For large $N$ either a time $a/p$ gives strict avoidance with a prime $`p\in((2-\delta)N,(2-\delta/2)N)`$, or at least $`\gg_\delta N/(2^r\log N)`$ different primes of this interval split completely in $`\mathbb Q(i,\sqrt{d_v}:v\in I)`$ and divide some speed. A candidate prime dividing a speed blocks every numerator. A theorem counting splitting primes alone cannot remove this alternative.
 
 ### Reading the remaining items
 
 The table in Appendix B gives the source for each number. Items 2–3 concern analytic continuation and Artin holomorphy. The prime count in L-341 requires the zero-location hypothesis in item 1. Items 7–11 address Szpiro-type bounds, heights, geometric inequalities and effective Roth approximation. Items 14–23 include curve heights, models, cosets and point counts. For example, item 22 (lines 62–63) assumes a smooth curve of genus at least two and allows its bound to depend on genus and field degree. To apply it uniformly one must first exhibit the relevant curves, bound those parameters and count how many different curves are needed.
 
-Items 25–30 concern exceptional sets and intersections in algebraic and Shimura varieties. A general principle that rational points are scarce off a closed set says nothing about the proportion of the speed table on that set. Items 31–34 concern canonical heights, torsion, Galois images and field counts. Items 36–38 concern polynomial values and pairing. For instance, item 36 (lines 11–17) asserts injectivity over rational pairs of $x^k+3y^k$ for odd $k$ beyond an explicit tower threshold. Neither the coefficients nor the exponent range are arbitrary. Finally, item 40 (lines 33–35) includes deciding whether an integer recurrence has a zero. The decision clauses of item 41 (lines 145–161) carry hypotheses about the recurrence classes. These results require an appropriate recurrence and control of the class in which it lies. We found no such encoding of the uniform near-cover question.
+Items 25–30 concern exceptional sets and intersections in algebraic and Shimura varieties. A general principle that rational points are scarce off a closed set says nothing about the proportion of the speed table on that set. Items 31–34 concern canonical heights, torsion, Galois images and field counts. Items 36–38 concern polynomial values and pairing. For instance, item 36 (lines 11–17) asserts injectivity over rational pairs of $`x^k+3y^k`$ for odd $k$ beyond an explicit tower threshold. Neither the coefficients nor the exponent range are arbitrary. Finally, item 40 (lines 33–35) includes deciding whether an integer recurrence has a zero. The decision clauses of item 41 (lines 145–161) carry hypotheses about the recurrence classes. These results require an appropriate recurrence and control of the class in which it lies. We found no such encoding of the uniform near-cover question.
 
 ## 3. Finite denominator graphs and Fourier certificates
 
 ### Family 022 and the actual difference of centers
 
-The [weak inhomogeneous Duffin–Schaeffer theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/build/sections/introduction.tex#L9-L27) (Theorem 1.1, [p. 3](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/paper.pdf#page=3)) gives infinitely many hits for almost every time under divergence of $\sum_q\varphi(q)\psi(q)/q$, with one fixed shift. Setting $\psi=1/N$ on a table and zero elsewhere contributes at most $n/N\le1$. The relevant question here asks how much time misses **all** its rows.
+The [weak inhomogeneous Duffin–Schaeffer theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/build/sections/introduction.tex#L9-L27) (Theorem 1.1, [p. 3](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/paper.pdf#page=3)) gives infinitely many hits for almost every time under divergence of $`\sum_q\varphi(q)\psi(q)/q`$, with one fixed shift. Setting $`\psi=1/N`$ on a table and zero elsewhere contributes at most $`n/N\le1`$. The relevant question here asks how much time misses **all** its rows.
 
-The useful comparison is [Proposition 6.3, p. 38](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/paper.pdf#page=38). Its [proof and attribution](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/build/sections/arithmetic.tex#L243-L398) trace the prime-by-prime argument to [Green and Walker, Proposition 1.2 and §3](https://arxiv.org/pdf/2012.02078v2#page=2), and to [Hauke-Treuer, Vazquez and Walker, Proposition 2.1](https://arxiv.org/pdf/2404.15123v2#page=7). The paper allows a multiplicative factor on edges, with bounded local factors tending to one and convergent moment products. For an lcm cutoff $Z'$ and total vertex weights $F,G$, the edge sum is $O((Z')^{2(1-u)}(FG)^u)$, $1/2<u<1$. The vertex weights must satisfy $f(v)\le\varphi(v)$ and $g(w)\le\varphi(w)$. Raw weight $v$ fails this test for every $v>1$.
+The useful comparison is [Proposition 6.3, p. 38](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/paper.pdf#page=38). Its [proof and attribution](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/build/sections/arithmetic.tex#L243-L398) trace the prime-by-prime argument to [Green and Walker, Proposition 1.2 and §3](https://arxiv.org/pdf/2012.02078v2#page=2), and to [Hauke-Treuer, Vazquez and Walker, Proposition 2.1](https://arxiv.org/pdf/2404.15123v2#page=7). The paper allows a multiplicative factor on edges, with bounded local factors tending to one and convergent moment products. For an lcm cutoff $Z'$ and total vertex weights $`F,G`$, the edge sum is $`O((Z')^{2(1-u)}(FG)^u)`$, $`1/2\lt u\lt 1`$. The vertex weights must satisfy $`f(v)\le\varphi(v)`$ and $`g(w)\le\varphi(w)`$. Raw weight $v$ fails this test for every $`v\gt 1`$.
 
-**The change in the project.** L-469 uses a separate proof on two dyadic intervals. For finite sets of distinct positive integers on each side, weights $0\le x_v,y_w\le1$, fixed $\lambda,r>0$, $1/2<u<1$ and $h(m)=\exp(\sum_{p\mid m}p^{-\lambda})$, its intermediate bound is
+**The change in the project.** L-469 uses a separate proof on two dyadic intervals. For finite sets of distinct positive integers on each side, weights $`0\le x_v,y_w\le1`$, fixed $`\lambda,r\gt 0`$, $`1/2\lt u\lt 1`$ and $`h(m)=\exp(\sum_{p\mid m}p^{-\lambda})`$, its intermediate bound is
 
-$$
+```math
 \sum_{L(v,w)\le Z} x_v y_w\, h\!\left(\frac{vw}{\gcd(v,w)^2}\right)^r
 \ll_{\lambda,r,u}
 Z^{2(1-u)}\left(\sum_v x_v\sum_w y_w\right)^u.
-$$
+```
 
-Here $L(v,w)=\operatorname{lcm}(v,w)/\min(v,w)$. On $v\in[R,2R)$, $w\in[S,2S)$ the lcm cutoff can be replaced by $2Z\min(R,S)$. The project proves the analogous weighted estimate there for $vx_v,wy_w$ using the interval constraints to sum the remaining divisors. After removing the factors $R,S$ the cost includes $(\min(R,S)/\max(R,S))^{1-u}$. For fixed dyadic offset the sum of the products of the two weight totals raised to $u$ is bounded by Cauchy–Schwarz since $2u>1$. The remaining geometric sum converges. This last step would be lost by summing over all pairs of scales without recording their ratio.
+Here $`L(v,w)=\mathrm{lcm}(v,w)/\min(v,w)`$. On $`v\in[R,2R)`$, $`w\in[S,2S)`$ the lcm cutoff can be replaced by $`2Z\min(R,S)`$. The project proves the analogous weighted estimate there for $`vx_v,wy_w`$ using the interval constraints to sum the remaining divisors. After removing the factors $`R,S`$ the cost includes $`(\min(R,S)/\max(R,S))^{1-u}`$. For fixed dyadic offset the sum of the products of the two weight totals raised to $u$ is bounded by Cauchy–Schwarz since $`2u\gt 1`$. The remaining geometric sum converges. This last step would be lost by summing over all pairs of scales without recording their ratio.
 
-To see why this matters, take $N\ge3$, and let $m_i$ be the nearest integer to $v_i t$ on a hit $\|v_it\|\le1/N$. For an unordered pair $e=\{i,j\}$ with $i<j$, set
-$$
+To see why this matters, take $`N\ge3`$, and let $`m_i`$ be the nearest integer to $`v_i t`$ on a hit $`\|v_it\|\le1/N`$. For an unordered pair $`e=\{i,j\}`$ with $`i\lt j`$, set
+```math
 g=\gcd(v_i,v_j),\qquad X_e=2L(v_i,v_j)/N,\qquad
 J_e=(v_i m_j-v_j m_i)/g.
-$$
-Call the pair active if both rows hit and $J_e\ne0$. Then $1\le |J_e|\le X_e$ by subtraction. Under the measure-preserving map $t\mapsto gt\bmod1$, the speeds become coprime. Solutions for either fixed sign of $J_e$ differ by integral multiples of the reduced speed vector and hence use a single arc on the circle. The faster row's arc has length $2/(NL)$, so for every positive integer $j$,
-$$
+```
+Call the pair active if both rows hit and $`J_e\ne0`$. Then $`1\le |J_e|\le X_e`$ by subtraction. Under the measure-preserving map $`t\mapsto gt\bmod1`$, the speeds become coprime. Solutions for either fixed sign of $`J_e`$ differ by integral multiples of the reduced speed vector and hence use a single arc on the circle. The faster row's arc has length $2/(NL)$, so for every positive integer $j$,
+```math
 \Pr(e\text{ active},\ |J_e|=j)\le \frac{8}{N^2 X_e}.
-$$
+```
 
 One consequence in L-469, with no additional primes excluded, is the moment estimate
-$$
+```math
 \mathbb E_t\sum_{e\ \mathrm{active}}
 \left(\frac{X_e}{P_e}\right)^{1/(4\log H_e)}\ll1,\qquad
 P_e=\prod_{\substack{p\mid J_e\\p\nmid v_i v_j/g^2}}p,\qquad
 H_e=\log(\exp(\mathrm e)+X_e).
-$$
-For example, for $z\ge1$ the expected number of active pairs with $P_e<X_e H_e^{-4z}$ is $O(e^{-z})$. This controls the radical of a **time-dependent integer difference** at the scale $L/N$. It does not bound the number of pairs with $L\le KN$. The stronger simultaneous statements also track prime exclusions, common factors and multiplicities.
+```
+For example, for $`z\ge1`$ the expected number of active pairs with $`P_e\lt X_e H_e^{-4z}`$ is $`O(e^{-z})`$. This controls the radical of a **time-dependent integer difference** at the scale $`L/N`$. It does not bound the number of pairs with $`L\le KN`$. The stronger simultaneous statements also track prime exclusions, common factors and multiplicities.
 
-The [small-scale extraction, Proposition 6.4, p. 40](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/paper.pdf#page=40) has an additional scale assumption. At the actual arc half-widths the [dimensionless parameter](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/build/sections/arithmetic.tex#L400-L449) is comparable to $L/N$ and must be small. The remaining dispersed case allows this parameter to tend to infinity arbitrarily slowly. Shrinking every arc by $D>1$ would give total covered measure at most $2/D$ and lose the near-cover premise for large $D$.
+The [small-scale extraction, Proposition 6.4, p. 40](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/paper.pdf#page=40) has an additional scale assumption. At the actual arc half-widths the [dimensionless parameter](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026/build/sections/arithmetic.tex#L400-L449) is comparable to $`L/N`$ and must be small. The remaining dispersed case allows this parameter to tend to infinity arbitrarily slowly. Shrinking every arc by $`D\gt 1`$ would give total covered measure at most $`2/D`$ and lose the near-cover premise for large $D$.
 
 ### Family 090 and the direction of a bound
 
-[Theorem 1.1, p. 3, on planar circle packing](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf#page=3) constructs a radial Fourier certificate. The [formal scope](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/090.md#L14) separates sharpness from uniqueness of periodic equality cases. There is a further distinction between required zeros and the full zero set. By [(2.4), p. 5](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf#page=5) and [(5.5), p. 23](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf#page=23), the squared radii of physical zeros at radius at least one are the positive integers congruent to $0,1,3,4,7,9$ modulo 12. This includes $15$, which is no triangular-lattice norm $j^2+jk+k^2$. Reducing $(2j+k)^2+3k^2=60$ modulo five forces $5\mid j,k$, an impossibility modulo 25.
+[Theorem 1.1, p. 3, on planar circle packing](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf#page=3) constructs a radial Fourier certificate. The [formal scope](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/090.md#L14) separates sharpness from uniqueness of periodic equality cases. There is a further distinction between required zeros and the full zero set. By [(2.4), p. 5](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf#page=5) and [(5.5), p. 23](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf#page=23), the squared radii of physical zeros at radius at least one are the positive integers congruent to $0,1,3,4,7,9$ modulo 12. This includes $15$, which is no triangular-lattice norm $`j^2+jk+k^2`$. Reducing $`(2j+k)^2+3k^2=60`$ modulo five forces $`5\mid j,k`$, an impossibility modulo 25.
 
-The relevant linear program for this project comes from [Gonçalves and Ramos, pp. 596–597, Theorems 1–2](https://link.springer.com/content/pdf/10.1007/s00574-021-00272-7.pdf#page=2). We read the coefficient condition at positive frequencies and extend it by evenness, as in their cosine examples. Write $M(V)=\max_t\min_{v\in V}\|vt\|$. The positive-frequency certificate gives an **upper** bound $M(V)\le\lambda_+(V)$. In L-326 take $C=\{0,1,5\}$, whose positive differences are $V=\{1,4,5\}$. At any $t$ two of the three points $ct$ are within $1/3$ on the circle. At $t=1/3$ they are equally spaced. With $e(t)=\exp(2\pi it)$ the polynomial
-$$
+The relevant linear program for this project comes from [Gonçalves and Ramos, pp. 596–597, Theorems 1–2](https://link.springer.com/content/pdf/10.1007/s00574-021-00272-7.pdf#page=2). We read the coefficient condition at positive frequencies and extend it by evenness, as in their cosine examples. Write $`M(V)=\max_t\min_{v\in V}\|vt\|`$. The positive-frequency certificate gives an **upper** bound $`M(V)\le\lambda_+(V)`$. In L-326 take $`C=\{0,1,5\}`$, whose positive differences are $`V=\{1,4,5\}`$. At any $t$ two of the three points $ct$ are within $1/3$ on the circle. At $t=1/3$ they are equally spaced. With $`e(t)=\exp(2\pi it)`$ the polynomial
+```math
 f(t)=|1+e(t)+e(5t)|^2
-$$
-has constant term three, value nine at zero and only allowable frequencies. Thus $1/3=M(V)\le\lambda_+(V)\le3/9$. The table has an even entry and gcd one. For the progression condition in Theorem 2 one would need $m=3$ since that condition gives $M=1/m$. No positive integer $a$ has both $a,2a\in V$. This refutes the proposed **necessity** following Theorem 2 under the stated reading of the program. Its sufficiency stands. The packing manuscript prompted the check of equality conditions. The three-point certificate is elementary, and here the lonely-runner threshold is only $1/4$.
+```
+has constant term three, value nine at zero and only allowable frequencies. Thus $`1/3=M(V)\le\lambda_+(V)\le3/9`$. The table has an even entry and gcd one. For the progression condition in Theorem 2 one would need $m=3$ since that condition gives $M=1/m$. No positive integer $a$ has both $`a,2a\in V`$. This refutes the proposed **necessity** following Theorem 2 under the stated reading of the program. Its sufficiency stands. The packing manuscript prompted the check of equality conditions. The three-point certificate is elementary, and here the lonely-runner threshold is only $1/4$.
 
 ### Other methods tested against the required hypotheses
 
@@ -273,39 +273,39 @@ The source links below refer to the same OpenAI revision. A limit on a transfer 
 | Family and location | Test on the integer problem |
 |---|---|
 | [011, weighted dilation graphs](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026/build/sections/02-transference.tex#L20-L195) | A marked step changes an integer by $kD$. An average over starting points and a norm hypothesis at every frequency enter the return estimate. There is no such hypothesis on the arbitrary graph of pairs with bounded reduced ratio. |
-| [021, Jacobsthal, Theorem 1.1, p. 2](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf#page=2) | The [formal target](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/JacobsthalImproved.lean#L9-L18) and [conclusion](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Jacobsthal/Conclusions/IteratedLogBound.lean#L56-L63) give an interval length $O(k^2/(\log\log(3k))^2)$ for avoiding divisibility by $k$ distinct primes. Translation by the Chinese remainder theorem handles one forbidden class per prime. Several different classes at the same prime cannot all be made zero by translation. |
+| [021, Jacobsthal, Theorem 1.1, p. 2](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf#page=2) | The [formal target](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/JacobsthalImproved.lean#L9-L18) and [conclusion](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Jacobsthal/Conclusions/IteratedLogBound.lean#L56-L63) give an interval length $`O(k^2/(\log\log(3k))^2)`$ for avoiding divisibility by $k$ distinct primes. Translation by the Chinese remainder theorem handles one forbidden class per prime. Several different classes at the same prime cannot all be made zero by translation. |
 | [079, local smoothing, main inequality](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/introduction.tex#L3-L21) | The Euclidean half-wave estimate averages over space and a time interval. A common initial position prescribes a spatial slice. Controlling a norm over space does not give the value on that slice without an additional estimate. |
 | [119, information contraction, Theorem 1.1](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Sharp-binary-information-contraction-on-the-discrete-cube-September-24-2026/main.pdf#page=1) and [238, Thorp shuffle, Theorem 1.1](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Optimal-order-mixing-of-the-Thorp-shuffle-September-26-2026/paper.pdf#page=1) | The binary noise or the pairwise coin flips are independent. In a speed table, a single random time determines all hits. Updating one residue can change several events. |
-| [145, multiple mixing](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/build/sections/01-introduction.tex#L4-L39) and [154, pointwise averages, Theorem 1.1](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Pointwise-Multiple-Ergodic-Averages-for-Mixing-Transformations-October-4-2026/multiple-ergodic-averages.pdf#page=1) | The statements use an invertible mixing map and fixed sets or functions. The runner shear $(t,x)\mapsto(t,x+t)$ preserves its first coordinate. Shrinking sets would still need a uniform estimate. |
+| [145, multiple mixing](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/build/sections/01-introduction.tex#L4-L39) and [154, pointwise averages, Theorem 1.1](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Pointwise-Multiple-Ergodic-Averages-for-Mixing-Transformations-October-4-2026/multiple-ergodic-averages.pdf#page=1) | The statements use an invertible mixing map and fixed sets or functions. The runner shear $`(t,x)\mapsto(t,x+t)`$ preserves its first coordinate. Shrinking sets would still need a uniform estimate. |
 | [155, tiling, Lemma 2.2, p. 4](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-translational-tile-with-no-fully-periodic-tiling-in-dimension-three-September-23-2026/paper.pdf#page=4) | The affine approximation requires a rule along finite-field lines. Overlapping integer windows suggested counting how often one exceptional speed spoils a test. That count uses divisibility, without the line rule. |
 | [158, coloring, Theorems 1.3–1.4, p. 2](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf#page=2) and [159, scalar sampling, Proposition H.1, p. 164](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/paper.pdf#page=164) | A finite contradiction must retain every constraint used to derive it. A conditional sample must retain its probability weight and count repeated preimages. Neither colorability transfer nor the progression theorem verifies the required integer constraints. |
-| [179, circulant Hadamard matrices, p. 3](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-circulant-Hadamard-conjecture-September-23-2026/paper.pdf#page=3) | The group-ring identity $hh^*=n$ forces equal character magnitudes. An inequality on binary window sums gives no such identity. |
-| [379, sunflowers, main theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/intro.tex#L16-L26) | Map $v$ to $\{(p,j):1\le j\le\nu_p(v)\}$. An $r$-sunflower gives a common pairwise gcd. The size of each set can be unbounded, and a single fixed $r$ supplies only a bounded number of pairs. |
+| [179, circulant Hadamard matrices, p. 3](https://raw.githubusercontent.com/openai/math/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-circulant-Hadamard-conjecture-September-23-2026/paper.pdf#page=3) | The group-ring identity $`hh^*=n`$ forces equal character magnitudes. An inequality on binary window sums gives no such identity. |
+| [379, sunflowers, main theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/An-exponential-bound-for-sunflowers-November-24-2026/build/intro.tex#L16-L26) | Map $v$ to $`\{(p,j):1\le j\le\nu_p(v)\}`$. An $`r`$-sunflower gives a common pairwise gcd. The size of each set can be unbounded, and a single fixed $r$ supplies only a bounded number of pairs. |
 
-To quantify the mixing issue, take $T(t)=2t\bmod1$ and $A_N=[-1/N,1/N]\bmod1$. For $1<q=2^j<N/2$ one has $\mu(A_N\cap T^{-j}A_N)=2/(qN)$. The ratio to $\mu(A_N)^2$ is $N/(2q)$, unbounded for $q$ of order $\sqrt N$. Doubling is noninvertible, but the same calculation holds in the invertible two-sided binary shift by projection to the future digits. Even with mixing, absolute convergence for fixed sets says too little about a relative error for these targets.
+To quantify the mixing issue, take $`T(t)=2t\bmod1`$ and $`A_N=[-1/N,1/N]\bmod1`$. For $`1\lt q=2^j\lt N/2`$ one has $`\mu(A_N\cap T^{-j}A_N)=2/(qN)`$. The ratio to $`\mu(A_N)^2`$ is $N/(2q)$, unbounded for $q$ of order $`\sqrt N`$. Doubling is noninvertible, but the same calculation holds in the invertible two-sided binary shift by projection to the future digits. Even with mixing, absolute convergence for fixed sets says too little about a relative error for these targets.
 
 ## 4. Anthropic projects and classical transference
 
 The [Anthropic repository](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/README.md#L5-L14) lists six projects at revision `6bb031d7`. It has a different scope from Sutherland's edition of the 41 announcements. Three releases involving Levent Alpöge are especially easy to conflate.
 
 * In August, [Alpöge and Ralph Furman, v2](https://arxiv.org/abs/2608.13637v2) reported a lower bound above two thirds for the proportion of zeta zeros that are simple and on the critical line. [Anthropic's account](https://www.anthropic.com/research/riemann-zeta) describes Claude's role and the mathematicians' review. This is the subject of `zeta23`.
-* The [20 November announcement](https://alpo.ge/remark.pdf) has its own [Sutherland report](https://math.mit.edu/~drew/grh/) on zeros of Dirichlet $L$-functions.
+* The [20 November announcement](https://alpo.ge/remark.pdf) has its own [Sutherland report](https://math.mit.edu/~drew/grh/) on zeros of Dirichlet $`L`$-functions.
 * The 7 December archive includes the Dedekind zeta statement in item 1. The appendix identifies the corresponding proof in project 14 of the separate readable edition.
 
 ### Which lattice is quantified over?
 
-[OpenAI Family 092, the single-lattice theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-single-lattice-covering-bound-of-order-n-log-n-September-23-2026/build/overview.tex#L3-L25) gives, for each convex body in dimension $d\ge2$, a choice of lattice that covers with density at most $Cd\log d$. For the square $[-1/2,1/2]^2$, the lattices $\operatorname{diag}(R,R^{-1})\mathbb Z^2$ all have determinant one. At $R>1$ the square needs dilation by at least $R$ to cover with that particular lattice. This elementary example shows why an existence result over lattices cannot be substituted for a bound on a given lattice.
+[OpenAI Family 092, the single-lattice theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-single-lattice-covering-bound-of-order-n-log-n-September-23-2026/build/overview.tex#L3-L25) gives, for each convex body in dimension $`d\ge2`$, a choice of lattice that covers with density at most $`Cd\log d`$. For the square $`[-1/2,1/2]^2`$, the lattices $`\mathrm{diag}(R,R^{-1})\mathbb Z^2`$ all have determinant one. At $`R\gt 1`$ the square needs dilation by at least $R$ to cover with that particular lattice. This elementary example shows why an existence result over lattices cannot be substituted for a bound on a given lattice.
 
-For a speed vector $v\in\mathbb Z^n$ let $P$ project orthogonally onto $v^\perp$, and take $\Lambda=P\mathbb Z^n$. Scaling $v$ to its primitive representative leaves $P$ unchanged. The projection matrix is rational, so $\Lambda$ is discrete and spans the $(n-1)$-dimensional space. Its dual there consists exactly of the integer relations $h\cdot v=0$, since $\langle h,Pz\rangle=\langle h,z\rangle$ for $h\in v^\perp$. The [Anthropic covering module](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/Algo/Lattice/Rat/Covering.lean#L34-L36) states the Euclidean transference inequality, attributed there to [Banaszczyk, Theorem 2.2 (1993)](https://link.springer.com/article/10.1007/BF01445125),
-$$
-2\lambda_1(\Lambda^*)\operatorname{dist}(x,\Lambda)\le n-1.
-$$
-Here $\lambda_1$ denotes shortest nonzero Euclidean length. The argument below is a separate specialization of this classical theorem. The repository flags the lattice project for manual verification.
+For a speed vector $`v\in\mathbb Z^n`$ let $P$ project orthogonally onto $`v^\perp`$, and take $`\Lambda=P\mathbb Z^n`$. Scaling $v$ to its primitive representative leaves $P$ unchanged. The projection matrix is rational, so $`\Lambda`$ is discrete and spans the $`(n-1)`$-dimensional space. Its dual there consists exactly of the integer relations $`h\cdot v=0`$, since $`\langle h,Pz\rangle=\langle h,z\rangle`$ for $`h\in v^\perp`$. The [Anthropic covering module](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/lattices/proof/QL/Algo/Lattice/Rat/Covering.lean#L34-L36) states the Euclidean transference inequality, attributed there to [Banaszczyk, Theorem 2.2 (1993)](https://link.springer.com/article/10.1007/BF01445125),
+```math
+2\lambda_1(\Lambda^*)\mathrm{dist}(x,\Lambda)\le n-1.
+```
+Here $`\lambda_1`$ denotes shortest nonzero Euclidean length. The argument below is a separate specialization of this classical theorem. The repository flags the lattice project for manual verification.
 
-If $n\ge2$ and $M(V)\le1/(n+1)$, put $x=P(\mathbf1/2)$. Its distance to $\Lambda$ is at least $1/2-1/(n+1)$. Indeed a smaller distance gives an integer vector $z$ for which the residual of $\mathbf1/2-z$ perpendicular to $v$ has every coordinate smaller in absolute value than that threshold. Removing the residual leaves a scalar multiple $tv$ with all $\|tv_i\|>1/(n+1)$, a contradiction. Consequently
-$$
+If $`n\ge2`$ and $`M(V)\le1/(n+1)`$, put $`x=P(\mathbf1/2)`$. Its distance to $`\Lambda`$ is at least $1/2-1/(n+1)$. Indeed a smaller distance gives an integer vector $z$ for which the residual of $`\mathbf1/2-z`$ perpendicular to $v$ has every coordinate smaller in absolute value than that threshold. Removing the residual leaves a scalar multiple $tv$ with all $`\|tv_i\|\gt 1/(n+1)`$, a contradiction. Consequently
+```math
 \lambda_1(\Lambda^*)\le\frac{n-1}{1-2/(n+1)}=n+1.
-$$
+```
 This gives **one** short relation. It gives no lower bound on the number of independent relations or on the number supported on two coordinates.
 
 ### Counting an encoding and proving coverage
@@ -318,37 +318,37 @@ This gives **one** short relation. It gives no lower bound on the number of inde
 
 The [general declaration](https://github.com/google-deepmind/formal-conjectures/blob/6537f5643b8b94e62f8688947a98c5509bf5a458/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean#L49-L57) in Google DeepMind's Formal Conjectures library uses the **total** runner count and an injective real speed map. Its category is open and its body is a placeholder. The [finite variant](https://github.com/google-deepmind/formal-conjectures/blob/6537f5643b8b94e62f8688947a98c5509bf5a458/FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean#L108-L123) uses the number of nonzero speeds, points to external work and also ends in a placeholder. The entry records a formulation and bibliography. It cannot serve as a verification report for the integer problem.
 
-[Xiyu Hu, v2, 21 August, Lemma 6.1 and (6.3), p. 16](https://arxiv.org/pdf/2608.18818v2#page=16) treats runners over function fields. The [DeepMind formalization](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2608.18818/README.md#L3-L33) explicitly identifies **v2** as its source. The [module list](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2608.18818/README.md#L47-L52) describes a certified variational lower bound $\widetilde c_2>0.5278$ with $\liminf_{q\to\infty}(C_2(q)-q^2)/q\ge\widetilde c_2$, where $C_2$ counts a finite-field cover. The [v2 abstract](https://arxiv.org/pdf/2608.18818v2#page=1) quotes a numerical value near $0.583$. The formal lower bound alone does not certify that evaluation. Neither quantity has the units of a radius $c/n$ on the real circle.
+[Xiyu Hu, v2, 21 August, Lemma 6.1 and (6.3), p. 16](https://arxiv.org/pdf/2608.18818v2#page=16) treats runners over function fields. The [DeepMind formalization](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2608.18818/README.md#L3-L33) explicitly identifies **v2** as its source. The [module list](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2608.18818/README.md#L47-L52) describes a certified variational lower bound $`\widetilde c_2\gt 0.5278`$ with $`\liminf_{q\to\infty}(C_2(q)-q^2)/q\ge\widetilde c_2`$, where $`C_2`$ counts a finite-field cover. The [v2 abstract](https://arxiv.org/pdf/2608.18818v2#page=1) quotes a numerical value near $0.583$. The formal lower bound alone does not certify that evaluation. Neither quantity has the units of a radius $c/n$ on the real circle.
 
-**The transferable part.** The [integer inequality in the Lean source](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2608.18818/Papers/arxiv_2608_18818/Variational.lean#L613-L641) gives, for integers $z\ge0$ and $h\ge1$,
-$$
-\frac{2z}{h+1}-\frac{z(z-1)}{h(h+1)}\le\mathbf1_{\{z>0\}}.
-$$
-At zero both sides vanish. At positive $z$ the difference is $(z-h)(z-h-1)/(h(h+1))\ge0$. Thus for a random number $Z$ of distinct surviving centers and any background event $B$ on the **same** probability space,
-$$
-\Pr(B\cap\{Z>0\})\ge
+**The transferable part.** The [integer inequality in the Lean source](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2608.18818/Papers/arxiv_2608_18818/Variational.lean#L613-L641) gives, for integers $`z\ge0`$ and $`h\ge1`$,
+```math
+\frac{2z}{h+1}-\frac{z(z-1)}{h(h+1)}\le\mathbf1_{\{z\gt 0\}}.
+```
+At zero both sides vanish. At positive $z$ the difference is $`(z-h)(z-h-1)/(h(h+1))\ge0`$. Thus for a random number $Z$ of distinct surviving centers and any background event $B$ on the **same** probability space,
+```math
+\Pr(B\cap\{Z\gt 0\})\ge
 \frac{2}{h+1}\mathbb E[\mathbf1_B Z]
 -\frac{1}{h(h+1)}\mathbb E[\mathbf1_B Z(Z-1)].
-$$
+```
 This direction bounds the union **from below**. Optimizing in $h$ gives the classical Dawson–Sankoff bound applied to the events intersected with $B$ (see [Yang, Alajaji and Takahara, p. 7, (20) and Lemma 2.2](https://arxiv.org/pdf/1710.07576#page=7)). The project's test retained one background event through several arc sizes. The common-center correction and the mixed moments require independent estimates. The inequality does not authorize factoring the expectation as if the background were independent. We do not use the numerical threshold proposed in that exploratory calculation.
 
-**What changed in v3.** Hu's [rewritten version, 9 December, §8.1, p. 29](https://arxiv.org/pdf/2608.18818v3#page=29) explains why a natural transfer in the other direction loses its advantage. Take monic polynomial speeds $f,g$ of equal degree $d$ over $\mathbb F_q$ and reduced height $d-\deg\gcd(f,g)\ge k$. Map depth $d+k$ cells to equal intervals on the circle after a uniform automorphism of the rooted $q$-ary tree. Dilate about their midpoints by $1\le s\le2$. The expected sum of pairwise overlaps of the two families, with multiplicity, is
-$$
+**What changed in v3.** Hu's [rewritten version, 9 December, §8.1, p. 29](https://arxiv.org/pdf/2608.18818v3#page=29) explains why a natural transfer in the other direction loses its advantage. Take monic polynomial speeds $f,g$ of equal degree $d$ over $`\mathbb F_q`$ and reduced height $`d-\deg\gcd(f,g)\ge k`$. Map depth $d+k$ cells to equal intervals on the circle after a uniform automorphism of the rooted $`q`$-ary tree. Dilate about their midpoints by $`1\le s\le2`$. The expected sum of pairwise overlaps of the two families, with multiplicity, is
+```math
 q^{-2k}\bigl(s^2+(s-1)(2-s)\bigr).
-$$
+```
 The multiplicity of all dilated cells at a random point has mean $s$ and takes the adjacent integer values surrounding it. The extra term is its variance. This term cancels the desired margin in that dilation comparison. The calculation tests this specific realization. It leaves open other ways to relate the two settings.
 
 ### What independent sampling can demonstrate
 
 [Feng et al., v3, §5.1, p. 29](https://arxiv.org/pdf/2601.22401v3#page=29) explain that Erdős problem 333 follows from an earlier theorem of [Erdős and Newman](https://www.sciencedirect.com/science/article/pii/0022314X77900038). The [Aletheia derivation](https://github.com/google-deepmind/superhuman/blob/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/aletheia/Erdos/Erdos.tex#L204-L269) uses a finite random sample to rule out many candidate additive bases simultaneously. The project borrowed that order of choice in a construction of integer speeds. The underlying candidate sets and probability estimates had to be derived afresh.
 
-In the initial construction a single designated triple has a set $E$ of simultaneous hits with three different rational centers, of measure comparable to $N^{-3}$. A list of $O(N^{0.85})$ preselected fourth rows covers $E$, yet every list of length $o(N^{0.85})$ captures only $o(1)$ of its relative measure. These are actual integer tables with $n=N-1$ and $G_N\ge1/10$. A further construction in L-467 makes the required length linear and has $G_N\to e^{-2}$. These examples rule out a local compression argument for a single triple of very small measure. Neither supplies a near cover or a family of triples carrying positive total weight.
+In the initial construction a single designated triple has a set $E$ of simultaneous hits with three different rational centers, of measure comparable to $`N^{-3}`$. A list of $`O(N^{0.85})`$ preselected fourth rows covers $E$, yet every list of length $`o(N^{0.85})`$ captures only $o(1)$ of its relative measure. These are actual integer tables with $n=N-1$ and $`G_N\ge1/10`$. A further construction in L-467 makes the required length linear and has $`G_N\to e^{-2}`$. These examples rule out a local compression argument for a single triple of very small measure. Neither supplies a near cover or a family of triples carrying positive total weight.
 
-[Georgiev, Gómez-Serrano, Tao and Wagner, v3, problem 6.30, p. 41](https://arxiv.org/pdf/2511.02864v3#page=41) compare the Shannon entropies of projections of a common finite distribution. For control slopes $0,1,2,\infty$ and target slope $-1$ they report a **lower** bound $1.668$ for the best comparison constant. The [companion notebook](https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/experiments/arithmetic_kakeya_conjecture/arithmetic_kakeya_conjecture.ipynb) gives the four-slope result. The final example in the [other AlphaEvolve notebook](https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/experiments/arithmetic_kakeya/arithmetic_kakeya.ipynb) uses only control slopes $0,1,2$. We read both notebooks without running them. A finite score cannot bound all distributions from above. The quantity needed for the list question would instead be an upper bound on the entropy of the fourth row **conditional on the chosen triple**, with a distribution derived from actual times.
+[Georgiev, Gómez-Serrano, Tao and Wagner, v3, problem 6.30, p. 41](https://arxiv.org/pdf/2511.02864v3#page=41) compare the Shannon entropies of projections of a common finite distribution. For control slopes $`0,1,2,\infty`$ and target slope $-1$ they report a **lower** bound $1.668$ for the best comparison constant. The [companion notebook](https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/experiments/arithmetic_kakeya_conjecture/arithmetic_kakeya_conjecture.ipynb) gives the four-slope result. The final example in the [other AlphaEvolve notebook](https://github.com/google-deepmind/alphaevolve_repository_of_problems/blob/8f447457957deac61e28bf1676746f0753b3b2f8/experiments/arithmetic_kakeya/arithmetic_kakeya.ipynb) uses only control slopes $0,1,2$. We read both notebooks without running them. A finite score cannot bound all distributions from above. The quantity needed for the list question would instead be an upper bound on the entropy of the fourth row **conditional on the chosen triple**, with a distribution derived from actual times.
 
-To quantify the distinction, normalize the total witness weight to one, let $T$ denote the triple and $Z$ its selected fourth row. If $\mathsf H(Z\mid T)\le\gamma\log N$, then for every $\beta>\gamma$ one can preselect at most $N^\beta$ rows per triple capturing at least $1-\gamma/\beta$ of the total weight. Retain the rows with conditional probability at least $N^{-\beta}$ and apply Markov's inequality to $-\log p_T(Z)$, where $p_t(z)=\Pr(Z=z\mid T=t)$. Precisely this conditional entropy estimate is missing in the proposed application.
+To quantify the distinction, normalize the total witness weight to one, let $T$ denote the triple and $Z$ its selected fourth row. If $`\mathsf H(Z\mid T)\le\gamma\log N`$, then for every $`\beta\gt \gamma`$ one can preselect at most $`N^\beta`$ rows per triple capturing at least $`1-\gamma/\beta`$ of the total weight. Retain the rows with conditional probability at least $`N^{-\beta}`$ and apply Markov's inequality to $`-\log p_T(Z)`$, where $`p_t(z)=\Pr(Z=z\mid T=t)`$. Precisely this conditional entropy estimate is missing in the proposed application.
 
-Finally, [AlphaProof Nexus, Green 57](https://github.com/google-deepmind/alphaproof-nexus-results/blob/0647711a71183c1ea492ad60860776617ce1ea88/APNOutputs/AICollaborator/AdditiveCombinatorics/57.lean#L1071-L1128) gives a related warning about compression. For complex-valued kernels on $\mathbb Z/3\mathbb Z$ it separates the attainable functions when one two-variable kernel must depend only on the sum of its inputs. This is a counterexample to that proposed simplification of kernels. It gives no counterexample to the Lonely Runner conjecture.
+Finally, [AlphaProof Nexus, Green 57](https://github.com/google-deepmind/alphaproof-nexus-results/blob/0647711a71183c1ea492ad60860776617ce1ea88/APNOutputs/AICollaborator/AdditiveCombinatorics/57.lean#L1071-L1128) gives a related warning about compression. For complex-valued kernels on $`\mathbb Z/3\mathbb Z`$ it separates the attainable functions when one two-variable kernel must depend only on the sum of its inputs. This is a counterexample to that proposed simplification of kernels. It gives no counterexample to the Lonely Runner conjecture.
 
 ## Appendix A. Scope of the wider OpenAI reading
 
