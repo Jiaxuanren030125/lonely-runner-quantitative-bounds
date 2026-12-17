@@ -34,7 +34,7 @@ The last command runs a standalone program without checking the manifest. The [r
 Three short checks illustrate how to interpret the evidence.
 
 * [Historical scalar certificate](upstream/historical_scalar.py) verifies a complete dyadic partition and 9,288 rational Bernstein coefficients. The resulting inequality holds throughout the stated cells. Its application to actual speeds has separate hypotheses.
-* The [four-row comparison](historical/capacities.py) at 2.856 for widths $(1000,1000,600,600)$ is negative at the origin. At $\lambda=.003$ it becomes positive. The [five-row check](historical/slices.py) enumerates all 210,681 exponent tuples for widths $(16,16,8,8,8)$ and recovers $(R,T,B)=(9753,172620,62874)$ at degree 28.
+* The [four-row comparison](historical/capacities.py) at 2.856 for widths $(1000,1000,600,600)$ is negative at the origin. At $`\lambda=.003`$ it becomes positive. The [five-row check](historical/slices.py) enumerates all 210,681 exponent tuples for widths $(16,16,8,8,8)$ and recovers $(R,T,B)=(9753,172620,62874)$ at degree 28.
 * [Signed sampling](sampling/sparse.py) reproduces the reversal from a positive full value $1/732875$ to a negative mean $-5249/117260000$ under independent inclusion with probability $1/10$. The four speeds have a common qualifying time. The example concerns preservation of sign.
 
 ## Reproducibility and limits
@@ -43,4 +43,4 @@ The [manifest](manifest.json) records the expected SHA-256 digests of every sele
 
 All mathematical comparisons use integers or exact fractions except a supplementary sine comparison in [endpoints.py](sampling/endpoints.py). It first compares signed multiplicities at rational phases exactly. Seeded samples have a fixed population and a documented seed. Finite examples include cases where stronger claims fail.
 
-For $n$ distinct positive integer speeds starting together, $N$ denotes the threshold denominator. A hit is closed at distance $1/N$, and strict avoidance requires every distance to exceed $1/N$. In the original conjecture $N=n+1$ and equality qualifies. Some programs test local identities outside the hypotheses of the asymptotic results. The scripts do not establish the extraction of speed tables, uniform error estimates, the pair-height theorem, a power saving for sparse sampling or the general Lonely Runner Conjecture.
+For $n$ distinct positive integer speeds starting together, $N$ denotes the threshold denominator. A hit is closed at distance $`1/N`$, and strict avoidance requires every distance to exceed $`1/N`$. In the original conjecture $N=n+1$ and equality qualifies. Some programs test local identities outside the hypotheses of the asymptotic results. The scripts do not establish the extraction of speed tables, uniform error estimates, the pair-height theorem, a power saving for sparse sampling or the general Lonely Runner Conjecture.
