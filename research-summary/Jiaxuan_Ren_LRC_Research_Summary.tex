@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\input{../typesetting/lrc-style.tex}
+\renewcommand{\ShortTitle}{Arithmetic structure in the Lonely Runner Conjecture}
+\hypersetup{pdftitle={Arithmetic Structure in the Lonely Runner Conjecture},pdfsubject={Research summary on reduced pair heights, actual rational roots and residual discrepancy},pdfauthor={Jiaxuan Ren}}
+\newcommand{\BriefPDF}[2]{\href{https://raw.githubusercontent.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/main/#1}{#2}}
+\newcommand{\BriefHead}[2]{%
+ \noindent{\sffamily\footnotesize\bfseries\color{Lagoon}#1}\par\vspace{5pt}%
+ {\raggedright\LARGE\bfseries\color{Night}#2\par}\vspace{9pt}}
+\newcommand{\BriefSub}[1]{\par\vspace{8pt}\noindent{\sffamily\bfseries\color{Night}#1}\par\nobreak\vspace{2pt}}
+\newcommand{\BriefStrip}[1]{\par\vspace{4pt}\noindent\begingroup
+ \setlength{\fboxsep}{9pt}\colorbox{Mist}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\endgroup\par\vspace{4pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\footnotesize\color{Lagoon}\bfseries RESEARCH SUMMARY\hfill NUMBER THEORY}\par
+\vspace{2pt}{\color{Lagoon}\rule{\linewidth}{1.1pt}}\par
+\vspace{4pt}
+{\raggedright\fontsize{25}{28.5}\selectfont\bfseries\color{Night}
+ Arithmetic Structure in the\\Lonely Runner Conjecture\par}
+\vspace{4pt}
+{\large\bfseries Jiaxuan Ren}\quad{\small University of California, Santa Barbara}\par
+{\small\sffamily\color{Slate}Independent research \enspace\textperiodcentered\enspace December 2026}\par
+\vspace{4pt}
+On a unit circle, all runners start together. Fix one of them and take
+\(n\) distinct positive integer relative speeds \(V\).
+Writing \(\|x\|\) for distance to the nearest integer, the conjecture
+asks for one time \(t\) with \(\|vt\|\ge1/(n+1)\) for every \(v\in V\).
+\textbf{The general conjecture remains open in this project.}
+
+\BriefSub{What must a near cover look like?}
+Allow \(n\le N\) and let \(t\) be uniform on \([0,1)\). Define
+\[
+ G_N(V)=\Pr_t\{\|vt\|>1/N\ \text{for all }v\in V\},\qquad
+ L(u,v)=\frac{\max(u,v)}{\gcd(u,v)} .
+\]
+Here \(L\) is the larger term of a reduced ratio. A row means one speed.
+A near cover is a sequence with \(N\to\infty\) and \(G_N(V)\to0\).
+\BriefStrip{\textbf{\color{Lagoon}Main theorem \enspace\textperiodcentered\enspace
+\BriefPDF{papers/main-paper.pdf}{Theorem 1.2}}\quad
+There are absolute constants \(c>0\) and \(N_0\) such that for every
+integer \(N\ge N_0\) and every set \(V\) of at most \(N\) distinct
+positive integers, \(G_N(V)<c\) implies
+\[
+ \#\{(u,v)\in V^2:u\ne v,\ L(u,v)<N^{2.856}\}\ \ge cN^2 .
+\]
+Pairs are ordered. No cap on the original speeds or gcd condition is needed.}
+
+\BriefSub{Selected thresholds for the same whole-table conclusion}
+{\small\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Exponent} & \textbf{Step in the argument}\\
+\midrule
+\(2.93832\) & Count projected curves by weighted coefficient size.\\
+\(2.90718\) & Use two common points in the resultant estimate.\\
+\(2.85894542\) & Allow different degree bounds for two pairs of rows.\\
+\(2.856\) & Restrict the coefficients, then choose five rows afresh.\\
+\bottomrule
+\end{tabularx}}\par\smallskip
+The last threshold is smaller than the first by a factor \(N^{0.08232}\).
+This is a structural gain. It gives no direct improvement to a
+universal lower bound for the lonely distance.
+
+\vfill
+{\footnotesize\color{Slate}The written proofs and arithmetic checks have undergone internal,
+AI-assisted review. There has been no external peer review or formal
+verification of the project. Neither UCSB nor OpenAI is represented
+as endorsing these results.\par}
+\newpage
+
+\BriefHead{02 \quad MATHEMATICAL METHOD}{Why keep the rational root?}
+OpenAI's \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676}{Family 385 manuscripts}
+on arithmetic tensor geometry suggested a question. When an equation causes a loss of rank, what
+first-order arithmetic information survives? Here it can be read
+directly at a rational point coming from the speeds.
+
+\par\smallskip\noindent\makebox[\linewidth]{\input{../figures/arithmetic-method-transfer/route.tex}}\par
+\BriefSub{A concrete step}
+Selected triples satisfy \(h\cdot v=h\cdot m=0\), where \(v\) lists
+speeds and \(m\) the nearest integers at a time common to that triple.
+They yield rational columns sharing projective residues modulo \(q\).
+An equation through the columns, specialized in all but one coordinate,
+gives an integral binary form \(P\) with a root \(A/B\) in lowest terms.
+\[
+ P(X,Y)=(BX-AY)K(X,Y),\qquad
+ \frac{\partial_XP(A,B)}{B}=K(A,B)\in\Z .
+\]
+At a simple root this integer is nonzero. Its size limits the
+combined divisibility at primes of \(q\). A congruence alone does not
+justify division by this linear factor.
+
+\BriefSub{Why the fifth row matters}
+Four rows force \(\lambda<.003\) in the surviving class with
+\(\|h\|_\infty=N^{1-\lambda+o(1)}\). A new five-row choice forces
+the excess of local content over coefficient height, in exponents
+per unit of separate degree, to satisfy
+\((J_F-\gamma)/\sum_i\deg_i F\ge614632/510000\).
+The derivative bounds it by \(6/5\).
+The incompatible bounds exclude the putative class.
+\vfill
+{\footnotesize\color{Slate}
+The \BriefPDF{papers/arithmetic-methods.pdf}{technical report} separates inspiration from proof. No Family 385 theorem,
+ABC inequality or conjectural Vojta estimate enters the \(2.856\) result.\par}
+\newpage
+
+\BriefHead{03 \quad THE OPEN PROBLEM}{A bias at actual interval endpoints}
+\textbf{Half-table assertion H.}
+Are there absolute \(K,\rho,c_0>0\) such that for every large \(N\)
+and every \(V\) as on page 1 with \(G_N(V)<c_0\), each
+\(\lceil N/2\rceil\)-element subset contains at least \(\rho N^2\)
+ordered distinct pairs with \(L\le KN\)?
+Both the scale and the requirement on every half are stronger than
+the main theorem.
+
+\BriefSub{The necessary configuration}
+If H fails, one can extract a sequence of minimal near covers
+\(W=Z\sqcup W_f\), after common scaling. Removing any fixed positive
+fraction of \(N\) rows leaves positive avoidance bounded away from
+zero. At a speed scale \(T\), the slow rows \(Z\) have maximum
+\(o(T)\). The fast rows \(W_f\) concentrate within expanding constant
+multiples of \(T\). A residual set \(R\) has low additive energy
+\(\#\{a+b=c+d:a,b,c,d\in R\}=o(N^3)\). Both \(|R|/N\) and \(|W_f|/N\) have limits strictly greater than \(1/2\).
+
+Choose \(Y\subseteq R\cap W_f\) of size \(\lceil N/2\rceil-|Z|\)
+and put \(X=W_f\setminus Y\). Retain the prescribed fixed bands
+\(X',Y'\) around \(T\). For one such cut the minimum reduced height
+across the sides tends to infinity after omitting \(o(N)\) probes.
+See the \BriefPDF{open-problems/residual-discrepancy.pdf}{discrepancy paper, Theorem 1.3 and Proposition 8.1}.
+
+\BriefSub{A finite family of tests}
+At \(t_{xm}=(m+1/N)/x\), \(0\le m<x\), mark a genuine start of an
+open gap in the hit union of \(X'\), assigning ties to the least
+ending speed. A test \(D\) may also require avoidance by \(X'\) at
+finitely many prescribed rational multiples of \(1/(NT)\) from that
+same endpoint. Write \(\ell_{xm}\) for the resulting binary mark and
+\(\bar\ell_x\) for its mean over \emph{all} \(x\) labels. For a fixed
+bounded interval \(J\) define
+\[
+ S_D(Y)=
+ \sum_{(x,y)}\frac1x
+     \sum_{\substack{0\le m<x\\x\nmid my}}
+     (\ell_{xm}-\bar\ell_x)\,
+     \ind_{\{N\langle my/x\rangle\in J\}} .
+\]
+Here \(\langle u\rangle\in[-1/2,1/2)\) represents \(u\bmod1\).
+The pairs lie in the test's fixed subintervals of \(X'\times Y'\)
+in units of \(T\), with \(L(x,y)>D_NN\) for a sufficiently slow
+\(D_N\to\infty\). Every lift of a residue is counted.
+
+\BriefStrip{Failure of H forces, for some extracted sequence and some
+fixed finite list \(\mathcal L\),
+\[
+ \liminf_N\min_{Y\ \mathrm{permitted}}\max_{D\in\mathcal L}
+                 |S_D(Y)|/N>0 .
+\]
+It would suffice on each candidate sequence, along a subsequence, to
+find one permitted cut at each \(N\) making every required sum \(o(N)\).}
+
+The Fourier argument reaches multipliers \(dN\le k\le CN\).
+A frequency \(ky\) need not equal a small multiple of any actual
+complement speed. The linear bound for \(L(x,y)\) is still missing.
+\newpage
+
+\BriefHead{04 \quad FURTHER WORK}{What can a sparse sample reveal?}
+A separate result uses the full minimal near cover \(W\).
+Let \(r\to\infty\) with \(r=o(\log N)\) and choose a uniform sample
+\(E\) of \(\lfloor |W|/r\rfloor\) speeds without replacement.
+With probability tending to one there is a marked subset \(S\subseteq E\)
+of size between \(|W|/(40r)\) and \(|W|/(2r)\) which confines
+all but \(o(N)\) members of \(W\) to a list of at most \(N^{1+o(1)}\)
+candidates. The marking may use \(W\). The list is defined from the
+marked speeds and the numerical parameters alone. Its size gives
+no bound on how far apart the candidates can lie.
+
+\BriefSub{Can one sample bias almost every probe?}
+For a residual probe \(i\in R\), discard the nearby partners of \(i\)
+from the marked subset, setting \(S_i=\{v\in S:L(i,v)>D_NN\}\).
+Let \(B_i(t)=\ind_{\{\|it\|\le1/N\}}\).
+A second sampling theorem uses the sparsity
+\(\#\{(i,v)\in R\times W:L(i,v)\le D_NN\}=o(N^2)\).
+It implies that, with probability tending to one, one marking satisfies
+the following inequality for all but \(o(N)\) probes.
+\[
+ N\left|\int_0^1 (B_i(t)-2/N)
+                \left(\sum_{v\in S_i} B_v(t)-1\right)_+\,dt\right|
+                       \ge N^{-o(1)} .
+\]
+The positive part counts every hit beyond the first.
+The two sampling results may use different markings.
+
+\BriefStrip{\textbf{\color{Lagoon}Open question.}
+Fix \(r\sim\log N/(\log\log N)^2\). Along every candidate failure sequence, can one pass to a subsequence
+and find fixed \(\alpha,\delta>0\) so that, with probability bounded
+away from zero, \emph{every} admissible marking has at least
+\(\delta N\) probes for which the display's left side is at most
+\(N^{-\alpha}\)?}
+This would contradict the necessary bias. A bound for a marking
+chosen in advance leaves the adaptive choice uncontrolled. Related
+ideas for retaining cancellation across actual endpoint labels would
+also be welcome.
+
+\BriefSub{What would remain after H?}
+One would still need to control progression width and the proportion
+of the original table captured, to handle the other speeds at the
+same time, and to deal with equality and finite sizes.
+For example \(V=\{1,\ldots,N-1\}\) has \(G_N(V)=0\), yet
+\(t=1/N\) meets the conjectured distance.
+
+\vfill
+{\color{Lagoon}\rule{\linewidth}{.7pt}}\par
+{\small\sffamily\bfseries\color{Night}Papers, proof and reproducibility}\par
+{\small\sffamily\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+\BriefPDF{papers/main-paper.pdf}{Full paper with proof appendices}
+ &\RepoFile{PROOF_DEPENDENCIES.md}{Proof and dependency guide}\\
+\BriefPDF{papers/arithmetic-methods.pdf}{Arithmetic methodology}
+ &\BriefPDF{open-problems/residual-discrepancy.pdf}{Residual discrepancy problem}\\
+\BriefPDF{papers/sparse-sampling.pdf}{Sparse sampling paper}
+ &\RepoFile{REPRODUCIBILITY.md}{Computational verification}\\
+\BriefPDF{open-problems/current-bottlenecks.pdf}{Open questions and limits}
+ &\href{\RepoHome}{GitHub research repository}\\
+\end{tabularx}}
+\end{document}
