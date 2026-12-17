@@ -1,0 +1,129 @@
+\section{Excluding relations in four or fewer coordinates}\label{budget:sec}
+
+The same comparison will be used twice.  The first array has four
+rows.  The second has five rows, and the comparison applies to each
+of its four-row projections.  Projecting the second array leaves its
+original column labels unchanged, so it is the five-row count that
+must suffice in the second application.
+
+\begin{proposition}\label{budget:exclude}
+Let \(r=4\) or \(5\).  Use the array of Proposition~\ref{graph:grid},
+with the deletion of Proposition~\ref{quad:prune} made before the rows
+are chosen.  In the case \(r=5\) assume also \(\lambda\le 0.003\).
+Set \(m=rw-(r-1)\).  For every fixed degree bound there is no
+subsequence on which a nonzero homogeneous polynomial in at most
+four of the \(r\) coordinates vanishes on at least \(N^{m-o(1)}\)
+original column labels.  The polynomial may have complex coefficients
+and may vary with \(N\).
+\end{proposition}
+
+\begin{proof}
+We recall the limiting exponents used in the comparison.  Write
+\begin{equation}\label{budget:data}
+\begin{gathered}
+ \lambda,\ell,c,E\ge 0,\qquad 2\lambda+\ell+2c\le 0.144,\qquad
+ d=2-2\lambda-\ell-c,\qquad b\ge b_-:=1-\lambda-\ell-c,\\
+ Q_0=2.856-\ell,\qquad Q'=Q_0+E\le 3,\qquad
+ \beta=d-Q_0/2,\qquad \sigma=(0.57-\ell/5)/8.
+\end{gathered}
+\end{equation}
+By \eqref{graph:labels}, one fixed rational ratio has multiplicity at
+most \(N^{m_0+o(1)}\), where \(m_0=w-a\).  The required exponent after
+allowing for repeated ratios satisfies
+\[
+ m_*:=m-m_0\ge L_r:=1-r\lambda-(\ell+c)/2.
+\]
+Indeed \(w\ge 1-\lambda\) and \(a\ge d/2\).  In particular
+\[
+ L_r-\beta=0.428-(r-2)\lambda+c/2\ge 0.212.
+\]
+
+Suppose a relation exists and fix four positions containing its
+variables, passing to a subsequence.  The three-coordinate bound in
+\cref{projections:three} excludes a relation using fewer positions.
+By \cref{projections:proper} we may take a primitive absolutely
+irreducible integral form \(F\) involving all four coordinates and
+of polynomial coefficient height, still vanishing on at least
+\(N^{m-o(1)}\) labels.  Fix its total degree \(f\) and its degrees
+\(m_i\) in the separate variables along a further subsequence.  Put
+\(M=\sum_{i=1}^4 m_i\).
+
+For the exponent \(A_s\) of the surface estimate, the counting
+inequality \eqref{surface:comparison} gives
+\[
+ L_r\le m_*\le\max\{2A_s,\ A_s+\beta-\sigma,\ \beta\}.
+\]
+As \(L_r>\beta\), this forces
+\begin{equation}\label{budget:need}
+ A_s\ge\min\{D_{r,1},D_{r,2}\},\qquad
+ D_{r,1}=L_r/2,\qquad D_{r,2}=L_r-\beta+\sigma.
+\end{equation}
+For \(r=4\) these two quantities are
+\begin{align*}
+ D_{4,1}&=0.5-2\lambda-(\ell+c)/4,\\
+ D_{4,2}&=0.49925-2\lambda-\ell/40+c/2.
+\end{align*}
+Passing to \(r=5\) decreases the first by \(\lambda/2\) and the
+second by \(\lambda\).
+
+\medskip
+\noindent\textbf{The cases other than \(M=4,\ f=2\).}
+Set \(i=\min(M,6)\).  The estimates \eqref{surface:costs} give
+\(A_s\le (U_i)_+/\sqrt i\), with
+\begin{align*}
+ U_4&=3d-2Q_0
+       =0.288-6\lambda-\ell-3c,\\
+ U_5&=3d-\tfrac{17}{10}Q_0-\tfrac25 b_-
+       =0.7448-\tfrac{28}{5}\lambda-\tfrac9{10}\ell-\tfrac{13}{5}c,\\
+ U_6&=3d-\tfrac{13}{6}Q_0+\tfrac43
+       =\tfrac{859}{750}-6\lambda-\tfrac56\ell-3c.
+\end{align*}
+All three satisfy
+\begin{equation}\label{budget:uniform}
+ \frac{(U_i)_+}{\sqrt i}<H:=0.468-2\lambda-(\ell+c)/4 .
+\end{equation}
+In fact \(H\ge 0.324\) by \eqref{budget:data}.  At the origin,
+\(0.288/2\) and \(0.7448/\sqrt5\) are below \(0.468\), and
+\[
+ 6(0.468)^2-(859/750)^2=53/22500>0.
+\]
+The amounts subtracted in the three numerators per unit of
+\(\lambda,\ell,c\) are at least \(28/5,5/6,13/5\), respectively.
+Dividing by \(\sqrt i<5/2\) gives amounts greater than \(2,1/4,1/4\).
+This proves \eqref{budget:uniform} throughout the allowed region,
+including the case of a nonpositive numerator.  Yet
+\[
+ \min\{D_{r,1},D_{r,2}\}-H
+ \ \ge\ \tfrac1{32}-(r-4)\lambda>0.
+\]
+This contradicts \eqref{budget:need}.
+
+\medskip
+\noindent\textbf{The case \(M=4,\ f=2\).}
+Now each \(m_i=1\), so \(F\) is a quadratic form with zero diagonal.
+Use \(g_*,\gamma_F\) of Corollary~\ref{quad:exclude} for the limiting
+exponents of its gradient divisor and coefficient height.  Put
+\(j=g_*-\gamma_F\).  By \eqref{surface:quadratic} the exponent is
+\[
+ A_s=\bigl(3d/2-Q'+j/4\bigr)_+ .
+\]
+Both thresholds in \eqref{budget:need} are positive.  Consequently
+\[
+ j\ge 4E+\min_{h=1,2}\bigl\{4(D_{r,h}-3d/2+Q_0)\bigr\}.
+\]
+Substitution gives the following two alternatives inside the minimum.
+\begin{equation}\label{budget:quad}
+\begin{array}{c@{\qquad}ll}
+ \toprule
+ r& h=1 & h=2\\
+ \midrule
+ 4 & 1.424+4\lambda+\ell+5c & 1.421+4\lambda+1.9\ell+8c\\
+ 5 & 1.424+2\lambda+\ell+5c & 1.421+1.9\ell+8c\\
+ \bottomrule
+\end{array}
+\end{equation}
+Thus \(j\ge 1.421+4u_r+\ell+5c+4E\), where \(u_4=\lambda\)
+and \(u_5=0\).  This contradicts \eqref{quad:excludeineq} even at
+equality.  In the first application we have kept the full
+\(4\lambda\) term, without assuming a small value of \(\lambda\).
+\end{proof}

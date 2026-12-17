@@ -1,0 +1,1008 @@
+\section{Affine lattices at a common time}
+\label{homogeneous:section}
+
+We give a criterion for several boxes to yield independent Haar lattices
+even though they are observed at the same time.  The criterion compares
+the long directions in their own real scales.  The free shifts within a
+box share one lattice.  Their joint law and all the original integer
+coordinates modulo fixed integers will be needed below.
+
+\subsection{Boxes, frames and slices}
+
+In one box fix $s\geq 0$ and $d\geq 1$.  Write $m=d+1$, $r=s+m$ and
+\[
+ W=\binom{M}{D}\in\Z^{s+d},\qquad
+ L=\operatorname{diag}(L_1,\ldots,L_d),\qquad
+ J=\operatorname{diag}(I_s,L),\qquad
+ \Delta=\operatorname{diag}(J^{-1},N).
+\]
+The columns and positive real lengths may vary along a sequence with
+$\det L=N$ and $\min_j L_j\to\infty$.  All boxes have the same $N$.
+Throughout this section $|\cdot|_\infty$ on rows and matrices is the
+largest absolute entry.  We require
+\begin{equation}\label{homogeneous:short}
+ \mathcal H(W,J)=
+ \inf_{\substack{0\ne (u,a)\in\Z^{s+d}\\uM+aD=0}}
+       |(u,a)J^{-1}|_\infty\ \longrightarrow\ \infty ,
+\end{equation}
+with the empty infimum equal to infinity.  Thus every fixed dilation
+eventually excludes short relations.  There is no height or primitivity
+assumption on $W$.
+
+Consider a fixed finite family of such boxes, with indices $i$.  A bound
+$C$ permits an embedding from $j$ to $i$ if $d_i=d_j$ and some positive
+integer $b$ and integral square matrix $P$ satisfy
+\begin{equation}\label{homogeneous:embed}
+ bD_j=P D_i,\qquad b\leq C,\qquad
+ |L_j P L_i^{-1}|_\infty\leq C .
+\end{equation}
+The family is \emph{separated} if for every fixed $C$ and every pair of
+distinct indices with equal $d$, eventually there are no embeddings in
+both directions with this bound.  The integer matrices themselves can
+have unbounded entries.  For $d_i=d_j=1$ separation means that the
+larger of $|D_i|,|D_j|$ divided by their gcd tends to infinity.
+
+For a ring $K$ write
+\[
+ H_{s,d}(K)=
+ \left\{\begin{pmatrix}I_s&B\\0&g\end{pmatrix}:
+        g\in\operatorname{SL}_m(K),\
+        B\in\operatorname{Mat}_{s,m}(K)\right\},
+ \qquad
+ U_W(t)=\begin{pmatrix}I_{s+d}&tW\\0&1\end{pmatrix}.
+\]
+Locally abbreviate the group by $H$, put $\Gamma=H(\Z)$ and write
+$\Gamma(q)$ for the kernel of reduction modulo $q\geq1$.  In a real
+chart the observed matrix and its frame have the form
+\begin{equation}\label{homogeneous:frame}
+ G=\gamma U_W(t)\Delta,\qquad
+ \gamma=[\,E\mid A\mid\ell\,]\in\Gamma,\qquad
+ F=\gamma\ \text{in }H(\widehat{\Z}).
+\end{equation}
+Here $E$ consists of the first $s$ unit columns, $A$ consists of the
+next $d$ columns and $\ell$ is the last column.  The observation $X(t)$
+is the class of $(G,F)$ under simultaneous left multiplication by
+$\Gamma$.  We call it uncoloured because it carries no additional
+functions of the original row numbers.  Reduction of $F$ modulo $q$
+gives the observation at level $q$.  Dropping only its last column
+gives the \emph{reduced} observation.
+
+For a fixed $u\in\Z^s$, the slice at $u$ has one point for each
+$h\in\Z^m$ with $(u,h)\ne0$.  Its real and profinite coordinates are
+defined by
+\[
+ (u,h)G=(u,x,y),\qquad (u,h)F=(u,\alpha,\lambda).
+\]
+The last two entries on each side of this notation have dimensions
+$d$ and $1$.  In \eqref{homogeneous:frame}, writing
+$(u,h)\gamma=(u,a,l)$ gives exactly
+\begin{equation}\label{homogeneous:point}
+ (x,y,\alpha,\lambda)
+ =\big(aL^{-1},\,N(t(uM+aD)+l),\,\widehat a,\,\widehat l\big).
+\end{equation}
+Hats on integers denote their diagonal images in the profinite
+integers.  All nonzero lattice vectors occur in the slice $u=0$,
+including their multiples.
+
+\begin{theorem}[Joint uncoloured law]\label{homogeneous:haar}
+Under \eqref{homogeneous:short} and separation, the joint observation
+at one uniform time on $[0,q]$ converges at each fixed level $q$ to the
+product of Haar probabilities on the spaces
+$\Gamma_i(q)\backslash H_i(\R)$.  Any interval of length a positive
+integer multiple of $q$ works.  Taking lengths eventually divisible by
+every fixed $q$ gives the law with full frames.  For reduced observations
+one can use the circle of length one.
+
+For a single box one may also take two copies at $t$ and
+$t+\eta_N$, where $\eta_N$ is rational. In place of separation
+suppose that the order $a_N$ of $\eta_ND$ modulo $\Z^d$ tends to
+infinity and $\min_j L_j/a_N\to\infty$. The joint limit is again
+product Haar, with the same period conventions.
+
+On every fixed slice the counts in a fixed compact real set are
+uniformly integrable.  Under the limiting law the mean counting measure
+on that slice, including its labels, is
+\[
+                 dx\,dy\,d\alpha\,d\lambda
+\]
+with the last two measures Haar probabilities.  In particular the
+ordinary Haar lattice in every dimension $m\geq2$ has nonzero vector
+intensity one and primitive vector intensity $1/\zeta(m)$.
+\end{theorem}
+
+\begin{lemma}[Local coordinates]\label{homogeneous:charts}
+At level $q$ the pair description is equivalent to
+$\Gamma(q)\backslash H(\R)$.  In any local real basis chosen without
+using labels, the full frame is independent Haar in $H(\widehat{\Z})$.
+At level one the ordinary lattice has Haar law and, given an ordinary
+basis $g$, the rows of $B$ are independent uniform points of
+$\R^m/\Z^m g$.  At level $q$ one may instead fix a local ordinary
+representative with its frame $F_g\bmod q$ and set the upper right
+block of $F$ to zero modulo $q$.  In that convention the free rows are
+independent and uniform modulo $q\Z^m g$.
+\end{lemma}
+
+\begin{proof}
+Reduction from $\Gamma$ onto $H(\Z/q\Z)$ is surjective.  Over a prime
+power the first column of an invertible matrix has a unit entry.
+Elementary row operations place it first and clear the column.  Signed
+interchanges and the diagonal pairs $(a,a^{-1})$ for units $a$ are
+products of elementary operations, as seen by multiplying the three
+shears with successive entries $a,-a^{-1},a$ in the upper, lower and
+upper positions.  Elimination and the Chinese remainder theorem give
+surjectivity for the special linear block, and the other entries lift
+freely.  Thus we can set $F=I\bmod q$ with exactly $\Gamma(q)$ as the
+residual group.  The sheets over the real quotient are uniform by
+invariance under integral basis changes on this normal cover.  Taking
+inverse limits gives the assertion on frames.
+
+Here are details of finite volume and compactness used in this argument.
+For the ordinary group use row Gram--Schmidt coordinates $g=n a k$,
+where $n$ is lower unitriangular, $a=\operatorname{diag}(a_1,\ldots,a_m)$
+is positive with product one, and $k\in\operatorname{SO}(m)$.  One may
+take each successive projected basis vector shortest nonzero in the
+orthogonal projection of the lattice away from the previous vectors.
+Indeed a shortest vector is primitive, so it extends to a basis and the
+next projection is a lattice.  Successive subtraction of earlier rows,
+in reverse order, gives $|n_{ij}|\leq1/2$ for $i>j$.  We can fix the
+orientation by a sign.  Comparing with the next vector in the current
+projection gives $a_{i+1}^2+a_i^2/4\geq a_i^2$.
+In these coordinates Haar measure is, up to a constant,
+\[
+  dn\,dk\prod_{i=1}^{m-1} z_i^{\,i(m-i)}\,\frac{dz_i}{z_i},
+            \qquad z_i=a_i/a_{i+1}.
+\]
+Indeed right invariance under the compact factor and left invariance
+under the triangular group reduce the calculation to the inverse
+Jacobian of conjugating $n$ by $a$, namely $\prod_{j<i}a_j/a_i$.
+The logarithms of the $z_i$ are linear coordinates on the diagonal
+group.  Integration over $0<z_i\leq 2/\sqrt3$ and the bounded
+unitriangular region gives finite volume.  If the shortest length is
+bounded below, so is $a_1$, hence so are all $a_i$.  Their product
+bound then makes these representatives precompact.
+
+The real affine quotient adds the indicated tori by integral
+translations.  Right translation preserves their conditional Haar
+measures and the ordinary action transports them, giving invariant
+probability.  With $F_g$ fixed, integral translations set the upper
+frame block to zero modulo $q$ because $F_g$ is invertible there.
+The remaining translations are exactly the multiples of $q$, giving
+the asserted conditional law.  Compact sets of ordinary lattices have
+compact inverse images under these torus bundles and finite covers.
+\end{proof}
+
+\subsection{A periodic criterion and transvections}
+
+\begin{lemma}[Periodic criterion]\label{homogeneous:periods}
+Let $K$ be a connected real Lie group and $\Lambda$ a lattice.
+For each $j$ let $u_j(t)$ be an Ad-unipotent one-parameter subgroup,
+$u_j(q_j)\in\Lambda$ with $q_j>0$, and $a_j\in K$.  Suppose that for
+some $t_j\in\R$ and $\gamma_j\in\Lambda$ the representatives
+$h_j=\gamma_j u_j(t_j)a_j$ stay in a compact set.  If on every infinite
+set of indices the elements $\operatorname{Ad}(\gamma_j)u'_j(0)$
+generate the whole Lie algebra, then the uniform laws of
+$\Lambda u_j(t)a_j$ on $0\leq t\leq q_j$ converge to Haar probability.
+\end{lemma}
+
+\begin{proof}
+Put $S_j(t)=\gamma_j u_j(t)\gamma_j^{-1}$.  We use Mozes and Shah,
+\emph{On the space of ergodic invariant measures of unipotent flows},
+\href{https://doi.org/10.1017/S0143385700008282}{Ergodic Theory Dynam.
+Systems \textbf{15} (1995), 149--159},
+\href{https://people.math.osu.edu/shah.595/limitmeasures.pdf#page=4}
+{Corollary 1.5 and the definitions on p.~4 of the authors' manuscript}.
+On $K/\Lambda$ the identity coset is regular for $S_j(-t)$.  Indeed any
+closed subgroup containing these flows for infinitely many indices
+has full Lie algebra and equals $K$ by connectedness.  The corollary
+thus gives genericity.  For each bounded continuous test the normalized
+time averages converge to its Haar integral whenever the individual
+averaging lengths exceed suitable thresholds tending to infinity.
+Choose lengths that are multiples of $q_j$.  Each average equals the
+one-period average, since $S_j(q_j)\in\Lambda$.  Inverting gives Haar
+convergence for $\Lambda S_j(t)$.  Along any subsequence take a further
+one with $h_j$ convergent.  Right multiplication by $h_j$ preserves
+the limiting law by tightness and continuity.  Now
+$S_j(t)h_j=\gamma_j u_j(t+t_j)a_j$, and changing the starting time
+does not change a period average.
+\end{proof}
+
+We next prove the linear algebra needed for this criterion.  A
+transvection here is $I+tT$ with $T$ of rank one and $T^2=0$.
+
+\begin{lemma}\label{homogeneous:transvections}
+Suppose a family of transvections $I+tT$ in dimension $m\geq2$,
+with $T$ integral and all real parameters $t$ allowed, acts
+irreducibly over $\R$.
+The real Lie algebra generated by their derivatives is
+$\mathfrak{sl}_m(\R)$, or $m>2$ and the family preserves a nonsingular
+integral alternating form.
+\end{lemma}
+
+\begin{proof}
+Use operator notation on the vector space $V$, so that $v\otimes f$
+sends $x$ to $f(x)v$.  For right actions this reverses bracket signs,
+which does not affect the generated spaces.  Let $\mathfrak a$ be the
+generated Lie algebra and $K$ the closure of the generated group.
+This is a connected Lie group.  Its Lie algebra contains
+$\mathfrak a$, and $K$ preserves $\mathfrak a$ by conjugation since
+the exponentials of the generators do.  Fix a generator
+$v_0\otimes f_0$ and put
+\[
+ \mathcal O=Kv_0,\qquad
+ F_v=\{f\in V^*:v\otimes f\in\mathfrak a\}\quad(v\in\mathcal O).
+\]
+These spaces have the same positive dimension $e$ by transport under
+$K$, and $F_v\subset v^\perp$ by trace zero.  The orbit spans $V$,
+and the spaces $F_v$ span $V^*$ by irreducibility.  Their intersection
+is zero.  Density arguments about the orbit below refer to the
+parametrization by $K$, on which every nontrivial linear evaluation
+of $kv_0$ is nonzero on a dense open set by real analyticity.
+
+If $f\in F_v$ and $f(w)\ne0$, bracketing $v\otimes f$ with
+$w\otimes h$ for $h\in F_w\cap v^\perp$ gives $f(w)v\otimes h$.
+Hence $\dim(F_v\cap F_w)\geq e-1$, first for a dense set of $w$ and
+then for all $w$ by continuity.  If $e\geq2$, take distinct members
+$P,Q$ of the family.  Each member contains $P\cap Q$ or lies in $P+Q$.
+Indeed in the other case its intersections with $P$ and $Q$ are
+distinct hyperplanes spanning it.  A member outside $P+Q$ would meet
+$P+Q$ exactly in $P\cap Q$, forcing every member inside $P+Q$ also to
+contain that same nonzero intersection.  This is impossible, so the
+span $P+Q$ is $V^*$ and $e=m-1$.  Whenever $e=m-1$, including $m=2$,
+a basis from $\mathcal O$ gives all off-diagonal matrix units in
+$\mathfrak a$ and their brackets give the trace-zero diagonals.
+
+It remains to consider $e=1$, $m>2$.  For nonzero $f_v\in F_v$ and
+$f_w\in F_w$ we have $f_v(w)=0$ if and only if $f_w(v)=0$.  A
+one-sided vanishing would identify the two lines by the bracket above
+and force both to vanish.  On $f_0(v)\ne0$ normalize
+$f_v(v_0)=-f_0(v)$.  For $v,w$ in this set with $f_v(w)\ne0$, take
+\[
+ t=-\frac{f_0(w)}{f_v(w) f_0(v)},\qquad
+ k=I+t\,v\otimes f_v\in K.
+\]
+Then $f_0(kw)=0$, so the transported functional
+$f_w-t f_w(v)f_v$ annihilates $v_0$.  Substitution gives
+$f_w(v)=-f_v(w)$, also true for zero pairings.  Choose a basis
+$v_i$ in this dense part and set $\Omega(v_i,\cdot)=f_{v_i}$.
+Skew symmetry on the basis makes $\Omega$ alternating, and evaluation
+on the basis gives $\Omega(v,\cdot)=f_v$ throughout the dense part.
+The corresponding lines span $V^*$ by continuity, so $\Omega$ is
+nonsingular and $\Omega(v,\cdot)$ spans $F_v$ on the whole orbit.
+
+For every $k\in K$, the pullback of $\Omega$ has the same lines.
+Identifying the two forms gives a linear map for which every orbit
+vector is an eigenvector.  A finite union of proper eigenspaces cannot
+contain this orbit by the same analyticity argument.  Thus the forms
+are proportional, with scalar one by determinant and connectedness.
+Invariance under the original transvections is a rational linear
+system on alternating forms, by comparing coefficients of $t$.
+Even for infinitely many equations their span has a finite basis.
+Rational solutions are dense in its real solution space, so a
+nonsingular solution exists over $\Q$ and can be scaled to be integral.
+\end{proof}
+
+\subsection{Generation from the same representatives}
+
+\begin{lemma}[Simultaneous generation]\label{homogeneous:generation}
+Use the hypotheses of Theorem~\ref{homogeneous:haar}.  Suppose that at
+times $t_N$ the matrices
+\[
+       G_i(t_N)=\gamma_i U_{W_i}(t_N)\Delta_i,\qquad
+       \gamma_i\in\Gamma_i ,
+\]
+stay in compact sets.  For each infinite subsequence the tuples
+\[
+       (T_i)_i,\qquad T_i=\gamma_i U'_{W_i}(0)\gamma_i^{-1},
+\]
+along that subsequence generate $\bigoplus_i\operatorname{Lie}H_i(\R)$.
+The same conclusion holds for two copies of a single box at times
+$t_N$ and $t_N+\eta_N$, in place of separation, provided
+$\eta_N\in\Q$ and the order $a_N$ of $\eta_N D$ modulo $\Z^d$
+satisfies
+\begin{equation}\label{homogeneous:order}
+              a_N\to\infty,\qquad \min_j L_j/a_N\to\infty .
+\end{equation}
+The two changes of basis in this case can be chosen separately.
+\end{lemma}
+
+\begin{proof}
+Fix any infinite subsequence.  The Lie algebra $\mathfrak l$ generated
+by the tuples is rational since iterated brackets of integral
+matrices span it.  A superscript $0$ will denote an ordinary block.
+We suppress the index $N$ throughout the algebraic argument.
+
+\paragraph{One ordinary projection.}
+Write $\delta=\gamma^0$, $S=T^0$ and let $t_*$ be the corresponding
+time, including the shift if present.  Thus
+$g_*=\delta U_D(t_*)\Delta^0$ stays in a compact set, where
+$\Delta^0=\operatorname{diag}(L^{-1},N)$.  If the transvections
+$I+zS$ have a common proper nonzero rational invariant row space $V$
+of dimension $k$, choose an integral basis $w_1,\ldots,w_k$ of its
+real span.  At an index with $VS=0$, write $w_1\delta=(a,l)$.  Then
+$aD=0$ and $w_1g_*=(aL^{-1},Nl)$ is bounded, forcing $l=0$ and
+$a=0$ for all sufficiently large such indices by
+\eqref{homogeneous:short}.
+
+At every other index $V\delta$ contains the last unit row $e_m$ since
+this spans the image of the original rank-one operator.  Every nonzero
+$k$-row minor of the rows $w_j\delta$ uses the last column, as their
+horizontal projection has rank $k-1$.  After scaling by $\Delta^0$,
+such a minor has absolute value at least $(\min_j L_j)^{m-k}$.
+But the exterior product of the rows $w_j\delta\Delta^0$ equals
+that of $w_jg_*$, because $I+t_*S$ has determinant one on $V$.
+The latter product is bounded.  This rules out a rational invariant
+space.  A real invariant space on which some $S$ is nonzero contains
+its rational image line, hence also the rational invariant span of
+that line under finite words in the generators.  If every $S$ vanishes
+there, the common kernel is a proper nonzero rational invariant space.
+Thus the action is irreducible over $\R$.
+
+The second alternative in Lemma~\ref{homogeneous:transvections} would
+give an integral nonsingular alternating matrix $\Omega$ with
+$(I+zS)\Omega(I+zS)^{\mathsf T}=\Omega$ for every index.
+Since $\delta\Delta^0=(I-t_*S)g_*$, the bounded matrices
+$g_*^{-1}\Omega g_*^{-\mathsf T}$ pair the rows of $\Delta^0$
+integrally.  Indeed the pairings of the rows of $\delta\Delta^0$ are
+the entries of $\Omega$, and $\delta$ is integral unimodular.  The
+first $m-1$ rows of $\Delta^0$ shrink to zero, so all their pairings
+eventually vanish.  A nonsingular alternating form cannot have a
+totally isotropic subspace of dimension $m-1>m/2$ when $m>2$.
+The ordinary projection is therefore $\mathfrak{sl}_m$.
+
+\paragraph{One affine projection.}
+In this projection write an algebra element as
+$\left(\begin{smallmatrix}0&Y\\0&X\end{smallmatrix}\right)$.
+The kernel over $X=0$ is a rational space stable under right
+multiplication by $\mathfrak{sl}_m$, hence by all matrices.  Matrix
+units separate and move columns, so the kernel consists of matrices
+with arbitrary columns from one rational subspace of $\R^s$.
+If that subspace is proper, a nonzero integral row $u$ annihilates it.
+Then $\phi(X)=uY$ is well defined, rational linear, and satisfies
+\[
+        \phi([X,Z])=\phi(X)Z-\phi(Z)X .
+\]
+Choose a rational traceless diagonal $D_0$ with entries $d_i\ne0$
+and $d_i-d_j+d_k\ne0$ whenever $i\ne j$, for all $k$.  This excludes
+only finitely many proper hyperplanes, including when $m=2$.
+Subtract $X\mapsto\phi(D_0)D_0^{-1}X$ from $\phi$.  The difference
+vanishes on $D_0$, hence on every diagonal by the displayed identity.
+For $X=E_{ij}$, $i\ne j$, its $k$th entry is annihilated by
+$d_i-d_j+d_k$, so it vanishes as well.  Thus $\phi(X)=vX$ for a
+rational row $v$.
+
+Clearing denominators in $(u,-v)$ gives a fixed integral row $w$
+with nonzero initial part $u'$ and $wT=0$ at every index.  Put
+$w\gamma=(u',a,l)$.  Then $u'M+aD=0$ and
+$wG(t_*)=(u',aL^{-1},Nl)$ is bounded, violating
+\eqref{homogeneous:short}.  The affine projection is full.
+
+\paragraph{The possible graphs.}
+If the projection to the sum of ordinary algebras is proper, its
+projection to some pair is the graph of an isomorphism.  Indeed, add
+ordinary factors one at a time until the first failure of surjectivity.
+The kernel of the projection to the preceding sum is an ideal in the
+new simple factor, hence zero at a failure.  There is then a surjection
+from the preceding sum to that factor, with exactly one summand
+mapping onto it since the summands commute.  Here simplicity of
+$\mathfrak{sl}_m(\R)$ follows, for instance, by separating off-diagonal
+entries of an ideal element with a generic diagonal adjoint action and
+then bracketing matrix units.  A nonzero diagonal element first gives
+an off-diagonal entry by a bracket.  The graph is rational by elimination
+and the dimensions imply equal $m$.
+
+We recall why such an isomorphism has one of the forms
+\begin{equation}\label{homogeneous:automorphism}
+     X\longmapsto R X R^{-1},\qquad
+     X\longmapsto -R X^{\mathsf T}R^{-1},
+             \qquad R\in\operatorname{GL}_m(\Q).
+\end{equation}
+Take a trace-zero diagonal with distinct entries.  Its image has
+real diagonalizable adjoint action.  In the complex Jordan
+decomposition the nilpotent part therefore has zero adjoint, so is
+scalar and vanishes.  Eigenvalue differences are real and the trace
+is zero, so the eigenvalues are real.  The centralizer dimension
+$m-1$ forces distinct eigenvalues.  After a real change of basis the
+isomorphism thus preserves the diagonal subalgebra and permutes its
+roots $\epsilon_a-\epsilon_b$.  For $m\geq3$ the roots
+$\epsilon_j-\epsilon_1$, $j>1$, have all their pairwise differences
+roots.  Two distinct directed edges have this property exactly when
+they share a start or an end.  Thus the images all share their start
+or all share their end.  Permuting coordinates and if necessary using
+negative transpose makes these roots individually fixed.  For $m=2$
+a permutation fixes the single chosen root.  They span the dual of
+the diagonal subalgebra, which is now fixed pointwise.  Each $E_{ij}$
+is scaled by $c_{ij}$ with $c_{ij}c_{ji}=1$ and
+$c_{ij}c_{jk}=c_{ik}$ for distinct indices.  This is diagonal
+conjugation.  Returning to the original coordinates, the intertwining
+equations for $R$ are rational linear and have an invertible real
+solution, hence an invertible rational one.  In dimension two the
+negative transpose is already conjugation by the standard alternating
+matrix.
+
+For the two linked factors put
+\[
+  g_i(t)=\delta_i U_{D_i}(t+\theta_i)\Delta_i^0,\qquad
+  g_j(t)=\delta_j U_{D_j}(t+\theta_j)\Delta_j^0 .
+\]
+Both offsets vanish in the separated case.  For the shifted copies
+take $\theta_i=0,\ \theta_j=\eta_N$.  In the first case of
+\eqref{homogeneous:automorphism} the graph gives
+\begin{equation}\label{homogeneous:direct}
+           g_i(t)=R g_j(t) C_N\quad\text{for every }t .
+\end{equation}
+Define $C_N$ by this equation at $t=t_N$.  Both $C_N$ and $C_N^{-1}$
+are bounded, and the equation holds at all times by intertwining the
+left generators.  In the second case replace $g_j$ by $g_j^{-\mathsf T}$.
+
+In the direct case take $k>0$ fixed clearing the denominators of
+$R^{-1}$, and let $P=k\delta_j^{-1}R^{-1}\delta_i$.  It is integral
+with fixed nonzero determinant, and
+\begin{equation}\label{homogeneous:intertwine}
+  P U_{D_i}(t+\theta_i)\Delta_i^0
+       = k U_{D_j}(t+\theta_j)\Delta_j^0 C_N .
+\end{equation}
+For zero offsets, take $t=0$.  The first $d$ rows on the right tend
+to zero.  Their last entries on the left are integer multiples of
+$N$.  Thus the upper right blocks of $P$ and $C_N$ vanish.  With
+$P_0$ the upper left block of $P$ and $b=P_{mm}\ne0$ this yields
+\[
+ L_jP_0 L_i^{-1}=k(C_N)_{1:d,1:d},\qquad b=k(C_N)_{mm},
+                     \qquad P_0 D_i=bD_j ,
+\]
+where the final equality compares coefficients of $t$ in the last
+column.  Changing signs if necessary gives \eqref{homogeneous:embed}.
+Reversing \eqref{homogeneous:direct} gives the other embedding,
+contradicting separation.
+
+For shifted copies, \eqref{homogeneous:intertwine} implies
+$PU_D(z)=U_D(z)P$ by increasing $t$ by $z$.  Writing the blocks of
+$P$ as $\left(\begin{smallmatrix}P_0&f\\g&b\end{smallmatrix}\right)$
+gives $g=0$ and $P_0D=bD$.  Thus $b$ is a nonzero integer dividing a
+fixed nonzero determinant.  At $t=-\eta_N$ the first $d$ entries of
+the final column on the left are $N(f-b\eta_N D)$, multiples of
+$N/a_N$, whereas the corresponding entries on the right tend to zero.
+Hence $a_N$ divides $b$, contrary to \eqref{homogeneous:order}.
+
+In the dual case $m>2$.  At $t=0$, after clearing the denominators of
+$R$, the first $d$ rows of a fixed positive integer multiple of
+$\Delta_i^0 C_N^{-1}$ are integral combinations of the rows of
+\[
+ (U_{D_j}(\theta_j)\Delta_j^0)^{-\mathsf T}
+   =\begin{pmatrix} L_j&0\\-\theta_j D_j^{\mathsf T}L_j&1/N\end{pmatrix}.
+\]
+Each nonzero horizontal entry of such a combination has size at least
+the smallest length in box $j$ divided by the order of
+$\theta_j D_j$ modulo $\Z^d$.  This tends to infinity, with order one
+in the separated case.  The $d\geq2$ independent shrinking rows would
+all lie on the vertical line, an impossibility.
+
+\paragraph{Combining the translations.}
+The ordinary projection is now the full sum.  The intersection of
+$\mathfrak l$ with the sum of the translation ideals is stable under
+each ordinary factor separately.  Products of off-diagonal units
+give each block identity acting as zero on the other factors.
+Consequently the intersection splits into subspaces $Y_i$, one in
+each translation ideal.  Modulo these subspaces $\mathfrak l$ is
+the graph of a linear map from the ordinary sum.  Its $i$th translation
+coordinate vanishes on every other ordinary factor, because that
+factor acts trivially on this coordinate and is spanned by brackets.
+The coordinate therefore depends only on the $i$th ordinary block.
+Surjectivity of the individual affine projection forces the quotient
+translation space there to be zero.  This proves full generation.
+\end{proof}
+
+\subsection{Convergence and first moments}
+
+\begin{proof}[Proof of Theorem~\ref{homogeneous:haar}]
+For a continuous compactly supported test $f$ on $\R^m$ and fixed
+residues $\alpha_0,\lambda_0\bmod q$, the expected sum on a slice with
+these labels is eventually
+\begin{equation}\label{homogeneous:riemann}
+ \frac{1}{qN}
+ \sum_{\substack{a\in\Z^d,\ a\equiv\alpha_0\bmod q\\(u,a)\ne0}}
+           \int_{\R} f(aL^{-1},y)\,dy
+        \ \longrightarrow\ \frac{1}{q^m}\int_{\R^m} f .
+\end{equation}
+For every relevant $(u,a)\ne0$ the integer $uM+aD$ is nonzero
+eventually by \eqref{homogeneous:short}.  Using uniform time on
+$[0,q]$ and summing over $l\equiv\lambda_0\bmod q$ gives the integral
+regardless of the sign of that integer.  When $(u,a)=0$ the remaining
+nonzero vertical points leave every compact set.  Each mesh $q/L_j$
+tends to zero, giving the Riemann sum.
+
+Apply this calculation without labels on the ordinary slices $u=0$
+to continuous majorants of a small ball about zero.  Choose the ball
+and majorants so the sum of the expected counts over the finitely many
+boxes is eventually less than one.  There is a common time $t_N$ at
+which no ordinary lattice has a nonzero point in the ball.  By
+Lemma~\ref{homogeneous:charts} we can then take simultaneous compact
+representatives with $\gamma_i\in\Gamma_i(q)$, using finitely many
+local sections over a compact set.  The real groups are connected,
+their principal congruence subgroups are lattices, the simultaneous
+shears are Ad-unipotent, and $U_{W_i}(q)\in\Gamma_i(q)$.  Apply
+Lemmas~\ref{homogeneous:generation} and~\ref{homogeneous:periods} to
+the product, with $a_N$ there the tuple of diagonal matrices.
+This proves convergence to product Haar at every level.  The same
+argument proves product convergence for two shifted copies under
+\eqref{homogeneous:order}, since the second starting matrix is now
+$U_W(\eta_N)\Delta$ and the small-ball argument uses only the two
+marginals.
+
+The compatible finite levels determine the full law, with tightness
+following from compact frame fibres over the real quotient.  For
+instance, one may take periods $j!$ at sequence index $j$.  Integer
+shifts of time change only the last frame column since $U_W(1)$ is
+integral and fixes the first $r-1$ unit columns.  This proves the
+claim about the reduced observation.
+
+It remains to justify passage of the first moments to the limit.
+For a nonnegative continuous compactly supported real test the point
+sum is continuous, since locally only finitely many rows can contribute.
+Bounded truncations and \eqref{homogeneous:riemann} give an upper bound
+of Lebesgue measure for the ordinary nonzero mean measure.  Invariance
+under $\operatorname{SL}_m(\R)$ on nonzero vectors makes this measure
+$c$ times Lebesgue by uniqueness of invariant measure on a transitive
+homogeneous space.  For each unimodular lattice the nonzero count in
+a ball divided by its volume tends to one as the radius tends to
+infinity, by comparison with translates of a bounded fundamental
+parallelepiped.  Fatou's lemma gives $c\geq1$, hence $c=1$.
+The primitive intensity is also constant by invariance, and summing
+its dilations by all positive integers gives $1/\zeta(m)$ for this
+constant.  Every dimension occurs, for example with all lengths equal
+to an integer $R\to\infty$ and the entries of $D$ successive powers
+of $R^2$, starting at one.  Reduction modulo $R^2$ and division
+successively exclude every relation with entries $O(R)$.
+
+For $u\ne0$ a nonzero integer multiple of one of the uniform free
+translations is uniform on the lattice torus.  Averaging the point
+sum over this translation gives Lebesgue measure.  Thus the full real
+sums of nonnegative continuous compactly supported tests converge in
+distribution and in expectation.  Subtracting the expectations of
+their bounded truncations proves uniform integrability.  A continuous
+majorant now controls counts in each compact set, with or without
+label restrictions.  We may therefore pass
+\eqref{homogeneous:riemann} to the limit for every residue cylinder.
+These cylinders determine the stated labelled mean measure.
+\end{proof}
+
+\subsection{Time operations with full frames}
+
+Write
+\[
+ G=\begin{pmatrix}I_s&B\\0&g\end{pmatrix},\qquad
+ F=\begin{pmatrix}I_s&T\\0&F_g\end{pmatrix},\qquad
+ F_g=[\,R\mid\ell_g\,],\qquad P_a=\operatorname{diag}(I_{s+d},a).
+\]
+Here $a$ in a time operation denotes a positive integer.  For a real
+column $c$ of length $s+d$ let $V_c$ act by right multiplication of
+$G$ by $U_c(1)$, keeping $F$ fixed.  It adds $(u,x)c$ to $y$ in a
+slice.
+
+\begin{lemma}[Time operations]\label{homogeneous:actions}
+Multiplication and division of time are mutually inverse continuous
+Haar-preserving maps $T_a,S_a$ on the full space.  Explicitly,
+\begin{align}
+ T_a(G,F)&=(C_a G P_a,C_a F P_a),&
+ C_a&=\operatorname{diag}(I_s,C'/a),\label{homogeneous:T}\\
+ S_a(G,F)&=(Q_a G P_a^{-1},Q_a F P_a^{-1}),&
+ Q_a&=\begin{pmatrix}I_s&K\\0&C\end{pmatrix}.\label{homogeneous:S}
+\end{align}
+In \eqref{homogeneous:T}, $C'$ is an oriented row basis of
+$\{h\in\Z^m:hR=0\bmod a\}$.  In \eqref{homogeneous:S}, $C$ is an
+oriented row basis of $\{h\in\Z^m:h\ell_g=0\bmod a\}$, and
+$T_{\cdot,m}+K\ell_g=0\bmod a$ with $K$ integral.  The maps read
+level $ab$ to give level $b$.  The map $T_a$ descends to reduced
+observations, and its complete output at level $a$ can be read from
+the reduced input at level $a^2$.
+
+For an integral column $v$ of length $s+d$ let
+$\tau_v(G,F)=(G,F U_{-v}(1))$.  This is Haar preserving and also
+defined for profinite $v$.  With composition read from right to left,
+\begin{equation}\label{homogeneous:times}
+ \begin{aligned}
+ T_a X(t)&=X(at),& S_a X(t)&=X(t/a),\\
+ \tau_{jW}X(t)&=X(t+j),&
+ R_{a,j}X(t)&=X(t+j/a),\qquad R_{a,j}=S_a\tau_{jW}T_a
+ \end{aligned}
+\end{equation}
+for integers $j$.  The operators act componentwise on products.
+For real right actions we have $T_a V_c=V_{ac}T_a$.
+\end{lemma}
+
+\begin{proof}
+The columns of $F_g$ give a basis over each residue ring.  Thus
+$\det C'=a^d$, $\det C=a$ and the equations for $K$ are soluble.
+Both row lattices contain $a\Z^m$, so $aC^{-1}$ and $a(C')^{-1}$
+are integral.  These facts and the defining congruences put each
+output frame in $H(\widehat{\Z})$ with determinant one.  For division,
+the rows of $Q_a$ form a basis of the integral rows whose last frame
+entry vanishes modulo $a$.  This describes the construction under
+any original basis change, and all choices differ on the left by
+$\Gamma$.  For multiplication the rows of $C_a$ generate the
+superlattice of rows $(u,h)$ with $u\in\Z^s$, $h\in a^{-1}\Z^m$
+and $hR$ integral at every prime.  A change of ordinary basis
+transports this superlattice, and adding ordinary integral rows to
+the free rows preserves it.  Again the changes of output basis lie
+in $\Gamma$.
+
+After division we can take $C'=aC^{-1}$ for multiplication, since it
+satisfies the required congruence and determinant.  The composition
+adds the integral block $K$ to the basis change.  After multiplication
+we can take $C=a(C')^{-1}$ and $K=0$ for division, giving the identity.
+The choices at fixed $a$ can be made by finitely many congruence
+branches.  The only denominators divide $a$, proving continuity and
+the asserted finite-level dependence.  Given $R$, all completions
+$\ell_g$ of determinant one differ by columns $Rz$, and $C'Rz$ is
+zero modulo $a$.  The upper free part of the last output column is
+zero modulo $a$ as well.  This gives the recovery from reduced data,
+including when $a$ is composite.
+
+With input frame $I$ one can choose $C_a=P_a^{-1}$ and $Q_a=P_a$.
+This proves the first two identities in \eqref{homogeneous:times}.
+An integer time shift multiplies the original real representative
+on the left by $U_W(j)$, removed by multiplying the frame on the
+right by $U_W(-j)$ in any chart.  This gives the remaining identities.
+The map $\tau_v$ preserves the uniform frame law.  The map $T_a$
+preserves Haar by Theorem~\ref{homogeneous:haar}, since multiplication
+of time by $a$ preserves every complete-period average.  One can use
+the powers-of-$R^2$ construction above with all $s+d$ entries to obtain
+a sequence for any given $s,d$.  Products and inverses now also
+preserve Haar.  Finally the left correction in \eqref{homogeneous:T}
+uses only the frame, so a real right multiplier $V$ is transported
+to $P_a^{-1} V P_a$, as claimed.
+\end{proof}
+
+Two consequences are useful.  At the level of individual points,
+$T_a$ transports the original point to
+$(x,ay,\alpha,a\lambda)$ and maps the old slice bijectively onto the
+output points with $\lambda'\in a\widehat{\Z}$.  This follows by
+applying the row selection in \eqref{homogeneous:S} to the output.
+Thus counting transported points has no additional multiplicity.
+Also a probability invariant under all simultaneous $T_a$ is
+determined by its reduced projection.  For each $a$ one reads its
+level-$a$ law after applying $T_a$, using only the reduced projection.
+
+\subsection{Invariant functions under real shears}
+
+Write $\Pi$ for product Haar probability. A projection $\mathcal R$
+may discard whole boxes and any subset of the free rows in a
+surviving box. It takes the corresponding submatrices of the bases
+and the frames. One can first use a fixed unimodular change of free
+basis, acting by conjugation with $\operatorname{diag}(A,I_m)$ for
+$A\in\operatorname{GL}_s(\Z)$. This transformation preserves the
+integral groups and Haar probability, and changes $M$ to $AM$.
+Write $P_{\mathcal R}f$ for conditional expectation given
+$\mathcal R$, regarded as a function on the smaller space.
+
+At each finite level $b$, this projection of a continuous compactly
+supported function is continuous and compactly supported. Indeed,
+by Lemma~\ref{homogeneous:charts} one integrates the discarded free
+rows on compact tori in local coordinates, and the discarded boxes
+independently with their own Haar probabilities. The support lies in
+the image of the original compact support. A function of reduced
+observations projects to a function of reduced observations. To see
+this, one can instead choose the real free rows modulo $\Z^m g$
+and their frame rows independently uniformly modulo $b$. The
+integrand then ignores the last frame columns, including those of
+the retained rows. These descriptions are compatible as $b$ varies.
+
+\begin{lemma}[Real shears and integer multipliers]\label{homogeneous:shears}
+In each box choose $w_i\in\R^{s_i}$ and $c_i\in\R^{d_i}$, written as
+columns. Consider the simultaneous real flow
+\[
+             \big(V_{\sigma\binom{w_i}{c_i}}\big)_i ,
+             \qquad \sigma\in\R ,
+\]
+where the two parts of each parameter are stacked. Discard every
+box with $c_i\ne0$. In each other box arrange by an integral change
+of free basis that the first $k_i$ entries of $w_i$ are rationally
+independent and the rest are zero. Discard the first $k_i$ rows.
+This is possible since the module of integral relations on $w_i$
+is saturated. Then at any one fixed nonzero time the invariant
+$L^2(\Pi)$ functions are precisely those of the retained data.
+This conclusion holds at every finite level and on both the full
+and reduced inverse limits.
+
+In particular any nontrivial ordinary elementary shear, upper or
+lower, acts ergodically on a single affine or ordinary factor at
+each nonzero time. The simultaneous multiplier $T_a$ for each
+integer $a>1$ is ergodic on the product with full frames and on its
+reduced factor.
+\end{lemma}
+
+\begin{proof}
+Start at a finite level $b$ with just the boxes having $c_i\ne0$.
+The shear in each can be conjugated to an ordinary elementary one
+with nonzero parameter. Conjugation by a free translation with
+horizontal block $B_0$ adds $B_0c_i$ to $w_i$, so we can cancel
+$w_i$. A change of horizontal coordinates of determinant one then
+puts $c_i$ along the first axis. For $d_i=1$ no change is needed.
+These are real right actions on the quotient. The same argument
+below works for any elementary pair of ordinary coordinates.
+
+In the resulting two coordinates write $u_x$ and $l_x$ for the
+upper and lower shears of parameter $x$. Let $v$ in the unitary
+representation on $L^2$ be fixed by the product of $u_{h_i}$, with
+every $h_i\ne0$. Taking $x_i=2nh_i$ gives
+\[
+        u_{x_i}\,l_{1/x_i}\,u_{-x_i/2}
+           =\begin{pmatrix}2&0\\1/x_i&1/2\end{pmatrix}.
+\]
+Both outside tuples fix $v$ since they are integer powers of the
+given tuple. The middle tuple tends to the identity as $n\to\infty$,
+so strong continuity shows that the simultaneous limiting
+diagonal fixes $v$. Strong continuity here follows first on continuous
+compactly supported functions and then by density.
+
+Conjugation by powers of this diagonal in one direction or the
+other contracts each separate ordinary elementary group involving
+either distinguished coordinate. Thus each fixes $v$, by unitarity.
+Their commutators give the remaining ordinary elementary groups.
+The free translations in either distinguished coordinate are also
+contracted in one direction, and conjugating by the ordinary group
+gives all free translations. Hence $v$ is invariant under every
+real group separately. Transitivity at level $b$ makes $v$ constant.
+For example this follows by lifting to the groups and using Fubini
+on the identity $v(xh)=v(x)$ for almost all $x,h$. This proof applies
+unchanged to two independent copies of the product. Consequently
+there are no nonconstant eigenfunctions, since an eigenfunction $f$
+would give an invariant $f\otimes\overline f$ on that square.
+
+Now condition on the retained data from the boxes with $c_i=0$.
+In those boxes the remaining variables are independent torus
+rows, with coordinates $B_{i,r}g_i^{-1}/b\bmod\Z^{m_i}$ for
+$1\le r\le k_i$. For integer frequency columns $z_{i,r}$ the
+joint character is multiplied at time $\sigma$ by
+\[
+  \exp\left(\frac{2\pi\mathrm i\,\sigma}{b}
+       \sum_{i:\,c_i=0} e_{m_i} g_i^{-1}
+                      \sum_{r=1}^{k_i} (w_i)_r z_{i,r}\right),
+\]
+where $e_m$ denotes the last unit row. For a nonzero
+frequency at least one inner sum is nonzero. The map
+$g\mapsto e_m g^{-1}$ is a submersion onto the nonzero
+rows, as may be seen by varying the last row of a traceless tangent
+matrix. Thus that summand has an absolutely continuous
+distribution, using local representatives of the
+independent ordinary Haar lattices. For fixed $\sigma\ne0$ the
+multiplier is almost surely different from one, simultaneously
+for all nonzero frequencies. Taking Fourier coefficients of an
+invariant function in these tori now gives eigenfunctions on the
+first product. Only the zero coefficient survives and it is constant
+on that product. This proves the assertion, including the case of an
+empty first product.
+
+Conditional expectations onto the finite levels commute with the
+real action and converge in $L^2$ to the original function. The
+description of $P_{\mathcal R}$ above gives the reduced case too.
+Finally, if $f\circ T_a=f$ on the full product, then
+Lemma~\ref{homogeneous:actions} and unitarity give
+\[
+      \|f\circ V_c-f\|_2=\|f\circ V_{c/a^n}-f\|_2
+                      \longrightarrow 0
+\]
+for any tuple of shear columns $c$. One may take a nonzero ordinary
+column in every box. The first assertion gives constancy, and an
+invariant function on the reduced product lifts to one on the full
+product.
+\end{proof}
+
+\subsection{Rational shifts at a finite frame level}
+
+Again assume \eqref{homogeneous:short} and separation. In this
+subsection write $X_N(t)$ for the joint observation. Pass to a
+subsequence on which $W_i$ stabilizes modulo every fixed integer.
+Use the stabilized values in tests of congruences. Fix a frame
+level $b$ and take the time average on $[0,b]$. We use two choices
+of denominators $h$ for the shifts $bj/h$.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{homogeneous:primes}
+Let $h=p\to\infty$ through primes with $p\nmid b$ and $p\nmid j$.
+Pass to a sequence of primes on which each test $D_i=0\bmod p$
+and each test $uM_i=0\bmod p$, $u\in\Z^{s_i}$ fixed, has an
+eventual truth value. Discard the whole box when the first test
+fails. In each other box retain the ordinary block and the module
+of $u$ for which the second test holds eventually.
+\item\label{homogeneous:powers}
+Fix a prime $\pi$, let $h=\pi^k$ with $k\to\infty$, and restrict
+$\ord_\pi j$ to a fixed upper bound. Discard a whole box when
+the limiting $D_i$ in $\Z_\pi^{d_i}$ is nonzero. In every other box
+retain the ordinary block and the integral rows annihilating the
+limiting $M_i$ in $\Z_\pi^{s_i}$.
+\end{enumerate}
+
+The modules are saturated. In the first case any fixed nonzero
+integer is eventually invertible modulo $p$, and in the second
+case multiplication by such an integer is injective in $\Z_\pi$.
+Use a fixed unimodular basis in each surviving box so the retained
+module is spanned by coordinate rows. This defines a projection
+$\mathcal R$ as above. All congruences used here are imposed after
+the table limit for each fixed denominator.
+
+\begin{proposition}[Two observations under a common shift]\label{homogeneous:mixing}
+For either choice of denominators and for fixed continuous compactly
+supported tests $f_1,f_2$ at level $b$,
+\begin{align}
+ &\lim_{N\to\infty}\E_t
+   f_1(X_N(t))\,\overline{f_2(X_N(t+bj/h))}
+ \notag\\
+ &\qquad
+   =\int (P_{\mathcal R}f_1)\,\overline{(P_{\mathcal R}f_2)}
+          \,d(\mathcal R_*\Pi)+o_{h\to\infty}(1).
+ \label{homogeneous:pair}
+\end{align}
+The error is uniform in the indicated numerators $j$ for the given
+tests. In the iterated limit the two observations are independent
+conditional on their common retained data. Both observations here
+carry full frames modulo $b$.
+\end{proposition}
+
+\begin{proof}
+At each fixed $h,j$ the pair can be read on a finer level by
+\eqref{homogeneous:times}, using the maps
+$S_h\tau_{bjW_i}T_h$ in the separate boxes. The input modulus
+$bh^2$ suffices. Since the two tests together have period $b$, we
+may average on this longer period. Theorem~\ref{homogeneous:haar}
+gives the inner limit. It is a product across boxes because the
+maps act separately on the finer observations. It therefore
+suffices to prove the pair law for one box. The marginal laws are
+fixed in the inner limit, so convergence on products of compactly
+supported continuous tests gives weak convergence by tightness and
+uniform approximation on compact sets.
+
+\paragraph{A discarded box.}
+Write $a$ for the order of $(bj/h)D$ modulo $\Z^d$, computed with
+the stabilized residues. For varying primes $a=p$. For fixed $\pi$,
+if the minimum valuation of the limiting ordinary column is $v$,
+then for large $k$,
+\[
+                 a=\pi^{k-v-\ord_\pi b-\ord_\pi j}.
+\]
+In both cases $a\to\infty$ uniformly in the allowed $j$. Suppose
+the claimed product limit fails along a sequence of $h,j$.
+For each of those fixed pairs select a table sufficiently far out
+that the residues used to calculate $a$ are correct, the actual
+correlation approximates the inner limit with error tending to zero,
+and $\min_\ell L_\ell/h\to\infty$. This is possible because the
+table limit is first. Since $a\le h$, these tables satisfy
+\eqref{homogeneous:order}. The two-copy case of
+Theorem~\ref{homogeneous:haar}, with $\eta_N=bj/h$, gives product
+Haar at level $b$, a contradiction.
+
+\paragraph{A surviving ordinary block.}
+For large $h$ and then large $N$ we have $D=0\bmod h$. The retained
+entries of $M$ also vanish modulo $h$. Choose a local ordinary basis
+$g=\delta U_D(t)\Delta^0$ without using labels, with
+$\delta\in\operatorname{SL}_m(\Z)$, and set the upper right frame
+block to zero modulo $b$. In the coordinates of
+Lemma~\ref{homogeneous:charts} the free rows form the torus matrix
+\[
+                       Z=B g^{-1}/b\bmod 1 .
+\]
+For the shifted time keep the same $g$ by using
+$\delta'=\delta U_D(-bj/h)$. It is integral and congruent to
+$\delta$ modulo $b$, so the ordinary observation at this level is
+unchanged. The original free representative is $NMt\,e_m$.
+Our convention changes it only by rows of $b\Z^m g$.
+Since $Ne_m g^{-1}=e_m\delta^{-1}$, the
+change in torus coordinates is
+\begin{equation}\label{homogeneous:torus}
+                 Z'-Z=\frac{j}{h}M r \pmod 1,\qquad
+                 r=e_m\delta^{-1}\pmod h .
+\end{equation}
+In particular the retained data coincide. At the inner limit $r$
+is the last row of the inverse ordinary frame modulo $h$.
+
+Here is the conditional distribution used in \eqref{homogeneous:torus}.
+Given the entire level-$b$ observation, the ordinary frame is a
+uniform lift of its value modulo $b$. Indeed one can choose a real
+representative first, independently of the frame, and then impose
+the free-row convention using only level $b$. For $h=p$ the row $r$
+is therefore uniform on nonzero rows modulo $p$. For $h=\pi^k$,
+put $\nu=\ord_\pi b$ and take $k>\nu$. If $\nu=0$ it is uniform on
+primitive rows modulo $\pi^k$, meaning rows with some unit entry.
+If $\nu>0$ it is uniform on all lifts of its prescribed reduction
+modulo $\pi^\nu$.
+
+For the last assertion, the kernel of reduction modulo $\pi^\nu$
+acts transitively on the lifts of a primitive row. After an ordinary
+change of coordinates it suffices to lift the last unit row.
+For a lift $(v,u)$ with $v=0,\ u=1\bmod\pi^\nu$, use the matrix
+with upper left block $\operatorname{diag}(u^{-1},1,\ldots,1)$,
+upper right block zero and last row $(v,u)$. It has determinant
+one and belongs to the kernel. Transitivity on all primitive rows
+in the unrestricted case follows by elementary elimination. The
+Chinese remainder theorem handles the other prime factors of $b$.
+
+For a character of the free torus with integral frequencies
+$z_{r_0,\ell}$, the additional phase on the shifted observation is
+\[
+    \exp(2\pi\mathrm i\, j r\beta/h),\qquad
+           \beta_\ell=\sum_{r_0=1}^s z_{r_0,\ell}M_{r_0}.
+\]
+If the character uses only retained rows, this phase is one.
+Otherwise some column of frequencies lies outside the retained
+module. For varying primes $\beta\ne0\bmod p$ eventually. By
+orthogonality over all rows, the conditional mean of the phase
+over nonzero rows is $-1/(p^m-1)$.
+
+For fixed $\pi$ some entry of the limiting $\beta$ is nonzero,
+of valuation $v'$ say. For $k>v'+\ord_\pi j+\max(\nu,1)$ the
+conditional mean is zero. When $\nu>0$, sum over the lifts in
+that coordinate. When $\nu=0$, the sum over all rows and the sum
+over rows divisible by $\pi$ both vanish. These conclusions are
+uniform for the allowed $j$.
+
+Localize to ordinary charts and approximate the second test by
+finite Fourier sums in $Z$ with coefficients depending on the
+level-$b$ ordinary observation. Such approximation follows from
+convolution with product Fej\'er kernels on the compact torus
+over compact chart supports. Equation~\eqref{homogeneous:torus}
+and the conditional calculation erase exactly the modes using
+discarded rows in the limit. What remains is $P_{\mathcal R}f_2$
+on the unchanged retained data, paired with $f_1$. Conditioning
+once more gives \eqref{homogeneous:pair}. The approximations
+use fixed tests, independently of the larger denominator.
+\end{proof}
+
+\begin{corollary}[Averages at one prime]\label{homogeneous:averages}
+Let $X_N^0$ be the reduced observation. Fix a prime $\pi$ and
+suppose the columns $W_i$ converge in the $\pi$-adic integers.
+With $\mathcal R$ as in case~\ref{homogeneous:powers}, every fixed
+continuous compactly supported reduced test $f$ satisfies
+\begin{equation}\label{homogeneous:means}
+ \lim_{k\to\infty}\limsup_{N\to\infty}
+ \left\|\frac{1}{\pi^k}\sum_{j=0}^{\pi^k-1}
+       f\big(X_N^0(t+j/\pi^k)\big)
+     -(P_{\mathcal R}f)\big(\mathcal R X_N^0(t)\big)
+ \right\|_{L^2(\T)}=0.
+\end{equation}
+If the original columns have been divided by a common $\pi^{m_N}$,
+the formula refers to the divided columns. In the original time
+the shifts are $j/\pi^{m_N+k}$. One needs no condition on how
+$m_N$ varies.
+\end{corollary}
+
+\begin{proof}
+First use a test of finite horizontal modulus $b$. With
+$\nu=\ord_\pi b$, write the average as that over all shifts
+$bj/\pi^{k+\nu}$ for $j\bmod\pi^{k+\nu}$. These are a permutation
+with fixed repetition of the original shifts modulo one. We can
+integrate on $[0,b]$ since the functions are reduced. Put
+$h=\pi^{k+\nu}$ and
+$f^\circ=f-(P_{\mathcal R}f)\circ\mathcal R$. For each fixed $h$
+the retained observation is unchanged by the shifts for all
+sufficiently large $N$. Thus it suffices to average $f^\circ$.
+
+At a fixed $h$ the inner correlations in
+\eqref{homogeneous:pair} have limits even if only the residues of
+the columns at $\pi$ are stabilized. Indeed the shifted observation
+at level $b$ uses the parameter $bjW_i$ in $\tau$ only modulo $bh$,
+since $S_h$ reads level $bh$ for this output. Thus $W_i\bmod h$
+suffices. Equivalently one can stabilize all residues along any
+further subsequence and obtain the same inner limits.
+For $f^\circ$ the right hand main term in \eqref{homogeneous:pair}
+is zero. Although the pullback of $P_{\mathcal R}f$ need not have
+compact support, it is bounded and continuous, so the same conclusion
+holds by marginal tightness.
+
+Expand the squared norm of the average. Each ordered pair of shifts
+uses only their difference by periodicity. For every fixed $A\ge1$
+the fraction whose difference is divisible by $\pi^A$ is $\pi^{-A}$
+for $k+\nu\ge A$. Their total contribution is bounded by
+$\pi^{-A}\|f^\circ\|_\infty^2$. For the rest apply
+Proposition~\ref{homogeneous:mixing} uniformly with valuation
+bounded by $A-1$. Let $k\to\infty$ and then $A\to\infty$.
+This proves \eqref{homogeneous:means} for a finite level.
+Uniform approximation by finite-level functions gives the full
+reduced statement, since continuous functions of compact support
+can be averaged over the remaining compact frame fibres in local
+charts and both averages are contractions in the supremum norm.
+
+Finally division by a common $\pi^{m_N}$ preserves the absence
+of short relations and the separation conditions. The observation
+with the original columns at $t$ equals that with the divided
+columns at $\pi^{m_N}t$, and this substitution preserves probability
+on the circle. This proves the assertion about the original time.
+\end{proof}

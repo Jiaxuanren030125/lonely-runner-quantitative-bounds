@@ -1,0 +1,231 @@
+\section{Pair integrals after selecting rational centres}\label{fold:section}
+
+We work on the circle with Haar probability, using a common real lift
+of time in all rows.  The centre of an occurrence with speed \(v\) and
+integer \(m\) is \(m/v\).  It is useful to count a product only when its
+two centres are distinct.  This removes precisely the zero term of a
+one-dimensional sum.
+
+Fix an integer \(B\ge1\) and suppose \(N>2B\).  For each \(d\mid v\)
+choose \(f_v(d)\in[0,1]\) and a union \(I_{v,d}\subset[-B,B]\) of at
+most \(B\) intervals.  Write
+\begin{equation}\label{fold:test}
+ Z_v(t)=\sum_{m\in\Z} f_v((m,v))
+        \ind_{I_{v,(m,v)}}\bigl(N(vt-m)\bigr),
+ \qquad
+ \mu_v=\E Z_v
+       =\frac1{Nv}\sum_{d\mid v}\varphi(v/d) f_v(d)|I_{v,d}|.
+\end{equation}
+Here \((m,v)=\gcd(m,v)\), including \((0,v)=v\), and \(\varphi\) is
+Euler's totient.  The formula for the mean follows by integrating
+each of the \(v\) residue classes of \(m\) on its full real arc.
+At any given time at most one integer in this row contributes.
+The permitted label \((m,v)\) is equivalent, for fixed \(v\), to
+the reduced denominator of \(m/v\).
+
+Use a prime on \(Z'_w,\mu'_w\) to allow a second family of tests.
+In the expansion of \(Z_vZ'_w\) let \((Z_vZ'_w)_{\ne}\) retain
+exactly the terms with \(m/v\ne l/w\).  The two centres of a
+contributing term differ by at most \(2B/N<1\), so equality of
+their images on the circle would also give equality of the real lifts.
+
+\subsection{The difference grid}
+
+\begin{lemma}[Cost of distinct centres]\label{fold:cost}
+For any positive integers \(v,w\) write \(g=(v,w)\), \(v=ga\),
+\(w=gb\).  The contribution to \(\E(Z_vZ'_w)_{\ne}\) from
+\[
+       k=bm-al\ne0,\qquad h\mid k
+\]
+is at most \(4B^2/(hN^2)\) for every integer \(h\ge1\).
+Alternatively, if \(d\mid v,\ e\mid w\), the contribution from
+distinct centres with \(d\mid m,\ e\mid l\) is at most
+\(4B^2/(deN^2)\).  These bounds require only the support and
+size bounds on the tests.  Replacing the phase bounds \(B,B\)
+by \(B_1,B_2\) replaces \(B^2\) by \(B_1B_2\).
+\end{lemma}
+
+\begin{proof}
+First use fixed time windows \(J_v,J_w\) about the two centres and
+weight one.  Put \(F(x)=|J_v\cap(J_w-x)|\).  For each \(k\) the
+solutions to \(bm-al=k\) are one translate of \(\Z(a,b)\), since
+\((a,b)=1\).  They give \(g\) classes modulo simultaneous translation
+by \((v,w)\).  Within each class the integrals over one period
+unfold to a single real integral, equal to \(F(k/(gab))\) because
+\(m/v-l/w=k/(gab)\).  Thus the desired integral with \(h\mid k\) is
+\begin{equation}\label{fold:grid}
+              g\sum_{j\in\Z\setminus\{0\}}F\bigl(hj/(gab)\bigr).
+\end{equation}
+For an upper bound use the full symmetric windows of half-widths
+\(B_1/(Nv)\), \(B_2/(Nw)\).  Then \(F\) is even and nonincreasing
+on the positive half-line.  The sum over each half-line is bounded
+by the corresponding integral times \(gab/h\), by the right-endpoint
+rule.  Since \(\int_\R F=|J_v||J_w|\) and \(g^2ab=vw\), this gives
+the first bound.  For the second, write the centres as
+\((m/d)/(v/d)\) and \((l/e)/(w/e)\).  Apply the first bound
+with \(h=1\) to these new speeds and phase bounds \(B_1/d,B_2/e\).
+The time windows and the test of distinctness are unchanged.
+\end{proof}
+
+\subsection{Factorisation on pairs of large reduced height}
+
+\begin{proposition}[Summable error for denominator tests]\label{fold:pair}
+Let \(V\) consist of \(n\le N\) distinct positive integers with
+\(\max V\le N^C\) for fixed \(C\).  Suppose for some fixed \(\beta>1\)
+that
+\[
+ P_\beta(V)=
+ \#\{(v,w)\in V^2:v\ne w,\ L(v,w)<N^\beta\}=o(N^2),
+ \qquad L(v,w)=\frac{\max(v,w)}{(v,w)} .
+\]
+For every fixed \(B\) we have
+\begin{equation}\label{fold:factor}
+ \sum_{\substack{v,w\in V\\v\ne w}}
+ \sup_{Z_v,Z'_w}
+ \left|\E(Z_v Z'_w)_{\ne}-\mu_v\mu'_w\right|=o(1),
+\end{equation}
+where the supremum is over \eqref{fold:test} in both slots.
+The sum may be restricted to any set of ordered pairs, in which
+case only the number of low pairs in that set matters.
+\end{proposition}
+
+\begin{proof}
+For a low pair, Lemma~\ref{fold:cost} and \(0\le\mu_v,\mu'_w\le 2B/N\)
+bound the absolute difference by \(4B^2/N^2\).  For a high pair we
+give a uniform estimate at its actual height.  Fix one window from
+each slot, set \(J_v=I_{v,d_0}/(Nv)\), \(J_w=I'_{w,e_0}/(Nw)\), and
+use \(F\) from the preceding proof.  Then
+\begin{equation}\label{fold:bv}
+ \|F\|_\infty+\operatorname{Var}_{\R}F
+             \ll_B \frac1{N\max(v,w)} .
+\end{equation}
+Indeed, integrate the translate of one indicator against the other.
+The indicator for the larger speed has integral at most
+\(2B/(N\max(v,w))\), and the other indicator has variation at most
+\(2B\).  The triangle inequality along any partition gives the stated
+variation bound.
+
+For these fixed windows impose only \(d\mid m,\ e\mid l\), where
+\(d\mid v,\ e\mid w\).  The two speeds in the grid calculation are
+now \(u=v/d,\ z=w/e\), and its multiplicity is \(g'=(u,z)\).
+The integral over distinct centres is
+\[
+ g'\sum_{k\ne0} F\left(\frac{k}{\lcm(u,z)}\right)
+     =uz\,|J_v||J_w|+
+       O\bigl(g'(\operatorname{Var}_{\R}F+\|F\|_\infty)\bigr).
+\]
+In fact the discrepancy of the full grid sum from its integral
+times the grid density is at most the sum of the variations on the
+grid cells.  Omitting zero costs at most \(\|F\|_\infty\) before
+multiplication by \(g'\).  The main term is the product of the two
+individual means \(u|J_v|\) and \(z|J_w|\).  The error is
+\(O_B(1/(N L(v,w)))\), since \(g'\le(v,w)\).
+
+To restrict to the exact label \(d_0\), use the M\"obius function
+\(\mu_{\rm ar}\) in
+\[
+      \ind_{\{(m,v)=d_0\}}
+          =\sum_{j\mid v/d_0}\mu_{\rm ar}(j)\ind_{\{j d_0\mid m\}} .
+\]
+There are at most \(\tau(v)^2\) terms as \(d_0,j\) vary, where
+\(\tau\) counts positive divisors.  The other slot costs at most
+\(\tau(w)^2\) terms.  Restoring the weights and summing gives the exact
+main term \(\mu_v\mu'_w\) by bilinearity, with error at most
+\[
+             O_B\left(\frac{\tau(v)^2\tau(w)^2}{N L(v,w)}\right).
+\]
+Uniformly for \(v\le N^C\) one has \(\tau(v)=N^{o(1)}\).  Indeed,
+for fixed \(\epsilon>0\), \(j+1\le p^{\epsilon j}\) holds for every
+\(j\ge0\) when \(p^\epsilon\ge2\), and for each of the finitely many
+smaller primes the ratios \((j+1)p^{-\epsilon j}\) are bounded.
+Thus \(\tau(v)\ll_\epsilon v^\epsilon\).  Summing over
+\(L(v,w)\ge N^\beta\) costs at most \(N^{1-\beta+o(1)}\), which
+tends to zero.  This includes equality at the height threshold.
+\end{proof}
+
+The height hypothesis here refers to the speeds used to define the
+labels in \eqref{fold:test}.  A common factor may be divided out
+before these labels are chosen.  One cannot infer that an arbitrary
+test of the old numerator descends under that division.
+
+\subsection{Retained and discarded occurrences}
+
+In a nonempty set \(X\subseteq V\), assign each rational centre
+that occurs in \(X\) to its smallest speed.  With \(q=v/(m,v)\)
+the indicator and fraction retained in row \(v\in X\) are
+\begin{equation}\label{fold:mask}
+ A_v(m)=\ind_{\{v=\min\{u\in X:q\mid u\}\}},
+ \qquad \alpha_v=\frac1v\sum_{m\bmod v}A_v(m).
+\end{equation}
+The assignment is a denominator test since \(u(m/v)\) is integral
+exactly when \(q\mid u\).  For \(0\le r_v\le1\) set
+\[
+ U_{v,r}(t)=\sum_{m\in\Z} A_v(m)\ind_{\{|vt-m|\le r_v/N\}},
+ \qquad U_X(r)=\sum_{v\in X} U_{v,r}.
+\]
+Read \(r_v=0\) as the empty window, which changes only a null set.
+Let \(D_X(r)\) use \(1-A_v(m)\) in place of \(A_v(m)\).  We suppress
+\(r\) when every \(r_v=1\).
+
+\begin{corollary}[Selection and the two pair moments]\label{fold:select}
+Write \(U=U_X(r)\), \(D=D_X(r)\), and
+\[
+          y=\E U=\frac2N\sum_{v\in X}\alpha_v r_v,\qquad
+          m_*=\E(U+D)=\frac2N\sum_{v\in X}r_v .
+\]
+For every table, \(\E U^2\le6\) and \(\E[D U_X]\le6\).
+The first bound also holds if the representatives are chosen in a
+larger table and only the rows of \(X\) are counted.
+When \(r_v/v\) is nonincreasing with \(v\) in \(X\), the union of all
+hits of widths \(r_v/N\) in phase is exactly \(\{U>0\}\).  In particular
+\[
+ \Pr(U_X=0)=G_N(X),\qquad 1-G_N(X)\le\E U_X\le2|X|/N .
+\]
+Under the hypotheses of Proposition~\ref{fold:pair} on \(X\) and
+this monotonicity condition,
+\begin{equation}\label{fold:moments}
+        \E[U(U-1)]=y^2+o(1),\qquad
+        \E[D(U-1)]=(m_*-y)y+o(1).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+No two retained hits have the same centre, and each row contributes
+at most one hit.  Thus \(\E[U(U-1)]\le 4|X|^2/N^2\) by
+Lemma~\ref{fold:cost}.  The same argument bounds the distinct-centre
+part of \(\E[D U_X]\).  Each discarded hit has at most one retained
+partner at the same centre, so the remaining part is at most
+\(\E D\le2\).  These estimates also give \(\E U^2\le 4+2\).
+
+Under monotonicity the representative's arc contains every discarded
+arc at its centre.  This proves the union assertion and gives exactly
+one retained partner for each discarded hit in \(DU\).
+Consequently \(D(U-1)\) counts precisely the ordered pairs with a
+discarded first occurrence and a retained second occurrence at a
+different centre.  Such a pair uses different rows.  Apply
+\eqref{fold:factor} to these two masks and to the two retained masks.
+The omitted same-row products of means total at most \(4|X|/N^2\)
+in each case.  This proves \eqref{fold:moments}.
+\end{proof}
+
+\begin{remark}[A common time displacement]\label{fold:exit}
+Take two times \(t-s/2,t+s/2\) with \(s\ge0\).  A single original
+arc of row \(v\) contains both times exactly when the midpoint \(t\)
+lies within time distance \(1/(Nv)-s/2\) of its centre, up to null
+sets.  Hence the surviving phase parameters and the mean number of
+initial retained occurrences lost by the end are
+\[
+ r_v=(1-Nvs/2)_+,\qquad
+ d(s)=\E U_X-\E U_X(r)=\frac1N\sum_{v\in X}\alpha_v\min(2,Nvs).
+\]
+The same formula counts new occurrences in expectation.  In
+particular \(r_v/v\) is nonincreasing, and the original assignment
+\eqref{fold:mask} works for every \(s\).  The displacement
+\(s=\tau/(NL_*)\) gives \(d(s)=2\sum_{v\in X}
+\alpha_v\min(1,\tau v/(2L_*))/N\).  This counts survival of the
+same real arc.  A row may hit at both ends through different lifts
+when the displacement is large.  For \(Nvs\) bounded by a fixed
+constant and \(N\) sufficiently large, two distinct lifts cannot
+both contribute, since the distance between their integer labels
+would be at most \(vs+2/N<1\).
+\end{remark}

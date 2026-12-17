@@ -1,0 +1,627 @@
+\section{Sampling lattices at distinct rational centres}
+\label{ordinary:section}
+
+We transfer the uniform time law to a union of rational grids.  Two
+features of the transfer will matter later.  A centre shared by several
+grids is sampled just once.  Also, the ordinary lattice and the free
+translates play different roles.  We prove a Haar limit for the ordinary
+lattices with their horizontal labels, and exclude nonzero points of last
+coordinate zero on every free slice.
+
+\subsection{The sampling law}
+
+Use the separated family of \eqref{homogeneous:short} and
+\eqref{homogeneous:embed}, with observations as in
+\eqref{homogeneous:frame}.  In particular
+$W_i=(M_i^{\mathsf T},D_i^{\mathsf T})^{\mathsf T}$,
+$J_i=\operatorname{diag}(I_{s_i},L_i)$, all long side lengths tend
+to infinity and $\det L_i=N$.  The number of boxes and their dimensions
+are fixed.  Let $T>0$ vary with $N$, and let $Y$ be a set of at most $N$
+positive integers.  For fixed $0<c<C$ suppose that
+\begin{equation}\label{ordinary:scale}
+ cT\le y\le CT\quad(y\in Y),\qquad
+             \max_i |J_iW_i|_\infty\le T .
+\end{equation}
+For each fixed $A>0$ we require that eventually there are no solutions
+to
+\begin{equation}\label{ordinary:far}
+ by=uM_i+aD_i,\qquad y\in Y,\quad
+ 0<|b|\le A,\quad |(u,a)J_i^{-1}|_\infty\le A
+\end{equation}
+in any box, with $b,u,a$ integral.  Write
+\[
+ C_y=\{z/y\bmod 1:0\le z<y,\ z\in\Z\},\qquad
+ \mathcal C=\bigcup_{y\in Y}C_y,\qquad Z=|\mathcal C|.
+\]
+Assume $Z\ge\kappa NT$ for a fixed $\kappa>0$.  Since
+$Z\le\sum_y y\le CT|Y|$, this implies $|Y|\gg N$ and $T\gg N$.
+
+For one component write the real matrix as
+$G=\left(\begin{smallmatrix}I_s&B\\0&g\end{smallmatrix}\right)$
+and the ordinary block of its frame as $F_g=[R\mid\ell_g]$.
+The ordinary reduced observation is the class $[g,R]$ under simultaneous
+integral changes of oriented basis.  Let $O_N(t)$ denote the tuple of
+these classes, and $\lambda$ the product of the corresponding Haar
+probabilities.  Integer changes of $t$ leave $O_N(t)$ unchanged.
+
+\begin{theorem}[Ordinary lattices at grid centres]\label{ordinary:centres}
+Under the preceding assumptions, $O_N(t)$ at a uniform point of
+$\mathcal C$ converges in law to $\lambda$, including all profinite
+horizontal labels.  No coprimality between the rows of $Y$ is required.
+
+For any $\mathcal C'\subseteq\mathcal C$ with
+$|\mathcal C'|\ge\eta Z$ for a fixed $\eta>0$, sample uniformly on
+$\mathcal C'$ and choose arbitrary real representatives.  The complete
+uncoloured affine observations are tight.  Every subsequential limit
+has ordinary reduced projection dominated by $\eta^{-1}\lambda$.
+Almost surely in any such limit, simultaneously for all components and
+all $(u,h)\in\Z^{s_i}\times\Z^{m_i}$ with $(u,h)\ne0$,
+\begin{equation}\label{ordinary:horizontal}
+                         (uB_i+h g_i)_{m_i}\ne0 .
+\end{equation}
+\end{theorem}
+
+We first prove the arithmetic estimate behind
+\eqref{ordinary:horizontal}.  We then identify the distribution of
+an index-$p$ superlattice needed to average over prime multipliers.
+The last part of the proof compares the actual centre distribution
+with this average.
+
+\subsection{Intersections with an affine box of grids}
+
+\begin{lemma}\label{ordinary:gcd}
+For $z$ uniform modulo any positive integer $m$, let $R_0=\gcd(z,m)$.
+For any fixed $A>1$ and $H\ge 3$,
+\[
+             \Pr\{H\le R_0\le AH\}\ll_A(\log H)^{-1/2}
+\]
+uniformly in $m$.
+\end{lemma}
+
+\begin{proof}
+The number of primes in $[x,2x]$ is $O(x/\log x)$ for $x\ge2$.
+Indeed the product of primes in $(k,2k]$ divides
+$\binom{2k}{k}\le 4^k$, and rounding the endpoints costs at most a
+bounded number of terms.  Summing over dyadic intervals gives
+\[
+ \sum_{p\le x}\frac1p\ll\log\log(3x),\qquad
+ \sum_{p\le x}\frac{\log p}{p-1}\ll\log(2x).
+\]
+Put $B=\exp(\sqrt{\log H})$.  The expectation of
+$\sum_{p\le B}\ord_p(R_0)\log p$ is at most
+$\sum_{p\le B}(\log p)/(p-1)$, by summing the bounds $p^{-a}$ for
+divisibility by $p^a$.  This controls the probability that $R_0\ge H$
+and all its prime factors are at most $B$, by division by $\log H$.
+
+Otherwise write $R_0=pr$ with some prime $p>B$.  For $k\mid m$,
+\[
+ \Pr(R_0=k)=\frac1k\prod_{\ell\mid m/k,\ \ell\ {\rm prime}}
+                    \left(1-\frac1\ell\right).
+\]
+Thus $\Pr(R_0=pr)\le(2/p)\Pr(R_0=r)$.  For fixed $r$, the sum of
+$1/p$ over $p>B$ in $[H/r,AH/r]$ is $O_A(1/\log B)$ by the same
+prime count.  Summing first over $p$ and then over $r$ proves the lemma.
+\end{proof}
+
+\begin{lemma}[Common centres]\label{ordinary:common}
+Let $|Y|\le N$, $cT\le y\le CT$ on $Y$, and let
+\[
+ \mathcal A=\prod_{j=1}^d([-X_j,X_j]\cap\Z),\qquad
+ X_1\ge\cdots\ge X_d\to\infty,\qquad \prod_j X_j\asymp N
+\]
+with fixed $d\ge1$.  On any subset of $\mathcal A$ use the positive
+integers $v_a=|U+aD|\le CT$, for an integer $U$ and integer column $D$.
+Repetitions are allowed.  Suppose
+\begin{equation}\label{ordinary:height}
+ \min_{a,y} H(y,a)\longrightarrow\infty,\qquad
+ H(y,a)=\frac{\max(v_a,y)}{\gcd(v_a,y)} .
+\end{equation}
+The minimum ranges over the used indices and $Y$, with empty minimum
+infinite.  Then
+\begin{align}
+ \left|\mathcal C\cap\bigcup_a C_{v_a}\right|&=o(NT),
+                                                   \label{ordinary:exact}\\
+ \#\{t\in\mathcal C:\exists a,\ \|v_at\|\le\delta/N\}
+                         &\ll\delta NT+o(NT)       \label{ordinary:near}
+\end{align}
+for every fixed $\delta>0$, with the implied constant independent of
+$\delta$.  There is no bound on the coefficients of the affine form.
+\end{lemma}
+
+\begin{proof}
+For \eqref{ordinary:near}, after counting exact coincidences, the
+nonzero distances at most $\delta/N$ contribute at most $2\delta y/N$
+for each $a,y$.  Indeed multiplication by $v_a$ on $C_y$ gives the
+grid of denominator $y/\gcd(v_a,y)$ with equal multiplicities.  Sum
+over the $O(N)$ indices and the rows.  We prove \eqref{ordinary:exact}
+in several steps.
+
+\smallskip
+\noindent\emph{A simultaneous affine form.}
+Discard $v_a<\epsilon T$, at a cost of $O(\epsilon NT)$ distinct
+centres.  Split the remaining indices according to the sign of $U+aD$
+and work with one sign.  Regard each pair $(y,a)$ as an edge, carrying
+the set $C_y\cap C_{v_a}$ of size $\gcd(y,v_a)$.  Edges with
+$H(y,a)>N^2$ together contribute $O(T)$, by summing their sizes.
+
+For any two retained neighbours $a,a'$ of the same $y$, comparison of
+their reduced ratios to $y$ gives
+\[
+                 b v_a=b' v_{a'},\qquad 1\le b,b'\le N^4 .
+\]
+All rows $b(1,a)-b'(1,a')$ so obtained annihilate the column
+$(U,D^{\mathsf T})^{\mathsf T}$, which is nonzero if any edges remain.
+They have a common nonzero primitive integral null vector
+$(c_0,\ldots,c_d)^{\mathsf T}$ of size $N^{O_d(1)}$.  Indeed, for a
+maximal independent set of $k$ rows, take signed maximal minors in
+$k+1$ columns containing an invertible $k$-column minor and pad by
+zeros.  Divide out the gcd.  For $k=0$ take a coordinate vector.
+The affine form $f(a)=c_0+\sum_j c_j a_j$ has $O(N/X_d)=o(N)$ zeros
+in the original box, by solving for one variable if it is nonconstant.
+Their grids cost $o(NT)$.  On the remaining edges we have
+\begin{equation}\label{ordinary:ratio}
+               v_a=P_y f(a),\qquad P_y\in\Q\setminus\{0\} .
+\end{equation}
+The scalar $P_y$ is common to all neighbours of a given row $y$.
+It can change from row to row.
+
+\smallskip
+\noindent\emph{Induction on the number of variables.}
+We bound the union of the intersections carried by any remaining edge
+set satisfying \eqref{ordinary:ratio}.  The primitive form $f$ can now
+depend only on a suffix of $e$ original variables, renumbered
+$1,\ldots,e$ with lengths $X_1\ge\cdots\ge X_e$ in this paragraph
+and below.  All counts of indices still use the entire original box.
+For $e\ge1$ impose the bound
+\begin{equation}\label{ordinary:size}
+        \max |f|\le \exp(X_1^{D_0}),\qquad D_0=10(d+1)
+\end{equation}
+on the suffix box.  It holds initially since $N\ll X_1^d$ there.
+The assertion is that the union has size $o(NT)$.  We prove it by
+induction on $e$, treating the case $e=0$ below with the case of no
+short variables.  We may pass to subsequences to fix any of the
+finitely many choices of the splitting index that follows.
+
+Write $G_j=\gcd(c_1,\ldots,c_j)$, with gcd zero for an all-zero list.
+Take the first $1\le j<e$ with
+\begin{equation}\label{ordinary:split}
+             G_j=0\quad\text{or}\quad G_j>\exp(X_{j+1}^{D_0}).
+\end{equation}
+If none exists take $j=e$.  Write $s=(a_{j+1},\ldots,a_e)$ for the
+short variables, an empty tuple when $j=e$.  Set
+\[
+ d_s=\gcd\left(G_j,c_0+\sum_{t>j}c_t a_t\right),\qquad k(a)=f(a)/d_s .
+\]
+If $G_j=0$, then $d_s=|f(a)|>0$ on all used edges and $|k(a)|=1$.
+If $j=e$, primitivity gives $d_s=1$.  When $e=0$, take the tuple $s$ empty and set $d_s=1$,
+$k=f=\pm1$ directly.
+
+\smallskip
+\noindent\emph{A tail bound on the box side.}
+For fixed $K$ discard the points $z/v_a$ of each used grid, with
+$0\le z<v_a$, for which
+\begin{equation}\label{ordinary:tail}
+                        \gcd(v_a,z,|k(a)|)>K .
+\end{equation}
+The limsup of the cost divided by $NT$ tends to zero as $K\to\infty$.
+We count once per index here, independently of its number of edges.
+Only $G_j>0$ needs analysis.
+
+For a prime $p$, take the earliest $t\le j$ with
+$\ord_p(c_t)=\ord_p(G_j)$, using $\ord_p(0)=\infty$.  If
+$\ord_p(d_s)<\ord_p(G_j)$, then $p\nmid k(a)$.  Otherwise the
+coefficient of $a_t$ in $k(a)$ is a unit modulo $p$ after all other
+coordinates have been fixed.  Hence $p\mid k(a)$ selects a proportion
+at most $1/p+O(1/X_t)$ of the full box.  Requiring also $p\mid v_a,z$
+costs at most $CT/p$ points per selected index.
+
+For this $t$ sum the estimate up to $B_t=X_t^{2D_0+2}$.  For $t=1$,
+the primes exceeding $B_1$ dividing any particular nonzero $k(a)$ have
+reciprocal sum at most $X_1^{D_0}/(B_1\log B_1)=o(1)$ by
+\eqref{ordinary:size}.  For $t>1$ every prime assigned to $t$ divides
+$G_{t-1}$, and $1\le G_{t-1}\le\exp(X_t^{D_0})$ by the choice of $j$.
+The same reciprocal bound with $X_t,B_t$ follows.  Thus the cost from
+primes $p>P$ divided by $NT$ is at most
+\[
+ O\left(\sum_{p>P}\frac1{p^2}
+     +\sum_{t\le j}\frac{\log\log(3B_t)}{X_t}\right)+o(1)
+                   \ll 1/P+o(1).
+\]
+For $p\le P$ the cost of $p^b\mid v_a,z$ divided by $NT$ is
+$O(p^{-b})$.  Choose $P$ large, then $b$ large, and use
+$K\ge\prod_{p\le P}p^b$.  This proves the tail assertion even when
+$|k(a)|$ does not divide $v_a$.
+
+\smallskip
+\noindent\emph{Large heights on the other side.}
+Fix $K$ and group edges by $y,s$.  Write $|P_y|d_s=A/B$ in lowest
+terms.  For all edges in this group, $v_a=A k'$ with
+$k'=|k(a)|/B$ a positive integer.  At a surviving intersection
+$z/v_a=z_y/y\bmod1$ put
+\[
+ g_0=\gcd(z,k')\le K,\quad h_0=\gcd(A,y),\quad
+ t_0=A/h_0,\quad Y'=y/h_0,\quad u_0=\gcd(z_y,Y').
+\]
+Multiplying the point by $A$ gives reduced denominator $k'/g_0$
+from the first expression and $Y'/u_0$ from the second, since
+$\gcd(t_0,Y')=1$.  Consequently
+\begin{equation}\label{ordinary:charge}
+ \frac{v_a}{y}=\frac{t_0g_0}{u_0},\qquad
+ u_0\asymp_{K,\epsilon} t_0,\qquad H(y,a)\ll_{K,\epsilon}t_0 .
+\end{equation}
+Here we used $\epsilon T\le v_a\le CT$ and $cT\le y\le CT$.
+Most importantly, $t_0$ and $Y'$ are fixed throughout the group.
+For $z_y$ uniform modulo $y$, its residue modulo $Y'$ is uniform.
+Lemma~\ref{ordinary:gcd} bounds the proportion of the grid of $y$
+that can occur in \emph{any} surviving intersection of this group by
+$O_{K,\epsilon}((\log t_0)^{-1/2})$ as $t_0\to\infty$.
+
+If $s$ is empty, \eqref{ordinary:height} forces $t_0\to\infty$
+uniformly in every group with a surviving intersection.  Summing over
+$y$ and then letting $K\to\infty$ proves the assertion in this case,
+including the base of the induction.  Otherwise put
+\[
+                  S=\prod_{t>j}X_t,\qquad H_1=\exp(S^4).
+\]
+For a group with a surviving intersection on an edge of height
+$>H_1$, the proportion above is $O_{K,\epsilon}(S^{-2})$.
+There are $O_d(S)$ choices of $s$ per row, and $S\to\infty$.
+Thus these edges cost $o(NT)$ after the tail removal.
+
+\smallskip
+\noindent\emph{Descent for the remaining edges.}
+For the edges of height at most $H_1$, we may count all centres again.
+Any two neighbours of a fixed $y$ satisfy $b v_a=b'v_{a'}$ with
+$1\le b,b'\le H_1^2$.  By \eqref{ordinary:ratio},
+$b f(a)=b'f(a')$.  With $c'=(c_0,c_{j+1},\ldots,c_e)^{\mathsf T}$,
+\[
+               \big(b(1,s)-b'(1,s')\big)c'\equiv0\pmod{G_j},
+\]
+where modulus zero means equality.  The short rows in parentheses
+cannot have full rank.  For $G_j=0$ this follows from $c'\ne0$.
+Otherwise, a full-rank square minor with determinant $\Delta_0\ne0$
+would give $G_j\mid\Delta_0 c'_t$ for every entry by the adjugate
+identity.  Primitivity gives $G_j\mid\Delta_0$, while
+\[
+                 |\Delta_0|\ll_d(S H_1^2)^{d+1}<G_j
+\]
+eventually by $S\le X_{j+1}^{d}$, \eqref{ordinary:split} and
+$D_0>4d$.
+
+The minor construction now gives a primitive nonzero affine form
+$f'(s)$ annihilating these rows over the integers.  Its maximum size
+on the short box is at most $(S H_1^2)^{O_d(1)}$, which satisfies
+\eqref{ordinary:size} with $X_{j+1}$ as the new largest length.
+Its zeros again cost $o(NT)$ over the original box.  On the remaining
+edges $b f'(s)=b'f'(s')$ gives \eqref{ordinary:ratio} with new
+row scalars.  There are strictly fewer variables, so induction applies.
+Letting $K\to\infty$ disposes of \eqref{ordinary:tail} at this step.
+Finally sum the two signs and let $\epsilon\downarrow0$.
+\end{proof}
+
+\subsection{Smoothing and horizontal points}
+
+\begin{lemma}\label{ordinary:zero}
+Under the hypotheses of \cref{ordinary:centres}, the complete affine
+observations at any of the indicated samples are tight and all their
+limits satisfy \eqref{ordinary:horizontal}.  For the full sample, pass
+to a subsequence on which the reduced ordinary law converges to $\mu$
+and $L_iD_i/T\to c_i$ in every box.  Write $R_\sigma$ for the joint
+real upper shear adding $\sigma x c_i$ to the last coordinate of a
+point $(x,y)$ in ordinary factor $i$, transporting the labels unchanged.
+Then for each $0<\delta\le1$,
+\begin{equation}\label{ordinary:smooth}
+ \overline\mu_\delta
+    =\frac1{2\delta}\int_{-\delta}^{\delta}(R_\sigma)_*\mu\,d\sigma,
+ \qquad
+ \left\|\frac{d\overline\mu_\delta}{d\lambda}\right\|_2
+                    \ll 1+\delta^{-1/2}.
+\end{equation}
+In particular $\overline\mu_\delta$ is absolutely continuous.
+\end{lemma}
+
+\begin{proof}
+Choose first a uniform centre in $\mathcal C$, then add
+$\sigma/(NT)$ with $\sigma$ uniform in $[-\delta,\delta]$, independently.
+The time density on the circle is $W/\E W$, where $W$ counts the arcs
+of radius $r=\delta/(NT)$ at the distinct centres and $\E W=2rZ$.
+To estimate $\E W(W-1)$, allow all ordered pairs of grids and all
+distinct centres on those grids.  For $y,y'\in Y$, put
+$l=\lcm(y,y')$.  Each residue of the difference modulo one on the
+mesh $1/l$ occurs $\gcd(y,y')$ times.  For two real intervals their
+overlap at displacement $v$ equals $f(v)=(2r-|v|)_+$.  Periodising
+and using monotonicity on each half-line, the contribution is at most
+\[
+ \gcd(y,y')\sum_{j\in\Z\setminus\{0\}}f(j/l)
+ \le yy'\int_\R f(v)\,dv=4r^2yy' .
+\]
+This upper bound even permits nonzero integer displacements in the
+sum.  Thus $\E W(W-1)\le 4C^2\delta^2$, while
+$2\kappa\delta\le\E W\le2C\delta$.  It follows that
+$\|W/\E W\|_2\ll1+\delta^{-1/2}$.
+
+By \cref{homogeneous:haar} and Cauchy--Schwarz, the smoothed ordinary
+reduced laws are tight for each fixed $\delta$.  The shift has acted
+by upper shears with parameters $\sigma L_iD_i/T$, which stay in a
+compact set by \eqref{ordinary:scale}.  Applying all inverse shears in
+this compact family to a compact set gives a compact set.  Hence the
+original ordinary reduced laws are tight too.  A subsample of relative
+size at least $\eta$ has density at most $\eta^{-1}$ relative to the
+full sample on centres.  Lifting to full affine observations preserves
+tightness by the compact fibres and local descriptions of
+\cref{homogeneous:charts}, even for arbitrary choices of real
+representatives.  Indeed the projection down to ordinary reduced data
+does not depend on the representatives.  Along the subsequence in the
+statement the smoothed ordinary limit is exactly
+$\overline\mu_\delta$ by continuity.  Testing against $F$ continuous
+of compact support, Cauchy--Schwarz and unweighted convergence for
+$|F|^2$ give
+\[
+       \left|\int F\,d\overline\mu_\delta\right|
+               \ll(1+\delta^{-1/2})\|F\|_{L^2(\lambda)}.
+\]
+This proves \eqref{ordinary:smooth} by $L^2$ duality.
+
+Fix now one box, a slice $u$, and a horizontal bound $A\ge1$.
+Consider the open event that some point other than the zero row on
+this slice has
+$|x|_\infty<A$ and vertical coordinate of absolute value less than
+$\epsilon$, with $0<\epsilon\le1$.  Openness follows by continuing
+the same point in a local chart.  In \eqref{homogeneous:point} a
+nonzero purely vertical point with $(u,a)=0$ escapes this region.
+Every other relevant $(u,a)$ gives a positive speed
+$v_a=|uM+aD|\ll_{u,A}T$ for all sufficiently large $N$ by
+\eqref{homogeneous:short} and \eqref{ordinary:scale}.  The coefficients
+$a$ lie in the box with side bounds $A L_j$.  If the height of
+$v_a/y$ stayed bounded for any choices of $a,y$ along a subsequence,
+clearing the bounded reduced numerator and denominator would contradict
+\eqref{ordinary:far}.  Thus \cref{ordinary:common}, with the axes
+reordered and its fixed upper constant enlarged if necessary, applies
+to all these speeds.  By \eqref{ordinary:near}, the open event has
+probability $O_{u,A,\eta}(\epsilon)+o(1)$ even on the subsample.
+Its probability in any limit is at most the same bound without the
+$o(1)$ term, by the open-set inequality for weak convergence.  Let
+$\epsilon\downarrow0$, then take a countable union over the integer
+bounds and slices and the finitely many boxes.  This proves
+\eqref{ordinary:horizontal}.
+\end{proof}
+
+\subsection{A random superlattice of prime index}
+
+\begin{lemma}\label{ordinary:super}
+Fix $m=d+1\ge2$ and a congruence level $q\ge1$.  Let $p\to\infty$
+through primes not dividing $q$.  Let $\Lambda_p$ be a row lattice
+of covolume $p$ in $\R^m$ whose shortest nonzero vector has length
+tending to infinity.  Choose a positive basis $V_p$ for it and a
+matrix $F_p^0\bmod q$ of determinant $p\bmod q$.  Select uniformly
+one of its superlattices of index $p$.  To a positive basis $BV_p$
+of the selected lattice attach the frame $BF_p^0\bmod q$, reducing
+$1/p$ as a unit.  Then the resulting unimodular lattice and its frame
+converge in law to Haar probability at level $q$.
+\end{lemma}
+
+\begin{proof}
+Every superlattice in the statement lies between $\Lambda_p$ and
+$p^{-1}\Lambda_p$.  Thus $B$ has entries in $p^{-1}\Z$ and
+determinant $1/p$, giving the asserted frame of determinant one
+independently of the choice of output basis.  Changing $V_p$ by an
+integral matrix of determinant one and changing $F_p^0$ the same way
+leaves the output unchanged.
+
+Choose a reduced basis by the projected shortest-vector construction
+of \cref{homogeneous:charts}.  In that construction successive
+Gram--Schmidt lengths have ratio at least $\sqrt3/2$ and each row
+length is bounded by a dimension-dependent multiple of its own
+Gram--Schmidt length.  All these lengths therefore diverge.  Reorder
+the rows and their associated lengths together, and adjust a sign
+for orientation, to write
+\[
+ V_p=\operatorname{diag}(l_1,\ldots,l_m)Q_p,\qquad
+ \prod_i l_i=p,\qquad \min_i l_i\to\infty,\qquad l_i\le l_m.
+\]
+The row bounds and determinant one make $Q_p$ precompact in
+$\operatorname{SL}_m(\R)$.  Pass to a subsequence with $Q_p\to Q$
+and $l_i/l_m\to r_i\in[0,1]$ for $1\le i\le d$.
+
+The choice of superlattice is a uniform line in $(\Z/p\Z)^m$.
+The probability that this line lies in the last-coordinate hyperplane
+is $(p^{m-1}-1)/(p^m-1)=O(1/p)$.  Otherwise it is generated by
+$(h,1)$ with $h$ uniform modulo $p$ in $d$ coordinates.  Put
+\[
+ U(z)=\begin{pmatrix}I_d&0\\z&1\end{pmatrix},\qquad
+ A_p=\operatorname{diag}(l_1,\ldots,l_d,l_m/p).
+\]
+A basis and its frame are
+\begin{equation}\label{ordinary:line}
+ G_h=U(h/p)A_pQ_p,\qquad
+ F_h=\begin{pmatrix}I_d&0\\h/p&1/p\end{pmatrix}F_p^0\bmod q .
+\end{equation}
+Changing $h$ to $h+pk$ for integral $k$ changes the pair by the
+left basis change $U(k)$.  We may thus sample $h$ modulo $pq$ and
+write it as $a+qj$, with $a,j$ independent uniform integer vectors
+in $[0,q)^d,[0,p)^d$ respectively.  For fixed $a$ the frame is
+independent of $j$.
+
+Add $\theta$, uniform on $[0,q)^d$ and independent, to $h$ in the
+real matrix only.  This amounts to right translation by
+\begin{equation}\label{ordinary:smear}
+                 Q_p^{-1} U((\theta_i l_i/l_m)_{i\le d}) Q_p .
+\end{equation}
+For fixed $a$, $(h+\theta)/p$ is uniform in $a/p+[0,q)^d$.
+As the lower shear is periodic modulo $q$ on this marked quotient,
+this is the full continuous torus average.  We claim it converges to
+Haar.  Indeed, inverse transpose in both real and finite matrices is
+an automorphism preserving Haar.  The real part becomes an upper
+shear followed by the diagonal
+$\operatorname{diag}(l_1^{-1},\ldots,l_d^{-1},p/l_m)$ and the right
+factor $Q_p^{-\mathsf T}$.  Right translation by this convergent
+factor does not affect a Haar limit.  The fixed frame for each $a$
+may first be made constant on a subsequence.  Changing from identity
+frame to that constant frame by right multiplication of the finite
+coordinate preserves Haar by \cref{homogeneous:charts}.
+
+For precision, the required upper-shear torus average with identity
+frame follows from \cref{homogeneous:haar} with one ordinary box and
+volume $\prod_{i\le d}l_i=p/l_m$.  For each fixed $p$ approximate
+uniform measure on $(\R/q\Z)^d$ by $tD_R$, $t$ uniform on $[0,q]$,
+where $D_R=(1,R,\ldots,R^{d-1})^{\mathsf T}$ with $R$ a positive
+integer.  Each nonconstant Fourier character integrates to zero for
+all sufficiently large $R$ since its frequency pairs nontrivially
+with $D_R$.  Thus the pushed-forward averages for the fixed $p$
+also converge weakly to the continuous torus average.  Choose $R$
+so the error in a metric for weak convergence is below $1/p$ and
+$R>2dp\max_i l_i+2$.  For a nonzero integer row $b$ with
+$|b_i|\le p l_i$, the highest nonzero term of $bD_R$ dominates the
+rest.  This proves \eqref{homogeneous:short} along these choices.
+For $d=1$ the torus average already equals the one-parameter average.
+The claim follows for every $a$ and hence without conditioning.
+
+The translations in \eqref{ordinary:smear} lie in a common compact
+set, so tightness also holds before adding $\theta$.  Let $\xi$ be
+any limit of the unsmoothed laws, with the above choices of limits
+$Q,r_i$.  Averaging the translates of $\xi$ by
+$Q^{-1}U((\theta_i r_i)_i)Q$ gives Haar.  If all $r_i=0$ this suffices.
+Otherwise take $r_i>0$.  The permutation $h\mapsto h+qe_i$ modulo
+$p$ leaves the frame in \eqref{ordinary:line} unchanged before
+returning to a representative, and a change by $pk$ is the allowed
+basis change already noted.  Passing to the limit gives invariance of
+$\xi$ under the nontrivial discrete shear $Q^{-1}U(qr_i e_i)Q$.
+All the above translations commute with this shear.  By
+\cref{homogeneous:shears}, Haar at level $q$ is ergodic for this
+shear, by conjugacy with a nonzero time of an elementary lower flow.
+Extremality of ergodic probabilities implies that almost every
+translated measure in the average equals Haar.  Undoing any such
+translation gives $\xi$ itself equal to Haar.  This proves the lemma.
+\end{proof}
+
+For an ordinary lattice with positive basis $g$ and no nonzero point
+of last coordinate zero, take $P_p=\operatorname{diag}(I_d,p)$.
+Then $\Lambda_p=\Z^m gP_p$ satisfies the lemma.  Indeed, any bounded
+sequence of nonzero vectors would come from a fixed nonzero point of
+$\Z^m g$ along a subsequence, forcing its last coordinate to vanish.
+Fix any horizontal frame at level $q$, and complete it to $F_g\bmod q$.
+In \eqref{homogeneous:T}, resample only the horizontal columns $R$
+modulo $p$ by projecting a uniform determinant-one frame over
+$\Z/p\Z$.  The left kernel of $R$ is a uniform line by transitivity of
+$\operatorname{SL}_m(\Z/p\Z)$ on lines.  Thus the output lattice
+\[
+       \{h/p:h\in\Z^m,\ hR=0\bmod p\}\,gP_p
+\]
+is exactly the random superlattice of \cref{ordinary:super}, with
+$V_p=gP_p$ and $F_p^0=F_gP_p\bmod q$.  Its horizontal output modulo
+$q$ is independent of the chosen completion.  This identifies the
+limit of the resampled operation at each fixed input with the
+horizontal projection of Haar.
+
+\subsection{Comparing the actual prime coordinates}
+
+\begin{proof}[Proof of \cref{ordinary:centres}]
+Take any subsequence and use \cref{ordinary:zero} to obtain $\mu$
+and the limiting real shears in \eqref{ordinary:smooth}.  We show
+$\mu=\lambda$ by testing with continuous compactly supported
+$0\le F\le1$ depending on horizontal labels modulo a fixed $q$.
+For $t\in\mathcal C$ write $m(t)=|\{y\in Y:yt\in\Z\}|$.  We have
+$m(pt)\ge m(t)$ for each prime $p$.
+
+Take any finite nonempty set $\mathcal P$ of primes larger than $q$
+and set
+\[
+ Q_0=\prod_{p\in\mathcal P}p,\qquad
+ A_0=\sum_{p\in\mathcal P}\frac1p,\qquad
+ \alpha_p=\frac1{pA_0}.
+\]
+Integer changes of time do not change the reduced observation.
+Using \eqref{homogeneous:times}, we find
+\begin{align}
+ \frac1Z\sum_{t\in\mathcal C}\sum_p\alpha_p F(T_pO_N(t))
+ &=\frac1Z\sum_{y\in Y}y\,\E_{z\bmod y}
+         \sum_p\alpha_p\frac{F(O_N(pz/y))}{m(z/y)}
+                                                     \notag\\
+ &\ge\frac1Z\sum_{y\in Y}y\,\E_{z'\bmod Q_0 y}
+       \left[\left(\sum_p\alpha_p p\,\ind_{p\mid z'}\right)
+           \frac{F(O_N(z'/y))}{m(z'/y)}\right].
+                                                \label{ordinary:prime}
+\end{align}
+Indeed replacing $m(z/y)$ by $m(pz/y)$ cannot increase a term.  Among
+multiples of $p$ modulo $Q_0y$, the quotient $z'/p$ is uniform modulo
+$y$, even if $p\mid y$.  The inner prime sum at uniform $z'$ has
+mean one and variance $\sum_p\alpha_p^2(p-1)\le A_0^{-1}$ by the
+Chinese remainder theorem.  Setting this sum equal to one instead
+costs at most $A_0^{-1/2}\sum_y y/Z\ll A_0^{-1/2}$ by Cauchy--Schwarz.
+The resulting expression counts each distinct centre once.  Passing
+to the limit for this fixed set of primes gives
+\begin{equation}\label{ordinary:major}
+        \int F\,d\mu
+   \le \sum_{p\in\mathcal P}\alpha_p\int F(T_p X)\,d\mu(X)
+                   +O(A_0^{-1/2}).
+\end{equation}
+
+For a fixed input $X$ let $E_p(X)$ denote the expectation of
+$F(T_p X)$ after independently resampling the horizontal frames modulo
+$p$ in each component as above.  This uses only the real lattices and
+their horizontal labels modulo $q$.  It is well defined in all basis
+charts because changes of basis preserve the uniform finite frame law.
+By \cref{ordinary:zero,ordinary:super} and the product of the independent
+resamplings,
+\begin{equation}\label{ordinary:resample}
+            E_p(X)\ \longrightarrow\ \int F\,d\lambda
+                      \qquad\text{for $\mu$-almost every $X$}.
+\end{equation}
+The actual labels modulo distinct primes need not be independent
+under $\mu$.  To compare them to the resampled averages, take dyadic
+$P>q$ and let $\mathcal P_P$ be the primes in $[P,2P)$.  Retain the
+blocks with $J=|\mathcal P_P|\ge\sqrt P$.  Define
+\[
+ b_p=\frac{1/p}{\sum_{l\in\mathcal P_P}1/l},\qquad
+ W_P(X)=\sum_{p\in\mathcal P_P} b_p\big(F(T_p X)-E_p(X)\big).
+\]
+Under $\lambda$, conditional on the real lattices and the level-$q$
+horizontal frames, the summands in parentheses are independent and
+centred by \cref{homogeneous:charts,homogeneous:actions}.  In fact
+the reduced output at level $q$ uses only levels $q$ and $p$ here.
+A centred variable in $[-1,1]$ has exponential moment at parameter
+$t$ at most $\cosh t\le e^{t^2/2}$ by convexity.  Since
+$\sum_p b_p^2\le\max b_p\le 2/J$, the exponential moment bound at
+$t=\epsilon J/2$ for $W_P$ and $-W_P$ gives
+\begin{equation}\label{ordinary:concentration}
+      \lambda\{|W_P|>\epsilon\}\le2\exp(-\epsilon^2 J/4).
+\end{equation}
+
+For each $\epsilon>0$ choose $\delta_0\in(0,1]$ so that
+\[
+ |W_P(R_\sigma X)-W_P(X)|\le\epsilon
+                     \quad\text{whenever }|\sigma|\le\delta_0/P.
+\]
+This holds uniformly in $X,P$ since $T_pR_\sigma=R_{p\sigma}T_p$,
+resampling commutes with real shears, and $F$ is continuous of compact
+support, hence continuous in the uniform norm under small translations.
+By \eqref{ordinary:smooth} and \eqref{ordinary:concentration},
+\[
+ \begin{aligned}
+ \mu\{|W_P|>2\epsilon\}
+ &\le \overline\mu_{\delta_0/P}\{|W_P|>\epsilon\}\\
+ &\ll_{\delta_0}(1+\sqrt P)\exp(-\epsilon^2J/8)=o(1).
+ \end{aligned}
+\]
+Here the limit in $N$ was taken before $P$ was chosen.  We have used
+\eqref{ordinary:smooth} for the same limiting measure at each fixed
+positive width.  Since $|W_P|\le1$, we obtain $\int W_P\,d\mu\to0$.
+
+The omitted dyadic blocks have summable total reciprocal prime mass,
+bounded above in the tail by $\sum_{P\ {\rm dyadic}}P^{-1/2}$.
+The sum of reciprocal primes diverges, as the partial Euler products
+for the harmonic series are unbounded.  We can therefore choose
+$\mathcal P$ in \eqref{ordinary:major} to be finite unions of complete
+retained blocks with smallest endpoint and $A_0$ both tending to
+infinity.  The block estimate permits replacing each block average
+by its resampled average with total error $o(1)$.  Now bounded
+convergence in \eqref{ordinary:resample} gives
+$\int F\,d\mu\le\int F\,d\lambda$.  At each finite level these tests
+compare two probabilities, so equality holds.  The finite levels
+determine the full reduced law.
+
+Finally the ordinary reduced sample law on any $\mathcal C'$ in the
+statement is bounded by $\eta^{-1}$ times the full sample law.  This
+inequality passes to limits against nonnegative continuous tests.
+Combined with \cref{ordinary:zero} it proves the remaining assertions.
+\end{proof}

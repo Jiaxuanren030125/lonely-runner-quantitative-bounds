@@ -1,0 +1,510 @@
+\section{Tightness of the subpower coefficients}\label{weak:section}
+
+Consider triples whose relation heights are at most $N^{o(1)}$.
+Even in this range the heights could diverge faster than any prescribed
+power of $\log N$. We will show that a fixed coefficient bound captures
+all but an arbitrarily small amount of the integrated weight. The
+argument uses the pointwise bound on completions in all three directions.
+
+\begin{theorem}\label{weak:tight}
+Let $V$ consist of $n\le N$ distinct positive integer speeds, with
+$\max V\le N^A$ for a fixed $A$, and allow any common divisor.
+Take a family of ordered triples $e=(v_1,v_2,v_3)$ of distinct members
+of $V$, each triple occurring at most once. For each triple fix a
+primitive integer relation
+\[
+   \sum_{i=1}^3 h_i v_i=0,\qquad h_1h_2h_3\ne0,\qquad
+   H_e=\max_i |h_i|\le N^{o(1)}.
+\]
+Suppose that for some fixed $D>2$,
+\[
+   \max_{i<j} L(v_i,v_j)\ge N^{D-o(1)},\qquad
+   L(v,w)=\frac{\max(v,w)}{\gcd(v,w)}.
+\]
+The exponents are uniform over the family. With $t$ uniform on $\T$,
+let $p_e(t)$ be nonnegative measurable weights supported on
+$\|v_i t\|\le 1/N$ for all $i$. For each choice of distinct positions
+$i,j$ and actual rows $a,b$, assume
+\begin{equation}\label{weak:capacity}
+    \sum_{e\,:\,v_i=a,\ v_j=b} p_e(t)\le K
+\end{equation}
+almost everywhere for a fixed $K$. Then, writing
+$W_e=N^2\int_{\T} p_e(t)\,dt$, we have
+\begin{equation}\label{weak:tail}
+   \lim_{M\to\infty}\limsup_{N\to\infty}
+       \frac{1}{N^2}\sum_{e\,:\, H_e>M} W_e=0.
+\end{equation}
+\end{theorem}
+
+Proposition~\ref{wlarge:large} treats the range where
+$\log H_e\ge(\log N)^{33/100}$. Below this threshold we alternate two
+operations. A rational vector representation bounds the possible prime
+divisors of certain factors of the coefficients. We then extract a
+common factor at each row, reducing the bound on the remaining
+coefficients. The original speeds and nearest integers are used at
+every step.
+
+\subsection{Congruence bounds after factors have been extracted}
+
+For each $N$ we may set all weights to zero on the union of the
+finitely many exceptional null sets in \eqref{weak:capacity}.
+On a triple we use the subscript $i$ for an object attached to the
+row $v_i$. The integers $h_i$ may depend on the triple.
+If $v_k/v_i=a/b$ in lowest terms, then
+\[
+      \frac{v_j}{v_i}=-\frac{h_i b+h_k a}{h_j b}.
+\]
+Hence $L(v_i,v_j)\le 2H_e L(v_i,v_k)$. All three heights are at least
+$N^{D-o(1)}$, in particular at least $N^{1+\eta}$ for some fixed
+$\eta>0$. On the support of $p_e$ the nearest integers $m_i$ to
+$v_i t$ satisfy
+\begin{equation}\label{weak:numerator}
+             \sum_i h_i m_i=0,
+\end{equation}
+since this integer has absolute value at most $3H_e/N<1$ for large $N$.
+Apply Corollary~\ref{wterminal:class}.
+For the first estimate below take modulus $1$ and use
+\eqref{weak:capacity}. For the second take the position of a
+coefficient of absolute value $H_e$ as the missing position, use
+modulus $H_e$ and invoke primitivity and \eqref{weak:numerator}.
+This gives
+\begin{equation}\label{weak:mass}
+   \sum_{e\,:\,v_i=a,\ v_j=b} W_e\ll_K 1,\qquad
+   W_e\ll_K H_e^{-1}.
+\end{equation}
+
+Suppose that each row has a fixed positive integer $D_v$, common to
+all positions, such that on the current triples
+\begin{equation}\label{weak:invariant}
+   h_i=D_i f_i,\qquad f_i\in\Z\setminus\{0\},\qquad
+   |f_i|\le e^J,\qquad J\to\infty,\quad J=o(\log N).
+\end{equation}
+Here $D_i=D_{v_i}$. Fix the two rows in positions $i,j$ and let $k$
+be the remaining position. For $1\le q\le e^J$, restrict to
+completions with $q\mid f_k$ and with $(f_i,f_j)$ in one primitive
+class modulo $q$, up to simultaneous multiplication by a unit.
+The sum of $W_e$ over these completions satisfies
+\begin{equation}\label{weak:class}
+                  \sum W_e\ll_K 1/q.
+\end{equation}
+Indeed, if $(a,b)$ represents the class, all corresponding
+$(h_i,h_j)$ are unit multiples of $(D_i a,D_j b)$ modulo $q$.
+When a completion exists this last pair is primitive modulo $q$
+because $q\mid h_k$ and $h$ is primitive. This argument allows
+nonunits among $D_i,D_j$. The two original rows and their nearest
+integers satisfy the same congruence with these coefficients.
+By Lemma~\ref{wterminal:moduli}, $N^2$ times the measure of the
+common event is at most $4/q+O(N^{-\eta})$. Use
+\eqref{weak:capacity} on this event and $qN^{-\eta}=o(1)$.
+The bound also applies for a fixed rational slope $f_i/f_j$,
+since $\gcd(f_i,f_j)$ is coprime to $q$ on every such completion.
+
+\subsection{Extracting one factor per row}\label{weak:step}
+
+\begin{lemma}\label{weak:contract}
+Under the hypotheses of Theorem~\ref{weak:tight}, let the current
+row factors satisfy \eqref{weak:invariant}.
+Suppose that each used row has one nonzero rational vector
+$X_v=g_v Y_v$, with $g_v>0$ rational and $Y_v$ a primitive integer
+vector. Suppose that on each triple
+\[
+      \sum_i f_i X_i=0
+\]
+and that the vectors in each used pair are nonparallel.
+Write $s_v(p)=\nu_p(g_v)$, and take $C=20$. Require for every used row
+and every used pair
+\begin{equation}\label{weak:support}
+   \sum_{\substack{p\le e^J\\s_v(p)\ne0}}\log p\le J^C,\qquad
+   \sum_{\substack{p\le e^J\\p\mid Y_v\wedge Y_w}}\log p\le J^C.
+\end{equation}
+The second sum uses divisibility of every coordinate of the exterior
+product. After removing triples of total weight
+$o(N^2(\log J)^{-8})$, there are positive integers $E_v$, one per
+row, such that on all remaining triples
+\begin{equation}\label{weak:gain}
+           E_i\mid f_i,\qquad \log|f_i/E_i|\le J^{9/10}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each triple and each permutation $i,j,k$ of its positions put
+\[
+   b_k=\prod_{p\le e^J}
+        p^{(\min(s_i(p),s_j(p))-s_k(p))_+},\qquad
+   r_k=f_k/b_k.
+\]
+The vector equation implies $b_k\mid f_k$. In fact the least
+$p$-adic valuation of a coordinate of $X_i$ is $s_i(p)$, by
+primitivity. Suppress $p$ in the notation and put $m=\min(s_i,s_j)$.
+The equation gives $s_k+\nu_p(f_k)\ge m$. If $p^\nu\mid r_k$ with
+$\nu\ge1$, then
+\[
+     s_k+\nu_p(f_k)-m=(s_k-m)_++\nu_p(r_k)\ge\nu.
+\]
+Divide the vector equation by $p^m$ and reduce modulo $p^\nu$,
+using inverses of denominators coprime to $p$. What remains is
+\[
+              f_i\,p^{-m}X_i+f_j\,p^{-m}X_j=0\pmod {p^\nu}.
+\]
+One of the two vectors has a unit coordinate. If it is the first,
+then $f_j$ must be a unit, since $p\mid f_k$ and
+$\gcd(f_i,f_j,p)=1$. That coordinate fixes $f_i/f_j$ modulo $p^\nu$.
+Interchanging the positions covers the other case. Thus $q\mid r_k$
+determines at most one primitive class of $(f_i,f_j)$ modulo $q$ for
+fixed rows $v_i,v_j$, by the Chinese remainder theorem. If $s_i=s_j$,
+both vectors have a unit coordinate, and the congruence also forces
+$p^\nu\mid Y_i\wedge Y_j$. Otherwise at least one of $s_i,s_j$ is
+nonzero. Consequently all possible prime divisors of $r_k$ for this
+fixed pair have total logarithm at most $3J^C$ by
+\eqref{weak:support}.
+
+For $p\le e^{\sqrt J}$ sum \eqref{weak:class} with $q=p^\nu$ and
+weight $\log p$. By Lemma~\ref{wterminal:primes} the total weighted
+logarithm of these small prime factors, with multiplicities, satisfies
+\[
+  \sum_e W_e\sum_k\sum_{p\le e^{\sqrt J}}\nu_p(r_k)\log p
+      \ll_K N^2\sum_{p\le e^{\sqrt J}}\frac{\log p}{p-1}
+      \ll_K N^2\sqrt J.
+\]
+Discard triples where the inner sum for any position exceeds
+$J^{7/10}$. This costs $O_K(N^2J^{-1/5})$ in weight. Given the other
+two rows, the small prime part now has at most $\exp(J^{7/10})$
+possible values. The remaining factors use at most $\sqrt J$
+primes with multiplicity from a list of size $O(J^C)$. Applying
+\eqref{weak:class} with $q=|r_k|$ to each possible value, we may
+therefore impose
+\begin{equation}\label{weak:remainder}
+                \log|r_k|\le J^{3/4}\qquad(k=1,2,3)
+\end{equation}
+at additional cost
+$O_K(N^2)\exp(J^{7/10}+O_C(\sqrt J\log J)-J^{3/4})$.
+
+For $p\le e^J$ define, on the full set of currently used rows,
+\[
+     u_p=N^{-1}\#\{v:s_v(p)\ne0\},\qquad
+     \mathcal S=\{p\le e^J:u_p\ge J^{-2C}\}.
+\]
+By \eqref{weak:support},
+$\sum u_p\log p\le J^C$ and $\sum_{p\in\mathcal S}\log p\le J^{3C}$.
+For a prime outside $\mathcal S$ in this range, the weight of
+triples with two nonzero valuations is $O_K(N^2 u_p^2)$ by
+\eqref{weak:mass}. Discard these triples over all such primes at
+total cost $O_K(N^2J^{-C})$. For the survivors, the part of $b_i$
+outside $\mathcal S$ equals
+\begin{equation}\label{weak:row}
+        E_i=\prod_{\substack{p\le e^J\\p\notin\mathcal S}}
+                       p^{(-s_i(p))_+}.
+\end{equation}
+Indeed at most one of the three valuations is nonzero at each such
+prime. This formula depends only on the row and the fixed set
+$\mathcal S$. With $B_i=b_i/E_i$ we have
+$f_i=E_i B_i r_i$, where $B_i$ uses only primes in $\mathcal S$.
+An unused row can be assigned $E_v=1$.
+
+\medskip
+\noindent\emph{The remaining factors.}
+Suppose along a subsequence that the remaining triples violating
+the size bound in \eqref{weak:gain} have total weight
+$\gg N^2(\log J)^{-8}$.
+By \eqref{weak:remainder}, on them
+$\max_i\log B_i\ge J^{9/10}/2$. Partition this maximum into intervals
+with successive endpoints in ratio $1+1/\log J$ and denote the lower
+endpoint by $R$. Partition each $\log B_i/R$ into intervals of width
+$1/\log J$. There are $(\log J)^{O(1)}$ classes. Keeping a heaviest
+class and passing to a subsequence gives, uniformly in that class,
+\begin{equation}\label{weak:range}
+\begin{gathered}
+     J^{9/10}/3\le R\le J,\qquad
+     W_*=\sum W_e\ge N^2 R^{-o(1)},\\
+     B_i=\exp((t_i+o(1))R),\qquad 0\le t_i\le1,\quad
+     \max_i t_i=1,\qquad \log|r_i|=o(R).
+\end{gathered}
+\end{equation}
+Call a position active if $t_i>0$. Normalize the weights in this
+class to probabilities $W_e/W_*$, and keep this probability measure
+fixed through subsequent deletions.
+
+Set $M_0=5C$ and $\delta=1-1/(2M_0)$. For large $J$,
+$\sum_{\mathcal S}\log p\le R^{M_0}$. For any prime set $\mathcal P$
+and any $0<\lambda<1$, the number of positive integers at most
+$\exp((u+o(1))R)$ supported on $\mathcal P$ is at most
+\begin{equation}\label{weak:euler}
+   \exp\left((\lambda u+o(1))R+
+                     O_\lambda\left(\sum_{p\in\mathcal P}p^{-\lambda}\right)
+       \right).
+\end{equation}
+This follows by summing the $\lambda$th inverse powers over all
+products of these primes. A set of $m$ primes has
+$\sum p^{-\lambda}\ll_\lambda m^{1-\lambda}$, by comparison with
+the first $m+1$ positive integers. Thus $\mathcal S$ permits the
+bound $\exp((\delta u+o(1))R)$, and a set of size $R^{1+o(1)}$
+permits $\exp(o(R))$ for bounded $u$, by taking arbitrarily small
+fixed $\lambda>0$.
+
+Fix $v_i,v_j$ and the rational slope $f_i/f_j$. For each possible
+$B_k$ apply \eqref{weak:class} once with $q=B_k$. The sum over all
+these completions is at most
+\begin{equation}\label{weak:slope}
+        \exp\bigl((-(1-\delta)t_k+o(1))R\bigr)
+\end{equation}
+by the preceding count and the lower bound on $B_k$ in
+\eqref{weak:range}. There is no need to enumerate the missing
+row factor $E_k$.
+
+\medskip
+\noindent\emph{A second moment for each active position.}
+For $p\in\mathcal S$ set
+$R_{k,p}=\Pr(s_i(p)=s_j(p)<s_k(p))$. If $k$ is active, then
+\begin{equation}\label{weak:second}
+            \sum_{p\in\mathcal S} R_{k,p}^2\log p\ll R.
+\end{equation}
+Sample the ordered pair of rows in positions $i,j$ according to its
+marginal distribution. Conditional on this pair, sample two independent
+completions, with coefficients $f$ and $f'$. Whenever the indicated
+event occurs for both completions at $p$, division by the common
+$p$-power of the two fixed vectors and reduction modulo $p$ gives
+the same nonzero linear equation on both coefficient pairs. Hence
+$p\mid f_i f'_j-f_j f'_i$. The factors $E_i,E_j$ are fixed units
+at $p$, so the same prime divides
+\[
+       B_i r_i B'_j r'_j-B_j r_j B'_i r'_i.
+\]
+When nonzero, this integer has logarithmic absolute value at most
+$(2+o(1))R$. Its vanishing is equality of the rational slopes.
+Write $W_{ab,\theta}$ for the weight of triples on the fixed rows
+$a,b$ of slope $\theta$ and $W_{ab}=\sum_\theta W_{ab,\theta}$.
+By \eqref{weak:slope}, the probability of equality is
+\[
+    \frac1{W_*}\sum_{a,b\,:\,W_{ab}>0}
+                 \frac{\sum_\theta W_{ab,\theta}^2}{W_{ab}}
+       \le \frac{N^2}{W_*}\exp\bigl((-(1-\delta)t_k+o(1))R\bigr).
+\]
+As $t_k>0$, even multiplication by $R^{M_0}$ leaves an $o(1)$
+contribution. Jensen's inequality applied to the conditional
+probabilities proves \eqref{weak:second}. We shall also use
+\begin{equation}\label{weak:minimum}
+  \sum_{p\in\mathcal S}\log p\,
+    \Pr(\text{one of the three valuations is uniquely minimal})
+        \le (3+o(1))R .
+\end{equation}
+Such a prime divides $B_i$ at the unique minimum $i$.
+
+\medskip
+\noindent\emph{Three active positions.}
+Let $R_p$ be the probability that the three valuations are not all
+equal. Equations \eqref{weak:second} and \eqref{weak:minimum} give
+$\sum_{\mathcal S} R_p^2\log p\ll R$, since a nonconstant triple
+has a unique minimum or a unique maximum. Choose
+$c=1/2-1/(8M_0)$ and $P=R^{2M_0-1}$. By Cauchy--Schwarz up to $P$
+and the bound on $\sum_{\mathcal S}\log p$ above $P$,
+\[
+  \sum_{p\in\mathcal S} R_p p^{-c}
+  \ll_c R^{1/2} P^{1/2-c}+R^{M_0}P^{-c}
+  \ll R^{3/4}.
+\]
+For each ordered pair $i,j$ the random set of primes with $s_i<s_j$
+therefore satisfies $\sum p^{-c}\le R^{7/8}$ outside an event
+of probability $o(1)$. Here and below the prime sets are restricted
+to $\mathcal S$. Since these sets depend only on the known pair,
+\eqref{weak:euler} with $\lambda=c$ gives at most
+$\exp((cu+o(1))R)$ integers of size at most $\exp((u+o(1))R)$
+supported on them.
+
+Apply Lemma~\ref{wlarge:modes} to the three copies of the row set,
+using $R$ as scale and the labels $s_v(p)$. Each fixed pair has
+probability at most $N^{-2}R^{o(1)}$ by \eqref{weak:mass} and
+\eqref{weak:range}. The lemma discards $o(1)$ probability and
+places the vertices of each surviving triple in one block.
+For each block and prime let $m_p$ be the modal valuation there.
+The expectation on the surviving triples, measured with the original
+probabilities, of
+\begin{equation}\label{weak:deviations}
+    \sum_{\substack{p\in\mathcal S\\
+          \text{at least two valuations differ from }m_p}}\log p
+\end{equation}
+is at most $R^{1+o(1)}$. The simultaneous partition lets us read
+each mode from any one vertex of a surviving triple.
+
+For each $B_i$ put its complete prime powers with $s_i<m_p$ in
+the lower part and all others in the upper part. Fix positions
+$i,j$ and their rows. The following two sets are determined by them.
+\begin{itemize}
+\item The lower part of $B_i$ is supported on the primes satisfying
+$s_i<m_p$ and $s_j>s_i$. For any such prime, either $i$ is the
+unique minimum or both $i$ and $k$ differ from the mode.
+\item The upper part of the unknown $B_k$ is supported on the
+primes satisfying $s_i>m_p$ and $s_j>m_p$.
+\end{itemize}
+By \eqref{weak:minimum} and \eqref{weak:deviations}, these sets have
+expected logarithmic sum at most $R^{1+o(1)}$ on the surviving
+triples. Markov's inequality, with a factor $\log R$, bounds each
+sum by $R^{1+o(1)}$ after deleting $o(1)$ probability. Do this in
+all directions, also deleting the exceptional pairs from the
+estimate with exponent $c$. The two indicated parts each have
+only $\exp(o(R))$ possibilities by \eqref{weak:euler}.
+
+Now restrict the logarithms of the three upper parts divided by
+$R$ to intervals of width $1/\log R$, keeping a heaviest class.
+The weight is still at least $N^2 R^{-o(1)}$. Passing to a subsequence,
+write the upper parts as $\exp((a_i+o(1))R)$, $0\le a_i\le t_i$.
+For known $i,j$, the upper part of $B_i$ uses primes with
+$s_i<s_j$ and hence has at most $\exp((ca_i+o(1))R)$ possibilities.
+The same bound with $a_j$ holds for the upper part of $B_j$.
+The factors $E_i,E_j$ are fixed, and $r_i,r_j$ each have
+$\exp(o(R))$ possibilities including signs. Thus the rational
+slope is determined within $\exp((c(a_i+a_j)+o(1))R)$ choices.
+The lower part of $B_k$ has at most
+$\exp((\delta(t_k-a_k)+o(1))R)$ possibilities by
+\eqref{weak:euler}. For each choice of slope and $B_k$,
+\eqref{weak:class} gives weight $O_K(1/B_k)$.
+Summing over at most $N^2$ known pairs and using the lower bound
+on the class weight yields
+\[
+                  t_k\le c(a_i+a_j)+\delta(t_k-a_k).
+\]
+Summing the three inequalities would give
+\[
+     (1-\delta)\sum_k(t_k-a_k)+(1-2c)\sum_k a_k\le0,
+\]
+which contradicts $\max t_k=1$.
+
+\medskip
+\noindent\emph{Two active positions.}
+Suppose $i,j$ are active and $k$ is inactive. Put
+$R_p=\Pr(s_i\ne s_j)$. If $s_i\ne s_j$ and there is no unique
+minimum, then $i$ or $j$ is the unique maximum. Thus
+\eqref{weak:second} for these two positions and
+\eqref{weak:minimum} still give $\sum R_p^2\log p\ll R$.
+Apply Lemma~\ref{wlarge:modes} to the weighted projection on $i,j$,
+deleting all preimages of a discarded pair. Its conclusion bounds
+the expected logarithmic sum for primes where both $i,j$ differ
+from their common block mode by $R^{1+o(1)}$ on the survivors.
+Split $B_i,B_j$ into lower and upper parts using this mode.
+
+With $i,k$ known we can read the mode from $i$. The lower part
+of $B_i$ requires $s_i<m_p$ and $s_k>s_i$. This implies that
+$i$ is uniquely minimal or both $i,j$ differ from $m_p$.
+The upper part of $B_j$ requires $s_i>m_p$ and $s_k>m_p$.
+In this latter set, if $s_j=m_p$ it is uniquely minimal, and
+otherwise both $i,j$ differ from the mode. In both cases the
+known prime sets have expected logarithmic sum $R^{1+o(1)}$
+or less. Apply the same deletions and subdivision as before,
+including the reversed roles of $i,j$, and let $a_i,a_j$ be the
+resulting exponents of the two upper parts.
+Now $f_k$ on its known row has $\exp(o(R))$ choices since $t_k=0$.
+Count the upper part of $B_i$ and the lower part of $B_j$ using
+the full set $\mathcal S$, and apply \eqref{weak:class} with
+$q=B_j$. This gives
+\[
+      t_j\le\delta a_i+\delta(t_j-a_j).
+\]
+The reversed bound adds to this to give
+$(1-\delta)(t_i+t_j)\le0$, again impossible.
+
+\medskip
+\noindent\emph{One active position.}
+If only $k$ is active, then for known $i,j$ the slope has
+$\exp(o(R))$ possibilities. Equation~\eqref{weak:slope} contradicts
+the class weight lower bound in \eqref{weak:range}. This exhausts
+the cases, proving \eqref{weak:gain} with the stated deletion bound.
+\end{proof}
+
+\subsection{Iteration and the bounded coefficients}
+
+\begin{proof}[Proof of Theorem~\ref{weak:tight}]
+If \eqref{weak:tail} fails, take increasing $N$ along a subsequence
+and keep triples of total weight $\gg N^2$ whose minimum height
+$H_{\min}$ tends to infinity. This follows by taking the cutoff
+$M$ through the positive integers in the failed bound.
+The estimates \eqref{weak:mass} apply throughout.
+
+First remove weights at coincidences of centres $m_i/v_i\bmod 1$.
+Two coincident centres agree as real numbers since both lie within
+$1/N$ of the same real representative of $t$. By the two relations
+and the nonzero third coefficient, the third centre agrees as well.
+For fixed rows $a,b$ the common centres number $\gcd(a,b)$, each
+contributing length $2/(N\max(a,b))$. By
+\eqref{weak:capacity} the weight lost for this pair is at most
+$2KN/L(a,b)=o(1)$, uniformly over used pairs. Taking the first
+two positions suffices, so the total loss is $o(N^2)$.
+
+Set $J_0=(\log N)^{33/100}$ and $H_0=\exp(J_0)$.
+By Proposition~\ref{wlarge:large} the triples with
+$\log H_e\ge J_0$ have weight $o(N^2)$. This is where we use the
+fixed polynomial bound on the speeds. The surviving weight
+is still $\gg N^2$. We retain $H_{\min}$ as a lower bound on the
+heights of all survivors.
+
+Start with $D_v=1$ and $J=J_0$. At the start of each step
+\eqref{weak:invariant} holds, so $D_v\le H_0$ on used rows.
+By \eqref{weak:mass}, Proposition~\ref{wlift:lift} applies with
+a fixed weight bound. At a cost of $O_{K,\eta}(N^2(\log J)^{-8})$
+it gives the row vectors required by Lemma~\ref{weak:contract}.
+Representations in disjoint parts may be placed in a direct sum
+by extending vectors by zero, since every remaining triple lies in
+a single part. Apply Lemma~\ref{weak:contract} and update
+\[
+          D_v\longleftarrow D_v E_v,\qquad
+          J\longleftarrow J^{9/10}.
+\]
+Formula~\eqref{weak:row} assigns the same multiplier in every
+position occupied by a row, even though the modal valuations in
+the proof were computed on separate vertex copies. By
+\eqref{weak:gain} the updated factor still divides every incident
+coefficient. We construct new vectors at the next step. The
+pointwise bounds remain valid because we only restrict the original
+weights.
+
+Stop the first time $J\le J_*=\sqrt{\log\log H_{\min}}$. All steps
+used have $J\to\infty$ and $J\le J_0$. The estimates are uniform
+in this range, since a sequence of failing steps would itself
+satisfy the hypotheses of the two results. Reading the sequence
+of $\log J$ in reverse gives a ratio of $10/9$, so the total cost
+is bounded by
+\[
+      O_{K,\eta}\left(\frac{N^2(\log J_*)^{-8}}{1-(9/10)^8}\right)
+       =o(N^2).
+\]
+At termination $|f_i f_j|\le\exp(2J_*)\le(\log H_e)^{0.04}$
+for all sufficiently large $N$. Corollary~\ref{wterminal:end}
+now gives total weight $o(N^2)$, a contradiction. In this last
+application one can choose a position with $|h_i|=H_e$ and any
+other position. Given the two rows, the choices of $f_i,f_j$
+determine both the slope and the original height. Thus no
+additional summation over height intervals is involved.
+\end{proof}
+
+\begin{corollary}\label{weak:energy}
+Under the hypotheses of Theorem~\ref{weak:tight}, suppose that two
+positions of every triple belong to a set $X\subseteq V$ with
+\[
+   E_+(X)=\#\{(x_1,x_2,x_3,x_4)\in X^4:
+                        x_1+x_2=x_3+x_4\}=o(N^3).
+\]
+Then $\sum_e\int_{\T}p_e(t)\,dt=o(1)$. The remaining position
+can range over the full table.
+\end{corollary}
+
+\begin{proof}
+Assign the two positions in $X$ by a fixed rule and treat the
+three possible pairs separately. For a fixed coefficient triple
+$(a,b,c)$ of nonzero integers in the corresponding order let
+\[
+    r(s)=\#\{(x,y)\in X^2:ax+by=s\},\qquad
+    d(u)=\#\{(x,x')\in X^2:x-x'=u\}.
+\]
+Writing $d_a(s)=d(s/a)$ for $a\mid s$ and zero otherwise,
+we have $\sum_s d_a(s)^2=E_+(X)$, likewise for $b$. Equal sums
+give $a(x-x')=b(y'-y)$, whence
+\[
+       \sum_s r(s)^2=\sum_s d_a(s)d_b(s)\le E_+(X).
+\]
+The integers $-cz$ are distinct as $z$ ranges over $V$.
+Consequently $\sum_{z\in V}r(-cz)\le\sqrt{N E_+(X)}=o(N^2)$.
+Each ordered triple contributes $O_K(N^{-2})$ in integrated
+weight by \eqref{weak:mass}. For fixed $M$ there are only finitely
+many coefficient triples of height at most $M$, so this range has
+total integral $o_M(1)$. Use \eqref{weak:tail} for the remainder,
+first taking the upper limit in $N$ and then letting $M$ tend to
+infinity.
+\end{proof}

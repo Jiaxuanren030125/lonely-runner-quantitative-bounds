@@ -1,0 +1,887 @@
+\section{Polynomial height from weighted integer relations}\label{bdecode:sec}
+
+A rational representation of $v$ by $z_1,\ldots,z_s$ has height at most
+$H$ if
+\[
+ qv=\sum_{j=1}^s c_j z_j,\qquad q,c_j\in\Z,\qquad
+ 1\le q\le H,\qquad |c_j|\le H .
+\]
+The denominator is common to the coefficients of this one representation.
+Different targets may have different denominators.
+We use $\operatorname{ht}$ for the corresponding height of a rational
+number or vector, minimized over common denominators.
+
+\begin{theorem}[Weighted relations]\label{bdecode:thm}
+Fix an integer $k\ge3$ and constants $A,B,C,\eta>0$.
+Take $k$ lists of at most $AN$ nonzero real numbers each, distinct within
+each list. The lists may overlap. Give each tuple $v=(v_1,\ldots,v_k)$
+a weight $w(v)\ge0$. On each positive tuple choose an integer relation
+\begin{equation}\label{bdecode:rel}
+ \sum_{i=1}^k a_i v_i=0,\qquad
+ a_i\ne0,\qquad h=\max_i|a_i|\le N^B .
+\end{equation}
+Suppose that, for every $i$ and fixed tuple $v_{-i}$ of the other
+coordinates, the weights obey
+\begin{equation}\label{bdecode:weights}
+ w(v)\le C/h\quad (w(v)>0),\qquad
+ \sum_{v_i}w(v)\le C,
+ \qquad \sum_v w(v)\ge\eta N^{k-1}.
+\end{equation}
+There exist $D,\delta>0$ and $N_0$, depending only on the fixed parameters,
+such that for $N\ge N_0$ a single set of at most $D$ actual list values
+represents at least $\delta N$ entries of each list at height at most
+$N^D$.
+\end{theorem}
+
+There is no size restriction on the real numbers. All nonzero terms
+of the relation must occur among the $k$ coordinates.
+We will freeze some of them temporarily in arguments on three lists.
+The entropy estimate later in the proof uses all $k$ coordinates together.
+
+Call positive tuples edges. We count positions separately, including
+after a change of variables that introduces repeated values. Write
+$R=\log(2N)$ and $T=R^{1/14}$. The proof first gives a representation
+at height $\exp(O(R^3))$. Using it to keep the prescribed relations
+on small rational numbers makes an entropy estimate possible. That
+estimate finds many ratios of coefficients. In the absence of the
+conclusion, these ratios give too many distinct sums of actual list
+values. We prove the auxiliary assertions in the order needed.
+
+\subsection{Rescaling three lists}\label{bdecode:scale}
+
+In this subsection and the next, use three lists $X,Y,Z$ with at most
+$AN$ positions each, now allowing repeated real values. We write $x,y,z$
+both for positions and for their values. A fixed pair of positions has
+total weight at most $C$. On each edge suppose that
+\begin{equation}\label{bdecode:triple}
+ ax+by+cz+d\cdot f=0,\qquad abc\ne0 .
+\end{equation}
+Here $f$ consists of $s$ fixed real numbers, $s=O(1)$. All coefficients
+are integers of absolute value at most $e^{a_0t}$, where $a_0$ is fixed
+and $t\to\infty$. Suppose the total weight is at least $\rho N^2$
+with $0<\rho\le1$ and $\log(1/\rho)=o(t)$.
+
+\begin{lemma}\label{bdecode:normal}
+One can keep edges of total weight at least $c_1\rho^{c_2}N^2$
+and assign each surviving position $v$ a nonzero rational multiplier
+$\lambda_v$ of height $e^{O(t)}$. For some $m>0$, in each list the
+rescaled values $\lambda_v v$ belong to a set $S$ satisfying
+\begin{equation}\label{bdecode:norm}
+ (N/m)e^{-O(t)}\le |S|\le (N/m)e^{O(t)},\qquad
+ |S-S|\le (N/m)e^{O(t)}.
+\end{equation}
+Each rescaled value occurs at most $m e^{O(t)}$ times in that list.
+The sets can be taken of size at most $AN$.
+
+One may prescribe the multipliers and the entire set $S_*$ for one list
+in advance. In that list assume $\operatorname{ht}(\lambda_v)\le e^{a_*t}$,
+$|S_*|,|S_*-S_*|\le(N/m_*)e^{a_*t}$ and multiplicities at most
+$m_*e^{a_*t}$ for some $m_*>0$ and fixed $a_*>0$. Then
+\eqref{bdecode:norm} holds with $S=S_*$ for that list, without requiring
+$|S_*|\le AN$. The constants $c_1,c_2>0$ and those in the exponents
+depend only on $A,C,s,a_0$ and, when applicable, $a_*$.
+\end{lemma}
+
+\begin{proof}
+Substitute any prescribed rescaling and clear denominators. We still
+have integer coefficients bounded by $e^{O(t)}$. Given two numerical
+values, there are at most $M_0=e^{O(t)}$ possibilities for the third
+by enumeration of the coefficients.
+
+Let $m_x$ be the multiplicity of a value in its list, and likewise for
+the other lists. Put $D_0=\max(2,24CA^2M_0/\rho)$. For fixed values
+$y,z$ the weight at any value $x$ with $m_z>D_0m_x$ is at most
+$C m_xm_y\le C m_zm_y/D_0$. Sum over the possible $x$, then over
+$y,z$. The six directed comparisons together cost at most $\rho N^2/4$.
+Discard those edges. Group the rest by $D_0^j\le m_x<D_0^{j+1}$.
+The multiplicities in the other lists then belong to
+$[D_0^{j-1},D_0^{j+2})$. For the weight $W_j$ of each group,
+\[
+ \sum_j\sqrt{W_j}\le \sqrt{3C}\,AN .
+\]
+Indeed $W_j$ is at most $C$ times the product of the corresponding
+position counts in $X,Y$. Apply Cauchy--Schwarz, counting each position
+of $Y$ at most three times. Thus some $W_j\gg\rho^2N^2$.
+Keep this group and put $m=D_0^{j-1}$. Each list now uses at most
+$AN/m$ values, of multiplicity at most $D_0^3m$. Both upper bounds
+persist under deletion.
+
+Any prescribed list still has $\gg\rho^2N$ positions of positive degree,
+since every degree is at most $ACN$. Bound their count both by
+$(AN/m)m_*e^{a_*t}$ and by $(N/m_*)e^{a_*t}D_0^3m$. This gives
+$e^{-O(t)}\le m/m_*\le e^{O(t)}$, as needed for the upper bounds on
+the whole prescribed set.
+
+Process each remaining list in turn, say $X$, using the values at the
+end of the multiplicity selection throughout. If the current weight is
+at least $\rho' N^2$, discard positions of $X$ of degree below
+$\rho'N/(2A)$. There are $\gg\rho'N^2$ pairs $(x,y)$ of positions
+with a witness edge. Choose one witness per pair, giving
+\[
+ r_{xy}x+y=t_{xy},\qquad r_{xy}=a/b,\qquad
+ t_{xy}=-(cz+d\cdot f)/b .
+\]
+There are $e^{O(t)}$ possible ratios and the set $U$ of right sides
+has size at most $(N/m)e^{O(t)}$.
+
+For each ordered pair $x,x'$ group the common neighbors $y$ by
+$(r_{xy},r_{x'y})$. Let $M_1=e^{O(t)}$ bound the number of groups
+per pair. Groups of size below $\theta N/M_1$ account for at most
+$A^2\theta N^3$ triples. Call these triples exceptional.
+There are $\gg\rho' N$ choices of $y$ with $\gg\rho' N$ neighbors
+by the pair count. Taking $\theta=c(\rho')^3$ for a sufficiently
+small fixed $c>0$, some such $y_0$ has a neighborhood $J$ with
+at most $|J|^2/100$ exceptional ordered pairs at $y_0$.
+
+Put $\lambda_x=r_{xy_0}$ on $J$. For each nonexceptional pair the
+difference $\lambda_xx-\lambda_{x'}x'$ has at least
+$(N/m)e^{-O(t)}$ representations in $U-U$. Indeed the alternatives
+for $y$ in its group give distinct first terms for distinct $y$ values,
+each repeated at most $D_0^3m$ times. Thus the set $D_1$ of these
+differences has size at most $(N/m)e^{O(t)}$.
+Keep the positions of $J$ with at most $|J|/5$ exceptional partners.
+At least $19|J|/20$ survive, and any two have at least $3|J|/5$
+common nonexceptional partners in $J$. A rescaled value on $J$ occurs
+at most $me^{O(t)}$ times, by the number of possible multipliers.
+Consequently each difference of surviving rescaled values has
+at least $(N/m)e^{-O(t)}$ representations in $D_1-D_1$.
+Counting these gives the desired difference bound for the set $S$
+of surviving rescaled values. Its size bounds follow from the
+multiplicity and the numbers of original values and multipliers.
+
+The degrees in $X$ give remaining weight $\gg(\rho')^2N^2$.
+Keep the set just obtained even after further deletions. There are
+at most three selections, so all fixed powers of $1/\rho'$ used
+above are $e^{o(t)}$. Every list finally has $\gg\rho^{c_2}N$
+positions, giving the lower size bound also for a prescribed set.
+\end{proof}
+
+\subsection{Two height estimates for triples}\label{bdecode:triples}
+
+For a set $S$, write $jS$ for the $j$-fold sumset, $0S=\{0\}$,
+and $q\cdot S$ for dilation. We use the following additive fact
+from J.~Ren, \emph{Large coefficients in central triples of integer
+characters}, study S5 of the 2026 collection, Appendix~A,
+Lemma~A.1. For a nonempty finite subset $S$ of a rational vector
+space, $K=|S-S|/|S|$ and $l=\log(2K)$, one has
+\begin{equation}\label{bdecode:additive}
+ |iS-jS|\le K^{i+j}|S| \quad (i,j\ge0).
+\end{equation}
+Also $2S-2S$ contains a symmetric progression $P$ of rank $O(l^3)$
+and size at least $|S|\exp(-O(l^4))$ whose parameter box maps
+injectively. This applies to real numbers over $\Q$.
+We will also use that $V$ is covered by at most $|V-S|/|S|$
+translates of $S-S$. Take a maximal disjoint family $v-S$ with $v\in V$.
+
+\begin{lemma}\label{bdecode:compression}
+In the setting of \eqref{bdecode:triple} with $\rho>0$ fixed and
+$t=O(R)$, a bounded number of actual values from the three lists
+represents $\gg N$ positions in each list at height $\exp(O(R^3))$.
+If $t=T$, the height can be taken to be $N^{O(1)}$.
+\end{lemma}
+
+\begin{proof}
+For the first estimate use a separate center for every position,
+with multiplier one and no progression steps. For the second, apply
+Lemma~\ref{bdecode:normal} with no prescribed list. In each of its sets
+$S$, take the progression $P\subseteq2S-2S$ just described, so that
+$\log(2K)=O(t)$, $|P|\le K^4|S|$ and $|S-P|\le K^5|S|$.
+The covering observation gives at most $e^{O(t^4)}$ translates
+of $P-P$ covering $S$. Assign each rescaled position to one of them.
+Keep the names of the centers separate by list. Concatenating the
+steps from the three progressions gives, in either construction,
+\begin{equation}\label{bdecode:center}
+ \lambda_v v=c_{\nu(v)}+\sum_{j=1}^r u_{vj}p_j,\qquad
+ u_{vj}\in\Z,\qquad |u_{vj}|\le L_j .
+\end{equation}
+The $L_j\ge1$ may be twice the positive integer half-lengths of
+the original progressions, omitting trivial steps. Thus
+$\sum_j\log L_j=O(R)$ by injectivity and $|S|\le AN$, since
+$t=T$ when steps are used.
+
+In each construction the total weight is $\gg N^2$. Repeatedly
+delete positions of current degree below $\delta_0N$ for a sufficiently
+small fixed $\delta_0>0$. This leaves weight $\gg N^2$ and $\gg N$
+positions per list. Remove unused center names. For their total number
+$M$ put $b=\log(2M)+r+s$. In the first construction $b=O(R)$ and
+in the second $b=O(t^4)$.
+
+Substitute \eqref{bdecode:center} into \eqref{bdecode:triple}.
+After clearing denominators the three center coefficients are nonzero
+integers bounded in modulus by $W=e^{O(t)}$, with $W\ge2$.
+For the other parameters $g=(p_1,\ldots,p_r,f_1,\ldots,f_s)$ the
+coefficient bounds are $W\Lambda_j$ with scales
+$\Lambda_j=L_j$ on steps and $1$ on the fixed inputs.
+Let $P_0=\lceil(2W)^{C_0\log(2M)}\rceil$ for a sufficiently large
+constant $C_0$. Choose a maximal sublist of centers $t_1,\ldots,t_q$
+for which
+\[
+ \sum_{i=1}^q d_i t_i+\sum_j e_jg_j=0,\quad
+ d_i,e_j\in\Z,\quad |d_i|\le P_0,\quad |e_j|\le P_0\Lambda_j
+ \quad\Longrightarrow\quad d_i=0\ \text{for all }i .
+\]
+We show that $q=O(\log(2M))$.
+
+\paragraph{A weighted graph on centers.}
+Give each name $\nu$ mass $\mu_\nu$ equal to its position count divided
+by $N$, so $M_0=\sum_\nu\mu_\nu\le3A$. For target $t_i$ fix a position
+of that name. On the other two lists of names place edges of color $i$
+from triples incident to this position, with weight divided by $N$.
+Combine parallel edges of that color, keeping one equation and adding
+the weights. The total weight of the color lies in $[\delta_0,AC]$ and
+its degree at name $\nu$ is at most $C\mu_\nu$ by the pair bound.
+
+Discard edges of weight below $\delta_0/(2M^2)$, keeping weight at
+least $\delta_0 q/2$. Starting at any nonisolated vertex, grow balls
+until the weight of the cut is at most the internal weight. The first
+ball has internal weight at least $\delta_0/(2M^2)$ and this weight
+more than doubles at each unsuccessful step. The total is at most
+$ACM$. Keep the interior edges, remove the ball and its cut, and
+repeat. At least $\delta_0 q/4$ weight remains in components with
+spanning trees of depth $O(\log(2M))$.
+
+In each component treat the input centers as unknowns, independently
+of their possible use as targets. Solve along the tree from a root.
+Each step multiplies the common denominator and maximum absolute
+numerator bound by at most $2W$, measuring numerators on the $g_j$
+columns in units of $\Lambda_j$. Substitution into any retained edge
+uses two paths and one equation. If a constraint has nonzero root
+coefficient, eliminate the root from all others with that constraint.
+This combines two such rows with multipliers from the unscaled root
+column. After clearing denominators every resulting constraint has
+coefficients bounded by $P_0$ in the indicated units. Since the actual
+values satisfy it, all its target coefficients vanish by construction.
+
+We may therefore give the targets the unit vectors of $\Q^q$ and
+set $g=0$. The input centers admit vector values satisfying all the
+retained edges, using the solved root or zero for a free root.
+Quotient successively by the unit vectors in color order. Before each
+step group nonzero input images by proportionality. Give name $\nu$
+in a class of mass $a$ score $\log_2(a/\mu_\nu)$, and a zero image
+score $1+\log_2(M_0/\mu_\nu)$. Scores never decrease. On every edge
+of the current color, the corresponding unit vector is a combination
+of the two ends with both coefficients nonzero. If an end dies, it
+gains at least one. If both survive, they were nonzero and in distinct
+classes, and the classes merge, at least doubling the smaller mass.
+Thus the degree bounds give
+\[
+ \delta_0q/4\le C\sum_\nu\mu_\nu(1+\log_2(M_0/\mu_\nu))
+              \le CM_0(1+\log_2 M).
+\]
+This includes the trivial case $q=0$.
+
+By maximality, each remaining center has a representation by the
+selected targets and $g$, with denominator at most $P_0$ and absolute
+numerators at most $P_0$ times the column scales. Indeed a relation
+after adding a center must use it. Extend the scales by one on the
+target columns. By \eqref{bdecode:center} all surviving positions
+and the $s$ fixed inputs now have representations in $O(b)$ parameters
+with denominators at most $P_1=\exp(O(tb))$ and absolute numerators
+at most $P_1\Lambda_j$ in column $j$.
+
+\paragraph{Rank and determinants.}
+Let $[D\ G]$ be the original integer matrix of the surviving triples,
+with $D$ restricted to the position columns and $G$ to the $s$ fixed
+inputs. We first show $\dim\ker D=O(1)$. For $\zeta>0$ minimize over
+$u_i\ge0$ the expression
+\[
+ \sum_e w_e\log\Big(\sum_i D_{ei}^2 e^{u_i}\Big)
+ -\frac{\delta_0N}{3}\sum_i u_i+\zeta\sum_i u_i^2 .
+\]
+The logarithm dominates the average of the three participating $u_i$,
+so the first two terms together are nonnegative. A minimum exists
+and at it $\zeta u_i\to0$ as $\zeta\downarrow0$ for the fixed matrix
+by comparison with zero. Multiply column $i$ by $e^{u_i/2}$ and rescale
+each row to squared norm $w_e$. The one-sided derivative condition
+makes each squared column norm at least $\delta_0N/3-2\zeta u_i\ge
+\delta_0N/4$ for small $\zeta$. Each off-diagonal Gram entry is at
+most $C/2$ in modulus by the pair bound. After normalizing the columns
+to norm one, the squared Frobenius distance of their Gram matrix
+from the identity is $O(N^2)(2C/(\delta_0N))^2=O(1)$. Each zero
+eigenvalue contributes one, proving the rank bound.
+
+From the matrix of the representations in $O(b)$ parameters retain
+a maximal independent set of columns to form $J$. Its image still
+contains the vector of actual positions and fixed inputs. As $J$
+is injective, $\dim\ker([D\ G]J)\le s+O(1)$. Clear denominators
+one row at a time. Each row uses at most $3+s$ expressions, so the
+entry in column $j$ has size at most $P_1^{O_s(1)}\Lambda_j$.
+Writing $b_0=O(b)$ for the number of columns, all minors are bounded by
+\[
+ b_0!\,P_1^{O_s(b)}\prod_j\Lambda_j
+       \le \exp(O(R+tb^2)).
+\]
+Cramer's rule on a maximal nonsingular minor gives a parametrization
+by boundedly many free variables with one common determinant denominator.
+In rank zero use the identity. Multiplying by $J$ preserves this
+order of height for each row. Finally choose a maximal independent
+set of the coefficient rows for the positions alone. Solving in this
+bounded dimension gives representations by the corresponding actual
+values at the same order of height. The two exponents are $O(R^3)$
+and $O(R+T^9)=O(R)$, respectively.
+\end{proof}
+
+\subsection{A rational projection and the individual denominators}\label{bdecode:projection}
+
+We now argue by contradiction to Theorem~\ref{bdecode:thm}.
+Take counterexamples with $D=kj$, $\delta=1/j$ and strictly increasing
+$N=N_j\to\infty$. In each, some list has fewer than $N/j$ entries
+represented by any choice of at most $j$ original values at height
+$N^j$. Otherwise unite the choices from all lists. Pass to a subsequence
+fixing this list. We call such a list sparse, meaning that for every
+fixed number of original generators and every fixed power of $N$,
+only $o(N)$ of its positions are representable, uniformly in the
+choice of generators from all the lists.
+
+Make each relation primitive, which only decreases the chosen height.
+Delete positions of current degree below $\eta N^{k-2}/(2kA)$ repeatedly.
+At least half the weight remains. Now every remaining list is sparse.
+Indeed if $\gg N$ positions of another list were represented along a
+subsequence, their incident edges would have total weight $\gg N^{k-1}$.
+Fix all $k-2$ other positions outside that list and the sparse list
+to obtain weight $\gg N$. The cap in \eqref{bdecode:weights} gives
+$\gg N$ positions in the sparse list. Solving one relation per position
+represents them with the same generators and the $k-2$ fixed values,
+at the cost of only a fixed power of $N$.
+
+Freeze $k-3$ positions to give a three-list slice of weight $\gg N^2$.
+Lemma~\ref{bdecode:compression} with $t=R$ gives $\gg N$ positions in
+the first list represented at height $\exp(O(R^3))$ by boundedly many
+original values. Restore the other coordinates and restrict the first
+list to these positions. Their degree lower bound leaves weight
+$\gg N^{k-1}$.
+
+For each $i>1$ in turn discard positions in list $i$ of current degree
+below $cN^{k-2}$, with $c>0$ small enough to keep half the current weight.
+Fix all coordinates except $1,i$ to give weight $\gg N$.
+As before, $\gg N$ positions in list $i$ now have representations using
+the first list and these fixed values. Restrict list $i$ to those
+positions and release the fixed coordinates. The degree lower bound
+again leaves $\gg N^{k-1}$ weight. After these boundedly many steps
+all positions on the surviving edges have representations by the
+same bounded set of parameters at height $\exp(O(R^3))$.
+
+Let $J$ be their rational coefficient matrix, and $D$ the matrix of
+the original selected relations on these edges. The actual parameters
+are in $\ker(DJ)$. Each row combines just $k$ representations, so
+after clearing denominators row by row the entries are $\exp(O(R^3))$
+in modulus. A rational basis matrix $P$ of this kernel has the same
+height bound by Cramer's rule in bounded dimension. The image of $JP$
+contains the vector of actual values. Thus no row vanishes and within
+a list no two rows coincide. Avoid the hyperplanes given by the rows
+and the differences of rows within lists by choosing an integer vector
+in $[1,M]^d$, where $d$ is the number of columns and $M=O(N^2)$ exceeds
+the number of hyperplanes. Each excludes at most $M^{d-1}$ choices.
+The resulting vector in the image of $JP$ has entries
+\[
+ \phi_v=p_v/q_v\ne0,\qquad \gcd(p_v,q_v)=1,\quad q_v>0,\qquad
+ \log\max(|p_v|,q_v)\ll R^3 .
+\]
+They are distinct within each list and satisfy every selected relation.
+Only this direction of preservation is needed.
+
+For each prime $p$ let $e_p$ be the largest exponent for which
+at least $N/R^8$ positions across the lists satisfy $p^{e_p}\mid q_v$,
+taking zero if no positive exponent qualifies. Set
+\[
+ Q=\prod_p p^{e_p},\qquad r_v=q_v/\gcd(q_v,Q),\qquad
+ d_p=\#\{v:p\mid r_v\}.
+\]
+Counting prime powers with multiplicity gives
+$\log Q\le (R^8/N)\sum_v\log q_v\ll R^{11}$,
+$d_p<N/R^8$, and $\sum_p d_p\ll NR^3$. At most
+$\sum_p d_p^2\ll N^2/R^5$ ordered pairs share a residual prime.
+Each pair from different lists has total weight at most $C(AN)^{k-3}$
+by the cap. Discard edges containing such a pair at cost $o(N^{k-1})$.
+
+On every remaining edge $r_{v_i}\mid a_i$. Indeed if $p^u$ exactly
+divides $r_{v_i}$ with $u>0$, the $p$-adic valuation of $\phi_{v_i}$
+is $-e_p-u$ and all others are at least $-e_p$. The projected
+relation forces $p^u\mid a_i$. Ignore isolated positions, so
+$1\le r_v\le N^B$. Put
+\[
+ u_v=r_v v,\qquad F_v=Qr_v\phi_v\in\Z\setminus\{0\},\qquad
+ b_i=a_i/r_{v_i},\qquad h'=\max_i |b_i| .
+\]
+Then $\log|F_v|\ll R^{11}$ and $(r_v,F_v)$ determines the position
+within its list. Also
+\begin{equation}\label{bdecode:effective}
+ \sum_i b_i u_{v_i}=\sum_i b_i F_{v_i}=0,\quad
+ \gcd_i|b_i|=1,\quad
+ 1\le h'\le h=\max_i r_{v_i}|b_i|\le N^B,\quad w\le C/h .
+\end{equation}
+The lists with values $u_v$ are sparse with respect to generators
+from these lists. Substituting $u_v=r_v v$ in any representation
+increases its height by at most $N^B$. Repetitions of $u_v$ within
+a list are allowed.
+
+If edges with $\tau=\log h'<T$ had weight $\gg N^{k-1}$ along a
+subsequence, a three-list slice and the second part of
+Lemma~\ref{bdecode:compression}, applied to the $u_v$ at $t=T$,
+would contradict sparsity. We henceforth restrict to $\tau\ge T$,
+keeping weight $\gg N^{k-1}$.
+
+\subsection{Many signed coefficient ratios}\label{bdecode:entropy}
+
+Choose
+\[
+ \sigma=1-1/390,\qquad 0<\kappa<(1-\sigma)/(3k(k-2)).
+\]
+For distinct indices $i,j,l$, group the edges with fixed $v_{-i}$
+by the signed ratio $b_j/b_l$. Say an edge is light for these indices
+if its group's total weight is at most $e^{-\kappa\tau}$, using
+the edge's own $\tau$. We prove that we may keep weight
+$\gg N^{k-1}$ with one common choice of indices for which all the
+edges are light, passing to a subsequence if necessary.
+
+Suppose the edges light for no choice have weight $\gg N^{k-1}$
+along a subsequence. Some dyadic interval $H\le h'<2H$ contains
+such edges of weight $\gg N^{k-1}/R$. Let $V$ be a random tuple with
+probability proportional to these weights in this interval. Write
+$\mathsf H$ for entropy with natural logarithms. By \eqref{bdecode:effective}
+each point has probability $O(R/(N^{k-1}h))$. Subtracting the upper
+bound $(k-1)\log(AN)$ for $\mathsf H(V_{-i})$ gives
+\begin{equation}\label{bdecode:entlower}
+ \mathsf H(V_i\mid V_{-i})\ge \E\log h-O(\log(2+R)).
+\end{equation}
+The right side uses the original height $h$, which can vary over
+several dyadic intervals.
+
+Put $g_i=\gcd_{j\ne i}|b_j|$, and let $\beta^{(i)}$ be $b_{-i}/g_i$
+with overall sign chosen to make its first entry positive. Given
+$V_{-i}$, each ratio of two remaining coefficients takes at most
+$C(2H)^\kappa$ values. Indeed each ratio that occurs had weight
+greater than $(2H)^{-\kappa}$ before the restriction, and the total
+there was at most $C$. Fixing a reference coordinate gives
+\[
+ \mathsf H(\beta^{(i)}\mid V_{-i})
+ \le(k-2)(\kappa\log(2H)+\log C).
+\]
+The data $V_{-i},\beta^{(i)}$ determine the integer
+\[
+ M_i=\left|\sum_{j\ne i}\beta^{(i)}_j F_{V_j}\right|>0,\qquad
+ \log M_i\le R^{13}
+\]
+for large $N$. By \eqref{bdecode:effective}, $\gcd(g_i,b_i)=1$,
+$|b_i|\mid M_i$ and $|F_{V_i}|=g_i M_i/|b_i|$. Thus $g_i,|b_i|$,
+a sign and $r_{V_i}$ suffice to recover $V_i$.
+
+Let $\mathcal P_i$ consist of the primes dividing some entry of
+$\beta^{(i)}$. Write $|b_i|=D_iE_i$, putting the entire part
+supported on $\mathcal P_i$ into $E_i$. For each edge
+\begin{equation}\label{bdecode:budget}
+ \sum_i\big((k-1)\log g_i+\log D_i\big)\le\sum_i\log|b_i| .
+\end{equation}
+A prime dividing no $g_i$ satisfies the bound directly. If it divides
+$g_i$, it misses $b_i$ by primitivity and divides every other coefficient.
+Only this $g_i$ contributes. For $j\ne i$, the list excluding $j$
+contains both $b_i$ and a multiple of the prime, since $k\ge3$.
+Thus the prime occurs in no $D_j$, and the other $k-1$ coefficients
+pay for $(k-1)\log g_i$ prime by prime.
+
+We detail the entropy estimates for these data. On any known finite
+support with positive reference weights $a(x)$ the entropy is at most
+$\log\sum_x a(x)-\E\log a(X)$ by Jensen's inequality. This applies
+also after conditioning. Using $a(x)=1/x$ on the positive integers
+up to $N^B$ costs $\E\log X+O(\log(2+R))$ for $X=g_i,r_{V_i}$.
+On divisors of $M_i$ use $a(x)=x^{-\sigma}$. The normalizing sum
+satisfies
+\[
+ \log\sum_{d\mid M_i}d^{-\sigma}
+ \le\sum_{p\mid M_i}-\log(1-p^{-\sigma})
+ \ll_\sigma 1+(\log M_i)^{1-\sigma}
+ \ll 1+R^{1/30}=o(\log H),
+\]
+by ordering the distinct primes and using $\log(2H)\ge T$.
+This costs at most $\sigma\E\log D_i+o(\log H)$ for $D_i$.
+Finally the product of the distinct primes in $\mathcal P_i$ is
+at most $(2H)^{k-1}$, so $m_i=|\mathcal P_i|=o(\log H)$ by the
+lower bound $m_i!$ for that product. The sum of prime exponents of
+$E_i$ is at most $u=\lfloor\log_2(2H)\rfloor$. Hence $E_i$ has at most
+$\binom{m_i+u}{m_i}=\exp(o(\log H))$ possibilities given the direction.
+
+Combining these conditional entropy bounds with
+\eqref{bdecode:entlower} and \eqref{bdecode:budget}, using
+$\sigma(k-1)\ge1$, gives
+\[
+ k\E\log h\le k(k-2)\kappa\log(2H)
+       +\sum_i\E\big(\log r_{V_i}+\sigma\log |b_i|\big)+o(\log H).
+\]
+On each edge the left side before averaging exceeds the corresponding
+sum by at least $(1-\sigma)\sum_i\log|b_i|\ge(1-\sigma)\log H$.
+This contradicts the choice of $\kappa$. The claim follows since
+there are only boundedly many index choices.
+
+Name the varying coordinate $z$ and the two ratio coordinates $x,y$.
+On a dyadic interval $H\le h'<2H$, edges where both $|b_x|,|b_y|$
+are below $e^{\kappa\tau/4}$ use only $O((2H)^{\kappa/2})$ ratios.
+For fixed $v_{-z}$ each such class has weight at most $H^{-\kappa}$.
+Summing from $H\ge e^T/2$ over dyadic intervals gives
+$o(N^{k-1})$ total weight. Interchanging $x,y$ if needed and keeping
+weight at least $\eta_* N^{k-1}$ for some fixed $\eta_*>0$, we have
+on every edge
+\begin{equation}\label{bdecode:light}
+ \sum_{\substack{v'_z:\ v'_{-z}=v_{-z}\\ b'_x/b'_y=b_x/b_y}}
+        w(v')\le e^{-\kappa\tau},\qquad
+ |b_x|\ge e^{\kappa\tau/4},\qquad T\le \tau\le BR .
+\end{equation}
+Primes here denote the data of the alternative tuple.
+All subsequent restrictions preserve these bounds. We use the real
+values $u_v$ henceforth.
+
+\subsection{A common dilation and an upper bound for sums}\label{bdecode:dilation}
+
+\begin{lemma}\label{bdecode:mult}
+In the setting of Lemma~\ref{bdecode:normal}, suppose for every fixed pair of positions $x,y$
+that the sum over $z$ in each given ratio $a/b$ is at most
+$e^{-\epsilon t}$ for some fixed $\epsilon>0$. For any fixed $M>0$
+one can find a single positive rational $q$ such that, for each of
+the three sets $S$ in that lemma, including a prescribed set,
+\begin{equation}\label{bdecode:q}
+ q\ge e^{Mt},\qquad \operatorname{ht}(q)\le e^{O(t)},\qquad
+ |S-q\cdot S|\le e^{O(t)}|S|.
+\end{equation}
+The constants may also depend on $\epsilon,M$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{bdecode:normal}, substitute all the multipliers in
+\eqref{bdecode:triple} and clear denominators. Denote the three
+coefficients by $a',b',c'$. For fixed $x,y$, the ratio $a'/b'$
+is $a/b$ times a fixed nonzero factor. The number of complete
+coefficient rows, including the coefficients of $f$, is at most
+$e^{C_3t}$ for a fixed $C_3$. Discard rows having total weight
+below $N^2e^{-(C_3+1)t}$. The loss is at most $N^2e^{-t}$ and
+weight at least $N^2e^{-o(t)}$ remains. Some pair $x,y$ therefore
+supports at least $e^{\epsilon t/2}$ distinct ratios $r=-b'/a'$.
+
+For each retained coefficient row, freeze $z$ so that this row
+has weight at least $Ne^{-O(t)}$ on the resulting slice.
+The pair cap and multiplicity bound give at least
+$(N/m)e^{-O(t)}$ different rescaled $x$ values there. Hence $S_X$
+meets a translate of $r\cdot S_Y$ in at least that many points.
+For finite sets the inequality
+\[
+ |P-Q||W|\le |P-W||W-Q|
+\]
+follows by fixing a representation for each difference and inserting
+an element of $W$ between its terms. Use the intersection as $W$ and
+apply \eqref{bdecode:norm} to get
+$|S_X-r\cdot S_Y|\le (N/m)e^{O(t)}$. The same reasoning applies
+to the two other pairs of lists.
+
+Fix one such $r_0$. Using $S_X$ as the intermediate set and rescaling
+by $1/r_0$ gives $|S_Y-\xi\cdot S_Y|\le e^{O(t)}|S_Y|$ for
+$\xi=r/r_0$. For either other set $S$, the pair estimate supplies
+a fixed nonzero $s_0$ with $|S-s_0\cdot S_Y|\le (N/m)e^{O(t)}$.
+Use $s_0\cdot S_Y$ and $\xi s_0\cdot S_Y$ successively as intermediate
+sets to transfer the same estimate to $S$. In particular this uses
+the full difference bounds on any prescribed set.
+
+We have $e^{\epsilon t/2}$ or more distinct nonzero rational $\xi$
+with the last two bounds of \eqref{bdecode:q} simultaneously on all
+three sets. These bounds persist under a bounded number of products,
+reciprocals and nonzero differences. For products and reciprocals
+use the preceding inequality and dilation. For differences, cover
+each $\xi\cdot S$ by $e^{O(t)}$ translates of $S-S$ as above.
+Then $S-(\xi-\xi')\cdot S$ is covered by $e^{O(t)}$ translates
+of $3S-2S$, so \eqref{bdecode:additive} applies. Rational heights
+remain $e^{O(t)}$.
+
+Either some $|\xi|\ge e^{\epsilon t/8}$, or two of the numbers are at
+distance at most $e^{-\epsilon t/4}$ by ordering them on the line.
+In the latter case take the reciprocal of their difference. A sufficiently
+large fixed even power gives \eqref{bdecode:q}.
+\end{proof}
+
+\begin{lemma}\label{bdecode:carry}
+Let $S$ be a nonempty finite set of real numbers and $D=S-S$. Suppose
+$0<t_0\le t_1$, $|D|\le e^{C_0t_0}|S|$ and
+$|S-q\cdot S|\le e^{C_1t_1}|S|$ with $q\ne0$. For integers $a_\ell\ge0$
+and $m\ge1$,
+\begin{equation}\label{bdecode:sum}
+ \left|\sum_{\ell=0}^{m-1} q^\ell\cdot(a_\ell S)\right|
+ \le |D|\exp\left(C_3t_1m+C_2t_0\sum_{\ell=0}^{m-1}a_\ell\right),
+\end{equation}
+where $C_2$ depends only on $C_0$, and $C_3$ only on $C_0,C_1$.
+\end{lemma}
+
+\begin{proof}
+Cover $D+D$ by at most $e^{5C_0t_0}$ translates of $D$, using
+\eqref{bdecode:additive} on $2S-3S$. Also $q\cdot S$ lies in at most
+$e^{C_1t_1}$ translates of $D$, so $q\cdot D$ lies in at most
+$e^{2C_1t_1}$ translates of $D+D$. Translate each copy of $S$ into
+$D$. Starting with $\{0\}\subseteq D$, process the digits from high
+to low. Dilating the partial sum by $q$ multiplies its number of
+covering translates of $D$ by at most $e^{2C_1t_1+5C_0t_0}$. Each
+new summand in the current digit costs at most $e^{5C_0t_0}$.
+This proves the bound, with the dilation counted just once per digit.
+\end{proof}
+
+\subsection{When one interval of comparable heights carries positive weight}
+\label{bdecode:oneband}
+
+We continue the contradiction after \eqref{bdecode:light}.
+Sparsity lets us choose a bounded number of positions as follows.
+By a diagonal choice there is $E_N\to\infty$ so slowly that even
+$E_N$ generators from the lists of $u_v$ represent only $o(N)$
+positions per list at height $N^{E_N}$. Given boundedly many fixed
+values $f$ from these lists, select new positions successively,
+excluding those represented at this height by $f$ and the previous
+choices. Call the new values anchors. They have no integer relation
+of height at most $N^{E_N}$ with $f$ in which at least one anchor
+has a nonzero coefficient. The last anchor with a nonzero coefficient
+would have been excluded. This selection is possible among any
+$\gg N$ candidates. For an ordered block of $a=O(1)$ positions,
+only $o(N^a)$ blocks fail the test, by counting at the first failure.
+No independence of $f$ is required.
+
+Suppose along a subsequence there are fixed $L>1,\epsilon>0$ and
+$t\in[T,BR]$ varying with $N$ such that
+\begin{equation}\label{bdecode:one}
+ \sum_{t\le\tau\le Lt}w\ge\epsilon N^{k-1}.
+\end{equation}
+Restrict to these edges and freeze all coordinates except $x,y,z$
+to get a slice of weight $\gg N^2$. Its fixed values are $f$.
+Use Lemmas~\ref{bdecode:normal} and \ref{bdecode:mult} with
+$a_0=L$, ratio bound $e^{-\kappa t}$ and $M=2L+5$.
+Writing $S$ for the set of rescaled values covering list $Z$, we have
+$|S|\le AN$, $q\ge e^{(2L+5)t}$ and
+$\operatorname{ht}(q)\le e^{O(t)}$. By Lemma~\ref{bdecode:carry}
+with both scales $t$,
+\begin{equation}\label{bdecode:singleupper}
+ \left|\sum_{\ell=0}^{m-1}q^\ell\cdot S\right|
+       \le |S-S|e^{C_5tm}
+\end{equation}
+for all $m\ge1$. Delete positions of current degree below $\delta_0N$
+repeatedly for a sufficiently small fixed $\delta_0>0$. Weight
+$\gg N^2$ remains. Keep the original covering set and $q$.
+
+\paragraph{Alternating paths.}
+Fix a positive integer $d$ to be chosen after $C_5$. Start at one
+position of $Y$ with value $p_0$. At each of $J=2d-1$ steps choose
+a position of $X$ with value $p_j$ common to all paths at this step.
+Use a triple to move from $Y$ to $Z$ on odd steps and back on even
+steps. Select $p_0,\ldots,p_J$ as anchors relative to $f$.
+
+To justify the choices, count current paths separately even if their
+endpoints agree. Each endpoint permits at least $\delta_0N/(2C)$
+positions of $X$ giving total continuation weight at least
+$\delta_0/(2A)$, by its degree and the pair cap. Double counting shows
+that $\gg N$ positions of $X$ work for at least a fixed positive
+fraction of paths. Choose one by the anchor rule and keep the paths
+for which it works. On odd steps extend each by one edge per distinct
+$b_x/b_y$, giving $\gg e^{\kappa t}$ choices by \eqref{bdecode:light}.
+On even steps use a single continuation per path. This produces
+at least $c^{3d}\exp(\kappa dt)$ paths for some fixed $c>0$.
+Their first divergence must occur on an odd step with differing ratios.
+
+\paragraph{Separation independent of the number of steps.}
+The successive real endpoint values along a path satisfy
+\[
+ u_j=\alpha_jp_j+\beta_j u_{j-1}+\gamma_j\cdot f,\qquad u_0=p_0,
+\]
+where $\alpha_j\beta_j\ne0$, the coefficient vector has height
+at most $e^{Lt}$ and $\alpha_j/\beta_j=b_x/b_y$ on odd steps.
+Expand the final rescaled value $\lambda u_J\in S$ in the anchors
+and $f$. All coefficients together have height $e^{O_d(t)}$
+by successive substitution. The anchor coefficients satisfy
+\[
+ c_0=\lambda\prod_{a=1}^J\beta_a,\qquad
+ c_j=\lambda\alpha_j\prod_{a>j}\beta_a,\qquad
+ \frac{c_j}{c_0}=\frac{\alpha_j/\beta_j}{\prod_{a<j}\beta_a}.
+\]
+For two paths first differing at step $j$, the common prefix cancels,
+giving
+\begin{equation}\label{bdecode:sep}
+ \left|1-\frac{c'_j/c'_0}{c_j/c_0}\right|\ge e^{-2Lt}.
+\end{equation}
+Indeed the quotient is a ratio of distinct $b_x/b_y$ with denominator
+at most $e^{2Lt}$. Later steps and the terminal rescaling have canceled.
+
+Group by the dyadic sizes of all $|c_i|$. Each is nonzero and lies
+between $e^{-O_d(t)}$ and $e^{O_d(t)}$, so there are at most
+$(O_d(1+t))^{2d}$ groups. Keep one with at least
+$\exp(\kappa dt/2)$ paths for large $N$. In it
+$s_i\le |c_i|<2s_i$ for fixed positive $s_i$. Any two paths now
+differ in some coordinate by
+\[
+ |c_i-c'_i|\ge s_i e^{-(2L+2)t}.
+\]
+Otherwise each of the two relative changes in \eqref{bdecode:sep}
+would be below $e^{-(2L+2)t}$, and their quotient would differ
+from one by at most four times that amount.
+
+\paragraph{Distinct sums.}
+Take $m=\lceil R/t\rceil$ and choose one of these paths independently
+at each of the $m$ digits in \eqref{bdecode:singleupper}.
+At the highest differing digit $\ell$, use the separated coordinate
+$i$. In units of $s_iq^\ell$ the contribution of lower digits to
+the difference has absolute value at most $4/(q-1)$, strictly less
+than $e^{-(2L+2)t}$. Thus the anchor coefficient vectors differ.
+If the actual sums agreed, multiply by all $2m$ digit denominators
+and the $m$th power of the denominator of $q$. This would give
+a relation involving an anchor with nonzero coefficient, of height
+$e^{O_d(mt)}=N^{O_d(1)}$ since $mt\le(1+B)R$. This contradicts the
+anchor choice. Hence the logarithm of the left side of
+\eqref{bdecode:singleupper} is at least $\kappa dR/2$, while that
+of the right side is at most $3R+C_5(1+B)R$, since $|S-S|\le A^2N^2$.
+Taking $d$ fixed and sufficiently large excludes \eqref{bdecode:one}.
+
+\subsection{When every such interval has small weight}\label{bdecode:manybands}
+
+It remains to treat the alternative
+\begin{equation}\label{bdecode:many}
+ \sup_{t\ge T} N^{1-k}\sum_{t\le\tau\le Lt} w=o(1)
+ \qquad\text{for every fixed } L>1 .
+\end{equation}
+We will choose a large fixed $L$ below. The argument uses a single
+list at three separated scales. The lowest scale supplies a set with
+small difference set, the middle scale a dilation of that entire set,
+and the highest scale many choices for sums.
+
+\paragraph{A common list and three intervals.}
+Take a large fixed integer $J$. Choose $J$ closed intervals
+$[l_j,h_j]\subseteq[T,BR]$, with $l_{j+1}\ge Lh_j$, each carrying
+weight at least $\eta_*N^{k-1}/(2J)$. Indeed split the mass at its
+$j/J$ quantiles. Each atom is $o(N^{k-1})$ by \eqref{bdecode:many}.
+Beginning each interval after the first at $L$ times the preceding
+quantile loses only $o(N^{k-1})$ there, so the required intervals exist.
+
+For $i=x,z$ let $I_{ij}$ be the positions of list $i$ of degree at least
+$\delta_1N^{k-2}$ in the $j$th interval, where
+$\delta_1=\eta_* /(8AJ)$. Edges with both positions in these sets
+have weight at least $\eta_*N^{k-1}/(4J)$ in each interval.
+A fixed pair has weight at most $C(AN)^{k-3}$, whence
+\[
+ \sum_{j=1}^J\sqrt{|I_{xj}||I_{zj}|}
+     \ \ge\ \sqrt{\frac{\eta_* J}{4CA^{k-3}}}\,N .
+\]
+Choose $J$ to make the right side greater than $(2A+1)N$.
+Cauchy--Schwarz gives one $i\in\{x,z\}$ with
+$\sum_j|I_{ij}|>(2A+1)N$. At least $N/J$ positions must belong
+to three or more sets. Thus for some $a<b<c$ a common set $I$ of
+$\gg N$ positions lies in $I_{ia}\cap I_{ib}\cap I_{ic}$.
+
+\paragraph{The first two scales.}
+In interval $a$ restrict $i$ to $I$. Its degree bound leaves
+weight $\gg N^{k-1}$. Freeze coordinates outside $x,y,z$ to get
+a slice of weight $\gg N^2$. Apply Lemma~\ref{bdecode:normal} with
+$t_0=h_a$, $a_0=1$. It gives $I'\subseteq I$, $|I'|\gg N$,
+multipliers $\lambda_v$ for $v\in I'$, and a set $S$ covering
+$\lambda_v u_v$ with
+\begin{equation}\label{bdecode:low}
+ |S|\le AN,\quad |S-S|\le e^{C_0t_0}|S|,\quad
+ \operatorname{ht}(\lambda_v)\le e^{C_\lambda t_0}.
+\end{equation}
+It also gives \eqref{bdecode:norm} and the multiplicity bound
+with a common $m_*$. All their exponent constants can be fixed
+independently of $L$ by Lemma~\ref{bdecode:normal}.
+
+In interval $b$ restrict only $i$ to $I'$, using its degrees in
+the original interval. The resulting weight is again $\gg N^{k-1}$.
+Subdivide the interval into $O(\log(2+R))$ ranges
+$t_1\le\tau\le2t_1$ starting at $l_b$ and doubling, assigning
+boundary points once. Some range and a new slice on $x,y,z$
+give weight $\gg N^2/\log(2+R)$ with $Lt_0\le t_1\le h_b$.
+Prescribe the multipliers and the entire set $S$ from
+\eqref{bdecode:low} on list $i$. The prescribed bounds hold at
+$t_1$ since $t_0\le t_1$, and $\log(1/\rho)=o(t_1)$ for this slice.
+Apply Lemmas~\ref{bdecode:normal} and \ref{bdecode:mult} at $t_1$
+with $a_0=2$, $\epsilon=\kappa$, $M=1$, using the ratio bound at
+$x,y$ whichever list was prescribed. This gives
+\begin{equation}\label{bdecode:middle}
+ q\ge e^{t_1},\qquad \operatorname{ht}(q)\le e^{C_qt_1},\qquad
+ |S-q\cdot S|\le e^{C_1t_1}|S|.
+\end{equation}
+Crucially, we can still use all of $I'$ in interval $c$.
+
+\paragraph{Many choices on the highest scale.}
+In interval $c$ restrict only $i$ to $I'$. By the weight lower bound
+and the cap on a fixed $v_{-i}$, there are $\gg N^{k-1}$ choices of
+the other $k-1$ positions with weight at least a fixed positive
+constant each. Choose $d$ such blocks $P_j$ so that their $d(k-1)$
+values together obey the anchor rule, this time with no extra inputs.
+For any fixed $d$ this is possible by the block count above.
+
+Within each block choose a range $t_j'\le\tau\le2t_j'$ of weight
+$\gg1/\log(2+R)$ by the same subdivision of interval $c$.
+The ranges can vary with $j$ and satisfy $Lt_1\le t_j'\le BR$.
+An output $v=v_i\in I'$ now gives
+\begin{equation}\label{bdecode:output}
+ \lambda_v u_v=\sum_{\ell\ne i} c_\ell u_{v_\ell}\in S,\qquad
+ c_\ell=-\lambda_v b_\ell/b_i,\qquad (v_\ell)_{\ell\ne i}=P_j .
+\end{equation}
+The coefficient vector has height at most $e^{C_4t_j'}$ with
+$C_4=C_\lambda+3$.
+
+Let $\epsilon_0=\kappa/10$. Each block supplies at least
+$\exp(\epsilon_0 t_j')$ different coefficient vectors.
+For $i=z$ this follows from \eqref{bdecode:light}, since $c_x/c_y$
+records the given ratio. For $i=x$, fix the output value.
+Given $\lambda_v$ and $r_v$ this value fixes the original position
+by distinctness in its list. There are at most $e^{C_6t_0}$ possible
+multipliers with $C_6=2C_\lambda+2$. Thus by
+\eqref{bdecode:effective} and \eqref{bdecode:light} its total weight
+is at most
+\[
+ e^{C_6t_0}\sum_{1\le r\le N^B}\frac{C}{r}e^{-\kappa t_j'/4}
+ \ll R\exp(C_6t_0-\kappa t_j'/4)
+ \le e^{-\kappa t_j'/8}
+\]
+for large $N$ if $C_6/L<\kappa/16$. Here $\log(2+R)=o(t_j')$.
+The chosen range then has enough different outputs, hence enough
+coefficient vectors. Keeping all $k-1$ other positions as anchors
+in \eqref{bdecode:output} ensures that every change of output is
+recorded by the vector.
+
+\paragraph{Combining the blocks in one base.}
+Put
+\[
+ M=4C_4+10,\qquad k_j=\left\lceil\frac{M t_j'}{\log q}\right\rceil,
+ \qquad m_j=\left\lceil\frac{R}{t_j'}\right\rceil .
+\]
+Choose one output per distinct coefficient vector in each block.
+Form sums
+\[
+ \sum_{j=1}^d\sum_{\ell=0}^{m_j-1}q^{k_j\ell}u_{j,\ell},
+\]
+choosing independently at each digit from the outputs of its block.
+Within a block, at the highest differing digit some coefficient
+differs by at least $e^{-2C_4t_j'}$. The lower digits in the same
+units contribute at most $2e^{C_4t_j'}/(q^{k_j}-1)$, strictly less.
+Thus different choices give different coefficient vectors in that
+block, and the anchor coordinates of different blocks are disjoint.
+
+These are also distinct real sums. Indeed
+\[
+ k_j\le (M+1)t_j'/t_1,\qquad
+ \log\operatorname{ht}(q^{k_j})\le C_q(M+1)t_j',\qquad
+ m_j t_j'\le(1+B)R .
+\]
+Clearing all digit denominators and the denominator of $q^{k_j}$
+to power $m_j$ in each block gives height $e^{O(R)}$ per block.
+An equality between different sums would therefore give a nontrivial
+relation on the anchors of height $N^{O_d(1)}$, which was excluded.
+The logarithm of the number of sums is at least
+$\epsilon_0\sum_j m_jt_j'\ge\epsilon_0 dR$.
+
+For an upper bound collect all summands having the same power of $q$.
+The number of digits needed is at most
+$m=\max_j k_jm_j\le C_7R/t_1$, where $C_7=(M+1)(1+B)$.
+The total number of summands is
+$\sum_j m_j\le (1+B)dR/(Lt_0)$.
+Lemma~\ref{bdecode:carry} applied to \eqref{bdecode:low} and
+\eqref{bdecode:middle}, with $|S-S|\le A^2N^2$, bounds the logarithm by
+\[
+ 3R+C_3C_7R+\frac{C_2(1+B)dR}{L}.
+\]
+The constant $C_2$ depends only on $C_0$. Thus, after fixing $J$ and
+the constants of \eqref{bdecode:low}, choose $L$ with
+$C_6/L<\kappa/16$ and $C_2(1+B)/L<\epsilon_0/2$.
+All the constants in \eqref{bdecode:middle} and the carry estimate are
+then fixed independently of $d$. Choose $d$ so large that
+$\epsilon_0d/2>3+C_3C_7$, and only then let $N$ tend to infinity.
+The upper and lower counts contradict each other. This excludes
+\eqref{bdecode:many}, completing the proof of
+Theorem~\ref{bdecode:thm}. \hfill$\square$

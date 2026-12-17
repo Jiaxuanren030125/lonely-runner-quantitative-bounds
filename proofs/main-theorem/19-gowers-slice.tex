@@ -1,0 +1,532 @@
+\section{Gowers norms on a slice after an integral change of basis}
+\label{line:section}
+
+We transfer uniformity of a horizontal function to the integer coordinates
+of a new lattice basis.  A cube in these coordinates could involve many
+different nearest integers.  We first bound its average by averages along
+one short direction at a time.  Two actual points then determine all the
+vertices, including their vertical integers.
+
+\subsection{Normalization and statement}
+
+For a finitely supported function $f$ on an integer lattice, write
+\begin{equation}\label{line:norm}
+ \mathcal U_{j,V}(f)^{2^j}
+   = V^{-(j+1)}\sum_{\alpha,h_1,\ldots,h_j}
+       \prod_{\omega\in\{0,1\}^j}
+       \mathcal C^{|\omega|} f(\alpha+\omega\cdot h),
+ \qquad \mathcal C z=\overline z .
+\end{equation}
+Here $j\ge 1$, $V>0$, and the increments belong to the same lattice as
+$\alpha$.  This quantity is invariant under integral affine changes of
+basis.  On a finite abelian group $\Gamma$ write $U^j(\Gamma)$ for the
+version using the uniform average in all $j+1$ variables.  If $f$ is
+supported in a rectangle, extend it by zero to a product of cyclic
+groups whose periods exceed four times the respective support widths.
+Writing $M_\Gamma=|\Gamma|$, we have
+\begin{equation}\label{line:period}
+ \mathcal U_{j,V}(f)^{2^j}
+   =(M_\Gamma/V)^{j+1}\|f\|_{U^j(\Gamma)}^{2^j}.
+\end{equation}
+Indeed each nonzero product has a unique lift of each vertex into the
+support.  Every second difference on a face is a multiple of the period
+in each coordinate and is smaller than the period in absolute value.
+Thus it vanishes, and the base vertex and its $j$ neighbours lift the
+entire cube uniquely.  For $j=1$ this just counts ordered pairs.
+The group norms are nondecreasing in $j$.  To see this, write the
+$2^j$-th power as the mean, over $j-1$ increments, of the squared modulus
+of the average of the corresponding difference of $f$.  Cauchy--Schwarz
+and the inequality $|\mathbb E G|\le\|G\|_{U^2}$ give the next order,
+the latter inequality following by squaring the mean autocorrelation.
+In particular a higher fixed order suffices in a small-norm hypothesis
+when $M_\Gamma\asymp V$.
+
+We use $m=d+1$ and $r=s+m$.  The two cases are
+\[
+ \begin{array}{ll}
+   s=0,\ d\ge2 &\text{with the empty free index }u,\\
+   s=1,\ d\ge1 &\text{with a fixed integer }u\ne0.
+ \end{array}
+\]
+Let $L=\operatorname{diag}(L_1,\ldots,L_d)$ with every $L_i\to\infty$
+and $\det L=N$.  Put $J=\operatorname{diag}(I_s,L)$ and let
+$W=\binom{M}{D}$ be an integral column with blocks of lengths $s,d$.
+Assume
+\begin{equation}\label{line:separation}
+ H(W)=\min_{\substack{0\ne z\in\mathbb Z^{s+d}\\zW=0}}
+        |zJ^{-1}|_\infty\longrightarrow\infty .
+\end{equation}
+An empty minimum is infinite.  There is no upper bound on the entries
+of $W$ or restriction on their common divisor.
+
+For $Q\ge1$ set $R=Q^{1/m}$ and
+$D_Q=\operatorname{diag}(I_s,RI_d,R/Q)$.  At uniform time $\tau$ modulo
+one take a representative
+\[
+ \widetilde G
+  =\widetilde\gamma U_W(\tau)\operatorname{diag}(J^{-1},N)D_Q
+  =\begin{pmatrix} I_s&B\\0&g\end{pmatrix},
+ \qquad
+ \widetilde\gamma=[E\mid\widetilde A\mid\widetilde\ell].
+\]
+The upper right column of the unipotent matrix $U_W(\tau)$ is $\tau W$
+above its last entry.  The integral basis change fixes the first $s$
+unit columns $E$ and has ordinary block in $\mathrm{SL}_m(\mathbb Z)$.
+For $k\in\mathbb Z^m$ put
+\begin{equation}\label{line:points}
+ \begin{aligned}
+  \alpha(k)&=(u,k)\widetilde A,& b(k)&=(u,k)\widetilde\ell,\\
+  x_\alpha&=\alpha L^{-1},& V_\alpha&=uM+\alpha D,\\
+  w(k)&=(uB+kg)/R
+      =\big(x_{\alpha(k)},\,N(\tau V_{\alpha(k)}+b(k))/Q\big).
+ \end{aligned}
+\end{equation}
+The last equality uses both blocks of the same integral row.
+The map $k\mapsto(\alpha(k),b(k))$ is an affine bijection onto
+$\mathbb Z^d\times\mathbb Z$.
+
+\begin{proposition}\label{line:bound}
+Let $|f_N|\le1$ on $\mathbb Z^d$ be supported on
+$|x_\alpha|_\infty\le A_0$, and fix $\psi\in C_c^\infty(\mathbb R^m)$
+with $|\psi|\le1$.  Define
+\[
+  F(k)=f_N(\alpha(k))\psi(w(k)).
+\]
+Fix $a\ge2$ and a compact set $K$ in the space of real lattice classes
+with the indicated free shifts.  For every integer $T\ge2$,
+\begin{equation}\label{line:estimate}
+ \limsup_{Q\to\infty}\limsup_{N\to\infty}
+  \mathbb E_\tau\big[\mathbf1_K(\widetilde G)
+               \mathcal U_{a,Q}(F)^{2^a}\big]
+ \ll T^{-1}+T^d\eta,\qquad
+ \eta=\limsup_{N\to\infty}\mathcal U_{2^a-1,N}(f_N).
+\end{equation}
+The constant depends only on $K,a,d,s,u,A_0,\psi$.  In particular,
+if $\eta=0$, the probability of being in $K$ with
+$\mathcal U_{a,Q}(F)$ above any fixed positive threshold tends to zero
+in the indicated order of limits.
+\end{proposition}
+
+All norms in this statement are unchanged by the choice of representative.
+The case $d=1$ uses a nonzero free coefficient throughout.  We give the
+pair calculation explicitly to distinguish this case from two central
+rows of a two-dimensional lattice.
+
+\subsection{Pair intensities for the unmarked lattice}
+
+For fixed $Q$, the real class of $\widetilde G$ converges in distribution
+to Haar probability $\mu$ by \cref{homogeneous:haar} and right invariance
+under $D_Q$.  Call two rows independent if $(u,k),(u,k')$ are linearly
+independent over $\mathbb Q$.  For a nonnegative compactly supported
+continuous test $\Phi$ we claim
+\begin{equation}\label{line:independent}
+ \int\sum_{\mathrm{independent}}\Phi(w(k),w(k'))\,d\mu
+   =Q^2\iint\Phi(w,w')\,dw\,dw'.
+\end{equation}
+For $s=1$, independence means $k'\ne k$.  Given $g$, the vector $uB$
+is uniform on $\mathbb R^m/\mathbb Z^m g$ since multiplication by the
+nonzero integer $u$ preserves its Haar probability.  Averaging the first
+point over this torus and putting $p=k'-k$ gives
+\[
+ Q\int_{\mathbb R^m}\mathbb E_g
+       \sum_{p\ne0}\Phi(w,w+pg/R)\,dw.
+\]
+The ordinary nonzero lattice point first moment in dimension $m\ge2$
+gives \eqref{line:independent}.  This proves the assertion in particular
+for $m=2$ with one free shift.
+
+For $s=0$ we have $m\ge3$.  Before division by $R$, write the first point
+as $i v$ with $i\ge1$ and $v$ a primitive lattice vector, including its
+sign.  The intensity of $v$ is $dv/\zeta(m)$ by \cref{homogeneous:haar}.
+We describe the measure with this primitive vector marked.
+Unfolding the sum over primitive vectors replaces the integral left
+quotient of $\mathrm{SL}_m(\mathbb R)$ by the quotient by the integral
+stabilizer of the row $e_1$.  Indeed the primitive integer rows form the
+orbit of $e_1$, so the cosets of this stabilizer index the summands.
+Above a given $v$ choose a real basis with first row $v$ and remaining
+rows perpendicular to $v$, of equal length $|v|_2^{-1/(m-1)}$ and
+mutually orthogonal, with determinant one.  The matrices multiplying
+this basis on the left have the form
+\[
+   \begin{pmatrix}1&0\\ z&g_0\end{pmatrix},
+   \qquad g_0\in\mathrm{SL}_{m-1}(\mathbb R),\quad z\in\mathbb R^{m-1}.
+\]
+Their conditional measure modulo the integral stabilizer has Haar
+$g_0$ on the ordinary quotient and uniform $z$ modulo one in a chosen
+basis.  In fact the product of Lebesgue measure in $z$ and Haar measure
+in $g_0$ is both left and right invariant.  The product of the resulting
+fibre probability with $dv$ is right invariant on the unfolded space,
+since changing the chosen basis only right translates the stabilizer
+coordinate.  The primitive intensity fixes the normalizing constant.
+
+For a second row $(b,j)$ with $j\in\mathbb Z^{m-1}\setminus\{0\}$,
+its coefficient along $v$ is $b+jz$.  Summation over $b\in\mathbb Z$
+and averaging over $z$ give length measure along the line divided by
+$|v|_2$.  The projected lattice in $v^\perp$ has covolume $|v|_2^{-1}$.
+Its nonzero first moment, in dimension $m-1\ge2$, contributes exactly
+the compensating factor $|v|_2$.  The second point therefore has full
+Lebesgue intensity given the primitive first point.  Summing
+$i^{-m}/\zeta(m)$ over $i\ge1$ and dividing both points by $R$ proves
+\eqref{line:independent}.
+
+In a fixed bounded box for $w,w'$, the Haar mean number of dependent
+ordered pairs is $O(Q)$.  With a nonzero free coefficient there are
+only coincident points.  In the central case, pairs involving zero
+cost $O(Q+1)$ by the first moment.  Every remaining dependent pair
+uses two nonzero integer multiples of one primitive direction, with
+total expectation bounded by
+\begin{equation}\label{line:dependent}
+   O(Q)\sum_{i,j\in\mathbb Z\setminus\{0\}}
+                \max(|i|,|j|)^{-m}=O(Q),
+\end{equation}
+where convergence uses $m>2$ only in the central case.
+
+\subsection{A comparison for arbitrary weights on two horizontal rows}
+
+At the finite time $\tau$, call the centre of a row $(\alpha,b)$ with
+$V_\alpha\ne0$ the point $-b/V_\alpha$ modulo one.  Write
+$\sum_{\mathrm{distinct}}$ for the sum over ordered pairs with both
+velocities nonzero and with different centres.  Put $w=(x,y)$ and
+$w'=(x',y')$.
+
+\begin{lemma}\label{line:pair}
+Fix $Q$ and a continuous compactly supported function $\Phi$ of two
+points.  Uniformly over all arrays $|c_N(\alpha,\alpha')|\le1$,
+\begin{equation}\label{line:comparison}
+ \begin{aligned}
+ &\mathbb E_\tau\sum_{\mathrm{distinct}}
+          c_N(\alpha,\alpha')\Phi(w,w')\\
+ &\quad=\frac{Q^2}{N^2}\sum_{\alpha,\alpha'}
+         c_N(\alpha,\alpha')
+         \iint\Phi\big((x_\alpha,y),(x_{\alpha'},y')\big)\,dy\,dy'
+         +o_N(1).
+ \end{aligned}
+\end{equation}
+The weights may depend jointly on the two horizontal rows.
+\end{lemma}
+
+\begin{proof}
+First restrict the lattice by a continuous compactly supported weight
+$0\le\chi\le1$.  On its support there are finitely many bounded local
+bases and only a bounded number of candidate integer rows for points
+in a fixed compact set, with $Q$ fixed.  Independence of the augmented
+rows is constant for each pair of indices in a chart.  Hence the sums
+over independent rows tested against $\chi\Phi$ converge to their Haar
+integrals.  By \eqref{line:independent} the same holds for bounded
+rectangles with Lebesgue-null boundary.
+
+By \eqref{line:separation} the only possible zero velocity in a bounded
+horizontal window, eventually, is the central row $\alpha=0$, which
+in a bounded vertical window gives just the zero point.  Dependent
+rows of nonzero velocities have the same centre because the change of
+basis is integral and linear on the augmented rows.  Conversely, the
+contribution from independent rows sharing a centre tends to zero
+under $\chi$.  Indeed the two real centres are both within $O(Q/N)$
+of $\tau$ and so coincide on the real line if they agree modulo one.
+Normalize the affine function $uM+xLD$ by its largest coefficient in
+absolute value.  Along a further subsequence it converges on compact
+sets to a nonzero affine function $\Omega(x)$.  A common centre forces
+the limiting pair to satisfy
+\[
+               \Omega(x')y=\Omega(x)y'.
+\]
+This equation defines a Lebesgue-null set.  Bounding the contribution
+by that of shrinking closed neighbourhoods in the compact window and
+using \eqref{line:independent} proves the assertion on every subsequence.
+Consequently the unweighted distinct-centre sum with cutoff $\chi$
+converges to the independent-row Haar sum with the same cutoff.
+
+Fix a bounded horizontal rectangle $E_0$ and a constant $C>0$.  For
+nonzero velocities write
+\[
+     v=|V_\alpha|,\quad v'=|V_{\alpha'}|,\quad
+     e=\gcd(v,v'),\quad l=\operatorname{lcm}(v,v'),\quad
+     \mathcal H=\max(v,v')/e .
+\]
+We show that only $o(N^2)$ pairs in this rectangle have
+$\mathcal H\le CN$.  Choose $\delta>0$ with $2C\delta<1$ and use the
+two vertical windows $|Qy|,|Qy'|<\delta$.  The centres form two
+uniform grids, and each difference $j/l$ modulo one occurs $e$ times
+by the homomorphism from the product of the two grids to their
+difference grid.  For $\mathcal H\le CN$ the sum
+$\delta/(Nv)+\delta/(Nv')$ of the arc radii is less than $1/l$.
+Hence these pairs contribute nothing with distinct centres.
+
+For every pair, the distinct-centre contribution is at most
+$4\delta^2/N^2$.  Indeed the intersection length as a function of the
+centre difference is even and nonincreasing on $[0,1/2]$ for these
+small symmetric arcs.  Omitting zero, the sum on the grid is bounded
+by $l$ times the integral, by the right endpoint sums on the two
+halves of the circle.  The integral is the product of the arc lengths
+and $el=vv'$.  On the other hand, applying the preceding compact
+comparison and then taking $\chi\uparrow1$ gives a lower limit for
+the total distinct-centre expectation of at least
+$4\delta^2|E_0|^2$ by \eqref{line:independent}.  There are only
+$(|E_0|+o(1))N$ horizontal rows.  Comparing the two estimates proves
+the claim about $\mathcal H$.
+
+For general fixed vertical intervals $I,I'$, the time arcs around
+the centres are translates of $QI/(NV_\alpha)$ and
+$QI'/(NV_{\alpha'})$ on the circle, including the signs of the
+velocities.  Write $b_1,b_2$ for their lengths.  Their overlap as a
+function of the difference has total variation at most
+$2\min(b_1,b_2)$, by integrating translates of the indicator of one
+arc over the other.  The grid sum differs from $l$ times its integral
+by at most this variation.  Removing zero costs at most
+$\min(b_1,b_2)$ more.  Thus, including the multiplicity $e$, each
+pair contributes
+\[
+   \frac{Q^2|I||I'|}{N^2}
+         +O_{Q,I,I'}\big((N\mathcal H)^{-1}\big).
+\]
+Over $\mathcal H>CN$ the absolute errors sum to $O_{Q,I,I',E_0}(1/C)$.
+For the remaining $o(N^2)$ pairs use the symmetric-arc bound in a
+larger fixed vertical window, giving $o_N(1)$ in total.  Restoring
+the zero-velocity row in the main term costs $O_Q(1/N)$ for fixed
+windows.  Letting $N\to\infty$ and then $C\to\infty$ proves
+\eqref{line:comparison} on rectangles.  Uniform approximation on a
+common bounded box by finite rectangular step functions proves the
+general case, using the symmetric-arc bound once more for the total
+mass.  This argument sums absolute errors over horizontal row pairs
+for a fixed real test.  For an individual pair the joint vertical
+coordinates can be supported on line segments.
+\end{proof}
+
+We shall need to remove an auxiliary compact cutoff after expanding a
+signed sum.  Let $\Psi\ge0$ be continuous of compact support and at
+least one on the whole pair window in question.  The unweighted
+version of \eqref{line:comparison}, a horizontal Riemann sum, and
+the compact comparison in the proof give, at fixed $Q$,
+\begin{equation}\label{line:tail}
+ \lim_{N\to\infty}\mathbb E_\tau(1-\chi)
+       \sum_{\mathrm{distinct}}\Psi
+  =\int(1-\chi)\sum_{\mathrm{independent}}\Psi\,d\mu
+  \ \longrightarrow\ 0\qquad(\chi\uparrow1).
+\end{equation}
+The last integral is controlled by \eqref{line:independent}.  The
+left side bounds the limiting cost of removing $\chi$ on the
+distinct-centre part for arbitrary weights of modulus at most one.
+This uses no bound on the untruncated second moment of the original
+common-centre pairs.
+
+\subsection{A common direction for all the increments}
+
+\begin{proof}[Proof of Proposition~\ref{line:bound}]
+Let $j_i,j'_i$ for $1\le i\le a$ be independent uniform integers in
+$\{1,\ldots,T\}$, put $h_i=j_i-j'_i$, and let $t_\omega=\omega\cdot h$.
+For $p\in\mathbb Z^m$ define
+\[
+   B_p(F)=\sum_k\mathbb E_h
+        \prod_{\omega\in\{0,1\}^a}
+                 \mathcal C^{|\omega|}F(k+t_\omega p).
+\]
+This is nonnegative.  With all but one increment fixed, its remaining
+sum has the form $\sum_k|\mathbb E_j G(k+jp)|^2$ for a product $G$ of
+translates and conjugates of $F$.  On a finite group, with $z$ a uniform
+increment, the corresponding comparison is
+\[
+ \mathbb E_{k,z}G(k)\overline{G(k+z)}
+     =|\mathbb E_k G(k)|^2
+     \le\mathbb E_k|\mathbb E_j G(k+jp)|^2 .
+\]
+We may therefore replace the uniform increments one at a time by the
+differences $h_i p$, always using the same $p$.
+
+Choose $0\le\rho\le1$ smooth, supported on $[-1,1]^m$ and equal to one
+on $[-1/2,1/2]^m$.  On $K$, use finitely many charts with $g,g^{-1},B$
+bounded.  The support of $F$ lies in $|k|_\infty\ll_K R$, with fixed
+data suppressed.  If $\rho(Tpg/R)\ne0$, then $|p|_\infty\ll_K R/T$
+and every $|t_\omega p|_\infty\ll_{K,a}R$.  Take cyclic periods a
+sufficiently large fixed multiple of $R$, rounded up, in all $m$
+coordinates.  Their product $M_0$ satisfies $M_0\asymp_K Q$
+independently of $T$.  Equation~\eqref{line:period} lifts the uniform
+cubes.  For the directional products the base point already belongs
+to the support, and the bounds on the displacements prevent any vertex
+from wrapping around a period.  Hence
+\[
+       \mathcal U_{a,Q}(F)^{2^a}
+             \le \frac{M_0^a}{Q^{a+1}} B_p(F).
+\]
+The lattice $\mathbb Z^m g/R$ has covolume $1/Q$.  A cube of side
+$1/(2T)$ has some translate with at least $Q/(2T)^m$ points, by
+averaging the translate over a fundamental domain.  Subtract one
+of these points from all of them.  This produces at least that many
+directions, possibly including zero, for which $\rho(Tpg/R)=1$.
+Consequently
+\begin{equation}\label{line:direction}
+ \mathbf1_K\mathcal U_{a,Q}(F)^{2^a}
+       \ll_K \frac{T^m}{Q^2}\,\mathbf1_K S,\qquad
+ S=\sum_{p\in\mathbb Z^m}\rho(Tpg/R) B_p(F)\ge0 .
+\end{equation}
+The sum $S$ makes sense in every chart.  Under a basis change $k$
+is reindexed affinely and $p$ by the corresponding linear map.
+
+\medskip
+\noindent\emph{Reduction to a pair.}
+Choose $\chi$ as in \eqref{line:tail} equal to one on $K$.
+Use $\mathbf1_K S\le\chi S$ before expanding into possibly signed
+terms.  The two points for a summand are
+$w=w(k)$ and $w'=w(k+p)$.  They lie in a common fixed bounded box
+since $t_0=0$ and $|w'-w|_\infty\le1/T$.  Write
+$\alpha=\alpha(k)$ and $\beta=\alpha(k+p)-\alpha(k)$.
+Every vertex is now determined by the same two rows, giving
+\begin{equation}\label{line:affine}
+ \alpha(k+t_\omega p)=\alpha+t_\omega\beta,\qquad
+ w(k+t_\omega p)=w+t_\omega(w'-w).
+\end{equation}
+The vertical integer $b(k+t_\omega p)$ satisfies the identical affine
+identity.
+
+At fixed $Q,T$, the absolute contribution of dependent pairs with this
+cutoff has upper limit $O(Q)$ by compact convergence and the dependent
+pair estimate above, using a continuous majorant for the pair box.
+This constant is independent of $\chi,T$.  The contribution of
+independent pairs with a common centre tends to zero on the cutoff,
+as in the proof of Lemma~\ref{line:pair}.  On the distinct-centre
+part remove $\chi$ using \eqref{line:tail}, exhausting the lattice
+space at fixed $Q,T$.  The factor in \eqref{line:direction} still
+depends only on the original compact set $K$ and the fixed data.
+For each of the finitely many $h$, use \eqref{line:comparison} with
+the product of the horizontal functions in \eqref{line:affine} as
+the joint weight.  Putting $x=x_\alpha$, $Y=\beta L^{-1}$ and
+$y'=y+v$ gives
+\begin{equation}\label{line:two}
+   \limsup_{N\to\infty}\mathbb E_\tau\mathbf1_K S
+           \le O(Q)+ Q^2\limsup_{N\to\infty}|\mathcal A_{N,T}|,
+\end{equation}
+where
+\begin{align*}
+  \mathcal A_{N,T}
+    &=\mathbb E_h\frac1{N^2}\sum_{\alpha,\beta}
+        \Phi_h(x_\alpha,\beta L^{-1})
+        \prod_\omega\mathcal C^{|\omega|} f_N(\alpha+t_\omega\beta),\\
+  \Phi_h(x,Y)
+    &=\iint \rho(TY,Tv)
+       \prod_\omega\mathcal C^{|\omega|}
+          \psi(x+t_\omega Y,y+t_\omega v)\,dy\,dv .
+\end{align*}
+
+\medskip
+\noindent\emph{Coincidences among the coefficients.}
+Two different vertices with equal $t_\omega$ give a nontrivial relation
+among the $h_i$ with coefficients in $\{-1,0,1\}$.  Conditional on all
+other increments, each value of one $h_i$ has probability at most
+$1/T$.  Thus the probability of a coincidence is $O_a(1/T)$.
+On the support of $\Phi_h$ we have
+$|x|_\infty\ll1$, $|Y|_\infty\le1/T$, and $|\Phi_h|\ll1/T$.
+There are $O(N)$ candidates for $\alpha$ and $O(N/T^d)$ for $\beta$
+once $N$ is large for fixed $T$, since each $L_i\to\infty$.
+The contribution of all coincidences to $\mathcal A_{N,T}$ is
+$O(T^{-m-1})$, with constant independent of $T$.
+
+\medskip
+\noindent\emph{The smooth window and the distinct linear forms.}
+Fix a choice of $h$ without a coincidence.  With $\nu=Tv$ we obtain
+\[
+ \begin{aligned}
+ \Phi_h(x,Y)&=T^{-1}\Theta_h(x,TY),\\
+ \Theta_h(x,Z)&=\iint \rho(Z,\nu)
+   \prod_\omega\mathcal C^{|\omega|}
+    \psi\big(x+(t_\omega/T)Z,y+(t_\omega/T)\nu\big)\,dy\,d\nu .
+ \end{aligned}
+\]
+The functions $\Theta_h$ have common compact support and derivatives
+of each fixed order uniformly bounded, since $|t_\omega|/T\le a$
+and the factor at $t_0=0$ bounds $y$.
+
+Choose a sufficiently large fixed $C_0$.  For each $i$ take an integer
+$q_i\in[C_0L_i,2C_0L_i]$ with
+$q_i\equiv1\pmod{(2aT)!}$, possible eventually for each fixed $T$.
+Every nonzero difference of coefficients acts invertibly on
+$\Gamma=\prod_i\mathbb Z/q_i\mathbb Z$.  Periodize
+$\Theta_h(x,TY)$ in each of $x_i,Y_i$ with period $q_i/L_i$.
+In centred representatives its support enforces $|x|_\infty\ll1$
+and $|Y|_\infty\le1/T$.  All $\alpha+t_\omega\beta$ are therefore
+in their centred representative ranges, by the choice of $C_0$.
+Passing from the sum divided by $N^2$ to the group average costs the
+factor $(|\Gamma|/N)^2=O(1)$.
+
+The Fourier coefficients of this periodic function at
+$n,n'\in\mathbb Z^d$ are bounded in absolute value by
+\[
+  C T^{-d}(1+|n|_\infty)^{-d-1}
+              (1+|n'|_\infty/T)^{-d-1}.
+\]
+Indeed substitute $Z=TY$ in the integral and integrate by parts in
+the largest frequency coordinate in each block as needed.  The
+periods are bounded above and away from zero independently of $T$.
+The sum of these bounds is $O(1)$.  Evaluated at
+$(\alpha L^{-1},\beta L^{-1})$, each term is a character of
+$\Gamma^2$.  It is a product of characters of any two distinct forms
+$\alpha+t_i\beta,\alpha+t_j\beta$, since the map to this pair is
+invertible.  Absorb it into two factors other than the one at $t_0=0$,
+which is possible since $a\ge2$.
+
+For completeness, if the $b_*=2^a$ coefficients are enumerated as
+$t_0,\ldots,t_{b_*-1}$ and $|g_j|\le1$ on $\Gamma$, we have
+\begin{equation}\label{line:forms}
+ \left|\mathbb E_{\alpha,\beta\in\Gamma}
+        \prod_{j=0}^{b_*-1} g_j(\alpha+t_j\beta)\right|
+        \le \|g_0\|_{U^{b_*-1}(\Gamma)}.
+\end{equation}
+At step $i=1,\ldots,b_*-1$ average the translate
+$(\alpha,\beta)\mapsto(\alpha-t_i z,\beta+z)$ over uniform $z$.
+All copies of the $i$-th factor stay fixed.  Apply Cauchy--Schwarz
+in $(\alpha,\beta)$ and the previous increments to discard them.
+Expanding the square and translating back by the first copy of $z$
+replaces each remaining product by its multiplicative difference at
+increment $(t_j-t_i)z_i$, where $z_i$ is the uniform difference of
+the two copies.  Each step introduces a fresh independent $z_i$ and
+squares the preceding bound.  At the end the increments for $g_0$
+are independent uniform by invertibility.  This is exactly the group
+cube average of order $b_*-1$, proving \eqref{line:forms}.
+
+By \eqref{line:period} the contribution for this $h$ is bounded by
+$O(T^{-1})\mathcal U_{2^a-1,N}(f_N)$.  Together with the coincidence
+bound this yields
+\[
+  \limsup_{N\to\infty}|\mathcal A_{N,T}|
+      \ll T^{-m-1}+T^{-1}\eta .
+\]
+Combining \eqref{line:direction} and \eqref{line:two} gives an upper
+bound $O_K(T^m/Q+T^{-1}+T^d\eta)$ after the $N$ limit.  Let $Q$ tend
+to infinity for fixed $T$ to obtain \eqref{line:estimate}.  When
+$\eta=0$, now send $T$ to infinity and apply Markov's inequality.
+\end{proof}
+
+\subsection{Use in a joint limit}
+\label{line:joint}
+
+The estimate applies simultaneously to any fixed finite collection of
+orders, indices, functions and windows by a union bound.  For $0<\eta<1$
+one can take $T=\lceil\eta^{-1/m}\rceil$, giving $O_K(\eta^{1/m})$
+in \eqref{line:estimate} for each fixed test.  The integer-lattice
+normalization in \eqref{line:norm} therefore accepts the compactly
+supported residuals of \cref{thin:mother} at the orders prescribed by
+the finite list of tests.
+
+The compact region can be chosen before $Q$.  Indeed for each fixed
+$Q$ the limiting unmarked law is the same $\mu$, and a finite union
+of relatively compact charts of Haar-null boundary can carry arbitrary
+mass less than one.  In such charts, for fixed $Q$ the power in
+\eqref{line:estimate} uses only finitely many marks, since
+$|k|_\infty\ll_K R$ on the support.  One may include all the marks
+in a slightly larger bounded window when taking a joint weak limit.
+The cutoff power then passes to that limit by bounded convergence of
+expectations of almost everywhere continuous tests.  The only chart
+boundaries needed are Haar-null, and the extra window can be chosen
+with null boundary by the first moment away from zero.  Thus Markov's
+inequality applies in the joint limit itself, without requiring
+continuity at a chosen norm threshold.  Any later change of the
+coupling that preserves the joint marginal of the real lattice and
+these marks preserves this conclusion.  No uniform conditional
+estimate at a specified lattice or frame is asserted.
+
+On a central slice one may set the value at the zero point to zero.
+Changing this point alters the normalized cube power on $K$ by
+$O_K(Q^{-1})$.  If a specified vertex is zero, the $a$ neighboring
+vertices, each with $O_K(Q)$ possibilities, determine the cube.
+Finally, integer shifts of time merely reindex $b$ in
+\eqref{line:points}, preserving the horizontal marks.  All statements
+hold on any integer number of complete time periods.  They concern
+the limit in $N$ at fixed $Q$ followed by the limit in $Q$.

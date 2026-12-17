@@ -1,0 +1,912 @@
+\section{How the pair-height exponent fell below three}\label{history:sec}
+\begin{figure}[htbp]\centering
+\input{../figures/exponent-progress/whole-table.tex}
+\caption{Selected thresholds for the whole-table conclusion. Length measures the saving from three, and the label gives the actual exponent. Earlier results with an alternative are discussed separately.}
+\label{lead:history}
+\end{figure}
+
+
+The change from \(2.9452\) to \(2.856\) concerns the size of a
+\emph{reduced pair of speeds}. The change from \(N^{3+\varepsilon}\)
+to \(c_0N^3\) occurred earlier, in a result with an
+additive-energy alternative. We separate the two comparisons because
+the sets in which one must find pairs also changed.
+
+Let \(V\) consist of \(n\le N\) distinct positive integer relative
+speeds starting together. Write
+\[
+ G_N(V)=\Pr_{t\in\T}\big(\|vt\|>1/N\text{ for every }v\in V\big),
+ \qquad L(v,w)=\frac{\max(v,w)}{\gcd(v,w)} .
+\]
+Write \(P_b(S)\) for the number of ordered pairs of distinct elements
+of \(S\) with \(L<N^b\). All counts below retain the original \(N\).
+The whole-table assertion at exponent \(b\) is
+\begin{equation}\label{history:whole}
+ \exists\,c>0,\ N_0\quad
+ \forall\, N\ge N_0,\ \forall\, V,\qquad
+ G_N(V)<c\ \Longrightarrow\ P_b(V)\ge cN^2 .
+\end{equation}
+There is no bound on the largest input speed or on the common divisor.
+The constants need not be effective. At \(N=n+1\), equality in the
+Lonely Runner Conjecture is acceptable. For example, for
+\(V=\{1,\ldots,N-1\}\), two of \(0,t,\ldots,(N-1)t\) are within
+\(1/N\) on the circle, so \(G_N(V)=0\). Yet \(t=1/N\) attains the
+required distance.
+
+This section gives a quantitative history of the project. The
+\RepoFile{THEOREM_INDEX.md}{theorem index} identifies the historical
+statements by their L-numbers. Their hypotheses and review status
+belong to the corresponding records. The present proof at \(2.856\)
+targets \eqref{history:whole}. The other historical variants are
+included to explain the changes in scope.
+We give the arithmetic behind the comparisons, including
+choices that fail when an exponent is changed.
+
+\subsection{Three places to look for pairs}\label{history:scopes}
+
+A box is an integer translate of
+\(\sum_{i=1}^r D_i\{0,\ldots,l_i-1\}\), of volume
+\(\prod_i l_i\). Its representations may collide. A union of
+complexity \(k\) consists of at most \(k\) such boxes, each of rank
+at most \(k\) and volume at most \(kN\). We count distinct speeds
+lying in the union.
+
+\begin{enumerate}[leftmargin=*,label=\textup{(\roman*)}]
+\item The whole table means \eqref{history:whole}.
+\item For a designated group \(V=A\sqcup B\), fix \(k\) first.
+The structured-complement assertion gives \(\eta>0,N_k\) such that
+for \(N\ge N_k\),
+\[
+ G_N(V)<\eta,\quad |B|\le N/2,\quad |B\setminus U|\le\eta N
+ \quad\Longrightarrow\quad P_b(A)\ge\eta N^2
+\]
+whenever \(U\) is a union of complexity \(k\). There is also a
+sequential version. Keep \(|B|\le N/2\) and \(G_N(V)\to0\). For
+each fixed \(\epsilon>0\), allow complexity \(k(\epsilon)\) to
+cover \(B\) up to \(\epsilon N\) exceptions for all sufficiently
+large \(N\). The conclusion is \(\liminf P_b(A)/N^2>0\) along this
+sequence.
+\item In the dispersed case of the minimal-table argument, \(X\)
+denotes the \emph{actual remainder} after removing successively
+the positive-density parts in boxes of fixed complexity, with a
+slowly growing number of steps. The assertion here is
+\(\liminf P_b(X)/N^2>0\) on each resulting sequence.
+\end{enumerate}
+
+The later historical versions of all three assertions are recorded
+at \(2.93832\) and \(2.856\) in L-435 and L-452. Their relationship
+is easiest to see using the remainder. Call a sequence \(W\)
+minimal if \(G_N(W)\to0\) and, for each fixed \(\delta>0\), deleting
+at least \(\delta N\) speeds leaves a uniform positive lower bound on
+strict avoidance. The reduction takes an actual subtable \(W\subseteq
+V\) of this kind, of polynomial height after common division. Both
+\(G_N\) and \(L\) are invariant under common scaling. On the dispersed
+branch the historical reduction obtained
+\[
+ E_+(X)=o(N^3),\qquad \liminf |X|/N\ge .500000334084 .
+\]
+The displayed fraction is \(1/2+.001156^2/4\). This value and
+the single-window bound below use separate historical estimates
+for the measure of strict avoidance. Here \(E_+(S)\) counts the
+ordered solutions to \(u+v=w+z\)
+in \(S^4\), with repetition allowed. For a single fixed-complexity
+box \(D\), Cauchy--Schwarz gives
+\[
+       |D\cap X|^4\le |D+D|\,E_+(X)=o(N^4).
+\]
+Indeed the sumset has at most \(2^{\rank D}\) times the volume of
+the box. Thus \(|X\cap B|=o(N)\) in the sequential setting of (ii),
+by fixing the allowed omission before sending it to zero. Hence
+\(P_b(X)\le P_b(A)+2N|X\cap B|\). For the uniform conclusion at
+fixed \(k\), a failure for every \(\eta\) would give the same
+contradiction along a sequence with \(\eta\downarrow0\).
+On the other branch the first \(O(N)\) positive multiples of a
+single integer contain more than \(.508N\) speeds
+of \(W\), leaving more than \(.008N\) in \(A\). Their pair heights
+are \(O(N)\). This explains the transfer in (ii) and the role of the
+bound on \(|B|\). Taking \(B=\varnothing\) gives (i).
+
+\subsection{What the cubic estimates said}\label{history:cubic}
+
+Before the removal of boxes, the minimal-table decomposition could
+leave an entire dispersed group \(T\) in the top range of speeds,
+with \(|T|/N\to w>1/2\). Its complement could contain slower speeds
+and several different families of short multiple windows. In the
+next display each row lists two conditions that the corresponding
+argument ruled out \emph{jointly} on any subsequence of that branch.
+The polynomial height bound applies after common division. All
+positive parameters in this display are fixed before \(N\) grows.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Record & Scarcity of ordered distinct pairs in \(T\) & Energy condition\\
+\midrule
+R012, L-376 & \(P_{3+\epsilon}(T)=o(N^2)\) &
+ \(E_+(T)\le N^{3-\delta}\)\\
+R013, L-382 & \(\#\{v\ne w\text{ in }T:L(v,w)<c_0N^3\}=o(N^2)\) &
+ \(E_+(T)\le N^{3-\delta}\)\\
+R014, L-396 & \(P_{2.999999}(T)=o(N^2)\) & \(E_+(T)=o(N^3)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular, one cannot set \(c_0=N^{-\epsilon}\) in the middle
+row. The last row also admits energies of order \(N^3/\log N\)
+in its hypothesis. None of the three rows allows an arbitrary
+choice of \(T\).
+
+\paragraph{Where the third power entered.}
+For the earlier argument take two relations
+\(p x+q y+r z=0\) and \(p'x'+q'y+r'z=0\) in a fixed size class.
+Eliminating \(y\) produces
+\[
+           (p q',-p'q,r q'-r'q)
+\]
+orthogonal to \((x,x',z)\). If each input coefficient is \(O(H)\),
+the resulting coordinates are \(O(H^2)\). Two different primitive
+directions have cross product a nonzero integer multiple of
+\((x,x',z)/\gcd(x,x',z)\). For instance, with \(\gcd(x,x',z)=1\)
+the last two coordinates give a determinant of absolute value
+at least \(x\). Rescaling their box and summing angular gaps bounds
+the number of unoriented directions by \(O(1+H^4/x)\).
+The historical argument also counted repeated directions. It fixed
+the relevant gcd labels and kept one possible common direction,
+charging at most \(N^{o(1)}H^4/L_0\) exceptional paths per fixed
+triple of endpoints, with the face oriented using the high-pair
+lower bound \(L_0\). At \(H=N^{1+o(1)}\) and
+\(L_0=N^{3+\epsilon}\), this is \(N^{1-\epsilon+o(1)}\) against
+\(N\) possible middle speeds. At \(L_0=c_0N^3\) the power saving
+disappears. The elementary spacing calculation alone does not bound
+repetitions.
+
+The next step (L-386--L-388) used large prime factors of the
+coefficients to refine the spacing and bounded repetitions by
+comparing several choices of endpoints. It also kept the divisibility
+conditions on the integer numerators imposed by retaining the
+slowest speed at a shared centre. This matters in passing from
+counts of speed relations to time integrals. In L-384, for fixed
+\(c_0,\delta>0\) there are \(c,K>0\) such that for large \(N\),
+\(G_N(V)<c\) and \(V=A\sqcup B\) with \(|B|\le N/10\) imply
+at least \(cN^2\) ordered distinct pairs of height \(<c_0N^3\)
+in \(A\) or \(E_+(A)>N^{3-\delta}\). The same holds up to
+\(|B|\le23N/100\) if fewer than \(cN^2\) ordered distinct pairs
+\emph{in \(B\)} have height at most \(KN\).
+
+\paragraph{A different trade-off for the original table.}
+In R011, L-358 and L-368 already gave a whole-table alternative at
+\(b=3-10^{-201}\) with a box fraction of \(.05903\).
+For each pair \((b,q)\) in the following display, L-385 gave
+constants \(c>0,k,N_0\) such that \(G_N(V)<c\), \(N\ge N_0\)
+imply \(P_b(V)\ge cN^2\) or at least \(qN\) distinct speeds in a
+union of complexity \(k\).
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(b\)&2.956&2.957&2.960&2.965&2.967&2.970&2.975\\
+\(q\)&.012&.025&.045&.066&.072&.082&.095\\
+\midrule
+\(b\)&2.980&2.985&2.990&2.995&2.999&2.99993&\\
+\(q\)&.107&.118&.128&.137&.144&.200&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fractions measure membership in boxes. They give no lower
+bound on a lonely distance. For example, an arithmetic progression
+of \(m\) speeds \(N^6+i\), \(1\le i\le m\le N\), has energy
+\((2m^3+m)/3\), by summing the squares of the triangular
+representation counts. Each pair has gcd at most \(m\), so its
+height exceeds \(N^5\). This example illustrates the gap between
+the alternatives and makes no assertion of near coverage.
+
+\paragraph{A numerical check on the alternatives.}
+Put \(\xi=3-b\). The historical upper bound on the loss from
+the allowed range of prime divisors was
+\[
+       \Psi(\xi)=.627\,\xi+\frac{2\xi^2}{9-6\xi}.
+\]
+For the first twelve choices, take \(r=2q\), \(K=2k-1\),
+\(m=2-d_k\), \(\lambda'=m-v\). The scalar test was positivity of
+\[
+ \begin{aligned}
+ &k(k+1)(1-\lambda'-d_k^2/2)+K(\lambda'^2-r^2)+r^3-m^3\\
+ &\qquad +6v(\lambda'-1)-K\Psi(\xi)\lambda'(m+2v).
+ \end{aligned}
+\]
+Each choice uses one exit length \(d_3\) on an initial subinterval
+of \(0\le v\le1\) and another \(d_4\) on the rest, with \(k=3,4\)
+respectively. Using the lengths and breakpoints listed in the
+accompanying arithmetic check, the least value over the 24 closed
+intervals is \(6687649/182500000000\). This follows by testing
+each quadratic at both endpoints and at any interior minimum.
+The last choice used two nested arcs on the same time circle.
+There the error bound is
+\[
+     \tfrac98(1.6)^2\Psi(.00007)<.00013 .
+\]
+With this error the joint quadratic on \([1.63,1.67]\) has minimum
+\(21/400000\). The two positive minima check the numerical step
+after the time and sieve estimates have been applied.
+
+\subsection{Removing the energy alternative}\label{history:energy}
+
+Two earlier results illustrate why some smaller decimals occur
+before the general bound. In L-402 the complement was approximable
+to any fixed positive error in units of \(N\) by a fixed number
+of blocks. In each block \(qv=\sum_i a_iD_i\) with \(1\le q\le K\),
+\(|a_i|\le KS_i\), \(S_i\ge1\), \(\prod_i S_i\le KN\), and
+integer coefficients, denominators and generators. The blocks
+had separate coordinates, fixed total dimension, and satisfied
+the joint condition
+\[
+   \min_{0\ne z\in\Z^r,\ \sum z_iD_i=0}
+                   \max_i |z_i|/S_i\ge N^{1+\sigma}
+\]
+with the minimum of the empty set read as \(+\infty\).
+The parameters \(K,\sigma>0\) and dimension could depend on the
+accuracy. When each representation used a nonzero coefficient off
+a chosen longest axis of its block, the exponent \(2.945\) was
+available with the energy alternative. Allowing the longest axis
+alone and imposing \(|B|\le N/2\) gave \(2.9998\). In both cases
+near coverage excluded the conjunction \(P_b(A)=o(N^2)\),
+\(E_+(A)=o(N^3)\). L-405 gave \(2.9999\) with the alternative
+for a complement of size at most \(N/2\) with the same representation
+in a single block using only two generators in total, counting any
+translation as a generator, without the joint condition.
+
+R015 (L-422--L-423) left \(R\) with \(o(N)\) speeds in any translated
+progression of length at most \(CN\), uniformly for fixed \(C\).
+If \mbox{\(P_{2.9999}(R)=o(N^2)\)}, a positive fraction still had to lie in a
+box with a relation on an intermediate scale. Even finding
+arbitrarily long \emph{fixed} progressions hitting together in
+that box (L-426) left this case open. The decisive change in
+R016 (L-428--L-435) was to allow arbitrary fixed rank in the comparison
+of the background with the remaining speeds. The comparison kept
+a first moment of the remaining centre count against a common
+background event. This allowed the box removal to continue to
+\(E_+(X)=o(N^3)\), while the stopping estimate retained more than
+half the speeds in units of \(N\) on the dispersed branch.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\(b\) in \eqref{history:whole} & Change in the historical argument\\
+\midrule
+\(2.9999\) & Removal of boxes of arbitrary fixed rank.\\
+\(2.9645,\ 2.95\) & Separate whole-table bounds by reassigning
+the cost of a deleted hit among surviving pairs.\\
+\(2.9452\) & A common four-row equation and exclusion of
+bounded-degree relations, without an energy alternative.\\
+\(2.93832\) & Counting projected curves by weighted coefficient size.\\
+\(2.90718\) & Using two common points of the exceptional curves
+in a resultant.\\
+\(2.85894542\) & Different degree bounds for the two pairs of
+rows, with a stronger exclusion of relations.\\
+\(2.856\) & A restriction obtained with four rows followed by a fresh
+choice of five rows.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The two bounds in the second row used scarcity of pairs in the
+whole table. That argument alone did not give the designated-group
+version. The last five rows apply to the same three locations
+described in \cref{history:scopes} in the historical accounts.
+From \(2.90718\) to \(2.856\) the cutoff is smaller by a factor
+\(N^{.05118}\).
+
+\subsection{From time weights to reusable column counts}\label{history:weights}
+
+In the array comparison \(a,b\) are the size exponents of a numerator and a
+denominator. We write the desired pair-height exponent as \(3-\xi\).
+On the polynomial-height representative, a triple \(e=(i,j,k)\)
+of distinct speeds has at most one chosen primitive relation \(h\)
+with no zero coordinate. Its nonnegative weight \(\omega_e(t)\)
+requires three distinct centres of closed hits at time \(t\) and
+\[
+       h\cdot(i,j,k)=h\cdot(m_i,m_j,m_k)=0 ,
+\]
+where the \(m\)'s are the actual nearest integers. In the large
+coefficient case, \(N^\kappa\le H=\|h\|_\infty\le N^{1+o(1)}\)
+for fixed \(\kappa>0\), and at least one pair has height at least
+\(N^{3-\xi-o(1)}\). Given any two slots and speeds, the remaining
+weights sum to at most \(K_N=N^{o(1)}\) at each time.
+
+This pointwise condition explains the normalization
+\(W_e=N^2\int\omega_e\). For \(g=\gcd(i,j,k)\), put
+\(r_k=h_k g/\gcd(i,j)\). The common relation implies
+\[
+    J_{ij}=\frac{i m_j-jm_i}{\gcd(i,j)}
+            \in r_k\Z\setminus\{0\},\qquad
+    |J_{ij}|\le 2L(i,j)/N .
+\]
+Indeed the cross product of the primitive speed vector with the
+nearest-integer vector is a nonzero integral multiple of \(h\).
+Each value of \(J_{ij}\) occupies at most \(2/(NL(i,j))\) of
+the time circle, by solving for the two numerators after dividing
+out the pair gcd. There are at most \(4L(i,j)/(ND)\) nonzero
+multiples of \(D\) in the range. Summing at each time first gives
+\[
+       \sum_{k:\,D\mid r_k} W_{ijk}\le 8K_N/D .
+\]
+The analogous cross product for one triple gives
+\(W_e\le8K_N/H\). Thus a surviving total
+\(\sum_e W_e\ge N^{2-o(1)}\) in a class \(W_e=N^{-w+o(1)}\)
+requires \(N^{2+w-o(1)}\) triples. Counting a triple merely because
+some common time exists would discard this information.
+
+After fixing the anchor in the array extraction, the entries are
+reduced fractions \(t_{ij}=A_{ij}/B_{ij}\) with sizes
+\(N^{a+o(1)},N^{b+o(1)}\), respectively, for the absolute numerator
+and denominator. The congruence has the form
+\(t_{ij}\equiv u_i v_j\bmod q\), with units throughout. After
+subsequence extraction use the parameters
+\[
+\begin{gathered}
+ d=a+b=2-2\lambda-\ell-c,\qquad a\ge b,\qquad
+ 1-\lambda\le w\le1,\qquad 2\lambda+\ell+2c\le\xi,\\
+ Q_0=3-\xi-\ell,\qquad q=N^{Q'+o(1)},\qquad Q'=Q_0+E .
+\end{gathered}
+\]
+Here \(\lambda,\ell,c,E\ge0\), and \(H=N^{1-\lambda+o(1)}\).
+The local symbol \(c\) measures a loss in the coefficients.
+For \(r\) fixed rows, the lower exponent for common column labels
+is \(m=rw-(r-1)\). Indeed the column degrees sum to at least
+\(N^{1+w-o(1)}\) for the chosen anchor. Convexity gives a sum of
+\(r\)-th powers at least \(N^{1+rw-o(1)}\) over at most \(N\)
+columns. After exclusions within columns, averaging over at most
+\(N^r\) choices of rows gives the claimed exponent.
+A single fixed ratio of two rows has multiplicity exponent
+at most \(m_0=w-a\) across these columns. The comparison therefore
+uses
+\begin{equation}\label{history:labels}
+        m_* = m-m_0\ge L_r=1-r\lambda-(\ell+c)/2 .
+\end{equation}
+In deriving this bound one uses the \emph{same} \(w\) in \(m\) and
+\(m_0\). Inside a fixed column the different bound \(w-b\) applies
+to the multiplicity of one entry. The triples that gave a common
+column need only have positive weight individually. Four or five
+rows of this array need not hit together.
+
+\subsection{The first three four-row comparisons}\label{history:four}
+
+There were two simultaneous requirements. A determinant estimate
+had to force a homogeneous equation on \(N^{m-o(1)}\) original
+labels. A separate count had to exclude every such equation of
+bounded degree. Improving just one could leave the exponent
+unchanged.
+
+\paragraph{Counting the projected curves.}
+For the earlier four-row surfaces with some variable of degree
+\(\mu\ge2\), the exponent for the degree of the first elimination
+polynomial was \((3d-5Q_0/3)/((2/3)\sqrt{6\mu})\). It is largest
+at \(\mu=2\), giving
+\[
+ A=\frac{\sqrt3}{4}
+      (1+5\xi/3-6\lambda-4\ell/3-3c),\qquad
+ \beta=d-Q_0/2 .
+\]
+The two costs after allowing for multiplicity were \(2A\), from
+intersections at adjacent levels, and \(A+\beta\), from counting
+the curves at the first level. Thus the two strict comparisons were
+\(L_4>2A\) and \(L_4>A+\beta\). Both differences are least at
+\(\lambda=\ell=c=0\). Put \(s_0=\sqrt3/4\). The second difference
+at the origin is
+\[
+           (1-\xi)/2-s_0(1+5\xi/3).
+\]
+Its zero lies in \((.054831,.054832)\), so \(\xi=.0548\)
+gives the first choice \(3-\xi=2.9452\).
+
+For a projected biquadratic \(F=\sum c_{ij}X^iY^j\) in fixed
+reduced lattice bases, let \(N^x,N^y\) denote the long-to-short
+side ratios of the two parameter boxes. Use primitive integral
+coefficients and the weight
+\[
+           Z=\log_N\max_{i,j}|c_{ij}|N^{(i-1)x+(j-1)y}.
+\]
+If \(Z\ge\zeta\) on one projection, accounting for the full space
+of multiples of \(F\) in the evaluation matrix saved \(\zeta/8\)
+in the exponent per curve. In bidegree \((D,D)\) that space has
+dimension \((D-1)^2\), leaving rank \(4D\). The saving comes from
+comparing the leading terms of \(\zeta(D-1)^2\) and
+\(\binom{4D}{2}\) in the determinant estimate.
+
+If all three projections had low weight, precluding a compatible
+triple of shortest directions gave \(x,y\le\zeta\) in the limit.
+The difficult curves passed through the two prescribed points
+corresponding to zero and infinity. Those conditions determine
+\(c_{00},c_{10}\) from the other seven coordinates. The sum of
+the positive parts of the nine coefficient exponents is
+\(9\zeta+(x+y-\zeta)_+\). Removing \(2\zeta+x+2y\) for the two
+determined entries leaves at most \(7\zeta\). Hence the combined
+first-level cost became
+\[
+       \beta+\max(A-\zeta/8,7\zeta)
+             =\beta+\tfrac{56}{57}A
+          \qquad\text{at }\ \zeta=8A/57 .
+\]
+The adjacent-level cost remained \(2A\). The new limiting equation
+for the first level was
+\[
+     (1-\xi)/2=\tfrac{56}{57}s_0(1+5\xi/3).
+\]
+Its root lies in \((.061689,.061690)\), allowing \(\xi=.06168\)
+and \(3-\xi=2.93832\).
+
+\paragraph{Replacing the count by uniqueness.}
+In the next argument two distinct such curves gave a nonzero
+resultant. In an axis with a full lattice basis and surjective
+coordinate projections, the two prescribed linear factors are
+primitive and their determinant has absolute value \(q\). With
+\(R_X=N^x\) the comparison of weighted coefficient norms gave
+\[
+       R_X q\ll \|\operatorname{Res}_Y(F,G)\|_{R_X}
+                 \ll N^{4\zeta}R_X^4.
+\]
+The four coefficients in a Sylvester term contribute total
+\(Y\)-degree four, cancelling the second axis weight. Thus
+\(q\ll N^{7\zeta+o(1)}\). For \(\zeta=.38\) this exponent is
+\(2.66\), whereas \(Q_0\ge 3-2\xi>2.814\) at \(\xi=.09282\).
+At most one of the difficult curves survives. It still contributes
+\(\beta\), so the bound to compare with \(L_4\) is now
+\[
+             \max\{2A,\ A+\beta-.0475,\ \beta\}.
+\]
+The first term becomes decisive. The zero of
+\(1-2s_0(1+5\xi/3)\) is
+\[
+       \xi_0=\frac35(2/\sqrt3-1)\in(.0928203,.0928204).
+\]
+At that point \(L_4-A-\beta+.0475\) has minimum
+\(.0475-\xi_0/2>0\). The explicit interior value \(2.90718\)
+keeps a strict inequality in both comparisons. These calculations
+pertain to the indicated higher-degree case. The zero-diagonal
+quadratic case required its own exclusion at each stage.
+
+\paragraph{The matching determinant.}
+For a capacity vector \((k_i)\) of sum \(2s\) take all monomials
+with exponent vector \(e\) satisfying \(0\le e_i\le k_i\) and
+\(\sum_i e_i=s\). With \(R_h\) the number at level \(h\), set
+\[
+    R=R_s,\qquad T=sR-\sum_{h<s}R_h,\qquad
+    B=\sum_{e'}\binom{n_{e'}}2 .
+\]
+Here \(n_{e'}\) counts choices of \(e_1,e_2\) for a fixed tail
+\(e'=(e_3,\ldots,e_r)\). Choose an auxiliary modulus \(D\)
+coprime to \(q\) and to all numerators and denominators on the
+selected labels. Group those labels by \(t_{1j}/t_{2j}\bmod D\).
+On any \(R\) columns in one group, the determinant with entries
+\(\prod_i A_{ij}^{e_i} B_{ij}^{k_i-e_i}\) has two divisors
+\(q^T\) and \(D^B\). The second follows from a Vandermonde
+determinant for each tail. For \(D\ge N^\delta\)
+the sufficient inequality is
+\begin{equation}\label{history:gap}
+                  \Delta=Q'T+\delta B-sdR>0 .
+\end{equation}
+The removal of the auxiliary modulus requires
+\(0<\delta<\mu<m_*\) and \((4R+1)\delta/J<\mu-\delta\), where \(J\)
+is the number of auxiliary primes. All these choices must work
+before taking \(N\) to infinity.
+
+In the next table all four capacities equal \(k\).
+For the first two rows subtract \(4\lambda\) from \emph{both}
+tabulated parameters \(\delta_0,\mu_0\). For the last row subtract
+\(4\lambda+(\ell+c)/2\) from both. The minimum is taken at the
+origin in \((\lambda,\ell,c,E)\) in the comparison with \(Q_0\).
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(3-\xi\)& \(k\)& \(\delta_0\) & \(\mu_0\) & \(J/R\) &
+\(\min \Delta\)\\
+\midrule
+2.9452&80&.88&.94&100&\(3958254/125\)\\
+2.93832&80&.92&.96&100&\(132461082/625\)\\
+2.90718&500&.986&.997&500&\(17018404371/200\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(k=80\), the counts are
+\((R,T,B)=(354321,35345160,10586160)\).
+Keeping \(\delta_0=.88\) at \(2.93832\) gives
+\(-132192918/625\) at the origin. Even the relaxation
+\(\delta_0=1\) at this width fails at \(2.90718\).
+Conversely the \(k=500\) determinant still has a positive comparison
+at \(\xi=.093\), where \(1-2s_0(1+5\xi/3)\) is already negative.
+These sign changes illustrate why both estimates had to be updated.
+
+\subsection{The limit of a single four-row determinant}\label{history:limit}
+
+Use capacities \((K,K,L,L)\), \(1\le L\le K\), with \(s=K+L\).
+Writing \(j=e_3+e_4-L\) gives
+\[
+\begin{aligned}
+ R&=\sum_{j=-L}^{L}(L+1-|j|)(K+1-|j|),\\
+ 2T&=(2s+1)R-(K+1)^2(L+1)^2,\\
+ B&=\sum_{j=-L}^{L}(L+1-|j|)\binom{K+1-|j|}{2}.
+\end{aligned}
+\]
+At \(\delta=L_4-\epsilon\) the origin in \eqref{history:gap} gives
+\((3-\xi)T+(1-\epsilon)B-2sR\).
+To see how best to choose the widths, let \(t=L/K\in(0,1]\).
+At fixed rational \(t\), the leading coefficients of the sums are
+\[
+   \frac R{K^3t^2}\to A_t=1-t/3,\quad
+   \frac T{K^4t^2}\to B_t=(1+t)A_t-1/2,\quad
+   \frac B{K^4t^2}\to C_t=\tfrac12(1-2t/3+t^2/6).
+\]
+Consequently the normalized comparison tends to
+\(B_t(f(t)-\xi)-\epsilon C_t\), where
+\[
+ f(t)=\frac{t(4-3t)}{6+8t-4t^2},\qquad
+ t_*=\frac{\sqrt{129}-9}{4},\qquad
+ \max f=f(t_*)=\frac{17-\sqrt{129}}{40}.
+\]
+Indeed the derivative has the sign of \(24-36t-8t^2\).
+The coefficients of \(\lambda,\ell,c\) in the same normalization
+tend respectively to \(t(8/3-t)\), \((1-C_t)/2\) and
+\((1+t)A_t-C_t/2\), all positive. For \(\xi<f(t_*)\), choose
+a rational \(t\) with \(f(t)>\xi\), a sufficiently small
+\(\epsilon>0\), then sufficiently large integer
+capacities, all before taking the limit in \(N\).
+
+The next table gives intermediate choices for the determinant.
+In all four rows \(\mu=L_4-\epsilon/2\). The first three rows
+illustrate the approach to the limit. They require the separate
+exclusion of relations to give a bound for speeds.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(3-\xi\) & \(K\) & \(L\) & \(\epsilon\) & \(J/R\)\\
+\midrule
+\(2.86\)&1\,000&600&.0005&20\,000\\
+\(2.859\)&50\,000&30\,000&.00001&\(10^6\)\\
+\(2.85895\)&850\,000&500\,000&.000001&\(10^7\)\\
+\(2.85894542\)&\(10^9\)&589\,454\,000&\(10^{-9}\)&\(10^{10}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last choice yields a strict four-row comparison (L-447).
+The exact limit for this method is
+\[
+            Q=\frac{103+\sqrt{129}}{40},
+             \qquad 2.85894541<Q<2.85894542.
+\]
+For clarity we give the finite inequality showing precisely what
+this limit rules out.
+
+\begin{proposition}[One auxiliary ratio]\label{history:ceiling}
+For arbitrary nonnegative integer capacities \(k_1,\ldots,k_4\)
+of sum \(K>0\), let \(0\le z\le K\) be an integer. With \(R_z\)
+as above set \(v=\min(z,K-z)\) and
+\[
+       T_z=vR_z-\sum_{d<v}R_d,\qquad
+       B_z=\sum_{e_3,e_4}\binom{n_{e_3,e_4}}2 ,
+\]
+where the widths \(n_{e_3,e_4}\) are taken at level \(z\). Then
+\[
+                       QT_z+B_z<KR_z .
+\]
+The pair of positions used for the ratio can be chosen arbitrarily.
+\end{proposition}
+
+\begin{proof}
+By complementing exponents assume \(z\le K/2\). Each fixed tail
+of width \(n\) at level \(z\) has width at least \((n-j)_+\) at
+level \(z-j\), because the sum counts of two intervals have slopes
+of absolute value at most one. Thus \(B_z\le\sum_{d<z}R_d\).
+Both \(R_z\) and \(B_z\) are nondecreasing up to the centre.
+Indeed each is a convolution of symmetric unimodal sequences,
+as is seen by writing each sequence as a positive combination
+of indicators of nested intervals with a common centre. Therefore,
+for \(z+1\le K/2\), the increments satisfy
+\[
+ Q\Delta T+\Delta B\ge Q(z+1)\Delta R
+              \ge \frac{QT_z+B_z}{R_z}\Delta R .
+\]
+The ratio is largest at \(z=\lfloor K/2\rfloor\).
+
+Write the two pairs of lengths \(k_i+1\) as \((a+u,a-u)\) and
+\((b+w,b-w)\), with \(u,w\ge0\). Here \(a,b\) are local length
+parameters. At centred pair sums \(x\in a+\Z\), \(y\in b+\Z\)
+the counts are \(L_a(x)=(a-\max(u,|x|))_+\) and the analogous
+\(L_b(y)\) with \(w\). Write \(P_a=a^2-u^2\), \(P_b=b^2-w^2\)
+and \(p_i=L_i/P_i\) for \(i=a,b\). Subscripts here distinguish the
+two pairs even if \(a=b\).
+Let \(h=z-K/2\in\{0,-1/2\}\) and \(F_z=QT_z+B_z-KR_z\).
+At this central level \(2T_z=(K+1)R_z-P_aP_b\), whence
+\[
+ \frac{2F_z}{P_aP_b}=
+ \sum_{x+y=h}\big((Q-2)K+Q-1+L_a(x)\big)p_a(x)p_b(y)-Q .
+\]
+
+Decreasing \(u\) to its smallest allowed value, zero or \(1/2\),
+can only increase the displayed quantity. To see this, the ratio
+of the old \(p_a\) to the new one is nondecreasing in \(|x|\)
+on their support. The expectation of an even decreasing function
+of \(|x|\) therefore increases, by pairing the terms in the
+covariance of functions with opposite monotonicity. The average of
+\(p_b(h-x)\) at \(x,-x\) is such a function. For \(h=-1/2\)
+the two distances \(|x|+1/2\) and \(\big||x|-1/2\big|\)
+are nondecreasing on the nonnegative integer or half-integer
+lattice in use. The extra factor \(L_a\) also increases pointwise.
+The same reasoning decreases \(w\), using the symmetrization of
+\(\big((Q-2)K+Q-1+L_a\big)p_a\). Hence it suffices to take
+\(L_a(x)=(a-|x|)_+\) and \(L_b(y)=(b-|y|)_+\).
+If \(a<b\), then \(b-a\ge|h|\) and \(L_b(y)\ge L_a(x)\)
+when \(x+y=h\). Swapping the pairs can only increase the bound.
+We may assume \(a\ge b\).
+
+Let \(Y\) have distribution \(p_b\) and \(X=h-Y\). Then
+\(|X|\le a-1\). Write
+\[
+  \E|X|=b/3+D,\quad \E X^2=b^2/6+E,\quad P_a=a^2-e .
+\]
+The following table uses \emph{half} for a nonintegral half-integer.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\(a\)&\(b\)&\(D\)&\(E\)&\(e\)\\
+\midrule
+integer&integer&\(-1/(3b)\)&\(-1/6\)&0\\
+half&half&0&\(-1/8\)&\(1/4\)\\
+integer&half&0&\(1/8\)&0\\
+half&integer&\(1/(6b)\)&\(1/12\)&\(1/4\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed \(Y\) is the centred sum of two independent discrete
+uniform variables of the indicated lengths. Summing
+\(2y(b-y)/P_b\) over \(0<y<b\) gives
+\(\E|Y|=(b^2-1)/(3b)\) for integral \(b\), and \(b/3\) otherwise.
+Shifting by a half increases the absolute first moment by
+\(\Pr(Y=0)/2\) and the second moment by \(1/4\).
+
+Substituting these moments, with \(t=b/a\), gives
+\[
+\begin{aligned}
+ \frac{2F_z}{P_b}
+   &=\frac{a^2}6\{t(4-3t)-(3-Q)(6+8t-4t^2)\}+\mathcal E,\\
+ \mathcal E
+   &=-(3Q-7)(a-b/3-D)\\
+   &\quad-\{2(Q-2)(a+b)+2a\}D+E+Qe .
+\end{aligned}
+\]
+The term in braces on the first line is nonpositive by the
+maximization of \(f\). In the last three rows of the table,
+\(D\ge0\), \(a-b/3-D\ge5/6\) and \(E+Qe<7/8\), while
+\(3Q-7>3/2\). In the first row with \(b\ge2\) the first term of
+\(\mathcal E\) is less than \(-a\), the second at most \(2a/b\)
+and \(E<0=e\). For integral \(a\) and \(b=1\), we have \(a\ge2\),
+and
+\[
+ \mathcal E=(19-7Q)a/3+(4Q-9)/6\le(67-24Q)/6<0 .
+\]
+This proves strict negativity in all cases.
+\end{proof}
+
+At numerator and denominator exponents both equal to one, a full
+slice at level \(z\) has the termwise upper exponent \(KR_z\).
+Even granting the auxiliary modulus exponent one, these two specified
+divisors cannot force vanishing at a primary modulus exponent
+\(Q\) or below. This conclusion is limited to one full slice, one
+auxiliary ratio and these bounds on divisibility and size.
+
+\subsection{Why the fifth row changes the comparison}\label{history:five}
+
+The four-row estimate survives in the R017 proof at \(2.856\), with a
+different purpose. The exclusion of relations on four positions
+must apply twice. The first time \(m=4w-3\), the second \(m=5w-4\).
+Projecting the five-row array onto four coordinates retains the
+second, smaller count. It does not recover the first count.
+
+Two changes to the exclusion were important. For two hypothetical
+exceptional curves the three projections give a total intersection
+multiplicity at infinity of at most twelve, summed over the three
+axis fibres. Some axis therefore loses at most four of the eight
+degrees of the homogeneous resultant on dehomogenizing. After
+the two prescribed factors, the integral quotient still has degree
+at least two. The extra factor \(R_X^2\) in the lower bound for
+the norm improves \(q\ll N^{7\zeta+o(1)}\) to
+\(q\ll N^{5\zeta+o(1)}\). With \(\zeta=.57-\ell/5\) one gets
+\(Q_0-5\zeta=.006\).
+
+For quadratic forms the argument uses both
+the true rational equation \(F(t)=0\) and the congruence
+\(Ct\equiv0\bmod G\) on the same entries, with \(C\) the
+zero-diagonal coefficient matrix and \(G\mid q\). The determinant
+restriction \(G^2\mid\det C\) can then be combined with the
+number of possible rational entries. This permits removing bad
+quadruples inside each active column before selecting common rows.
+The present proof uses the estimates on the quotient by the full
+space of multiples of a relation, including the separate cases of
+small degree. Its numerical comparison can be summarized as follows.
+
+\begin{enumerate}[leftmargin=*,label=\textup{\arabic*.}]
+\item Use \((1000,1000,600,600)\), \(\epsilon=.0005\), and
+\(J=20000R\). At \(2.856\) the four-row comparison in
+\eqref{history:gap} is
+\[
+\begin{aligned}
+ \Delta_4={}&-5631624824/5+448419081600\lambda\\
+ &+121188945500\ell+403094546400c+281905600900E.
+\end{aligned}
+\]
+At the origin it has the wrong sign for forcing. For
+\(\lambda\ge .003\) it is at least \(218932280>0\).
+Since the first exclusion rules out the resulting equation,
+\(\lambda<.003\) holds in the original weight class. The earlier
+five-row proof obtained its restriction by passing to the optimal
+width ratio \(t_*\). The fixed calculation suffices here.
+
+\item Return to that weight class for a new choice of five rows.
+By \eqref{history:labels} the lower bound on the exponent after
+allowing for repeated ratios falls from \(L_4\) to \(L_5=L_4-\lambda\).
+The four-position estimates apply at this lower bound because of
+the restriction just proved. Thus every proper projection excludes
+a homogeneous relation of fixed bounded degree on \(N^{m-o(1)}\)
+of these labels.
+
+\item The five-row capacities \((16,16,8,8,8)\) at degree \(28\)
+have
+\[
+                (R,T,B)=(9753,172620,62874).
+\]
+Take \(\delta=L_5-.01\), \(\mu=L_5-.005\), \(J=1000R\).
+Now the same comparison has value
+\[
+   \Delta_5=453999/50+231798\lambda+69027\ell
+                     +241647c+172620E>0 .
+\]
+The auxiliary modulus can be removed with the original multiplicities.
+An irreducible factor \(F\) accounting for the required number of
+columns must involve all five variables.
+
+\item Put \(M=\sum_i\deg_i F\ge5\), let \(\gamma\) be the coefficient
+height exponent and \(J_F\) the exponent of the local coefficient
+content at primes dividing \(q\). The quotient estimate gives
+\[
+    J_F-\gamma
+    \ \ge\ \frac{M}{510}
+       (614.632+818\lambda+98\ell+1045c+947E)
+    \ >\ 6M/5 .
+\]
+On the other hand, a nonzero partial derivative survives on some
+actual rational zero, since otherwise elimination yields a proper
+projection relation. The primitive linear factor \(B_iX-A_iY\)
+in the corresponding binary form gives a nonzero integer on
+evaluating the quotient at \((A_i,B_i)\). Its size and divisibility
+give \(J_F-\gamma\le Q'+M-2\le M+1\le6M/5\).
+This contradiction uses \(Q'\le3\) from the extraction.
+\end{enumerate}
+
+The separate reduction of five coordinates to four in L-451 allowed
+\(\xi=.187\) under its array hypotheses. Even at a lower bound
+\(Q'\ge 2.813-\ell\) the five-row forcing comparison has positive
+constant term \(41433/25\). The first exclusion and the exclusion
+on every proper projection would still be required there. In
+particular \(2.813\) is not a whole-table exponent established by
+that calculation. The proof at \(2.856\) uses neither the Family
+385 theorems nor an \(abc\) assumption nor the conditional height
+inequality below.
+
+\subsection{Conditional and restricted improvements}\label{history:d1}
+
+A separate historical argument used the following rational-point
+height inequality, denoted by D1 in L-436. For the fixed smooth
+projective varieties \(Y\) over \(\Q\) in that argument, a
+canonical divisor \(K_Y\), a big divisor \(A\) and each
+\(\epsilon>0\), it assumes a proper closed exceptional set \(Z\)
+such that
+\[
+              h_{K_Y}(y)\le\epsilon h_A(y)+O(1)
+                     \quad (y\in Y(\Q)\setminus Z).
+\]
+This is the degree-one, zero-boundary specialization of the
+bounded-degree statement in
+\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf\#page=14}{\emph{Alp\"oge's 41 Lean files described}, draft 0.5, item 24,
+p.~14, (45)--(46)}. The pinned
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean\#L347-L354}{statement}
+and the separate
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/06-vojta/src/Statements/VojtaConjectureProved.lean\#L4-L5}{proof declaration}
+identify the external assertion. The geometric specialization and
+the application to speed ratios are additional mathematical steps
+in the project.
+
+Under this input, the historical comparison on three rows
+forced a bounded-degree curve using common congruences and
+partial diagonals. Combined with the single-axis estimate in
+L-437 it gave every fixed exponent \(b>5/2\) in all three settings
+of \cref{history:scopes}. A subsequent argument removed small
+divisor ranges at the level of an actual designated pair
+\emph{before} choosing weight classes. It used a fixed bound on
+the pointwise completion weight for that pair, stronger than
+\(N^{o(1)}\). It gave vanishing total mass at the critical exponent,
+without a specified power saving. By taking a diagonal sequence
+of putative failures at \(5/2-1/j\), this gave some fixed
+\(b<5/2\) for the whole table under D1. The corresponding choice
+could depend on \(k\) for a structured complement or on the
+particular sequence for a remainder. The same endpoint argument
+at \(3-\xi_0\) gave an unspecified strict improvement without
+D1, subsequently superseded by \(2.856\).
+
+The further result below \(5/2\) without D1 required more structure.
+For fixed \(k\) it used two unions \(U,U'\) of complexity \(k\) with
+\[
+ |V\setminus U|\le .501016N,\qquad V=A\sqcup B,\qquad
+ |B|\le N/2,\qquad |B\setminus U'|\le\eta N .
+\]
+For some \(b_k<5/2\) and \(\eta>0\), sufficiently large \(N\)
+and \(G_N(V)<\eta\) then imply \(P_{b_k}(A)\ge\eta N^2\).
+The unions can differ. The first inequality is an additional
+restriction on the whole table. For the extracted remainder the
+analogous result required \(\limsup |X|/N\le.501016\) and gave
+an exponent depending on that sequence.
+
+\subsection{What changed after the exponent stabilized}\label{history:later}
+
+The remaining target H asks for absolute \(K,\rho,c>0\) such
+that for large \(N\), if \(G_N(V)<c\), \emph{every} group of
+\(\lceil N/2\rceil\) speeds contains at least \(\rho N^2\) ordered
+distinct pairs with \(L\le KN\). There are two gaps in applying
+\eqref{history:whole}. The locations of the pairs matter, and
+\(N^{2.856}/(KN)=N^{1.856}/K\) diverges for every fixed \(K\).
+
+Under a hypothetical failure of H, R018 isolated a signed
+discrepancy on the actual remainder. L-461--L-463 test it by a sum
+over Fourier frequencies \(dN\le k\le CN\) and by a sum over
+endpoints of complementary intervals. A linear frequency band
+gives no linear pair-height bound. The
+\RepoFile{open-problems/residual-discrepancy.pdf}{residual discrepancy paper}
+also records the random sampling of blocking rows with the original
+representatives held fixed.
+
+There is a conditional quadratic height in R019 (L-479--L-480).
+On the dispersed subsequence extracted under failure of H,
+let \(Z\) count distinct hit centres of \(X\), one slowest
+representative per centre. Let \(D\) indicate a hit in
+\(W\setminus X\), and put \(\mu_N=\E Z\), \(b_N=\E D\).
+For a uniform sample \(E\) of \(m\) speeds from \(X\) without
+replacement, write \(p=m/|X|\) and count only the original
+representatives in the sample in \(Z_E^*\). For fixed \(c,\eta>0\)
+supplied by the argument, when \(N^{1/3}\ll m=o(N)\) the sample
+has probability tending to one of satisfying
+\[
+ 6p^{-3}\Pr_t(Z_E^*\ge3)+2cp^{-2}\Pr_t(Z_E^*\ge2,D=1)
+             \ge\mu_N^3+c b_N\mu_N^2+\eta/2 .
+\]
+If no fixed \(0<\sigma<1/3\) extends this conclusion to every
+deterministic sequence \(N^{1/3-\sigma}\le m=o(N)\), then on a
+further subsequence there are simultaneous triples of hits with
+all three pair heights at most \(N^{2+o(1)}\). Together they
+use \(\gg N^2\) distinct pairs. For some integer \(d\), the first
+\(N^{2+o(1)}\) positive multiples of \(d\) contain \(N^{1-o(1)}\)
+speeds of \(X\) with energy \(N^{3-o(1)}\). The latter bounds allow
+the fraction of speeds and the normalized energy to tend to zero.
+
+For any minimal \(W\) of unrestricted height, L-482 takes a uniform
+sample of \(\lfloor |W|/r\rfloor\) rows without replacement, where
+\(r\to\infty\), \(r=o(\log N)\). With probability tending to one
+some marking of the sample yields a list of \(N^{1+o(1)}\)
+candidates covering all but \(o(N)\) speeds of \(W\). Choosing
+the marks may use \(W\). The
+\RepoFile{papers/sparse-sampling.pdf}{sparse sampling paper}
+constructs the list from the marked set and parameters alone.
+Its size does not bound the candidate values. The general exponent
+remained \(2.856\) through R019. Neither H nor the general Lonely
+Runner Conjecture follows.
+
+\paragraph{Reproduction and scope.}
+\texttt{check\_history.py} checks the scalar alternatives, sign
+reversals, projection bounds and determinant comparisons by exact
+arithmetic. It tests \cref{history:ceiling} on all \(31\,212\)
+levels for \(k_i\in\{0,\ldots,6\}\) with positive sum, and the
+moment corrections for both parities of \(2a\) and \(2\le2b\le64\).
+It neither evaluates the large determinants nor verifies the
+analytic inputs.

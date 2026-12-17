@@ -1,0 +1,705 @@
+\section{Arbitrary colours at a common time}
+\label{transfer:section}
+
+A colour here is a bounded function on a single integer row. Its values may
+change with the table. We prove a comparison for products of such functions,
+allowing the rows to be dependent. Two issues arise. The cancellation estimate
+for a single box loses a factor exponential in a number of directions. We
+bound this number separately for each possible list of observations. Also,
+a common time can generate short relations between different boxes. We
+remove coordinates by the same prime shifts in all the boxes.
+
+\subsection{The comparison}
+
+Use the charts of \cref{homogeneous:charts}. There are a fixed finite
+number of boxes. In one box write
+\[
+ \begin{gathered}
+  m=d+1,\qquad r=s+m,\qquad W=\binom M D\in\Z^{s+d},
+       \qquad J=\operatorname{diag}(I_s,L),\\
+  U(\xi)=\begin{pmatrix} I_{r-1}&\xi\\0&1\end{pmatrix},
+       \qquad \Delta=\operatorname{diag}(J^{-1},N),\qquad
+       \gamma=[E\mid A\mid\ell].
+ \end{gathered}
+\]
+Here $s\ge0$ and $d\ge1$ are fixed, $L$ is positive diagonal with
+$\det L=N$, and each diagonal entry tends to infinity.
+The matrix $\gamma$ is integral of determinant one, with first $s$ columns
+the coordinate columns $E$. In an injective real chart we take the unique
+representative
+\begin{equation}\label{transfer:rep}
+ G=\gamma U(\xi)\Delta
+   =[E\mid A L^{-1}\mid N(\ell+[E\mid A]\xi)] .
+\end{equation}
+We read the entire frame $\gamma$ modulo any fixed integer $b\ge1$.
+Enlarging $b$ to a common multiple accommodates all the frame conditions.
+The actual experiment takes $\xi_i=tW_i$ in every box $i$, with a single
+$t$ uniform over any integral multiple of the period $b$. The independent
+experiment takes all scalar coordinates of all $\xi_i$ independently
+uniform modulo $b$. Both conventions are well defined since changing $\xi$
+by $bz$ for an integer column $z$ changes $\gamma$ to $\gamma U(-bz)$,
+preserving $A$ and the frame modulo $b$.
+
+A test in one box is supported in a bounded injective chart. It is a product
+of a fixed bounded real-coordinate and frame function, almost everywhere
+continuous for Haar measure, with a fixed finite product
+\begin{equation}\label{transfer:colours}
+                  \prod_{h\in\mathcal H} f_{h,N}(hA).
+\end{equation}
+Chart cutoffs are included in the almost everywhere continuity requirement.
+The $h$ are fixed integral rows of length $r$, and the complex functions
+$f_{h,N}$ on $\Z^d$ have a common fixed bound. We allow finite sums of
+products over the boxes, with the number of terms and coefficient bounds
+fixed. In particular the whole product can read an arbitrary fixed
+congruence condition on the entries of $A$.
+
+\begin{theorem}[Common-time comparison]\label{transfer:main}
+Assume for each box that
+\begin{equation}\label{transfer:kernel}
+ H(W)=\min_{\substack{0\ne z\in\Z^{s+d}\\ zW=0}}
+                 \|zJ^{-1}\|_\infty \longrightarrow\infty ,
+         \qquad \min\varnothing=\infty .
+\end{equation}
+Assume separation of the ordinary blocks. For each fixed $C$ and each pair
+$i\ne j$ with $d_i=d_j$, eventually there are no simultaneous embeddings
+in both directions of the following kind, displayed for $j$ into $i$,
+\[
+      aD_j=B D_i,\qquad 1\le a\le C,\qquad
+      \|L_j B L_i^{-1}\|_\infty\le C,
+      \qquad a,\ B\ \text{integral}.
+\]
+Matrix bounds are entrywise. No condition on a joint kernel of all the
+columns is imposed. For every test $F_N$ as above,
+\begin{equation}\label{transfer:unweighted}
+                  \E_t F_N=\E_{\rm ind}F_N+o(1).
+\end{equation}
+
+Let $X$ consist of at most $N$ distinct positive integers, and $Y\subseteq X$.
+For every fixed $C$, suppose that eventually no box admits
+\[
+     a x=zW,\qquad x\in Y,\quad 1\le a\le C,\quad
+     \|zJ^{-1}\|_\infty\le C,\qquad a,\ z\ \text{integral}.
+\]
+At each rational centre keep the slowest row in $X$. Thus for $x\in Y$ set
+\[
+   U_{x,v}(t)=
+    \sum_{\substack{j\in\Z\\
+       yj/x\notin\Z\ \text{for all }y\in X,\ y<x}}
+       \ind_{\{|N(xt+j)|\le v\}} .
+\]
+Then for every fixed $B_0<\infty$, $B_0\ge0$,
+\begin{equation}\label{transfer:weighted}
+    \sum_{x\in Y}\sup_{0\le v\le B_0}
+       \big|\E_t(F_NU_{x,v})-(\E_t F_N)(\E_t U_{x,v})\big|=o(1).
+\end{equation}
+All three expectations in \eqref{transfer:weighted} use the actual columns
+and the same time variable. No height or common divisor restriction is
+needed on $X$ or on the generating columns.
+\end{theorem}
+
+We prove \eqref{transfer:unweighted} first. The only estimates needed
+from \cref{thin:section} in that proof are \cref{thin:mother,thin:forms}.
+We then derive the nonnegative comparison \eqref{thin:positive} and
+apply the conditional implication in \cref{thin:first} to prove
+\eqref{transfer:weighted}.
+
+In particular, the unweighted mean of a product differs by $o(1)$ from
+the product of its actual single-box means, by applying
+\eqref{transfer:unweighted} also to the individual boxes. The weighted
+statement controls a first moment. Different retained centres whose
+intervals overlap both contribute to that moment. The far condition
+applies only to $Y$, even when slower rows in $X\setminus Y$ remove
+centres of rows in $Y$.
+
+\subsection{An independent model and its point probabilities}
+
+We will use two elementary facts about the independent experiment.
+
+\begin{lemma}\label{transfer:artificial}
+For any sequence of separated boxes satisfying \eqref{transfer:kernel},
+let the scalar entries of all generating columns be enumerated once, in a
+fixed order, as $w_1,\ldots,w_a$. For rectangular chart tests with colours
+and fixed frame conditions, choose
+\begin{equation}\label{transfer:art-column}
+          w_j'=w_j+\lfloor N\rfloor!\, R_N^{\,j},
+                   \qquad 1\le j\le a .
+\end{equation}
+There are integers $R_N$ large enough that the new family satisfies the
+same hypotheses, agrees with the original family eventually modulo each
+fixed modulus, and has actual test mean within $o(1)$ of the independent
+mean. This works for any prescribed finite list of these tests. The
+uncoloured independent laws converge to product Haar measure.
+\end{lemma}
+
+\begin{proof}
+For fixed $N$, let $R_N$ tend to infinity first. Every nonzero integral
+frequency $k$ on $(\R/b\Z)^a$ has $k\cdot w'\ne0$ eventually by the
+highest nonzero power. Its character has mean zero on $tw'$ over $[0,b]$.
+Approximation by trigonometric polynomials gives weak convergence to the
+uniform product law. For fixed $N$ and $0\le \xi_j\le b$ only finitely
+many $\gamma$ can put \eqref{transfer:rep} into a prescribed bounded chart,
+by bounding $G\Delta^{-1}U(-\xi)$. For each such $\gamma$ all colours
+and congruence tests are fixed and each rectangular inequality is affine
+in $\xi$. A constant inequality is decided everywhere, while each other
+face has measure zero. This proves the assertion about test means by
+choosing $R_N$ with error at most $1/N$.
+
+Require also $R_N>N^5(1+\max_j|w_j|)$ for large $N$. For every nonzero
+frequency with entries bounded by $N^2$ the highest power then dominates
+the sum of the lower powers and the term $k\cdot w$. Thus each new
+$H(W_i')$ is at least $N$, since $1\le L_{ij}\le N$ eventually. Even a
+single bounded embedding between distinct boxes would give one of the
+excluded frequencies, as its matrix entries are $O_C(N)$. The factorial
+ensures the congruences.
+
+For a bounded continuous uncoloured test on the product of the frame
+spaces, its pullback under the phase map is continuous on the torus.
+The same construction approximates its integral, and
+\cref{homogeneous:haar} applies to the resulting sequence of columns.
+This proves the last assertion, separately for every such test.
+\end{proof}
+
+\begin{lemma}\label{transfer:atom}
+In one box in the independent experiment, for any fixed compact set
+$\mathcal K$ of real representatives and any specified $A_0\in\Z^{r\times d}$,
+\begin{equation}\label{transfer:atom-bound}
+ \PP_{\rm ind}\{\text{some representative in }\mathcal K
+                        \text{ has }A=A_0\}\ll_{\mathcal K} N^{-r}.
+\end{equation}
+The constant is independent of the modulus.
+\end{lemma}
+
+\begin{proof}
+Write $V=[E\mid A_0]$. If a completion $[V\mid\ell_0]$ exists, every
+other determinant-one integral completion has the form
+$[V\mid\ell_0+Vz]$ for $z\in\Z^{r-1}$, by taking coordinates in the first
+basis. Fix one phase $\xi_0$ and completion producing a representative
+in $\mathcal K$, if there is one. For every other such phase, subtract
+the last columns in \eqref{transfer:rep} to obtain
+\[
+          \|V(z+\xi-\xi_0)\|_\infty\ll_{\mathcal K}N^{-1}.
+\]
+The first $r-1$ columns of the original real representative are
+$VJ^{-1}$. Its inverse as a full real basis is uniformly bounded, hence
+$\|J(z+\xi-\xi_0)\|_\infty\ll_{\mathcal K}N^{-1}$. Reduction modulo one
+gives a box of measure $O_{\mathcal K}(N^{-(r-1)}/\det J)$, as claimed.
+\end{proof}
+
+\subsection{Selecting the coordinates to remove}
+
+We prove \eqref{transfer:unweighted} by induction on
+$\sum_i(1+s_i)$. The empty family is immediate. Work on a putative
+failure subsequence. By \cref{homogeneous:haar,transfer:artificial}, both
+uncoloured laws converge to the same product Haar measure. We may therefore
+restrict to a single product of rectangular charts, congruence conditions
+and colours. Indeed, fixed almost everywhere continuous factors can be
+approximated by step functions on a finite partition with Haar-null faces,
+in $L^1$ for both laws. One can first bound their integrals off a compact
+set and choose small boxes of oscillation at most a prescribed error off
+a set of small Haar measure. The resulting absolute errors have the same
+limiting integrals under both laws. Subdivision takes place in the given
+local representative, so the colours stay unchanged. On each unoriented
+primitive row combine all multiples and signs into one function of that
+row. A zero row gives a scalar. By taking real and imaginary parts and
+rescaling, it suffices to handle $[0,1]$-valued colours.
+
+Divide all the entries of the family together by their positive greatest
+common divisor. This operation preserves the actual unweighted law by
+multiplication of time modulo $b$, and preserves separation and
+\eqref{transfer:kernel}. Construct the family \eqref{transfer:art-column}
+from these divided columns. It now suffices to compare two actual
+families with the same dimensions, scales, charts and tests. Their
+parameters agree eventually modulo every fixed integer. We need this
+agreement only at the present induction step.
+
+Take a subsequence on which the residues of all the entries stabilize
+modulo every fixed integer. In the following prime selection, residues
+refer to these stabilized values. Choose arbitrarily large dyadic
+intervals $[P,2P)$ and $J_P=\lfloor P^{2/3}\rfloor$ primes in each, so
+that for every box and every fixed integral free row $u$, each of
+\[
+                  D_i=0\bmod p,\qquad uM_i=0\bmod p
+\]
+has a constant truth value on all the selected primes in all sufficiently
+late intervals. To see this, infinitely many dyadic intervals contain at
+least $P^{4/5}$ primes, since otherwise the sum of reciprocal primes would
+converge, contradicting the Euler product bound on the harmonic sums.
+Enumerate the countably many predicates. For each, keep the larger class
+in each interval and pass to an infinite subsequence of intervals fixing
+which class it is. Take a diagonal sequence, making $2^{-j}P^{4/5}$
+larger than $P^{2/3}$ at step $j$. Omit any prescribed finite set of
+primes.
+
+If $D_i$ is nonzero modulo the selected primes, the whole box is called
+active. Otherwise the free rows satisfying $uM_i=0\bmod p$ eventually
+form a saturated submodule of $\Z^{s_i}$, since every fixed nonzero
+integer is invertible at all sufficiently large primes. Choose a fixed
+unimodular free change of basis placing this submodule on coordinate
+rows. These rows and the entire ordinary block are retained. The other
+free coordinates are active. A test row is active if its box is wholly
+active or its free part has a nonzero active coordinate. This agrees
+with the congruence test of \cref{array:lists} for all sufficiently late
+intervals. At least one box or free coordinate is active. Otherwise the
+stabilized residues of every entry in the divided family would vanish
+at some common prime, contradicting the division.
+
+For clarity, if $T$ is the free change of basis extended by the identity
+on the ordinary coordinates, the change acts by
+$G\mapsto TGT^{-1}$, $\gamma\mapsto T\gamma T^{-1}$ and $h\mapsto hT^{-1}$.
+The new horizontal matrix is $TA$, so every colour is preserved. We can
+again approximate by rectangles in these coordinates, at arbitrarily
+small unweighted cost in both families. For a retained box, deletion of
+the active free rows and matching unit columns gives a group projection
+onto the smaller box, also on integral bases and congruence subgroups.
+It carries the actual representative to that of the retained column.
+We can take the charts small enough that the projected representatives
+lie in a single injective chart of the smaller box. This follows by
+continuity and a finite cover of the original compact pieces. Inactive
+rows read exactly the retained horizontal matrix there. Separation is
+unchanged, and a bounded relation in the retained column could be
+extended by zero and transformed back at bounded cost, contrary to
+\eqref{transfer:kernel}.
+
+\subsection{Replacing a single active colour}
+
+\begin{lemma}\label{transfer:replace}
+Fix an active row $h_*$ in a product as above. For every $\eta_0>0$,
+after passing to a further subsequence we can replace its colour by the
+same $[0,1]$-valued polynomial nilsequence in the two actual families,
+with a change of at most $\eta_0$ in the upper limit of the absolute
+mean error in each. The other colours may be arbitrary $[0,1]$-valued
+functions. The nilmanifold and degree are fixed on this subsequence.
+\end{lemma}
+
+\begin{proof}
+We give the estimates for either of the two families, choosing all
+accuracy parameters to work for both. Use \cref{thin:mother} on the
+target colour $f_N$ with an inner window containing every possible
+output $h_* A_*$ on the given output chart. Denote the proposed
+nilsequence by $s_N$ and the residual, multiplied by the inner cutoff, by
+$y_N$. Thus $|y_N|\le1$, it vanishes outside a fixed window
+$\|aL^{-1}\|_\infty\le C$, and it equals $f_N-s_N$ at every actual output.
+Its ordinary integer cube norms can be made as small as desired up to
+any prescribed fixed order. We determine that order and the precision
+below, using only the output window and the finite lists.
+
+\paragraph{Independent signs and a nonnegative bound.}
+Choose the compact input charts and a rounding mesh for the other
+colours as in \cref{array:lists}. For one of the selected prime sets,
+average the product with target $y_N$ at the common divided times
+\[
+                 t_e=(t+ba)/p,\qquad 0\le a<p .
+\]
+The input $t$ runs over the full period $b\prod_p p$. Each $t_e$ is
+uniform modulo $b$. The list estimate \eqref{array:sample} incurs the
+chosen truncation and rounding errors and an error tending to zero
+with $P$, after taking the upper limit in $N$. On a fixed product input
+chart write $A,G,E$ for the target box at the input time. A surviving
+list $\mathcal L$ has coefficients $c_e$ and companion letters $x_w$,
+and its sum is
+\[
+          S_{\mathcal L}=\sum_{e\in\mathcal L}
+                 c_e\,y_N(k(e)A)\prod_{w\in A(e)}g_{e,w}(x_w).
+\]
+The number of tests before deletion is $T_P=\sum_p p$, between
+$PJ_P$ and $2PJ_P$. With the residual replaced by fair independent
+signs $\sigma_k$ indexed by oriented rows, let $Q_{\mathcal L}$ be the
+maximum of the absolute sum over all assignments of companion letters,
+as in \eqref{array:signs}. For each fixed $\alpha>0$ we have
+\begin{equation}\label{transfer:tails}
+  \#\{\mathcal L\}\le \exp(o(P)),\qquad
+  c_{\mathcal L}:=\PP_{\rm fair}\{Q_{\mathcal L}>\alpha PJ_P\}
+                   \le\exp(-c_\alpha P).
+\end{equation}
+The constant $c_\alpha>0$ may depend on the fixed charts and tests.
+
+For a matrix $A$ group the primitive oriented rows into pairs
+$\{k,-k\}$, adding any missing opposite. On a pair take the probabilities
+\begin{equation}\label{transfer:sign-law}
+ \PP_A(\sigma_k,\sigma_{-k})=
+        \frac14\left(1+\frac{\sigma_k y_N(kA)
+                               +\sigma_{-k} y_N(-kA)}{2}\right),
+             \qquad \sigma_k,\sigma_{-k}\in\{-1,1\}.
+\end{equation}
+Use independence between pairs. The four probabilities are nonnegative
+and sum to one even for arbitrary assignments of both residuals in
+$[-1,1]$, and $\E_A\sigma_k=y_N(kA)/2$. Consequently
+\[
+        B_{\mathcal L,N}(A)
+            =\PP_A\{Q_{\mathcal L}>\alpha PJ_P\}
+\]
+is a polynomial in the residual values with constant term $c_{\mathcal L}$.
+Each nonconstant monomial uses at most one value from each pair. In
+particular all its rows are pairwise nonparallel. This last assertion
+uses the linear density in \eqref{transfer:sign-law} and the primitivity
+in \eqref{array:geometry}. For a fixed list and actual companion letters,
+each test involves just one sign, so that $|S_{\mathcal L}|\le
+2\E_A Q_{\mathcal L}$. Since $Q_{\mathcal L}\le T_P$, we may use the
+following bound simultaneously for every realized list,
+\begin{equation}\label{transfer:probability}
+       \frac{|S_{\mathcal L}|}{T_P}
+       \le 2\alpha+
+           4\min\left(1,\sum_{\mathcal L'}B_{\mathcal L',N}(A)\right).
+\end{equation}
+The maximization already allows the actual companion letters to depend
+on all the input data. We will integrate the capped sum before making
+any estimate whose error depends on the number of lists.
+
+\paragraph{The target projection.}
+Write $A=(A_f;A_o)$ in free and ordinary row blocks, where the ordinary
+block includes the last row. By \eqref{array:geometry}, $kE=h_*E$
+for every target, and $kG$ has bounded horizontal coordinates and last
+coordinate $O(P)$. If $h_*E=0$, use the projection
+\[
+        W^\circ=D,\qquad A^\circ=A_o,\qquad k^\circ=k_o .
+\]
+Otherwise write $h_*E=g_0 u$ with $g_0>0$ and $u$ primitive and use
+\[
+        W^\circ=\binom{uM}{D},\qquad
+        A^\circ=\binom{uA_f}{A_o},\qquad k^\circ=(g_0,k_o).
+\]
+Opposites are mapped to opposites. These formulas arise by extending $u$
+to a unimodular free basis when needed and deleting the remaining free
+rows and columns. They give $kA=k^\circ A^\circ$ and preserve
+nonparallelism on the indicated subspace. The projected free dimension
+$s'$ is zero or one. When $s'=1$ every row has nonzero free entry.
+The projected column satisfies \eqref{transfer:kernel} by lifting a
+relation. Its real representative $G^\circ$ stays in a fixed compact set
+covered by finitely many bounded injective charts, independently of $P$.
+We cover the representative matrices themselves, so on every covering
+chart used at a sample the corresponding matrix is precisely $A^\circ$.
+The projected rows have the same bounds on $k^\circ G^\circ$.
+
+The last term in \eqref{transfer:probability} is a nonnegative function
+of $A^\circ$ alone. We may drop all restrictions from the other boxes,
+the other free coordinates and all the marks, and sum over the fixed
+covering charts. These are upper bounds in the unconditional law of the
+projected box at the original input time.
+
+\paragraph{One ordinary axis with no free coordinate.}
+If $d=1$ and $s'=0$, then $D\ne0$ eventually. In this projection
+$tD$ is exactly uniform modulo $b$. On a covering chart $\mathcal K$,
+\cref{transfer:atom} bounds the probability of each $A^\circ$ by
+$O_{\mathcal K}(N^{-2})$. Use the sum without the cap here. Positivity
+allows extension to the entire integer square
+$\|A^\circ\|_\infty\le C_{\mathcal K}N$. For fixed $P$ expand each
+$B_{\mathcal L,N}$ on this square. Every nonconstant term has mean
+tending to zero as the required residual norms tend to zero, by
+\cref{thin:forms} for pairwise nonparallel integral forms. Thus the main
+term is at most a constant depending on the chart times
+$\sum_{\mathcal L}c_{\mathcal L}$. This argument avoids a two-point
+formula for a two-dimensional lattice on its central slice.
+
+\paragraph{Short orthogonal columns in the other cases.}
+Let $m=d+1$. In the remaining cases use
+\[
+          D(P)=\operatorname{diag}
+              (I_{s'},P^{1/m}I_d,P^{1/m}/P).
+\]
+The ordinary determinant is one. Fix a compact set of representatives
+large enough that $G^\circ D(P)$ can be brought into it by an integral
+change of basis except for an arbitrarily small limiting probability.
+This choice is uniform in the fixed value of $P$, by
+\cref{homogeneous:haar} and right invariance of Haar measure. Formally
+we use a finite union of charts with null boundary and take $N$ to
+infinity for each fixed $P$. Impose this additional input restriction
+in \cref{array:lists}, incurring its cost once.
+
+For each remaining list choose one realization and one corresponding
+integral basis change $T$ such that $\widetilde G=T G^\circ D(P)$
+lies in the chosen compact set. Then simultaneously for every row of
+the list,
+\begin{equation}\label{transfer:small}
+             \lambda=k^\circ T^{-1}
+                    =k^\circ G^\circ D(P)\widetilde G^{-1},
+             \qquad \|\lambda\|_\infty\le C_1 P^{1/m}.
+\end{equation}
+Here $C_1$ is independent of $P$. For fixed $P$ there are only finitely
+many possible $T$, by the same compact bounds. We only use the selected
+realization to exhibit integer columns orthogonal to the fixed rows.
+Once exhibited, these columns work for that list at every input.
+
+If $m\ge3$, a zero ordinary coordinate of $\lambda$ supplies the
+corresponding unit column $v'$. Otherwise take any two ordinary
+coordinates $i,j$ and use $v'=\lambda_j e_i-\lambda_i e_j$. The total
+number of possibilities for $v'$ in the list is $O(P^{2/m})$ by
+\eqref{transfer:small}. If $m=2$ then $s'=1$ and
+$\lambda=(\pm g_0,a_1,a_2)$, since $T$ fixes the free unit column.
+Put $U=\lceil(6C_1\sqrt P+2)^{1/2}\rceil$. The $(U+1)^3$ integer
+points $z$ of $[0,U]^3$ give at most $3C_1\sqrt P\,U+1$ values of
+$\lambda z$. A difference of two distinct points therefore gives a
+nonzero $v'$ annihilated by $\lambda$, with $\|v'\|_\infty\le U$.
+Its ordinary part is nonzero because $g_0\ne0$. There are
+$O(P^{3/4})$ possibilities in this case.
+
+For each list transform these columns back by $v=T^{-1}v'$.
+The ordinary part is still nonzero, since the ordinary diagonal block
+of $T$ is invertible. The resulting set of columns covers all the
+rows of the list in the sense that each $k^\circ$ has $k^\circ v=0$
+for at least one of the columns. We can therefore use the same integer
+bound $g\ge2$ for the number of columns in any one monomial, with
+\begin{equation}\label{transfer:count}
+         g=
+         \begin{cases}
+                 O(P^{2/m})& m\ge3,\\
+                 O(P^{3/4})& m=2,\ s'=1 .
+         \end{cases}
+\end{equation}
+In particular $g=o(P)$. We take the maximum over lists here, since
+the columns in \cref{strip:bound} may be chosen separately for each
+monomial.
+
+\paragraph{Order of the approximations.}
+For fixed $P$, the functions $B_{\mathcal L,N}$ now meet all the
+algebraic requirements of \cref{strip:bound}, including nonnegativity
+and boundedness on arbitrary coherent substitutions by
+\eqref{transfer:sign-law}. Their expansion coefficients and sizes are
+bounded for this fixed $P$. The lists can be taken from a fixed finite
+collection, or stabilized by passage to a subsequence. For each
+projected chart $\mathcal K$, as the required cube norms tend to zero,
+the upper limit of the integral of the capped sum on that chart is
+bounded by
+\begin{equation}\label{transfer:cost}
+       \eps+C_{\eps,\mathcal K,m,s'}\,2^g
+                         \exp\big(o(P)-c_\alpha P\big).
+\end{equation}
+This is \eqref{strip:inequality} and \eqref{transfer:tails}. In the
+case $m=2,s'=0$ we have the preceding direct estimate with no $2^g$
+loss.
+
+First fix the truncation and rounding errors and $\alpha$ in
+\eqref{transfer:probability}. Choose the additional compact set and
+then $\eps$ so the sum of all fixed errors, including those over the
+finite chart covers, is small compared with $\eta_0$. Next fix one
+sufficiently late outer interval so the remaining list errors and the
+second term in \eqref{transfer:cost} are small, using
+\eqref{transfer:count}. Only now choose the maximum of the finitely
+many required cube orders, and then a sufficiently small \emph{fixed}
+positive norm tolerance in \cref{thin:mother}. The last step follows
+also by contradiction. If arbitrarily small tolerances failed at this
+fixed $P$, a diagonal sequence with $N\to\infty$ and the required
+residual norms tending to zero would violate the bound just proved.
+The inner prime intervals of \cref{strip:bound} are chosen in that
+argument after taking the corresponding limits in $N$ and need no
+prescribed growth rate.
+
+The selected approximation to $f_N$ uses its values and the common
+output window and works in both families. All other colours were
+rounded only to bound the error, so they retain their original values.
+The estimate concerns the mean of the product and makes no assertion
+of small $L^1$ error in the individual colour.
+\end{proof}
+
+\subsection{Reading the projected polynomial by integer rows}
+
+The projection in \cref{nil:shift} averages a function over the
+coordinates removed from the lift. The result need no longer be a
+single evaluation of a polynomial. The next observation permits
+induction with the original class of tests.
+
+\begin{lemma}[Finite evaluation of a coefficient observation]
+\label{transfer:interpolation}
+Consider a surviving box and its restricted polynomial group as in
+\cref{nil:group}. Use the variables of the retained box, of row
+length $r_0$. On any fixed compact chart at complete level $b$ and
+coefficient level $a$, a continuous function of the lifted observation
+can be approximated uniformly on the actual orbit by finite sums of
+products of the following factors.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Continuous functions of the real chart coordinates and the frame.
+ \item Bounded functions, allowed to depend on $N$, of a single
+       retained horizontal row $hA_{\rm ret}$.
+\end{enumerate}
+The number of factors, rows, terms and all bounds can be fixed
+independently of $N$. For two columns sharing the same polynomial
+data, the approximations use the same functions on the two orbits.
+\end{lemma}
+
+\begin{proof}
+Suppose the largest nonzero degree is $K\ge1$, since otherwise
+there is no coefficient to read. Let
+\[
+  \mathcal H_0=\{0,1,\ldots,K\}^{r_0},\qquad
+  \Sigma_c=\exp(c\mathfrak g_{\Z})\subset G_0,
+\]
+where the integral coordinates are in the rational basis of the
+original nilpotent Lie algebra. For sufficiently divisible $c$,
+$\Sigma_c$ is a lattice. The finite rational multiplication formulas
+in logarithmic coordinates give closure under products after clearing
+denominators of brackets of lengths at least two. Inverses amount to
+negation. Successive reduction along a rational basis adapted to the
+lower central series gives a bounded set of representatives.
+
+Choose this $c$ so that, for $Z,Z'\in\mathcal P$,
+\begin{equation}\label{transfer:grid}
+ \left(Z'(h)Z(h)^{-1}\in\Sigma_c\quad(h\in\mathcal H_0)\right)
+       \ \Longrightarrow\ Z'Z^{-1}\in\Lambda(a).
+\end{equation}
+Indeed $\log(Z'Z^{-1})$ belongs to the polynomial Lie algebra
+\eqref{nil:graded}. In each scalar coordinate its degree in every
+variable is at most $K$. Interpolation on $\mathcal H_0$ recovers
+all coefficients by a fixed rational linear map. The further
+coordinate changes into the bases of $T_k$ are rational on their
+images. Thus one common multiple $c$ makes all recovered coordinates
+divisible by $c_*a$ whenever the grid values are divisible by $c$.
+Next take a multiple $a'$ of $a$ sufficiently divisible that every
+element of $\Lambda(a')$ evaluates in $\Sigma_c$ on this grid.
+This requires clearing only the rational denominators of the bases
+of $T_k$ and the chosen multiple $c$.
+
+Consequently the continuous map
+\[
+ \Lambda(a')\backslash\mathcal P
+   \longrightarrow\prod_{h\in\mathcal H_0}\Sigma_c\backslash G_0,
+ \qquad [Z]\longmapsto\big([\kern.1em Z(h)\kern.1em]\big)_{h\in\mathcal H_0}
+\]
+is well defined. By \eqref{transfer:grid}, a function pulled back from
+level $a$ is constant on its fibres. It therefore descends continuously
+to the compact image. Include the real coordinates and the finite frame
+as additional unchanged coordinates. On the resulting compact image
+finite sums of products of continuous functions of the individual
+coordinates are uniformly dense, by the Stone--Weierstrass theorem.
+On either actual orbit \eqref{nil:read} gives
+$Z(h)=p_N(hA_{\rm ret})^{-1}$. This uses the same $p_N$ after restriction,
+since in the original coordinates it only reads the horizontal variables.
+Each evaluation factor is therefore a bounded function of one integer
+row. The evaluation at zero is constant. No independence of the grid
+values is asserted or needed.
+\end{proof}
+
+\subsection{Closing the induction}
+
+\begin{proof}[Proof of \eqref{transfer:unweighted}]
+Work with the two common-time families and the chosen prime intervals.
+Fix an arbitrarily small error budget. Apply \cref{transfer:replace}
+to each active row, with errors summing to less than this budget on
+each orbit. At a later replacement each earlier approximation is
+still a permissible bounded colour. We may pass to subsequences at
+each of these finitely many steps. Both families use the same resulting
+polynomial data.
+
+Write the resulting test as $B_N Z_N$. For a wholly removed box its
+factor in $B_N$ is one. In each surviving box choose a retained chart
+containing the projection of the original compact chart piece, as
+above. Put its indicator and the inactive colours in $B_N$. Thus
+$B_N$ uses only the retained observations with their original integer
+rows and $|B_N|\le1$. It is defined as zero when a required retained
+representative is absent. Put the original chart and complete-frame
+conditions, together with all replacement functions, in $Z_N$.
+On the support of $Z_N$ every retained chart condition is automatic.
+
+Each replacement at a row $h$ has the form
+$\Phi_N(g_N^{\kappa_N(hA)}\Gamma_0)$ with integral linear $\kappa_N$.
+Take direct products within each box. By compactness and equicontinuity
+the functions $\Phi_N$ may be taken uniformly convergent after
+subsequence extraction. Use \cref{nil:extract} and \eqref{nil:point}
+simultaneously for both families. The decomposition depends only on
+the polynomial sequences and scales. Enlarge the common period to a
+fixed multiple $b'$ of $b$ to read the finite residues. The original
+means are unchanged. By \cref{nil:haar}, for any fixed precision the
+factor $Z_N$ on either orbit can now be replaced in limiting $L^1$
+by the same continuous compactly supported function
+$\Psi(\mathcal N_N(t))$ on the lifted space. Indeed the only chart
+discontinuities are on uncoloured null boundaries, where continuous
+cutoffs have arbitrarily small limiting cost. We can use this
+replacement also after multiplication by $B_N$.
+
+Choose a prime $p$ from each sufficiently late selected interval,
+omitting divisors of $b'$. For each fixed such $p$, all retained
+columns are divisible by $p$ for every sufficiently large $N$.
+For $0\le j<p$, translation by $b'j/p$ therefore leaves $B_N$ exactly
+unchanged on both orbits. The retained basis can be adjusted by an
+integral last-column shear congruent to the identity modulo $b'$,
+leaving its real representative and horizontal rows unchanged.
+Translation invariance of the time integral gives
+\[
+ \E_t B_N(t)\Psi(\mathcal N_N(t))
+ =\E_t B_N(t)\frac1p\sum_{j=0}^{p-1}
+                   \Psi(\mathcal N_N(t+b'j/p)).
+\]
+The retained submodule here is exactly the one in \cref{nil:shift}.
+By \eqref{nil:average} and Cauchy--Schwarz the difference between
+the last display and
+\begin{equation}\label{transfer:reduced}
+       \E_t B_N(t)(P_0\Psi)(\mathcal R\mathcal N_N(t))
+\end{equation}
+tends to zero. More precisely its upper limit in $N$ is bounded
+by the norm in \eqref{nil:average} for each fixed $p$. Let $p$ tend to
+infinity only after taking this upper limit. The integral
+\eqref{transfer:reduced} itself does not depend on $p$. The function
+$P_0\Psi$ is the same for both columns, by the common lifted Haar law
+and the common projection. This step is needed even when no active
+row carried a colour.
+
+If nothing survives, \eqref{transfer:reduced} is the common Haar
+integral. Otherwise $P_0\Psi$ is continuous and compactly supported
+on the retained lift by \cref{nil:shift}. Localize it to finitely many
+chart pieces and use \cref{transfer:interpolation}, taking products
+over the surviving boxes. On overlaps, the changes of representative
+are integral and locally constant. On compact subcharts only finitely
+many can occur, so one may refine the charts and reindex the fixed
+rows accordingly. After multiplication by $B_N$ this gives a fixed
+finite sum of tests of the original type on the retained family,
+with arbitrarily small uniform error. Chart cutoffs can be chosen
+with Haar-null boundaries. The surviving family has smaller
+$\sum_i(1+s_i)$ and satisfies the same kernel and separation conditions.
+Apply the induction hypothesis to each of its two common-time models.
+The resulting independent phase integrals agree term by term since
+the tests, scales and dimensions agree. Thus the two values of
+\eqref{transfer:reduced} differ by at most the prescribed approximation
+errors in the upper limit.
+
+All fixed errors can be made arbitrarily small on a subsequence of
+any proposed failure sequence. Returning to the initial tests by
+\cref{transfer:artificial} contradicts such a failure and proves
+\eqref{transfer:unweighted}.
+\end{proof}
+
+\begin{corollary}[Nonnegative comparison]\label{transfer:positive}
+On a fixed compact product of input charts $\mathcal K$, let
+$\mathcal D_i$ be finite digit boxes containing every row of $A_i$
+there. Suppose $B_N(\mathbf A)$ is nonnegative on
+$\prod_i\mathcal D_i^{r_i}$ and is a fixed finite sum of products of
+uniformly bounded row functions and fixed matrix congruence conditions,
+with uniformly bounded coefficients. With $\E_{\rm mat}$ denoting
+the average over independent uniform matrices in these digit boxes,
+\[
+ \E_t\ind_{\mathcal K}B_N(\mathbf A)
+ \le C(\mathcal K)
+     \left(\prod_i\frac{|\mathcal D_i|^{r_i}}{N^{r_i}}\right)
+          \E_{\rm mat}B_N(\mathbf A)+o(1).
+\]
+The leading constant is independent of the functions, the numbers of
+rows read, the congruences and the expansion. The error may depend
+on all the fixed data.
+\end{corollary}
+
+\begin{proof}
+Multiply by the indicators that each matrix row lies in its digit
+box, so that the function is nonnegative everywhere. Each indicator
+is itself a row function. A matrix congruence can be expanded as
+a finite sum of products of indicators on coordinate rows. Bound the
+compact chart indicator from above by a nonnegative continuous
+cutoff at most one, equal to one there and supported in a slightly
+larger compact subset of the same injective chart. Apply the proved
+unweighted comparison to the resulting expansion and recombine the
+terms in the independent phase law. By independence and
+\cref{transfer:atom}, the contribution for any given tuple of
+matrices is bounded by its nonnegative value times
+$C(\mathcal K)\prod_i N^{-r_i}$. Summing gives the claim. Thus the
+leading constant is paid once for the nonnegative function as a whole.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{transfer:weighted}]
+Return to the original generating columns and the original table
+$X$. No common factor is divided out at this stage.
+The three inputs of \cref{thin:first} hold. The complete frame law
+comes from \cref{homogeneous:haar}, and the moment bounds and
+factorization for the slowest representatives follow from
+\cref{remote:first} with the assignment in \eqref{remote:slowest}.
+The polynomial moment is \cref{nil:first}. Finally
+\cref{transfer:positive} supplies \eqref{thin:positive} for the
+independent matrix average. Applying \eqref{thin:result} with
+$B=B_0$ proves the weighted assertion. This completes
+\cref{transfer:main}.
+\end{proof}

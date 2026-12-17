@@ -1,0 +1,648 @@
+\section{Three ratios and the components of a plane cut}
+\label{projections:sec}
+
+A curve in two ratios of three entries can be read in three different
+coordinate systems. We use the freedom to choose the coordinate system
+twice. A large coefficient in any of the three systems improves a
+determinant bound. If all the coefficients are small, the three systems
+together limit how much of a resultant can vanish at infinity.
+This gives a saving when a growing number of curves must be counted.
+
+\subsection{Input and counting statement}
+
+We work with the rational arrays from the row selection. Here are the
+precise assumptions used in this section. There are \(r=4\) or \(5\)
+positions and an indexed collection of columns. In each column write
+\(t_i=A_i/B_i\) in lowest terms, with \(B_i>0\). The entries may have
+either sign. Uniformly in the columns,
+\[
+ |A_i|=N^{a+o(1)},\qquad B_i=N^{b+o(1)},\qquad
+ \gcd(|u|,|v|)\le N^{o(1)}
+\]
+for any two distinct positions in the list of \(2r\) numerators and
+denominators, where \(u,v\) denote the integers in those positions.
+All these integers are units modulo a common \(q=N^{Q'+o(1)}\).
+Every ordered ratio \(t_i/t_j\), \(i\ne j\), lies in a prescribed unit
+class modulo \(q\). Each specified \emph{rational value} of that ratio
+occurs on at most \(N^{m_0+o(1)}\) original column labels. We use
+\begin{equation}\label{projections:parameters}
+\begin{aligned}
+ &\lambda,\ell,c\ge0,\quad 2\lambda+\ell+2c\le .144,\quad
+ 1-\lambda\le w\le1,\quad 1-\lambda\ge a\ge b\ge .856+\lambda,\\
+ &d=a+b=2-2\lambda-\ell-c,\qquad Q_0=2.856-\ell\le Q'\le3,\\
+ &m=rw-(r-1),\qquad m_0=w-a,\qquad m_*=m-m_0.
+\end{aligned}
+\end{equation}
+The choice of shortest directions below is also part of the input. All exponent comparisons are along the sequence in question.
+
+Relabel any three positions as \(1,2,3\) and put
+\[
+ U=t_1/t_2,\qquad V=t_1/t_3,\qquad W=t_2/t_3,\qquad V=UW .
+\]
+For each axis with prescribed residue \(\omega\), fix in advance a
+Euclidean reduced basis of
+\[
+ \Lambda_\omega=\{(P,Q)\in\Z^2:P\equiv\omega Q\pmod q\}
+\]
+with a shortest vector first. Inverting an axis swaps the two original
+coordinates of both basis vectors. Let \(f_U,f_V,f_W\) be the ratios
+of the coordinates of the first vectors. They are finite and nonzero
+for large \(N\), as shown below. We assume the selection has ensured
+\begin{equation}\label{projections:incompatible}
+                     f_V\ne f_U f_W
+\end{equation}
+for each triple. The bases are common to all columns and all curves.
+
+Use the exponents
+\[
+ B=2d-Q_0,\qquad \beta=B/2,\qquad
+ \zeta=.57-\ell/5,\qquad \sigma=\zeta/8 .
+\]
+We record the margins needed below. We have \(.428\le\beta\le.572\),
+\(\sigma\le.07125\), and \(Q_0-5\zeta=.006\). In particular
+\begin{equation}\label{projections:margins}
+ \beta-\sigma>\max\{0,B/3,B-b\},\qquad
+ m_*-\beta\ge .428-(r-2)\lambda+c/2\ge .212 .
+\end{equation}
+Indeed \(\beta-B/3=\beta/3\), \(\beta-(B-b)=b-\beta\), and
+\(m_*\ge1-r\lambda-(\ell+c)/2\) follows from \(a\ge d/2\).
+
+\begin{proposition}[Three ratios]\label{projections:three}
+Fix a degree bound. For any collection of \(l\ge1\) nonzero complex
+polynomials of at most this degree in \(U,V\), the number of column
+labels on the union of their zero sets is at most
+\begin{equation}\label{projections:union}
+        N^{m_0+o(1)}\bigl(N^\beta+lN^{\beta-\sigma}\bigr).
+\end{equation}
+The polynomials and \(l\) may depend on \(N\). In particular a nonzero
+homogeneous equation of bounded degree on at most three positions
+cannot hold on \(N^{m-o(1)}\) labels.
+\end{proposition}
+
+The \(o(1)\) in an upper bound such as \eqref{projections:union} allows
+any fixed positive exponent loss, uniformly for the given degree bound.
+We prove the proposition over the next four subsections.
+
+\subsection{Direction boxes and divisors}
+
+Consider the three pairs of original coordinates
+\begin{equation}\label{projections:pairs}
+                     (U,V),\quad (V,W),\quad (U,1/W).
+\end{equation}
+Write one pair as \(P/Q,P_*/Q_*\) in lowest terms. Every one of
+\(|P|,Q,|P_*|,Q_*\) is \(N^{d+o(1)}\). Indeed the products
+\(A_iB_j,B_iA_j\) defining a ratio lose at most a subpower on reduction.
+For the first pair, the gcd of the two numerators has size
+\(N^{a+o(1)}\) and that of the denominators has size \(N^{b+o(1)}\).
+Before reduction the former gcd is \(|A_1|\gcd(B_2,B_3)\), and the
+latter is \(B_1\gcd(|A_2|,|A_3|)\). Removing the two cancellation
+factors changes either gcd by at most their product. In the other two
+pairs the roles of \(a,b\) are reversed, since the ratios share the
+denominator position. Thus in all cases
+\begin{equation}\label{projections:gcd}
+ \min\left\{\gcd(|P|,|P_*|),\,
+ \frac{|P|}{\gcd(|P|,|P_*|)},\,\gcd(Q,Q_*)\right\}
+ \ge N^{b-o(1)}.
+\end{equation}
+
+If any axis takes just one value, the multiplicity hypothesis already
+proves \eqref{projections:union}. Assume henceforth that each takes at
+least two values. For an axis, write the chosen basis as
+\((u_1,v_1),(u_2,v_2)\), of lengths \(\rho_1\le\rho_2\). The angle
+has sine at least \(\sqrt3/2\), by reducing the projection of the
+second vector on the first to at most half the first length. The
+absolute determinant is \(q\), whence \(\rho_1\rho_2\asymp q\) and
+\(\rho_1\ll\sqrt q\). Both coordinate maps from \(\Lambda_\omega\)
+onto \(\Z\) are surjective since \(\omega\) is a unit. Thus
+\[
+        \gcd(u_1,u_2)=\gcd(v_1,v_2)=1 .
+\]
+Let \(H=N^{d+o(1)}\) bound the lengths of the reduced ratio vectors
+on all three axes. Two independent such vectors on the given axis
+imply \(\rho_2\ll H\), by projecting off the first basis vector.
+A nonzero lattice vector with a coordinate zero has length at least
+\(q\). Since \(H=o(q)\), all four basis entries are nonzero.
+The claim about the first vector also follows from
+\(\rho_1\ll\sqrt q\) alone.
+
+Use \(X,Y,Z\) for the parameters of \(U,V,W\), respectively. On the
+first axis we have
+\begin{equation}\label{projections:box}
+\begin{aligned}
+ (P,Q)&=s_X(u_1,v_1)+t_X(u_2,v_2),\qquad X=[s_X:t_X],\\
+ U&=\frac{u_1X+u_2}{v_1X+v_2},\qquad
+ |s_X|\le S_X,\qquad |t_X|\le T_X,\\
+ S_XT_X&\le N^{B+o(1)},\qquad R_X=S_X/T_X\ge1 .
+\end{aligned}
+\end{equation}
+Here \(s_X,t_X\) are relatively prime since \(P,Q\) are. We take
+\(S_X,T_X\) to be the same sufficiently large constant times
+\(H/\rho_1,H/\rho_2\), respectively. The bounds follow by projection,
+and \(S_X,T_X\ge1\). Apply this convention also on the other axes.
+In particular \(1/W\) uses the same \(Z\) and \(R_Z\) as \(W\).
+A parameter at infinity accounts for at most \(N^{m_0+o(1)}\)
+labels per axis across the whole collection. We can discard these
+labels when counting samples. The points at infinity on the curves
+will still be needed.
+
+For a fixed positive integer \(g\) coprime to \(q\), the condition
+\(g\mid P\) imposes a sublattice of index \(g\) on \((s_X,t_X)\),
+as the basis matrix is invertible modulo \(g\). The same holds for
+\(g\mid Q\). Such a lattice contributes
+\[
+                         O(1+S_XT_X/g)
+\]
+different directions. To see this, scale the two coordinates by
+\(1/S_X,1/T_X\). Two different directions have determinant of
+absolute value at least \(g/(S_XT_X)\), while both lengths are at
+most \(\sqrt2\). Ordering angles modulo \(\pi\) gives the bound.
+Consequently, if a divisor \(g\ge N^{b-o(1)}\) of a fixed nonzero
+integer of size \(N^{O(1)}\) must divide \(P\) or \(Q\), the number
+of labels is at most
+\begin{equation}\label{projections:divisor}
+                   N^{m_0+(B-b)_++o(1)} .
+\end{equation}
+Indeed \(P,Q\) are units at \(q\), and there are \(N^{o(1)}\)
+divisors to try. The divisor estimate follows by bounding \(e+1\)
+by \(p^{\varepsilon e}\) for all sufficiently large primes \(p\)
+and by \(O_{p,\varepsilon}(p^{\varepsilon e})\) for the finitely
+many smaller primes, then letting \(\varepsilon\) decrease.
+
+Factor each plane polynomial over \(\C\) and work on one irreducible
+curve meeting the torus \(UV\ne0\). Each change in
+\eqref{projections:pairs} is an isomorphism of the torus with monomial
+inverse. Any two of \(U,V,W\) therefore recover the same curve,
+and distinct curves have distinct images. Clearing monomial factors
+in the Laurent equations preserves irreducibility and keeps the
+degrees bounded. Passing to the parameters in \eqref{projections:box}
+is a projective linear change in each coordinate on
+\(\mathbb P^1\times\mathbb P^1\). Degrees in the two variables,
+called the bidegree, are preserved by this change. A curve on which
+any one of the three axes is constant contributes at most
+\(N^{m_0+o(1)}\) labels. We now suppose all axes vary.
+
+We give two elementary details about equations that will also be
+used in the final cut. Coprime plane polynomials of degrees \(d_1,d_2\)
+have \(O(d_1d_2)\) common affine points. After a generic linear change
+both have nonzero constant leading coefficients in the second
+variable. Their resultant in that variable is nonzero, proving
+finiteness. Choose the change further so that the first coordinate
+separates the finite set. The Sylvester determinant then has degree
+at most \(2d_1d_2\) in that coordinate, proving the bound. A
+nonzero constant among the polynomials gives an empty intersection.
+Thus if an irreducible curve of bounded degree \(D_0\) contains more
+than a sufficiently large constant number of the distinct rational
+sample points, its equation can be taken primitive integral with
+coefficients of size \(N^{O(1)}\). In fact the kernel of evaluation
+of all monomials through its actual total degree is one-dimensional.
+Clear denominators in the rows and take signed maximal minors of a
+maximal independent set of rows. All coordinates have polynomial
+height, including in the parameter charts. This reasoning applies to
+all the finitely many coordinate choices, on taking the constant
+large enough. Curves with fewer points cost only
+\(N^{m_0+o(1)}\) labels each.
+
+\subsection{Rational graphs and a local determinant}
+
+If an equation in \eqref{projections:pairs} has degree one in one
+variable, exchange the two axes if necessary to write
+\[
+           P_*/Q_*=\mathcal A(P,Q)/\mathcal C(P,Q)
+\]
+for two coprime homogeneous integer forms of the same degree. They
+are obtained by homogenizing the coefficients of the linear equation
+to their maximum degree. They have no common projective zero.
+If \(\mathcal A(0,1)\ne0\), then \(\gcd(|P|,|P_*|)\) divides that
+integer, since \(P_*\mid\mathcal A(P,Q)\) and \((P,Q)=1\). Otherwise
+\(P\mid\mathcal A(P,Q)\), and
+\[
+          \mathcal C(P,Q)P_*=\mathcal A(P,Q)Q_*
+\]
+gives \(|P|/\gcd(|P|,|P_*|)\mid\mathcal C(0,1)\ne0\).
+By \eqref{projections:gcd} and \eqref{projections:divisor}, either
+case costs at most \(N^{m_0+(B-b)_++o(1)}\) labels.
+
+There is one further use of \eqref{projections:divisor}. When the
+equation in the original coordinates of any pair
+\eqref{projections:pairs} misses \((0,0)\), its nonzero constant
+coefficient is divisible by \(\gcd(|P|,|P_*|)\), as is seen by
+clearing denominators. If its projective closure misses
+\((\infty,\infty)\), the coefficient of the monomial of highest
+degree in both variables is nonzero and is divisible by
+\(\gcd(Q,Q_*)\). Again \eqref{projections:divisor} applies.
+
+Here is the local determinant estimate for the other curves. Write
+\(X=[s_X:t_X]\), \(Y=[s_Y:t_Y]\) for the two parameters of any
+chosen pair, relabelling axes locally. Let \(F(X,Y)\) be the affine
+equation in these parameters, primitive integral, irreducible over
+\(\C\), of bounded degree and polynomial coefficient height.
+Let \(h=\deg_Y F\ge2\). We claim that the number of distinct
+sample points on this curve is at most
+\begin{equation}\label{projections:degree}
+                              N^{B/h+o(1)} .
+\end{equation}
+
+We detail the common local argument here and reuse it below.
+Discard \(O(1)\) points where \(F_Y=0\) by the coprime intersection
+bound. Fix \(\theta>0\) and \(\varepsilon>0\). We can allocate
+every other point to one of a bounded number of primes
+\[
+                 N^\theta\le p\le N^{\theta+\varepsilon}
+\]
+so that \(t_X,t_Y\) and \(F_Y(X,Y)\) are all \(p\)-adic units at
+that point. Indeed the numerators and denominators to be avoided
+are nonzero integers of polynomial height, so they exclude only
+\(O_\theta(1)\) primes in this range. There are arbitrarily many
+primes in the range for large \(N\). For instance take
+\(n_0=\lfloor N^{\theta+\varepsilon}/2\rfloor\) and use
+\(\binom{2n_0}{n_0}\ge4^{n_0}/(2n_0+1)\). Each prime power
+contribution to this binomial coefficient is at most \(2n_0\)
+by the factorial valuation formula, so its number of distinct
+prime divisors is \(\gg n_0/\log(2n_0)\).
+
+For each chosen prime, group the samples by \((X,Y)\bmod p\).
+Only \(hp\) residue classes can occur, since the second coordinate
+is a simple root for each fixed first coordinate. Within one class
+each \(Y\) is a single convergent power series with coefficients in
+\(\Z_p\) in \(X-X_0\), where \((X_0,Y_0)\) is a representative
+sample. Substituting into \(F\) determines the coefficients in
+order by division by the unit \(F_Y(X_0,Y_0)\).
+The series converges for \(X-X_0\in p\Z_p\). Two roots in the
+same residue class have difference zero because their difference
+times a unit equals the difference of the polynomial values.
+It follows that an \(L\)-row square evaluation determinant of
+monomials of a common bidegree in the two pairs of integer
+coordinates is divisible by
+\begin{equation}\label{projections:padic}
+                              p^{L(L-1)/2} .
+\end{equation}
+Indeed, dividing each row by the corresponding powers of the two
+unit denominators leaves columns of integral power series in
+\(X-X_0\). In the expansion in columns, the powers chosen must all
+be distinct for a nonzero determinant. This argument may be made
+modulo an arbitrarily high power of \(p\) by truncation.
+
+To prove \eqref{projections:degree}, use
+\(\theta=B/h+\varepsilon\) and take the \(L=(K+1)h\) monomials
+\[
+          s_X^i t_X^{K-i}s_Y^j t_Y^{h-1-j},
+          \qquad 0\le i\le K,\qquad 0\le j<h .
+\]
+Any square determinant on these columns has absolute value at most
+\[
+       L!\,(S_XT_X)^{KL/2}(S_YT_Y)^{(h-1)L/2}
+       \le N^{BL(K+h-1)/2+o(1)} .
+\]
+Choose \(K\) sufficiently large, fixed before \(N\), so that
+\((B/h+\varepsilon)(L-1)>B(K+h-1)\).
+By \eqref{projections:padic} every such determinant within one
+residue class vanishes. Thus the samples in that class satisfy a
+nonzero equation of degree less than \(h\) in \(Y\), even if there
+are fewer than \(L\) samples. The new equation is coprime to \(F\),
+giving only \(O_{K,\deg F}(1)\) points per class. Counting the
+classes and then letting \(\varepsilon\) decrease proves
+\eqref{projections:degree}.
+
+By interchanging the coordinates we may use the larger degree as
+\(h\). In view of \eqref{projections:margins}, degree at least three
+in any of the pairs therefore costs at most
+\(N^{m_0+\beta-\sigma+o(1)}\) labels. The remaining curves have
+bidegree \((2,2)\) in every pair, and \eqref{projections:degree}
+already gives the bound \(N^{m_0+\beta+o(1)}\) for each.
+
+\subsection{The coefficient saving for a biquadratic}
+
+On one pair of parameter axes let
+\[
+ F(X,Y)=\sum_{0\le i,j\le2} c_{ij}X^iY^j,\qquad
+ \mathcal H_{XY}=\max_{i,j}|c_{ij}|R_X^{i-1}R_Y^{j-1},
+\]
+where \(F\) is primitive integral as above.
+Suppose \(\mathcal H_{XY}\ge N^\zeta\). We claim that the
+number of distinct sample points on \(F\) is at most
+\begin{equation}\label{projections:weighted}
+                             N^{\beta-\sigma+o(1)} .
+\end{equation}
+
+Use the same prime allocation and residue classes as above, with
+\(\theta=\beta-\sigma+\varepsilon>0\).
+For an integer \(D\ge2\) consider the \((D+1)^2\) monomials of
+bidegree \((D,D)\) in the two pairs of integer coordinates. In
+affine notation their indices are \(0\le i,j\le D\). On any class
+with sufficiently many distinct points in terms of \(D\), the
+kernel of their evaluation is precisely the span of the multiples
+\(X^iY^j F\), \(0\le i,j\le D-2\). Indeed, an additional equation
+would be coprime to \(F\) and violate the plane intersection bound.
+Thus the rank is \(L=4D\). Choose \(L\) independent evaluation rows
+and call their matrix \(E\). Let \(K\) have as rows the coefficient
+vectors of the indicated multiples.
+
+The maximal minors of \(E\) equal the complementary maximal minors
+of \(K\) times a common factor \(\Delta\), up to sign. To see this,
+permute columns and use row operations to put \(E\) in the form
+\([I\ C]\). Since the two row spaces are orthogonal complements,
+\(K\) can then be put in the form \([-C^{\mathsf T}\ I]\).
+Complementary minors reduce up to sign to the same minors of \(C\).
+Undoing the row operations gives the common factor. The maximal
+minors of \(K\) have gcd one because multiplication by the primitive
+\(F\) is injective modulo every prime. Hence \(\Delta\) is a nonzero
+integer, and \eqref{projections:padic} gives
+\(p^{L(L-1)/2}\mid\Delta\).
+
+To bound \(\Delta\) at the real place, put
+\[
+  \Pi=S_X T_X S_Y T_Y,\qquad
+  L_{ij}^{(D)}=S_X^i T_X^{D-i}S_Y^j T_Y^{D-j}.
+\]
+Multiply column \((i,j)\) of \(K\) by \(L_{ij}^{(D)}\).
+After extracting \(L_{ij}^{(D-2)}\) from the row for \(X^iY^j F\),
+we have the matrix of multiples of the polynomial with coefficients
+\(c_{ij}L_{ij}^{(2)}\), whose maximum coefficient in absolute value
+is \(\Pi\mathcal H_{XY}\). For fixed \(D\), the largest absolute
+maximal minor for multiplication by a polynomial of coefficient
+norm one has a positive lower bound. The normalized coefficient
+set is compact, and the matrix has full row rank throughout it.
+Since the product of the lengths \(L_{ij}^{(D)}\) is
+\(\Pi^{D(D+1)^2/2}\), the scaled matrix of \(K\) has a maximal
+minor whose absolute value is
+\[
+  \gg_D \Pi^{(D-2)(D-1)^2/2}
+            (\Pi\mathcal H_{XY})^{(D-1)^2}
+       = \Pi^{D(D-1)^2/2}\mathcal H_{XY}^{(D-1)^2}.
+\]
+For its complementary minor of \(E\) the determinant bound is
+\(L!\) times the product of the remaining column lengths. Multiplying
+through by the lengths used to scale the chosen minor of \(K\) gives
+\[
+       |\Delta|\ll_D
+       \Pi^{DL/2}\mathcal H_{XY}^{-(D-1)^2}
+       \le N^{BDL-\zeta(D-1)^2+o(1)} .
+\]
+But \(\theta L(L-1)/2-BDL+\zeta(D-1)^2
+=8\varepsilon D^2+O(D)\), since \(B=2\beta\) and
+\(\sigma=\zeta/8\). Choose \(D\) sufficiently large after
+\(\varepsilon\). This contradicts the divisibility of \(\Delta\).
+Every class thus contains only a bounded number of points, proving
+\eqref{projections:weighted}.
+
+\subsection{At most one exceptional curve}
+
+It remains to compare curves having all the following properties.
+In the original coordinates of each pair \eqref{projections:pairs}
+the curve has bidegree \((2,2)\) and contains both
+\((0,0)\) and \((\infty,\infty)\) in its projective closure.
+In each corresponding parameter pair its primitive equation has
+\(\mathcal H_{XY}<N^\zeta\), with the axes named as appropriate.
+Both prescribed points are finite in the parameter
+plane, with distinct values on each axis, by the nonzero basis
+entries and nonzero determinant in \eqref{projections:box}.
+
+We first describe the changes of coordinates near the three infinite
+fibres. Near \(X=\infty\), the original coordinate \(U\) is finite
+and nonzero, equal to \(f_U\) on the fibre. Consequently the map
+\(V\mapsto V/U\) is a projective linear isomorphism, varying regularly
+with \(X\) and with regular inverse, on the entire second projective
+line over this neighbourhood. It identifies the closures of the
+curve in the \(XY\) and \(XZ\) planes there, since it does so on the
+dense torus. At \(Y=\infty\) the map is \(U\mapsto V/U\), and at
+\(Z=\infty\) it is \(U\mapsto UW\), with the same conclusion.
+Inverting \(W\) leaves the parameter \(Z\) unchanged.
+
+It follows that
+\begin{equation}\label{projections:aspect}
+                   R_X,R_Y,R_Z\le N^\zeta .
+\end{equation}
+For if \(R_X>N^\zeta\), integrality gives \(c_{21}=c_{22}=0\)
+in the \(XY\) plane, since \(R_Y\ge1\). We have \(c_{20}\ne0\)
+by the bidegree. Homogenization now shows that \(X=\infty\) can
+pair only with \(Y=\infty\). The same reasoning forces \(Z=\infty\)
+on that fibre. The fibre is nonempty since the equation in its
+second homogeneous coordinate is a nonzero quadratic over \(\C\).
+The isomorphism just described would therefore give
+\(f_V=f_U f_W\), contrary to \eqref{projections:incompatible}.
+The argument at the other two fibres is identical.
+
+Suppose there are two distinct such curves. In each parameter plane
+their equations, say \(F,G\), have no common component. In the
+\(XY\) plane eliminate \(Y\) by the homogeneous resultant of the
+two binary quadratics in \(Y\), retaining homogeneous coordinates
+in \(X\) as well. This is a nonzero binary form of degree eight in
+\(X\), since its Sylvester determinant is of order four with entries
+of degree two.
+
+We give the multiplicity argument because the curves may be singular
+at the prescribed points. For a fibre of the first projection, use a
+local parameter \(z\) on the first line, and work over \(\C[[z]]\).
+Neither quadratic vanishes identically on the fibre, since there is
+no vertical component. A constant projective change of the second
+coordinate moves a common nonroot to infinity. Dividing by the two
+leading units makes both polynomials monic in the new affine variable
+\(y\), changing the resultant only by a unit. Indeed an invertible
+linear change in the homogeneous coordinate pair induces invertible
+changes in the source and target of the Sylvester map.
+
+The order of the resultant is the dimension over \(\C\) of
+\[
+                          \C[[z]][y]/(F,G).
+\]
+To see this, the Sylvester map sends a pair of polynomials of degree
+at most one to their respective multiples of \(F,G\) added together,
+of degree at most three. Reducing first by the monic \(F\) identifies
+its cokernel with the displayed quotient. The determinant order gives
+the dimension by diagonalization over the discrete valuation ring.
+This finite algebra splits into local summands at the common roots
+\(y_0\) on the fibre. Indeed \(z\) is nilpotent in the quotient,
+and the generalized eigenspaces of multiplication by \(y\) split it
+according to the roots of its reduction modulo \(z\). In the summand
+for \(y_0\), both \(z\) and \(y-y_0\) are nilpotent, so the same
+dimension is obtained by imposing \(F,G\) in
+\(\C[[z,y-y_0]]\). These dimensions are the local intersection
+multiplicities. They are positive at each common point and invariant
+under the local isomorphisms above. Thus the total intersection
+multiplicity in each plane is eight, including all infinite fibres.
+
+Write \(i_X\) for the sum on \(X=\infty\), which is the same
+whether the second coordinate is \(Y\) or \(Z\). Define \(i_Y,i_Z\)
+in the same way, and \(i_{XY}\) for the multiplicity at
+\(X=Y=\infty\), taken to be zero if absent. There are two prescribed
+finite intersections in each plane. Hence
+\[
+      i_X+i_Y-i_{XY}\le6,\qquad i_X+i_Z-i_{XZ}\le6 .
+\]
+The two distinguished points on \(X=\infty\) specified by
+\(Y=\infty\) and \(Z=\infty\) are different under the fibre
+isomorphism, by \eqref{projections:incompatible}. Thus
+\(i_{XY}+i_{XZ}\le i_X\). Adding gives
+\[
+                             i_X+i_Y+i_Z\le12 .
+\]
+Relabel the axes so that \(i_X\le4\), and consider the resultant
+in the \(XY\) plane. Its affine polynomial \(P_0(X)\) has degree
+\(8-i_X\ge4\).
+
+For a univariate polynomial define
+\(\|P_0\|_R=\max_j |[X^j]P_0|R^j\).
+In each term of the Sylvester determinant the four selected powers
+of \(Y\) sum to four, since the column degrees sum to six and the
+two row shifts subtract two. The factors \(R_Y\) in the coefficient
+bounds therefore cancel, and we obtain
+\[
+                       \|P_0\|_{R_X}\ll N^{4\zeta}R_X^4 .
+\]
+On the chosen axis the original values zero and infinity are given
+by the two primitive linear factors \(u_1X+u_2,v_1X+v_2\) of
+\eqref{projections:box}. If that original coordinate was inverted,
+the factors are just exchanged. Both roots occur in \(P_0\) by the
+two prescribed intersections. The factors are nonproportional, so
+Gauss's lemma gives
+\[
+      P_0=(u_1X+u_2)(v_1X+v_2)P_1,\qquad
+      P_1\in\Z[X],\quad \deg P_1\ge2 .
+\]
+In particular \(\|P_1\|_{R_X}\ge R_X^2\). For bounded degrees
+the norm of a product is bounded below by a positive constant times
+the product of the norms. This follows by scaling \(X\) by \(R_X\),
+normalizing each factor to coefficient norm one and using compactness
+and the absence of zero divisors. We conclude that
+\[
+ \|P_0\|_{R_X}
+ \gg \max(|u_1|R_X,|u_2|)\max(|v_1|R_X,|v_2|)R_X^2
+ \gg qR_X^3 ,
+\]
+since the absolute basis determinant is \(q\). Combining the two
+bounds with \eqref{projections:aspect} gives \(q\ll N^{5\zeta}\),
+contrary to \(Q'\ge Q_0>5\zeta\).
+
+\begin{proof}[Proof of Proposition~\ref{projections:three}]
+There are \(O(l)\) irreducible components of the given degree bound.
+Constant axes, bounded sample sets, rational graphs and missing
+prescribed points are covered by the multiplicity estimate and
+\eqref{projections:divisor}. Degree at least three on some axis is
+covered by \eqref{projections:degree}. The biquadratics with a large
+coefficient on at least one pair are covered by
+\eqref{projections:weighted}. Restoring at most \(N^{m_0+o(1)}\)
+labels per point and using \eqref{projections:margins}, all these
+components together cost at most
+\(lN^{m_0+\beta-\sigma+o(1)}\) labels.
+The preceding argument leaves at most one distinct exceptional
+curve for this triple of positions, independently of \(l\).
+For it \eqref{projections:degree} with \(h=2\) costs
+\(N^{m_0+\beta+o(1)}\) labels, counted once. This proves
+\eqref{projections:union}. For the last assertion, divide a
+homogeneous equation by the appropriate power of \(t_1\),
+substitute \(t_2/t_1=1/U,\ t_3/t_1=1/V\), and clear monomial
+denominators. The resulting polynomial is nonzero by homogeneity.
+Use \eqref{projections:margins}.
+\end{proof}
+
+\subsection{Equations on four or five positions}
+
+In this subsection a set of labels is called large if it has size
+at least \(N^{m-o(1)}\) along the sequence under discussion. In
+particular this definition keeps the exponent \(m\) of the selected
+columns when we use only four positions out of five.
+
+\begin{lemma}[Reduction to a single equation]\label{projections:proper}
+Take \(k=4\) or \(5\) positions, \(k\le r\). Suppose that along
+no subsequence does a nonzero homogeneous equation of bounded degree
+on a proper subset of these \(k\) positions hold on a large set of
+labels. For \(k=4\) this hypothesis follows from
+Proposition~\ref{projections:three}.
+If a nonzero homogeneous equation of bounded degree holds on a large
+set of labels in the \(k\) positions, we may pass to a subsequence
+and a large subset carrying an absolutely irreducible homogeneous
+equation \(F=0\) involving every position. We may take \(F\)
+primitive integral of coefficient height \(N^{O(1)}\). Every
+homogeneous equation of bounded degree on a large subset of these
+retained labels is a multiple of \(F\) for all sufficiently large
+\(N\). In particular the labels may be further restricted to a
+large subset on which every first partial of \(F\) is nonzero.
+\end{lemma}
+
+\begin{proof}
+Factor the equation over \(\C\). The factors are homogeneous, by
+comparing the top and bottom homogeneous parts of a product. Some
+irreducible factor \(F\) holds on a large subset since there are
+boundedly many factors. It involves all \(k\) positions by hypothesis.
+We may fix all its degrees on a subsequence. Suppose a homogeneous
+polynomial \(H\) of bounded degree, not divisible by \(F\), also
+vanishes on a large subset of the retained labels. Eliminate the
+last position. If \(H\) is independent of it, the hypothesis already
+gives a contradiction. Otherwise \(F,H\) are coprime in that
+variable over the fraction field in the remaining variables, since
+\(F\) is irreducible and depends on the eliminated variable.
+The resultant is a nonzero polynomial in the remaining positions.
+For total degrees \(f,h\) and last-variable degrees \(u,v\),
+respectively, it is homogeneous of degree \(vf+uh-uv\). This
+follows by summing the coefficient degrees in a Sylvester term.
+It vanishes at every common sample, including specializations
+where a leading coefficient vanishes. This contradicts the
+hypothesis on proper subsets.
+
+In particular the evaluation kernel in total degree \(f\) on the
+retained labels is one-dimensional. Clearing denominators and
+taking signed maximal minors as before gives the claimed primitive
+equation. Each first partial is nonzero in characteristic zero and
+has degree less than \(f\). None can vanish on a large subset.
+Removing their zero sets leaves a large set, since otherwise one of
+the finitely many removed sets would be large on a subsequence.
+\end{proof}
+
+\subsection{From nested equations to the column count}
+
+The next lemma gives the precise interface with the surface
+determinants. In particular it allows the degrees used in those
+determinants to grow with \(N\).
+
+\begin{lemma}[Counting a nested cut]\label{projections:cut}
+Fix \(A_s\ge0\). Suppose that for each sufficiently small fixed
+\(\eta>0\) a set of at least \(N^{m-o(1)}\) column labels can be
+covered by \(O_\eta(1)\) families of nested cells with the following
+properties. Each family uses a fixed triple \(U,V,W\) as above and
+a prime \(p\asymp_\eta N^\eta\). Put
+\[
+          J=\left\lceil (A_s+2\eta)/\eta\right\rceil,\qquad
+          D_j=1+N^{A_s+2\eta}p^{-j}\quad(0\le j\le J).
+\]
+At level \(j\) there are \(O_\eta(p^{2j})\) cells, each child
+lying in a single parent. Every covered label in the family lies
+on a chain through all levels. At each cell the projected points
+\((U,V)\) of its labels satisfy a nonzero plane polynomial of degree
+\(O_\eta(D_j)\). Then
+\begin{equation}\label{projections:cost}
+                 m_*\le\max\{2A_s,\ A_s+\beta-\sigma,\ \beta\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The last level has degrees bounded by a constant \(C_\eta\).
+Factor the level zero equations over \(\C\). In each family there
+are \(O_\eta(N^{A_s+2\eta})\) irreducible components of degree at
+most \(C_\eta\) at that level. Apply
+Proposition~\ref{projections:three} to their union. This counts at
+most
+\[
+       N^{m_0+o(1)}
+       \bigl(N^\beta+N^{A_s+2\eta+\beta-\sigma}\bigr)
+\]
+labels, with \(\eta\) held fixed.
+
+For a remaining projected point, choose a level zero component
+through it. Its degree exceeds \(C_\eta\), so along the chain
+there is a first child equation that no longer contains this
+component. For each edge of the chain tree from level \(j-1\)
+to level \(j\), take the product of the distinct parent factors
+that do not divide the child equation. Its intersection with
+the child equation has \(O_\eta(D_{j-1}D_j)\) points by the
+coprime plane bound. There are \(O_\eta(p^{2j})\) such edges.
+With \(L=N^{A_s+2\eta}\) we have \(p^J\ll_\eta L N^\eta\), so
+\[
+ \sum_{j=1}^J p^{2j}D_{j-1}D_j
+   =\sum_{j=1}^J(p^j+pL)(p^j+L)
+   \ll_\eta N^{2A_s+6\eta}.
+\]
+Each point accounts for at most \(N^{m_0+o(1)}\) labels.
+Combining the two counts, taking the upper limit in \(N\) for
+fixed \(\eta\), and then letting \(\eta\) decrease proves
+\eqref{projections:cost}.
+\end{proof}

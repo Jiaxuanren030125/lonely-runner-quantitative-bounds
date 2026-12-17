@@ -1,0 +1,422 @@
+\section{A fixed coefficient ratio in a dyadic range}
+\label{wterminal:section}
+
+The main estimate of this section bounds the weight of all triples with
+two specified speeds and a specified ratio of the corresponding coefficients.
+For the small coefficients treated below, a common hit forces the absolute
+value of the third coefficient to divide a fixed linear combination
+of the first two nearest integers.
+Small divisors also restrict the two phases to a narrow strip. We use these
+two conditions together to sum over the third speed.
+
+\subsection{Two phases and one congruence}
+
+Take $n\le N$ distinct positive integer speeds starting together, with
+arbitrary common divisor, and let $t$ be uniform on $\mathbb R/\mathbb Z$.
+Use the representative $0\le t<1$. For speed $a$ write $m_a$ for a nearest
+integer to $at$ and put $X_a=N(at-m_a)$. We take $N>2$, so $m_a$ is unique
+on the closed hit $|X_a|\le1$. For distinct speeds $a,b$ write
+\[
+ g=\gcd(a,b),\qquad a=gx,\quad b=gy,\qquad
+ L=L(a,b)=\max(x,y).
+\]
+For $B\subseteq[-1,1]^2$ let $E_B$ denote the event $(X_a,X_b)\in B$
+and write $|B|$ for area. The centres of the two hits are the points
+$m_a/a$ and $m_b/b$ modulo one.
+
+\begin{lemma}[Two phases modulo an integer]\label{wterminal:moduli}
+Let $B=-B$ be compact and convex in $[-1,1]^2$. Let $q\ge1$ be an
+integer, $u,v\in\mathbb Z$, $\gcd(u,v,q)=1$ and $q\mid ua+vb$.
+Put $M=um_a+vm_b$ and $\kappa=\gcd(q,ux+vy)$. Then
+\begin{equation}\label{wterminal:pair}
+ \left|N^2\Pr(E_B,\ q\mid M)-\frac{|B|}{q}\right|
+ \le \frac{2N\kappa}{qL}\le\frac{2N}{L}.
+\end{equation}
+If we count only unequal centres, then
+\begin{equation}\label{wterminal:off}
+ N^2\Pr(E_B,\ q\mid M,\ m_a/a\not\equiv m_b/b\pmod 1)
+ \le \frac{|B|}{q}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose integers $s,r$ with $ys-xr=1$. Write the pair of nearest integers as
+\[
+ (m_a,m_b)=j(s,r)+i(x,y),\qquad j=ym_a-xm_b.
+\]
+The two vectors form an integer basis. A change of lift of $t$ by one
+adds $g$ to $i$ and preserves the congruence by $q\mid ua+vb$. Thus we
+count $j\in\mathbb Z$ and $i$ modulo $g$. Set
+\[
+ F(z)=\int_{\mathbb R}
+ \ind_B\bigl(N(x\theta-sz),N(y\theta-rz)\bigr)\,d\theta .
+\]
+For each such pair of indices the time measure is $F(j)/g$. Indeed, for
+all lifts $i+i'g$ of a given residue, the variable
+$\theta=gt-i-i'g$ runs once through the real line as $0\le t<1$ and
+$i'\in\mathbb Z$ vary. Uniqueness of the nearest integers on hits prevents
+overcounting.
+
+Write $w=ux+vy$ and $w'=us+vr$. We have $M=wi+w'j$.
+The basis change gives $\gcd(w',\kappa)=1$, and $q\mid gw$ implies
+$q/\kappa\mid g$. Thus $q\mid M$ requires $\kappa\mid j$ and then selects
+one residue of $i$ modulo $q/\kappa$, giving $g\kappa/q$ choices. It follows
+that
+\[
+ \Pr(E_B,\ q\mid M)=\frac{\kappa}{q}
+                 \sum_{j\in\mathbb Z} F(\kappa j).
+\]
+The determinant in the definition of $F$ has absolute value $N^2$,
+so $\int_{\mathbb R} F=|B|/N^2$. Also $F(0)\le2/(NL)$.
+The sections in $\theta$ are intervals. By convexity, the interval at any
+convex combination of two parameters contains the same combination of
+the corresponding intervals. Hence their lengths are concave on the
+projection of the region. Symmetry makes $F$ even, so it decreases weakly
+on the nonnegative axis, including the extension by zero. In particular,
+\[
+ 2\kappa\sum_{j\ge1} F(\kappa j)
+ \le \int_{\mathbb R}F
+ \le 2\kappa\sum_{j\ge0} F(\kappa j).
+\]
+The midpoint of these bounds is $\kappa\sum_{j\in\mathbb Z}F(\kappa j)$,
+with error at most $\kappa F(0)$. This proves \eqref{wterminal:pair}.
+On $E_B$ the real centres differ by at most $(1/a+1/b)/N<1$.
+Equality modulo one is therefore equivalent to $j=0$, so the left
+inequality alone proves \eqref{wterminal:off}.
+\end{proof}
+
+\subsection{Weights at a common time}
+
+Let $e=(a,b,c)$ range over a finite family of ordered triples of distinct
+speeds, with labels allowed. Each has a primitive integer relation
+\[
+ h_a a+h_b b+h_c c=0,\qquad h_a h_b h_c\ne0,\qquad
+ H=H_e=\max(|h_a|,|h_b|,|h_c|).
+\]
+The nonnegative measurable weight $p_e(t)$ is supported on simultaneous
+hits of all three speeds. Write
+\[
+ W_e=N^2\int_0^1 p_e(t)\,dt .
+\]
+For two specified positions and actual speeds $a,b$ in those positions,
+capacity $K$ means that at every time the sum of $p_e(t)$ over the
+completions, including all labels under consideration, is at most $K$.
+We name the third speed $c$ regardless of the original order.
+We will use the identity
+\begin{equation}\label{wterminal:nearest}
+ h_a m_a+h_b m_b+h_c m_c=0
+\end{equation}
+on the support of the weights. It holds automatically for $3H<N$, since
+the integer on the left has absolute value at most $3H/N$.
+
+\begin{corollary}[One class of coefficients]\label{wterminal:class}
+Fix an integer $q\ge1$ and two positions and speeds $a,b$ with capacity $K$.
+Suppose \eqref{wterminal:nearest} holds and $q\mid h_c$ for every
+completion in a subfamily. Suppose also that the pairs $(h_a,h_b)$
+modulo $q$ agree up to simultaneous multiplication by a unit.
+Then the sum over this subfamily satisfies
+\[
+ \sum_e W_e\le K\left(\frac4q+\frac{2N}{L(a,b)}\right).
+\]
+With unequal centres for $a,b$ on the support the bound is $4K/q$.
+For $q=1$ the bound uses neither \eqref{wterminal:nearest} nor a
+coefficient restriction. In particular, when
+$L(a,b)\ge N^{1+\eta}$ for a fixed $\eta>0$ and $q\le R=N^{o(1)}$,
+the first bound is $(4+o(1))K/q$ uniformly. Under these height and
+capacity assumptions for every pair, $H\le R$ gives $W_e\ll K/H$.
+\end{corollary}
+
+\begin{proof}
+For $q=1$ simply use the square in Lemma~\ref{wterminal:moduli}.
+For $q>1$ choose a representative $(u,v)$ from one completion if the family is
+nonempty. Primitivity gives $\gcd(u,v,q)=1$. The speed relation gives
+$q\mid ua+vb$, and all completions require $q\mid um_a+vm_b$ by
+\eqref{wterminal:nearest}. Bound their sum at each time by $K$ times
+the indicator of this common event inside the square $[-1,1]^2$.
+Apply Lemma~\ref{wterminal:moduli}. To bound a single triple, place a
+coefficient of largest absolute value in the third position and use $q=H$.
+\end{proof}
+
+This corollary also applies when $h_a=D_a f_a$, $h_b=D_b f_b$
+with fixed integer factors and the pairs $(f_a,f_b)$ agree up to a
+common unit modulo $q$. Multiplying the two coordinates by $D_a,D_b$
+preserves that agreement even when the factors are nonunits. All time
+events still concern the original speeds.
+
+\subsection{Prime sums}
+
+\begin{lemma}\label{wterminal:primes}
+For $U\ge3$, with sums over primes and natural logarithms,
+\[
+ \sum_{p\le U}\frac{\log p}{p}\ll\log U,\qquad
+ \sum_{p\le U}\frac1p=\log\log U+O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+For an integer $m\ge1$, the product of the primes in $(m,2m]$ divides
+$\binom{2m}{m}\le4^m$.
+Each such interval contributes at most $\log 4$ to the first sum,
+so taking $m$ through powers of two proves the bound.
+For $\sigma=1+1/\log U$ the first bound gives
+\[
+ 0\le\sum_{p\le U}\left(\frac1p-\frac1{p^\sigma}\right)
+ \le(\sigma-1)\sum_{p\le U}\frac{\log p}{p}\ll1.
+\]
+The sum of $p^{-\sigma}$ is at most the logarithm of
+$\prod_{p\le U}(1-p^{-\sigma})^{-1}$. The product in turn is at most
+$\sum_{j\ge1}j^{-\sigma}\le1+1/(\sigma-1)$. For the lower bound,
+$\prod_{p\le U}(1-1/p)^{-1}$ contains all terms of $\sum_{j\le U}1/j$
+in its expansion. Taking logarithms and using
+$-\log(1-1/p)=1/p+O(1/p^2)$ proves the claim.
+\end{proof}
+
+\subsection{A common divisor test for all completions}
+
+Put
+\[
+ c_0=\frac{1}{\log 2},\qquad z=\frac{c_0}{2},\qquad
+ \delta=1-c_0+c_0\log c_0>0.086.
+\]
+For an elementary check of the numerical inequality, take
+$s=(x-1)/(x+1)$ for $x>1$. The first four terms of
+$\log x=2\sum_{j\ge0}s^{2j+1}/(2j+1)$ have remainder between $0$
+and $2s^9/(9(1-s^2))$. At $x=2$ and $x=1.44269$ these bounds give
+$1.44269<c_0<2$ and $\log(1.44269)>0.36650$. Now use monotonicity
+of $1-x+x\log x$ for $x>1$.
+
+\begin{proposition}[One coefficient ratio]\label{wterminal:slope}
+Suppose $H_e\le R=N^{o(1)}$. Fix two positions, actual speeds $a,b$
+in them, and a rational ratio $h_a/h_b$. Assume $L(a,b)\ge N^{1+\eta}$
+for a fixed $\eta>0$ and capacity $K$ for this pair. For $T\to\infty$
+with $T\le R$, the completions with this ratio satisfy
+\begin{equation}\label{wterminal:dyadic}
+ \sum_{e\,:\,T\le H_e<2T} W_e
+ \ll K\,\frac{\log\log T}{(\log T)^\delta}.
+\end{equation}
+The estimate is uniform in the speeds, their common divisor and the
+ratio. No assumptions on the other two pair heights are needed.
+\end{proposition}
+
+\begin{proof}
+We may assume there is a completion. Choose coprime signed integers
+$u,v$ representing the ratio. For each completion write
+$(h_a,h_b)=t_0(u,v)$ with $t_0$ a nonzero integer, and set $d=|h_c|$.
+The quantities
+\[
+ U=\max(|u|,|v|),\qquad D=|ua+vb|,\qquad M=um_a+vm_b
+\]
+are common to all completions at the same time. The relation gives $D>0$,
+and primitivity gives $\gcd(t_0,d)=1$. The speed relation and
+\eqref{wterminal:nearest}, automatic for large $N$, now imply
+\[
+ d\mid D,\qquad d\mid M
+\]
+whenever the triple contributes weight.
+
+Write $B_*=[-1,1]^2$. For $1\le d\le 2T$ define
+\[
+ B_d=
+ \begin{cases}
+ \{(X,Y)\in B_*: |uX+vY|\le dU/T\},&d<T,\\
+ B_*,&d\ge T .
+ \end{cases}
+\]
+When $d<T$, we have $|t_0|U=H_e\ge T$. Subtracting the nearest integer
+relation from the speed relation multiplied by $t$, and scaling by $N$,
+gives $|t_0|\,|uX_a+vX_b|\le d$. Thus every contributing triple lies in
+$E_{B_d}$, including at the boundary $d=T$ where we use the whole square.
+Slicing along the coordinate with coefficient of magnitude $U$ gives
+\begin{equation}\label{wterminal:area}
+ |B_d|\le 4d/T.
+\end{equation}
+
+\emph{A single random integer.}
+Let $Z_0$ be independent of $t$, uniform on a complete system of residues
+modulo $\operatorname{lcm}(1,\ldots,\lfloor R^{10}\rfloor)$.
+Put $Z=M+DZ_0$ and $\mathcal I(F)=N^2\mathbb E_{t,Z_0} F$.
+For every value of $Z_0$, all contributing triples satisfy $d\mid Z$.
+Consequently the left side of \eqref{wterminal:dyadic} is at most
+$K\mathcal I(\ind_{\mathcal U})$, where
+\[
+ \mathcal U=\bigcup_{1\le d\le 2T}
+       \bigl(E_{B_d}\cap\{d\mid Z\}\bigr).
+\]
+This uses the capacity before integration. Each positive integer divides
+zero, and the union includes that case.
+
+For $1\le q\le R^{10}$, set $r=\gcd(q,D)$. Conditional on $t$, the
+probability of $q\mid Z$ is $(r/q)\ind_{\{r\mid M\}}$.
+Since $r\mid ua+vb$ and $\gcd(u,v)=1$, Lemma~\ref{wterminal:moduli}
+applied at modulus $r$ yields, both for $B_*$ and for every $B_d$,
+\begin{equation}\label{wterminal:random}
+ \mathcal I\bigl(\ind_{E_B}\ind_{\{q\mid Z\}}\bigr)
+ =\frac{|B|}{q}+O(N^{-\eta}).
+\end{equation}
+In particular, the original combination $D$ need not be divisible by $q$.
+
+\emph{Truncated expansions.}
+Set
+\[
+ \ell=\log\log T,\qquad k=2\lceil 50\ell\rceil,\qquad
+ Y_0=T^{1/(4k)},\qquad \mathcal P=\{p\le Y_0:p\text{ prime}\}.
+\]
+For $\mathcal A\subseteq\mathcal P$, let
+$\mu_{\mathcal A}=\sum_{p\in\mathcal A}1/p$ and
+$\omega_{\mathcal A}(m)=\sum_{p\in\mathcal A}\ind_{\{p\mid m\}}$.
+Put $\mathcal A_d=\{p\in\mathcal P:p\nmid d\}$. By
+Lemma~\ref{wterminal:primes},
+\begin{equation}\label{wterminal:mu}
+ \mu_{\mathcal P}=\ell-\log\ell+O(1),\qquad
+ \mu_{\mathcal A_d}\ge\ell-2\log\ell-O(1)
+ \quad (1\le d\le2T).
+\end{equation}
+Indeed $\log\log Y_0=\ell-\log(4k)$. The removed primes up to
+$(\log T)^2$ contribute at most $\log\ell+O(1)$. There are
+$O(\log T)$ larger prime factors of $d$, contributing $O(1/\log T)$.
+
+For $w\in\{z,c_0\}$ and integers $x\ge0$ put
+\[
+ P_w(x)=\sum_{j=0}^k\binom{x}{j}(w-1)^j .
+\]
+Since $0<z<1$ and $k$ is even, $z^x\le P_z(x)$. For $x>k$ this follows
+from the negative Taylor remainder of $(1+s)^x$ at $s=z-1$ expanded
+about zero, and otherwise there is equality. For $c_0>1$ the polynomial
+$P_{c_0}$ is nondecreasing on nonnegative integers. When $x\ge c_0\ell$
+we have
+\[
+ P_{c_0}(x)\ge P_{c_0}(\lceil c_0\ell\rceil)
+             =c_0^{\lceil c_0\ell\rceil}
+\]
+because $\lceil c_0\ell\rceil\le k$.
+
+For $\mathcal A\subseteq\mathcal A_d$ and either choice of $w$,
+expansion gives
+\begin{equation}\label{wterminal:product}
+ \begin{aligned}
+ &\mathcal I\bigl(\ind_{E_B}\ind_{\{d\mid Z\}}
+                  P_w(\omega_{\mathcal A}(Z))\bigr)\\
+ &\quad=\frac{|B|}{d}
+   \left(\prod_{p\in\mathcal A}\left(1+\frac{w-1}{p}\right)
+                    +O(e^{-10\ell})\right)
+   +O(T^{1/4}N^{-\eta}).
+ \end{aligned}
+\end{equation}
+In fact $\binom{\omega_{\mathcal A}(Z)}{j}$ counts $j$-element subsets
+of primes in $\mathcal A$ dividing $Z$. Their products $s$ are
+coprime to $d$. For all $j\le k$ together, the products are distinct
+and at most $Y_0^k=T^{1/4}$. Thus there are at most $T^{1/4}$ terms,
+with coefficients of absolute value at most one, and
+$q=ds\le2T^{5/4}\le R^{10}$ for large $T$. Applying
+\eqref{wterminal:random} term by term gives the last error and the
+product truncated at degree $k$. The sum of the absolute values of
+the omitted terms is bounded by
+\[
+ \sum_{j>k}\frac{\mu_{\mathcal P}^j}{j!}
+ \le\sum_{j>k}\left(\frac{2\mathrm e\ell}{j}\right)^j
+ \le e^{-10\ell}
+\]
+for large $T$, using $k\ge100\ell$ and
+$\log(j!)\ge\int_1^j\log x\,dx\ge j\log(j/\mathrm e)$.
+
+We will also average over $1\le d\le m=\lfloor2T\rfloor$.
+In the expansion of $P_z(\omega_{\mathcal P}(d))$, each product
+$s$ divides a proportion $1/s+O(1/m)$ of these integers. The same
+truncation bound and \eqref{wterminal:mu} give
+\begin{equation}\label{wterminal:average}
+ \begin{aligned}
+ \frac1m\sum_{d\le m}z^{\omega_{\mathcal P}(d)}
+ &\le \prod_{p\in\mathcal P}\left(1+\frac{z-1}{p}\right)
+      +O(e^{-10\ell}+T^{-3/4})\\
+ &\ll e^{(z-1)\ell}\ell^{1-z}.
+ \end{aligned}
+\end{equation}
+Here and below we bound the product over $\mathcal A$ by
+$\exp((w-1)\mu_{\mathcal A})$.
+
+\emph{Splitting the union.}
+Write $\omega=\omega_{\mathcal P}(Z)$. On $\omega\ge c_0\ell$ use
+the whole square and \eqref{wterminal:product} with $d=1$,
+$\mathcal A=\mathcal P$ and $w=c_0$. This gives
+\[
+ \begin{aligned}
+ \mathcal I\bigl(\ind_{\mathcal U}\ind_{\{\omega\ge c_0\ell\}}\bigr)
+ &\le c_0^{-c_0\ell}\mathcal I\bigl(\ind_{E_{B_*}}P_{c_0}(\omega)\bigr)\\
+ &\ll \exp((c_0-1-c_0\log c_0)\ell)=e^{-\delta\ell}.
+ \end{aligned}
+\]
+For $\omega<c_0\ell$ use the majorant $z^{-c_0\ell}z^\omega$ for
+the indicator. On $d\mid Z$ the exact identity
+$\omega=\omega_{\mathcal P}(d)+\omega_{\mathcal A_d}(Z)$ holds,
+also for repeated prime factors of $d$ and for $Z=0$.
+Equations \eqref{wterminal:area}, \eqref{wterminal:mu} and
+\eqref{wterminal:product} give
+\[
+ \mathcal I\bigl(\ind_{E_{B_d}}\ind_{\{d\mid Z\}}\,
+                    z^{\omega_{\mathcal A_d}(Z)}\bigr)
+ \ll T^{-1} e^{(z-1)\ell}\ell^{2(1-z)}+T^{1/4}N^{-\eta}.
+\]
+Multiply by $z^{\omega_{\mathcal P}(d)}$ and sum over $d$
+using \eqref{wterminal:average}. The union bound now yields
+\[
+ \mathcal I\bigl(\ind_{\mathcal U}\ind_{\{\omega<c_0\ell\}}\bigr)
+ \ll z^{-c_0\ell}
+       \left(e^{2(z-1)\ell}\ell^{3(1-z)}+T^{5/4}N^{-\eta}\right).
+\]
+The error after multiplication is $N^{-\eta+o(1)}=o(e^{-\delta\ell})$
+uniformly for $T\le R$. Since $2z=c_0$ and $c_0\log 2=1$,
+\[
+ 2z-2-c_0\log z=-\delta,\qquad 3(1-z)<1.
+\]
+Combining both parts bounds $\mathcal I(\ind_{\mathcal U})$ by
+$O(\ell e^{-\delta\ell})$, proving \eqref{wterminal:dyadic}.
+\end{proof}
+
+\subsection{Integer factors attached to individual speeds}
+
+\begin{corollary}\label{wterminal:end}
+Let $H_{\min}\le H_e\le R=N^{o(1)}$ with $H_{\min}\to\infty$.
+For each triple select two of its positions in order, naming their
+speeds $a,b$, with $|h_a|=H_e$. Suppose every selected pair has
+$L(a,b)\ge N^{1+\eta}$ for fixed $\eta>0$ and capacity $K=O(1)$.
+Assign a positive integer $D_a$ to each speed $a$, allowing the
+assignment to depend on the original position. Suppose for some
+fixed $\epsilon>0$ the selected coefficients satisfy
+\[
+ h_a=D_a f_a,\qquad h_b=D_b f_b,\qquad
+ f_a,f_b\in\mathbb Z\setminus\{0\},\qquad
+ |f_af_b|\le(\log H_e)^{\delta-\epsilon}.
+\]
+Then $\sum_e W_e=o(N^2)$. The values $D_a a$ need not be distinct.
+\end{corollary}
+
+\begin{proof}
+For $\epsilon>\delta$ the family is eventually empty. Otherwise fix
+one of the six ordered choices of positions and fix their speeds $a,b$.
+Every triple in this group satisfies
+\[
+ \frac{H_e}{(\log H_e)^\delta}\le D_a\le H_e .
+\]
+Thus $\log D_a\sim\log H_e$ uniformly and the minimum $D_a$ among
+nonempty groups tends to infinity. Put $X=(2\log D_a)^{\delta-\epsilon}$.
+The number of signed cofactor pairs is at most
+\[
+ 4\sum_{1\le j\le X}\lfloor X/j\rfloor\ll X\log(2X).
+\]
+Each such pair determines both the ratio $h_a/h_b$ and the exact height
+$H_e=|D_a f_a|$. Apply Proposition~\ref{wterminal:slope} with $T=H_e$
+for each occurring pair. The left endpoint of its interval is included,
+so no additional sum over heights is needed. The group's weight is at most
+\[
+ O\left(K X\log(2X)\frac{\log\log D_a}{(\log D_a)^\delta}\right)
+ =o(1)
+\]
+uniformly, since $(\log\log D_a)^2/(\log D_a)^\epsilon\to0$.
+There are at most $6N^2$ groups.
+\end{proof}
+
+In particular, when all three pairs satisfy the height and capacity
+conditions, it suffices that all three integer cofactors have absolute
+value at most $\exp(\sqrt{\log\log H_{\min}})$. The product of any
+two is then at most $(\log H_e)^{0.04}$ for sufficiently large
+$H_{\min}$. The corollary assumes the existence of the factors.

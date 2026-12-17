@@ -1,0 +1,359 @@
+\section{Counting columns on a four-variable hypersurface}
+\label{surface:sec}
+
+Use four positions in the array of \cref{graph:grid}, with \(r=4\) or
+\(r=5\) the size of the extraction.  We retain the hypotheses of the
+projection estimates in Section~\ref{projections:sec}.  In particular,
+in each column the four entries \(t_i=A_i/B_i\) are nonzero reduced
+rationals, with
+\[
+ |A_i|=N^{a+o(1)},\qquad |B_i|=N^{b+o(1)},\qquad
+ 0<b\le a\le1,\qquad d=a+b .
+\]
+The eight integers are units modulo \(q\), their pairwise gcds are
+\(N^{o(1)}\), and all columns are proportional modulo \(q\) by units.
+Here \(Q'=\lim\log_N q\ge Q_0=2.856-\ell>2\).  For each pair of
+positions a prescribed rational ratio occurs on at most
+\(N^{m_0+o(1)}\) original column labels.  We use
+\[
+\begin{gathered}
+ m=rw-(r-1),\qquad m_0=w-a,\qquad m_*=m-m_0>\beta,\\
+ \beta=d-Q_0/2,\qquad \sigma=(0.57-\ell/5)/8 .
+\end{gathered}
+\]
+The projection hypotheses include the incompatibility of the three
+chosen shortest directions for each triple of positions.
+
+Suppose a nonzero homogeneous polynomial of bounded degree vanishes on
+at least \(N^{m-o(1)}\) labels.  By the reduction in
+\cref{projections:proper}, we may retain this many labels on one
+absolutely irreducible factor \(F\), primitive over \(\Z\), of height
+\(H_F=N^{O(1)}\), involving all four variables.  The height is the
+largest absolute coefficient.  Write
+\[
+ f=\deg F,\qquad m_i=\deg_{t_i} F,\qquad M=\sum_{i=1}^4 m_i .
+\]
+We pass to a subsequence on which these degrees are fixed.  For any
+one retained column \(t^0\), put
+\[
+ j_p=\min_\alpha v_p\bigl([X^\alpha]F(t^0+qX)\bigr),\qquad
+ J_N=\sum_{p\mid q}j_p\log_N p,\qquad \gamma_N=\log_N H_F .
+\]
+These valuations are independent of the retained column by homogeneity
+and translation over \(\Z_p\), as in Section~\ref{quotient:sec}.
+Pass to limits \(J,\gamma\) of \(J_N,\gamma_N\).
+
+\begin{proposition}[Four-variable count]\label{surface:bound}
+Under these hypotheses, set
+\begin{equation}\label{surface:exponent}
+ A_s=\frac{\bigl(3d-\tfrac52Q'+2(J-\gamma)/M\bigr)_+}{\sqrt M}.
+\end{equation}
+Then the number of original labels forces
+\begin{equation}\label{surface:comparison}
+ m_*\le\max\{2A_s,\ A_s+\beta-\sigma,\ \beta\}.
+\end{equation}
+The polynomial and the modulus may vary with \(N\).
+\end{proposition}
+
+We prove the proposition by constructing the nested plane curves
+required in \cref{projections:cut}.  The global determinant method of
+\href{https://doi.org/10.1112/plms.12508}{Salberger} motivates the use
+of many primes at once.  Here we need a determinant on a quotient,
+with a separate contribution from the original, possibly composite,
+modulus.
+
+\subsection{Coordinates and primes of good reduction}
+
+Use the coordinates
+\[
+ U=t_1/t_2,\qquad V=t_1/t_3,\qquad Z=t_4/t_1,\qquad
+ S(U,V,Z)=U^{m_2}V^{m_3}F(1,U^{-1},V^{-1},Z).
+\]
+On the torus this is an invertible change of projective coordinates.
+The polynomial \(S\) has no coordinate factor and is absolutely
+irreducible.  Indeed, dehomogenizing and then inverting the two
+coordinates preserves irreducibility in the Laurent polynomial ring,
+and the chosen exponents clear the negative powers exactly.  The
+degree in \(Z\) is \(m_4\ge1\).  Thus
+\(\operatorname{Res}_Z(S,S_Z)\) is a nonzero plane polynomial of
+bounded degree.  By \cref{projections:three}, discarding the points at
+which \(S_Z=0\) loses at most \(N^{m_0+\beta+o(1)}\) labels.
+
+There is a nonzero integer \(\Delta\) of size \(N^{O(1)}\) such that
+for \(p\nmid\Delta\), the reduction of \(S\) has the same degree and
+is geometrically irreducible.  To see this, homogenize \(S\).
+For each split of its degree into two positive parts, the multiplication
+map from the two projective coefficient spaces has closed image by the
+projective elimination theorem.  The union of these images is the
+reducible locus, cut out in characteristic zero by finitely many
+homogeneous equations over \(\Q\) depending only on the degree.
+After clearing denominators these equations vanish identically on
+products as polynomial identities over \(\Z\), hence on products
+in every characteristic.  Take an equation with nonzero value at the
+homogenized \(S\) and multiply that value by a nonzero leading
+coefficient of \(S\).  This gives the asserted \(\Delta\), with just
+the leading coefficient needed in degree one.
+For \(p\nmid\Delta\) we therefore have
+\begin{equation}\label{surface:lw}
+ \#\{(U,V,Z)\in\mathbb F_p^3:S(U,V,Z)=0\}
+ \le p^2+O_f(p^{3/2}).
+\end{equation}
+This is the affine Lang--Weil upper bound, for instance
+\href{https://doi.org/10.4153/S0008439522000625}{Slavov,
+Theorem~1.3, p.~655}, in ambient dimension three.
+
+At each remaining point call a prime admissible for that point if
+the eight integers and the value of \(S_Z\) are units at the prime.
+The product of all primes failing this condition at any one point
+is at most \(N^{O(1)}\), uniformly in the point.  This follows by
+clearing denominators in the nonzero derivative, since its degree
+is bounded and its coefficients have polynomial height.
+
+We will use the elementary estimates, with sums over primes,
+\begin{equation}\label{surface:prime}
+ \sum_{p\le x}\log p\ll x,\qquad
+ \sum_{p\le x}\frac{\log p}{p}=\log x+O(1)
+ \qquad (x\ge2).
+\end{equation}
+For the first, bound the product of primes in \((u,2u]\) by
+\(\binom{2u}{u}\) for integer \(u\) and sum over powers of two.
+For the second, expand \(\log(\lfloor x\rfloor!)\) by prime powers.
+The copies of \(p^j\) with \(j\ge2\) contribute \(O(x)\) since
+\(\sum_p\log p/(p(p-1))<\infty\), and the rounding errors for \(j=1\)
+are \(O(x)\) by the first estimate.  Comparison with
+\(x\log x+O(x)\) gives the assertion.
+
+Fix a small constant \(\eta>0\).  We can assign each point to one of
+\(O_\eta(1)\) primes \(p_0\asymp N^\eta\), with \(p_0\nmid q\Delta\)
+and \(p_0\) admissible for that point.  Indeed, \eqref{surface:prime}
+gives arbitrarily many primes between \(N^\eta\) and a sufficiently
+large constant multiple of \(N^\eta\) as \(N\) grows.  Only boundedly
+many of these divide \(q\Delta\), and each point excludes only
+boundedly many more.  Choose a fixed list longer than the latter bound.
+For each assigned group form nested classes by reducing \((U,V,Z)\)
+modulo \(p_0^j\), with \(j=0\) the entire group.  There are
+\(O_f(p_0^{2j})\) classes at level \(j\).  This follows from
+\eqref{surface:lw} at \(j=1\).  At each subsequent lift the next two
+digits of \(U,V\) determine that of \(Z\) since \(S_Z\) is a unit.
+
+\subsection{The divisibility away from the original modulus}
+
+Fix one class at level \(j\).  For \(k\) sufficiently large in terms
+of the degree bound, take the monomials of total degree \(2k\) and
+individual degrees at most \(k\), spanning \(L_k\).
+The subspace of multiples of \(F\) is \(F\widetilde L_k\), where
+\(\widetilde L_k\) has total degree \(2k-f\) and bounds \(k-m_i\).
+Write \(R,\widetilde R\) for their respective monomial counts,
+\(T,\widetilde T\) for the two substitution exponents of
+Section~\ref{quotient:sec}, and \(h=R-\widetilde R\).  By
+\cref{quotient:four},
+\begin{equation}\label{surface:dimensions}
+ \widetilde R=\tfrac23 k^3+O_f(k^2),\qquad
+ h=\tfrac M2 k^2+O_f(k),\qquad
+ T-\widetilde T=\tfrac{5M}{6}k^3+O_f(k^2).
+\end{equation}
+Suppose the evaluations in the class have rank \(h\).
+Take \(h\) independent evaluation columns, multiplying each by its
+own \(\prod_i B_i^k\), and denote the positive gcd of all their
+maximal minors by \(D_k\).
+
+\begin{lemma}\label{surface:extra}
+With \(\chi=2\sqrt2/3\), the prime factors of \(D_k\) outside
+\(q\) satisfy
+\begin{equation}\label{surface:away}
+ \sum_{p\nmid q}v_p(D_k)\log p
+ \ \ge\ \chi h^{3/2}
+   \bigl(\log(kp_0^j)-O_f(\log\log N)\bigr)
+        -O_f(hk+jh\log p_0).
+\end{equation}
+All constants may depend on the fixed bounds for the polynomial
+heights of the data.
+\end{lemma}
+
+\begin{proof}
+Consider \(u\) of the chosen columns at a common admissible prime
+\(p\), with \((U,V,Z)\) equal modulo \(p^e\), \(e\ge1\).
+Expand at the first of their points.  The equation \(S=0\)
+expresses \(Z\) as a power series over \(\Z_p\) in the differences
+of \(U,V\) from the base point.  At each total degree the unknown
+coefficients are obtained by division by the unit \(S_Z\).
+The series converges for the indicated differences.  The resulting
+root is unique in its residue class because the divided difference
+of \(S\) in the last coordinate is a unit for two such roots.
+After removal of a common unit in each column, a monomial with
+exponent vector \(\alpha\) takes the form
+\(U^{-\alpha_2}V^{-\alpha_3}Z^{\alpha_4}\).
+It too has an integral expansion in the two differences.
+
+In any \(u\)-row minor on these columns, multilinearity in the rows
+forces distinct monomials in the two differences.  This argument
+can first be made modulo any fixed power of \(p\), where the series
+truncate.  There are \(i+1\) monomials of degree \(i\), so the least
+sum of \(u\) such degrees is \(\chi u^{3/2}+O(u)\).  Indeed, the
+degrees below \(v\) contain \(v(v+1)/2\) monomials with degree sum
+\((v-1)v(v+1)/3\).  Thus the valuation of the minor is at least
+\(e(\chi u^{3/2}-O(u))\).  Taking the full class at \(p_0\) gives
+\(j(\chi h^{3/2}-O(h))\), also a valid bound for \(j=0\).
+
+For the other primes take
+\[
+ (\log N)^2<p\le k,\qquad p\nmid p_0q\Delta .
+\]
+Let \(b_p\) count the chosen columns where \(p\) fails admissibility.
+Group the remaining columns by their residues modulo \(p\).
+Expanding a maximal minor along these column groups adds the
+valuation bounds just proved, with zero contribution required
+from the \(b_p\) columns.  By convexity and \eqref{surface:lw}, every
+maximal minor, and hence \(D_k\), has valuation at least
+\[
+ \frac{\chi(h-b_p)^{3/2}}{p(1+C_f p^{-1/2})}-O(h)
+\]
+for a constant \(C_f\ge0\).  In the sum weighted by \(\log p\),
+replacing \((h-b_p)^{3/2}\) by \(h^{3/2}\) costs at most
+\[
+ O\left(h^{1/2}\sum_p b_p\frac{\log p}{p}\right)
+   =O(h^{3/2}/\log N),
+\]
+where the sum is over these primes only.  Indeed,
+\(\sum_p b_p\log p\ll h\log N\) by the individual height bound.
+The \(C_f p^{-1/2}\) correction costs \(O_f(h^{3/2})\) by convergence.
+In \(\sum_{p\le k}(\log p)/p\), the small primes cost
+\(O(\log\log N)\), and the larger primes dividing \(p_0q\Delta\)
+cost \(O(1/\log N)\).  Now \eqref{surface:prime} gives the
+\(\log k\) term and the error \(O(hk)\).  Adding the separate
+contribution of \(p_0\) proves \eqref{surface:away}.
+\end{proof}
+
+\subsection{Plane equations at every level}
+
+\begin{proof}[Proof of Proposition~\ref{surface:bound}]
+At full rank, \cref{quotient:determinant} gives the other two estimates
+\begin{align*}
+ \log_N D_k
+ &\le 2kdh-\gamma_N\widetilde R+o(kh)
+       +O_f\left(\frac{R+h\log(2h)}{\log N}\right),\\
+ \sum_{p\mid q}v_p(D_k)\log_N p
+ &\ge (T-\widetilde T)\log_N q-J_N\widetilde R .
+\end{align*}
+The first uses exactly \(2k\) numerator factors and \(2k\)
+denominator factors in each cleared entry.  In the second,
+the two substitution exponents are exact lattice indices before
+taking the quotient.  Combine these estimates with
+\eqref{surface:away} and divide by \(k^3\), using
+\eqref{surface:dimensions}.  For \(k\le N^{O(1)}\) and bounded \(j\)
+we get
+\[
+ Md-\tfrac23\gamma+o(1)+O_{f,j}(1/k)
+ \ \ge\ \tfrac{5M}{6}Q'-\tfrac23J+
+             \tfrac{M^{3/2}}3\log_N(kp_0^j).
+\]
+In particular full rank requires
+\begin{equation}\label{surface:necessary}
+ \log_N(kp_0^j)\le A_s+o(1)+O_{f,j}(1/k).
+\end{equation}
+All errors are uniform in the class and the choice of independent
+columns.  In particular \(\log(2h)/k\) is bounded, and the loss
+\(\log\log N/\log N\) tends to zero even for bounded \(k\).
+
+Set \(L=\lceil(A_s+2\eta)/\eta\rceil\).  At \(0\le j<L\) choose
+\(k_j=\lceil N^{A_s+2\eta}p_0^{-j}\rceil\).
+Each such \(k_j\) grows at least as a fixed positive power of \(N\)
+because \(j\eta<A_s+2\eta\).  At level \(L\) take \(k_L\) a
+sufficiently large fixed integer that the last error in
+\eqref{surface:necessary} is less than \(\eta\) in absolute value.
+In all cases \(\log_N(k_jp_0^j)\ge A_s+2\eta-o(1)\).
+Thus every class at every level has rank less than \(h\) at the
+chosen degree, for all sufficiently large \(N\).
+
+Consequently a homogeneous \(P\in L_{k_j}\) outside
+\(F\widetilde L_{k_j}\) vanishes on that class.  This also covers
+classes with fewer than \(h\) labels.  Form
+\[
+ P^\sharp=U^{k_j}V^{k_j}P(1,U^{-1},V^{-1},Z).
+\]
+The polynomial \(S\) cannot divide \(P^\sharp\), since undoing the
+coordinate change would give \(F\mid P\) after localization, and
+\(F\) has no coordinate factor.  The resultant
+\(\operatorname{Res}_Z(S,P^\sharp)\) is therefore nonzero and
+vanishes on the projection of the entire class.  Its degree is
+\(O_f(k_j)\), since degrees in the Sylvester determinant are at
+most \(\deg_Z S\) in the coefficients of \(P^\sharp\) and
+\(\deg_Z P^\sharp\) in those of \(S\).
+
+The \(O_\eta(1)\) assigned groups now have the nested classes,
+class counts and plane equations required in \cref{projections:cut},
+with \(O_{f,\eta}(1)\) degree at the last level.  Applying that
+estimate and letting \(\eta\) tend to zero gives
+\eqref{surface:comparison}.  The discarded derivative locus already
+has exponent at most \(m_0+\beta\).
+\end{proof}
+
+\subsection{Bounds from the degrees and the actual roots}
+
+\begin{corollary}\label{surface:cost}
+Put \(b_-=1-\lambda-\ell-c\), so \(b\ge b_-\) for the extracted
+columns.  The exponent in \eqref{surface:comparison} satisfies
+\begin{equation}\label{surface:costs}
+ \begin{aligned}
+ M\ge6:\quad & A_s\le
+   \bigl(3d-\tfrac{13}{6}Q_0+\tfrac43\bigr)_+/\sqrt6,\\
+ M=5:\quad & A_s\le
+   \bigl(3d-\tfrac{17}{10}Q_0-\tfrac25 b_-\bigr)_+/\sqrt5,\\
+ M=4,\ f\ne2:\quad & A_s\le (3d-2Q_0)_+/2 .
+ \end{aligned}
+\end{equation}
+In the remaining case \(F=\sum_{i<j}C_{ij}t_it_j\) with \(C\)
+symmetric of zero diagonal.  As in \cref{quad:exclude}, let
+\(G_*=\gcd(q,Ct^0)\), taking the gcd after clearing unit
+denominators, and pass to a limit \(g_*=\lim\log_N G_*\).
+With \(\gamma_F=\gamma\) we have
+\begin{equation}\label{surface:quadratic}
+ A_s=\bigl(3d/2-Q'+(g_*-\gamma_F)/4\bigr)_+ .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since \(F\) has no coordinate factor, a monomial omitting each given
+variable occurs.  In particular \(1\le f\le M-1\).
+By \cref{quotient:gradient},
+\[
+ J\le\min(f,M-f)Q',\qquad
+ J-\gamma\le Q'+(f-1)a+(M-f-1)b\le Q'+M-2.
+\]
+For the second inequality a retained point with a nonzero partial
+derivative exists by the derivative exclusion above.  For \(M\ge6\)
+the resulting numerator before taking the positive part in
+\eqref{surface:exponent} is at most
+\[
+ 3d-\tfrac52Q'+2+\frac{2(Q'-2)}{M}.
+\]
+This is decreasing in \(Q'\) and, since \(Q'>2\), in \(M\).
+Use \(Q_0\) and \(6\) to get the first bound.
+
+For \(M=5\) the individual degrees are \(2,1,1,1\) in some order.
+Take the double degree first.  A monomial omitting the first variable
+shows \(f\le3\), so \(f=2\) or \(3\).  If \(f=2\), the nonzero
+coefficient \(C_*\) of \(t_1^2\) satisfies, at any retained point,
+\[
+ B_1\mid C_* B_2B_3B_4 .
+\]
+Indeed, clear by \(B_1^2B_2B_3B_4\), reduce modulo \(B_1\), and
+use \(\gcd(A_1,B_1)=1\).  The pairwise gcd bounds imply
+\(\lvert C_*\rvert\ge N^{b-o(1)}\).  If \(f=3\), apply the same
+argument to \(\prod_i t_i^{m_i}F(t_1^{-1},\ldots,t_4^{-1})\) at
+the reciprocal column.  This polynomial has degree two, the same
+height, and a nonzero coefficient of \(t_1^2\) because the original
+form has a term omitting \(t_1\).  Its bound is \(N^{a-o(1)}\).
+Thus \(J-\gamma\le2Q'-b\) in both cases, yielding the second line.
+
+When \(M=4\) each individual degree is one.  If \(f=1\) or \(3\),
+then \(J\le Q'\), giving the third line directly.  For \(f=2\),
+absolute irreducibility forces \(\rank C\ge3\), since over \(\C\)
+a quadratic form of rank at most two factors.  The expansion
+\[
+ F(t^0+qX)=q(Ct^0)\cdot X+q^2 F(X)
+\]
+and primitivity give \(j_p=v_p(q)+v_p(G_*)\) for every \(p\mid q\),
+including \(p=2\).  Therefore \(J=Q'+g_*\), which gives
+\eqref{surface:quadratic}.
+\end{proof}

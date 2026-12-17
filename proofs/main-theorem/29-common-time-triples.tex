@@ -1,0 +1,462 @@
+\section{From a near cover to weighted triples}\label{entry:section}
+
+Two features of a near cover will be used together.  First, most short
+time intervals have a single arc covering both ends.  We make this
+quantitative by counting the last departure of an arc present at the
+start.  Second, the structured part of the table has a bound on the
+measure of its union after the arcs are shortened.  Together they force
+an excess of triple intersections over a sum of volumes.  A lattice
+calculation puts that excess on exact integer relations.
+
+\begin{proposition}\label{entry:triples}
+Let \(W\) be a sequence of sets of at most \(N\) distinct positive
+integer speeds, with \(N\to\infty\) and \(\max W\le N^C\) for a fixed
+\(C\).  Suppose that
+\[
+     G_N(W)\longrightarrow 0,\qquad P_{2.856}(W)=o(N^2),
+\]
+and that on no subsequence can one delete at least \(\delta N\) rows,
+for any fixed \(\delta>0\), and still have a near cover at denominator
+\(N\).  Here \(P_\beta\) counts ordered distinct pairs of reduced
+height \(L(v,w)=\max(v,w)/\gcd(v,w)<N^\beta\).
+
+On a subsequence there is a fixed \(\kappa>0\) with the following
+property.  One can select ordered triples \(e=(v_1,v_2,v_3)\) of
+distinct rows of \(W\), each with one primitive integer vector
+\(h_e\) having no zero coordinate, and measurable weights
+\(0\le p_e(t)\le1\) on \(\T\), such that
+\begin{align}
+ L(v_i,v_j)&\ge N^{2.856}\quad(i\ne j),&
+ N^\kappa&\le\|h_e\|_\infty\le 10^5 N, \label{entry:large}\\
+ \sum_e\int_{\T}p_e(t)\,dt&\ge 1/8000,&
+ \sum_{e:\,v_i=u,\ v_j=v}p_e(t)&\le9
+ \quad(i\ne j,\ u,v\in W). \label{entry:capacity}
+\end{align}
+The second bound holds at each time.  Wherever \(p_e(t)>0\), all
+three rows hit at the same time with \(|v_i t-m_i|\le1/N\), where
+\(m_i\) is the nearest integer to \(v_i t\).  The centres \(m_i/v_i\)
+are pairwise distinct modulo one and
+\begin{equation}\label{entry:common}
+       h_e\cdot e=h_e\cdot(m_1,m_2,m_3)=0.
+\end{equation}
+\end{proposition}
+
+\subsection{Arcs covering both ends of an interval}
+
+We first prove a bound that needs neither minimality nor a height
+bound.  Work on the real line with all integer translates of the arcs,
+integrating the starting time over one period.  For each speed \(v\)
+the arcs have centres \(m/v\), \(m\in\Z\), and radius
+\(\rho_v=1/(Nv)\).  For \(s\ge0\) put
+\[
+    D(s)=\sum_{v\in W}\min(vs,2/N).
+\]
+This is the expected number of arcs present at the start that have
+ended by time \(s\), up to null endpoint events.  Different arcs of
+one row count separately.  Write \(A(s)\) for the event that no one
+arc contains the entire interval from the random start to time \(s\)
+after it.
+
+\begin{lemma}\label{entry:survival}
+Suppose \(G_N(W)\to0\), \(|W|\le N\) and
+\(P_\beta(W)=o(N^2)\) for a fixed \(\beta>1\).  Fix \(0<d<1\) and
+choose \(T=T_N>0\) with \(D(T)=d\).  Such a choice exists for large
+\(N\) and satisfies
+\[
+              \limsup_{N\to\infty}\Pr(A(T))\le d^2/2.
+\]
+\end{lemma}
+
+\begin{proof}
+The continuous nondecreasing function \(D\) goes from zero to
+\(2|W|/N\ge 1-G_N(W)\).  For an integer \(r\ge1\), choose
+\(0=t_0<t_1<\cdots<t_r=T\) with \(D(t_i)=id/r\).  Contract this
+grid by one independent uniform factor \(\theta\in[1-\eta,1]\),
+where \(0<\eta<1\).  Put \(\lambda_i=D(\theta t_i)\).  Concavity
+gives
+\[
+    (1-\eta)id/r\le\lambda_i\le id/r,\qquad
+    0\le\lambda_i-\lambda_{i-1}\le d/r+\eta d .
+\]
+The events \(A(s)\) increase with \(s\).  An arc present throughout
+the shorter interval but lost on extension to \(T\) contributes to
+\(D(T)-D(\theta T)\), so that
+\[
+       \Pr(A(T))\le \Pr(A(\theta T)\mid\theta)+\eta d .
+\]
+The chance that some contracted grid point is uncovered is at most
+\((r+1)G_N(W)\).  Otherwise, on \(A(\theta T)\), choose the last
+of the initially present arcs to end, say in the \(i\)-th step.
+At \(\theta t_i\) some arc is present that was absent at the start.
+Its left and right endpoints are both later than those of the
+departing arc.  In particular the two real centres differ, even
+if the two arcs have the same speed.
+
+For a departing row \(v\) and a receiving row \(w\), let \(I_v,J_w\)
+be the intervals of starting times relative to their respective
+centres that realise the two roles in step \(i\).  More explicitly,
+the first arc contains the start and the preceding grid point, but
+has ended at the current grid point.  The second contains the current
+grid point and misses the start.  Thus
+\[
+\begin{aligned}
+  |I_v|&=\min(2\rho_v,\theta t_i)-\min(2\rho_v,\theta t_{i-1}),\\
+  |J_w|&=\min(2\rho_w,\theta t_i).
+\end{aligned}
+\]
+In particular \(\sum_v v|I_v|=\lambda_i-\lambda_{i-1}\) and
+\(\sum_w w|J_w|=\lambda_i\).
+
+Set \(g=\gcd(v,w)\) and \(Q=vw/g\).  The possible centre differences
+are \(j/Q\), each with multiplicity \(g\) per period, by the same
+unfolding as in \eqref{fold:grid}.  The contribution of distinct real
+centres satisfies
+\begin{equation}\label{entry:grid}
+    g\sum_{j\ne0}\big|I_v\cap(J_w+j/Q)\big|
+      \le vw|I_v||J_w|+O\big(1/(N L(v,w))\big).
+\end{equation}
+Indeed the intersection length as a function of the shift has
+integral \(|I_v||J_w|\) and total variation at most
+\(2\min(|I_v|,|J_w|)\).  The full sum differs from the integral
+times the grid density by at most this variation before multiplication
+by \(g\).  The estimate is uniform in the locations of the intervals.
+
+The errors for \(L\ge N^\beta\) sum to \(O(N^{1-\beta})\).
+For \(N/4\le L<N^\beta\) the entire bound per pair is \(O(N^{-2})\).
+For \(L<N/4\) we average over \(\theta\).  In that case
+\(Q(\rho_v+\rho_w)\le 2L/N<1/2\).  A nonzero \(j\) can contribute
+only if \(|j/Q-\theta t_i|\le\rho_v+\rho_w\), requiring
+\(Qt_i\ge1/2\) and leaving \(O(Qt_i)\) possible \(j\)'s.  For each
+such \(j\), enlarge \(I_v\) to \([-\rho_v,\rho_v]\) and \(J_w\) to
+\([-\rho_w,\rho_w]-\theta t_i\).  The enlarged overlap integrated
+over all real values of \(\theta t_i\) equals \(4\rho_v\rho_w\).
+The expected contribution per pair is therefore
+\[
+    O\left(\frac{g Qt_i\,\rho_v\rho_w}{\eta t_i}\right)
+       =O\left(\frac{1}{\eta N^2}\right).
+\]
+These last two ranges together have \(o(N^2)\) pairs, including
+the at most \(N\) diagonal pairs.
+
+Summing the product terms in \eqref{entry:grid} over all rows and
+steps gives at most
+\[
+ \sum_{i=1}^r(\lambda_i-\lambda_{i-1})\lambda_i
+  =\frac{\lambda_r^2+\sum_{i=1}^r(\lambda_i-\lambda_{i-1})^2}{2}
+  \le \frac{d^2}2(1+1/r+\eta).
+\]
+For fixed \(r,\eta\) the remaining costs, apart from \(\eta d\), tend
+to zero.  Send \(\eta\) to zero and \(r\) to infinity.
+\end{proof}
+
+\subsection{A scalar inequality with three choices}
+
+\begin{lemma}\label{entry:scalar}
+Let \(d=2/5\), \(0\le b\le1\), \(0\le w\le b-b^2/4\),
+\(0\le m\le 2-d-b\), and \(y\in\R\).
+For some \((k,\ell)\in\{(7,4),(7,2),(9,2)\}\), setting
+\[
+      h=k-\ell,\qquad K=\lfloor(k+2)^2/4\rfloor,\qquad
+      H=\lfloor(\ell+1)^2/4\rfloor,
+\]
+one has
+\begin{equation}\label{entry:margin}
+ k y^2-h b m^2-m^3
+       +K\big((1-w)(1-y)-d^2/2\big)-H y w>1/400.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Replace \(m\) by \(M=8/5-b\), then minimise the quadratic in \(y\)
+over the real line.  A lower bound for the left side is
+\[
+  Q_{k,\ell}(b,w)=K(23/25-w)-h bM^2-M^3
+               -\frac{(K-(K-H)w)^2}{4k}.
+\]
+Write \(u=b(9/10-2b/5)\) and \(v=b-b^2/4\), so \(0\le u\le v\).
+For \(w\le u\) choose \((7,4)\).  In this case
+\(Q_{7,4}(b,w)=Q_{7,4}(b,0)-7w^2\), so only \(w=u\) needs checking.
+For \(u\le w\le v\) choose \((7,2)\) if \(b\le1/2\) and \((9,2)\)
+otherwise.  Concavity in \(w\) reduces these checks to \(u,v\).
+
+The following table gives the five Bernstein coefficients of
+\(P(b)=Q_{k,\ell}(b,w(b))\) on \([a,c]\), multiplied by the indicated
+denominator \(D\).  For a direct check, put \(s=(b-a)/(c-a)\) and
+write \(P(b)=\sum_{j=0}^4 q_j\binom4j s^j(1-s)^{4-j}\).  Then
+\[
+\begin{aligned}
+ q_0&=P(a),& q_1&=q_0+(c-a)P'(a)/4,\\
+ q_4&=P(c),& q_3&=q_4-(c-a)P'(c)/4,
+\end{aligned}
+\]
+\[
+     6q_2=16P((a+c)/2)-q_0-4q_1-4q_3-q_4 .
+\]
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccrrrrrr}
+\toprule
+\(k\)&\(\ell\)&\([a,c]\)&\(w\)&\(D\)&\(Dq_0\)&\(Dq_1\)&\(Dq_2\)&\(Dq_3\)&\(Dq_4\)\\
+\midrule
+7&4&\([0,1/4]\)&\(u\)&112000&2048&2048&1033&333&788\\
+7&4&\([1/4,1]\)&\(u\)&112000&788&2153&13913&58748&119648\\
+7&2&\([0,1/2]\)&\(u\)&28000&512&592&137&2937&9542\\
+7&2&\([0,1/2]\)&\(v\)&224000&4096&20736&20576&16116&9731\\
+9&2&\([1/2,1]\)&\(u\)&18000&3592&11627&21602&35042&49552\\
+9&2&\([1/2,1]\)&\(v\)&216000&33969&62814&64184&52704&24624\\
+\bottomrule
+\end{tabular}
+\end{center}
+The basis functions are nonnegative and sum to one.  Every coefficient
+is at least \(333/112000>1/400\), proving \eqref{entry:margin}.
+\end{proof}
+
+\subsection{An intersection estimate for one triple}
+
+For a triple of distinct speeds \(e=(v_1,v_2,v_3)\) write
+\(e_0=e/\gcd(v_1,v_2,v_3)\) and \(V_*=\|e_0\|_2\).
+Choose a shortest nonzero integer vector \(a\) perpendicular to \(e\)
+in Euclidean norm, breaking ties once for this ordered triple.
+Put \(R=\|a\|_2\).  The vector \(a\) is primitive.
+
+\begin{lemma}\label{entry:slice}
+Let \(N>2\) and fix \(s_1,s_2,s_3\in[0,1]\).  Let \(B\) be the event
+that \(|v_i t-m_i|\le s_i/N\) for all three nearest integers.
+Write \(j=a\cdot(m_1,m_2,m_3)\).  Then \(R^2\le2V_*/\sqrt3\) and
+\begin{align}
+   \Pr(B,\ j\ne0)&\le \frac{8s_1s_2s_3}{N^3}
+                          +\frac{12R}{N^2V_*}, \label{entry:off}\\
+   \Pr(B,\ j=0,\ \text{three distinct centres})
+                 &\le\frac{4\sqrt3}{N^2R} . \label{entry:on}
+\end{align}
+The event in \eqref{entry:on} is empty if \(a\) has a zero coordinate.
+\end{lemma}
+
+\begin{proof}
+For this probability calculation use the primitive velocity \(e_0\)
+and time multiplied by the common divisor.  The latter is uniform
+modulo one.  Changing its real lift shifts the integer vector by a
+multiple of \(e_0\), which preserves \(j\).  Common centres are also
+preserved, since equality of real centres is unchanged by scaling
+and simultaneous hits force the real centres to be within \(2/N<1\)
+of one another in either parametrisation.  We may suppose all
+\(s_i>0\), as zero width gives a null event.
+
+Project \(\Z^3\) orthogonally onto \(e_0^\perp\).  The projected lattice
+has covolume \(1/V_*\), by completing \(e_0\) to an integral unimodular
+basis and projecting the other two vectors.  Its dual is the lattice
+of integer relations on \(e_0\), since the inner products of a vector
+in this plane with the projected coordinate vectors are its original
+coordinates.  Complete \(a\) to a basis of the dual and reduce the
+other basis vector along \(a\) to make its component there at most
+\(R/2\) in absolute value.  By shortestness its perpendicular
+component has length at least \(\sqrt3 R/2\).  The dual covolume
+equals \(V_*\), proving the claimed bound on \(R\).
+
+Take orthonormal coordinates in the plane with first axis \(a/R\).
+The first coordinate of the projected lattice runs over \(j/R\),
+\(j\in\Z\), because the coordinates of \(a\) are coprime.  At each
+level the second coordinates form a translate of a lattice with
+spacing \(R/V_*\), by the covolume formula.  Let \(F(u,z)\) be the
+length of the chord parallel to \(e_0\) through \((u,z)\) in
+\(\mathcal B=\prod_i[-s_i/N,s_i/N]\), taking zero for a missing chord.
+Each projected point contributes its chord length divided by \(V_*\).
+Indeed its integer lifts differ by multiples of \(e_0\), so their
+one-period integrals join to an integral along the entire line.
+Reflection of the chord through the origin leaves its length
+unchanged.
+
+For fixed \(u\), the superlevel sets of \(F(u,\cdot)\) at positive
+heights are intervals by convexity.  Thus the sum at level \(j/R\)
+is at most
+\[
+    (V_*/R) J(j/R)+2\sqrt3/N,\qquad J(u)=\int_{\R}F(u,z)\,dz ,
+\]
+before division by \(V_*\).  This follows by counting points in
+each superlevel interval and using the diameter bound \(2\sqrt3/N\).
+The section area \(J\) is even and nonincreasing on the positive
+half-line.  It is the convolution of the projected interval measures
+along \(a/R\), with a point mass for a zero component.  Convolution
+preserves this monotonicity, as seen by decomposing symmetric
+decreasing functions into centred interval indicators.  Consequently
+\(\sum_{j\ne0}J(j/R)\le R\vol(\mathcal B)\) by right-endpoint sums.
+There are at most \(2\sqrt3 R/N\) nonzero levels meeting the box,
+giving \eqref{entry:off}.
+
+The origin of the projected lattice corresponds to coincident
+centres.  Omitting it on level zero gives a right-endpoint sum on
+both sides, since \(F(0,\cdot)\) is even and unimodal.  After
+division by \(V_*\) this contributes at most \(J(0)/R\).
+Some component of \(a/R\) has magnitude at least \(1/\sqrt3\).
+Projecting the central section along the corresponding coordinate
+axis gives \(J(0)\le4\sqrt3/N^2\), proving \eqref{entry:on}.
+If a coordinate of \(a\) is zero, the other two speeds and their
+nearest integers satisfy the same two-term relation on level zero.
+Their centres agree.
+\end{proof}
+
+\subsection{Assigning weights at the common time}
+
+\begin{proof}[Proof of Proposition~\ref{entry:triples}]
+Take the decomposition \(W=X\sqcup Y\) from
+\cref{boxes:decomposition}, passing to its subsequence.  We use
+\[
+     E_+(X)=o(N^3),\qquad \liminf |X|/N\ge1/2,
+\]
+where \(E_+(X)\) counts ordered equal-sum quadruples.
+For \(d=2/5\), take the span \(T\) of \cref{entry:survival} on
+the entire table and put
+\[
+      s_v=(1-NvT/2)_+,\qquad
+      m_N=\frac2N\sum_{v\in X}s_v,\qquad
+      b_N=\frac2N\sum_{v\in Y}s_v .
+\]
+An arc of row \(v\) covers both ends of this span precisely when
+the midpoint \(t\) satisfies \(|vt-m_v|\le s_v/N\) at its centre,
+with zero widths read as empty up to null sets.  We call this a
+surviving arc.  The midpoint is uniform.  We have
+\[
+        m_N+b_N=2|W|/N-d\le 2-d .
+\]
+
+At every rational centre of \(X\) retain only its slowest row, fixing
+these choices before testing survival.  Let \(U\) count the surviving
+retained rows, and let \(J\) be the indicator of any surviving \(Y\)
+arc.  The time radius \(s_v/(Nv)=(1/(Nv)-T/2)_+\) is nonincreasing
+in \(v\).  Hence every surviving \(X\) arc lies in the surviving arc
+of its representative.  Passing to a subsequence, set
+\[
+       y=\lim\E U,\qquad w=\lim\E J,\qquad
+       m=\lim m_N,\qquad b=\lim b_N .
+\]
+Then \(b\le1\), \(m\le2-d-b\), and by
+\cref{boxes:area} we have \(w\le b-b^2/4\).  In addition
+\begin{equation}\label{entry:moments}
+\begin{aligned}
+ \limsup\Pr(U=0,J=0)&\le d^2/2,\\
+ \E[U J]&\longrightarrow yw,\qquad
+ \E (U)_2\longrightarrow y^2 .
+\end{aligned}
+\end{equation}
+Here \((u)_i=u(u-1)\cdots(u-i+1)\).
+The first inequality is \cref{entry:survival}, since the union of
+arcs is unchanged by selection within \(X\).  The first moment with
+\(J\) follows from \cref{boxes:covariance} at the single midpoint,
+using these deterministic widths.  For the factorial moment apply
+\cref{fold:pair,fold:select} on \(X\).  Retained rows have different
+centres, and the diagonal products of single-row means sum to
+\(O(1/N)\).
+
+Use \cref{entry:scalar} to fix \(k,\ell,h,K,H\) for these limits.
+Let \(\mathcal E\) be the event of an active centre common to \(X\)
+and \(Y\) at the original radius \(1/N\) at this same midpoint.
+We have \(\Pr(\mathcal E)=o(1)\) by \cref{boxes:common}.  Put
+\[
+        C_*=\ind_{\{U\le k+1\}}J\ind_{\mathcal E^c}.
+\]
+At each time assign weights \(p_e\) on ordered triples as follows.
+
+\begin{itemize}
+\item For each triple of distinct surviving retained \(X\) rows, put
+\[
+         p_e=\min\{1,(k-h C_*)/(U-2)\}.
+\]
+Such a triple occurs only when \(U\ge3\).
+\item When \(C_*=1\), choose the slowest surviving row of \(Y\).
+For every ordered pair of distinct surviving retained \(X\) rows
+put weight one on the triple with this pair in the first two slots
+and the chosen row in the third.
+\end{itemize}
+All other weights are zero.  All positive weights involve distinct
+centres, by selection in \(X\) and the exclusion of \(\mathcal E\)
+in the second rule.  In particular these are measurable selections
+of actual rows.
+
+For the sum used to detect excess let \(\gamma_e=1\) on \(X^3\)
+and \(\gamma_e=h\) on \(X^2\times Y\).
+For fixed first two rows the first rule gives total weight at most
+\(k-h C_*\), and the second adds \(h C_*\) at most after multiplication
+by \(\gamma_e\).  For the other two choices of fixed slots the third
+row decides which rule can apply.  The first gives at most \(k\)
+and the second has at most \(U-1\le k\) possible completions.
+Thus the sums of the \(p_e\) over completions are at most \(k\le9\)
+in every direction, and those of \(\gamma_e p_e\) at most \(7k\).
+
+The total with multipliers is
+\[
+    S=\sum_e\gamma_e p_e
+      =\min\{(U)_3,(k-h C_*)(U)_2\}+h C_*(U)_2 .
+\]
+Pointwise we have
+\begin{equation}\label{entry:lower}
+ S\ge k(U)_2-K(U-1)_+(1-J)-H UJ-O_k(\ind_{\mathcal E}).
+\end{equation}
+Indeed, for \(U\ge k+2\) we have \(S=k(U)_2\) regardless of \(J\).
+For \(U\le k+1\) all terms are bounded in terms of \(k\).
+Off \(\mathcal E\), the deficit from \(k(U)_2\) when \(J=0\) is
+bounded by \(K(U-1)_+\), since \(u(k+2-u)\le K\) on the integers.
+When \(J=1\), the deficit is
+\((U)_2(\ell+2-U)_+\le HU\), by the integer maximum of
+\((u-1)(\ell+2-u)\) for \(u\ge1\).
+
+Use \((U-1)_+=U-1+\ind_{\{U=0\}}\) in \eqref{entry:lower}.
+Taking expectations and applying \eqref{entry:moments} and
+\eqref{entry:margin} gives
+\begin{equation}\label{entry:excess}
+ \liminf \E S
+ \ \ge\ k y^2+K\big((1-w)(1-y)-d^2/2\big)-H y w
+ \ >\ m^3+h b m^2+1/400 .
+\end{equation}
+
+Delete all triples containing a pair of reduced height strictly
+below \(N^{2.856}\).  Each such pair is required to hit at distinct
+centres, which has probability at most \(4/N^2\) by
+\cref{fold:cost}.  For each of the three choices of slots the
+pointwise completion bound \(7k\) now gives total loss \(o(1)\)
+in \(\E S\).
+
+For each remaining triple choose \(h_e=a\) as in \cref{entry:slice}
+and put \(j=h_e\cdot(m_1,m_2,m_3)\).  For any pair of its speeds,
+their gcd is at least the common divisor of all three, so
+\(V_*\ge N^{2.856}\).  In \eqref{entry:off} use the three actual
+survival widths.  The error summed over at most \(N^3\) triples
+with \(\gamma_e\le7\) is \(O(N^{1-2.856/2})=o(1)\), since
+\(R\ll\sqrt{V_*}\).  The volume terms, enlarged to all choices
+of rows in the indicated slots, sum to at most
+\[
+                      m_N^3+h b_N m_N^2 .
+\]
+Each ordered triple pays for its box only once, since \(p_e\le1\)
+and the two rules have disjoint sets of ordered triples.
+
+Restrict \(p_e\) to \(j=0\).  By \eqref{entry:excess} the remaining
+sum with multipliers has integrated lower limit greater than \(1/400\).
+By \cref{entry:slice} only relations of full support can contribute.
+Discard those with \(\|h_e\|_\infty>10^5 N\).  By \eqref{entry:on}
+the loss is at most \(28\sqrt3/10^5\).  Dropping the multipliers
+leaves
+\begin{equation}\label{entry:mass}
+     \liminf\sum_e\int_\T p_e(t)\,dt
+       \ \ge\ \frac17\left(\frac1{400}-\frac{28\sqrt3}{10^5}\right)
+       \ >\ \frac1{4000}.
+\end{equation}
+
+Finally apply \cref{weak:energy} to the range of subpower coefficients.
+Indeed the first two slots lie in the same \(X\) with
+\(E_+(X)=o(N^3)\), each pair has height at least \(N^{2.856}\),
+and the weights satisfy the three fixed completion bounds.  They
+occur only at actual simultaneous hits with \eqref{entry:common}
+and three distinct centres.  All operations on weights have been
+restrictions at the original common time on \(W\).  Thus every
+subfamily with \(\|h_e\|_\infty\le N^{o(1)}\) uniformly has total
+integral \(o(1)\).
+
+If no fixed \(\kappa>0\) gave mass at least \(1/8000\) on
+\(\|h_e\|_\infty\ge N^\kappa\) infinitely often, choose successively
+larger \(N\) with mass below \(1/8000\) on
+\(\|h_e\|_\infty\ge N^{1/j}\) for \(j=1,2,\ldots\).
+By \eqref{entry:mass} this leaves a positive lower bound in the
+uniform subpower range, a contradiction.  Restricting to the
+resulting power range proves \eqref{entry:large}--\eqref{entry:common}.
+\end{proof}

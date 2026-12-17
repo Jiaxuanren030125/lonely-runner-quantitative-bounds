@@ -1,0 +1,460 @@
+\section{Forcing equations on four and five rows}\label{force:sec}
+
+Four rows suffice to restrict the size of the relation coefficients.
+This restriction allows a second choice of rows, now five in number.
+The extra row increases the divisibility of a determinant enough to
+force an equation.  The bounds for the quotient by this equation will
+then contradict the existence of an actual rational zero.
+
+\begin{theorem}[Exclusion of large relation coefficients]\label{force:exclude}
+Fix $C,\kappa>0$.  Let $N$ tend to infinity and take at most $N$
+distinct positive integer speeds, all at most $N^C$.  To each ordered
+triple $e=(x_1,x_2,x_3)$ of distinct speeds assign at most one primitive
+integer vector $h=h(e)$ with
+\[
+  h_1h_2h_3\ne0,\qquad
+  N^\kappa\le \|h\|_\infty\le N^{1+o(1)},\qquad
+  \sum_{i=1}^3 h_i x_i=0 .
+\]
+For each assigned triple require
+$\max_{i<j}L(x_i,x_j)\ge N^{2.856-o(1)}$.
+Give it a nonnegative measurable weight $\omega_e(t)$, supported on
+times $t\in[0,1)$ at which the nearest integers $m_i$ to $x_i t$ satisfy
+\[
+ |x_i t-m_i|\le 1/N,\qquad
+ m_i/x_i\ \text{distinct modulo one},\qquad
+ \sum_{i=1}^3 h_i m_i=0 .
+\]
+At every time, for every two fixed positions and speeds in them, assume
+the sum of the weights over all completions is at most $N^{o(1)}$.
+All exponent errors are uniform within each table.  Then no subsequence
+satisfies
+\begin{equation}\label{force:saturation}
+            \sum_e\int_0^1\omega_e(t)\,dt\ \ge\ N^{-o(1)} .
+\end{equation}
+\end{theorem}
+
+We first prove two tools for obtaining a single equation on many column
+labels.  In particular, different labels with the same rational ratio
+can carry different vectors.
+
+\subsection{Removing the auxiliary primes}
+
+\begin{lemma}[Removal with multiplicities]\label{force:erase}
+Fix an integer $R\ge2$, constants $C>0$, $\rho\ge0$, $0<\delta<\mu$,
+and a positive integer $J$ such that
+\begin{equation}\label{force:layers}
+             (4R+1)\delta/J<\mu-\delta .
+\end{equation}
+Let $P=N^{\delta/J}$.  Suppose $M$ labels, with
+$N^{\mu+\rho-o(1)}\le M\le N^C$, carry vectors $v_i\in\Q^R$,
+rational numbers $u_i$ of height at most $N^C$, and nonzero integers
+$b_i$ with $|b_i|\le N^C$ divisible by the reduced denominators of $u_i$.
+Here height is the maximum of the absolute reduced numerator and the
+positive reduced denominator.  Each rational number occurs at most
+$N^{\rho+o(1)}$ times among the $u_i$.
+
+For every product $D$ of $J$ distinct primes in $[P,2P]$ and every
+residue $a\bmod D$, assume that the vectors with
+\begin{equation}\label{force:filter}
+               \gcd(b_i,D)=1,\qquad u_i\equiv a\pmod D
+\end{equation}
+lie in a proper linear hyperplane over $\Q$, which may depend on $D,a$.
+Then some such hyperplane contains the vectors of at least
+$M/(\log N)^{O(1)}$ original labels.
+\end{lemma}
+
+\begin{proof}
+We use that $[P,2P]$ contains $\gg P/\log P$ primes.  For completeness,
+write $\vartheta(x)=\sum_{p\le x}\log p$ over primes.  The primes in
+$(k,2k]$ divide $\binom{2k}{k}$, so
+$\vartheta(2k)-\vartheta(k)\le 2k\log 2$.  Repeatedly rounding the
+halved argument up gives $\vartheta(x)\le 2x\log 2+O(\log x)$.
+Now take $k=\lfloor P\rfloor$.  In $\binom{2k}{k}$ each prime power
+level contributes at most one to the valuation, by subtraction of
+the factorial floor sums.  The primes up to $\sqrt{2k}$ thus contribute
+$O(\sqrt k\log k)$ to its logarithm.  Larger primes contribute at most
+once, and those in $(2k/3,k]$ contribute zero for large $k$.  Hence
+\[
+  2k\log 2-\log(2k+1)
+  \le \log\binom{2k}{k}
+  \le \vartheta(2k/3)+\vartheta(2k)-\vartheta(k)+O(\sqrt k\log k).
+\]
+This gives the asserted count since $(k,2k]\subset[P,2P]$ on integers.
+
+Let $B_0$ be the maximum multiplicity of the $u_i$.  A node at depth
+$h$ fixes $h$ distinct primes and a residue modulo their product, with
+the two conditions in \eqref{force:filter} for that product.  The root
+contains all labels.  At a node of depth $h<J$ let $\mathcal P$ be the
+unused primes in the interval and let $T_0=|\mathcal P|\gg P/\log P$.
+Each $p\in\mathcal P$ gives children by retaining $p\nmid b_i$ and
+specifying $u_i\bmod p$.  The Chinese remainder theorem identifies these
+with nodes at depth $h+1$.
+
+Suppose each child is covered by at most $L\ge1$ proper hyperplanes
+with at most $E_0$ labels missed, where $L\le(\log N)^{O(1)}$.
+These covers still apply to an arbitrary subset of the parent.
+Work with a current subset of size
+\begin{equation}\label{force:threshold}
+                  M'\ \ge\ 32PE_0+B_0P^{4R+2}.
+\end{equation}
+For each label $i$ and prime $p$ choose a covering hyperplane $H_{i,p}$
+from its child containing $v_i$.  Set $H_{i,p}=\Q^R$ if $p\mid b_i$
+or the child cover misses $i$.  For independent uniform $i,p$,
+\[
+ \Pr(H_{i,p}=\Q^R)\le 2PE_0/M'+O(1/T_0)<1/8
+\]
+for large $N$, because each $b_i$ has only $O_{C,\delta,J}(1)$ prime
+divisors in the interval.
+
+Sample $4R$ primes independently with replacement from $\mathcal P$.
+For each $i$, let $F_j(i)$ be the intersection of the first $j$ chosen
+spaces $H_{i,p}$, starting with $F_0(i)=\Q^R$.  There are at most
+$R$ strict drops of dimension.  Averaging first over the step and then
+over its prefix, one can fix $0\le j<4R$ and the first $j$ primes so that
+for a fresh uniform $p$ and uniform $i$,
+\begin{equation}\label{force:stable}
+          \Pr\big(F_j(i)\subseteq H_{i,p}\ne\Q^R\big)\ge 5/8 .
+\end{equation}
+Indeed the mean probability of a strict drop is at most $1/4$, and
+the exceptional full space costs less than $1/8$.  Sampling with
+replacement only inspects the children of this node.  The primes
+along each path in the tree remain distinct.
+
+Partition the current labels by their sequence of spaces for the
+fixed prefix.  There are at most $(1+2PL)^{4R}$ blocks.  Within a
+block $A$, the space $F_j(i)=F_A$ is common and contains all its vectors.
+Blocks of size below $B_0P$ have total size $o(M')$ by
+\eqref{force:threshold}.  Consequently blocks of size at least $B_0P$
+in which the event in \eqref{force:stable} has conditional probability
+at least $1/4$ have total size $\gg M'$.
+
+In one such block count the successful pairs $(i,p)$ by the triple
+$(p,a,H)$ of prime, child residue and assigned hyperplane.  With
+counts $n_{p,a,H}$ we have
+\[
+ \sum n_{p,a,H}\ge |A|T_0/4,\qquad
+ \sum n_{p,a,H}^2\le B_0|A|T_0+O(|A|^2)\ll |A|^2.
+\]
+For the second inequality, at most $B_0|A|$ ordered pairs have the
+same rational number.  For any other pair a common residue forces
+$p$ to divide a nonzero cross difference of absolute value at most
+$2N^{2C}$, giving only $O_{C,\delta,J}(1)$ primes.  Also $T_0\le 2P$.
+By Cauchy--Schwarz at least $\gg T_0^2$ triples occur.  Each of their
+hyperplanes contains the entire $F_A$.  Counting these incidences
+with weight $|A|$ over the blocks, there are at most $2PT_0L$ triples
+available.  Some hyperplane therefore contains
+\[
+              \gg M'T_0/(PL)\gg M'/(L\log N)
+\]
+labels of the current subset.
+
+Delete all labels covered by this hyperplane and repeat while
+\eqref{force:threshold} holds.  Since $\log M=O(\log N)$, at most
+$O(L(\log N)^2)$ hyperplanes suffice, with fewer than
+$32PE_0+B_0P^{4R+2}$ exceptions.  Starting with $L=1,E_0=0$ at
+depth $J$ and iterating to the root, the number of hyperplanes is
+$(\log N)^{O(J)}$ and the total number of exceptions is at most
+\[
+ O_J(B_0P^{J+4R+1})
+ \le N^{\rho+\delta+(4R+1)\delta/J+o(1)}
+ =o(M)
+\]
+by \eqref{force:layers}.  Taking the largest cover member proves
+the lemma.
+\end{proof}
+
+\subsection{A determinant with two coprime moduli}
+
+Consider $r$ fixed rows of rational entries
+$t_{ij}=A_{ij}/B_{ij}$, indexed by column labels $j$.  Assume
+there are between $N^{m-o(1)}$ and $N^{O(1)}$ labels, and
+\begin{equation}\label{force:data}
+\begin{gathered}
+  0<|A_{ij}|\le N^{a+o(1)},\qquad 0<|B_{ij}|\le N^{b+o(1)},\qquad d=a+b,\\
+  q=N^{Q'+o(1)},\qquad \gcd(A_{ij}B_{ij},q)=1,\qquad
+  t_{ij}\equiv u_i v_j\pmod q .
+\end{gathered}
+\end{equation}
+The factors $u_i,v_j$ are units modulo $q$.  Each rational value of
+$U_j=t_{1j}/t_{2j}$ occurs on at most $N^{m_0+o(1)}$ labels.
+Write $m_*=m-m_0$.  All exponents here are fixed limits.
+
+Take fixed nonnegative integer capacities $c_1,\ldots,c_r$ of sum
+$2s>0$.  Define the central set of exponents $\mathcal E$ and its size
+$R$ by
+\[
+ \mathcal E=\{e\in\Z_{\ge0}^r:e_i\le c_i,\ |e|=s\},\qquad
+ R_h=[X^h]\prod_i(1+X+\dots+X^{c_i}),\qquad R=R_s .
+\]
+Here $|e|=\sum_i e_i$.  For each fixed tail $e'=(e_3,\ldots,e_r)$ let
+$n_{e'}$ be the number of exponents in $\mathcal E$ with this tail.
+Set
+\begin{equation}\label{force:indices}
+       T=sR-\sum_{0\le h<s}R_h,\qquad
+       B=\sum_{e'}\binom{n_{e'}}{2}.
+\end{equation}
+
+\begin{proposition}[Forcing a homogeneous equation]\label{force:det}
+In this setting let $R\ge2$ and $0<\delta<\mu<m_*$.
+If
+\begin{equation}\label{force:gap}
+                       Q'T+\delta B-sdR>0 ,
+\end{equation}
+then a nonzero homogeneous integer polynomial of degree $s$, with
+degree in variable $i$ at most $c_i$ and coefficients of size
+$N^{O(1)}$, vanishes on at least $N^{m-o(1)}$ original column labels.
+The polynomial may vary with $N$.
+\end{proposition}
+
+\begin{proof}
+Use the integer vectors
+\[
+       V_j=\left(\prod_{i=1}^r A_{ij}^{e_i}B_{ij}^{c_i-e_i}
+                                \right)_{e\in\mathcal E}.
+\]
+For any $R$ labels the determinant $\mathcal D$ of their vectors
+satisfies $|\mathcal D|\le R!N^{sdR+o(1)}$, since each entry uses
+total degree $s$ in the numerators and $s$ in the denominators.
+The divisibility used here is the case of \cref{quotient:determinant}
+with no polynomial imposed.  We give the direct argument for this case.
+
+For $p\mid q$ divide each column by the local unit
+$v_j^s\prod_i B_{ij}^{c_i}$, using any unit lifts of the residues.
+The resulting evaluation point has coordinates $u_i+qz_{ij}$ with
+$z_{ij}\in\Z_p$.  Divide row $e$ by $\prod_i u_i^{e_i}$.
+Each new column is an integral $p$-adic combination of the vectors
+\[
+     q^{|f|}\left(\binom ef\right)_{e\in\mathcal E},
+     \qquad \binom ef=\prod_i\binom{e_i}{f_i}.
+\]
+In characteristic zero the span for $|f|\le h\le s$ has dimension
+at most $R_h$.  Indeed, for $|f|<h$ the identity
+\[
+ (s-|f|)\binom ef=\sum_i(f_i+1)\binom e{f+\mathbf e_i}
+\]
+raises the degree until it is $h$, and indices exceeding the capacities
+contribute zero.  Here $\mathbf e_i$ is the $i$th coordinate vector.
+This is only a rank calculation.  The integral expansion uses no
+division by $s-|f|$.  In a nonzero term of the multilinear determinant
+expansion at most $R_h$ chosen vectors have degree at most $h$, so
+the sum of their $R$ degrees is at least $\sum_{h<s}(R-R_h)=T$.
+This proves $q^T\mid\mathcal D$ for arbitrary composite $q$ as well.
+
+For each column put
+\[
+                    b_j=q\prod_i |A_{ij}B_{ij}| .
+\]
+The denominator of $U_j$ divides $b_j$.  For an auxiliary product $D$
+as in \cref{force:erase}, keep the columns with $\gcd(b_j,D)=1$ and
+group them by $U_j\bmod D$.  Work within a single group.  In a block of
+rows with tail $e'$ the exponent $e_1$ runs through consecutive integers,
+since $e_1+e_2=s-|e'|$.  At every prime dividing $D$, after factoring
+out a unit in each column of this block, the rows are the powers
+$U_j^0,\ldots,U_j^{n_{e'}-1}$.  The Vandermonde formula gives
+$D^{\binom{n_{e'}}2}$ as a divisor of each maximal square minor of
+the block.  Expanding along all the blocks and using coprimality gives
+\[
+                         q^T D^B\mid\mathcal D .
+\]
+The coprimality test concerns each retained label separately.
+No single prime needs to avoid every column of the original table.
+
+Fix $J$ satisfying \eqref{force:layers}.  Since $D\ge N^\delta$,
+\eqref{force:gap} forces every such determinant to vanish for large $N$.
+The vectors in each group therefore lie in a proper rational
+hyperplane, including when the group has fewer than $R$ labels.
+Apply \cref{force:erase} with $\rho=m_0$ to obtain a hyperplane on
+$N^{m-o(1)}$ original labels.  Dividing each vector by
+$\prod_i B_{ij}^{c_i}$ turns this linear relation into the asserted
+homogeneous equation.  To bound the coefficients, choose a maximal
+independent set of the covered vectors and a nonzero minor of its rank.
+Adjoin one further coordinate and take signed minors to get a nonzero
+integer normal vector, extended by zeros in the other coordinates.
+Its entries are $N^{O(1)}$ because $R$ and the capacities are fixed.
+\end{proof}
+
+\subsection{The restriction from four rows}\label{force:four}
+
+Assume \eqref{force:saturation}.  Apply \cref{graph:grid}, passing
+to the weight class and limiting exponents of \eqref{graph:exp}.
+We recall the inequalities used below,
+\begin{equation}\label{force:range}
+\begin{gathered}
+ \lambda,\ell,c,E\ge0,\qquad 2\lambda+\ell+2c\le .144,\qquad
+ 1-\lambda\le w\le1,\qquad 1-\lambda\ge a\ge b,\\
+ d=a+b=2-2\lambda-\ell-c,\qquad Q'=2.856-\ell+E\le3 .
+\end{gathered}
+\end{equation}
+For $r$ rows the labels and rational entries have the properties
+of \eqref{force:data}, with the same multiplicity bound for the ratio
+of any two distinct rows.  More precisely, by \eqref{graph:labels},
+\begin{equation}\label{force:count}
+ m=rw-(r-1),\qquad m_0=w-a,\qquad
+ m_*=m-m_0\ge L_r=1-r\lambda-(\ell+c)/2 .
+\end{equation}
+Here $m$ is a lower bound for the column count exponent and $m_0$ is
+an upper bound for the multiplicity exponent.  These bounds concern
+the same extraction.
+
+First use $r=4$.  Apply the exclusions of \cref{graph:grid,quad:prune}
+in every active column before selecting the four rows.  By
+\cref{budget:exclude} no nonzero homogeneous polynomial of fixed
+bounded degree on these rows can vanish on $N^{m-o(1)}$ labels,
+even with coefficients varying with $N$.  Thus the left side of
+\eqref{force:gap} must be nonpositive for every fixed choice allowed
+in \cref{force:det}.
+
+For capacities $(K,K,L,L)$, $1\le L\le K$, the total degree is
+$s=K+L$.  Given $j=e_3+e_4-L$, there are $L+1-|j|$ tails, each
+with $K+1-|j|$ choices of $e_1$.  Put
+\[
+ D_0=(L+1)^2,\qquad
+ D_1=\frac{L(L+1)(L+2)}3,\qquad D_2=\frac{L(L+1)^2(L+2)}6 .
+\]
+These are the sums of $1,|j|,j^2$ with weights $L+1-|j|$ over
+$-L\le j\le L$.  Using symmetry about level $s$ for $T$ gives
+\begin{equation}\label{force:fourcounts}
+\begin{aligned}
+  R&=(K+1)D_0-D_1,\\
+  2T&=(2s+1)R-(K+1)^2D_0,\\
+  2B&=K(K+1)D_0-(2K+1)D_1+D_2 .
+\end{aligned}
+\end{equation}
+For a fixed small $\varepsilon>0$ set $\delta=L_4-\varepsilon$,
+$\mu=L_4-\varepsilon/2$.  Substitution in \eqref{force:gap} gives
+\begin{equation}\label{force:fourmargin}
+\begin{aligned}
+ Q'T+\delta B-sdR
+  &=2.856T+(1-\varepsilon)B-2sR+ET\\
+  &\quad +(2sR-4B)\lambda+(sR-T-B/2)\ell+(sR-B/2)c .
+\end{aligned}
+\end{equation}
+The fixed choice
+\[
+         K=1000,\qquad L=600,\qquad
+         \varepsilon=.0005,\qquad J=20000R
+\]
+is admissible.  Indeed $L_4\ge1-2\cdot .144$, and
+$(4R+1)\delta/J<.00025=\mu-\delta$ by the value of $R$ below.
+From \eqref{force:fourcounts} we obtain
+\[
+              R=289201801,\quad T=281905600900,\quad B=119256670400 .
+\]
+Thus \eqref{force:fourmargin} is
+\[
+ \begin{aligned}
+  &-5631624824/5 + 448419081600\lambda\\
+  &\qquad +121188945500\ell+403094546400c+281905600900E .
+ \end{aligned}
+\]
+For $\lambda\ge .003$ it is at least $218932280>0$.
+This contradiction proves
+\begin{equation}\label{force:lambda}
+                              \lambda<.003 .
+\end{equation}
+The restriction holds for the weight class from which the rows
+were taken, since $\lambda$ was fixed before the row selection.
+
+\begin{remark}[The four-row comparison at $2.85894542$]\label{force:decimal}
+If the original high pair has $L(x_i,x_j)\ge N^{2.85894542-o(1)}$,
+then \eqref{graph:height} gives $E\ge .00294542$.
+In this case the first extraction alone yields a contradiction.
+For an exact numerical witness take
+\[
+   K=10^9,\quad L=589454000,\quad
+   \varepsilon=10^{-9},\quad J=10^{10}R .
+\]
+Here $(4R+1)\delta/J<\varepsilon/2$ since $R>1$.
+Using \eqref{force:fourcounts}, the three coefficients of
+$\lambda,\ell,c$ in \eqref{force:fourmargin} are each greater than
+$10^{34}$, and
+\[
+  2.85894542T+(1-10^{-9})B-2sR
+       =\frac{396129592503088075923283686775029}{10^6}>0 .
+\]
+All capacities and the number of prime factors are fixed before
+$N$ tends to infinity.  The proof at $2.856$ uses
+\eqref{force:lambda} and does not require this larger choice.
+\end{remark}
+
+\subsection{A fresh choice of five rows}\label{force:fresh}
+
+\begin{proof}[Conclusion of the proof of \cref{force:exclude}]
+Return to the weight class satisfying \eqref{force:lambda} and use
+\cref{graph:grid} with $r=5$.  Apply the three-row exclusions and
+\cref{quad:prune} to all relevant subtuples in each active column,
+before choosing the five rows.  A discarded triple has at most
+$O(m_z^2)$ extensions and a discarded quadruple at most $O(m_z)$
+extensions in a column of degree $m_z$.  The total loss is
+$o(m_z^5)$.  This second extraction is free to change all row labels.
+It gives $N^{m-o(1)}$ original column labels with
+\[
+      m=5w-4,\qquad m_0=w-a,\qquad
+      m_*\ge L_5=1-5\lambda-(\ell+c)/2 .
+\]
+The vectors on each of the five four-row projections satisfy
+\cref{budget:exclude} at this new value of $m$.  In particular, no
+bounded-degree homogeneous relation on any proper subset can hold
+on $N^{m-o(1)}$ labels.  This use of the column counts only requires
+positive weight separately on each selected edge.
+
+Take the capacities and degree
+\[
+          (c_1,c_2,c_3,c_4,c_5)=(16,16,8,8,8),\qquad s=28 .
+\]
+The level sizes are the coefficients of
+$(1+X+\dots+X^{16})^2(1+X+\dots+X^8)^3$.
+For a tail $(i,j,k)$ the first exponent has $17-|i+j+k-12|$
+possible values.  Therefore
+\begin{equation}\label{force:fivecounts}
+\begin{aligned}
+ R &=R_{28}=9753,\\
+ T &=28R-\tfrac12(17^2\,9^3-R)=172620,\\
+ B &=\sum_{i,j,k=0}^8\binom{17-|i+j+k-12|}{2}=62874 .
+\end{aligned}
+\end{equation}
+Set $\delta=L_5-.01$, $\mu=L_5-.005$ and $J=1000R$.  We have
+$L_5\ge1-5\cdot .144/2$, hence $0<\delta<\mu<m_*$ and
+$(4R+1)\delta/J<.005$.  The exact surplus is
+\[
+ \begin{aligned}
+ Q'T+\delta B-28dR
+  &=453999/50+231798\lambda+69027\ell\\
+  &\qquad +241647c+172620E>0 .
+ \end{aligned}
+\]
+By \cref{force:det} there is a nonzero homogeneous equation of
+degree $28$ on at least $N^{m-o(1)}$ labels.
+
+Apply \cref{quotient:five} to this equation, with $\delta_0=L_5$.
+Every rational ratio has multiplicity at most
+$N^{m-\delta_0+o(1)}$ by \eqref{force:count}.  The row entries have
+the common numerator and denominator scales of \cref{graph:grid},
+and the proper projections were excluded above.  For the resulting
+primitive absolutely irreducible factor $F$ write
+$M=\sum_{i=1}^5\deg_i F\ge5$, $\gamma$ for its coefficient height
+exponent and $J_F$ for the limiting exponent of the local content
+$\mathcal J$ in \eqref{quotient:content}.
+The quotient estimate gives
+\[
+ \begin{aligned}
+  J_F-\gamma
+   &\ge\frac{M}{510}\big(947Q'+318L_5-1204d\big)\\
+   &=\frac{M}{510}\big(614.632+818\lambda+98\ell+1045c+947E\big)
+     >\frac65 M .
+ \end{aligned}
+\]
+The total degree $f$ of this factor satisfies $1\le f\le M-1$,
+since $f=M$ would leave only the monomial of maximal degree in
+every variable.  A nonzero partial derivative cannot vanish on all
+the retained columns.  Otherwise its resultant with $F$ in a variable
+of $F$ would give a nonzero homogeneous relation on the remaining
+four coordinates, since $F$ is irreducible of larger degree.
+On the same factor, the actual-root estimate of
+\cref{quotient:gradient} gives
+\[
+             J_F-\gamma\le Q'+M-2\le M+1\le \tfrac65 M .
+\]
+The contradiction rules out \eqref{force:saturation}.
+\end{proof}

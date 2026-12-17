@@ -1,0 +1,448 @@
+\section{An upper sieve for prime determinants}\label{sieve:section}
+
+We need to count matrices whose bottom block has prime determinant.
+The test on a matrix is nonnegative, but its expansion can have signs.
+We first majorize the prime weight on the entire test.  We then compare
+the majorant with a periodic function in each term of the expansion.
+The number of directions used in this comparison determines the loss
+in the main term.
+
+\subsection{The estimate and its normalization}
+
+Fix $m\ge 2$, $s\in\{0,1\}$ and $r=s+m$.  For $Z\in\Z^{r\times m}$
+let $B(Z)$ be its last $m$ rows and $P(Z)=\det B(Z)$.  Write $D=rm$
+and, for a fixed bounded Riemann integrable function $\Phi$ of compact
+support, set
+\[
+ \mathcal A_R^\Phi(U)=R^{-D}\sum_{Z\in\Z^{r\times m}}\Phi(Z/R)U(Z).
+\]
+Fix a real $\chi\in C_c^\infty((-1,1))$ with $\chi(0)=1$ and set
+$c_\chi=\int_0^\infty |\chi'(x)|^2\,dx>0$.  Given an integer $g\ge 1$,
+put
+\[
+ k=2^g,\qquad \delta=(16k)^{-1},\qquad X=R^\delta,\qquad
+ \sigma_m=\prod_{j=2}^m\zeta(j)^{-1}.
+\]
+For $R>1$ and $a\in\Z$, define
+\begin{align}
+ \nu_X(a)&=\frac{\log X}{c_\chi}
+ \left(\sum_{\substack{d\ge1\\d\mid a}}\mu(d)
+       \chi\left(\frac{\log d}{\log X}\right)\right)^2,
+ &\lambda_w(a)&=\prod_{p\le w}\frac{\ind_{p\nmid a}}{1-1/p}.
+ \label{sieve:weights}
+\end{align}
+Here $\mu$ is the M\"obius function, every positive integer divides zero,
+and $p$ ranges over primes.  If $|a|$ is prime and $|a|>X$, the divisor
+sum equals $1$, so $\nu_X(a)=\delta\log R/c_\chi$.  In particular,
+\begin{equation}\label{sieve:majorant}
+ \pi_R(a):=(\log R)\ind_{\{|a|>X,\ |a|\ {\rm prime}\}}
+ \ \le\ 16c_\chi\,2^g\,\nu_X(a).
+\end{equation}
+
+For a finitely supported function $f$ on $\Z^b$, the volume parameter
+in the following normalization is $R^b$.  Let $\mathcal C$ denote
+complex conjugation and write
+\begin{equation}\label{sieve:norm}
+ \mathcal U_{a,R^b}(f)^{2^a}
+ =R^{-b(a+1)}\!
+ \sum_{x,u_1,\ldots,u_a\in\Z^b}
+ \prod_{\omega\in\{0,1\}^a}
+ \mathcal C^{|\omega|} f\left(x+\sum_{j=1}^a\omega_j u_j\right).
+\end{equation}
+
+\begin{proposition}[Nonnegative tests on matrices]\label{sieve:bound}
+Suppose $0\le\Phi\le 1$.  On the support of $\Phi(Z/R)$ suppose
+\[
+ F_R(Z)=c+\sum_{\alpha}d_\alpha
+             \prod_{i=0}^{t_\alpha}f_{\alpha,i}(h_{\alpha,i}Z)\ge0,
+ \qquad c\ge0,\qquad |f_{\alpha,i}|\le 1 .
+\]
+The sum and all row lists are fixed and finite.  The coefficients are
+bounded and the functions may vary with $R$.  In each product, suppress
+$\alpha$ and impose the following conditions.
+\begin{enumerate}[label=(\roman*)]
+ \item The rows $h_i\in\Z^{1\times r}$ are nonzero.  No $h_i$ with $i>0$
+ is parallel to $h_0$.
+ \item There are at most $g$ integer columns $v_j\in\Z^r$, each with
+ nonzero last $m$-component block $\bar v_j$, such that for every $i$
+ some $j$ satisfies $h_i v_j=0$.  The columns can be fixed separately
+ for each product.
+ \item The function $f_0$ is supported in $[-CR,CR]^m$ for a fixed $C$
+ and $\mathcal U_{a,R^m}(f_0)=o(1)$ for some fixed $a\ge\max(2,t_\alpha)$.
+\end{enumerate}
+Then
+\begin{equation}\label{sieve:upper}
+ \mathcal A_R^\Phi\big((\pi_R\circ P)F_R\big)
+ \ \le\ 16c_\chi\,2^g\,c\,\sigma_m\int_{\R^D}\Phi+o(1).
+\end{equation}
+The same upper bound holds for the expectation of the left side
+multiplied by an event indicator $\ind_{\mathcal E_R}$, with deterministic
+$c$, if the hypotheses hold on $\mathcal E_R$ and each norm in (iii)
+tends to zero in probability there.  This means
+$\Pr(\mathcal E_R\cap\{\mathcal U_{a,R^m}(f_0)>\epsilon\})\to0$
+for every $\epsilon>0$.  The error may depend on all fixed data.
+\end{proposition}
+
+\subsection{A mixed average of divisor sums}
+
+The smooth squared divisor sum follows the method of Green and Tao,
+\href{https://arxiv.org/pdf/math/0606088v2\#page=66}{\emph{Linear equations
+in primes}, arXiv:math/0606088v2, Appendix D, pp.~66--67}.
+Their Lemma D.2 gives the normalization $c_\chi$ and their Theorem D.3
+treats affine-linear forms.  We give the calculation for the polynomial
+systems needed here.
+
+\begin{lemma}\label{sieve:mixed}
+Let $P_i$, $1\le i\le l\le k$, be fixed integer polynomials in $b$
+variables.  For uniform arguments in $\mathbb F_p^b$, assume for all
+sufficiently large primes that
+\begin{equation}\label{sieve:local}
+ \Pr(P_i=0)=p^{-1}+O(p^{-2}),\qquad
+ \Pr(P_i=P_j=0)=O(p^{-2})\quad (i\ne j).
+\end{equation}
+Write $[l]=\{1,\ldots,l\}$ and define
+$\beta_p(I)=(1-1/p)^{-|I|}\Pr(P_i\ne0\ \text{for all }i\in I)$.
+For fixed $w\ge1$, $I\subseteq[l]$ and a fixed bounded compactly
+supported Riemann integrable $\Psi$, we have
+\begin{equation}\label{sieve:mixedformula}
+\begin{split}
+ &R^{-b}\sum_{x\in\Z^b}\Psi(x/R)
+   \prod_{i\in I}\nu_X(P_i(x))\prod_{i\notin I}\lambda_w(P_i(x))\\
+ &\hspace{25mm}=\left(\int\Psi\right)
+      \prod_{p\le w}\beta_p([l])\prod_{p>w}\beta_p(I)+o(1).
+\end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First let $\Psi$ be the indicator of an axis-parallel box.
+Write $u=|I|$, $W=\prod_{p\le w}p$ and $H=\log X$.  The case $u=0$
+is periodic averaging.  Otherwise expand the $u$ squares into pairs
+of squarefree divisors $d_{i,0},d_{i,1}\le X$.  The least common
+multiple $q$ of all these divisors and $W$ is a period in each
+variable, with $q\le WX^{2u}=o(R)$.  Each residue class in one
+coordinate has its expected count up to $O(1)$.  Multiplying the
+counts and summing over the $q^b$ classes gives normalized error
+$O_w(q/R)$ per tuple before the divisor coefficients.  Thus replacing
+the counts by volume times complete residue averages costs at most
+\[
+ O_w\big(H^u X^{4u}/R\big)=o(1),
+\]
+since $4u\delta\le1/4$.  All implied constants may depend on fixed data.
+
+In the main term extend the divisor sums to infinity, using the
+vanishing of the cutoffs.  Fourier inversion of $e^x\chi(x)$ gives
+a rapidly decreasing function $\varphi$ such that
+\[
+ \chi(x)=\int_{\R}\varphi(y)e^{-(1+iy)x}\,dy,\qquad
+ z_{i,e}=(1+iy_{i,e})/H\quad(e=0,1).
+\]
+The Chinese remainder theorem gives a product with local factors
+\[
+ E_p(z)=\E_{x\bmod p}
+ \left[
+  \prod_{i\in I}\prod_{e=0,1}
+   \big(1-\ind_{\{P_i(x)=0\}}p^{-z_{i,e}}\big)
+  \prod_{\substack{i\notin I\\p\le w}}
+       \frac{\ind_{\{P_i(x)\ne0\}}}{1-1/p}
+ \right],
+\]
+with all tests in $\mathbb F_p$.  More explicitly, the main term
+divided by the box volume is $(H/c_\chi)^u$ times the integral of
+$\prod_p E_p(z)$ against $\prod_{i,e}\varphi(y_{i,e})\,dy_{i,e}$.
+For large $p$ the absolute sum of local terms is
+$1+O_k(p^{-1-1/H})$, since every nonconstant term requires one
+vanishing event and a factor of modulus $p^{-1/H}$ or smaller.
+The product is bounded by a fixed power of
+$\zeta(1+1/H)\le1+H$ times a fixed constant.  This justifies the
+interchanges of summation and integration.
+
+Factor out
+\[
+ D_p(z)=\prod_{i\in I}
+ \frac{(1-p^{-1-z_{i,0}})(1-p^{-1-z_{i,1}})}
+      {1-p^{-1-z_{i,0}-z_{i,1}}}.
+\]
+By \eqref{sieve:local}, $E_p$ and $D_p$ both equal
+\[
+ 1+\frac1p\sum_{i\in I}
+ \big(-p^{-z_{i,0}}-p^{-z_{i,1}}+p^{-z_{i,0}-z_{i,1}}\big)
+ +O_k(p^{-2})
+\]
+for large $p$, uniformly in the closed right half-planes.  The
+positive term comes from selecting the same prime in both divisors
+of one polynomial.  Hence $\prod_p E_p/D_p$ is bounded and continuous
+at $z=0$.  At zero the two factors for each $i\in I$ reduce to the
+indicator of $P_i\ne0$ and $D_p(0)=(1-1/p)^u$.  The ratio is therefore
+$\beta_p([l])$ at $p\le w$ and $\beta_p(I)$ elsewhere.  This also
+covers a zero local numerator.
+
+The remaining factor $H^u\prod_p D_p(z)$ is a product over $i\in I$
+of
+\[
+ \frac{H\,\zeta(1+z_{i,0}+z_{i,1})}
+      {\zeta(1+z_{i,0})\zeta(1+z_{i,1})}.
+\]
+When all $|y_{i,e}|\le\sqrt H$, this quotient equals
+\[
+ \frac{(1+iy_{i,0})(1+iy_{i,1})}{2+i(y_{i,0}+y_{i,1})}
+ \big(1+O(H^{-1/2})\big).
+\]
+Indeed $\zeta(1+z)=1/z+O(1)$ for $\Re z>0$, $|z|\le1/2$, by comparing
+the series with the integral on successive unit intervals.  The
+displayed rational function grows at most polynomially.  Dominated
+convergence applies on the truncated region, and its complement
+contributes $o(1)$ by rapid decay and the absolute product bound above.
+Writing the reciprocal of $2+i(y+y')$ as
+$\int_0^\infty e^{-(2+i(y+y'))x}\,dx$ gives, for each pair of
+frequencies, the integral $\int_0^\infty(-\chi'(x))^2\,dx=c_\chi$.
+This cancels the normalizing factors and proves \eqref{sieve:mixedformula}
+for boxes.  Nonnegativity of the weights allows upper and lower box
+step approximations of the real and imaginary parts of $\Psi$.
+\end{proof}
+
+\subsection{The determinant and invariant factors}
+
+A uniform $m\times m$ matrix over $\mathbb F_p$ is invertible with
+probability $\prod_{j=1}^m(1-p^{-j})$, by choosing independent columns
+successively.  Its singularity probability lies between $1/p$ and
+$1/p+2/p^2$.  Taking one polynomial in Lemma~\ref{sieve:mixed} gives
+\begin{equation}\label{sieve:mass}
+ \mathcal A_R^\Phi(\nu_X\circ P)=\sigma_m\int\Phi+o(1).
+\end{equation}
+In particular, the limiting mass is independent of $g$.
+
+\begin{lemma}[Replacement by a periodic weight]\label{sieve:replace}
+Let $|\Phi|\le1$ with support in $[-A,A]^D$, $A\ge1$.  Fix columns
+$v_1,\ldots,v_g\in\Z^r$ as in condition (ii) of
+Proposition~\ref{sieve:bound}, allowing repetitions.  Put
+$V=\max_j\|v_j\|_\infty$, $M=(2A+3)^D$,
+$M_w=\prod_{p\le w}(1-1/p)^{-1}$.  Suppose $|F_j|\le1$ and
+\begin{equation}\label{sieve:invariant}
+ F_j(Z+v_j t^{\mathsf T})=F_j(Z)
+ \qquad\text{for every }t\in\Z^m.
+\end{equation}
+For each fixed $w\ge\max(V+1,100k^2)$ we have
+\begin{equation}\label{sieve:uniform}
+ \limsup_{R\to\infty}\ \sup_{F_1,\ldots,F_g}
+ \left|\mathcal A_R^\Phi\left(
+ ((\nu_X-\lambda_w)\circ P)\prod_{j=1}^gF_j\right)\right|
+ \le 2M M_w(50k^2/w)^{1/k}.
+\end{equation}
+This bound tends to zero as $w\to\infty$ with $g$ fixed.
+\end{lemma}
+
+\begin{proof}
+Introduce $2g$ vector variables $t_{j,e}\in\Z^m$, $e=0,1$, and
+the $k$ polynomials indexed by the vertices of a cube,
+\[
+ P_\omega=\det\left(B(Z)+
+         \sum_{j=1}^g\bar v_j t_{j,\omega_j}^{\mathsf T}\right),
+ \qquad \omega\in\{0,1\}^g .
+\]
+Each matrix is uniform modulo $p$.  For $\omega\ne\eta$ choose a
+coordinate $j$ where the bits differ.  When $p>V$, an invertible
+left transformation sends $\bar v_j$ to the first coordinate vector.
+Condition on all variables except $t_{j,0},t_{j,1}$.  The two first
+rows are now independent and uniform.  Before conditioning, the last
+$m-1$ rows of each matrix have deficient rank with probability
+$1-\prod_{i=2}^m(1-p^{-i})\le2/p^2$.  When neither deficiency occurs,
+the conditional probability of two singular matrices is $1/p^2$.
+Thus the joint singularity probability is at most $5/p^2$.
+This verifies \eqref{sieve:local}, including coincident directions.
+
+Identify the vertex set with $[k]$.  For $p>V$, $p\ge2k$ and
+$u=|I|$, the first two inclusion-exclusion bounds give an error
+at most $(2u+5\binom u2)/p^2$ in approximating the probability
+of no singularity in $I$ by $1-u/p$.  For independent events of
+probability $1/p$ the corresponding error is at most $\binom u2/p^2$.
+Using $(1-1/p)^u\ge1/2$ and summing the tail yields
+\begin{equation}\label{sieve:tail}
+ |\beta_p(I)-1|\le20k^2/p^2,\qquad
+ \left|\prod_{p>w}\beta_p(I)-1\right|
+ \le \exp\left(\frac{20k^2}{w-1}\right)-1\le\frac{50k^2}{w}.
+\end{equation}
+
+For the translation argument put
+$U(Z)=\Phi(Z/R)(\nu_X-\lambda_w)(P(Z))$ and
+$T=\lfloor R/(gV)\rfloor$.  Average the $t_{j,e}$ independently
+over $\{1,\ldots,T\}^m$.  For $0\le l\le g$ write
+\[
+ Z_\omega=Z+\sum_{j=1}^l v_j t_{j,\omega_j}^{\mathsf T},\qquad
+ A_l=R^{-D}\sum_Z\E_t
+ \prod_{\omega\in\{0,1\}^l}\mathcal C^{|\omega|}
+ \left(U(Z_\omega)\prod_{j>l}F_j(Z_\omega)\right).
+\]
+The expression at $l=0$ is the average in \eqref{sieve:uniform}.
+For step $l$ translate $Z$ in the full sum defining $A_{l-1}$ by
+$v_l u^{\mathsf T}$ and average over $u\in\{1,\ldots,T\}^m$.
+All copies of $F_l$ are independent of $u$ by \eqref{sieve:invariant}.
+The total displacement has supremum norm at most $gVT\le R$, so the
+possible base matrices lie in $[-(A+1)R,(A+1)R]^D$, of normalized
+count at most $M$.  Apply Cauchy--Schwarz in $Z$ and the earlier
+shifts, bounding the copies of $F_l$ by one.  Expanding the squared
+inner average introduces $t_{l,0}$ and $t_{l,1}$.  Outside the indicated
+box the summands vanish, so the full sum can be restored.  This gives
+\begin{equation}\label{sieve:cs}
+ |A_{l-1}|^2\le M A_l,\qquad |A_0|^k\le M^{k-1}A_g .
+\end{equation}
+
+Expand the $k$ differences in $A_g$ and apply
+Lemma~\ref{sieve:mixed} in the $D+2gm$ variables.  The step averages
+give the real window $0<t_{j,e,i}/R\le1/(gV)$ and limiting density
+$(gV)^{2gm}$.  The vertex windows are Riemann integrable, since each
+vertex map is a translation of $Z$ for fixed steps and the exceptional
+sets have measure zero by integration in $Z$ first.  Their product,
+with the same conjugations as in $A_g$, has one common normalized
+integral $\mathcal I$ with $|\mathcal I|\le M$.  Hence
+\[
+ A_g=\mathcal I\prod_{p\le w}\beta_p([k])
+ \sum_{I\subseteq[k]}(-1)^{k-|I|}\prod_{p>w}\beta_p(I)+o(1).
+\]
+The factor for $p\le w$ is common to every term, even if it vanishes.
+Subtracting $1$ from every tail product leaves the alternating sum
+unchanged.  By \eqref{sieve:tail} the limit superior of $A_g$ is at
+most $M M_w^k 2^k\,50k^2/w$.  No $F_j$ remains, so
+\eqref{sieve:cs} gives the asserted uniform bound.  Finally,
+\[
+ \log M_w\le1+\sum_{p\le w}\frac1p
+ \le1+e\log\zeta(1+1/\log w)
+ \le1+3\log(1+\log w).
+\]
+Here the higher terms in the logarithm are bounded by
+$\sum_{n\ge2}1/(n(n-1))=1$, and
+$p^{-1}\le e\,p^{-1-1/\log w}$ for $p\le w$.  This proves the stated
+decay in $w$.
+\end{proof}
+
+\subsection{Cancellation at a fixed period}
+
+The next lemma allows a different column count $b$, in particular
+$b=1$ for a single column of horizontal labels.
+
+\begin{lemma}\label{sieve:fixed}
+Take $Z\in\Z^{r\times b}$, $r,b\ge1$, a fixed bounded periodic
+function $\Lambda(Z)$ of integer period $W$ in each entry, and a
+fixed bounded Riemann integrable window $\Phi$ of compact support in
+$\R^{rb}$.  Let $h_0,\ldots,h_t$ be fixed nonzero integer rows of
+length $r$ with $h_0$ nonparallel to every other row.  Suppose
+$|f_i|\le1$ on $\Z^b$, $f_0$ is supported in $[-CR,CR]^b$ and
+$\mathcal U_{a,R^b}(f_0)=o(1)$ for fixed $a\ge\max(2,t)$.  Then
+\[
+ R^{-rb}\sum_Z\Phi(Z/R)\Lambda(Z)\prod_{i=0}^t f_i(h_iZ)=o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+For $1\le j\le t$ choose an integer column $b_j$ such that $h_jb_j=0$
+and $c_j=h_0b_j\ne0$.  Indeed two coordinates of $h_j$ can be
+interchanged with a sign change to realize a nonzero two-row minor.
+For $t<j\le a$ choose any $b_j$ with $c_j\ne0$ and associate a constant
+factor $1$ to it.  These columns have no restriction on their last
+coordinates.  Let
+\[
+ B_*=W\prod_{j=1}^a|c_j|,\qquad
+ q=1+B_*\lceil KR/B_*\rceil .
+\]
+Then all $c_j$ are units modulo $q$ and $q/R\to K$.  Use centered
+representatives in the cyclic group $\Z/q\Z$.  Choose $K$ large
+enough that $Z$ in the window and all corresponding $h_iZ$ lie within
+the centered ranges, with the window strictly inside.  Also require
+$K>4(a+1)C$.  Transfer each function using centered representatives.
+The target has group norm satisfying
+\begin{equation}\label{sieve:unwrap}
+ \|f_0\|_{U^a((\Z/q\Z)^b)}^{2^a}
+ =(R/q)^{b(a+1)}\mathcal U_{a,R^b}(f_0)^{2^a},
+\end{equation}
+where the group norm uses the normalized cube average.  Indeed a
+nonzero product requires $x$ and every $x+u_j$ to have representatives
+in $[-CR,CR]^b$.  Their differences then have size at most $2CR$,
+so all further integer vertices lie in the centered range.  Conversely
+each contributing integer cube gives one group cube.
+
+Expand $\Lambda$ into its finitely many characters
+$\exp(2\pi i\alpha\cdot Z)$ with $W\alpha$ integral.  There is an
+exact splitting on centered representatives,
+\[
+ \exp(2\pi i\alpha\cdot Z)
+ =\exp(2\pi i(q-1)\alpha\cdot Z/q)
+  \exp(2\pi i\alpha\cdot Z/q).
+\]
+Since $W\mid q-1$, the first factor is a group character.  In the
+coordinates $y=Z/q$ the second factor has fixed frequency.  Its product
+with the window admits approximation in normalized group $L^1$ to
+any prescribed accuracy by a trigonometric polynomial with a bounded
+number of terms and bounded coefficients, uniformly for large $R$.
+Indeed first approximate the real and imaginary parts of $\Phi$ by
+box step functions from above and below.  Their errors are controlled
+by the box volumes.  In $y$ coordinates each box endpoint may be
+replaced by its limit since $q/R\to K$.  Smooth cutoffs in arbitrarily
+thin boundary strips change the averages by arbitrarily little.
+Multiplication by the fixed residual phase now gives continuous
+functions vanishing near the boundary of the centered cube.  Periodize
+and approximate uniformly by convolution with product Fej\'er kernels.
+All these approximations are made at fixed $W$.
+
+It remains to bound a normalized group average of a single character
+times $\prod_i f_i(h_iZ)$.  Use the translations in
+\eqref{sieve:cs} along $b_1,\ldots,b_a$ with the shifts uniform on
+$(\Z/q\Z)^b$.  The support factor is now $1$.  At each step the
+corresponding companion disappears.  The alternating product of
+the character is $1$ after $a\ge2$ steps, since a first difference
+of a character is constant in the base point.  The target cube has
+base and increments
+\[
+ x=h_0 Z+\sum_{j=1}^a c_j t_{j,0}^{\mathsf T},\qquad
+ u_j=c_j(t_{j,1}-t_{j,0})^{\mathsf T}.
+\]
+Conditionally on the $t_{j,0}$ these variables are independent and
+uniform.  The $c_j$ are units and $Z\mapsto h_0Z$ is onto because
+$h_0b_1=c_1$ is a unit.  Thus the absolute group average is bounded
+by the norm in \eqref{sieve:unwrap}.  The original normalization
+costs a factor $(q/R)^{rb}=O(1)$.  Taking $R\to\infty$ and then
+letting the approximation error tend to zero proves the lemma.
+\end{proof}
+
+\subsection{The prime bound}
+
+\begin{proof}[Proof of Proposition~\ref{sieve:bound}]
+For each product assign each row to one of its columns in (ii).
+The factors assigned to $v_j$ have a product satisfying
+\eqref{sieve:invariant}.  Add empty groups with any nonzero ordinary
+direction to reach $g$ groups.  Lemma~\ref{sieve:replace} permits
+replacement of $\nu_X$ by $\lambda_w$.  For each fixed $w$ the latter
+composed with $P$ is periodic of period $\prod_{p\le w}p$, so
+Lemma~\ref{sieve:fixed} with $b=m$ applies.  Letting $R\to\infty$
+first and $w\to\infty$ afterwards gives
+\begin{equation}\label{sieve:cancel}
+ \mathcal A_R^\Phi\left((\nu_X\circ P)\prod_{i=0}^{t_\alpha}
+              f_{\alpha,i}(h_{\alpha,i}Z)\right)=o(1).
+\end{equation}
+Apply \eqref{sieve:majorant} to the entire nonnegative $F_R$.
+Only now expand $F_R$.  The constant term uses \eqref{sieve:mass}
+and every other term uses \eqref{sieve:cancel}, giving
+\eqref{sieve:upper}.
+
+For the random version all bounds at fixed approximation accuracy
+are uniform in the functions.  In particular, for any $\epsilon>0$,
+\eqref{sieve:cancel} has absolute value at most $\epsilon$ for all
+sufficiently large $R$ when the target norm is below some fixed
+positive tolerance.  Otherwise a sequence with norms tending to
+zero would contradict \eqref{sieve:cancel}.  On $\mathcal E_R$ the
+probability of any of the finitely many norms exceeding the chosen
+tolerances tends to zero.  On this exceptional set use
+$|F_R|\le c+\sum_\alpha|d_\alpha|$ and \eqref{sieve:mass} after
+majorization.  The resulting contribution is $o(1)$, and the
+constant term elsewhere costs at most the full constant in
+\eqref{sieve:upper}.  Let $\epsilon$ decrease to zero.
+\end{proof}
+
+\begin{remark}\label{sieve:two}
+For $R=Q^{1/m}$ the restriction $P(Z)\in[Q,2Q)$ with $P(Z)$ prime
+is allowed by nonnegativity.  For $m=2$ and $s=1$ the matrix has
+three rows and two columns.  On $|Z|_\infty\le C_0R$ the normalization
+is $R^{-6}$ and the right side of \eqref{sieve:upper} is
+$16c_\chi 2^g c(2C_0)^6/\zeta(2)+o(1)$.  This estimate requires only
+the stated row and norm hypotheses.  Any distributional input giving
+those norms must be established separately.
+\end{remark}

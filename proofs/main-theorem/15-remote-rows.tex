@@ -1,0 +1,602 @@
+\section{A first moment for rows far from the boxes}\label{remote:section}
+
+In a union of intervals around rational times, several rows can
+contribute the same centre. At equal phase thresholds the slowest of
+those rows supplies the longest interval. We select that row in the
+whole table before restricting the sum to any chosen rows. The
+following factorisation permits this order of operations even when
+only the chosen rows are far from the boxes.
+
+\subsection{The statement and its counting convention}
+
+Use a fixed finite family of separated affine boxes as in
+\cref{homogeneous:haar}. In box \(i\) write
+\[
+ W_i=\binom{M_i}{D_i},\qquad J_i=\operatorname{diag}(I_{s_i},L_i),
+ \qquad \rho_i(v)=|vJ_i^{-1}|_\infty .
+\]
+Here \(s_i\ge0\) and \(d_i\ge1\) are fixed, \(L_i\) has \(d_i\)
+positive diagonal entries tending individually to infinity, and
+\(\det L_i=N\to\infty\). The columns \(W_i\) are integral. We require
+\[
+ H_i=\min_{v\in\Z^{s_i+d_i}\setminus\{0\},\ vW_i=0}
+                  \rho_i(v)\longrightarrow\infty ,
+\]
+with an empty minimum equal to infinity. Separation means that for
+distinct boxes with the same \(d_i\) there are no simultaneous bounded
+embeddings in both directions, eventually for each fixed bound.
+An embedding from \(j\) to \(i\) with bound \(C\) has
+\(aD_j=P D_i\) with \(a\in\{1,\ldots,\lfloor C\rfloor\}\),
+\(P\) integral and \(|L_j P L_i^{-1}|_\infty\le C\), using the
+maximum entry norm.
+
+Let \(\mathcal X_N(t)\) comprise the real affine lattices and their
+complete frames at common time \(t\). In each box a local basis and
+its frame have the form
+\[
+ G=\gamma U_W(t)\operatorname{diag}(J^{-1},N),\qquad
+ \gamma=[E\mid A\mid\ell],\qquad
+ U_W(t)=\begin{pmatrix}I_{s+d}&tW\\0&1\end{pmatrix}.
+\]
+Here \(E\) consists of the first \(s\) unit columns and the lower
+right \((d+1)\)-square block of \(\gamma\) is integral of determinant
+one. A reduced observation \(\mathcal X_N^0\) forgets just the last
+column of each frame. Write \(\mathcal X_N^{p,q}\) for the reduced
+observation with the last column restored at two distinct primes
+\(p,q\), to all powers. Denote the corresponding product Haar laws
+by \(\nu,\nu_0,\nu_{p,q}\), respectively. The ordinary projection
+keeps only the lower right blocks of bases and frames. All frame
+spaces are understood through their finite congruence levels.
+
+\begin{theorem}[First moment at distinct centres]\label{remote:first}
+Let \(X\) consist of \(n\le N\) distinct positive integers, and let
+\(Y\subseteq X\). For every fixed \(C\), assume that eventually
+there is no solution in any box to
+\begin{equation}\label{remote:far}
+  ax=vW_i,\qquad x\in Y,\qquad
+  a\in\Z,\quad 1\le a\le C,\qquad
+  v\in\Z^{s_i+d_i},\quad \rho_i(v)\le C .
+\end{equation}
+Choose \(S\subseteq Y\). For each positive integer \(d\), either
+omit \(d\) or assign it to one row \(x(d)\in S\) divisible by \(d\)
+and choose \(0<w_d\le B/(Nx(d))\), where \(B\) is fixed. Put
+\(w_d=0\) for omitted denominators. Set
+\[
+ U(t)=\sum_{d:w_d>0}\ \sum_{\substack{0\le h<d\\(h,d)=1}}
+                  \ind_{\{\|t-h/d\|\le w_d\}},\qquad
+ \lambda_N=2\sum_d\varphi(d)w_d,\qquad \beta_N=|S|/N.
+\]
+For any fixed integer \(b\ge1\), take \(t\) uniformly in \([0,b]\)
+or any integral number of these periods. For every fixed bounded
+Borel test \(\Phi\) of the real observations and the complete
+frames modulo \(b\), continuous \(\nu\)-almost everywhere,
+\begin{align}
+  \E U &=\lambda_N\le 2B\beta_N,\qquad
+  \E U^2\le \lambda_N+(2B\beta_N)^2, \label{remote:second}\\
+  \E\big[\Phi(\mathcal X_N(t)) U(t)\big]
+    &=\lambda_N\int\Phi\,d\nu+o(1)
+     =\lambda_N\E\Phi(\mathcal X_N(t))+o(1). \label{remote:factor}
+\end{align}
+The estimates in \eqref{remote:second} hold for all sufficiently
+large \(N\). All row choices, assignments and radii may vary with
+\(N\). No height bound or common divisor restriction is imposed.
+
+In particular, for \(x\in S\) and \(xc\in\Z\), put
+\[
+ A_x(c)=\ind_{\{\nexists\,y\in X,\ y<x,\ yc\in\Z\}}.
+\]
+For arbitrary \(0\le r_x\le B\) and fixed \(R\ge1\) the same
+conclusions apply to
+\begin{equation}\label{remote:slowest}
+ U_{1,R}(t)=\sum_{x\in S}\sum_{j\in\Z}
+ A_x(-j/x)\ind_{\{|N(xt+j)|\le r_x/R\}} .
+\end{equation}
+Writing \(\lambda=\E U_{1,1}\), the mean is \(\lambda/R\), the
+second moment is at most \(\lambda/R+(2B\beta_N/R)^2\), and the
+coefficient in \eqref{remote:factor} is \(\lambda/R\).
+\end{theorem}
+
+Indeed, a centre of reduced denominator \(d\) belongs to exactly
+the rows in \(X\) divisible by \(d\). Select their minimum. If it
+lies in \(S\), give \(d\) to that minimum \(x\) with radius
+\(r_x/(RNx)\), omitting zero radii up to a null set. Otherwise omit
+\(d\) altogether. In particular
+\[
+ \lambda=\sum_{x\in S}\frac{2r_x}{Nx}
+                    \sum_{j\bmod x} A_x(-j/x).
+\]
+The formula counts overlaps at different centres with multiplicity.
+For nonnegative tests it gives an upper bound for the corresponding
+union by replacing \(U\) on the left by \(\ind_{\{U>0\}}\).
+
+\subsection{Moment bounds and complete frames}\label{remote:frames}
+
+Each row \(x\) is assigned at most \(x\) centres. This gives the
+first assertion of \eqref{remote:second} by integrating each arc.
+To bound \(\E U(U-1)\), enlarge each selected arc to radius
+\(B/(Nx)\) and allow all ordered row pairs \(x,y\in S\) and all
+pairs of their grid points with \emph{distinct} centres.
+For fixed \(x,y\), each difference modulo one on the mesh
+\(1/l\), \(l=\lcm(x,y)\), occurs \(\gcd(x,y)\) times. On the line
+the overlap length \(f(v)\) of the two enlarged intervals at
+displacement \(v\) is even and nonincreasing for \(v\ge0\).
+Periodising \(f\) and omitting the zero difference, the contribution
+is at most
+\[
+ \gcd(x,y)\sum_{j\in\Z\setminus\{0\}} f(j/l)
+ \le \gcd(x,y)l\int_\R f(v)\,dv
+ =\frac{4B^2}{N^2}.
+\]
+The inequality uses right endpoints on each half-line. This also
+covers \(x=y\). Summing proves \eqref{remote:second}. In every
+subsequent partition we keep each denominator with its assigned
+row, so the counts and means add exactly. Dropping \(\delta N\)
+rows costs at most \(2B\delta\) in mean.
+
+It suffices to prove \eqref{remote:factor} on the unit circle for
+the reduced observations with a fixed finite horizontal modulus.
+To see this, set \(t=bs\). By \cref{homogeneous:actions},
+\(\mathcal X_N(bs)=T_b\mathcal X_N(s)\). Its complete output modulo
+\(b\) is determined by the reduced input modulo \(b^2\). More
+explicitly, writing \(A_0,\ell_0\) for the ordinary blocks of the
+horizontal and final columns, let \(C'\) be an oriented row basis
+of the kernel of \(h\mapsto hA_0\bmod b\). The ordinary horizontal
+output is \(C'A_0/b\) and the ordinary last column is \(C'\ell_0\).
+Two possible determinant-one completions differ modulo \(b\) by
+\(A_0 z\), which \(C'\) annihilates modulo \(b\). In the free rows
+the horizontal columns stay fixed and the final entries are
+multiplied by \(b\), hence vanish modulo \(b\). These descriptions
+use a transported basis, with any subsequent basis change acting on
+both the real and the finite data. The induced map is continuous
+and sends the reduced Haar law to the full law at this level.
+
+In \(U(bs)\), a centre of reduced denominator \(e\) in the
+\(s\)-circle maps to one of denominator \(d=e/\gcd(e,b)\).
+If \(d\) is used, assign \(e\) to \(bx(d)\) with radius \(w_d/b\),
+since \(e\mid bx\) exactly when \(d\mid x\). Each original centre
+has \(b\) distinct preimages. Thus the mean is unchanged and the
+new radii obey the same bound for \(bS\). Condition
+\eqref{remote:far} holds for \(bY\) by increasing the multiplier
+bound by \(b\). This proves the reduction. It also explains why
+keeping all free rows of the congruence frame is legitimate.
+
+For the reduced assertion we can work with continuous compactly
+supported tests of fixed finite level. For a bounded test with null
+discontinuity set, approximate in \(L^2(\nu_0)\) by such tests.
+For each fixed approximant the unweighted mean squared error
+converges to its Haar value by \cref{homogeneous:haar}. The
+Cauchy--Schwarz inequality and \eqref{remote:second} then control
+the weighted error. The last equality of \eqref{remote:factor}
+likewise follows from unweighted convergence.
+
+\subsection{A small-height estimate for primitive intervals}
+
+We will need the following estimate when the box parameters have
+much larger divisibility by one prime than do the rows in \(S\).
+
+\begin{lemma}\label{remote:profiles}
+Let \(f_d\) be a finite family of nonnegative, even, compactly
+supported functions on \(\R\), nonincreasing on \([0,\infty)\)
+and bounded by \(\omega\). Define
+\[
+ V(s)=\sum_d\sum_{\substack{a\in\Z\\(a,d)=1}} f_d(s-a/d),
+ \qquad M=\int_0^1 V(s)\,ds .
+\]
+Then \(\|V-M\|_{L^1(\T)}\ll\sqrt{\omega M}+
+\omega^{1/4}M^{3/4}\), with an absolute constant.
+\end{lemma}
+
+\begin{proof}
+We may assume \(\omega>0\). First suppose the supports are contained
+in \([-1/(2d),1/(2d)]\). At each \(d\) choose a uniform level in
+\([0,\omega]\) and replace \(f_d\) by the indicator of its strict
+superlevel set. Up to endpoints the resulting intervals have
+radii \(\psi(d)/d\) with \(0\le\psi(d)\le1/2\), including empty sets.
+Write \(K\) for the resulting count and \(Z=\int_0^1 K\).
+The variance estimate of Koukoulopoulos, Maynard and Yang,
+\href{https://dms.umontreal.ca/~koukoulo/documents/publications/DS-quantitative.pdf\#page=3}{\emph{An
+almost sharp quantitative version of the Duffin--Schaeffer
+conjecture}}, 21 August 2024, Theorem~2 and its remark, p.~3, with
+exponent parameter \(1/2\), gives
+\[
+ \int_0^1(K-Z)^2\le Z+C Z^{3/2}.
+\]
+The constant is uniform in the finite choice. To meet the divergence
+hypothesis, extend \(\psi\) by \(1/2\) after the last denominator,
+put zero at any missing earlier denominator, and apply the theorem
+at the last denominator. The prime terms alone ensure divergence.
+One may even replace each value through this finite cutoff by
+\(\max(\psi(d),\eta)\) for \(0<\eta<1/2\). The count is bounded
+almost everywhere by the cutoff and converges almost everywhere
+as \(\eta\downarrow0\). Thus the same variance bound follows from
+the positive case alone, by dominated convergence.
+Taking expectations over levels gives \(\E(\omega K)=V\) almost
+everywhere and \(\E(\omega Z)=M\). Cauchy--Schwarz and concavity
+give the asserted estimate.
+
+For arbitrary supports \([-R_d,R_d]\) dilate the argument to
+\(V(Ls)\), where \(L\) is a squarefree product of primes larger
+than all \(d\) and all \(2dR_d\). This preserves the mean and the
+\(L^1\) deviation. For each numerator \(a\) write \(g=(a,L)\).
+The new primitive denominator is \(dL/g\), the new numerator is
+\(a/g\), and the profile is \(f_d(L\,\cdot\,)\). Conversely each
+primitive numerator at this denominator occurs exactly once.
+Distinct pairs \((d,g)\) give distinct denominators since \((d,L)=1\).
+When \(g>1\) the support radius is at most \(1/(2dL/g)\).
+The terms with \(g=1\) have total mean \(M\varphi(L)/L\), by
+multiplicativity of \(\varphi\). Discarding them changes the centred
+\(L^1\) bound by at most twice that mean. Apply the first part and
+let \(\varphi(L)/L\) tend to zero, possible by divergence of the
+prime reciprocal sum with any fixed initial segment removed.
+\end{proof}
+
+\subsection{Sampling centres with two distinguished primes}
+
+We give the passage from ordinary lattices to affine observations
+for a subset of centres. The two primes will also keep track of
+the choice of real representative after a common division of rows.
+
+\begin{lemma}\label{remote:centres}
+Suppose the boxes satisfy the preceding assumptions and
+\(\max_i|J_iW_i|_\infty\le T\). Let \(Z\) consist of at most \(N\)
+distinct positive integers \(z\) satisfying \eqref{remote:far} in
+place of \(Y\), with \(c_1T\le z\le c_2T\) for fixed
+\(0<c_1<c_2<\infty\). Fix distinct primes \(p,q\) with
+\((z,pq)=1\) throughout. Let \(\mathcal C\) be the set of distinct
+grid points \(h/z\bmod1\) for these rows. Give \(\mathcal C\) a
+probability law depending only on the reduced denominator, of
+maximum point mass \(O(1/(NT))\).
+
+For each \(c\in\mathcal C\) choose a real representative \(c_*\)
+whose reduced numerator is divisible by \((pq)^{k_N}\), where
+\(k_N\to\infty\). Then for each fixed real \(u\),
+\[
+             \mathcal X_N^{p,q}\big(c_*+u/(NT)\big)
+                       \ \Longrightarrow\ \nu_{p,q}.
+\]
+\end{lemma}
+
+\begin{proof}
+Representatives exist because every denominator is prime to \(pq\).
+First take \(u=0\). We have
+\(\#\mathcal C\gg NT\) by the maximum point mass bound and
+\(\#\mathcal C\le\sum_z z\le c_2 NT\).
+The chosen probabilities are therefore dominated by a fixed
+multiple of the uniform law on \(\mathcal C\).
+By \cref{ordinary:centres} the ordinary reduced projections of any
+limit are jointly absolutely continuous with respect to their Haar
+product. Tightness passes to the chosen samples by domination, and
+the additional frame coordinates have compact fibres. The
+exclusion of horizontal points from \cref{ordinary:zero,ordinary:centres}
+passes to these limits as well. More explicitly, after taking
+subsequences for both the uniform and chosen samples, domination
+against continuous nonnegative functions passes to the limiting
+measures. Thus in every box with real free block \(B_0\) and
+ordinary block \(g\), almost surely
+\[
+       (v B_0+h g)_{d+1}\ne0
+       \qquad(v\in\Z^s\setminus\{0\},\ h\in\Z^{d+1}).
+\]
+
+For \(\pi=p,q\), multiplication by \(\pi\) permutes the primitive
+centres at each denominator, preserving their probabilities.
+The integer \(\pi c_*-(\pi c)_*\) is divisible by \((pq)^{k_N}\),
+since both representatives have denominators prime to \(pq\).
+An integer shift preserves every horizontal marking and one
+divisible by \((pq)^{k_N}\) also preserves the last columns
+modulo this power. Hence by continuity of the actions in
+\cref{homogeneous:actions}, each joint limit is invariant under the
+synchronous \(T_p,T_q\).
+
+Here and below an invariant probability absolutely continuous with
+respect to an ergodic probability equals it. Indeed, the ergodic
+averages of a bounded test converge almost surely for both measures
+to its integral under the latter, and integration against the
+former gives the same integral by invariance. This also applies to
+the reduced action, which need not be invertible. By
+\cref{homogeneous:shears}, \(T_p\) is ergodic for the ordinary
+reduced Haar product. We conclude that the joint ordinary reduced
+law equals that product.
+
+To recover the joint ordinary law including the two last-column
+markings, fix \(k\) and apply the same multiplier
+\(T_{(pq)^k}\) to all boxes. Its reduced output and its complete
+output modulo \((pq)^k\) depend only on the reduced input, as in
+\cref{remote:frames}. Both the limit and the reference law are
+invariant and have identical ordinary reduced inputs. Their
+ordinary projections therefore agree at this level, simultaneously
+with every finite horizontal modulus. Letting \(k\) increase
+identifies the ordinary projection with the required product.
+
+These are exactly the hypotheses of \cref{free:lift}, which gives
+the joint affine law \(\nu_{p,q}\). Finally a real time shift
+\(u/(NT)\) acts by the right shear \(V_{uJ_iW_i/T}\) in box \(i\).
+The parameters are bounded and have convergent subsequences.
+Every limiting shear preserves the stated Haar law, proving the
+claim for all fixed \(u\).
+\end{proof}
+
+\subsection{Separating the real and arithmetic scales}
+
+\begin{proof}[Proof of \cref{remote:first}]
+By \cref{remote:frames} it remains to treat the reduced case.
+Take \(\Phi\) continuous and compactly supported at a fixed
+horizontal modulus, and put \(F_N(t)=\Phi(\mathcal X_N^0(t))\).
+Induct on the number of boxes plus the total number of free rows.
+With no boxes the assertion is the mean identity. Otherwise put
+\[
+ T=\max_i|J_iW_i|_\infty,\qquad
+ m_\pi=\min_{i,j}\ord_\pi (W_i)_j\quad(\pi=p,q),
+\]
+where \(p,q\) are two distinct fixed primes and
+\(\ord_\pi 0=\infty\). These minima are finite and \(T\to\infty\)
+by the relation condition and the growing long axes.
+
+From any subsequence we can extract another and, after discarding
+at most \(\delta N\) rows of \(S\), form finitely many groups.
+Within each group \(x/T\) tends uniformly to zero, stays between
+two fixed positive constants, or tends uniformly to infinity.
+For each \(\pi=p,q\), the differences
+\(\ord_\pi x-m_\pi\) are constant in a group throughout the
+subsequence, or tend uniformly to one of the two infinities.
+For detail, take weak limits of the three empirical measures
+normalised by \(N\) in the compactified spaces \([0,\infty]\)
+and \(\Z\cup\{-\infty,\infty\}\). Choose a compact interval of
+continuity in each interior leaving arbitrarily small interior
+mass outside it. Retain the interval and shrinking neighbourhoods
+of the two endpoints. By a diagonal choice through continuity
+sets those neighbourhoods can shrink slowly enough to retain the
+endpoint masses up to \(o(1)\). Split the retained integer intervals
+into singletons and intersect these finite partitions. The
+discarded means are \(O(B\delta)\) by \eqref{remote:second}.
+We work on each group with its inherited assignments, writing
+\(U,\lambda_N\) for that group's count and mean.
+
+\smallskip
+\noindent\emph{Rows on a smaller real scale.}
+Suppose \(\max_x x/T\to0\). For each fixed \(\sigma\in\R\),
+\[
+ \int_{\T}\big|U(t+\sigma/(NT))-U(t)\big|\,dt
+       \le \frac{2|\sigma|}{NT}\sum_x x=o(1).
+\]
+Pass to a subsequence on which \(J_iW_i/T\to(w_i,c_i)^{\mathsf T}\)
+in the free and ordinary coordinates. At least one limit is nonzero.
+The pushforwards of \(U(t)\,dt\) under \(\mathcal X_N^0\) are tight
+by \eqref{remote:second} and unweighted convergence. Each limit has
+an \(L^2(\nu_0)\) density, since integrating a continuous compactly
+supported test against it is bounded by a constant times the
+test's \(L^2(\nu_0)\) norm. By the preceding translation bound and
+the exact shear action, this density is invariant under all
+synchronous shears with parameters \(\sigma(w_i,c_i)^{\mathsf T}\).
+
+By \cref{homogeneous:shears}, such an invariant density depends
+only on the following retained coordinates. Integrate out the
+whole of each box with \(c_i\ne0\). In a box with \(c_i=0\) make
+a fixed integral unimodular change of free basis so the nonzero
+entries of \(w_i\) are rationally independent, and integrate out
+those free rows and their markings. The change of basis exists
+because the module of integral relations on \(w_i\) is saturated.
+The conditional Haar average \(P\Phi\) so obtained is a continuous
+test of the smaller family. In local basis charts this follows by
+integration over the compact free tori, with the forgotten boxes
+integrated independently. Its support lies in the projection
+of the original compact support.
+
+Thus \(\int_{\T} F_N U\) changes by \(o(1)\) on replacing \(F_N\)
+by the evaluation of \(P\Phi\) on the retained observations.
+Indeed their difference has integral zero under each of the
+possible limiting densities. At least one box or row was removed.
+The surviving boxes are separated, and a bounded relation or
+representation in the new coordinates would yield one in the
+old coordinates by a fixed change of coefficients. The induction
+hypothesis now gives \eqref{remote:factor}, since \(P\Phi\) has
+the same Haar mean as \(\Phi\).
+
+\smallskip
+\noindent\emph{A valuation difference tending to minus infinity.}
+Suppose this occurs for \(\pi\). Write \(m=m_\pi\) and
+\(a_*=\max_x\ord_\pi x\), so that \(m-a_*\to\infty\).
+The reduced test depends only on \(s=\pi^m t\bmod1\), by dividing
+all the parameter columns by \(\pi^m\). The conditional expectation
+of \(U\) given \(s\) is the periodised sum at primitive centres of
+denominators \(d\) prime to \(\pi\), with profiles
+\[
+ f_d(v)=\pi^{-m}\sum_{\ell=0}^{a_*}
+       \varphi(\pi^\ell)\,
+       \ind_{\{|v|\le \pi^m w_{d\pi^\ell}\}} .
+\]
+Zero radii here and below contribute zero almost everywhere.
+Indeed a projected primitive centre \(h/d\) has preimages
+\((h+jd)/(d\pi^m)\) for \(j\bmod\pi^m\). Exactly
+\(\varphi(\pi^\ell)\) of them have reduced denominator
+\(d\pi^\ell\), including the case \(\ell=0\).
+The factor \(\pi^{-m}\) is the conditional averaging weight.
+Projection multiplies radii by \(\pi^m\), so the periodised sum on
+the real line counts all passages even for projected radii exceeding
+one. Its mean is \(\lambda_N\) and each profile has height at most
+\(\pi^{a_*-m}=o(1)\). By \cref{remote:profiles} the conditional
+expectation differs from \(\lambda_N\) by \(o(1)\) in \(L^1\).
+Pair with the bounded test and apply \cref{homogeneous:haar}.
+
+\smallskip
+\noindent\emph{A valuation difference tending to plus infinity.}
+Write \(m=m_\pi\) for such a prime. Fix \(k\ge1\).
+Every shift \(j/\pi^{m+k}\) permutes the primitive centres of each
+denominator \(d\) with \(\ord_\pi d>m+k\), since the added numerator
+is a multiple of every prime divisor of \(d\). The remaining
+denominators use only grid points \(h/x\) with
+\(\pi^{\ord_\pi x-m-k}\mid h\) for large \(N\).
+Their total length is bounded by
+\[
+                \frac{2B}{N}\sum_x \pi^{m+k-\ord_\pi x}=o(1).
+\]
+Consequently \(U\) changes by \(o(1)\) in \(L^1\) under each such
+shift. In the pairing we may replace \(F_N\) by
+\[
+      \pi^{-k}\sum_{j\bmod\pi^k}F_N(t+j/\pi^{m+k})
+\]
+with \(o(1)\) error at fixed \(k\).
+Extract limits in \(\Z_\pi\) of all \(W_i/\pi^m\). At least one
+entry is a unit in the limit. By \cref{homogeneous:averages}, in
+the order \(N\to\infty\) then \(k\to\infty\), the displayed
+average differs by a vanishing \(L^2\) error from the evaluation
+of a conditional Haar average \(P\Phi\). This time one integrates
+out each box with nonzero limiting ordinary column and, in the
+other boxes, the free rows with rationally independent nonzero
+limiting entries after a fixed unimodular free basis change.
+Again at least one box or row disappears.
+By \eqref{remote:second} the paired error tends to zero in the
+same order. We evaluate \(P\Phi\) on the retained original columns
+at time \(t\), since this gives exactly the reduced observations
+of the divided columns at time \(\pi^m t\). The induction hypothesis
+therefore applies with the original \(U\), with no measurability
+condition on \(U\) in the divided time.
+
+\smallskip
+\noindent\emph{Two fixed valuation differences.}
+In the remaining groups \(x/T\) stays in a compact subset of
+\((0,\infty)\) or tends uniformly to infinity. The values
+\(a_\pi=\ord_\pi x\) are common to the group, and \(a_\pi-m_\pi\)
+is fixed for each \(\pi=p,q\). Put
+\[
+ \begin{gathered}
+ \Delta=p^{a_p}q^{a_q},\qquad
+ g=\prod_{\pi=p,q}\pi^{\min(a_\pi,m_\pi)},\qquad
+ R=\Delta/g,\\
+ z=x/\Delta,\qquad \widetilde W_i=W_i/g,\qquad
+ \widetilde T=T/g .
+ \end{gathered}
+\]
+Only \(R\) among the three divisibility parameters has to stay
+fixed. Now \((z,pq)=1\) and \(z/\widetilde T=(x/T)/R\).
+The box conditions persist under this common division. A bounded
+representation \(az=v\widetilde W_i\) would give \(ax=RvW_i\),
+contradicting \eqref{remote:far}.
+
+Let \(\mathcal C\) consist of all distinct grid points for the
+rows \(z\). For \(c\in\mathcal C\) of reduced denominator \(d\),
+choose \(c_*=h/d\) with \(h\) divisible by
+\(\Delta(pq)^{k_N}\), where \(k_N\to\infty\) is integral. The
+preimages under \(t\mapsto\Delta t\bmod1\) are
+\((c_*+j)/\Delta\bmod1\), \(0\le j<\Delta\). Since
+\((h+jd,d)=1\) and \((d,\Delta)=1\), their reduced denominators
+are exactly
+\[
+                   d'=d\Delta/\gcd(j,\Delta).
+\]
+This includes \(j=0\) and the centre \(0\bmod1\). The radius
+\(r_{d,j}=\Delta w_{d'}\) in the new time is determined by \(d,j\)
+alone. Whenever it is positive, the original assigned row \(x(d')\)
+supplies the row \(z=x(d')/\Delta\), with \(d\mid z\) and
+\(r_{d,j}\le B/(Nz)\). In particular, writing \(d(c)\) for the
+reduced denominator,
+\begin{equation}\label{remote:branches}
+ \lambda_j=\sum_{c\in\mathcal C}2r_{d(c),j}\le2B,\qquad
+             \frac1\Delta\sum_{0\le j<\Delta}\lambda_j=\lambda_N .
+\end{equation}
+
+Write \(\widetilde{\mathcal X}_N^{p,q}\) for the observations of
+the divided columns. On these data let \(\Phi_{N,j}\) apply in
+each box the integer shift \(\tau_{j\widetilde W_i}\), then
+division of time \(S_R\), then read \(\Phi\) on the reduced output.
+Indeed the original phase at \((s+j)/\Delta\) is
+\(\widetilde W_i(s+j)/R\). The shift subtracts
+\([E\mid A]j\widetilde W_i\) from the final column, leaving the
+real basis fixed. Division selects the row combinations with
+final label zero modulo \(R\), scaling the last coordinate by
+\(1/R\) in that basis. Thus the reduced result uses only the
+horizontal data, the last columns modulo \(R\), and the shifts
+modulo \(R\), by \cref{homogeneous:actions}. This is why the
+chosen two complete prime markings suffice. Both operations preserve
+the reference laws, the shift acting by a permutation of the
+uniform completions given the horizontal columns. Hence
+\[
+            \int\Phi_{N,j}\,d\nu_{p,q}=\int\Phi\,d\nu_0 .
+\]
+The tests \(\Phi_{N,j}\) range over a fixed finite collection of
+bounded continuous tests, since \(R\) is fixed and all shift
+residues lie in finite sets.
+
+Changing variables separately on every arc, including arcs that
+cross the end of a period, gives
+\begin{align}
+ \int_{\T} F_N U
+       &=\frac1\Delta\sum_{0\le j<\Delta} I_{N,j},\nonumber\\
+ I_{N,j}&=\sum_{c\in\mathcal C}
+   \int_{-r_{d(c),j}}^{r_{d(c),j}}
+      \Phi_{N,j}\big(\widetilde{\mathcal X}_N^{p,q}(c_*+v)\big)\,dv .
+       \label{remote:lift}
+\end{align}
+It suffices to prove
+\begin{equation}\label{remote:uniform}
+       I_{N,j}-\lambda_j\int\Phi\,d\nu_0=o(1)
+\end{equation}
+along every choice \(j=j_N\). This yields uniformity by choosing
+a maximiser of the absolute error for each \(N\), and the average
+in \eqref{remote:lift} then incurs no loss from large \(\Delta\).
+Along any subsequence we may pass further to fix \(\Phi_{N,j}\),
+denoted below by \(\Psi\).
+
+\smallskip
+\noindent\emph{Comparable real scales.}
+Suppose \(z\asymp\widetilde T\) uniformly. Put
+\(e=1/(N\widetilde T)\) and for each \(u\in\R\) define
+\[
+ \mathcal C_N(u)=
+ \{c\in\mathcal C\mid r_{d(c),j}>0,\ |u|e\le r_{d(c),j}\}.
+\]
+This selects whole denominator classes. The sets vanish outside
+a fixed bounded interval of \(u\), and
+\(e\#\mathcal C_N(u)\le e\sum_z z=O(1)\). For every fixed \(u\),
+\[
+ e\sum_{c\in\mathcal C_N(u)}
+ \left(\Psi\big(\widetilde{\mathcal X}_N^{p,q}(c_*+ue)\big)
+                       -\int\Psi\,d\nu_{p,q}\right)\longrightarrow0.
+\]
+Indeed, pass to a subsequence where \(e\#\mathcal C_N(u)\) has a
+limit. A zero limit suffices by boundedness. A positive limit
+allows \cref{remote:centres} with the uniform probability on the
+selected centres. Integrating in \(u\) by dominated convergence
+and using \(v=ue\) proves \eqref{remote:uniform}.
+
+\smallskip
+\noindent\emph{Faster rows.}
+Suppose \(\min_z z/\widetilde T\to\infty\). Pass to a subsequence
+where \(\lambda_j\) has a limit. A zero limit is immediate from
+boundedness. Otherwise choose \(c\) with probability
+\(2r_{d(c),j}/\lambda_j\) and then \(v\) uniformly in the
+corresponding interval of \eqref{remote:lift}. On reducing
+\(c_*+v\) modulo one, the density is the count of these arcs
+divided by \(\lambda_j\). Its \(L^2\) norm is bounded by
+\eqref{remote:second}, already proved without any equidistribution
+hypothesis. Thus the reduced observations at \(c_*+v\) are tight
+and their limits absolutely continuous with respect to \(\nu_0\).
+This assertion uses only the reduced observations, since a
+modulo-one reduction might change last-column markings.
+
+The real shears carrying observations at \(c_*\) to observations
+at \(c_*+v\) have parameters bounded in maximum norm by
+\[
+                   N|v|\widetilde T
+             \le B\max_z \widetilde T/z=o(1).
+\]
+They keep the transported frames. Thus the unsmoothed reduced
+observations have the same limits, and restoring the two compact
+prime markings preserves tightness. The centre probabilities
+depend only on the denominator, so every limit at \(c_*\) is
+invariant under \(T_p,T_q\) by the representative argument in
+\cref{remote:centres}. Now the reduced \emph{affine} law is already
+absolutely continuous. Ergodicity of \(T_p\) from
+\cref{homogeneous:shears} identifies it with \(\nu_0\). As before,
+the common multipliers \(T_{(pq)^k}\) restore both last-column
+markings, giving \(\nu_{p,q}\). The uniformly small shears give
+the same limit at \(c_*+v\). Taking the expectation of \(\Psi\)
+proves \eqref{remote:uniform}.
+
+Equations \eqref{remote:branches}--\eqref{remote:uniform} give the
+desired formula in the remaining groups. For each fixed
+\(\delta\) there are finitely many groups. The total omitted error
+is \(O(B\|\Phi\|_\infty\delta)\). Sending \(N\) to infinity before
+\(\delta\) to zero precludes a subsequence with a nonvanishing
+error, completing the induction and the proof.
+\end{proof}

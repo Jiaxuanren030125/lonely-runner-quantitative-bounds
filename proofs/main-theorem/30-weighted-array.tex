@@ -1,0 +1,734 @@
+\section{From weighted triples to a rectangular array}\label{graph:sec}
+
+The aim of this section is Proposition~\ref{graph:grid}. It extracts
+four or five fixed rows with many common columns. Both the rows and the
+columns carry their original speed labels. The proof first uses the times
+of the hits to bound divisibility in a single triple. It then counts
+paths of triples and finally removes exceptional tuples within each
+column. These last two operations require no synchronization of the
+times on different edges.
+
+\begin{assumption}[Weighted triples]\label{graph:input}
+Let $N\to\infty$. Work on the representative on which the times are
+measured, with $n\le N$ distinct positive integer speeds at most $N^C$
+for fixed $C$. The speeds start together and may have a common factor.
+For each ordered triple $e=(x,y,z)$ of distinct speeds allow at most one
+primitive integer vector $h=(h_x,h_y,h_z)$ with all entries nonzero and
+\[
+ h_xx+h_yy+h_zz=0,\qquad
+ N^\kappa\le H=\max_i |h_i|\le N^{1+o(1)}
+\]
+for fixed $\kappa>0$. Each such triple has a pair with
+\[
+ L(i,j)=\frac{\max(i,j)}{\gcd(i,j)}
+        \ \ge\ N^{b_{\mathrm{hi}}-o(1)},\qquad b_{\mathrm{hi}}\ge 2.856
+\]
+where $b_{\mathrm{hi}}$ is fixed. We take $b_{\mathrm{hi}}=2.856$
+unless a stronger lower bound is specified.
+
+Give $e$ a nonnegative measurable weight $\omega_e(t)$ on $\R/\Z$.
+Where it is positive, all three speeds satisfy $|it-m_i|\le 1/N$ for
+their actual nearest integers $m_i$, the three centres $m_i/i$ are
+distinct modulo one, and $\sum_i h_i m_i=0$. For any two fixed slots
+and two fixed speeds in them, the sum over all completions of
+$\omega_e(t)$ is at most $N^{o(1)}$ pointwise. All errors are uniform.
+Suppose that
+\begin{equation}\label{graph:mass}
+ W_e=N^2\int_{\R/\Z}\omega_e(t)\,dt,\qquad
+ \sum_e W_e\ge N^{2-o(1)}.
+\end{equation}
+\end{assumption}
+
+Call a family retaining the lower bound in \eqref{graph:mass}
+\emph{saturated}. All extractions below may pass to subsequences. An
+exponent $a$ of a positive quantity means that the quantity is
+$N^{a+o(1)}$ uniformly on the current family. We use repeatedly that
+an integer in $[1,N^{O(1)}]$ has $N^{o(1)}$ divisors, also uniformly.
+Indeed, given $\epsilon>0$, bound $k+1$ by $p^{\epsilon k}$ for
+$p\ge 2^{1/\epsilon}$ and by a constant times $p^{\epsilon k}$ for
+each of the finitely many smaller primes. Fixed-length signed
+factorizations of a nonzero integer of polynomial size therefore cost
+only $N^{o(1)}$ choices.
+
+\subsection{The information supplied by actual hits}
+
+We use $i,j,k$ for the three slots in any order and also for the speeds
+occupying them. Put
+\begin{equation}\label{graph:normal}
+ g=\gcd(x,y,z),\qquad d_i=\frac{\gcd(j,k)}g,\qquad
+ X_i=\frac{i}{g d_jd_k},\qquad r_i=\frac{h_i}{d_i}.
+\end{equation}
+The $d_i$ are pairwise coprime and $d_i$ is coprime to $i/g$, so the
+speed equation gives $d_i\mid h_i$. The $X_i$ are integers and are
+pairwise coprime since $\gcd(i/g,j/g)=d_k$. Thus
+\begin{equation}\label{graph:basic}
+ \sum_i r_iX_i=0,\qquad \gcd(r_x,r_y,r_z)=1,\qquad
+ \gcd(r_j,r_k)=\gcd(r_j,X_i)=\gcd(r_k,X_i).
+\end{equation}
+For the last equality a common divisor of $r_j,r_k$ divides $X_i$ by
+primitivity. A common divisor of $r_j,X_i$ divides $r_k X_k$ and is
+coprime to $X_k$.
+
+\begin{lemma}\label{graph:weights}
+Let $K_N=N^{o(1)}$ bound the pointwise sums in
+Assumption~\ref{graph:input}. Then
+\begin{equation}\label{graph:div}
+ W_e\le\frac{8K_N}{H},\qquad
+ \sum_{k:\,D\mid r_k}W_{ijk}\le\frac{8K_N}{D}
+ \quad(D\in\N,\ D\ge1).
+\end{equation}
+The second estimate fixes $i,j$ in their original slots and permits
+any $D$ chosen for this pair.
+\end{lemma}
+
+\begin{proof}
+Set $\mathbf v=(x,y,z)/g$ and $V=\max_i v_i$. Replacing $t$ by
+$u=gt\bmod 1$ preserves uniform measure. Subtract
+$\lfloor gt\rfloor\mathbf v$ from the vector of nearest integers,
+obtaining $\mathbf m'$. On the support of the weight,
+\[
+ \mathbf v\times\mathbf m'=\tau h,\qquad
+ \tau\in\Z\setminus\{0\},\qquad |\tau|H\le 2V/N.
+\]
+Indeed the cross product is orthogonal to the plane spanned by the
+two vectors, which are independent by distinctness of the centres.
+Primitivity gives integrality and the errors $\mathbf m'-u\mathbf v$
+give the bound. For fixed $\tau$ all solutions $\mathbf m'$ lie in
+one class modulo $\Z\mathbf v$ since $\mathbf v$ is primitive. Its
+largest speed coordinate confines $u$ to an arc of length at most
+$2/(NV)$. There are at most $4V/(NH)$ nonzero choices of $\tau$.
+Multiplying by the pointwise bound proves the first assertion.
+
+For a fixed pair the corresponding component of the cross product
+gives
+\[
+ J_{ij}=\frac{i m_j-jm_i}{\gcd(i,j)}=\pm\tau r_k\ne0.
+\]
+We have $|J_{ij}|\le 2L(i,j)/N$. At most $4L(i,j)/(ND)$ nonzero
+multiples of $D$ are possible, each with time measure at most
+$2/(NL(i,j))$ by the same integer-class argument applied to the pair
+divided by its gcd. The event $D\mid J_{ij}$ depends only on the
+pair and time, so on this event we can sum the weights pointwise
+before integrating. This gives the second assertion.
+\end{proof}
+
+Fix an ordered choice $u>v$ of the high pair and denote the remaining
+slot by $k_0$. There are only six choices, so saturation persists for
+one of them. Discarding $W_e<N^{-2}$ costs at most $N$ in total.
+Use dyadic intervals to fix a saturated class of $H$ and $W_e$ and
+pass to limiting exponents
+\begin{equation}\label{graph:weightclass}
+ H=N^{\alpha+o(1)},\qquad W_e=N^{-w+o(1)},\qquad
+ \kappa\le\alpha\le w\le 1 .
+\end{equation}
+There are only $O((\log N)^2)$ pairs of intervals. The bound on $w$
+uses \eqref{graph:div} and at most $N^3$ triples. By the pair estimate
+the total weight is at most $N^{2+o(1)}$, so the class has
+$N^{2+w+o(1)}$ edges. All later saturated subfamilies have this same
+size exponent. In particular the degree of any fixed pair is at most
+$N^{w+o(1)}$.
+
+We may fix \emph{exact} values of $g,d_x,d_y,d_z$ in succession.
+Each label divides the speeds in two specified slots. For its value $t$
+let $n_1(t),n_2(t)$ count speeds divisible by $t$ in these slots and
+let $W(t)$ be the total weight having this label. By \eqref{graph:div}
+and the divisor estimate,
+\[
+ W(t)\le N^{o(1)}n_1(t)n_2(t),\qquad
+ \sum_t n_i(t)\le N^{1+o(1)},\qquad
+ \sum_t\sqrt{W(t)}\le N^{1+o(1)} .
+\]
+The last bound follows by Cauchy--Schwarz. Since
+$\sum_t W(t)\le\max_t\sqrt{W(t)}\sum_t\sqrt{W(t)}$, a single value
+retains saturation. In particular $X_i$ now depends only on the
+speed in its own slot and determines that speed.
+
+For any fixed $\nu>0$ and integer $1\le M\le N^{O(1)}$, the total
+weight with $\gcd(r_k,M)\ge N^\nu$ at fixed $i,j$ is at most
+$N^{-\nu+o(1)}$, by summing \eqref{graph:div} over divisors of $M$.
+Take $M=i$ and use \eqref{graph:basic}. After discarding the exceptions
+for all slot orders we can assume
+\begin{equation}\label{graph:gcd}
+ \gcd(r_j,r_k)=\gcd(r_j,X_i)\le N^{o(1)}.
+\end{equation}
+Here and below a threshold can tend to zero sufficiently slowly.
+For each fixed $\nu=1/l$, the discarded weight divided by the current
+weight tends to zero. Take successive ranges of $N$ on which this
+ratio is at most $1/l$, with $l\to\infty$. Finally fix dyadic classes
+and limiting exponents
+\begin{equation}\label{graph:scales}
+ X_i=N^{s_i+o(1)},\quad |r_i|=N^{\rho_i+o(1)},\quad
+ d_i=N^{\delta_i+o(1)},\qquad
+ \theta_i=\alpha-\rho_i\ge\delta_i .
+\end{equation}
+
+\subsection{Divisors determined by a pair}
+
+\begin{lemma}\label{graph:sieve}
+On a further saturated family there exist positive integers
+$D_{ij}=D_{ij}(i,j)$ for the six ordered slot pairs such that
+\begin{equation}\label{graph:resid}
+ D_{ij}\mid r_i,\qquad D_{ij}=N^{c_{ij}+o(1)},\qquad
+ R_{ij}=\frac{r_i}{D_{ij}},\qquad
+ |R_{ij}|=N^{\iota_{ij}+o(1)},\quad \iota_{ij}=\rho_i-c_{ij}.
+\end{equation}
+They satisfy $\iota_{ij}+\iota_{ji}\ge w$. At each fixed pair $i,j$
+the following two estimates hold for both choices $P=R_{ij}$ and
+$P=r_k$, where $k$ is the remaining slot. For some fixed $\eta>0$,
+\begin{equation}\label{graph:strong}
+ \max_{1\le M\le N^4}\#\{k:\gcd(P,M)\ge N^{.1}\}
+ \le N^{w-\eta}.
+\end{equation}
+There is also a sequence $\nu_N\downarrow0$ for which, writing
+$E_0$ for the number of edges in the family and $D_{\max}=N^{o(1)}$
+for the largest of the pairwise gcds in \eqref{graph:gcd},
+\begin{equation}\label{graph:slow}
+ \max_{1\le M\le N^4}\#\{k:\gcd(P,M)\ge N^{\nu_N}\}
+ =o\left(\frac{E_0}{N^2 D_{\max}\log N}\right).
+\end{equation}
+The maxima are over integers. Every pair of positive degree can be
+required to have degree at least $E_0/(12N^2)$.
+\end{lemma}
+
+\begin{proof}
+Among all subsequences and saturated subfamilies with six functions
+as in \eqref{graph:resid}, maximize $\sum_{i\ne j}c_{ij}$.
+Initially one can take all divisors equal to one. The supremum is
+attained. Take witnesses approaching it and pass to a convergent
+subsequence of their six exponent vectors in $[0,1]^6$. From the
+$l$th witness choose one table with $N$ strictly increasing and
+with each uniform exponent error and the shortfall in the exponent
+of total weight at most $1/l$. These tables realize the limiting sum.
+
+For every fixed $\nu>0$ there is an $\eta_\nu>0$ such that
+\begin{equation}\label{graph:maximal}
+ \sum_{i,j}\max_{1\le M\le N^4}
+ \sum_{k:\,\gcd(R_{ij},M)\ge N^\nu} W_{ijk}
+ \le N^{2-\eta_\nu}.
+\end{equation}
+The outer sum ranges over speed labels in two prescribed slots.
+Otherwise the left side is at least $N^{2-o(1)}$ on a subsequence.
+For each pair choose a maximizing $M$, then a divisor $t\mid M$,
+$t\ge N^\nu$, maximizing the weight with $t\mid R_{ij}$.
+Pairs with no such divisor can be omitted. The divisor bound shows
+that the selected edges still form a saturated family. Replace $D_{ij}$
+there by $tD_{ij}$, retaining the other five divisors. Fixing a
+dyadic interval for $t$ and taking limiting exponents now increases
+the sum by at least $\nu$, a contradiction.
+
+For fixed $i,j$, enumerating the signed $R_{ij},R_{ji}$ fixes
+$h_i,h_j$. The nonzero integer $h_i i+h_j j$ has $N^{o(1)}$
+signed divisors $h_k$, each determining $k$. Comparison with the
+$N^{2+w+o(1)}$ edges gives $\iota_{ij}+\iota_{ji}\ge w$.
+
+We detail the passage from \eqref{graph:maximal} to individual pairs.
+For each fixed $\nu$ the sum over pairs of the maximal exceptional
+\emph{counts} for $P=R_{ij}$ or $r_k$ is at most
+$N^{2+w-\eta'_\nu}$ for some $\eta'_\nu>0$. For the former divide
+\eqref{graph:maximal} by the least weight in the class. For the latter
+use \eqref{graph:div} and enumerate the large divisors of each test
+integer. Delete all edges at pairs for which either exceptional
+count exceeds $N^{w-\eta'_\nu/2}$. There are at most
+$O(N^{2-\eta'_\nu/2})$ such pairs and each degree is at most
+$N^{w+o(1)}$. Perform this deletion for $\nu=.1$ in every slot
+order. Also perform it for $\nu=1/l$ with $l$ tending to infinity
+slowly enough that the deleted fraction tends to zero and the count
+threshold is at most the original edge count divided by
+$lN^2D_{\max}\log N$, using the maximum before deletion.
+Both requirements hold eventually for each fixed $l$ by
+\eqref{graph:gcd}. The extra factor leaves room to split a pair
+according to a gcd later.
+
+Let $E'$ be the remaining edge count. While a pair has positive
+degree smaller than $E'/(12N^2)$ delete its incident edges.
+There are at most $3N^2$ unordered choices of two slots with labels,
+so at most $E'/4$ edges are lost. The resulting $E_0$ is comparable
+to the original edge count. Exceptional counts only decrease, which
+proves both estimates and the degree assertion.
+\end{proof}
+
+\subsection{An anchor and the first crossing of a height bound}
+
+The maximum $U=\max_i(s_i+\rho_i)$ occurs at least twice, by
+\eqref{graph:basic}. Call a slot $x$ eligible if, with $y,z$ the
+other two slots,
+\[
+ \max(\iota_{yx},\iota_{zx})\ge\min(\iota_{xy},\iota_{xz}).
+\]
+Two distinct slots cannot both fail this condition, since each
+failure would give a strict inequality in the opposite direction
+for their two exponents. Choose an eligible $x$ attaining $U$.
+For the rest of the argument use this $x$ as the anchor. Define
+\[
+ \tau=\max(\iota_{yx},\iota_{zx}),\qquad
+ \mu=\min(\iota_{yx},\iota_{zx}),\qquad
+ \ell=\theta_y+\theta_z .
+\]
+By Lemma~\ref{graph:sieve}, $\tau\ge w/2>0$, as one sees by choosing
+the smaller of the two exponents $\iota_{xy},\iota_{xz}$.
+The high pair gives $d_vX_u=L(u,v)$, so
+\begin{equation}\label{graph:height}
+ \begin{aligned}
+ s_x=U-\rho_x
+ &\ge b_{\mathrm{hi}}-\delta_v+\rho_u-\rho_x\\
+ &= b_{\mathrm{hi}}-\ell+\theta_{k_0}+\theta_v-\delta_v
+ \ \ge\ b_{\mathrm{hi}}-\ell .
+ \end{aligned}
+\end{equation}
+This argument allows $x$ to differ from $u$.
+
+For each actual anchor speed $x$ form a bipartite graph with the
+actual $y$ and $z$ labels on its two sides and the surviving triples
+as edges. The same speed on different sides gives distinct vertices.
+For a vertex of speed $i$ put $V_i=D_{ix}X_i$. This is fixed at
+the vertex. On a step from $i$ to $j$, set $p=R_{ix}$ and $q_1=R_{jx}$
+for that edge. The signed coefficients obey
+\begin{equation}\label{graph:step}
+ pV_i+q_1V_j=-r_x X_x .
+\end{equation}
+
+For each fixed length $k\ge1$ and starting side there are at least
+$N^{2+kw-o(1)}$ walks for which all $2k$ signed step coefficients
+have pairwise gcd at most $N^{o(1)}$. The first step has $E_0$
+choices. At each later step test the absolute values of all earlier
+coefficients by \eqref{graph:slow}. These are at most $N^4$.
+The arriving coefficient divides the arriving $r_j$, so the two
+tests in the lemma control both ends of the new edge. At most
+$o(E_0/N^2)$ choices are lost, whereas the minimum positive degree
+is at least $E_0/(12N^2)$. The two coefficients on a single edge
+already satisfy \eqref{graph:gcd}. These statements apply with $k$
+fixed before taking $N$ large.
+
+\begin{lemma}\label{graph:spacing}
+For these walks write $p_j,q_j$ for the signed coefficients on
+step $j$ and
+\[
+ \frac{P}{R}=\prod_{j=1}^k\frac{-p_j}{q_j}
+ \quad\text{in lowest terms with }R>0.
+\]
+Let $A_k$ and $B_k$ be the sums of the exponents $\iota_{ix}$ on
+the departing and arriving sides respectively, counted with repetitions.
+For fixed actual anchor and endpoints there are at most
+\begin{equation}\label{graph:directions}
+ N^{o(1)}\big(1+N^{A_k+B_k-s_x}\big)
+\end{equation}
+such rational values. Each value determines the step coefficients
+up to $N^{o(1)}$ choices.
+\end{lemma}
+
+\begin{proof}
+The common divisor cancelled from the two products is at most
+$\prod_{i,j}\gcd(p_i,q_j)=N^{o(1)}$. Thus $|P|=N^{A_k+o(1)}$
+and $R=N^{B_k+o(1)}$. Restoring the signed common factor $h_0$
+and factoring each product into $k$ signed factors gives the last
+assertion. With $V_{\rm in},V_{\rm out}$ the two endpoint values,
+successive use of \eqref{graph:step} gives
+\[
+ X_x\mid h_0(PV_{\rm in}-RV_{\rm out}).
+\]
+For two different values, $X_x$ therefore divides
+$h_0\widetilde h_0 V_{\rm in}(P\widetilde R-\widetilde P R)$.
+By \eqref{graph:gcd}, $\gcd(V_{\rm in},X_x)\le N^{o(1)}$, since
+$D_{ix}\mid r_i$ and $X_i$ is coprime to $X_x$. The nonzero
+cross difference has absolute value at least $N^{s_x-o(1)}$.
+The fractions lie in an interval of length $N^{A_k-B_k+o(1)}$
+and are separated by at least $N^{s_x-2B_k-o(1)}$. This proves
+\eqref{graph:directions}.
+\end{proof}
+
+\begin{lemma}\label{graph:crossing}
+One has $w\ge\alpha>1/2$.
+\end{lemma}
+
+\begin{proof}
+For a specified walk product, fix one of the possible step
+factorizations and the starting vertex. To recover step $j$,
+\eqref{graph:step} determines $r_x$ in at most one residue class
+modulo $|q_j|/\gcd(q_j,X_x)$. This modulus has exponent
+$\iota_{ix}$ for the arriving slot $i$, by \eqref{graph:gcd}.
+Since $|r_x|\le N^{\alpha+o(1)}$, there are at most
+$N^{\alpha-\iota_{ix}+o(1)}$ choices. Each fixes $V_i$.
+Enumerating $D_{ix}\mid V_i$ then recovers $X_i$ and the actual
+speed with only $N^{o(1)}$ choices. Each ordered triple has at most
+one selected edge. Consequently the walk count is at most
+\[
+ N^{3+k\alpha-B_k+o(1)}\big(1+N^{A_k+B_k-s_x}\big)
+\]
+by Lemma~\ref{graph:spacing}, allowing $N^3$ choices of anchored
+endpoints. Comparing with the lower bound and using $w\ge\alpha$
+gives
+\[
+ B_k\le 1+\max(0,A_k+B_k-s_x).
+\]
+The reverse orientation interchanges $A_k,B_k$. Choose the first
+length for which $\max(A_k,B_k)>1$ and orient the walk so that
+$B_k$ is this maximum. Such a fixed length exists since $\tau>0$.
+The preceding two sums are at most one, and the smaller increment
+is $\mu$. Hence $A_k\le1+\mu$ and $s_x\le1+A_k\le2+\mu$.
+On the other hand, \eqref{graph:height} gives
+\[
+ s_x\ge 2.856-2\alpha+\rho_y+\rho_z
+       \ge 2.856-2\alpha+\tau+\mu .
+\]
+Thus $2\alpha\ge .856+\tau\ge .856+\alpha/2$, proving the claim.
+\end{proof}
+
+\subsection{Elimination of the middle vertex}
+
+Name the two nonanchor slots so that $a=\iota_{zx}\ge b=\iota_{yx}$.
+Set
+\[
+ \lambda=1-\alpha,\qquad c=c_{yx}+c_{zx},\qquad d=a+b,\qquad
+ Q_0=2.856-\ell,\qquad Q'=s_x,\qquad E=Q'-Q_0 .
+\]
+Here $E$ is a nonnegative real exponent and $E_0$ denotes the edge
+count as before.
+
+\begin{lemma}\label{graph:params}
+The exponents of the saturated family satisfy
+\begin{equation}\label{graph:exp}
+ \begin{gathered}
+ \lambda,\ell,c\ge0,\qquad 1-\lambda\le w\le1,\qquad
+ 2\lambda+\ell+2c\le .144,\\
+ d=2-2\lambda-\ell-c,\qquad
+ 1-\lambda\ge a\ge b\ge 1-\lambda-\ell-c\ge .856+\lambda,\\
+ Q'=Q_0+E\le1+2d-2w\le3,\qquad E\ge b_{\mathrm{hi}}-2.856 .
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take walks of length two going from the $y$ side through the $z$
+side and back to the $y$ side, with the small gcds used in
+Lemma~\ref{graph:spacing}. Write the two edges as
+\[
+ p_i V_z+q_i V_{y_i}=-r_{x,i}X_x,\qquad i=1,2 .
+\]
+Here $p_i$ is the signed residual at the middle vertex on edge $i$,
+so $|p_i|=N^{a+o(1)}$. In particular $a=\tau>0$. Eliminating $V_z$
+gives
+\begin{equation}\label{graph:elim}
+ T=p_1q_2V_{y_2}-p_2q_1V_{y_1}
+    =(p_2r_{x,1}-p_1r_{x,2})X_x .
+\end{equation}
+If $T=0$ then $p_1\mid p_2r_{x,1}$, which is impossible since
+$\gcd(p_1,p_2)$ and $\gcd(p_1,r_{x,1})$ are both at most $N^{o(1)}$.
+The second bound uses \eqref{graph:gcd} on the first edge.
+
+Fix $x,y_1,y_2$. The walk product $p_2q_1/(p_1q_2)$ has at most
+$N^{o(1)}(1+N^{2d-s_x})$ possible values. For each, fix one of
+the $N^{o(1)}$ choices of the four signed coefficients from
+Lemma~\ref{graph:spacing}. The left side of \eqref{graph:elim}
+is then known. The divisor $D_{xz}$ divides both $r_{x,1}$ and
+$r_{x,2}$, hence divides the known nonzero integer $T/X_x$, of
+polynomial size. Enumerate it. Also $D_{xy_1}$ is known from the
+first endpoint. Take $D$ to be the one of $D_{xz},D_{xy_1}$ for
+which the exponent of $|r_{x,1}/D|$ is smaller. By eligibility
+this exponent is at most $a$.
+
+For each such choice
+\[
+ D X_x(r_{x,1}/D)\equiv -q_1 V_{y_1}\pmod{|p_1|}.
+\]
+A candidate belonging to a genuine walk has
+$\gcd(p_1,D X_x)\le\gcd(p_1,r_{x,1})\gcd(p_1,X_x)\le N^{o(1)}$.
+We may discard choices violating this bound. The quotient is thus
+in at most one class of modulus $N^{a+o(1)}$ and has $N^{o(1)}$
+possible values. The first edge now gives $V_z$ and factoring
+$V_z=D_{zx}X_z$ recovers the middle speed up to $N^{o(1)}$ choices.
+Each choice specifies the two ordered triples.
+
+Comparing with the lower bound $N^{2+2w-o(1)}$ for the walk count
+yields
+\[
+ 2+2w\le3+\max(0,2d-s_x).
+\]
+Since $w>1/2$, we obtain $s_x\le1+2d-2w$. By definition
+$d=2\alpha-\ell-c$ and $a\le\alpha$. Using
+\eqref{graph:height} in this upper bound gives
+\[
+ 2\lambda+\ell+2c+2(w-\alpha)\le3-b_{\mathrm{hi}}\le .144 .
+\]
+Finally $b=d-a\ge\alpha-\ell-c$ and $1+2d-2w\le 1+2\alpha$.
+These are \eqref{graph:exp}.
+\end{proof}
+
+\subsection{Columns over a common modulus}
+
+For each edge define
+\begin{equation}\label{graph:entry}
+ \begin{gathered}
+ d_0=\gcd(r_y,r_z),\qquad q=X_x/d_0,\qquad
+ D'_{ix}=D_{ix}/\gcd(D_{ix},d_0)\quad(i=y,z),\\
+ A=-r_z/(d_0D'_{zx}),\qquad B=r_y/(d_0D'_{yx}),\qquad t=A/B .
+ \end{gathered}
+\end{equation}
+Write $A,B$ with the opposite signs if needed to make $B>0$.
+The value $d_0$ has size $N^{o(1)}$ and divides $X_x$ by
+\eqref{graph:basic}--\eqref{graph:gcd}. Since $d_0D'_{ix}$ is the
+least common multiple of $d_0$ and $D_{ix}$, it divides $r_i$.
+The two integers $r_y/d_0,r_z/d_0$ are coprime to each other and
+to $q$, again by \eqref{graph:basic}. Thus the entries $A,B$ are
+coprime, and $A,B,D'_{yx},D'_{zx},X_y,X_z$ are all units modulo $q$.
+Dividing the speed equation by $d_0$ gives
+\begin{equation}\label{graph:units}
+ \begin{gathered}
+ q=N^{Q'+o(1)},\qquad |A|=N^{a+o(1)},\qquad B=N^{b+o(1)},\\
+ t\equiv u_y v_z\pmod q,\qquad
+ u_y=X_y D'_{yx},\qquad v_z=(X_zD'_{zx})^{-1}\pmod q .
+ \end{gathered}
+\end{equation}
+For fixed $x,d_0$, the first factor depends only on the row $y$
+and the second only on the column $z$. The entries $A,B$ may each
+depend on the entire edge. Dividing out $d_0$ before forming these
+unit factors accounts also for primes dividing both $d_0$ and $q$.
+
+\begin{lemma}[Active columns]\label{graph:active}
+We can fix $x,d_0$ and a set of column labels $z$ with row sets
+$\mathcal Y_z$ of positive-weight edges $(x,y,z)$. Write
+$m_z=|\mathcal Y_z|$. Then
+\begin{equation}\label{graph:degrees}
+ m_z\ge N^{w-o(1)},\qquad \sum_z m_z\ge N^{1+w-o(1)} .
+\end{equation}
+In any one such column, for all positive integers $D$ and all
+$t_0\in\Q$,
+\begin{equation}\label{graph:column}
+ \#\{y:D\mid B\}\le N^{w+o(1)}/D,\qquad
+ \#\{y:t=t_0\}\le N^{w-b+o(1)}.
+\end{equation}
+For some fixed $\eta_1>0$,
+\begin{equation}\label{graph:testA}
+ \max_{1\le M\le N^4}\#\{y:\gcd(A,M)\ge N^{.1}\}
+ \le N^{-\eta_1}m_z .
+\end{equation}
+For each fixed $r\in\{4,5\}$, all but $o(m_z^r)$ ordered
+$r$-tuples in the column have distinct rows and all $2r$ entries
+$A_i,B_i$ pairwise of gcd at most $N^{o(1)}$. All statements
+are uniform in the active columns.
+\end{lemma}
+
+\begin{proof}
+There are at most $N^{2+o(1)}$ groups indexed by $(x,z,d_0)$,
+using $d_0\le N^{o(1)}$. Retain those with size at least the mean
+over nonempty groups divided by $\log N$. This costs at most
+$E_0/\log N$ edges and gives the first bound in
+\eqref{graph:degrees}. Choose $x,d_0$ maximizing the remaining
+edge count. There are at most $N^{1+o(1)}$ choices, giving the
+second bound. Each remaining edge in a fixed column is now
+identified by its row.
+
+Because $B\mid r_y$, \eqref{graph:div} for fixed $x,z$ divided by
+the least edge weight proves the first bound of
+\eqref{graph:column}. Given $t_0$ occurring in this column, its
+reduced denominator is $B$, giving the second bound.
+We have $A\mid R_{zx}$ from \eqref{graph:entry}, so
+\eqref{graph:strong} applied to $z,x$ and the lower bound on $m_z$
+give \eqref{graph:testA} with, for example, $\eta_1=\eta/2$.
+
+For the last assertion, the degree cut here has the lower bound
+\[
+ \frac{E_0}{N^2 D_{\max}\log N}=N^{w-o(1)} .
+\]
+Thus \eqref{graph:slow} gives exceptional counts $o(m_z)$ even
+after splitting the vertices by $d_0$.
+For the next row of a tuple test the absolute values of all
+entries already chosen. There are at most eight such integers,
+each at most $N^4$. The two tests for $R_{zx}$ and $r_y$ exclude
+only $o(m_z)$ rows, and repeated rows cost $O(1)$ further choices.
+The two entries within an edge are already coprime. Summing over
+the fixed number of steps proves the assertion.
+\end{proof}
+
+\subsection{Incompatible shortest directions}
+
+Fix the data in Lemma~\ref{graph:active}. For each pair of distinct
+row labels $y_i,y_j$ fix a reduced Euclidean basis for
+\begin{equation}\label{graph:lattice}
+ \Lambda_{ij}=\{(P,R)\in\Z^2:P\equiv u_{y_i}u_{y_j}^{-1}R
+                    \pmod q\}.
+\end{equation}
+This lattice has index $q$. Take a shortest nonzero vector first.
+It is primitive in the lattice, so it extends to a basis by
+B\'ezout's identity in lattice coordinates. Subtract an integer
+multiple of the first vector from the second to make its projection
+on the first at most half the first length in absolute value.
+The angle has sine at least $\sqrt{3}/2$ by minimality, so the first
+length is $O(\sqrt q)$. Neither of its coordinates vanishes for large
+$N$, since a nonzero axial vector has length at least $q$. Break ties
+once for each unordered pair. For the reverse orientation swap the
+two coordinates in both basis vectors. Write $f_{ij}$ for the ratio
+of the first coordinate to the second in the shortest vector. Thus
+$f_{ji}=1/f_{ij}$. These choices use only the row labels and fixed
+data, before any selection of common columns.
+
+\begin{lemma}\label{graph:short}
+In every active column the number of ordered triples of distinct rows
+with $f_{13}=f_{12}f_{23}$ is $o(m_z^3)$, uniformly in the column.
+\end{lemma}
+
+\begin{proof}
+Write a shortest vector as $h_1(P,R)$ with $\gcd(P,R)=1$ and
+$R>0$. Its rational height $J_*=\max(|P|,R)$ satisfies
+$|h_1|J_*\ll\sqrt q$. For two rows of this column write
+$t_i=A_i/B_i$ as in \eqref{graph:entry}. By
+\eqref{graph:units}--\eqref{graph:lattice}, for the corresponding
+ordered pair we have
+\begin{equation}\label{graph:shortmod}
+ R t_i\equiv P t_j\pmod M,\qquad
+ M=\frac q{\gcd(q,h_1)},\qquad M/J_*\gg\sqrt q .
+\end{equation}
+Keeping $M$ here is essential since the shortest vector can have
+nontrivial content in $\Z^2$.
+
+For a triple satisfying the equality in the statement, permute its
+rows so that the largest of the three rational heights occurs for
+the first two. The equality and its permutations hold by reciprocity.
+Fix those two actual rows and write
+\[
+ f_{21}=P_2/R_2,\qquad H_0=\max(|P_2|,R_2),\qquad f_{31}=P/R
+\]
+in lowest terms with positive denominators. The height of
+$f_{32}=f_{31}/f_{21}$ is also at most $H_0$. For the variable third
+row fix the divisor $M\mid q$ in \eqref{graph:shortmod} for $f_{31}$,
+a dyadic interval $J\le J_*<2J$, and the divisors
+\[
+ d_1=\gcd(P,P_2),\qquad d_2=\gcd(R,R_2).
+\]
+These data have only $N^{o(1)}$ possible values. Put $P'=P/d_1$
+and $R'=R/d_2$. The reduced coordinates of $f_{32}$, up to common
+sign, are $P'(R_2/d_2)$ and $R'(P_2/d_1)$. If $|P_2|=H_0$, this
+gives $R'\le d_1$ while $|P'|\le2J/d_1$. If $R_2=H_0$, it gives
+$|P'|\le d_2$ while $R'\le2J/d_2$. Thus the product of the two
+uniform coordinate bounds for this class is at most $2J$.
+
+Consider the nonzero vector
+\[
+ (U_1,U_2)=(R'A_3,P'B_3),\qquad
+ d_2U_1\equiv d_1 t_1 U_2\pmod M .
+\]
+The congruence defines a lattice of index $M$ because
+$\gcd(d_1,d_2)=1$ and $t_1$ is a unit. Its vectors here lie in a
+rectangle with half-length product at most $JN^{d+o(1)}$. In an
+index-$M$ lattice a rectangle centred at zero with half-lengths
+$S,T$ contains $O(1+ST/M)$ rational directions. Indeed, after
+rescaling the rectangle to the unit square about the origin, the
+determinant of any two nonparallel vectors has absolute value at
+least $M/(ST)$, while their lengths are at most $\sqrt2$. Their
+angles modulo $\pi$ are thus separated by at least $M/(2ST)$.
+By \eqref{graph:shortmod} the number of directions here is at most
+$N^{\beta+o(1)}$, where
+\begin{equation}\label{graph:beta}
+ \beta=d-Q_0/2=.572-2\lambda-\ell/2-c,\qquad .428\le\beta\le.572 .
+\end{equation}
+
+Let $B_{\rm rem}=B_3/\gcd(B_3,R')$. It divides the positive
+denominator of $U_1/U_2$ in lowest terms because $\gcd(A_3,B_3)=1$.
+If $B_{\rm rem}\ge N^{.59}$, enumerate this divisor of the fixed
+direction denominator and apply \eqref{graph:column}. There are
+at most $N^{w-.59+o(1)}$ actual third rows per direction, giving
+at most $N^{w-.018+o(1)}$ rows altogether in the class.
+
+For $B_{\rm rem}<N^{.59}$ divide both coordinates by
+$\gcd(B_3,R')\ge N^{b-.59-o(1)}$. This divisor is coprime to $M$
+since $B_3$ is a unit modulo $q$, so the new vectors lie in the
+same lattice. Their common rectangle now has half-length product
+$o(M)$, since by \eqref{graph:exp} and \eqref{graph:beta},
+\[
+ 2(b-.59)-\beta\ge .248-1.5\ell-c\ge .032 .
+\]
+There is at most one direction. If $B_{\rm rem}\ge N^{.1}$ its
+denominator gives at most $N^{w-.1+o(1)}$ rows as before.
+Otherwise $R'\ge N^{b-.1-o(1)}$ and
+$|P'|\le 2J/R'\le N^{1.6-b+o(1)}$, as $J\ll\sqrt q$ and $Q'\le3$.
+The absolute reduced numerator of the direction is divisible by
+\[
+ \frac{|A_3|}{\gcd(A_3,P')}\ge N^{d-1.6-o(1)}
+                    \ge N^{.256-o(1)} .
+\]
+This numerator is positive and at most $N^4$ by the original
+coordinate bounds. Using it as $M$ in \eqref{graph:testA} bounds
+the number of remaining rows by $N^{-\eta_1}m_z$.
+All savings are fixed powers and absorb the $N^{o(1)}$ choices
+of classes. Summing over the first two rows and boundedly many
+permutations proves the claim.
+\end{proof}
+
+\subsection{Extraction with the original column labels}
+
+\begin{proposition}[Common columns]\label{graph:grid}
+Under Assumption~\ref{graph:input} we may pass to a subsequence
+with the fixed exponents \eqref{graph:exp} and active columns of
+Lemma~\ref{graph:active}. Take $r=4$ or $5$. In each active column
+one may prescribe any additional forbidden set of $o(m_z^r)$ ordered
+$r$-tuples, uniformly in $z$. There are distinct fixed speeds
+$y_1,\ldots,y_r$ and a set $\mathcal Z$ of at least $N^{m-o(1)}$
+distinct original labels $z$ such that the following hold.
+\begin{enumerate}
+\item In each selected column the tuple avoids the forbidden set.
+Every edge $(x,y_i,z)$ has positive weight. The reduced fractions
+$t_{i,z}=A_{i,z}/B_{i,z}$ satisfy \eqref{graph:units} with the
+same $q$ and row factors throughout. In each column the $2r$
+integers $A_{i,z},B_{i,z}$ have pairwise gcd at most $N^{o(1)}$.
+\item For every three distinct rows,
+$f_{ij}f_{jk}\ne f_{ik}$ with the fixed bases of
+\eqref{graph:lattice}. Every ratio $t_{i,z}/t_{j,z}$ for $i\ne j$
+has reduced numerator and denominator of absolute size
+$N^{d+o(1)}$ and a residue independent of $z$ modulo $q$.
+\item For each fixed $i\ne j$, any one rational value of this ratio
+occurs on at most $N^{m_0+o(1)}$ labels $z$. More generally, for
+any fixed row $i$ and positive integer $D$ there are at most
+$N^{w+o(1)}/D$ labels with $D\mid A_{i,z}$.
+\end{enumerate}
+Here
+\begin{equation}\label{graph:labels}
+ m=rw-(r-1),\qquad m_0=w-a,\qquad
+ m_*=m-m_0\ge L_r=1-r\lambda-\frac{\ell+c}{2}.
+\end{equation}
+Both extractions can use the same saturated family. The rows and
+columns selected for the two values of $r$ may be chosen afresh.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{graph:active} gives the gcd restrictions with
+$o(m_z^r)$ exceptions. Apply Lemma~\ref{graph:short} to each
+ordered triple of slots within an $r$-tuple, extending each bad
+triple in at most $m_z^{r-3}$ ways. After the additional forbidden
+sets the number of available tuples summed over the columns is
+at least
+\[
+ (1-o(1))\sum_z m_z^r
+ \ \ge\ (1-o(1))\,\frac{(\sum_z m_z)^r}{N^{r-1}}
+ \ \ge\ N^{1+rw-o(1)}
+\]
+by convexity and \eqref{graph:degrees}. There are at most $N^r$
+ordered row tuples. Each occurs at most once per actual column,
+so a single tuple gives the required number of distinct labels.
+Positivity here refers to the separate integrals $W_e$.
+
+Suppress $z$ in one column. Write $P_{ij}/R_{ij}^*$ for $t_i/t_j$
+in lowest terms with $R_{ij}^*>0$. The cancellation between
+$A_i B_j$ and $B_i A_j$ is at most $N^{o(1)}$ by the pairwise gcd
+condition, proving the size assertions. The residue is
+$u_{y_i}/u_{y_j}$ by \eqref{graph:units}. In particular
+$|P_{ij}|$ retains a divisor of $|A_i|$ of size $N^{a+o(1)}$.
+Since $A_i\mid r_z$ on the edge $(x,y_i,z)$, \eqref{graph:div}
+at fixed $x,y_i$ and the least edge weight give the stated bound
+for any $D\mid A_i$. For a fixed value of $t_i/t_j$, enumerate
+the $N^{o(1)}$ divisors of its nonzero numerator to obtain the
+multiplicity $N^{w-a+o(1)}$. Finally
+$a\ge d/2=1-\lambda-(\ell+c)/2$ and $w\ge1-\lambda$ give
+\eqref{graph:labels}.
+\end{proof}
+
+For clarity, within one column \eqref{graph:column} fixes $x,z$
+and counts row labels, whereas Proposition~\ref{graph:grid} fixes
+$x,y_i$ and counts column labels. For three distinct indices the
+same cancellation estimate also gives
+\[
+ \gcd(P_{ij},P_{ik})=N^{a+o(1)},\qquad
+ \gcd(R_{ij}^*,R_{ik}^*)=N^{b+o(1)} .
+\]
+Indeed the two unreduced numerators share $A_i$ and their other
+factors have subpower gcd, and the two denominators share $B_i$
+in the same way. The multiplicity upper bounds remain valid on
+every subset of the selected column labels.

@@ -1,0 +1,468 @@
+\section{Avoidance on a sparse set of speeds}
+\label{bsparse:sec}
+
+We study a set $Y$ of at most $N$ distinct positive integer speeds
+starting together, as $N\to\infty$. There is no upper bound on the speeds or restriction on
+their common divisor.  Let $Q$ be any positive integer, possibly varying
+with $N$.  We use normalized Haar measure $dt$ on $\T$ and test all speeds
+at the same time $Qt$.  Fix any order on $Y$ and write
+\[
+ B_y=\{t\in\T:\|Qyt\|\le 1/N\},\qquad
+ L(y,v)=\frac{\max(y,v)}{\gcd(y,v)},\qquad
+ C_y=B_y\setminus\bigcup_{\substack{v\text{ earlier than }y\\L(y,v)<N/4}}B_v .
+\]
+A hit at $y$ is \emph{retained} if $t\in C_y$.  An earlier hit can
+exclude a later one even if the earlier hit is itself discarded.  Put
+\[
+ M_Y=\sum_{y\in Y}\ind_{C_y},\qquad p_y=\Pr(C_y),\qquad
+ \lambda_Y=\sum_{y\in Y}p_y\le 2 .
+\]
+The first hit is retained, so $M_Y=0$ means strict avoidance of all of $Y$.
+
+We call $Y$ \emph{sparse} here if for every fixed positive integer $k$
+and every fixed $A>0$, uniformly in $z_1',\ldots,z_k'\in\Z$, only
+$o(N)$ speeds $y\in Y$ admit a representation
+\begin{equation}
+ qy=\sum_{i=1}^k c_i z_i',\qquad
+ 1\le q\le N^A,\qquad |c_i|\le N^A,\qquad q,c_i\in\Z .
+ \label{bsparse:sparse}
+\end{equation}
+The denominator may depend on the speed.
+
+\begin{proposition}[A signed integral for avoidance]
+\label{bsparse:poisson}
+Suppose $Y$ is sparse.  Let $z\in\Z^d$, $W\ge N$ and $C,D\ge 0$,
+all allowed to vary with $N$.  Let $F$ be a real trigonometric polynomial
+on $\T$ with $\int F^2\le 1$.  Assume every frequency of $F$ has the form
+\begin{equation}
+ \frac{Q}{f}\langle u,z\rangle,\qquad
+ u\in\Z^d,\quad \|u\|_\infty\le W^C,\qquad f\mid Q,\quad 1\le f\le N^D .
+ \label{bsparse:spectrum}
+\end{equation}
+Suppose that $R-2\max(C,D)\to\infty$ and that for every fixed $s\ge 1$
+all but $o(N^s)$ of the $s$-element subsets $T\subseteq Y$ are
+\emph{regular}, meaning that there is no relation
+\begin{equation}
+ \sum_{y\in T} a_y y=\langle u,z\rangle,\qquad
+ 0\ne a\in\Z^T,\quad \|a\|_\infty\le N^R,\qquad
+ u\in\Z^d,\quad \|u\|_\infty\le W^R .
+ \label{bsparse:regular}
+\end{equation}
+Then, with $\beta=\int F$,
+\begin{equation}
+ \int F\ind_{\{M_Y=0\}}=\beta e^{-\lambda_Y}+o(1).
+ \label{bsparse:void}
+\end{equation}
+In particular, let $X$ be a set of speeds disjoint from $Y$ with
+$|X|+|Y|\le N$, and let $U_X$ be the event that some $x\in X$ hits at
+time $Qt$. If $G_N(X\cup Y)\to 0$ and $\int_{U_X}|F|\to 0$, then
+$\beta\to 0$.
+\end{proposition}
+
+The proof separates the control of exceptional tuples under Haar measure
+from the comparison of regular tuples under nonnegative weights.  This
+allows the polynomial $F$ to change sign and its supremum to grow.
+
+\subsection{Tails under Haar measure}
+
+For a given family of regular sets, put $I_0^Y=1$ and let $I_s^Y(t)$ count
+the unordered regular $s$-element subsets of retained speeds at $t$.
+The next lemma also applies to other choices of the family.
+
+\begin{lemma}[Unweighted tails]
+\label{bsparse:tails}
+Assume $Y$ is sparse and let $m=\lfloor N/8\rfloor$.
+Suppose the empty set is regular, all but $o(N^s)$ of the $s$-element
+sets are regular for each fixed $s$, and every regular set admits no
+nonzero homogeneous integer relation of height at most $2m^2$.
+Here height is the largest absolute coefficient.
+For fixed integers $s\ge 0$ and $K>s+1$,
+\begin{align}
+ \int I_s^Y\ind_{\{M_Y>K\}}
+    &\ll_s (K-s)^{-1}+o(1), \label{bsparse:tail}\\
+ \Pr\bigl(\text{some nonregular set of at most $s$ speeds is retained}\bigr)
+    &=o(1). \label{bsparse:rare}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We first bound the probability of simultaneous hits. For a positive
+integer $l$ use the Fej\'er kernel
+\[
+ K_l(x)=l^{-1}\left|\sum_{j=0}^{l-1}e^{2\pi i jx}\right|^2 .
+\]
+This nonnegative kernel has integral one and Fourier support in $|j|<l$.
+The geometric sum gives $K_l(x)\le 1/(4l\|x\|^2)$ away from zero,
+so the mass where $\|x\|>\delta$ is at most $1/(2l\delta)$.
+For sufficiently large $N$ the function
+\[
+ P=2K_m*\ind_{\{\|x\|\le 17/N\}}
+\]
+majorizes $\ind_{\{\|x\|\le 1/N\}}$, by the tail bound with
+$\delta=16/N$. Its Fourier coefficients have modulus at most its
+mean $68/N$.  Hence if $d$ speeds admit no nonzero relation of height
+at most $m$, their joint hit probability is $O_d(N^{-d})$.  Indeed,
+the integral of the product of their majorants $P(Qyt)$ receives only
+the constant term, since the common $Q$ cancels from any relation.
+
+Fix $r\ge 0$. Take an ordered tuple $J$ of $r$ distinct speeds whose
+underlying set is regular and take $w\in Y\setminus J$.  Write
+\[
+ \omega(J,w)=\int
+ \frac{\ind_{C_w}\prod_{y\in J}\ind_{C_y}}{\max(1,M_Y-r)}\,dt .
+\]
+Call an extension $(J,w)$ short if it admits a nonzero homogeneous
+integer relation of height at most $m$. We claim that
+\begin{equation}
+ \sum_{(J,w)\ \mathrm{short}} \omega(J,w)=o(1).
+ \label{bsparse:cost}
+\end{equation}
+For each such extension of positive weight, choose one primitive
+relation of height $h\le m$. Every relation of height at most $m$
+other than zero must use $w$.  Any two are proportional, since
+eliminating $w$ would otherwise give a nonzero relation on $J$ of
+height at most $2m^2$.  Thus all are integer multiples of the chosen
+one. Its support has size $k\ge 3$. One term cannot vanish, and a
+two-term relation forces a pair with $L\le m<N/4$, which cannot be
+retained together.
+
+There are at most $1+2m/h$ contributing Fourier vectors in the product
+of the $r+1$ majorants.  Consequently
+\begin{equation}
+ \omega(J,w)\le (1+2m/h)(68/N)^{r+1}\ll_r N^{-r}/h .
+ \label{bsparse:one}
+\end{equation}
+We also need a bound on the sum of weights when one entry varies.
+Fix the support and delete any one position in it.  The other $r$
+speeds admit no nonzero relation of height at most $m$, by the
+proportionality just proved. For a fixed remaining tuple, at any
+time when all its entries are retained, at most $M_Y-r$ further
+retained speeds can complete it.  The denominator in $\omega$ cancels
+this number even when the varying position belongs to $J$.
+Thus the sum over this position is at most the joint hit probability
+of the remaining tuple, which is $O_r(N^{-r})$ whenever a positive
+completion exists.
+
+If \eqref{bsparse:cost} failed, we could pass to a subsequence and fix
+the entire support so the corresponding sum stays above a constant
+$c>0$. Fix also all $r+1-k$ entries outside that support, choosing
+a slice of weight at least $c N^{-(r+1-k)}$. On the remaining $k$ copies of $Y$,
+assign weights $N^r\omega$, setting missing tuples to zero.
+Their total is at least $cN^{k-1}$, each sum over one position is bounded,
+and each weight is $O_r(1/h)$ by \eqref{bsparse:one}.  The selected
+relation uses every one of the $k$ positions and has no other terms.
+Theorem~\ref{bdecode:thm}, applied with height bound $N$, now gives
+constants $D',\delta>0$ such that at least $\delta N$ speeds in $Y$
+can be represented by at most $D'$ actual speeds in $Y$ at height
+$N^{D'}$. This contradicts sparsity and proves \eqref{bsparse:cost}.
+
+On $M_Y>K$, extend each retained regular $s$-tuple by all further
+retained speeds and give each extension weight $1/(M_Y-s)$.
+These weights sum to one per tuple. Short extensions contribute
+$o(1)$ after integration by \eqref{bsparse:cost}, using $r=s$.
+For every other extension the joint probability is $O_s(N^{-s-1})$,
+and there are at most $N^{s+1}$ ordered extensions.  The denominator
+is at least $K-s$. This proves \eqref{bsparse:tail}.
+
+For \eqref{bsparse:rare}, first restrict to $M_Y\le K$ and choose an
+inclusion-minimal nonregular retained set of size $d\le s$ if one
+exists. If it has no nonzero relation of height at most $m$, its
+joint hit probability is $O_d(N^{-d})$ and there are only $o(N^d)$
+possible sets. Otherwise deleting one entry leaves a regular prefix
+of length $d-1$. Such events have total probability at most $K$ times
+the sum in \eqref{bsparse:cost} for that length. Summing over
+$1\le d\le s$ gives $o(1)$ for fixed $K$.
+Finally $\Pr(M_Y>K)\le 2/K$, so letting $K\to\infty$ proves the claim.
+\end{proof}
+
+\subsection{Comparison for regular tuples}
+
+Return to regularity as defined by \eqref{bsparse:regular}.
+For a nonnegative weight $H$ let $d_H=\int H$.
+
+\begin{lemma}[Joint retention under nonnegative weights]
+\label{bsparse:joint}
+Under the hypotheses of Proposition~\ref{bsparse:poisson}, take
+$H$ from $1,F^2,(1+F)^2,(1-F)^2$.
+For each fixed $s\ge 1$, uniformly over regular sets $T$ of size $s$,
+\begin{equation}
+ \int H\prod_{y\in T}\ind_{C_y}
+     =d_H\prod_{y\in T}p_y+o(N^{-s}).
+ \label{bsparse:retain}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Tests of bounded polynomial complexity.}
+We have $d_H\le 4$.
+Taking a least common multiple of two denominators in
+\eqref{bsparse:spectrum} shows that each frequency of $H$ has the form
+$Q\langle u,z\rangle/f$ with
+\[
+ f\mid Q,\qquad 1\le f\le N^{2D},\qquad
+ \|u\|_\infty\le 2N^D W^C\le 2W^{C+D}.
+\]
+Fix $A,P>0$. For each $y\in T$ choose a positive $e_y\mid y$ with
+$e_y\le N^A$ and set $\phi_y(t)=(Qy/e_y)t\bmod 1$.
+For any fixed $A'>0$, if $b_y$ are integers with $|b_y|\le N^{A'}$
+and not all zero, then, for sufficiently large $N$,
+\begin{equation}
+ \int H(t)\exp\left(2\pi i\sum_{y\in T} b_y\phi_y(t)\right)dt=0 .
+ \label{bsparse:characters}
+\end{equation}
+Indeed, cancellation with one frequency of $H$ would, after division
+by $Q$ and multiplication by $f\prod_y e_y$, give a relation as in
+\eqref{bsparse:regular}. Its coefficients on $Y$ have absolute values
+at most $N^{2D+A'+(s-1)A}$, and the vector on the right has norm at
+most $2W^{C+D+sA}$. Both bounds suffice since
+$R-2\max(C,D)\to\infty$. This argument does not incur a factor counting
+the frequencies of $H$.
+
+For each $y$ let $E_y\subseteq\T$ be a union of at most $N^A$ arcs.
+We obtain, uniformly in the divisors and arcs,
+\begin{equation}
+ \int H(t)\prod_{y\in T}\ind_{E_y}(\phi_y(t))\,dt
+   =d_H\prod_{y\in T}|E_y|+O_{s,A,P}(N^{-P}).
+ \label{bsparse:arc}
+\end{equation}
+To see this, convolve every indicator with $K_l$ for
+$l=\lceil N^{2(A+P+1)}\rceil$. The product of the convolutions has
+the claimed integral exactly by \eqref{bsparse:characters}.
+Set $\delta=l^{-1/2}$. Outside the $\delta$-neighborhood of the
+endpoints, the error for one factor is $O(\delta)$ by the kernel
+tail bound. The indicator of that neighborhood is majorized by
+twice the convolution of $K_l$ with the indicator of the
+$2\delta$-neighborhood. Evaluated at $\phi_y(t)$, the majorant has
+integral $O(d_H N^A\delta)$ against $H\,dt$ by
+\eqref{bsparse:characters} again. All smoothed factors lie in $[0,1]$,
+so the single-factor errors add.  In particular this comparison uses
+no pointwise upper bound on $H$.
+
+\medskip
+\emph{Which divisors determine retention.}
+On $B_y$ write
+\[
+ Qyt=k_y+u_y/N,\qquad k_y\in\Z,\qquad |u_y|\le 1.
+\]
+A lift of $t$ determines $k_y$ up to multiples of $Qy$.
+If $v$ is an earlier neighbor with $v/y=a/d$ in lowest terms, then
+$a,d<N/4$ and $d\mid y$. A simultaneous hit at $v$ is equivalent to
+\[
+ |N(d\ell-a k_y)-a u_y|\le d
+\]
+for some integer $\ell$. Since $a+d<N$, necessarily
+$d\ell-a k_y=0$. Thus the exclusion is exactly
+$d\mid k_y$ and $|a u_y|\le d$.  Put
+\[
+ \Lambda_y=\gcd\bigl(y,\lcm(1,\ldots,\lfloor N\rfloor)\bigr),
+ \qquad D_y=\gcd(k_y,\Lambda_y).
+\]
+Then $C_y$ holds exactly when $B_y$ holds and $u_y\in I_y(D_y)$, where $I_y(d')$
+is obtained from $[-1,1]$ by deleting all intervals
+$[-d/a,d/a]$ for earlier neighbors with $d\mid d'$.
+There are at most two intervals left. All the divisibility tests
+are unchanged by the choice of lift.
+
+Use a comparison probability $\Pr_*$ under which the speeds $y\in T$
+have separate independent uniform times $t_y$. Each $C_y$ uses the
+original earlier neighbors evaluated at its own time $Qt_y$.
+The comparison probability of joint retention is exactly $\prod_y p_y$.
+Let $B_T$ denote joint occurrence of the hits $B_y$. Then
+$\Pr_*(B_T)=(2/N)^s$.
+Given $B_T$, the variables $k_y\bmod Qy$ and $u_y$ are all independent
+and uniform on their respective residue sets and on $[-1,1]$.
+This follows by splitting the circle into the $Qy$ equal arcs
+centered at multiples of $1/(Qy)$ and restricting to the hit in each.
+
+\medskip
+\emph{Removing large divisors in the comparison probability.}
+For $x\ge 2$,
+\[
+ \sum_{p\le x}\frac{\log p}{p-1}\le 4\log x,\qquad
+ \sum_{\sqrt x<p\le x}\frac1p\le 4 ,
+\]
+where $p$ ranges over primes. Indeed,
+$\sum_{p\le x}\lfloor x/p\rfloor\log p\le\log(\lfloor x\rfloor!)$
+and $\lfloor x/p\rfloor\ge x/(2p)$ first give
+$\sum_{p\le x}(\log p)/p\le 2\log x$, which implies both inequalities.
+For $p^j\mid\Lambda_y$, the conditional probability that $p^j\mid k_y$
+is $p^{-j}$. Summing over powers and primes therefore gives
+\[
+ \E_*\left[\sum_{y\in T}\log D_y\ \middle|\ B_T\right]
+ \le s\sum_{p\le N}\frac{\log p}{p-1}\le 4s\log N .
+\]
+For fixed $A_0>0$ the probability of $B_T$ with
+$\prod_y D_y>N^{A_0}$ is at most $(2/N)^s\,4s/A_0$ under $\Pr_*$.
+
+\medskip
+\emph{A finite divisibility sieve.}
+Fix a tuple $d_y\mid\Lambda_y$ with $\prod_y d_y\le N^{A_0}$.
+Let $\mathcal A$ require $B_T$ and, for each $y$, both $d_y\mid k_y$
+and $u_y\in I_y(d_y)$.  Then
+\[
+ \Pr_*(\mathcal A)=\prod_{y\in T}\frac{|I_y(d_y)|}{N d_y}.
+\]
+We may ignore intervals of measure zero in either integral.
+To impose $D_y=d_y$ for all $y$ we must exclude precisely the tests
+$p d_y\mid k_y$ indexed by $(y,p)$ with $p$ prime and
+$p\mid\Lambda_y/d_y$. Given $\mathcal A$ of positive probability
+in the comparison model, these tests have independent indicators
+of means $1/p$.  Indeed $k_y/d_y$ is uniform modulo $Qy/d_y$,
+so this follows from the Chinese remainder theorem for distinct
+primes at a given speed and independence across speeds.
+
+Separate the tests into blocks
+\[
+ N^{2^{-j-1}}<p\le N^{2^{-j}},\qquad j=0,1,2,\ldots ,
+\]
+omitting empty blocks.  Let $Z_j$ count the tests that occur in block
+$j$. For this paragraph use conditional probabilities and expectations
+under $\Pr_*$ given $\mathcal A$. The blocks are independent, and
+\[
+ \Pi_j=\Pr_*(Z_j=0\mid\mathcal A)\ge e^{-8s},\qquad
+ \E_*\left[\binom{Z_j}{i}\ \middle|\ \mathcal A\right]
+       \le (4s)^i/i! .
+\]
+These inequalities follow by summing the means within a block,
+using $\log(1-1/p)\ge-2/p$ for the first, and expanding the
+binomial coefficient into products of distinct indicators for the
+second. With $B\ge 2$ even, put
+\[
+ b_j=B+2j,\qquad U_j=\sum_{i=0}^{b_j}(-1)^i\binom{Z_j}i,
+ \qquad V_j=\binom{Z_j}{b_j+1}.
+\]
+Finite inclusion and exclusion yields
+$0\le U_j-\ind_{\{Z_j=0\}}\le V_j$. Telescoping gives the
+pointwise bounds
+\begin{equation}
+ 0\le \prod_j U_j-\ind_{\{Z_j=0\ \mathrm{for\ all}\ j\}}
+     \le \sum_j V_j\prod_{\ell\ne j}U_\ell .
+ \label{bsparse:sieve}
+\end{equation}
+The conditional mean of the right side is at most
+\[
+ \varepsilon_B e^{\varepsilon_B}\prod_j\Pi_j,\qquad
+ \varepsilon_B=e^{8s}\sum_{j\ge 0}
+       \frac{(4s)^{B+2j+1}}{(B+2j+1)!}\longrightarrow 0
+       \quad(B\to\infty).
+\]
+In fact the ratios of the conditional means of $V_j$ to $\Pi_j$
+sum to at most $\varepsilon_B$. The conditional mean of $U_j$ is
+at most $\Pi_j$ plus that of $V_j$, so independence gives the bound
+by $1+x\le e^x$.  The factor $\prod_j\Pi_j$ is important when
+summing over the possible tuples $(d_y)$.
+
+\medskip
+\emph{Comparison of the two bounds.}
+Multiply the upper and lower bounds for the indicator in
+\eqref{bsparse:sieve} by $\ind_{\mathcal A}$ and expand them.
+Each term tests $e_y\mid k_y$ and $u_y\in I_y(d_y)$ on $B_y$
+for every $y$, where $e_y$ is $d_y$ times the product of the
+primes selected at $y$. In particular $e_y\mid\Lambda_y\mid y$ and
+\[
+ \prod_y e_y\le N^{A_0+\sum_{j\ge0}(B+2j+1)2^{-j}}
+              =N^{A_0+2B+6}.
+\]
+The test at $y$ is exactly
+$\phi_y(t)\in I_y(d_y)/(N e_y)\bmod 1$. It therefore falls under
+\eqref{bsparse:arc}.  There are only polynomially many terms for
+fixed $s,A_0,B$.  Indeed the integers $d_y,e_y$ have fixed power
+bounds and determine all selected tests by unique factorization of
+$e_y/d_y$. At most one additional block index is needed for a factor
+$V_j$, with $O(1+\log\log N)$ choices.
+Taking $P$ sufficiently large in \eqref{bsparse:arc}, the total
+error on the expanded bounds is $o(N^{-s})$.
+
+Since $H\ge 0$, both bounds apply in the integral against $H\,dt$.
+In the comparison model, the gap between their means for the given
+tuple is bounded by $\varepsilon_B e^{\varepsilon_B}$ times the
+probability of $\mathcal A$ with $D_y=d_y$ for every $y$.
+These exact events are disjoint over the tuples and contained in
+$B_T$.  Thus for joint retention restricted to
+$\prod_y D_y\le N^{A_0}$, the discrepancy between the weighted
+integral and $d_H$ times the comparison probability is at most
+\[
+ d_H(2/N)^s\varepsilon_B e^{\varepsilon_B}+o(N^{-s}).
+\]
+The same proof works with every $I_y(d_y)=[-1,1]$.  Subtract this
+last estimate for small divisors from the unrestricted comparison
+for $B_T$ by \eqref{bsparse:arc}, using $e_y=1$.  The weighted
+mass of $B_T$ with $\prod_yD_y>N^{A_0}$ is consequently at most
+\[
+ d_H(2/N)^s\bigl(4s/A_0+\varepsilon_B e^{\varepsilon_B}\bigr)
+   +o(N^{-s}).
+\]
+This controls the discarded part under both measures.
+First let $N\to\infty$ with $A_0,B$ fixed, then take $A_0,B$
+arbitrarily large. This gives \eqref{bsparse:retain}.
+\end{proof}
+
+\subsection{Inversion with a signed weight}
+
+\begin{proof}[Proof of Proposition~\ref{bsparse:poisson}]
+Write $I_s=I_s^Y$, $M=M_Y$, $\lambda=\lambda_Y$.
+For every fixed $s\ge 0$, Lemma~\ref{bsparse:joint} implies
+\begin{equation}
+ \int H I_s=d_H\frac{\lambda^s}{s!}+o(1),
+ \qquad H\in\{1,F^2,(1+F)^2,(1-F)^2\}.
+ \label{bsparse:moments}
+\end{equation}
+Indeed, the repeated entries in the expansion of $\lambda^s$
+contribute $O_s(N^{-1})$ since $p_y\le 2/N$, the nonregular sets
+contribute $o(1)$ to that expansion by their count, and each regular
+set occurs $s!$ times.  At $s=0$ the identity is exact.
+Subtracting the last two formulas and dividing by four gives
+\[
+ \int F I_s=\beta\frac{\lambda^s}{s!}+o(1).
+\]
+In \eqref{bsparse:regular} one can take $u=0$, so
+Lemma~\ref{bsparse:tails} applies for all large $N$. By
+Cauchy--Schwarz and \eqref{bsparse:moments},
+\[
+ \int |F| I_s\ind_{\{M>K\}}
+ \le \left(\int F^2 I_s\right)^{1/2}
+      \left(\int I_s\ind_{\{M>K\}}\right)^{1/2}
+ \ll_s (K-s)^{-1/2}+o(1)
+\]
+for each fixed $K>s+1$. On $M\le K$ the difference between
+$\binom Ms$ and $I_s$ is at most $\binom Ks$ and is supported on
+the event in \eqref{bsparse:rare}. Thus its integral against $|F|$
+on this set is $o(1)$ by $\int F^2\le 1$.  We have shown that
+\begin{equation}
+ \int F\binom Ms\ind_{\{M\le K\}}
+  =\beta\frac{\lambda^s}{s!}
+      +O_s\bigl((K-s)^{-1/2}\bigr)+o(1).
+ \label{bsparse:truncated}
+\end{equation}
+
+For $M\ge 1$ the alternating sum below equals
+$(-1)^{a-1}\binom{M-1}{a-1}$ by Pascal's identity. Thus for every
+integer $a\ge 1$ we have the pointwise absolute remainder bound
+\[
+ \left|\ind_{\{M=0\}}-\sum_{s=0}^{a-1}(-1)^s\binom Ms\right|
+       \le \binom Ma .
+\]
+For $K>a+1$, the integral of the right side against
+$|F|\ind_{\{M\le K\}}$ is at most
+\[
+ \int |F|I_a+o(1)
+ \le \left(\int F^2 I_a\int I_a\right)^{1/2}+o(1)
+ \le 2^a/a!+o(1),
+\]
+using the two corresponding asymptotics in \eqref{bsparse:moments}.
+Apply \eqref{bsparse:truncated} to the finite sum.
+Since $|\beta|\le 1$ and $0\le\lambda\le 2$, the error in replacing
+the exponential by its Taylor polynomial of degree $a-1$ is also
+at most $2^a/a!$.  Taking $N\to\infty$ first, then $K\to\infty$
+and finally $a\to\infty$ proves \eqref{bsparse:void}.
+
+For the last assertion of the proposition, the integral on
+$\{M=0\}\cap U_X$ is bounded in modulus by $\int_{U_X}|F|$.
+On $\{M=0\}\setminus U_X$ all speeds avoid, and multiplication by
+$Q$ preserves Haar measure. Therefore
+\[
+ |\beta|e^{-\lambda}\le
+    \int_{U_X}|F|+\sqrt{G_N(X\cup Y)}+o(1).
+\]
+As $\lambda\le 2$, this implies $\beta\to 0$.
+\end{proof}

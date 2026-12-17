@@ -1,0 +1,348 @@
+\section{Periodic projections and finite characters}
+\label{dinversion:section}
+
+We record each point of a central progression by two vectors.
+The real vector gives its position in a rescaled box. The arithmetic
+vector retains the residues of its rational coefficients at every
+fixed modulus after clearing denominators.
+We prove that a nonzero measure of this kind, subject to a uniform
+density bound on its integer dilates, has a periodic projection whose
+mass on some box falls strictly below the mean. The proof works in
+every dimension \(r\ge 1\). The geometry of the slices will require
+\(r\ge3\) in the application.
+
+The proof compares two scales \(D\) and \(hD\) in two ways. A sum
+over characters orders their Fourier pairings, while dilation orders
+their densities at different real arguments. Together these comparisons
+force the densities to be constant. A finite divisor identity then
+recovers the original measure.
+
+\subsection{The measure and its dilates}
+
+Write \(\widehat{\Z}=\varprojlim_m\Z/m\Z\) and put
+\[
+  \mathcal V=\bigcup_{m\ge1}m^{-1}\widehat{\Z}^{\,r}.
+\]
+Here each \(m^{-1}\widehat{\Z}^{\,r}\) is a compact open subgroup,
+with inclusions given by clearing denominators. Multiplication by \(m\)
+on \(\widehat{\Z}\) is injective and its image is the kernel of reduction
+modulo \(m\). Indeed, the residue of \(mu\) modulo \(mk\) determines
+\(u\bmod k\), and dividing compatible residues divisible by \(m\)
+gives compatible residues at every \(k\).
+
+Let \(\rho\) be a finite nonnegative Borel measure on
+\(\R^r\times\mathcal V\), with coordinates \((x,\zeta)\) and total
+mass \(\alpha\). For \(D\in\Q_{>0}\), write
+\(U_D=D\widehat{\Z}^{\,r}\). Define two measures on \(\R^r\) by
+\begin{equation}
+\label{dinversion:measures}
+\begin{aligned}
+ \langle f_D,\phi\rangle
+   &=D^r\int \mathbf 1_{\{\zeta\in U_D\}}\phi(x)\,d\rho,\\
+ \langle F_D,\phi\rangle
+   &=D^r\sum_{\ell\ge1}
+     \int\mathbf 1_{\{\ell\zeta\in U_D\}}\phi(\ell x)\,d\rho
+\end{aligned}
+\end{equation}
+for nonnegative Borel functions \(\phi\). Our density hypothesis is
+\begin{equation}
+\label{dinversion:bound}
+       F_D\le B\,dx \qquad(D\in\Q_{>0})
+       \qquad\text{for one finite }B.
+\end{equation}
+We use the same symbols for the densities. We have
+\(0\le f_D\le F_D\le B\) almost everywhere and
+\(\int f_D\,dx\le D^r\alpha\). We need no integrability of \(F_D\)
+over the whole space. The Jacobian of \(x\mapsto\ell x\) changes
+\(D^r\) to \((D/\ell)^r\) in the density formula. Thus almost everywhere
+\begin{equation}
+\label{dinversion:dilates}
+   F_D(x)=\sum_{\ell\ge1} f_{D/\ell}(x/\ell),
+   \qquad F_{hD}(hx)\ge F_D(x) \quad(h\in\Z_{\ge1}).
+\end{equation}
+For the inequality keep the terms indexed by \(h\ell\) in \(F_{hD}\).
+
+The integers \(k\) with \(k\zeta\in U_D\) form a nonzero subgroup
+of \(\Z\). Denote its positive generator by \(s_D(\zeta)\).
+This function is measurable since membership in \(U_D\) is a
+measurable condition.
+
+\begin{lemma}
+\label{dinversion:integrable}
+Under \eqref{dinversion:bound}, \(\rho\{x=0\}=0\) and for every fixed
+\(D\in\Q_{>0}\),
+\[
+       \int\left(1+\frac{1}{s_D(\zeta)|x|}\right)d\rho<\infty .
+\]
+\end{lemma}
+\begin{proof}
+The sets \(U_{1/m}\) cover \(\mathcal V\), and \(f_{1/m}\) gives
+zero mass to the origin. For \(x\ne0\), the number of positive
+integers \(\ell\) with \(\ell\zeta\in U_D\) and \(|\ell x|\le1\)
+is \(\lfloor 1/(s_D(\zeta)|x|)\rfloor\). Its integral is the mass
+of the closed unit ball under \(D^{-r}F_D\). Use
+\eqref{dinversion:bound} and the finiteness of \(\rho\).
+\end{proof}
+
+\subsection{Averaging character extensions}
+
+Fix \(D\in\Q_{>0}\), \(h\in\Z_{\ge1}\) and
+\(a\in(\Z/h\Z)^r\). On \(U_D\) prescribe the additive character
+\(\theta(Du)=a\cdot u/h\bmod1\) with values in \(\T=\R/\Z\).
+We take a uniformly random extension to \(\mathcal V\).
+Explicitly, choose an integer lift \(\widetilde a\) of \(a\) and
+one Haar vector \(b\in\widehat{\Z}^{\,r}\). For \(u\in\widehat{\Z}^{\,r}\)
+put
+\begin{equation}
+\label{dinversion:extension}
+  \theta\big((D/m)u\big)
+       =\frac{(\widetilde a+h b)\cdot u}{hm}\pmod1 .
+\end{equation}
+The numerator is read modulo \(hm\). The formula is unchanged on
+replacing \(m,u\) by \(km,ku\), so it gives a common character on
+all the subgroups \(U_{D/m}\), whose union is \(\mathcal V\).
+Its law is independent of the lift. At level \(m\) the \(m^r\)
+choices of \(b\bmod m\) give equally likely extensions, exhausting
+the possibilities since two extensions differ by a character of
+\(U_{D/m}/U_D\simeq(\Z/m\Z)^r\).
+
+For \(\zeta=(D/m)u\), the random increment \(b\cdot u/m\) is uniform
+on the cyclic subgroup of order
+\(m/\gcd(m,u_1,\ldots,u_r)=s_D(\zeta)\), with the gcd computed using
+any representatives modulo \(m\). Thus \(\theta(\zeta)\) is uniform
+on the \(s=s_D(\zeta)\) solutions to
+\(s\theta(\zeta)=a\cdot(s\zeta/D)/h\bmod1\).
+In particular, with \(e(t)=\exp(2\pi i t)\),
+\begin{equation}
+\label{dinversion:character}
+  \E_\theta e\big(\ell\theta(\zeta)\big)
+  =
+  \begin{cases}
+       e\big(a\cdot(\ell\zeta/D)/h\big),&\ell\zeta\in U_D,\\
+       0,&\ell\zeta\notin U_D.
+  \end{cases}
+\end{equation}
+
+Define the periodic projection as a measure in \(\beta\in\R^r\) by
+\begin{equation}
+\label{dinversion:projection}
+ \langle T_{D,h,a},\psi\rangle
+   =\int \E_\theta\sum_{k\in\Z}
+        \int_{\beta\cdot x=k-\theta(\zeta)}
+        \psi(\beta)\,\frac{d\mathcal H^{r-1}(\beta)}{|x|}\,d\rho(x,\zeta).
+\end{equation}
+Here \(\mathcal H^{r-1}\) is Euclidean hyperplane measure, with
+counting measure for \(r=1\). Measurability for nonnegative Borel
+tests follows by solving for a coordinate of \(\beta\) with
+\(x_j\ne0\) on each of the corresponding charts.
+The sum makes the choice of real
+representative of \(\theta(\zeta)\) immaterial.
+For a ball \(|\beta|\le R\), averaging the \(s\) possible shifts
+gives parallel hyperplanes of weight \(1/s\) at spacing \(1/s\)
+in the coordinate \(\beta\cdot x\). At most \(1+2Rs|x|\) meet the
+ball. Each section has area bounded in terms of \(r,R\), so
+Lemma~\ref{dinversion:integrable} gives local finiteness.
+The averaging here retains the factor \(s\) in the denominator of
+the integrable bound.
+
+\begin{theorem}[Finite characters and periodic projections]
+\label{dinversion:exclusion}
+Assume \eqref{dinversion:bound}. If for every \(D\in\Q_{>0}\),
+\(h\in\Z_{\ge1}\) and \(a\in(\Z/h\Z)^r\) one has
+\begin{equation}
+\label{dinversion:domination}
+ \langle T_{D,h,a},\psi\rangle\ \ge\ \alpha\int_{\R^r}\psi(\beta)\,d\beta
+\end{equation}
+for every nonnegative real even \(\psi\in C_c^\infty(\R^r\setminus\{0\})\)
+extended by zero at the origin,
+then \(\rho=0\). In particular, if \(\alpha>0\), there are fixed
+\(D,h,a\) and a bounded open rectangular box \(I\) with
+\(0\notin\overline I\) such that
+\begin{equation}
+\label{dinversion:deficit}
+       T_{D,h,a}(I)<\alpha |I|,\qquad T_{D,h,a}(\partial I)=0.
+\end{equation}
+\end{theorem}
+
+\subsection{Two inequalities in Fourier space}
+
+Use \(\widehat\psi(y)=\int\psi(t)e(-t\cdot y)\,dt\). For a bounded
+function \(F\) set
+\[
+                    L_F(\psi)=\int F(y)\widehat\psi(y)\,dy .
+\]
+
+\begin{lemma}
+\label{dinversion:monotonicity}
+Under \eqref{dinversion:bound} and \eqref{dinversion:domination},
+for every test function in Theorem~\ref{dinversion:exclusion},
+\begin{equation}
+\label{dinversion:order}
+    0\le L_{F_D}(\psi)\le L_{F_{hD}}(\psi)
+    \qquad(D\in\Q_{>0},\ h\in\Z_{\ge1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed \(x\ne0\), push \(\psi(\beta)\,d\beta\) forward under
+\(\beta\mapsto\beta\cdot x\). The resulting density on the line is
+smooth with compact support. Its value at \(t\) is the integral of
+\(\psi\) over the corresponding hyperplane divided by \(|x|\).
+Its periodization has Fourier coefficients \(\widehat\psi(\ell x)\).
+Evaluating the absolutely convergent Fourier series at
+\(-\theta(\zeta)\) and reversing the index gives
+\[
+  \sum_{\ell\in\Z} e\big(\ell\theta(\zeta)\big)\widehat\psi(-\ell x).
+\]
+First average at this fixed \((x,\zeta)\) using
+\eqref{dinversion:character}. The surviving positive frequencies satisfy
+\[
+ \sum_{\ell\ge1}\int \mathbf 1_{\{\ell\zeta\in U_D\}}
+             |\widehat\psi(\ell x)|\,d\rho
+   =D^{-r}\int |\widehat\psi(y)|F_D(y)\,dy
+   \le BD^{-r}\|\widehat\psi\|_1 .
+\]
+The same bound holds for negative frequencies. We may therefore
+integrate the averaged series term by term.
+
+Let \(J_a=\langle T_{D,h,a},\psi\rangle-\alpha\int\psi\), so that
+the frequency zero has been removed. The two signs give equal
+contributions for \(a=0\) since \(\psi\) is even. On summing over
+all \(a\), orthogonality gives a factor \(h^r\) precisely when
+\(\ell\zeta/D\in h\widehat{\Z}^{\,r}\) and zero otherwise. Hence
+\begin{equation}
+\label{dinversion:sum}
+   J_0=2D^{-r}L_{F_D}(\psi),
+   \qquad
+   \sum_{a\in(\Z/h\Z)^r} J_a
+     =2h^r(hD)^{-r}L_{F_{hD}}(\psi).
+\end{equation}
+The sum has the same prefactor \(2D^{-r}\) as the zero character.
+Since each \(J_a\ge0\), this proves \eqref{dinversion:order}.
+\end{proof}
+
+\subsection{A maximum at the origin}
+
+The following argument uses only positivity away from the origin.
+It makes no assumption on the Fourier transform at frequency zero.
+
+\begin{lemma}
+\label{dinversion:maximum}
+Let \(F\) be a bounded real even function on \(\R^r\). Suppose
+\(L_F(\psi)\ge0\) for every nonnegative real even
+\(\psi\in C_c^\infty(\R^r\setminus\{0\})\).
+Then \(F\) has a continuous representative satisfying
+\(F(x)\le F(0)\) for every \(x\). If all these pairings vanish,
+\(F\) is constant almost everywhere.
+\end{lemma}
+\begin{proof}
+Choose a nonnegative smooth radial cutoff \(\chi\), nonincreasing
+in the radius, equal to one on the unit ball and compactly supported.
+For \(R>0\) define \(\chi_R(t)=\chi(t/R)\) and
+\[
+ g_R(x)=L_F\big(\chi_R(t)\cos(2\pi x\cdot t)\big)
+       =\int F(y)R^r\widehat\chi\big(R(y-x)\big)\,dy .
+\]
+The equality uses evenness. Each \(g_R\) is continuous by translation
+continuity in \(L^1\), and
+\(\|g_R\|_\infty\le\|F\|_\infty\|\widehat\chi\|_1\).
+For \(R'>R\), both functions
+\[
+   (\chi_{R'}-\chi_R)(t)\big(1\pm\cos(2\pi x\cdot t)\big)
+\]
+are nonnegative even tests vanishing in a neighbourhood of zero.
+Consequently
+\begin{equation}
+\label{dinversion:cutoff}
+  |g_{R'}(x)-g_R(x)|\le g_{R'}(0)-g_R(0).
+\end{equation}
+The bounded increasing values \(g_R(0)\) converge as \(R\to\infty\),
+so \eqref{dinversion:cutoff} gives uniform convergence of \(g_R\)
+to a continuous function \(g\). This function represents \(F\).
+Indeed \(\int\widehat\chi=\chi(0)=1\) by Fourier inversion, and for
+every \(\phi\in C_c^\infty(\R^r)\) the convolution of \(\phi\)
+with \(R^r\widehat\chi(R\,\cdot)\) tends to \(\phi\) in \(L^1\)
+by translation continuity and dominated convergence. Pairing with
+\(F\) gives \(\int g\phi=\int F\phi\).
+
+For fixed \(x\), \eqref{dinversion:cutoff} also shows that
+\(g_R(0)-g_R(x)\) is nondecreasing in \(R\). As \(R\downarrow0\)
+its absolute value is at most
+\[
+   \|F\|_\infty
+   \big\|\widehat\chi(\,\cdot\,)-\widehat\chi(\,\cdot\,-Rx)\big\|_1
+   \longrightarrow0 .
+\]
+Thus \(g(0)-g(x)\ge0\). If all the prescribed pairings vanish,
+both cutoff tests have pairing zero, so the difference
+\(g_R(0)-g_R(x)\) is independent of \(R\) and hence zero.
+\end{proof}
+
+\subsection{Dilation and finite inversion}
+
+\begin{proof}[Proof of Theorem~\ref{dinversion:exclusion}]
+Average \(\rho\) with its image under
+\((x,\zeta)\mapsto(-x,-\zeta)\). This leaves \(\alpha\) and
+\eqref{dinversion:projection} unchanged, since a character sends
+\(-\zeta\) to \(-\theta(\zeta)\) and the index \(k\) can be negated.
+The density bound is preserved, and each \(F_D\) is now even.
+It suffices to show that \(\alpha=0\).
+
+By Lemmas~\ref{dinversion:monotonicity} and \ref{dinversion:maximum}
+we may use continuous representatives of the \(F_D\), each maximal
+at zero. Both \(0\le F_D\le B\) and the inequality in
+\eqref{dinversion:dilates} then hold everywhere.
+Fix \(D\) and let \(D_j=j!D\) for \(j\ge1\). The numbers
+\(F_{D_j}(0)\) increase to a limit \(b\le B\). For \(1\le i\le j\),
+\[
+       F_{D_i}\big((i!/j!)x\big)\le F_{D_j}(x)\le F_{D_j}(0).
+\]
+Let \(j\to\infty\) with \(i\) fixed, then let \(i\to\infty\).
+Continuity at zero shows that \(F_{D_j}(x)\to b\) for every \(x\).
+For a test in \eqref{dinversion:domination},
+\eqref{dinversion:order} and dominated convergence now give
+\[
+     0\le L_{F_D}(\psi)
+       \le\lim_{j\to\infty} L_{F_{D_j}}(\psi)
+       =b\psi(0)=0.
+\]
+The last conclusion of Lemma~\ref{dinversion:maximum} makes
+\(F_D\) constant for each positive rational \(D\).
+
+It remains to recover the original finite measures.
+For any squarefree positive integer \(Q\), the M\"obius function
+\(\mu\) gives
+\begin{equation}
+\label{dinversion:mobius}
+   \sum_{d\mid Q}\mu(d) F_{D/d}(x/d)
+    =\sum_{\substack{\ell\ge1\\\gcd(\ell,Q)=1}}
+                         f_{D/\ell}(x/\ell)
+       \qquad\text{almost everywhere}.
+\end{equation}
+Indeed, expand \eqref{dinversion:dilates} on the left and collect
+the index \(\ell=dk\). Its coefficient is
+\(\sum_{d\mid\gcd(\ell,Q)}\mu(d)\). The outer sum is finite and
+the inner series converge absolutely almost everywhere. All scales
+and integer changes of variables are countable, so these identities
+hold on a common set of full measure.
+
+Take \(Q\) to be the product of the first \(j\) primes and let
+\(j\to\infty\). The right side of \eqref{dinversion:mobius} decreases
+to \(f_D(x)\), by domination by the convergent series in
+\eqref{dinversion:dilates}. Each left side is constant. Therefore
+\(f_D\) is almost everywhere constant, and integrability forces that
+constant to vanish. The countable cover by the \(U_{1/m}\) now
+gives \(\alpha=0\).
+
+Finally, if \(\alpha>0\), some test in \eqref{dinversion:domination}
+has a strict deficit. Approximate that test from below on a fine
+rectangular grid by its infimum on each open cell, setting the
+approximation to zero on the grid boundaries. Translate the grid
+to give its boundaries zero \(T_{D,h,a}\)-mass. This is possible
+because local finiteness allows at most countably many parallel
+coordinate hyperplanes of positive mass in each direction.
+The Lebesgue integrals
+converge to \(\int\psi\) by uniform continuity and compact support.
+For a sufficiently fine grid the strict deficit persists, so a cell
+with positive coefficient satisfies \eqref{dinversion:deficit}.
+Its closure avoids zero because the support of \(\psi\) does.
+\end{proof}

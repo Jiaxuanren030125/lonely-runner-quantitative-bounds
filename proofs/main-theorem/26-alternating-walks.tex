@@ -1,0 +1,597 @@
+\section{Alternating walks for growing coefficients}
+\label{wwalk:section}
+
+We study triples with a large pair height and coefficients that grow
+more slowly than every positive power of \(N\).  First we select a
+range of coefficient sizes in which all three rows can serve as the
+fixed row of a walk.  We then give two sufficient conditions on the
+possible divisors of these rows which rule out a large total weight.
+The distinction between the two scales \(N\) and \(T\) below matters
+throughout the argument.
+
+Write
+\[
+ B=\log N,\qquad \beta=\frac{33}{100},\qquad
+ \delta=1-\beta,\qquad c=\frac{\delta}{1+\delta}=\frac{67}{167}.
+\]
+For \(B^\beta\le J=o(B)\) let
+\[
+ T=e^J,\qquad Y_0=e^{\sqrt J},\qquad
+ S_J(a)=\prod_{p\le Y_0}p^{\nu_p(|a|)}\quad (a\in\Z\setminus\{0\}).
+\]
+Products indexed by \(p\) run over primes.  All gcds are nonnegative.
+Error terms in bounds on members of a family are uniform over that
+family.
+
+\subsection{Divisors on the two scales}
+
+\begin{lemma}\label{wwalk:divisors}
+Let \(1\le M\le N^{O(1)}\).  For each fixed \(u\ge0\) we have
+\begin{align}
+ \#\{a>0:a\mid M,\ a\le T^{u+o(1)}\}
+     &\le T^{\delta u+o(1)}, \label{wwalk:all-divisors}\\
+ \#\{a>0:a\mid M,\ a\le T^{O(1)},\ S_J(a)\le T^{o(1)}\}
+     &\le T^{o(1)}. \label{wwalk:rough-divisors}
+\end{align}
+If \(S_J(M)\le N^{o(1)}\), then for each
+\(1\le \ell\le \lceil C_0 B/J\rceil\), with \(C_0>0\) fixed, there
+are at most \(N^{o(1)}\) ordered \(\ell\)-tuples of nonzero integers
+whose product has absolute value \(M\).
+\end{lemma}
+
+\begin{proof}
+For fixed \(\delta<\lambda<1\), the first count is bounded by
+\[
+ T^{\lambda u+o(1)}\prod_{p\mid M}(1-p^{-\lambda})^{-1}.
+\]
+The logarithm of the product is \(O_\lambda(B^{1-\lambda})=o(J)\).
+Indeed, sum over all integers up to \(B\) in the small-prime range
+and use the \(O(B/\log B)\) possible prime factors above \(B\).
+Take the upper limit after division of the logarithm by \(J\), then
+let \(\lambda\) decrease to \(\delta\).
+For \eqref{wwalk:rough-divisors}, the integer \(S_J(a)\) has at most
+\(T^{o(1)}\) possibilities.  The remaining part has \(O(\sqrt J)\)
+prime factors counted with multiplicity, each chosen from \(O(B)\)
+primes.  The logarithm of this count is \(O(\sqrt J\log B)=o(J)\).
+
+For the last assertion the number of ways to distribute the small-prime
+part among \(\ell\) positions is at most
+\[
+ S_J(M)^2\left(\sum_{a\ge1} a^{-2}\right)^\ell=N^{o(1)},
+\]
+by summing over positive factors having the prescribed product.
+There are \(O(B/\sqrt J)\) further prime factors counted with
+multiplicity.  Assigning each to one position and choosing signs
+costs at most \(\ell^{O(B/\sqrt J)}2^\ell=N^{o(1)}\).
+\end{proof}
+
+\subsection{Selecting a common scale}
+
+Let \(N\to\infty\) and let \(V\) consist of \(n\le N\) distinct positive integer speeds
+starting together, with \(\max V\le N^A\) for fixed \(A\).  The
+common divisor is arbitrary.  Each ordered triple \(e=(x,y,z)\) of
+distinct rows occurs at most once.  Write \(i,j,k\) for the three
+slots in any order, using the same letters for their speeds.  Each
+triple carries a primitive integer vector \(h=(h_x,h_y,h_z)\) with
+no zero entry and
+\[
+ h_xx+h_yy+h_zz=0,\qquad
+ H=H_e=\max_i |h_i|,\qquad B^\beta\le\log H=o(B).
+\]
+For some fixed \(D>2\), each triple contains a pair with
+\(L(i,j)=\max(i,j)/\gcd(i,j)\ge N^{D-o(1)}\).
+Let \(p_e(t)\ge0\) be measurable for \(t\in[0,1)\), supported on
+simultaneous hits \(|it-m_i|\le 1/N\) with nearest integers \(m_i\),
+pairwise distinct centres \(m_i/i\), and
+\(h_xm_x+h_ym_y+h_zm_z=0\).
+For any two slots and any prescribed rows in those slots, assume
+that the sum of \(p_e(t)\) over completions is at most a fixed \(K\)
+at each time.  Write \(W_e=N^2\int_0^1 p_e(t)\,dt\).
+
+For every triple define
+\begin{equation}\label{wwalk:coordinates}
+ g=\gcd(x,y,z),\qquad d_i=\frac{\gcd(j,k)}g,\qquad
+ r_i=\frac{h_i}{d_i},\qquad X_i=\frac{i}{g d_j d_k}.
+\end{equation}
+The \(d_i\) are pairwise coprime, since a prime dividing two would
+divide all three speeds after division by \(g\).  Thus \(X_i\) is an
+integer.  Since \(\gcd(i/g,d_i)=1\), the speed relation gives
+\(d_i\mid h_i\).
+
+\begin{lemma}\label{wwalk:clean}
+Under these assumptions \(W_e\le4K/H\), and for every fixed pair of
+slots and rows the total \(W_e\) of its completions is at most \(4K\).
+If \(\sum_e W_e\gg N^2\) along a sequence, then on a subsequence there
+is a subfamily of total weight at least \(N^2J^{-o(1)}\), with the
+same ordering of the speeds in all triples and a common scale
+\(B^\beta\le J=o(B)\), such that
+\begin{align}
+ H&=T^{1+o(1)},&
+ d_i&=T^{t_i+o(1)},&
+ |r_i|&=T^{\rho_i+o(1)}, \label{wwalk:sizes}\\
+ X_i&\ge N^{D-o(1)},&
+ S_J(r_i)&\le T^{o(1)},&
+ \gcd(h_i,h_j)&\le T^{o(1)}.\label{wwalk:restrictions}
+\end{align}
+Here the exponents are fixed, \(t_i,\rho_i\ge0\) and
+\(t_i+\rho_i\le1\).  For fixed \(i,j,h_i,h_j\), at most \(T^{o(1)}\)
+values of \(r_k\) occur.
+\end{lemma}
+
+\begin{proof}
+We use the unequal-centre bound of Lemma~\ref{wterminal:moduli}.
+For \(q\ge1\), \(\gcd(a,b,q)=1\) and \(q\mid ai+bj\), it gives
+\[
+ N^2\Pr\bigl(\mathcal E_{ij},\ q\mid a m_i+b m_j\bigr)\le 4/q,
+\]
+where \(\mathcal E_{ij}\) denotes two hits with unequal centres.
+Use \(q=1\) and the pointwise bound \(K\) for the pair total.
+For a single triple choose \(|h_k|=H\) and take
+\((a,b,q)=(h_i,h_j,H)\).  Primitivity gives the gcd condition and
+the two relations give the required congruences.  This proves
+\(W_e\le4K/H\).
+
+Partition \(\log H\) into intervals starting at \(B^\beta\), with
+successive endpoints in ratio \(1+1/\log B\).  Partition each of
+\(\log d_i/\log H\) and \(\log|r_i|/\log H\) into intervals of
+length \(1/\log B\), and fix the order of the three speeds.
+There are only \((\log B)^{O(1)}\) combined classes.  In a class of
+largest weight let \(J\) be the left endpoint for \(\log H\).
+This gives weight at least \(N^2J^{-o(1)}\), since \(J\ge B^\beta\).
+Passing to a subsequence gives \eqref{wwalk:sizes} and the stated
+constraints on the exponents.
+
+For two fixed rows put
+\[
+ \Delta_{ij}=\frac{j m_i-i m_j}{\gcd(i,j)}.
+\]
+On the support of any completion, \(\Delta_{ij}\ne0\) and
+\begin{equation}\label{wwalk:arith-time}
+ r_k\mid\Delta_{ij},\qquad \gcd(h_i,h_j)\mid\gcd(k,m_k).
+\end{equation}
+Indeed, the cross product of \((x,y,z)/g\) with the vector of
+nearest integers is an integer multiple of the primitive normal
+\(h\).  Its \(k\)-coordinate is \(\pm d_k\Delta_{ij}\).
+The second divisibility follows from the two relations and
+\(\gcd(h_i,h_j,h_k)=1\).  The same two-row bound now gives
+\begin{align}
+ N^2\Pr(\mathcal E_{ij},\ q\mid\Delta_{ij})&\le 4/q
+      &&(q\ge1),\label{wwalk:det-bound}\\
+ N^2\Pr(\mathcal E_{ij},\ q\mid m_i)&\le 4/q
+      &&(q\mid i),\label{wwalk:num-bound}
+\end{align}
+by taking \((a,b)=(j,-i)/\gcd(i,j)\) and \((1,0)\), respectively.
+
+We bound two moments on \(\mathcal E_{ij}\), taking either
+\[
+ (Z,s)=\left(S_J(\Delta_{ij}),\frac1{\sqrt J}\right)
+ \quad\text{or}\quad
+ (Z,s)=\left(\gcd(i,m_i),\frac1{\log B}\right).
+\]
+Expand each local factor of \(Z^s\) as
+\(1+\sum_{b\ge1}(p^{bs}-p^{(b-1)s})\ind_{p^b\mid Z}\).
+The coefficients are nonnegative.  Apply \eqref{wwalk:det-bound}
+or \eqref{wwalk:num-bound} to the product of the prime powers
+in each term, extending the resulting geometric sums to infinity.
+This yields
+\[
+ N^2\int_{\mathcal E_{ij}} Z^s\,dt
+ \le 4\prod_{p\in\mathcal P}
+       \left(1+\frac{p^s-1}{p(1-p^{s-1})}\right)\ll_A 1,
+\]
+where \(\mathcal P\) consists of primes up to \(Y_0\) in the first
+case and prime divisors of \(i\) in the second.  For \(p\le e^{1/s}\)
+the logarithm of the product is
+\(O(s\sum_{p\le e^{1/s}}\log p/p)=O(1)\) by
+Lemma~\ref{wterminal:primes}.  In the second case each prime
+divisor above \(B\) adds \(O(1/B)\) to the logarithm, and there
+are \(O_A(B/\log B)\) of them.
+
+Discard triples with \(S_J(r_k)>e^{J^{3/4}}\) or
+\(\gcd(h_i,h_j)>e^{J^{3/4}}\) for any permutation of the slots.
+For the first event fix \(i,j\), and for the second fix \(k,i\).
+By \eqref{wwalk:arith-time}, the corresponding moment, and the
+pointwise capacity, the total loss is
+\[
+ O_{A,K}\left(N^2
+       \left(e^{-J^{1/4}}+e^{-J^{3/4}/\log B}\right)\right).
+\]
+This is negligible compared with the weight of the selected class.
+Now, given \(i,j,h_i,h_j\), the integer \(r_k\) divides the nonzero
+integer \(h_i i+h_j j=-h_k k\) of absolute value at most
+\(N^{O(1)}\).  By \eqref{wwalk:rough-divisors} only \(T^{o(1)}\)
+values are possible, including both signs.
+
+It remains to keep the smallest row sufficiently large.  Write
+the speeds in decreasing order as \(u>v>w\), and put
+\(U=T^{1+1/\log B}\), an upper bound for \(H\) in this class.
+When \(w<u/(4U^3)\) we have
+\[
+ \left|\frac vu+\frac{h_u}{h_v}\right|
+ \le U\frac wu<\frac{1}{4U^2}.
+\]
+Two distinct rational numbers of denominator at most \(U\) are
+separated by at least \(1/U^2\).  Thus \(u,v\) determine the ratio
+\(h_u/h_v\).  The gcd bound leaves at most \(T^{o(1)}\) choices of
+the two signed coefficients.  There are then \(T^{o(1)}\) choices
+of \(r_w\) and at most \(T^{\delta+o(1)}\) choices of \(d_w\mid u\)
+by \eqref{wwalk:all-divisors}.  Each choice determines \(w\) from
+the speed relation.  The total weight discarded here is at most
+\(N^2 T^{-1+\delta+o(1)}\), by the single-triple bound.
+Finally \(u/g\ge N^{D-o(1)}\) by the large pair height, so on the
+remaining triples
+\[
+ X_i\ge\frac{u}{4gU^5}\ge N^{D-o(1)}
+\]
+for every slot, as required.
+\end{proof}
+
+\subsection{Two conditions on the possible divisors}
+
+In what follows, fixing two rows always fixes their slots as well.
+Counts of possible values refer to all completions in the subfamily
+under consideration.  The next lemma isolates the information about
+the divisors \(d_i\) that is needed for the walk.
+
+\begin{lemma}\label{wwalk:exclusion}
+Consider any subfamily furnished with the hypotheses and uniform
+estimates of Lemma~\ref{wwalk:clean}, including
+\eqref{wwalk:sizes}--\eqref{wwalk:restrictions}.
+Its weight cannot be at least \(N^2T^{-o(1)}\) along a sequence
+if either of the following conditions holds.  In each condition the
+bounds are required for every ordering \(i,j,k\) and all fixed
+rows \(i,j\) admitting a completion.
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item\label{wwalk:case-one}
+There are factorizations \(d_i=d_i^-d_i^+\) into positive integers
+with \(d_i^-=T^{l_i+o(1)}\), where \(0\le l_i\le t_i\) are fixed and
+at least two of the \(l_i\) exceed \(\delta\).  Given \(i,j\), there
+are at most \(T^{o(1)}\) choices for \(d_i^-\) and at most
+\(T^{\delta l_k+o(1)}\) choices for \(d_k\).  Also, for each fixed
+\(a\ge0\),
+\begin{equation}\label{wwalk:strong-count}
+ \#\{b>0:b\mid j/\gcd(i,j),\ b\le T^{a+o(1)}\}
+       \le T^{ca+o(1)} .
+\end{equation}
+\item\label{wwalk:case-two}
+Given \(i,j\), there are at most \(T^{o(1)}\) choices for \(d_i\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose the subfamily has weight \(W_0\ge N^2T^{-o(1)}\).
+We use the following exponents for the number of choices of \(d_i\)
+and \(d_k\), respectively, given \(i,j\).
+\[
+ (A_i,B_i)=
+ \begin{cases}
+ (c(t_i-l_i),\delta l_i)&\text{in case \textup{(I)}},\\
+ (0,\delta t_i)&\text{in case \textup{(II)}}.
+ \end{cases}
+\]
+More precisely, the two counts are bounded by \(T^{A_i+o(1)}\)
+and \(T^{B_k+o(1)}\).  Indeed, \(d_i\mid j/\gcd(i,j)\) by
+\eqref{wwalk:coordinates}, so in case (I) we can apply
+\eqref{wwalk:strong-count} to \(d_i^+\).  In case (II) use
+\eqref{wwalk:all-divisors} on \(d_k\mid\gcd(i,j)\).
+
+\paragraph{Graphs with a fixed row.}
+Choose one slot \(x\) as the anchor.  For each label
+\[
+                 \bigl(x,\gcd(x,y),\gcd(x,z)\bigr)
+\]
+form a bipartite graph whose two sides are the rows in slots \(y,z\).
+A triple gives an edge of weight \(W_e\).  The same speed in different
+slots or with different labels gives distinct vertices.  For the
+chosen anchor slot take the disjoint union over labels.  Each triple
+then occurs once.  The label determines \(g\) as the gcd of its last
+two entries, and hence determines \(d_y,d_z\) and \(X=X_x\).
+The number \(d_x\) may vary from edge to edge.
+
+Let \(u,v\) denote the other two slots in either order.  Given the
+rows \(x,u\), choosing \(d_u,d_v\) fixes the label, since
+\(g=\gcd(x,u)/d_v\) and \(\gcd(x,v)=g d_u\).
+The number \(M_{x,u}\) of vertices on side \(u\) over all labels is
+therefore at most \(N^2T^{A_u+B_v+o(1)}\).  Form the graphs for all
+three anchor slots.  Repeatedly take a vertex of positive weighted
+degree below \(W_0/(12M_{x,u})\) on any of the six sides and delete
+all triples incident to it from all three graphs.  Each vertex is
+charged at most once.  At termination the remaining weight \(W_*\)
+is at least \(W_0/2\), common to all three graphs.  Every remaining
+active vertex \(a\) on side \(u\) has degree
+\begin{equation}\label{wwalk:degree}
+             T^{-A_u-B_v-o(1)}\le w(a)\le4K,
+\end{equation}
+with the upper bound coming from the fixed pair \(x,u\).
+
+\paragraph{The number of possible successors.}
+For \(j\ne x\) set \(m_{xj}=\min(t_x,t_j)\), and define
+\[
+ S_x(j)=
+ \begin{cases}
+ m_{xj}-c(m_{xj}-l_x)_+&\text{in case \textup{(I)}},\\
+ m_{xj}&\text{in case \textup{(II)}}.
+ \end{cases}
+\]
+Here \(r_+=\max(r,0)\).  Attach the integer \(U_j=j/\gcd(x,j)\)
+to each vertex on side \(j\).  It is coprime to \(X\), since
+\(X\mid x/\gcd(x,j)\).  An edge from side \(u\) to side \(v\)
+satisfies
+\begin{equation}\label{wwalk:step}
+             h_x X+r_u U_u+r_v U_v=0 .
+\end{equation}
+This is the speed relation divided by \(g d_u d_v\).  Given the
+label, the initial vertex and the signed pair \(r_u,r_v\), the
+number of possible final vertices is at most
+\begin{equation}\label{wwalk:lift}
+                 T^{1-\rho_v-S_x(v)+o(1)}.
+\end{equation}
+
+To see this, \(\gcd(X,r_v)\mid r_u\) by \eqref{wwalk:step}.
+Thus \(h_x\) lies in a single residue class modulo
+\[
+       C=\frac{|r_v|}{\gcd(X,r_v)}=T^{\rho_v+o(1)},
+       \qquad \gcd(C,h_x)\le\gcd(h_v,h_x)\le T^{o(1)}.
+\]
+Each \(h_x\) determines \(U_v\) and hence the final row, since
+\(\gcd(x,v)\) is in the label.  Put \(a=1-\rho_v\ge t_v\).
+For each possible \(d_x\), the further restriction \(d_x\mid h_x\)
+leaves a single class modulo \(\lcm(C,d_x)\) if there is any
+solution.  As \(\gcd(C,d_x)\le T^{o(1)}\), there are at most
+\(T^{(a-t_x)_++o(1)}\) such \(h_x\).  In case (II) this already proves
+\eqref{wwalk:lift}.  In case (I) with \(t_x\le a\), summing over
+\(d_x\) gives exponent \(a-t_x+c(t_x-l_x)\).  This is at most
+\(a-S_x(v)\) by monotonicity of \(b\mapsto b-c(b-l_x)_+\).
+
+In case (I) with \(t_x>a\), any two distinct possible values \(h,h'\)
+of \(h_x\) satisfy
+\[
+       \gcd(h,h')\le \gcd(h,C)\frac{|h-h'|}{C}
+                      \le T^{a+o(1)}.
+\]
+Choose a common \(R=T^{a+o(1)}\) strictly above this bound and below
+all possible \(d_x\), using the fixed gap \(t_x-a>0\).
+For each candidate begin with the divisor \(d_x^-\) of \(h_x\).
+If needed, multiply successively by the prime factors of \(d_x^+\)
+up to \(Y_0\), with multiplicity, stopping when the divisor first
+exceeds \(R\).  If still necessary, include all prime factors above
+\(Y_0\).  The resulting divisor exceeds \(R\) and thus identifies at
+most one candidate \(h_x\).
+
+The initial divisor has \(T^{o(1)}\) choices given \(x,u\).
+The product of the small primes used from \(d_x^+\) is at most
+\(\max(1,RY_0/d_x^-)\le T^{(a-l_x)_++o(1)}\).  It divides
+\(u/\gcd(x,u)\), so \eqref{wwalk:strong-count} bounds the number
+of products by \(T^{c(a-l_x)_++o(1)}\).  The part above \(Y_0\)
+has \(T^{o(1)}\) choices by \eqref{wwalk:rough-divisors} applied
+to the same integer.  This proves \eqref{wwalk:lift}, since
+\(m_{xv}\le a\) and \(b-c(b-l_x)_+\) is increasing.
+
+\paragraph{Products along a reversible walk.}
+For this anchor define
+\begin{equation}\label{wwalk:drift}
+           2\mu_x=\sum_{j\ne x}\bigl(A_j+B_j-S_x(j)\bigr).
+\end{equation}
+Start a walk at each active vertex \(a\) with probability
+\(w(a)/(2W_*)\), and from \(a\) traverse each incident edge \(e\)
+with probability \(W_e/w(a)\).  Each oriented edge has probability
+\(W_e/(2W_*)\) at every step, by detailed balance.  The walk is
+stationary and reversible even when the graph is disconnected.
+Steps are sampled using the integrated weights.  There is no
+requirement that different steps have a common hit time.
+
+Fix \(C_0>0\), and now use \(k=\lceil C_0 B/J\rceil\) for the
+number of steps.  In step \(i\) let \(u_i,v_i\) be the departure
+and arrival slots and let \(\alpha_i,\gamma_i\) be the signed
+coefficients \(r_{u_i},r_{v_i}\) of that edge.  For a prefix of
+length \(\ell\le k\) write
+\[
+ P_\ell=\prod_{i\le\ell}|\alpha_i|,\qquad
+ Q_\ell=\prod_{i\le\ell}|\gamma_i|,\qquad
+ \frac{p_\ell}{q_\ell}=\prod_{i\le\ell}\frac{-\alpha_i}{\gamma_i}
+       \quad\text{in lowest terms},\quad q_\ell>0 .
+\]
+Use \(1\) for all four quantities at length zero.  We claim that
+for every \(1\le\ell\le k\) and \(R\ge1\),
+\begin{equation}\label{wwalk:distribution}
+ \Pr\left(R\le\max(|p_\ell|,q_\ell)<2R\right)
+ \le N^{1+o(1)}T^{\ell\mu_x}\left(\frac1R+\frac{R}{N^D}\right).
+\end{equation}
+All errors here are uniform for fixed \(C_0\), since
+\(T^{o(k)+O(1)}=N^{o(1)}\).
+
+Write \(p=p_\ell,\ q=q_\ell,\ s=\gcd(P_\ell,Q_\ell)\).
+If \(U^{(i)}\) is the integer attached to the vertex after \(i\)
+steps, successive uses of \eqref{wwalk:step} give
+\begin{equation}\label{wwalk:product}
+ X\mid s(pU^{(0)}-qU^{(\ell)}),\qquad
+ \gcd(X,s)\le\prod_{i\le\ell}\gcd(X,\gamma_i)
+      \le\prod_{i\le\ell}\gcd(\alpha_i,\gamma_i)\le N^{o(1)}.
+\end{equation}
+Indeed the congruences multiply by substitution, with no division,
+and \(s\mid Q_\ell\).  For fixed labelled endpoints, two distinct
+fractions \(p/q,p'/q'\), possibly with different factors \(s,s'\),
+therefore satisfy
+\[
+ \frac{X}{\lcm(\gcd(X,s),\gcd(X,s'))}\ \bigm|\ pq'-p'q .
+\]
+Here \(U^{(0)}\) is coprime to \(X\).  The nonzero determinant has
+absolute value at least \(N^{D-o(1)}\) by \eqref{wwalk:restrictions}.
+In the range of \eqref{wwalk:distribution}, separate the fractions
+of absolute value at most one from the rest and invert the latter.
+Within each group the resulting numbers in \([-1,1]\) have spacing
+at least \(N^{D-o(1)}/(4R^2)\).  The total number of fractions for
+these endpoints is \(O(1+R^2 N^{-D+o(1)})\).
+
+Next fix the endpoints and \(p,q,s\).  The two absolute products
+are \(s|p|\) and \(sq\), each at most \(T^{k+o(k)}=N^{O_{C_0}(1)}\).
+If they occur, each has small-prime part at most \(T^{o(k)}=N^{o(1)}\)
+by \eqref{wwalk:restrictions}.  Lemma~\ref{wwalk:divisors} gives at
+most \(N^{o(1)}\) ordered sequences of signed pairs
+\((\alpha_i,\gamma_i)\).  A specified path has probability at most
+\[
+ N^{-2+o(1)}
+ T^{\sum_{i\le\ell}(A_{u_i}+B_{v_i}-1)}
+\]
+by the starting distribution, \eqref{wwalk:degree}, and
+\(W_e\le T^{-1+o(1)}\).  In particular each step incurs one inverse
+degree, at its departure vertex.  For each coefficient sequence
+multiply this bound by the numbers of successors in
+\eqref{wwalk:lift}.  Since \(\prod_{i\le\ell}|\gamma_i|=sq\), the
+total probability at these fixed endpoints and \(p,q,s\) is at most
+\[
+ \frac{N^{-2+o(1)}}{sq}
+     T^{\sum_{i\le\ell}(A_{u_i}+B_{v_i}-S_x(v_i))}
+ \le \frac{N^{-2+o(1)}}{sq}\,T^{\ell\mu_x}.
+\]
+The two sides alternate, so the error in the exponent is \(O(1)\).
+Reversing all these paths preserves their probabilities and \(s\),
+and replaces the fraction by its reciprocal.  We thus have the
+same bound with denominator \(s|p|\).  Taking the better bound and
+summing over \(s\le N^{O_{C_0}(1)}\) costs a harmonic sum and leaves
+the denominator \(R\).  There are at most \(N^{2+o(1)}\) labelled
+initial vertices and at most \(N\) possible final rows for each.
+Multiplying by the fraction count proves \eqref{wwalk:distribution}.
+
+\paragraph{The sign of the exponent.}
+Suppose \(\mu_x\le0\).  Fix \(0<\eta<(D-2)/2\).  If a prefix is the
+first with height \(\max(|p_\ell|,q_\ell)>N^{1+\eta}\), its height
+is at most \(N^{1+\eta}T^{1+o(1)}=N^{1+\eta+o(1)}\).
+By \eqref{wwalk:distribution}, summing over all prefix lengths and
+dyadic ranges meeting this interval gives a probability at most
+\[
+              N^{-\eta+o(1)}+N^{2+\eta-D+o(1)}=o(1).
+\]
+If \(\mu_x<0\), take \(C_0>2/|\mu_x|\).  At length \(k\), summing
+\eqref{wwalk:distribution} over the dyadic ranges below the
+threshold gives probability at most
+\(N^{1+C_0\mu_x+o(1)}=o(1)\) as well.  This is impossible.  We
+have proved \(\mu_x\ge0\) for every anchor.  In case of equality,
+for each fixed \(C_0\) we also obtain
+\begin{equation}\label{wwalk:terminal-height}
+              \E\log\max(|p_k|,q_k)\le(1+o(1))B.
+\end{equation}
+Indeed, the logarithm is always \(O_{C_0}(B)\).  Apply the first
+crossing estimate, then let \(\eta\) decrease to zero after taking
+the upper limit as \(N\to\infty\).
+
+In case (I) take \(x\) with \(l_x>\delta\).  For each \(j\ne x\),
+\[
+       S_x(j)\ge\min(l_x,t_j)\ge l_xt_j,\qquad
+       A_j+B_j\le\delta t_j .
+\]
+At least one such \(j\) has \(t_j\ge l_j>\delta\).  Thus
+\(\mu_x<0\), excluding case (I).
+In case (II) choose \(x\) with \(t_x\) maximal.  Then
+\[
+       0\le 2\mu_x=-(1-\delta)(t_y+t_z).
+\]
+We must have \(t_y=t_z=0\), so \(\mu_x=0\) and \(A_u+B_v=0\)
+on both sides of the graph.  If also \(t_x=0\), the same holds
+for the graph with anchor \(y\).
+
+\paragraph{Using the past to restrict the last edge.}
+Consider any of the anchors just identified, so that
+\eqref{wwalk:terminal-height} holds and all active degrees are at
+least \(T^{-o(1)}\).  Define
+\[
+             F_i=\frac{|\alpha_i|}{\gcd(\alpha_i,Q_{i-1})}.
+\]
+We first show, uniformly for \(1\le i\le k\), that
+\begin{equation}\label{wwalk:cross-loss}
+             \E\log\gcd(\gamma_i,P_{i-1})=o(J).
+\end{equation}
+Condition on the entire history up to step \(i-1\).  The rows \(x,u_i\)
+and \(P_{i-1}\le N^{O_{C_0}(1)}\) are fixed.  For any fixed \(\xi>0\),
+if \(b=\gcd(\gamma_i,P_{i-1})>T^\xi\), it is a divisor of this
+product with \(b\le T^{1+o(1)}\) and \(S_J(b)\le T^{o(1)}\).
+Thus \eqref{wwalk:rough-divisors} leaves at most \(T^{o(1)}\)
+possible \(b\).  For each such \(b\), all edges with \(b\mid\gamma_i\)
+have \(b\mid\Delta_{x u_i}\) on their time supports by
+\eqref{wwalk:arith-time}.  The sum of their weights is at most
+\(4K/b\) by \eqref{wwalk:det-bound} and the pointwise capacity.
+Dividing by the current degree and summing over \(b\) gives
+conditional probability at most \(T^{-\xi+o(1)}\).
+Since \(\log|\gamma_i|\le(1+o(1))J\), first taking the limit in
+\(N\) and then sending \(\xi\) to zero proves \eqref{wwalk:cross-loss}.
+
+The reduced numerator satisfies
+\[
+ |p_i|\ge
+ \frac{|p_{i-1}|F_i}
+      {\gcd(P_{i-1},\gamma_i)\gcd(\alpha_i,\gamma_i)} .
+\]
+Indeed, since \(p_{i-1},q_{i-1}\) are coprime, the gcd of
+\(p_{i-1}\alpha_i\) and \(q_{i-1}\gamma_i\) is at most the
+product of \(\gcd(p_{i-1},\gamma_i)\), \(\gcd(\alpha_i,q_{i-1})\)
+and \(\gcd(\alpha_i,\gamma_i)\).  Also \(p_{i-1}\mid P_{i-1}\)
+and \(q_{i-1}\mid Q_{i-1}\).  Taking logarithms and summing, then
+using \eqref{wwalk:restrictions}, \eqref{wwalk:terminal-height}
+and \eqref{wwalk:cross-loss}, yields
+\[
+                \sum_{i=1}^k \E\log F_i\le(1+o(1))B.
+\]
+By stationarity, the expectations on the left are nonincreasing.
+Indeed, removing the earliest step of a history can only increase
+the final quotient, and the shorter segment has the law of a prefix.
+Thus \(\E\log F_k\le(1/C_0+o(1))J\).
+
+Condition on the last step going from slot \(y\) to slot \(z\)
+in the graph with anchor \(x\).  This event has probability \(1/2\).
+The last edge then has law \(W_e/W_*\).  Given the labelled departure
+vertex, the preceding \(k-1\) steps have the law of a reversed walk
+from that vertex and are independent of the last transition.
+Consequently we may first sample one such history for \emph{each}
+active labelled departure vertex, then draw a single last edge
+independently with law \(W_e/W_*\).  Use the history assigned to the
+departure vertex of this edge.  Write \(Q^{(x)}\) for the product
+of the absolute denominators \(|\gamma_i|\) of this history read
+in the original forward direction.  Since \(\log F_k\ge0\),
+\begin{equation}\label{wwalk:prediction}
+        \E\log\frac{|r_y|}{\gcd(r_y,Q^{(x)})}
+                   \le (2/C_0+o(1))J .
+\end{equation}
+When using two anchors we sample separate collections of histories
+before drawing the same last triple.  Both marginal estimates hold
+because the deletion procedure kept exactly the same triples with
+the same weights in every graph.
+
+Fix all sampled histories and the rows \(x,y\).  For the anchor \(x\)
+there are at most \(T^{o(1)}\) possible labels, by the count for
+\(d_y,d_z\).  For each label the integer \(Q^{(x)}\) is now fixed,
+at most \(N^{O_{C_0}(1)}\).  The possible values of
+\(\gcd(r_y,Q^{(x)})\) number at most \(T^{o(1)}\) by
+\eqref{wwalk:rough-divisors}.  Hence the event
+\[
+            |r_y|/\gcd(r_y,Q^{(x)})\le T^\theta
+\]
+leaves at most \(T^{\theta+o(1)}\) choices for the signed \(r_y\).
+Every last triple has conditional probability at most
+\(N^{-2}T^{-1+o(1)}\) given the histories, by the independent
+draw and the single-triple weight bound.
+
+If \(t_x>0\), choose \(\theta=t_x/2\) and \(C_0>8/\theta\).
+By \eqref{wwalk:prediction} and Markov's inequality, the displayed
+event has probability at least \(1/2\) for large \(N\).  On the other
+hand, case (II) gives only \(T^{o(1)}\) choices for \(d_x\) given
+\(x,y\).  The other \(d_y,d_z\) are at most \(T^{o(1)}\) in size.
+There are at most \(T^{1-t_x+o(1)}\) choices for \(r_x\).
+Once \(h_x,h_y\) are fixed, Lemma~\ref{wwalk:clean} leaves
+\(T^{o(1)}\) choices of \(r_z\), and the relation then fixes \(z\).
+Altogether the number of successful triples for fixed histories is
+at most \(N^2T^{1-t_x+\theta+o(1)}\), summing over the possible
+rows \(x,y\).  Their conditional probability is at most
+\(T^{\theta-t_x+o(1)}=o(1)\), a contradiction.
+
+Finally, if \(t_x=0\), use both \(x\) and \(y\) as anchors, predicting
+\(r_y\) and \(r_x\), respectively.  With \(\theta=1/4\) and \(C_0=100\),
+the union bound on the two failure probabilities from
+\eqref{wwalk:prediction} gives simultaneous success with probability
+at least \(1/2\).  For fixed histories and \(x,y\), both labels have
+only \(T^{o(1)}\) possibilities and all three \(d_i\) are at most
+\(T^{o(1)}\).  The two predictions therefore leave at most
+\(T^{2\theta+o(1)}\) choices of \(h_x,h_y\), and again each pair
+permits only \(T^{o(1)}\) completions.  The probability of success
+is at most \(T^{2\theta-1+o(1)}=o(1)\).  This excludes case (II)
+and completes the proof.
+\end{proof}

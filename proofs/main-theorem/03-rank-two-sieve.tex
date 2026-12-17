@@ -1,0 +1,279 @@
+\section{A sieve for a centred block of rank two}\label{dtwo:section}
+
+In rank two the two step phases are independent under Haar measure.
+We sample near rational values of these phases with a common denominator.
+At each prime in a fixed finite set, we exclude the zero numerator
+vector.  The probability cost at a prime \(p\) is \(p^{-2}\).
+For a row imposing one nontrivial homogeneous congruence modulo \(p\),
+the same exclusion removes a fraction \(p^{-1}\) of its solutions.
+We will use this difference for the rows near the centre of the box.
+
+\begin{proposition}\label{dtwo:main}
+Let \(a_1,\ldots,a_n\) be distinct nonzero rows in \(\Z^2\), with
+\(n\to\infty\) and at most \(o(n)\) rows on any one unoriented line
+through the origin.  Let \(p_1,p_2\in\Z^2\) be linearly independent,
+and write
+\[
+ P(u)=u_1p_1+u_2p_2,\qquad
+ u^\flat=(u_1/N_1,u_2/N_2),\qquad
+ N_1,N_2\longrightarrow\infty,\qquad N_1N_2\asymp n .
+\]
+The rows, steps and side lengths may depend on \(n\).  Suppose that for
+fixed \(\alpha>0\), \(H_0<\infty\) and \(m_0\in\Z_{>0}\), at least
+\(\alpha n\) indices admit a representation
+\[
+ m_0a_i=P(u),\qquad u\in\Z^2,\qquad |u^\flat|\le H_0 .
+\]
+Here and below \(|\cdot|\) on real vectors denotes Euclidean length.
+Then for Haar \(z\in\T^2\),
+\[
+ \liminf_{n\to\infty}
+ \Pr\bigl(\|a_i z\|>1/n\ \text{for every }i\bigr)>0 .
+\]
+\end{proposition}
+
+\subsection{The congruence and the real interval}
+
+Fix \(0<c,\eta<1/10\) and a squarefree positive integer \(M\).
+Take the joint law on denominators and points given by
+\begin{equation}\label{dtwo:law}
+\begin{aligned}
+ &cn\le q\le 2cn,\qquad M\mid q,\qquad
+ E_q=\bigcap_{\nu=1}^2\{\|qp_\nu z\|\le\eta/N_\nu\},\\
+ &W(z)=\sum_q\ind_{E_q}(z),\qquad
+ \PP_W(q,dz)=\frac{\ind_{E_q}(z)}{\E W}\,dz .
+\end{aligned}
+\end{equation}
+The expectation in the denominator is with respect to Haar measure.
+The matrix with rows \(p_1,p_2\) induces a surjection of tori, so
+\(\Pr(E_q)=4\eta^2/(N_1N_2)\) for all sufficiently large \(n\).
+Given \(q\), write
+\[
+ qp_\nu z=t_\nu+\beta_\nu/N_\nu,\qquad
+ t_\nu\in\Z,\qquad |\beta_\nu|\le\eta .
+\]
+Then \(t=(t_1,t_2)\) modulo \(q\) is uniform and independent of
+\(\beta=(\beta_1,\beta_2)\), which is uniform on \([-\eta,\eta]^2\).
+Consequently the event
+\begin{equation}\label{dtwo:good}
+ \mathcal G=\{t\not\equiv(0,0)\pmod p\ \text{for every prime }p\mid M\}
+ \qquad\text{satisfies}\qquad
+ \PP_W(\mathcal G^c)\le\sum_{p\mid M}p^{-2}.
+\end{equation}
+
+Each nonzero integer row \(a\) has unique rational coordinates in the
+step basis.  Write these in the form
+\begin{equation}\label{dtwo:label}
+ a=(k/b)P(w),\qquad k,b\in\Z_{>0},\quad \gcd(k,b)=1,\quad
+ w\in\Z^2\ \text{primitive},\qquad r=|w^\flat| .
+\end{equation}
+The sign is carried by \(w\).  On \(E_q\) the hit \(\|az\|\le 1/n\)
+is equivalent to the existence of an integer \(j\) satisfying
+\begin{equation}\label{dtwo:levels}
+ kw\cdot t\equiv j\pmod{bq},\qquad
+ |j+k w^\flat\cdot\beta|\le bq/n .
+\end{equation}
+Indeed \(bq\,az=kw\cdot t+k w^\flat\cdot\beta\) on any real lift.
+Changing that lift by \(h\in\Z^2\) changes \(kw\cdot t\) by
+\(bq\,ah\), so the congruence is intrinsic.  Denote the events in
+\eqref{dtwo:levels} for \(j=0\) and for some \(j\ne0\) by
+\(\mathcal H_0(a)\) and \(\mathcal H_*(a)\), respectively.
+
+\begin{lemma}\label{dtwo:sieve}
+For each sampled \(q\) and every row \eqref{dtwo:label},
+\begin{align}
+ \PP_W(\mathcal H_*(a)\mid q)&\le 2/n ,
+       \label{dtwo:nonzero}\\
+ \PP_W(\mathcal H_0(a)\cap\mathcal G\mid q)
+ &\le \frac{\sqrt{2}}{n\eta r}
+       \prod_{\substack{p\mid M\\p\nmid k}}(1-1/p).
+       \label{dtwo:zero}
+\end{align}
+If \(2bc+\sqrt{2}\eta k r<1\), the event \(\mathcal H_*(a)\)
+is empty.
+\end{lemma}
+
+\begin{proof}
+For this row, start with a Haar point on \(\R^2/b\Z^2\) and project
+modulo one before testing the original events.  The step matrix also
+acts surjectively on the larger torus.  Hence, conditional on \(E_q\),
+the lift gives \(t\) uniform modulo \(bq\), independently of \(\beta\).
+It preserves \(\mathcal G\) since \(M\mid q\).
+Complete \(w\) to a unimodular matrix with first row \(w\).  In these
+coordinates \(w\cdot t\) is uniform modulo \(bq\) and independent of
+the second coordinate.  With \(g=\gcd(k,bq)=\gcd(k,q)\) the
+congruence in \eqref{dtwo:levels} has probability \(g/(bq)\) for
+\(g\mid j\) and zero otherwise.
+
+Set \(L=bq/n\), \(U=kw^\flat\cdot\beta\) and
+\(f(x)=\Pr(|x+U|\le L)\).  This function is even and nonincreasing
+on \(x\ge0\).  Indeed it is a convolution of a centred interval
+indicator with one or two centred uniform densities.  Convolution
+with a centred interval preserves this monotonicity, as is seen by
+integrating the lengths of overlaps with the centred intervals in
+the level sets.  Also \(\int_\R f=2L\).  A right endpoint sum gives
+\[
+ \PP_W(\mathcal H_*(a)\mid q)
+ \le\frac{2g}{bq}\sum_{h=1}^{\infty}f(hg)
+ \le\frac{2}{bq}\int_0^\infty f(x)\,dx=\frac2n .
+\]
+If \(2bc+\sqrt{2}\eta k r<1\), then \(L+|U|<1\), excluding every
+nonzero \(j\).
+
+For \(j=0\) the first coordinate \(w\cdot t\) must vanish modulo
+\(bq/g\).  Each \(p\mid M\) with \(p\nmid k\) divides \(bq/g\).
+For such a prime, \(\mathcal G\) forces the second coordinate to be
+nonzero modulo \(p\).  The Chinese remainder theorem therefore bounds
+the joint probability of the congruence and \(\mathcal G\) by
+\[
+ \frac{g}{bq}\prod_{\substack{p\mid M\\p\nmid k}}(1-1/p).
+\]
+To impose the real inequality, integrate in a coordinate with
+\(|w_\nu|/N_\nu\ge r/\sqrt{2}\), keeping the other coordinate of
+\(\beta\) fixed.  The resulting probability is at most
+\(\sqrt{2}L/(\eta k r)\).  Independence and \(g\le k\) give
+\eqref{dtwo:zero}.
+\end{proof}
+
+\subsection{Selecting the central rows}
+
+\begin{proof}[Proof of Proposition~\ref{dtwo:main}]
+Suppose the Haar avoidance probability tends to zero on a subsequence.
+Multiplying all rows by the same \(m_0\) preserves the joint law of the
+phases, since \(z\mapsto m_0 z\) preserves Haar measure.  Thus we can
+take \(m_0=1\), and by a fixed enlargement of \(N_1,N_2\) we can take
+\(H_0=1\).  Use \eqref{dtwo:label} for each row and write
+\[
+ C_H=\{i:\max(k_i,b_i,r_i)\le H\}.
+\]
+Pass to a subsequence on which \(|C_H|/n\to\alpha_H\) for every
+positive integer \(H\), and set \(\alpha_\infty=\sup_H\alpha_H\).
+Two parallel rows in \(C_H\) have \(w_i=\pm w_j\).  The ratio of
+their absolute lengths has reduced numerator and denominator at most
+\(H^2\).  By Lemma~\ref{direction:retained}, for each fixed \(H\)
+only \(o(n)\) indices of \(C_H\) have such a partner.
+Choose \(H_n\to\infty\) sufficiently slowly that
+\(|C_{H_n}|/n\to\alpha_\infty\) and the number of these indices
+in \(C_{H_n}\) is still \(o(n)\).  This follows by imposing both
+errors at most \(1/H\) in proportion before advancing to the next
+integer \(H\).  Keep one row per unoriented direction in \(C_{H_n}\),
+calling the resulting set \(C\).  Then
+\begin{equation}\label{dtwo:tail}
+ |C|/n\longrightarrow\alpha_\infty,\qquad
+ |C\setminus C_H|/n\longrightarrow\alpha_\infty-\alpha_H
+ \quad\text{for every fixed }H .
+\end{equation}
+
+We check sparsity outside \(C\).  Fix \(J\ge 1\).  If
+\(ma_i=P(u)\) with \(m\in\Z\), \(1\le m\le J\), \(u\in\Z^2\) and
+\(|u^\flat|\le J\), independence of the steps and primitivity give
+\[
+ b_i\mid m,\qquad u=s w_i,\qquad
+ s=mk_i/b_i\in\Z_{>0},\qquad s\ge k_i .
+\]
+Thus \(b_i,r_i\le J\).  For \(i\notin C_{H_n}\) we must eventually
+have \(s\ge k_i>H_n\).  Each fixed \(m,u\) determines at most one
+index, by distinctness.  With both coordinates of \(u\) nonzero, the
+number of possibilities is bounded by
+\[
+ 4J^3 N_1N_2\sum_{s>H_n}s^{-2}=o(n).
+\]
+On the two axes, counting \(u\) directly for each \(m\) gives
+\(O_J(N_1+N_2)=o(n)\).  Including the \(o(n)\) indices removed from
+\(C_{H_n}\), we obtain
+\begin{equation}\label{dtwo:sparse}
+ \#\{i\notin C:\ \exists\,m\in\Z,\ u\in\Z^2,\
+  1\le m\le J,\ |u^\flat|\le J,\ ma_i=P(u)\}=o(n).
+\end{equation}
+In particular \(\alpha_\infty\ge\alpha\).
+
+The choice of \(C\) also controls the sum in \eqref{dtwo:zero}.
+For each \(s>0\) at most \(4s^2N_1N_2\) integer vectors \(w\) have
+both coordinates nonzero and \(|w^\flat|\le s\).  Each can occur
+at most once in \(C\).  Summing over
+\(2^{-j-1}t<r_i\le 2^{-j}t\), \(j\ge0\), gives, for all
+\(I\subseteq C\) and \(t>0\),
+\begin{equation}\label{dtwo:inverse}
+ \frac1n\sum_{i\in I}\frac1{r_i}
+ \le \frac{16N_1N_2}{n}t+\frac{|I|}{nt}+\frac{N_1+N_2}{n}.
+\end{equation}
+The last term accounts for the two possible primitive axis directions.
+Taking \(t=1\) bounds the full sum on \(C\) after division by \(n\).
+For \(I=C\setminus C_H\), first use \eqref{dtwo:tail} for fixed
+\(t\), then let \(H\to\infty\) and \(t\downarrow0\).  This gives
+\begin{equation}\label{dtwo:weightedtail}
+ \lim_{H\to\infty}\limsup_{n\to\infty}
+ \frac1n\sum_{i\in C\setminus C_H}\frac1{r_i}=0 .
+\end{equation}
+
+\medskip
+\noindent\emph{The remaining rows and the order of choices.}
+Apply Lemma~\ref{dcenter:remainder} to the complement of \(C\).
+Equation~\eqref{dtwo:sparse} gives the required central sparsity.
+The complement has size at most \((1-\alpha/2)n\) eventually,
+and the original block supplies the bounds on the steps.
+After passage to a subsequence there is a fixed \(p_0>0\) such that
+for all sufficiently small fixed \(\eta>0\), then all sufficiently
+small fixed \(c>0\) depending on \(\eta\), and every fixed \(M\),
+\begin{equation}\label{dtwo:remainder}
+ \liminf_{n\to\infty}
+ \PP_W\bigl(\|a_i z\|>1/n\ \text{for all }i\notin C\bigr)\ge p_0 .
+\end{equation}
+Indeed, writing \(q=MQ\) in \eqref{dtwo:law} amounts to applying the
+sampling estimate with steps \(Mp_\nu\) and parameter \(c/M\).
+A bounded window for these steps lies in a bounded window for the
+original steps, since \(M\) is fixed.  For the real normalizing
+matrices \(T_n\) in that argument, the factor in the displacement
+bound is
+\[
+ (c/M)N_\nu|Mp_\nu T_n|=cN_\nu|p_\nu T_n|.
+\]
+Thus \(p_0\) is independent of \(M\), even though the errors in the
+sampling estimates may depend on \(M\).
+
+First choose \(H_1\) so that
+\(2(\alpha_\infty-\alpha_{H_1})<p_0/8\).  Choose \(\eta,c\) as
+in \eqref{dtwo:remainder}, small enough that
+\[
+ 2cH_1+\sqrt{2}\eta H_1^2<1 .
+\]
+By Lemma~\ref{dtwo:sieve}, the nonzero levels in \(C\cap C_{H_1}\)
+are empty.  By \eqref{dtwo:nonzero} and \eqref{dtwo:tail}, the
+probability of any nonzero level in the rest of \(C\) has upper
+limit less than \(p_0/8\).
+
+With \(\eta\) fixed, use \eqref{dtwo:weightedtail} to choose
+\(H_2\ge H_1\) so that
+\[
+ \limsup_n \frac{\sqrt{2}}{n\eta}
+ \sum_{i\in C\setminus C_{H_2}}r_i^{-1}<p_0/8 .
+\]
+This bounds the zero levels there intersected with \(\mathcal G\),
+by \eqref{dtwo:zero}.  Finally choose \(M\) as a product of finitely
+many different primes exceeding \(H_2\) such that
+\[
+ \sum_{p\mid M}p^{-2}<p_0/8,\qquad
+ \prod_{p\mid M}(1-1/p)\,
+ \limsup_n \frac{\sqrt{2}}{n\eta}\sum_{i\in C}r_i^{-1}<p_0/8 .
+\]
+The upper limit is finite by \eqref{dtwo:inverse}.  Start
+the primes far enough out to ensure the first inequality, then
+extend the product.  Its reciprocal grows without bound since the
+Euler product over primes up to \(x\) dominates the harmonic sum up
+to \(x\), and the omitted initial factors are fixed.  On
+\(C\cap C_{H_2}\) every \(k_i\le H_2\), so every prime factor of
+\(M\) contributes in \eqref{dtwo:zero}.
+
+For this fixed choice of parameters, subtract from
+\eqref{dtwo:remainder} the probability of \(\mathcal G^c\), the
+nonzero levels, and the two bounds for the zero levels on
+\(\mathcal G\).  By \eqref{dtwo:good} and the preceding estimates,
+the lower limit of full avoidance under \(\PP_W\) is at least
+\(p_0/2\).  By Lemma~\ref{dcenter:weights}, \(W\) is uniformly
+integrable, and
+\(\E W=(cn/M+O(1))4\eta^2/(N_1N_2)\) is bounded below by a positive
+constant for all large \(n\).  Thus the \(z\)-marginal
+\(W(z)\,dz/\E W\) assigns probability tending to zero to any sequence
+of sets with Haar measure tending to zero.  This contradicts the
+assumption on full avoidance.
+\end{proof}

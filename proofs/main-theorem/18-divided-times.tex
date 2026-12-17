@@ -1,0 +1,448 @@
+\section{Lists of tests at divided times}\label{array:section}
+
+The aim is to change one horizontal function in a product while the
+other functions can read the very same sample.  We first encode many
+copies of the product at a common input time.  The resulting lists
+have few possible shapes.  A finite estimate will control their
+response to independent signs even after the other entries are
+chosen with knowledge of all the signs.  The only limiting law used
+in this section concerns the real bases and their full congruence
+marks.
+
+\subsection{The observations and the time interval}
+
+Consider a fixed finite family of separated affine boxes as in
+Theorem~\ref{homogeneous:haar}.  In a single box put \(m=d+1\),
+\(r=s+m\), and write
+\[
+ W=\binom{M}{D},\qquad
+ J=\operatorname{diag}(I_s,L),\qquad
+ U_W(t)=\begin{pmatrix}I_{r-1}&tW\\0&1\end{pmatrix}.
+\]
+Here \(s\ge0\), \(d\ge1\), \(W\) is integral and \(L\) is positive
+diagonal with all entries on its diagonal tending to infinity and
+\(\det L=N\).  In each box assume
+\[
+ \mathcal H(W,J)=\min_{\substack{z\in\Z^{r-1}\setminus\{0\}\\zW=0}}
+             |zJ^{-1}|_\infty\longrightarrow\infty
+ \qquad (\min\varnothing=\infty).
+\]
+Separation means that for two distinct boxes of the same ordinary
+dimension there are eventually no bounded embeddings in both
+directions, for each fixed bound.  An embedding from \(j\) to \(i\)
+with bound \(K\) means \(qD_j=B D_i\) with integral \(B\),
+\(1\le q\le K\) integral and
+\(|L_j B L_i^{-1}|_\infty\le K\), using the largest absolute entry.
+There is no joint relation bound on the \(W\)'s.
+
+In a bounded injective real chart the representative and its integral
+change of basis are
+\[
+ G=\gamma U_W(t)\operatorname{diag}(J^{-1},N),\qquad
+ \gamma=[E\mid A\mid\ell]
+     =\begin{pmatrix}I_s&B_\gamma\\0&g_\gamma\end{pmatrix},
+ \qquad g_\gamma\in\mathrm{SL}_m(\Z).
+\]
+Thus \(E\) consists of the first \(s\) unit columns.  The mark of
+level \(b\) is the entire matrix \(\gamma\bmod b\).
+By Theorem~\ref{homogeneous:haar} and Lemma~\ref{homogeneous:charts},
+in the limit at fixed levels these marks are uniform conditional
+on the real representatives chosen without using the marks.
+They are independent between boxes and between coprime levels.
+We use this conditional description only in the limiting measure.
+
+In each box take a rectangular window in the representative entries
+with closure inside an injective output chart.  Impose a fixed
+condition on the full marks at a common level \(b\ge1\).
+Write \(I(t)\) for the
+indicator of all these conditions.  The rectangles have Haar-null
+boundaries.  These tests suffice for bounded windows with Haar-null
+boundary by finite inner and outer rectangular approximation in
+charts.  The error is bounded by the uncoloured mass of the
+difference.  One may choose cuts at levels of zero mass and use
+half-open cells.
+
+Each position \(u\) specifies a box \(i(u)\) and a fixed primitive
+integer row \(h_u\) in that box.  Rows of distinct positions in one
+box are nonparallel.  All multiples of one primitive row, including
+its negative, can be combined in a single function.  Fix a target
+position \(*\) and consider
+\begin{equation}\label{array:product}
+ F_N(t)=I(t)\,y_N(h_* A_*(t))
+             \prod_{u\ne *} f_{u,N}(h_u A_{i(u)}(t)).
+\end{equation}
+The functions are arbitrary with values in \([-1,1]\), and the
+subscript \(*\) on a matrix denotes the target box.  We set the
+product to zero off the output charts.  Bounded complex observations
+reduce by rescaling and finite linear expansion to real ones.  In
+particular \(y_N\) may be the difference of two \([0,1]\)-valued
+functions.
+
+Pass to a subsequence with all \(W\)'s stable modulo every fixed
+integer.  For a sequence of \(P\) tending to infinity suppose given
+sets \(\mathcal P\) of \(J_P=\lfloor P^{2/3}\rfloor\) primes in
+\([P,2P)\) coprime to \(b\).  Use the stabilized residues.  A position
+in a box is called \emph{active} at \(p\) if
+\[
+             D\not\equiv0\pmod p
+       \quad\text{or}\quad h_u E M\not\equiv0\pmod p .
+\]
+Assume that the classification is constant throughout each chosen
+set and that the target is active.  For every estimate below, first
+fix the prime set and let \(N\) tend to infinity.
+
+Put \(R_P=\prod_{p\in\mathcal P}p\), \(T_P=\sum_{p\in\mathcal P}p\).
+Take one input time \(t\) uniform on \([0,bR_P]\).  Use the same
+output time in every box for each index
+\[
+ e=(p,a),\qquad p\in\mathcal P,\qquad 0\le a<p,\qquad
+ t_e=(t+ba)/p .
+\]
+Each \(t_e\) is uniform modulo \(b\) since its interval has length
+\(bR_P/p\).  Integer shifts by \(b\) preserve the horizontal matrix
+and the full mark modulo \(b\).  Hence
+\begin{equation}\label{array:time}
+ \frac1b\int_0^b F_N(u)\,du
+     =\E_t\frac1{T_P}\sum_e F_N(t_e),
+ \qquad P J_P\le T_P\le 2P J_P .
+\end{equation}
+
+\subsection{The list estimate}
+
+Choose finitely many bounded input charts with compact closures in
+injective charts, missing limiting probability at most \(\xi>0\).
+Resolve overlaps in fixed order and take boundaries of measure zero.
+Fix a rounding mesh \(0<\delta<1\) for the companion functions
+\(f_{u,N}\).  This gives a fixed alphabet \(\Lambda\subset[-1,1]\)
+with rounding error at most \(\delta\).  All implicit constants may
+depend on these choices, the dimensions and the fixed observations.
+Let \(a_f\) be the number of companion positions.
+
+\begin{proposition}\label{array:lists}
+For each prime set there is a family \(\mathfrak L_P\) of at most
+\(\exp(o(P))\) lists.  For all sufficiently large \(N\) each input
+sample selects a list \(\mathcal L\) and letters \(x_w\in\Lambda\)
+such that
+\begin{equation}\label{array:sample}
+\begin{split}
+ \left|\frac{1}{T_P}\sum_e F_N(t_e)
+   -\frac{1}{T_P}\sum_{e\in\mathcal L} c_e\,y_N(k(e) A_*)
+                 \prod_{w\in A(e)}g_{e,w}(x_w)\right|
+       &\le a_f\delta+\Delta(t),\\
+ \limsup_{N\to\infty}\E_t\Delta(t)&\le \xi+O(P^{-1/6}).
+\end{split}
+\end{equation}
+Here \(A_*\) is evaluated at the input time, \(\Delta\ge0\), and
+the empty sum is zero even off the input charts.  The coefficients
+and functions in a list have modulus at most one.  Each surviving
+test uses one oriented target row \(k(e)\) and one vertex for each
+other active position, in a fixed order denoted by \(A(e)\).
+Inactive letters are included in the coefficients.
+
+Each list has at most \(CP\) different target rows and at most \(CP\)
+active companion vertices.  Each is used at most \(J_P\) times.
+For all targets of that list, simultaneously in the same input
+representative,
+\begin{equation}\label{array:geometry}
+ \begin{gathered}
+ k=k(e)\text{ is primitive},\qquad
+ kE_*=h_*E_*,\qquad k A_*=h_* A_*(t_e),\qquad |k|_\infty\le CP,\\
+ |(kG_*)_j|\le C\quad(j<r_*),\qquad |(kG_*)_{r_*}|\le CP .
+ \end{gathered}
+\end{equation}
+One may impose any further restriction on the input samples, adding
+the probability discarded to the error and retaining only lists
+realized on the restricted set.
+
+For independent fair signs indexed by the oriented target rows, put
+\begin{equation}\label{array:signs}
+ Q_{\mathcal L}(\sigma)
+   =\max_{x\in\Lambda^{\mathcal W_{\mathcal L}}}
+       \left|\sum_{e\in\mathcal L} c_e\,\sigma_{k(e)}
+                   \prod_{w\in A(e)}g_{e,w}(x_w)\right|,
+\end{equation}
+where \(\mathcal W_{\mathcal L}\) is the set of active companion
+vertices.  Uniformly in the lists, for each fixed \(\alpha>0\)
+and all sufficiently large \(P\),
+\begin{equation}\label{array:tail}
+ \E_\sigma Q_{\mathcal L}=o(PJ_P),\qquad
+ \Pr_\sigma\{Q_{\mathcal L}>\alpha PJ_P\}\le e^{-c_\alpha P}
+ \quad(c_\alpha>0).
+\end{equation}
+With signs on the union of all target rows one also has
+\(\E_\sigma\max_{\mathcal L\in\mathfrak L_P}Q_{\mathcal L}=o(PJ_P)\).
+The statements hold simultaneously for any fixed finite number
+of parameter sequences with the same target function and prime
+sets, using separate input times and common bounds.
+\end{proposition}
+
+\subsection{Recovering the output and its marks}
+
+\begin{proof}[Proof of Proposition~\ref{array:lists}]
+We begin with one box.  Primes on matrices denote the output at \(t_e\),
+and let \(P_p=\operatorname{diag}(I_{r-1},1/p)\).
+The matrix
+\[
+ C_e=\gamma'P_p^{-1}U_W(ba)\gamma^{-1}
+\]
+is integral, has determinant \(p\) and satisfies \(C_e E=E\).
+Conjugating \(U_W(t+ba)\) by \(P_p\) gives
+\begin{equation}\label{array:basis}
+ G'=C_e GP_p,\quad
+ \gamma'=C_e\gamma U_W(-ba)P_p,\quad
+ A'=C_e A,\quad
+ \ell'=C_e\bigl(\ell-ba[E\mid A]W\bigr)/p .
+\end{equation}
+The first identity gives \(|C_e|_\infty\ll P\) on the two charts.
+Conversely, for an integral \(C_e\) with this determinant and these
+first columns, divisibility of the numerator of \(\ell'\) by \(p\)
+gives an integral change of basis of determinant one with first
+columns \(E\).  It gives the required representative if \(C_e GP_p\)
+lies in the output window.  There is at most one such \(C_e\) by
+injectivity.  Both this divisibility test and the entire output mark
+modulo \(b\) are determined by \(C_e,p,a\) and the residues of
+\(\gamma,W\) modulo \(bp\).  In particular the last column is
+recovered after division.
+
+For an output position \(h\) set \(k=hC_e\).  Then
+\begin{equation}\label{array:congruence}
+ \begin{gathered}
+ kE=hE,\qquad kA=hA',\qquad
+ \omega(k)=k[E\mid A]W=h[E\mid A']W,\\
+ k\ell-ba\,\omega(k)=p h\ell' .
+ \end{gathered}
+\end{equation}
+Omit zero tests outside the prescribed output windows and marks.
+Delete a test if some active position has \(\omega(k)=0\bmod p\).
+To estimate this loss, recall a consequence of uniform marks at
+level \(p\).  If the last \(m\) entries of \(q\in\mathbb F_p^r\)
+form a nonzero vector, then \(\gamma q\) is uniform on vectors
+with that property.  Indeed \(\mathrm{SL}_m(\mathbb F_p)\) is
+transitive on nonzero vectors since \(m\ge2\), and the free
+rectangular block is independent and uniform.  Thus the probability
+of satisfying \(j\) independent linear equations is at most
+\((1-p^{-m})^{-1}p^{-j}\).
+
+At the output, if \(D\not\equiv0\bmod p\), apply this observation
+to \(q=(W^{\mathsf T},0)^{\mathsf T}\) and to the nonzero row
+\(h\bmod p\).  This costs \(O(1/p)\) in the limiting measure.
+The use of level \(p\) at \(t_e\) needs care.  After forgetting
+the output mark condition, the real chart and the horizontal
+columns in this event are invariant under integer shifts of
+\(t_e\), by replacing \(\gamma'\) by \(\gamma'U_W(-j)\) for the
+shift \(j\).  Its probability is therefore unchanged on taking
+an interval of length \(bp\), where the full mark law applies.
+If \(D\equiv0\bmod p\), activity already forces
+\(\omega(k)\ne0\bmod p\).  The deleted fraction of tests has
+limiting upper expectation \(O(P^{-1})\).
+
+Every surviving active row \(k\) is primitive.  Its content divides
+\(p\) since \(k\operatorname{adj}(C_e)=ph\) and \(h\) is primitive.
+Content \(p\) would force \(\omega(k)=0\bmod p\).
+For fixed \(p,k\), equation~\eqref{array:congruence} now determines
+at most one \(a\) because \(p\nmid b\).  Tag a companion vertex
+by its box, position and oriented row \(k\).  The target vertex
+is simply \(k\).  Each active vertex has degree at most \(J_P\).
+From \(kG=hG'P_p^{-1}\) all candidate rows at a position satisfy
+the bounds in \eqref{array:geometry} for that box.  At a given
+input \(G\), the points \(kG\) are uniformly separated by the bound
+on \(G^{-1}\).  Disjoint balls of a fixed small radius inside a
+slightly enlarged rectangle of volume \(O(P)\) give \(O(P)\)
+candidates, chosen using only \(G\).
+
+\medskip
+\noindent\textit{Inactive vertices and joint incidences.}
+For an inactive position, \(D\) and \(hEM\) vanish modulo each
+prime in the set.  Hence \(k\ell=0\bmod p\) is necessary.
+Conditional on the input real representatives in the Haar limit,
+for any candidate \(k\not\equiv0\bmod p\) this has probability
+\(O(1/p)\), using \(q\) equal to the last unit column above.
+Only \(O(1)\) candidates per prime are zero modulo \(p\), by
+\(|k|_\infty\ll P\).  Counting each candidate at most once per
+prime bounds the expected number of distinct inactive vertices
+used by \(O(J_P)\), regardless of their degrees.
+
+Let \(m_{vw}\) count tests using both a target vertex \(v\) and
+an active companion vertex \(w\).  Consider a fixed candidate pair
+of primitive rows, still given only the real representatives in the
+Haar limit.  At \((p,a)\) each row must annihilate its box's column
+\[
+                 \gamma\binom{-ba W}{1}\pmod p .
+\]
+For distinct boxes the two conditions have joint probability
+\(O(p^{-2})\) by independence of full marks.  In the same box
+parallel rows never occur together since \(C_e\) is invertible.
+For nonparallel rows a nonzero two-by-two minor is \(O(P^2)\), so
+only \(O(1)\) primes of the set can divide it.  At all other primes
+the same \(O(p^{-2})\) bound follows by the two independent
+equations on a single column.
+
+The necessary event that both congruences hold for some \(a\)
+therefore has probability \(O(1/p)\) at each nonexceptional prime.
+These necessary events are independent between primes by the full
+mark law.  Even at an exceptional prime at most one \(a\) can
+contribute to \(m_{vw}\).  Bounding \(m_{vw}\) by a constant plus
+the sum of the nonexceptional event indicators gives a second
+moment bound \(O(1+J_P/P+J_P^2/P^2)\).  This argument allows
+arbitrary dependence among actual test selections.  Summing over
+the pairs gives
+\begin{equation}\label{array:incidence}
+ \limsup_{N\to\infty}\E_t\sum_{v,w}m_{vw}^2
+       \ll P^2+PJ_P+J_P^2 .
+\end{equation}
+Here and in the inactive count the sums are zero off the input
+charts.  To justify the upper limits, for fixed \(P\) enumerate
+the finitely many rows of size \(\le CP\) and use the closed
+rectangular bounds on \(kG\) in compact chart closures.  The
+majorants just used are finite sums of indicators of closed
+conditions there, with congruences at the fixed level \(bR_P\).
+Weak convergence bounds their upper expectations by those of the
+majorants in the Haar law.  This avoids conditioning at finite
+\(N\) on the exact real matrices.
+
+Discard an entire sample if it uses more than \(P^{5/6}\) inactive
+vertices or if
+\begin{equation}\label{array:cut}
+       \sum_{v,w}m_{vw}^2>P^{-1/6}P J_P^2 .
+\end{equation}
+By Markov's inequality the limiting upper probability discarded
+is \(O(P^{-1/6})\), since \(J_P\asymp P^{2/3}\).
+
+\medskip
+\noindent\textit{Counting the lists.}
+The input marks modulo \(bR_P\) in all boxes together have
+\(\exp(O(J_P\log P))\) possibilities.  The \(W\)'s at this level
+are fixed for large \(N\).  For given marks, all divisibility and
+output mark decisions in \eqref{array:basis}, as well as the
+active deletions, can be made for each candidate \(C_e,p,a\).
+The number of candidates is \(P^{O(1)}\) by the entry bounds on
+\(C_e\) and the fixed dimensions.  The remaining window tests for
+\(C_e GP_p\) are affine inequalities in the entries of the input
+representatives.
+
+In fixed ambient dimension \(D_0\), \(M_0\) affine hyperplanes
+give \(O((1+M_0)^{D_0})\) sign patterns, including equalities.
+Indeed, choose \(j\) independent defining equations for the
+intersection of the hyperplanes of equality.  In that flat the
+number of open regions is at most
+\(\sum_{i=0}^{D_0-j}\binom{M_0}{i}\), by adding one hyperplane
+at a time and counting the regions it cuts on its own trace.
+Summing over the at most \(\binom{M_0}{j}\) choices for each \(j\)
+gives the bound.  Thus the real decisions cost only
+\(P^{O(1)}\) possibilities.  Restricting the representatives to
+their matrix groups or to further input sets can only reduce
+this count.
+
+Round every companion value to \(\Lambda\).  Within a fixed
+position, the same \(k\) always reads the same \(kA\).  Record
+the inactive assignments in the list and absorb their product
+for each test in \(c_e\).  Leave the other rounded values as
+letters \(x_w\), with \(g_{e,w}\) the identity.  The proof below
+also allows any fixed list functions bounded by one.
+Keeping only realizable lists satisfying the count restrictions
+gives
+\[
+ \#\mathfrak L_P
+ \le 1+P^{O(1)}
+      \exp\bigl(O(J_P\log P)+P^{5/6}\log|\Lambda|\bigr)
+ =\exp(o(P)).
+\]
+The extra list is empty.  Every nonempty list has a simultaneous
+realization of \eqref{array:geometry}.  The rounding cost per
+test is at most the number of companions times \(\delta\) by
+telescoping.  Taking \(\Delta\) to cover the discarded samples
+and the deleted fraction on the remaining ones proves
+\eqref{array:sample}.
+
+\medskip
+\noindent\textit{The finite sign estimate.}
+Fix a retained list.  Write \(v(e)=k(e)\), let \(a_0\) be the
+number of active companions per test, and put
+\(\mathcal I=\sum_{v,w}m_{vw}^2=o(PJ_P^2)\) uniformly by
+\eqref{array:cut}.  If \(a_0=0\), the second moment of the
+signed sum is at most the sum of squared target degrees, which
+is \(O(PJ_P^2)\).  This proves the expectation bound in that case.
+
+Suppose \(a_0\ge1\), and order \(A(e)=(w_1(e),\ldots,w_{a_0}(e))\).
+The position tags ensure distinct vertices within every test.
+Independently mark each companion vertex with probability
+\(\rho\in(0,1/2)\), independently of the signs, giving a set \(S\).
+Keep \(e\) if every \(w_i(e)\) with \(i\ge2\) is marked.  Each test
+is kept with probability \(\eta=\rho^{a_0-1}\).  For each assignment
+\(z\in\Lambda^S\) put
+\[
+ R_{S,z}(\sigma)=\sum_w\max_{x\in\Lambda}
+  \left|\sum_{\substack{e\ \mathrm{kept}\\w_1(e)=w}}
+    c_e\,\sigma_{v(e)}g_{e,w}(x)
+    \prod_{i=2}^{a_0}g_{e,w_i(e)}(z_{w_i(e)})\right|.
+\]
+For any assignment of all companion letters the original signed
+sum equals \(\eta^{-1}\) times the marking expectation of the kept
+sum.  Grouping the latter by its first companion and allowing
+this first letter to be chosen freely yields, pointwise,
+\[
+     Q_{\mathcal L}(\sigma)\le
+           \eta^{-1}\E_S\max_{z\in\Lambda^S}R_{S,z}(\sigma).
+\]
+For fixed \(S,z,w,x\), only pairs with the same target contribute
+to the second moment of the inner sum.  This moment is at most
+\(\sum_v m_{vw}^2\).  Bounding a maximum of squares by their sum
+and using Cauchy--Schwarz over \(w\) gives
+\begin{equation}\label{array:first}
+        \E_\sigma R_{S,z}\le(CP|\Lambda|\mathcal I)^{1/2}.
+\end{equation}
+
+Let \(D_v\) be the degree of \(v\) in the kept list.
+Flipping \(\sigma_v\) changes \(R_{S,z}\) by at most \(2D_v\).
+For any function \(Z\) of independent signs with these bounds,
+\begin{equation}\label{array:mgf}
+   \E_\sigma\exp\bigl(t(Z-\E_\sigma Z)\bigr)
+        \le\exp\bigl(t^2\textstyle\sum_v D_v^2/2\bigr).
+\end{equation}
+Indeed, reveal the signs in order.  Each increment of the
+conditional expectation is centred in an interval of length at
+most \(2D_v\).  The second derivative of its conditional log
+moment generating function is a variance under exponential
+tilting, at most \(D_v^2\) by comparison with the interval
+midpoint.  Integrating twice and iterating conditional expectations
+proves \eqref{array:mgf}.  Summing the exponential bound over the
+\(|\Lambda|^{|S|}\) assignments and optimizing \(t>0\) gives
+\[
+ \E_\sigma\max_z(R_{S,z}-\E_\sigma R_{S,z})
+       \le \left(2|S|\log|\Lambda|\sum_v D_v^2\right)^{1/2}.
+\]
+For tests at a fixed target with disjoint marking requirements
+the joint retention probability is \(\eta^2\).  The ordered pairs
+sharing any required companion are at most \(\mathcal I\) in total.
+Consequently
+\[
+ \E_S\sum_v D_v^2\le \eta^2 CP J_P^2+\mathcal I,
+ \qquad \E_S|S|\le \rho CP .
+\]
+Combining these estimates with \eqref{array:first} and using
+Cauchy--Schwarz in the marking average, we obtain
+\[
+ \E_\sigma Q_{\mathcal L}
+ \le \frac{(CP|\Lambda|\mathcal I)^{1/2}}{\eta}
+   +\frac{\bigl(2\rho CP\log|\Lambda|\,
+                   (\eta^2 CPJ_P^2+\mathcal I)\bigr)^{1/2}}{\eta}.
+\]
+Divide by \(PJ_P\), let \(P\) tend to infinity for fixed \(\rho\),
+then let \(\rho\) decrease to zero.  The first term vanishes and
+the second has normalized upper limit \(O(\sqrt{\rho})\).
+This proves the uniform expectation bound, allowing the companion
+assignments to depend arbitrarily on all signs.
+
+Finally, \(Q_{\mathcal L}\) itself changes by at most \(2J_P\)
+per sign and uses at most \(CP\) signs.  For large \(P\) its mean
+is at most \(\alpha PJ_P/2\).  Applying \eqref{array:mgf} and
+optimizing the exponential tail gives \eqref{array:tail} with
+\(c_\alpha=\alpha^2/(8C)\).  The union bound over \(\exp(o(P))\)
+lists and \(Q_{\mathcal L}\le T_P\le2PJ_P\) give the asserted
+expectation of the maximum by taking \(\alpha\) arbitrarily small.
+Only the signs used in a single list enter its concentration bound.
+For finitely many parameter sequences take the tagged union of
+their list families and the largest of their fixed constants.
+The sample estimate is applied separately in each sequence.
+No relation between their input times is required.
+\end{proof}

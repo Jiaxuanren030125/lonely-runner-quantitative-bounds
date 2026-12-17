@@ -1,0 +1,322 @@
+\section{Removing exceptional quadruples in a single column}\label{quad:sec}
+
+We make a deletion before choosing rows with many common columns.
+The obstruction is a quadratic form which vanishes at the four actual
+rational entries and whose gradient has a large common divisor with
+the column modulus.  Counting the forms together with their solutions
+will handle both ranks three and four.
+
+\subsection{The deletion rule}
+
+Fix \(r\in\{4,5\}\).  We use the active columns of
+Lemma~\ref{graph:active} with the following bounds on the limiting
+exponents.  The extra bound on \(\lambda\) enters only in the
+five-row extraction.
+\begin{equation}\label{quad:parameters}
+\begin{gathered}
+ \lambda,\ell,c,E\ge 0,\qquad Q'=2.856-\ell+E\le 3,\qquad
+ d=a+b\le 2,\\
+ b\ge\max\{0.856,1-\lambda-\ell-c\},\qquad
+ \lambda\le 0.003\quad\text{if }r=5.
+\end{gathered}
+\end{equation}
+In an active column \(z\), there are \(m_z\ge N^{w-o(1)}\) row
+labels.  Each label gives a reduced rational number \(t=A/B\), where
+\[
+ |A|=N^{a+o(1)},\qquad |B|=N^{b+o(1)},\qquad
+ \gcd(AB,q)=1,\qquad q=N^{Q'+o(1)}.
+\]
+Any one rational value occurs at most \(N^{w-b+o(1)}\) times
+\emph{in this column}.  In the ordered tuples of distinct labels
+under consideration, the \(2r\) numerators and denominators have
+pairwise gcds at most \(N^{o(1)}\).  All errors here are uniform,
+including the bound used in the gcd sieve.
+
+For four selected entries let \(t=(t_1,t_2,t_3,t_4)^{\mathsf T}\).
+Write
+\[
+ F(T)=\sum_{1\le i<j\le4} C_{ij}T_iT_j,\qquad
+ C_{ji}=C_{ij},\quad C_{ii}=0,\qquad H_C=\max_{i<j}|C_{ij}|.
+\]
+We require the six coefficients to be integers of gcd one and \(F\)
+to be absolutely irreducible.  Equivalently, for a primitive form of
+this shape, \(\operatorname{rank}C\ge3\).  Indeed, over \(\C\) a
+product of linear forms has rank at most two, and every nonzero form
+of rank at most two factors by diagonalization.  Define
+\begin{equation}\label{quad:threshold}
+ u_r=\begin{cases}\lambda & r=4,\\0 & r=5,\end{cases}
+ \qquad \tau_r=1.421+4u_r+\ell+5c+4E,\qquad \rho=10^{-4}.
+\end{equation}
+
+\begin{proposition}\label{quad:prune}
+In each active column, discard an ordered \(r\)-tuple if some four
+of its entries admit such a form and a positive divisor \(G\mid q\)
+with
+\begin{equation}\label{quad:witness}
+ F(t)=0,\qquad Ct\equiv0\pmod G,\qquad
+ G/H_C\ge N^{\tau_r-\rho}.
+\end{equation}
+For all sufficiently large \(N\) this discards at most
+\(m_z^r N^{-0.09}\) tuples, uniformly in the column.  The form
+and divisor may be chosen separately for every tuple.
+\end{proposition}
+
+The first condition in \eqref{quad:witness} is an equality in \(\Q\).
+Congruences of rational numbers are taken by inverting denominators
+coprime to the modulus.  It suffices to count ordered quadruples.
+There are only boundedly many ways to specify their positions, with
+at most \(m_z^{r-4}\) choices for the other labels.  We retain a
+strict margin beyond \(0.09\) in the estimates below.
+
+\subsection{Opposite edges and the number of matrices}
+
+Put \(D_{ij}=C_{ij}t_it_j\).  Each row sum of \(D\) is zero modulo
+\(G\), and the sum above the diagonal is exactly zero.  Subtracting
+the latter from the combined sum of rows one and two gives
+\(D_{12}-D_{34}\equiv0\pmod G\).  The other pairs of opposite edges
+give the same conclusion.  Denote the three common residues by
+\[
+ u\ \ (12,34),\qquad v\ \ (13,24),\qquad h\ \ (14,23).
+ \qquad u+v+h\equiv0\pmod G.
+\]
+This uses no division by two.
+
+Every edge is nonzero for large \(N\).  Otherwise, by relabelling,
+let \(C_{12}=0\).  Since \(G>H_C\) and \(t_3t_4\) is a unit,
+\(C_{34}=0\) as well.  Write the two reduced ratios as
+\[
+ t_1/t_2=x_1/x_2,\qquad t_3/t_4=x_3/x_4.
+\]
+All four \(x_i\) are units modulo \(G\) and satisfy
+\(|x_i|=N^{d+o(1)}\).  Indeed the two products \(A_i B_j,A_j B_i\)
+in each ratio lose only \(N^{o(1)}\) on reduction, by the pairwise
+gcd condition.  The equation \(F(t)=0\) gives
+\[
+ (C_{13}x_1+C_{23}x_2,\ C_{14}x_1+C_{24}x_2)
+      =k(x_4,-x_3),\qquad k\in\Z,
+\]
+since the vector on the left is orthogonal to the primitive vector
+\((x_3,x_4)\).  Both components are divisible by \(G\) by the last
+two rows of \(Ct\equiv0\), after multiplying by the unit \(x_2/t_2\).
+Hence \(G\mid k\), whereas \(|k|\le H_C N^{o(1)}<G\).
+Then \(k=0\), so the block of \(C\) with rows \(1,2\) and columns
+\(3,4\) is singular.  With both diagonal blocks zero, this gives
+\(\operatorname{rank}C\le2\), a contradiction.
+
+Set \(d_1=\gcd(G,u)\), \(d_2=\gcd(G,v)\), \(d_3=\gcd(G,h)\).
+Each equals the gcd of \(G\) with either original coefficient in its
+pair, as all \(t_i\) are units.  The \(d_i\) are pairwise coprime.
+A prime dividing two divides all three by \(u+v+h\equiv0\), and
+would divide every coefficient of \(F\).  Permuting the last three
+positions if necessary, write
+\[
+ X=\log_N d_1\ge Y=\log_N d_2\ge Z=\log_N d_3.
+\]
+Since \(d_1d_2d_3\mid G\), we have \(X+Y+Z\le g=\log_N G\).
+Group the heights by \(H/2<H_C\le H\) for powers of two \(H\ge1\)
+and set \(\gamma=\log_N H\), \(j=g-\gamma\).  Thus \(X\le\gamma\),
+and in a nonempty group
+\begin{equation}\label{quad:finite}
+ j\ge \tau_r-\rho-\log_N2\ge1.42,\qquad g\le Q'+o(1)
+\end{equation}
+for sufficiently large \(N\).
+
+\begin{lemma}\label{quad:matrices}
+For fixed \(G,d_1,d_2,d_3,H\), the number of possible matrices is at most
+\[
+ N^{\max\{2\gamma,6\gamma-2g\}-X-Y+o(1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+ P_1=C_{12}C_{34},\qquad P_2=C_{13}C_{24},\qquad
+ P_3=C_{14}C_{23},\qquad P=P_3-P_1-P_2.
+\]
+Multiplying the three products by the unit \(\prod_i t_i\) gives
+\(u^2,v^2,h^2\) modulo \(G\), respectively.  Hence
+\(P\prod_i t_i\equiv 2uv\pmod G\), so \(d_1d_2\mid P\).
+Expanding the determinant gives
+\begin{equation}\label{quad:det}
+ \det C=P^2-4P_1P_2,\qquad G^2\mid\det C.
+\end{equation}
+For the divisibility, let \(S\) have first column \(t\) and last
+three columns the standard vectors \(e_2,e_3,e_4\).  Its determinant
+\(t_1\) is a unit at every prime dividing \(G\).  The first entry of
+\(S^{\mathsf T}CS\) is \(2F(t)=0\), and all other entries in the
+first row and first column are multiples of \(G\) locally.  Each
+nonzero determinant term contains two such entries, proving the claim.
+
+There are \(O(H^2/(d_1d_2))\) choices of \(P\), including zero,
+because \(d_i\le H\).  The integer \(D_0=\det C/G^2\) has
+\(O(1+H^4/G^2)\) possible values, including the singular case
+\(D_0=0\).  Once these two integers are fixed,
+\[
+ 4P_1P_2=P^2-G^2D_0\ne0.
+\]
+Signed divisor choices recover \(P_1,P_2\), then \(P_3=P+P_1+P_2\)
+and the two factors of each of the three nonzero products.  This
+costs \(N^{o(1)}\), since \(H\le2q\) and the integers factored have
+polynomial size.  Here the elementary divisor bound follows by
+bounding \(e+1\le p^{\epsilon e}\) for \(p\ge2^{1/\epsilon}\) and
+allowing a fixed factor per smaller prime, for any \(\epsilon>0\).
+Multiplication of the counts proves the lemma.
+\end{proof}
+
+\subsection{Counting rows for one matrix}
+
+\begin{lemma}\label{quad:rows}
+For fixed \(C,G\) the number of ordered quadruples in the column is at most
+\begin{equation}\label{quad:rowcount}
+ m_z N^{3(w-b)+R+o(1)},\qquad
+ R=(d-g+Y+Z)_+ +(d-g+X)_+ +(d-g)_+,
+\end{equation}
+where \(x_+=\max\{x,0\}\).
+\end{lemma}
+
+\begin{proof}
+If a solution exists, fix one \(t^0\).  Use \(u,v,h\) from this
+solution.  For any other solution put \(s_i=t_i/t_i^0\) modulo \(G\).
+Scaling \(Ct\equiv0\) by \(\operatorname{diag}(t_i^0)\) gives
+\[
+ \begin{pmatrix}
+ 0&u&v&h\\ u&0&h&v\\ v&h&0&u\\ h&v&u&0
+ \end{pmatrix}s\equiv0\pmod G.
+\]
+Adding each of rows \(2,3,4\) in turn to the first row gives
+\[
+ \begin{aligned}
+ u(s_1+s_2-s_3-s_4)&\equiv0,\\
+ v(s_1+s_3-s_2-s_4)&\equiv0,\\
+ h(s_1+s_4-s_2-s_3)&\equiv0
+ \end{aligned}
+ \qquad\pmod G.
+\]
+The last two parenthesized expressions vanish modulo \(G/d_2\)
+and \(G/d_3\), respectively.  Their sum and difference show that
+\(2(s_1-s_2)\) and \(2(s_3-s_4)\) vanish modulo \(G/(d_2d_3)\).
+Thus within each edge of matching \(i\), the two \(s\)-coordinates
+agree modulo
+\[
+ M_i=\frac{G}{\gcd(G,2\prod_{k\ne i}d_k)}.
+\]
+This formula follows also for the other two matchings by permuting
+positions and retains the loss at the prime two.
+
+Choose the first row in at most \(m_z\) ways.  Given the earlier
+rows, each successive \(t_i\) lies in at most one residue class.
+The moduli for \(i=2,3,4\), respectively, are
+\begin{equation}\label{quad:moduli}
+ M_1,\qquad
+ \operatorname{lcm}(M_2,M_3)=\frac{G}{\gcd(G,2d_1)},\qquad
+ \operatorname{lcm}(M_1,M_2,M_3)=\frac{G}{\gcd(G,2)}.
+\end{equation}
+Indeed, the third row uses its edges to both earlier rows, and
+the fourth uses all three edges.  The identities follow by taking
+gcds of the denominators, since the \(d_i\) are pairwise coprime.
+The fixed factors \(t_i^0\) are units, so the restrictions on \(s_i\)
+determine the claimed classes for \(t_i\).
+
+Distinct rationals \(A/B,A'/B'\) in one class modulo \(M\mid G\)
+have nonzero cross difference divisible by \(M\).  Their distance
+is at least \(M N^{-2b-o(1)}\), and all values lie in an interval
+of length \(N^{a-b+o(1)}\).  There are at most
+\(1+N^{d+o(1)}/M\) values.  Applying this to \eqref{quad:moduli}
+gives precisely the three costs in \(R\).  Each of these three
+choices of value costs a further \(N^{w-b+o(1)}\) row labels.
+The first choice already counts actual labels.
+\end{proof}
+
+\subsection{Uniform margins and the two extractions}
+
+\begin{proof}[Proof of Proposition~\ref{quad:prune}]
+The number of choices of \(G\mid q\) and \(d_i\mid G\) is
+\(N^{o(1)}\) by the divisor bound, and there are \(O(\log N)\)
+height groups.  For each group Lemmas~\ref{quad:matrices}
+and~\ref{quad:rows} bound the quadruple count, divided by \(m_z^4\),
+by \(N^{T-3b+o(1)}\), where
+\[
+ T=\max\{2\gamma,6\gamma-2g\}-X-Y+R.
+\]
+Here we used \(m_z\ge N^{w-o(1)}\).  We bound the combined cost
+because the same common divisors that weaken the row congruences
+reduce the number of matrices.
+
+Suppose first that \(g\ge2.4\).  Then \(R\le X+Y\).  Indeed the
+last summand of \(R\) is zero, and if at most one other summand is
+positive we use \(d\le2\) and \(Z\le X\).  When both are positive,
+their sum is \(X+Y+Z-2(g-d)\), with
+\(Z\le g/3\le2(g-2)\le2(g-d)\).  By \eqref{quad:parameters}
+and \eqref{quad:finite} we obtain
+\begin{align*}
+ 2\gamma-3b
+ &=2g-2j-3b\\
+ &\le -0.130+3\lambda-8u_r-\ell-7c-6E+2\rho+o(1),\\
+ 6\gamma-2g-3b
+ &=4g-6j-3b\\
+ &\le -0.102+3\lambda-24u_r-7\ell-27c-20E+6\rho+o(1).
+\end{align*}
+For \(r=4\) both net coefficients of \(\lambda\) are negative.
+For \(r=5\) the positive contribution \(3\lambda\) is at most
+\(0.009\).  In both cases \(T-3b\le-0.0924+o(1)\).
+
+If \(g<2.4\), then \(2\gamma\le2g-2.84<g\), so the maximum in
+\(T\) is \(2\gamma\).  For \(2\le g<2.4\) the last summand of
+\(R\) vanishes.  If both others are positive we use \(Z\le\gamma\),
+and otherwise \(R\le X+Y\).  Thus
+\[
+ T\le\max\{2\gamma,3\gamma+4-2g\}
+ \le\max\{2(2.4-1.42),\,2.4+4-3(1.42)\}=2.14 .
+\]
+For \(g<2\), replacing \(d\) by \(2\) makes all three arguments of
+the positive parts nonnegative.  Hence
+\[
+ T\le 2\gamma+Z+3(2-g)\le6-3j\le1.74 .
+\]
+In both smaller ranges \(3b\ge2.568\).  These estimates include
+rank three throughout.  For rank four, \eqref{quad:det} would
+already imply \(2g\le4\gamma+o(1)\), hence \(g\ge2j-o(1)\).
+Summing over the groups and over all choices of four positions
+preserves the bound \(N^{-0.0924+o(1)}\) on the discarded fraction,
+which proves the stated estimate.
+\end{proof}
+
+\begin{corollary}\label{quad:exclude}
+Use the deletion of Proposition~\ref{quad:prune} in the extraction
+of Proposition~\ref{graph:grid}.  In any four positions of any
+surviving column, let \(F\) be as above with \(F(t)=0\), and put
+\[
+ G_*=\gcd\bigl(q,(Ct)_1,\ldots,(Ct)_4\bigr).
+\]
+Unit denominators are cleared when taking this gcd.  On every
+subsequence on which the limits \(g_*=\lim\log_N G_*\) and
+\(\gamma_F=\lim\log_N H_C\) exist, one has
+\begin{equation}\label{quad:excludeineq}
+ g_*-\gamma_F\le \tau_r-\rho<1.421+4u_r+\ell+5c+4E .
+\end{equation}
+The same conclusion holds for a form chosen afresh for each \(N\).
+For fixed positions and a form vanishing at a selected column,
+\(G_*\) is common to the columns.  The logarithmic content of
+\(F(t+qZ)\) at the primes of \(q\) has limit \(Q'+g_*\).
+\end{corollary}
+
+\begin{proof}
+The deletion is \(o(m_z^r)\) per column.  Taking \(G=G_*\) in the
+rule for the surviving tuples proves \eqref{quad:excludeineq}.
+For the common divisor assertion, the four entries in different
+columns are proportional modulo \(q\) by a unit, so their gradients
+are also proportional by that unit.  At the selected root,
+\[
+ F(t+qZ)=q(Ct)\cdot Z+q^2 F(Z).
+\]
+For \(p^e\parallel q\), primitivity gives at least one quadratic
+coefficient of valuation \(2e\), and the least valuation among all
+coefficients is \(e+\min\{e,\min_i v_p((Ct)_i)\}=e+v_p(G_*)\),
+with \(v_p(0)=+\infty\).  At any other column we can write
+\(t'=\alpha t+qV\) with \(\alpha\in\Z_p^\times\) and \(V\in\Z_p^4\).
+Then \(F(t'+qZ)=\alpha^2F(t+q(V+Z)/\alpha)\) has the same minimum
+valuation, since the substitution in \(Z\) is invertible over the
+local integers.  Summing these minima with weights \(\log_N p\)
+gives \(\log_N q+\log_N G_*\), as asserted.
+\end{proof}

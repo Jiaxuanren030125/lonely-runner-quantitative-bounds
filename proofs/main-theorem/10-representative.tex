@@ -1,0 +1,892 @@
+\section{An actual subfamily of polynomial height}
+\label{base:sec}
+
+The integer denominator \(N\) of the target radius stays fixed when
+we discard speeds. For a set \(V\) of \(n\le N\) distinct positive
+integers put
+\[
+ F_N(V)=\{t\in\T:\|vt\|>1/N\ \text{for every }v\in V\},
+ \qquad G_N(V)=\meas F_N(V).
+\]
+The runners start together, and the measure is normalized Haar measure.
+Write \(H(V)=\max V/\gcd V\) for \(V\ne\varnothing\). Scaling all the
+speeds by a positive integer preserves \(G_N\) by invariance of Haar
+measure under multiplication. Clearing denominators gives the same
+conclusion for a common positive rational scale whenever both sets of
+speeds are integral. A \emph{near cover} is a sequence with \(N\to\infty\)
+and \(G_N(V)\to0\).
+
+\begin{theorem}\label{base:power}
+There are absolute constants \(C>0\) and \(\eta>0\) with the following
+property. For every near cover of at most \(N\) speeds one can take actual
+subsets \(W\subseteq V\) such that
+\[
+ G_N(W)\longrightarrow0,\qquad
+ H(W)\le N^C,\qquad |W|\ge (1/2+\eta)N
+\]
+for all sufficiently large \(N\), with the first assertion understood
+along the sequence. No initial bound on \(H(V)\) is imposed.
+\end{theorem}
+
+\begin{corollary}\label{base:minimal}
+After passage to a subsequence one can also arrange that
+\(|W|/N\) converges and that, for each fixed \(\delta>0\), there exists
+\(c_\delta>0\) such that eventually
+\begin{equation}
+ Z\subseteq W,\quad |W\setminus Z|\ge\delta N
+       \quad\Longrightarrow\quad G_N(Z)\ge c_\delta.
+ \label{base:deletion}
+\end{equation}
+The constant may depend on the sequence. If \(V\) itself satisfies
+\eqref{base:deletion}, then the sets given by Theorem~\ref{base:power}
+have \(|V\setminus W|=o(N)\).
+For any \(b>0\), the number \(P_b\) of ordered pairs of distinct speeds
+with \(L(x,y)=\max(x,y)/\gcd(x,y)<N^b\) cannot increase in either
+extraction, even after division of the result by its gcd.
+\end{corollary}
+
+\begin{proof}[Proof of the corollary given the theorem]
+Start with the subsets in Theorem~\ref{base:power}. Among their subsets
+on subsequences that are again near covers and have a limiting size
+divided by \(N\), take the infimum \(a\) of these limits. It is attained
+on a further sequence. Indeed, for each \(j\) choose a limit below
+\(a+1/j\) and then a term at a strictly later index with avoidance below
+\(1/j\) and size ratio within \(1/j\) of that limit. A failure of
+\eqref{base:deletion} on this sequence would give a further near cover
+with limiting size ratio at most \(a-\delta\), by compactness. The
+height does not increase on nonempty subsets. The size bound follows
+from the general mass estimate below. If the original sequence satisfies
+\eqref{base:deletion}, deleting a fixed proportion along a subsequence
+is already excluded. Finally \(L\) is invariant under common scaling.
+\end{proof}
+
+This is a minimality statement for sequences of measures. At \(N=n+1\)
+the lonely runner conjecture accepts equality, which can occur even when
+\(G_N(V)=0\). We make no assertion that the extracted sets preserve a
+strict counterexample.
+
+\subsection{Proof strategy and the mass bound}
+
+We will use two scales
+\begin{equation}
+ \mathcal W=\exp\bigl(\log(2N)\log(2+\log(2N))\bigr),\qquad
+ \mathcal U=\exp\bigl(\log(2N)(\log\log(3N))^2\bigr).
+ \label{base:scales}
+\end{equation}
+The first transfer selects a subset of height at most \(\mathcal U\)
+whose avoidance still tends to zero. A second transfer at polynomial
+scale puts strictly more than half of \(N\) speeds in a set
+\(D[1,N^{C_0}]\), for an absolute \(C_0\) and an integer \(D\) depending
+on the input. Here \(D[1,B]=\{Dm: m\in\Z,\ 1\le m\le B\}\).
+Both transfers use Theorem~\ref{direction:comparison} on the free
+torus to find a single line and then return to actual speeds on that
+line. At the intermediate height \(\mathcal U\) the Fourier estimates
+below allow two further cuts, first by size and then by reduced
+denominator. These give vanishing avoidance with one fixed exponent.
+
+For the mass bound we use the measure estimate of X.~Hu and Y.~Jing,
+\emph{Near optimal gap in the Lonely Runner Conjecture},
+\href{https://arxiv.org/pdf/2610.23790v1\#page=3}{arXiv:2610.23790v1},
+the paragraph after Theorem~1.1 on p.~3 and its proof in
+\S\,8, pp.~23--24. This input from their preprint gives an absolute
+\(\kappa_0>0\) such that for every \(m\ge2\) and every set of \(m\)
+distinct positive integer speeds the strict avoidance measure at radius
+\(1/(2m)\) is at least \(\kappa_0\). Consequently,
+\begin{equation}
+ |V|=m\ge2
+ \quad\Longrightarrow\quad
+ G_N(V)\ge\kappa_0-\max(0,2m/N-1).
+ \label{base:mass}
+\end{equation}
+The subtracted term bounds the total increase of the hit lengths.
+Any near cover has \(m\ge(1-o(1))N/2\) by the union bound. It follows
+that we may use \(\eta=\kappa_0/4\) throughout.
+
+\subsection{Approximating an avoidance indicator on a torus}
+\label{base:multiplier}
+
+For integer vectors, height in the next lemma means the maximum
+absolute value of the coordinates. An integer vector \(z\) is
+\emph{separated up to \(B\)} when no nonzero integer vector of height
+at most \(B\) has dot product zero with \(z\). We allow either of the
+following choices of \(W\) and \(m\), with \(A,M>0\) fixed.
+\[
+ \begin{array}{lll}
+  \text{(i)}& W=\mathcal W,&m=N^A,\\
+  \text{(ii)}& W=N,&m=N^{M/\log\log(3N)}.
+ \end{array}
+\]
+The second choice is used in the transfer for bounded scalar speeds.
+
+\begin{lemma}\label{base:spectral}
+Fix \(s\ge1\), \(B\ge1\) and \(\eps>0\). There are constants
+\(D_0=D_0(\eps)\), \(C,J>0\), the latter two allowed to depend also
+on the other fixed parameters, with the following property for all
+large \(N\). Suppose at most \(N\) speeds have representations
+\[
+ x_i=\langle a_i,z\rangle/q_i\in\Z_{>0},\qquad
+ a_i,z\in\Z^s,\quad \|a_i\|_\infty\le W^B,\quad
+ 1\le q_i\le m,\quad q_i\in\Z .
+\]
+Let \(R\) be any common positive multiple of the \(q_i\), set
+\(w_i=Ra_i/q_i\), and put
+\[
+ B_i=\{\theta\in\T^s:\|\langle w_i,\theta\rangle\|\le1/N\},
+ \qquad f=\ind_{(\bigcup_i B_i)^c},\qquad \beta=\int_{\T^s} f .
+\]
+If \(z\) is separated up to \(W^J\), there is a real trigonometric
+polynomial \(P\) on \(\T^s\) with every frequency \(h\) satisfying
+\begin{equation}
+ h/R=u/d,\quad u\in\Z^s,\quad \|u\|_\infty\le W^C,\quad
+ d\mid R,\quad 1\le d\le m^{D_0}.
+ \label{base:support}
+\end{equation}
+For \(\theta\) distributed either according to Haar measure on \(\T^s\)
+or as \(zt\) for uniform \(t\in\T\), one has
+\begin{equation}
+ \E P(\theta)=\beta,\qquad \E P(\theta)^2\le\beta,\qquad
+ \E\bigl[|P(\theta)|(1-f(\theta))\bigr]\le\eps .
+ \label{base:leak}
+\end{equation}
+Also \(\|P-f\|_{L^2(\T^s)}\le\eps\) for Haar measure.
+The empty family admits \(P=1\).
+\end{lemma}
+
+\begin{proof}
+For \(h\in\Z^s\) put
+\[
+ d(h)=R/\gcd(R,h_1,\ldots,h_s),\qquad
+ \lambda(h)=\log d(h)/\log m .
+\]
+For every \(p^e\parallel R\) and \(1\le l\le e\) set
+\[
+ r_{p,l}(h)=\ind_{\{h\not\equiv0\bmod p^{e-l+1}\}},
+ \qquad \alpha_{p,l}=\log p/\log m .
+\]
+All coordinates enter the vector congruence. Then
+\(\lambda=\sum_{p,l}\alpha_{p,l}r_{p,l}\). The multiplier
+\(R_{p,l}\) of symbol \(r_{p,l}\) subtracts the average over translations
+by \(p^{-(e-l+1)}\Z^s/\Z^s\), so its norm on \(L^\infty\) is at most
+two. For row \(i\) put
+\[
+ \mathcal I_i=\{(p,l):1\le l\le\nu_p(q_i)\},
+ \qquad L_0=\lceil\log_2 m\rceil .
+\]
+We have \(|\mathcal I_i|\le L_0\) and
+\(\sum_{u\in\mathcal I_i}\alpha_u\le1\).
+On every coset of \((R/q_i)\Z^s\) all \(r_{p,l}\) with
+\((p,l)\notin\mathcal I_i\) are constant. The Fourier components in
+different cosets are orthogonal also in \(L^2(\ind_{B'}\,d\theta)\)
+for any translate \(B'\) of \(B_i\), since the frequencies of the weight
+are multiples of \(w_i\).
+
+Choose \(K>8\) large in terms of \(\eps\). On the real line convolve
+\(\ind_{(-\infty,0]}\) with the \(L_0\) uniform probability densities
+on \([0,K/j]\), \(1\le j\le L_0\), to obtain \(\psi\). Thus
+\(0\le\psi\le1\), \(\psi(0)=1\) and \(\psi(x)=0\) for
+\(x>K\sum_{j\le L_0}1/j\). For \(a_j\ge0\) and \(l\le L_0\),
+\begin{equation}
+ \|\Delta_{a_1}\cdots\Delta_{a_l}\psi\|_\infty
+ \le (2/K)^l l!\prod_{j=1}^l a_j,
+ \qquad \Delta_a\psi(x)=\psi(x+a)-\psi(x).
+ \label{base:differences}
+\end{equation}
+Indeed apply the \(j\)-th difference to the \(j\)-th density, whose
+translated difference has \(L^1\) norm at most \(2ja_j/K\).
+
+Write \(T\) for the multiplier of symbol \(\psi(\lambda(h))\).
+For bounded \(g\) and \(B'\) as above we claim
+\begin{equation}
+ \|\ind_{B'}Tg\|_2
+ \le \|\ind_{B'}g\|_2+\xi\sqrt{2/N}\,\|g\|_\infty,\qquad
+ \xi=\frac{4/K}{1-4/K}.
+ \label{base:weighted}
+\end{equation}
+In fact \(\lambda_0=\lambda-\sum_{u\in\mathcal I_i}\alpha_u r_u\)
+is constant on each coset. Expand the symbol exactly as
+\[
+ \sum_{S\subseteq\mathcal I_i}
+ \left(\prod_{u\in S}\Delta_{\alpha_u}\right)\psi(\lambda_0(h))
+ \prod_{u\in S}r_u(h).
+\]
+The difference factor is a scalar on each coset, so its operator norm
+in the weighted space is bounded by its maximum modulus. The empty
+set contributes the first term of \eqref{base:weighted}. For
+\(|S|=l\ge1\), the product of the other operators costs at most
+\(2^l\|g\|_\infty\) in supremum norm. Now use
+\eqref{base:differences} and
+\(\sum_{|S|=l}l!\prod_{u\in S}\alpha_u\le1\). The geometric series
+gives \eqref{base:weighted}.
+
+Let \(\mathcal K_G\) be the product probability Fej\'er kernel of
+order \(G=\lceil RW^B N^6\rceil\) in the \(s\) coordinates.
+Set \(P_0=\mathcal K_G*Tf\). It is real, of mean \(\beta\) and squared
+norm at most \(\beta\). For any \(i\),
+\[
+ \|\ind_{B_i}P_0\|_2\le \xi\sqrt{2/N}+O_s(N^{-3}).
+\]
+To see this, apply Minkowski's inequality and \eqref{base:weighted}
+to \(B_i-u\). The squared norm of \(\ind_{B_i-u} f\) is at most
+\(2\|\langle w_i,u\rangle\|\) by the symmetric difference of the arcs.
+The one-dimensional kernel is bounded by
+\(\min(G,1/(4G\|u\|^2))\), hence its integral against
+\(\sqrt{\|u\|}\) is \(O(G^{-1/2})\). Sum the resulting bounds over
+coordinates, using \(\|w_i\|_\infty\le RW^B\).
+
+For every frequency of \(P_0\) we have
+\[
+ d(h)\le m^{K\sum_{j\le L_0}1/j},\qquad
+ \|h\|_\infty<G .
+\]
+The first bound is \(W^{O(1)}\) in both cases, including (ii) since
+\(\log m\log(2+\log m)=O_M(\log N)\). Choose \(C\ge1\) such that
+\(m\le W^C\) and the numerator \(d(h)h/R\) and denominator \(d(h)\)
+are bounded in height by \(W^C\). For \(P_0^2\) these bounds can
+be replaced by \(W^{3C}\). There are at most \(W^{4C(s+1)}\) possible
+frequencies of \(P_0^2\) for all large \(N\), and each Fourier
+coefficient has modulus at most one.
+
+Take \(J\) sufficiently large in terms of \(B,C,s\). Separation implies
+that integration on \(zt\) gives the same mean and squared norm for
+\(P_0\) as on the torus. This also holds for every frequency truncation
+of \(P_0\). Furthermore, uniformly in \(i\),
+\begin{equation}
+ \int_\T \ind_{B_i}(zt)P_0(zt)^2\,dt
+   =\int_{\T^s}\ind_{B_i}P_0^2+o(N^{-2}).
+ \label{base:pairing}
+\end{equation}
+For a fixed frequency \(h\) of \(P_0^2\), the matching arc harmonic
+must satisfy \(\langle h+k w_i,z\rangle=0\). There is at most one such
+\(k\) since \(\langle w_i,z\rangle=Rx_i\ne0\). If
+\(|k|\le W^{8C(s+1)}\), division by \(R\) and multiplication by
+\(d(h)q_i\) gives an integer relation of height at most \(W^J\).
+Thus \(h+k w_i=0\), exactly the condition for a free match. Larger
+harmonics cost at most \(1/|k|\) each, which is summable over the
+stated number of \(h\)'s at a cost \(o(N^{-2})\). This proves
+\eqref{base:pairing}. In particular, for either distribution of
+\(\theta\),
+\[
+ \E\bigl[P_0(\theta)^2(1-f(\theta))\bigr]\le 2\xi^2+o(1).
+\]
+
+Finally Parseval gives
+\begin{equation}
+ \sum_h\lambda(h)|\widehat f(h)|^2
+ =\sum_{p,l}\alpha_{p,l}\|R_{p,l}f\|_2^2
+ \le\frac2N\sum_i\frac{\log q_i}{\log m}\le2 .
+ \label{base:influence}
+\end{equation}
+Indeed the squared norm for a layer equals half the mean squared
+change under a uniform translation from its finite subgroup. Only
+rows reading that layer can change, each with probability at most
+\(4/N\). Deleting from \(P_0\) the frequencies with \(d(h)>m^{D_0}\)
+costs at most \((2/D_0)^{1/2}\) in \(L^2\) under either law. Denote
+the result by \(P\). Cauchy--Schwarz bounds the last expectation of
+\eqref{base:leak} by \(\sqrt{2}\xi+\sqrt{2/D_0}+o(1)\). Thus we
+may choose \(K,D_0\) in terms of \(\eps\) alone. For the free
+\(L^2\) approximation, the
+case \(l=1\) of \eqref{base:differences} and \eqref{base:influence}
+give \(\|Tf-f\|_2^2\le 4/K\). Also
+\(\|\mathcal K_G*f-f\|_2=O_s(N^{-2})\) by summing the preceding
+arc translation estimates over the rows. The triangle inequality
+and contraction of convolution finish the proof.
+\end{proof}
+
+\subsection{A common denominator on one line}
+
+A line of integer vectors in the free torus corresponds to actual
+speeds that are rational multiples of one number. We first show how
+to reduce their common denominator while keeping control of avoidance.
+
+\begin{lemma}\label{base:columns}
+Let \(N\ge8\) and \(U,V_0\ge1\). Let \(A\) consist of at most \(N\)
+distinct positive integer speeds of the form
+\[
+ v_i=\lambda c_i/q_i,\qquad \lambda\in\Q_{>0},\qquad
+ 1\le c_i\le U,\quad 1\le q_i\le V_0,\quad \gcd(c_i,q_i)=1,
+\]
+where \(c_i,q_i\) are integers. For any \(0<\zeta<1\), there is a
+positive integer \(Q_0\le V_0^{1/\zeta}\) such that the subset
+\(A_0=\{v_i:q_i\mid Q_0\}\),
+with \(\beta=G_N(A_0)\), satisfies
+\begin{equation}
+ \beta e^{-4/\beta}\le G_N(A)+8\zeta,\qquad
+ H(A_0)\le UQ_0\quad\text{if }A_0\ne\varnothing .
+ \label{base:common}
+\end{equation}
+Use the continuous extension at \(\beta=0\).
+\end{lemma}
+
+\begin{proof}
+If \(A\) is empty take \(Q_0=1\). Otherwise put \(Q=\lcm_i q_i\).
+For each prime \(p\) take the largest exponent \(e_p\ge1\) such that
+\(p^{e_p}\) divides at least \(\zeta N\) of the \(q_i\), using \(e_p=0\)
+if none qualifies. Then \(Q_0=\prod_p p^{e_p}\) divides \(Q\), and
+\[
+ \zeta N\log Q_0\le\sum_i\log q_i\le N\log V_0.
+\]
+Write \(R=Q/Q_0\), \(r_i=q_i/\gcd(q_i,Q_0)\) and
+\(u_i=c_i Q_0/\gcd(q_i,Q_0)\). Thus \(r_i\mid R\),
+\(\gcd(u_i,r_i)=1\) and
+\[
+ d_p=\#\{i:p\mid r_i\}<\zeta N .
+\]
+Use the integral speeds \(Q c_i/q_i\), which have the same avoidance
+probability as the original speeds. For uniform \(t\in[0,1)\) and
+independent uniform \(L\bmod R\), use time \((t+L)/R\).
+The phase of row \(i\) is \(u_i(t+L)/r_i\).
+When \(r_i=1\), it depends on \(t\) alone. The joint avoidance of
+these rows has measure \(\beta\), and the scale \(Q_0/\lambda\)
+sends them to integers at most \(UQ_0\), giving the height assertion.
+
+Decompose \(L\) by the Chinese remainder theorem into independent
+variables modulo the exact prime powers dividing \(R\). For every row
+with \(r_i>1\), choose one prime \(p_i\mid r_i\). One row at a time,
+replace its reading of the variable at \(p_i\) by a new independent
+uniform copy used by that row alone. We estimate how much each
+replacement can increase the probability of avoidance.
+
+At the step for \(i\), write \(p=p_i\). Fix \(t\) and all variables
+except the shared variable at \(p\) and its new copy. In a row \(a\)
+still reading this variable, a hit is a disjoint union of congruences
+indexed by integers \(m_a\) satisfying
+\begin{equation}
+ |u_a t-m_a|\le r_a/N,\qquad
+ u_a L^{(a)}\equiv -m_a\pmod {r_a},
+ \label{base:atoms}
+\end{equation}
+where \(L^{(a)}\) includes any earlier substitution for row \(a\).
+Only candidates already satisfying the conditions away from \(p\)
+are counted. Each congruence fixes a residue modulo
+\(p^{\nu_p(r_a)}\). The disjointness follows from \(2r_a/N<r_a\).
+
+Let \(B_i\) be the current hit and \(E\) the avoidance of all other
+rows. Two candidate congruences conflict if their residues disagree
+modulo the smaller prime power. Let \(\Delta_{ij}\) be the sum of the
+products of the two conditional probabilities over conflicting
+candidates of \(i,j\). Take \(\Delta_{ij}=0\) for \(j\) no longer
+reading the shared variable at \(p\) or with \(p\nmid r_j\).
+Conditioning on a candidate of \(i\) can be done by overwriting the
+specified low digits of the shared variable. Every previously true
+compatible congruence stays true. Hence \(E\) after overwriting requires
+that all compatible candidates were absent beforehand. The union
+bound over conflicts and disjointness within row \(i\) give
+\[
+ \Pr(B_i\cap E)\le \Pr(B_i)\Pr(E)+\sum_{j\ne i}\Delta_{ij}.
+\]
+After replacement the first term is exactly the new hit probability
+on \(E\). Thus the increase in avoidance is at most
+\(\sum_{j\ne i}\Delta_{ij}\).
+
+We show \(\E\Delta_{ij}\le8/N^2\), including when row \(j\) already
+uses an independent copy at a different prime. The product of
+probabilities amounts to reading independent copies also at \(p\).
+Let \(D\) be the product of the full prime powers of \(R\) at which
+the pair now uses separate readings, and \(B=R/D\). Unused prime
+components may be supplied uniformly. In the marginal law of this
+pair one may write
+\[
+ L^{(a)}=K+B Z_a\bmod R,\quad a=i,j,
+\]
+with \(K\) uniform in \(\{0,\ldots,B-1\}\) and \(Z_i,Z_j\)
+independent uniform modulo \(D\), all independent of \(t\).
+Set \(\tau=(t+K)/B\), uniform in \([0,1)\). For \(a=i,j\) put
+\[
+ h_a=\gcd(r_a,B),\qquad
+ r'_a=r_a/h_a,\quad u'_a=B u_a/h_a,\quad
+ m'_a=(m_a+u_a K)/h_a .
+\]
+The shared congruences make \(m'_a\) integral. Conversely every such
+integer gives a candidate satisfying the shared congruences by reversing
+the substitution. The two tests in \eqref{base:atoms} become
+\[
+ |u'_a\tau-m'_a|\le r'_a/N,\qquad
+ u'_a Z_a\equiv-m'_a\pmod{r'_a}.
+\]
+For a candidate pair the latter tests have joint probability
+\(1/(r'_i r'_j)\), since \(\gcd(u'_a,r'_a)=1\).
+A conflict at \(p\) forces \(m'_i/u'_i\ne m'_j/u'_j\), as equality
+would imply \(m_i/u_i=m_j/u_j\) and \(p\) divides neither \(u_i\)
+nor \(u_j\).
+
+For positive integers \(u,v\) the integral, over one period, of the
+number of pairs \(k,l\in\Z\) satisfying
+\[
+ |u\tau-k|\le a,\quad |v\tau-l|\le b,\quad vk-ul\ne0
+\]
+is at most \(8ab\). Divide out the common factor of \(u,v\) by
+rescaling the time variable over whole periods. For the resulting
+coprime coefficients the nonzero integer \(vk-ul\) has at most
+\(2(va+ub)\) possible values. For each value, all solutions are
+translates by integer multiples of \((u,v)\). Summing their lengths
+in one period gives at most \(2\min(a/u,b/v)\). This proves the bound,
+including when a width exceeds one. Apply it with
+\(a=r'_i/N,\ b=r'_j/N\) and divide by \(r'_i r'_j\).
+This proves the asserted cost per pair.
+
+The total possible increase in avoidance is at most
+\(8N^{-2}\sum_{i:r_i>1}(d_{p_i}-1)\le8\zeta\).
+After all replacements, condition on \(t\) and all shared variables.
+The remaining hits are independent, with conditional probabilities
+\(w_i\) satisfying
+\[
+ w_i\le 2/N+p_i^{-\nu_{p_i}(r_i)}\le3/4,\qquad \E w_i=2/N .
+\]
+The bound counts points in the arc on an equally spaced grid.
+Since \(\log(1-w)\ge-2w\) on this interval, integration over the
+avoidance event for \(A_0\) and Jensen's inequality give a final
+avoidance probability at least
+\(\beta\exp(-2\sum_i\E w_i/\beta)\ge\beta e^{-4/\beta}\)
+when \(\beta>0\), summing over \(r_i>1\). This proves
+\eqref{base:common}.
+\end{proof}
+
+\subsection{Extracting a free near cover}
+
+Here \(W\) is the scale \(\mathcal W\) or \(N\), as in
+Lemma~\ref{base:spectral}. For a positive integer \(j\) call a subset
+representable at level \(j\) if it has, for common \(z\in\Z^s\)
+with \(s\le j\), representations
+\begin{equation}
+ q_i v_i=\langle a_i,z\rangle,\qquad
+ 1\le q_i\le N^j,\quad a_i\in\Z^s,\quad
+ \|a_i\|_\infty\le W^j,\quad q_i\in\Z.
+ \label{base:level}
+\end{equation}
+All \(q_i\) may be different. No bound on \(z\) is part of this
+definition.
+
+\begin{lemma}\label{base:extract}
+Suppose \(G_N(V)\to0\) and \(n\le N\). For \(W=\mathcal W\) there is
+no further hypothesis. For \(W=N\) suppose in addition
+\(\max V\le\mathcal U\). After passage to a subsequence there are
+integers \(j\to\infty\), a subset \(X'\subseteq V\) and representations
+as in \eqref{base:level} with the numerator bound enlarged to
+\(W^{B_j}\), where \(B_j\) is fixed at each stage \(j\), such that
+\begin{equation}
+ \Pr_{\theta\in\T^s}\left(
+   \|\langle Q a_i/q_i,\theta\rangle\|>1/N
+                   \text{ for every }v_i\in X'\right)\longrightarrow0 .
+ \label{base:free}
+\end{equation}
+Here \(Q\) is any common multiple of the retained denominators.
+The stages can be taken arbitrarily slowly, including subject to any
+specified finite lower thresholds on \(N\) or on the subsequence
+index at each fixed \(j\).
+\end{lemma}
+
+\begin{proof}
+Let \(m_j\) be the maximum size at level \(j\), divided by \(N\).
+Pass to a subsequence on which each fixed \(m_j\) converges to
+\(\alpha_j\). The \(\alpha_j\) increase weakly and are bounded by one.
+Take a maximizing \(X\) and put \(Y=V\setminus X\).
+
+We use only stages \(j\ge2\). Eventually \(V\) is nonempty, and a
+singleton is representable at every such level, so \(X\ne\varnothing\).
+For fixed \(j\) we can impose the desired separation on \(z\) at the
+expense of enlarging the numerator exponent. At each current dimension
+\(s\) and exponent \(B\), choose the required separation \(W^J\) as
+specified below. If a nonzero relation \(u z=0\) of this height exists,
+divide \(u\) by its content. There is a unimodular matrix \(M\) with
+\(uM=(1,0,\ldots,0)\) and entries bounded by
+\((2sW^J)^{O(s)}\). Indeed, combine pairs of entries by the Euclidean
+algorithm, using a B\'ezout column and the primitive perpendicular
+column to replace \(a,b\) by \(\gcd(a,b),0\). Both columns can have
+entries of size at most \(2\max(|a|,|b|)\) for a nonzero pair.
+Now \(z=Mz'\) with \(z'_1=0\). Use \(a_i M\), delete the first
+coordinate, and divide each new numerator and denominator by their
+joint gcd. Recompute common multiples from these reduced data.
+In particular, no denominator increases. Enlarge \(B\) to a new fixed
+integer and choose the separation again. At most \(j\) eliminations
+are possible. Reduce also the initial fractions, even if there is
+no elimination. The bounds at all possible stopping stages, including
+the exponents \(B_j\), are finite for each fixed \(j\).
+
+For \(W=\mathcal W\), at each such step use Lemma~\ref{base:spectral}(i)
+with \(A=j\) and accuracy \(1/j\). This specifies \(J\) and spectral
+exponents \(C,D_0\), so the denominator of a frequency relative to the
+common multiple is at most \(N^{jD_0}\). Set the exponent of the
+regularity test in \eqref{bsparse:regular} to at least
+\(2\max(C,jD_0)+j\). For \(W=N\) use the separation and regularity
+thresholds of Proposition~\ref{bfree:transfer} with its height parameter
+equal to one and its current numerator exponent \(B\). We may impose
+any larger separation or stronger regularity. The estimates in that
+proposition only involve the finitely many thresholds fixed at this
+stage.
+
+For each \(j\) let \(h_j\) be an integer exceeding \(3j\) and every
+exponent just required, including the numerator exponents and the
+regularity exponents at all possible stopping stages. Use stage \(j\)
+only sufficiently far out that all its finite size requirements hold
+and both \(m_j,m_{h_j}\) are within \(1/j\) of their respective
+limits. Then
+\begin{equation}
+ 0\le m_{h_j}-m_j\le\alpha_{h_j}-\alpha_j+2/j=o(1).
+ \label{base:exhaust}
+\end{equation}
+No upper constraint on the index of the chosen term occurs here.
+
+In particular \(Y\) is sparse as in \eqref{bsparse:sparse}. Any fixed
+number of additional generators with coefficients and denominators of
+any fixed polynomial height can be adjoined to the representation of
+\(X\) at level \(h_j\), so at most \(o(N)\) positions of \(Y\) admit
+such a representation, uniformly in the generators. For each fixed
+\(r\), all but \(o(N^r)\) subsets of \(Y\) of size \(r\) obey the
+required regularity test. Indeed, fix the other \(r-1\) positions and a
+slot with nonzero coefficient in a forbidden relation
+\[
+ \sum_{y} b_y y=\langle u,z\rangle,\qquad
+ \max_y |b_y|\le N^R,\qquad \|u\|_\infty\le W^R
+\]
+at the selected exponent \(R\). The remaining speed is representable
+by \(z\) together with the other \(r-1\) speeds, with denominator at
+most \(N^R\) and numerator bounded by \(W^R\). All possible completions
+use this same extended set of generators. By \eqref{base:exhaust} there
+are \(o(N)\) such choices. Summing over the fixed slots gives the claim.
+
+When \(W=\mathcal W\), use Lemma~\ref{base:spectral} to obtain \(P\)
+and put \(F(t)=P(zt)\). At time \(Qt\) the hits of \(X\) are precisely
+the hits of the corresponding rows evaluated at \(zt\). The signed
+integral in Proposition~\ref{bsparse:poisson} and \eqref{base:leak}
+therefore give
+\[
+ \beta e^{-\lambda_Y}\le j^{-1}+\sqrt{G_N(V)}+o(1).
+\]
+Indeed on avoidance of \(Y\), either \(X\) hits or the full set is
+avoided. The second event costs at most \(\sqrt{G_N(V)}\) by Cauchy's
+inequality. Since \(\lambda_Y\le2\), this proves \eqref{base:free} for
+\(X'=X\). For \(W=N\), use Proposition~\ref{bfree:transfer} on the
+same decomposition and take its subset \(X_0\) for \(X'\). In both
+cases a change of common multiple preserves the free probability by
+integer dilation.
+\end{proof}
+
+\subsection{Returning to the original speeds}
+
+\begin{lemma}\label{base:line}
+In either case of Lemma~\ref{base:extract}, the selected subsequence
+admits nonempty subsets \(A_0\subseteq V\) such that
+\begin{equation}
+ G_N(A_0)\longrightarrow0,\qquad
+ H(A_0)\le W^{B_j}N^{j^2}.
+ \label{base:linebound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(w_i=Q a_i/q_i\) for the integral rows in
+\eqref{base:free}. They are nonzero since
+\(\langle w_i,z\rangle=Qv_i>0\). Their number \(n'\) is at least
+\((1-o(1))N/2\) by the union bound, and \(1/N\le 1/n'\).
+Theorem~\ref{direction:comparison} therefore gives a direction whose
+rows alone have free avoidance tending to zero. Its constant is
+independent of the dimension, which may change along the sequence.
+Keep the corresponding set \(A\) of original speeds.
+
+Choose a primitive integer vector \(u\) on this line, oriented so
+that \(\lambda=\langle u,z\rangle>0\). Every integral vector on the
+line is an integer multiple of \(u\), by B\'ezout's identity. In
+particular \(a_i=c_i u\) with \(1\le c_i\le W^{B_j}\) for
+\(v_i\in A\). Reduce \(c_i/q_i\) once more, retaining the notation
+for its numerator and denominator. Then
+\[
+  v_i=\lambda c_i/q_i,\qquad
+  w_i=(Q c_i/q_i)u,\qquad 1\le q_i\le N^j .
+\]
+The free phase \(\langle u,\theta\rangle\) is uniform on \(\T\).
+The resulting scalar speeds \(Q c_i/q_i\) are a common rational
+multiple of the \(v_i\), so the free avoidance on this line equals
+\(G_N(A)\) exactly. Take the subset \(A_0\) from
+Lemma~\ref{base:columns} with \(\zeta=1/j\). Its common denominator
+satisfies \(Q_0\le N^{j^2}\), giving \eqref{base:linebound}. Indeed
+\(x e^{-4/x}\) is strictly increasing for \(x>0\) and vanishes at
+zero by continuity. The subset produced is eventually nonempty.
+\end{proof}
+
+\begin{proposition}\label{base:majority}
+Every near cover has subsets \(V_1\) with \(G_N(V_1)\to0\) and
+\(H(V_1)\le\mathcal U\) eventually. Moreover there is an absolute
+integer \(C_0\ge1\) such that every near cover with
+\(\max V\le\mathcal U\) eventually admits a positive integer \(D\)
+with
+\begin{equation}
+ |V\cap D[1,N^{C_0}]|\ge (1/2+\eta)N .
+ \label{base:major}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For the first assertion minimize avoidance over nonempty subsets of
+height at most \(\mathcal U\). If these minima stay bounded away
+from zero on a subsequence, apply Lemmas~\ref{base:extract}
+and~\ref{base:line} there with \(W=\mathcal W\). For each fixed
+stage \(j\), the bound \(\mathcal W^{B_j}N^{j^2}\le\mathcal U\)
+holds for all sufficiently large \(N\) by \eqref{base:scales}.
+Impose this lower threshold at stage \(j\). The resulting subsets
+contradict the choice of subsequence.
+
+For the second assertion, if no such \(C_0\) exists, choose for each
+integer \(k\ge1\) an input of increasing \(N\) with
+\(\max V\le\mathcal U\), \(G_N(V)<1/k\), and failure of
+\eqref{base:major} for every \(D\) at exponent \(k\).
+This is possible by taking a sufficiently late failure from a
+counterexample sequence for each \(k\). Apply the same two lemmas
+with \(W=N\) to the resulting sequence. At each stage impose
+\(k\ge B_j+j^2\) by taking a sufficiently late index. We obtain
+actual subsets of height at most \(N^k\) with avoidance tending to
+zero. By \eqref{base:mass} each eventually has at least
+\((1/2+\eta)N\) speeds. Taking its gcd as \(D\) contradicts the
+chosen failure.
+\end{proof}
+
+The second assertion fixes a power for the number of multiples needed
+to contain a strict majority. To obtain vanishing avoidance at a fixed
+power we still have to control the other speeds.
+
+\subsection{Two Fourier estimates at the intermediate height}
+
+Assume \(\max V\le\mathcal U\) throughout this subsection. Write
+\[
+ b_N(t)=\ind_{\{\|t\|\le1/N\}},\qquad
+ S_B(t)=\sum_{v\in B} b_N(vt),\qquad \lambda_B=2|B|/N
+\]
+for \(B\subseteq V\). For a set \(\mathcal H\subseteq\Z\), let
+\(\Pi_{\mathcal H}\) denote the orthogonal projection retaining
+exactly the Fourier frequencies in \(\mathcal H\). For an integer
+\(D\ge1\) define
+\[
+ d_D(h)=D/\gcd(D,h),\qquad q_D(v)=d_D(v).
+\]
+Thus \(d_D(0)=1\). The quantity \(q_D(v)\) is the denominator of
+\(v/D\) in lowest terms.
+
+\begin{lemma}\label{base:projection}
+For every \(B\subseteq V\) and every set \(\mathcal H\) of frequencies,
+\begin{equation}
+ \|\Pi_{\mathcal H}(S_B-\lambda_B)\|_2^2
+ \ll N^{-4}+N^{o(1)}
+ \sum_{v\in B}\,
+ \sum_{\substack{1\le |k|\le N^6\\kv\in\mathcal H}}
+             \min(N^{-2},|k|^{-2}).
+ \label{base:project}
+\end{equation}
+In particular, if \(D\le\mathcal U\), \(1\le R<L\), and
+\(q_D(v)>L\) for every \(v\in B\), then
+\begin{equation}
+ \|\Pi_{\{h:\,d_D(h)\le R\}}(S_B-\lambda_B)\|_2^2
+ \ll N^{-4}+N^{o(1)}R/L .
+ \label{base:projectden}
+\end{equation}
+The \(o(1)\) in the exponents is uniform in these choices.
+\end{lemma}
+
+\begin{proof}
+Uniformly for \(1\le a\le N^6\mathcal U\), the number of positive
+divisors of \(a\) up to \(N^6\) is \(N^{o(1)}\). For each fixed
+\(0<\alpha<1\) it is at most
+\[
+ N^{6\alpha}\prod_{p\mid a}(1-p^{-\alpha})^{-1}
+ \le N^{6\alpha}\exp\bigl(O_\alpha((1+\log a)^{1-\alpha})\bigr).
+\]
+There are at most \(\log_2 a\) primes in the product and the \(i\)-th
+is at least \(i+1\). By \eqref{base:scales}, the exponent of the
+exponential is \(o(\log N)\). Take \(\alpha\) arbitrarily small.
+
+The coefficient of \(b_N\) at \(k\ne0\) has modulus at most
+\(\min(2/N,1/|k|)\). Removing the harmonics \(|k|>N^6\) costs
+\(O(N^{-3})\) per speed in \(L^2\) and \(O(N^{-2})\) in total.
+Each remaining nonzero frequency \(h=kv\) occurs at most
+\(N^{o(1)}\) times by the divisor bound on \(|h|\), since \(k\)
+determines \(v\) and the speeds are distinct. Cauchy--Schwarz at
+each frequency and Parseval give \eqref{base:project}.
+
+For \(q=q_D(v)\) we have exactly
+\[
+ d_D(kv)=q/\gcd(q,k).
+\]
+Thus every harmonic in the second projection has a positive divisor
+\(s\mid q\) with \(s>L/R\) and \(s\mid k\). For the truncated
+harmonics there are at most \(N^{o(1)}\) possible \(s\) per row,
+by the divisor bound on \(q\). For each \(s\),
+\[
+ \sum_{\substack{k\ne0\\s\mid k}}\min(N^{-2},|k|^{-2})
+ \ll \frac1{Ns}.
+\]
+This follows by splitting the multiples at \(N\) when \(s\le N\)
+and summing the inverse squares when \(s>N\). Sum over the possible
+divisors and at most \(N\) rows to get \eqref{base:projectden}.
+\end{proof}
+
+For disjoint sets of speeds \(A,B\), let \(f=\ind_{F_N(A)}\).
+For any nonnegative bounded function \(g\) on \(\T\),
+\begin{equation}
+ G_N(A)\le G_N(A\cup B)+\|f-g\|_1+\int_\T g S_B .
+ \label{base:uniontest}
+\end{equation}
+In fact the part of \(F_N(A)\) lost to \(B\) has measure
+\(\int f\ind_{\{S_B\ge1\}}\). Replace \(f\) by \(g\) against this
+bounded indicator before majorizing the indicator by \(S_B\).
+Both uses of \eqref{base:uniontest} below have
+\(\int g\le G_N(A)\).
+
+\begin{lemma}[Cut in the sizes of the speeds]\label{base:real}
+Fix \(a>0\). Suppose \(\varnothing\ne A\subseteq V\),
+\(B\subseteq V\setminus A\), \(M=\max A\), and \(v>MN^a\)
+for all \(v\in B\). Then uniformly in these sets,
+\[
+ (1-\lambda_B)G_N(A)\le G_N(A\cup B)+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(T=\lceil MN^{1+a/2}\rceil\) and take \(g=K_T*f\) with the
+probability Fej\'er kernel of order \(T\). Thus \(0\le g\le1\),
+\(\int g=G_N(A)\), and its frequencies have \(|h|<T\).
+Translation by \(u\) changes \(f\) in \(L^1\) by at most
+\(2NM\|u\|\), by summing over the arcs. The kernel bound
+\(K_T(u)\le\min(T,1/(4T\|u\|^2))\) gives
+\[
+ \|f-g\|_1\ll NM\log(2T)/T=o(1)
+\]
+since \(M\le\mathcal U\). In \eqref{base:project} with \(|h|<T\)
+the harmonics at \(v\in B\) have
+\(1\le |k|\le 2N^{1-a/2}\). It follows that the squared norm of
+the projected centered count is \(O(N^{-4}+N^{-a/2+o(1)})\).
+Cauchy--Schwarz gives
+\(\int gS_B=\lambda_B G_N(A)+o(1)\), so \eqref{base:uniontest}
+proves the assertion.
+\end{proof}
+
+\begin{lemma}[Cut in the reduced denominators]\label{base:den}
+Let \(D\le\mathcal U\) be a positive integer, \(j\ge2\) fixed,
+and \(m=N^a\) for fixed \(0<a\le1/(100j)\).
+Suppose \(A,B\subseteq V\) satisfy
+\[
+ q_D(v)\le m\quad(v\in A),\qquad
+ q_D(v)>m^{100j}\quad(v\in B).
+\]
+Then uniformly in \(D,A,B\),
+\begin{equation}
+ (1-\lambda_B)G_N(A)
+ \le G_N(A\cup B)+2\sqrt{2/j}+o(1).
+ \label{base:denest}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set \(r=m^j\) and \(P=\Pi_{\{h:\,d_D(h)\le r\}}f\).
+The argument of \eqref{base:influence} gives
+\begin{equation}
+ \sum_{h\in\Z} \log d_D(h)\,|\widehat f(h)|^2
+ \le \frac2N\sum_{v\in A}\log q_D(v)\le 2\log m .
+ \label{base:scalarinfluence}
+\end{equation}
+Indeed, for \(p^e\parallel D\) and \(1\le l\le e\), subtracting
+the average over translations by multiples of \(p^{-(e-l+1)}\)
+retains the frequencies with \(p^l\mid d_D(h)\). Its squared
+\(L^2\) norm on \(f\) equals half the mean squared change of \(f\)
+under those translations. Only speeds with \(p^l\mid q_D(v)\)
+can change their hit status, and for each such speed the probability
+of a change is at most \(4/N\). Sum with weights \(\log p\) to
+obtain \eqref{base:scalarinfluence}. Consequently
+\(\|P-f\|_2^2\le 2/j\).
+
+For \(e\mid D\) let \(E_e\) be averaging over translations by
+multiples of \(e/D\), so it retains the frequencies with \(d_D(h)\mid e\).
+By M\"obius inversion,
+\[
+ P=\sum_{\substack{d\mid D\\d\le r}}\ \sum_{e\mid d}
+              \mu(d/e) E_e f,\qquad
+ \|P\|_\infty\le \sum_{1\le d\le r}\sum_{e\mid d}1\le r^2 .
+\]
+Use \(g=|P|^2\), so \(\int g=\|P\|_2^2\le \int f\),
+\(\|g\|_2\le r^2\) and
+\[
+ \|f-g\|_1\le\|f-P\|_2(\|f\|_2+\|P\|_2)\le2\sqrt{2/j}.
+\]
+Every frequency \(h\) of \(g\) has \(d_D(h)\le r^2\). In fact
+the product of terms with denominators dividing \(e,e'\) is
+invariant under translation by \(\lcm(e,e')/D\).
+This proves the support claim even though the Fourier series of
+\(P\) need not be finite.
+
+Now \eqref{base:projectden} with \(R=r^2,\ L=m^{100j}\) gives
+\[
+ \left|\int g(S_B-\lambda_B)\right|
+ \ll r^2\bigl(N^{-2}+N^{o(1)}m^{-49j}\bigr)=o(1).
+\]
+Here \(r^2\le N^{1/50}\), and \(m=N^a\) with \(a>0\) fixed.
+Substitution in \eqref{base:uniontest} proves \eqref{base:denest}.
+\end{proof}
+
+\subsection{Fixing the exponent}
+
+\begin{proof}[Proof of Theorem~\ref{base:power}]
+By Proposition~\ref{base:majority} first take \(V_1\subseteq V\)
+with \(G_N(V_1)\to0\) and \(H(V_1)\le\mathcal U\). Divide \(V_1\)
+by its gcd and call the resulting set \(V_*\). We have
+\(\max V_*\le\mathcal U\) and \(G_N(V_*)\to0\).
+Apply \eqref{base:major} to \(V_*\) and fix a corresponding \(D\)
+for each \(N\). Necessarily \(D\le\mathcal U\). Put
+\[
+ Z=V_*\cap D[1,N^{C_0}],\qquad |Z|\ge(1/2+\eta)N .
+\]
+At both cuts we retain all of \(Z\) on the lower side. In particular
+each upper side \(B\) has \(1-\lambda_B\ge2\eta\).
+
+Fix an integer \(j\ge2\). Among the \(j\) disjoint intervals
+\[
+ \bigl(DN^{C_0+i/j},DN^{C_0+(i+1)/j}\bigr],
+ \qquad 0\le i<j ,
+\]
+one contains at most \(N/j\) speeds. Discard those speeds, let
+\(Y\) consist of the speeds at or below the left endpoint and let
+\(B\) consist of those above the right endpoint. Removing the
+interval increases avoidance by at most \(2/j\). Lemma~\ref{base:real}
+with \(a=1/j\) gives
+\begin{equation}
+ 2\eta G_N(Y)\le G_N(V_*)+2/j+o(1),\qquad
+ Z\subseteq Y,\qquad \max Y\le DN^{C_0+1}.
+ \label{base:firstcut}
+\end{equation}
+
+Recompute \(v/D=c_v/q_D(v)\) in lowest terms for \(v\in Y\).
+Set \(a_i=(100j)^{i-j}\) for \(0\le i\le j\).
+The \(j\) disjoint intervals
+\((N^{a_i},N^{a_{i+1}}]\), \(0\le i<j\), contain the denominators
+of at most \(|Y|\) speeds altogether, counting each speed separately.
+Choose one with at most \(N/j\) speeds and put \(m=N^{a_i}\).
+Keep \(A=\{v\in Y:q_D(v)\le m\}\) on the lower side and
+\(B'=\{v\in Y:q_D(v)>m^{100j}\}\) on the upper side.
+Since \(a_i\le1/(100j)\) for the chosen index and \(Z\subseteq A\),
+Lemma~\ref{base:den} yields
+\begin{equation}
+ 2\eta G_N(A)\le G_N(Y)+2/j+2\sqrt{2/j}+o(1).
+ \label{base:secondcut}
+\end{equation}
+All errors here and in \eqref{base:firstcut} tend to zero for fixed
+\(j\), since each choice involved only finitely many exponents.
+
+For \(v\in A\) the reduced numerator is at most
+\(N^{C_0+1}m\). Apply Lemma~\ref{base:columns} with
+\(\lambda=D,\ V_0=m,\ \zeta=1/j\). The resulting \(A_0\) contains
+\(Z\) since \(q_D(v)=1\) for \(v\in Z\). Hence
+\[
+ H(A_0)\le N^{C_0+1}m^{j+1}\le N^{C_0+2},\qquad
+ G_N(A_0)e^{-4/G_N(A_0)}\le G_N(A)+8/j .
+\]
+The power \(C=C_0+2\) is independent of \(j\). Let \(\gamma_N\) be
+the minimum of \(G_N\) over subsets of \(V_*\) containing \(Z\)
+and of height at most \(N^C\). This family contains \(Z\) itself.
+Using the last display and \eqref{base:firstcut}--\eqref{base:secondcut}
+gives
+\[
+ \limsup_{N\to\infty} \gamma_N e^{-4/\gamma_N}
+ \le \frac{1}{2\eta}
+    \left(\frac{1}{\eta j}+\frac2j+2\sqrt{2/j}\right)+\frac8j .
+\]
+Let \(j\to\infty\). It follows that \(\gamma_N\to0\). Multiply a
+minimizing subset back by \(\gcd V_1\) to get the required subset
+\(W\) of the original input, preserving its height, cardinality and
+avoidance at the original radius.
+\end{proof}

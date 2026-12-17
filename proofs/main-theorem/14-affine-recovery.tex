@@ -1,0 +1,489 @@
+\section{Recovering the affine rows from two time multipliers}
+\label{free:section}
+
+At a selected set of times the ordinary lattices may already have a
+known joint law, while the conditional distributions of the extra rows
+are unknown.  We give a criterion for recovering these distributions.
+The two multipliers produce independent real shear symmetries through
+an entropy calculation.  A horizontal point is the obstruction that
+remains on a single real affine lattice.
+
+\begin{proposition}[Affine lifting at two primes]\label{free:lift}
+Fix distinct primes $p,q$ and a finite family of uncoloured frames as in
+Section~\ref{homogeneous:section}.  In each factor take $s\geq 0$,
+$d\geq 1$, $m=d+1$, and write
+\[
+       G=\begin{pmatrix}I_s&B\\0&g\end{pmatrix}\in H_{s,d}(\R).
+\]
+Keep all horizontal columns of the profinite frame $F$ and its entire
+last column at $p$ and $q$.  Let $\theta$ be a joint probability on
+these observations.  Suppose that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\theta$ is invariant under the simultaneous time multipliers
+      $T_p,T_q$, or equivalently their inverses $S_p,S_q$,
+\item the joint projection to $(g,F_g)$ in all factors, with the same
+      columns retained, is the product of ordinary Haar probabilities,
+\item in each factor, almost surely,
+      \begin{equation}\label{free:nozero}
+       (uB+kg)_m\ne 0\qquad
+       (u\in\Z^s\setminus\{0\},\ k\in\Z^m).
+      \end{equation}
+\end{enumerate}
+Then $\theta$ is the product $\nu_{p,q}$ of the affine Haar
+probabilities with these markings.
+\end{proposition}
+
+Condition~\eqref{free:nozero} is independent of the integral choice of
+basis, since changing it replaces $k$ by $uK+k\gamma$ with $K$ integral
+and $\gamma\in\operatorname{SL}_m(\Z)$.  It is vacuous for $s=0$.
+The proof uses no bounds on the original integers generating the frames.
+
+\subsection{A finite level away from the two primes}
+
+Fix a common modulus $c\geq 1$ prime to $pq$.  Off $p,q$ retain the
+horizontal columns modulo $c$ and complete each last column independently
+and uniformly, conditional on all the retained data.  To see the effect
+of this completion, write $F_g=[R\mid\ell_g]$ and denote the top $s$
+entries of the last column of $F$ by $z$.  Modulo $c$ the ordinary
+completions are $\ell_0+Rv$ with $v\in(\Z/c\Z)^d$, since expanding in
+the basis $[R\mid\ell_0]$ fixes the last coefficient to be one.
+The vector $z$ is unrestricted.  Uniform completion is independent of
+the choice of representative because left basis changes permute the
+admissible completions.
+
+For $h$ supported on $p,q$, division of time by $h$ acts as in
+\cref{homogeneous:actions}.  To specify the conventions, it sends both
+$G$ and $F$ to
+\begin{equation}\label{free:reset}
+       X\longmapsto
+       \begin{pmatrix}I_s&K\\0&C\end{pmatrix}
+        X\operatorname{diag}(I_{s+d},h^{-1}).
+\end{equation}
+Here $C$ is a positive determinant row basis of the lattice
+$\{b\in\Z^m:b\ell_g=0\bmod h\}$ and $K\ell_g+z=0\bmod h$.
+Primitivity of $\ell_g$ gives $\det C=h$ and solvability for $K$.
+The choice uses only the complete markings at $p,q$.  Differences of
+two completions modulo $c$, written $(Rv,w)$ in ordinary and free rows,
+go to
+\[
+             \big(CRv/h,\ (w+KRv)/h\big).
+\]
+The new ordinary horizontal block is $CR$.  As $h$ is a unit modulo
+$c$, this gives a bijection onto the new completions.  Consequently
+the probability with completed frames is invariant under these
+divisions.  Its ordinary projection is still product Haar, by the
+finite frame description in \cref{homogeneous:charts}.
+
+Put $\mathcal R=\Z[1/(pq)]$ and $\mathcal F=\R\times\Q_p\times\Q_q$.
+For a group $H=H_{s,d}$ write $\Lambda_H(c)$ for the kernel of reduction
+of $H(\mathcal R)$ modulo $c$, diagonally embedded in $H(\mathcal F)$.
+The space with these completed markings is
+\begin{equation}\label{free:arithmetic}
+                 \Lambda_H(c)\backslash H(\mathcal F).
+\end{equation}
+Indeed we may first make $F=I\bmod c$ by an integral basis change,
+leaving $\Gamma(c)$ as residual group.  Then the real representative
+and the two complete local frames give a point of
+\eqref{free:arithmetic} with integral representatives at both finite
+places.  Conversely, every point admits such representatives.
+The set $c\mathcal R$ is dense in $\Q_p\times\Q_q$ by clearing
+denominators and applying the Chinese remainder theorem.  Elementary
+matrices with entries in this set generate a dense subgroup of the
+product of the two special linear groups, as elementary matrices
+generate each local group.  Free translations have the same density
+entry by entry.  This gives a left multiplier in $\Lambda_H(c)$
+bringing the two local matrices into the open integral subgroups.
+Two integral representatives differ by an element of $\Gamma(c)$
+since $\mathcal R\cap\Z_p\cap\Z_q=\Z$ inside $\Q$.
+
+These identifications also describe the Haar measures.  The arithmetic
+group is discrete by diagonal discreteness of $\mathcal R$, and a
+fundamental set is a real fundamental set for $\Gamma(c)$ times the
+two compact integral groups.  Its Haar volume is finite by
+\cref{homogeneous:charts}.  The same reasoning applies with no free
+rows or with any larger ordinary dimension.  In particular the kernel
+of projection to the ordinary group intersects the arithmetic group
+in the lattice of translations with entries in $c\mathcal R$.  The
+image of $\Lambda_H(c)$ is exactly the ordinary principal congruence
+group, since every ordinary element lifts with zero translation.
+
+\subsection{Auxiliary coordinates and the diagonal action}
+
+Use two extra ordinary coordinates in each factor, replacing $H_{s,d}$
+by $\widetilde H=H_{s,d+2}$.  Embed by replacing $g$ by
+$\operatorname{diag}(g,I_2)$ and $B$ by $[B\mid 0\mid 0]$.  The
+arithmetic group in the larger dimension intersects the smaller group
+in precisely $\Lambda_H(c)$.  Thus the induced map of quotients is
+injective and has a Borel inverse on its image, by the Borel injection
+theorem for standard Borel spaces.  We call this image the slice.
+Write $\eta$ for the joint completed measure in the product of these
+slices and $\pi$ for the projection forgetting all free rows in the
+larger groups.  Then $\pi_*\eta$ is the embedded product of the ordinary
+Haar measures from \eqref{free:arithmetic}.
+
+Choose $e\geq1$ with $p^e=q^e=1\bmod c$.  For $(a,b)\in\Z^2$ let
+\[
+       P=p^{2ea},\qquad Q=q^{2eb},\qquad h=PQ,\qquad
+       A(a,b)=\operatorname{diag}(I_d,h,P,P^{-2}Q^{-1})
+                   \in\operatorname{SL}_{m+2}(\mathcal R).
+\]
+Use the same rational matrix at the three places of each factor,
+with identity on the free coordinates.  For group actions we write
+$a'\cdot x=x(a')^{-1}$.  This action preserves the slices, since
+left multiplication by $A(a,b)$ itself is an allowable arithmetic
+change and conjugation preserves the smaller group.
+For $a,b\geq0$, another allowable left multiplier has ordinary block
+$\operatorname{diag}(C,P,P^{-2}Q^{-1})$ and free block
+$[K\mid0\mid0]$ from \eqref{free:reset}.
+In fact $h=1\bmod c$ allows us to obtain $C=I\bmod c$ by lifting an
+ordinary special linear basis change.  Adding combinations of its rows
+to $K$ makes $K=0\bmod c$.  The enlarged matrix has ordinary determinant
+one, and after this left multiplication the action on the original
+coordinates is precisely \eqref{free:reset}.  Hence $\eta$ is invariant
+under $A(a,b)$ for the two positive generators, and thus for the whole
+group.
+
+We use M.~Einsiedler and E.~Lindenstrauss,
+\emph{Joinings of higher rank torus actions on homogeneous spaces}
+(\href{https://arxiv.org/pdf/1502.05133v2}{arXiv:1502.05133v2}, denoted
+by EL).  To meet EL Definition~1.3, let $A_0$ keep the real matrix
+unchanged, set $Q=1$ at $p$ and $P=1$ at $q$.  These commuting
+diagonal matrices have positive eigenvalues at infinity and powers of
+the local prime as eigenvalues at each finite place.  The homomorphism
+is proper because the two finite vertical entries and their inverses
+bound $|a|,|b|$ on compact sets.  Thus it is of class~$\mathrm A'$.
+The ambient groups meet the arithmetic assumptions of EL.  They are
+connected linear algebraic groups over $\Q$ and perfect, since the
+special linear block is perfect and commutators with elementary
+matrices generate all free translations.  Each local group is generated
+by unipotents.  We take full local groups and arithmetic lattices of
+finite index in the groups of $\mathcal R$-points.  These properties
+hold under the finite products in use here.
+
+The difference between the actions is a compact group of local units.
+With the same $(a,b)$ in every factor set
+\[
+  K_0=\overline{\{A_0(a,b)A(a,b)^{-1}:(a,b)\in\Z^2\}},
+       \qquad \overline\eta=\int_{K_0} k_*\eta\,dk ,
+\]
+where $dk$ is normalized Haar measure.  This makes $\overline\eta$
+$A_0$-invariant.  The parameter $k$ can be recovered from the ordinary
+projection alone.  Indeed if two translated ordinary slices meet, the
+rational left multiplier relating representatives lies at the real
+place in the original ordinary block, since $k$ has trivial real part.
+It lies in that block at both finite places as well.  The quotient of
+the two parameters must therefore belong to the embedded special
+linear block at each place.  It is diagonal, with the first $d$
+entries one.  The auxiliary entries must be one, and determinant one
+forces the vertical entry to be one.  Thus the parameters coincide.
+The Borel injection theorem again gives measurability.  In particular
+$\pi_*\overline\eta$ is parametrized by the smaller ordinary Haar
+product and an independent $k$ of law $dk$.  In these coordinates
+$A_0$ acts by $A$ and by translations with dense image in $K_0$.
+
+\subsection{The real lower shears}
+
+Consider the coarse Lyapunov weight represented by
+\[
+                  \beta(a,b)=2e(a\log p+b\log q).
+\]
+Weights here are logarithms of absolute values for conjugation by
+$A_0$.  Coarse classes combine positive multiples, as in EL
+\S2.2.  At the real place the exponent pairs of the ordinary
+coordinates, relative to $P,Q$, are
+\[
+         \underbrace{(0,0),\ldots,(0,0)}_{d},
+                    \quad(1,1),\quad(1,0),\quad(-2,-1).
+\]
+An ordinary root has weight pair the difference of two entries.
+The difference between the first and second exponents in each entry
+is respectively $0,0,1,-1$ for the four types.  Hence the only
+positive multiples of $(1,1)$ arise from the vertical entry minus a
+horizontal entry.  On the free translations the pairs are the negatives
+of the displayed pairs, since conjugation by the ordinary block $g$
+sends a translation $B$ to $Bg^{-1}$.  None gives this coarse weight.
+Every finite-place weight depends on at most one of $a,b$.
+Consequently the entire coarse group is
+\begin{equation}\label{free:lower}
+   U=\prod_i\left\{I+\sum_{j=1}^{d_i} t_{ij}E_{m_i,j}:
+                t_{ij}\in\R\right\},\qquad D_*=\dim U=\sum_i d_i .
+\end{equation}
+Here $E_{m_i,j}$ is a matrix unit in the ordinary block, and $U$
+acts at the real place only.  The projection $\pi$ restricts to an
+isomorphism onto the entire corresponding coarse group downstairs.
+The element $a_*=A_0(-1,0)$ conjugates $U$ by the scalar
+$\rho=p^{-2e}$.
+
+Write $\lambda=\pi_*\overline\eta$.  This probability is invariant
+under $\pi U$ because the real shears preserve the smaller ordinary
+Haar product and commute with $K_0$.  It is ergodic under $A_0$.
+Indeed a vector of $L^2(\lambda)$ fixed by $A_0$ is fixed by all of
+$\pi U$ by conjugating with positive powers of $a_*$ and using strong
+continuity.  For each factor one such shear is ergodic on the ordinary
+Haar space at every finite level by \cref{homogeneous:shears}, hence on
+its inverse limit with the two complete local frames.  The independent
+parameters in \eqref{free:lower} therefore leave only functions of $k$.
+Invariance under the dense translations of $K_0$ makes these constant.
+
+Every $A_0$-ergodic component $\xi$ of $\overline\eta$, apart from a
+null family, has $\pi_*\xi=\lambda$ by extremality.  We apply
+\href{https://arxiv.org/pdf/1502.05133v2#page=23}{EL Proposition~6.5,
+p.~23} with the normal subgroup $\mathcal N$ of all free translations.
+The lattice hypotheses of EL Proposition~6.4 hold by
+\eqref{free:arithmetic} in the enlarged dimensions.  The measure on
+the quotient in Proposition~6.5 is the actual pushforward, so we can
+use $\lambda$ supported on translated slices.  The formula for the
+entropy contribution of this coarse group gives
+\begin{equation}\label{free:entropy}
+ \begin{aligned}
+ h_\xi(a_*,U)
+ &=h_{\lambda}(\pi a_*,\pi U)+h_\xi(a_*,U\cap\mathcal N)\\
+ &=D_*\log(1/\rho)=:c_* .
+ \end{aligned}
+\end{equation}
+Indeed $U\cap\mathcal N$ is trivial, and the leaf measures for the
+projected law are Haar by EL \S5.1(6).  The volume decay in EL (5.1)
+then gives the stated value.  The use of the full coarse group is
+essential here, since a simultaneous one-parameter shear alone would
+only account for one dimension.
+
+\subsection{Equality in the entropy bound}
+
+We give the argument converting \eqref{free:entropy} into actual
+invariance.  This also treats the possibility that the single element
+$a_*$ does not act ergodically.  Write $T x=a_*\cdot x$ and identify
+$U$ with $\R^{D_*}$ by \eqref{free:lower}.  Its action is free, since
+a stabilizer would give a rational arithmetic matrix equal to the
+identity at the finite places.  The action satisfies
+$T(u\cdot x)=(\rho u)\cdot T x$.
+
+Decompose $\xi$ into $T$-ergodic measures $\zeta$.  By the last paragraph
+of the proof of EL Lemma~5.2 on p.~18, the leaf measures agree almost
+everywhere in this decomposition.  EL (5.2) gives the upper bound
+$c_*$ on the entropy contribution for each component.  Thus almost
+every $\zeta$ attains $c_*$.  Fix one such measure.  By EL (5.3) and
+the construction following Proposition~5.1, pp.~16--17, take a
+countably generated Borel $\sigma$-algebra $\mathcal A$ subordinate
+to $U$, with
+\[
+       T^{-1}\mathcal A\subset\mathcal A,\qquad
+       H_\zeta(\mathcal A\mid T^{-1}\mathcal A)=c_*.
+\]
+We use the Borel atoms in this construction, so their nesting is
+understood before any completion by measure-zero sets.  With $|\cdot|$
+denoting Lebesgue volume in $U$, put
+\[
+      V(x)=\{u:u\cdot x\in[x]_{\mathcal A}\},\qquad v(x)=|V(x)|.
+\]
+The relation defining $V(x)$ is Borel by countable generation.
+Subordination makes $V(x)$ bounded and containing a neighbourhood
+of zero almost surely.  In particular $0<v(x)<\infty$ almost surely.
+
+For $j\geq1$ the child $[x]_{T^j\mathcal A}$ in its parent
+$[x]_{\mathcal A}$ has relative volume
+\begin{equation}\label{free:ratio}
+   q_j(x)=\rho^{jD_*}\,\frac{v(T^{-j}x)}{v(x)}\leq1 .
+\end{equation}
+This ratio is constant on the child because changing the origin in
+the leaf only translates the sets.  We have
+$\int -\log q_j\,d\zeta=jc_*$.  To justify the integration without
+assuming $\log v$ integrable, write $b=\log v$.  The difference
+$b-b\circ T^{-j}$ is bounded below by $-jc_*$.  Truncate both terms to
+$[-L,L]$.  The truncated difference has the same lower bound and mean
+zero.  Fatou's lemma gives integrability of the positive part of the
+original difference.  The truncated differences are dominated in
+absolute value by the original absolute difference, so its mean is
+zero by dominated convergence.
+
+In almost every parent the children of positive conditional probability
+are countable and carry its full conditional mass.  This follows also
+from property (iii) following EL Proposition~5.1, which obtains the
+refinement by iterating a countable partition.  Write $p_l$ for these
+conditional probabilities and $q_l$ for the respective ratios from
+\eqref{free:ratio}.  Their volumes satisfy $\sum_lq_l\leq1$ by
+disjointness.  The entropy chain rule gives
+\[
+  H_\zeta(T^j\mathcal A\mid\mathcal A)
+     =jc_*=\int -\log q_j\,d\zeta .
+\]
+The rightmost quantity minus the leftmost is the mean of
+$\sum_l p_l\log(p_l/q_l)$.  This is nonnegative in every such parent,
+with equality only if $\sum_l q_l=1$ and $p_l=q_l$ for all $l$, by
+normalizing the $q_l$ and applying the relative entropy inequality.
+These equalities hold almost surely for every $j$ simultaneously.
+
+For $f$ continuous of compact support let $M_j f$ be the normalized
+leaf volume average over the $T^j\mathcal A$ atom, also allowing $j=0$.
+The preceding equalities imply
+$\E_\zeta(M_j f\mid\mathcal A)=M_0 f$.  Furthermore,
+\[
+  \|M_j f-f\|_{L^1(\zeta)}
+   \leq\int\frac{1}{v(y)}
+      \int_{V(y)}|f((\rho^ju)\cdot T^j y)-f(T^j y)|\,du\,d\zeta(y)
+        \ \longrightarrow\ 0 .
+\]
+Indeed $f$ is continuous in the uniform norm under small group
+translations, and the integrand after averaging is bounded by
+$2\|f\|_\infty$.  This proves $\E_\zeta(f\mid\mathcal A)=M_0 f$.
+Transporting the identity to the larger atoms of $T^{-j}\mathcal A$
+and comparing a fixed translate $w\in U$ gives
+\[
+ \left|\int\big(f(w\cdot x)-f(x)\big)\,d\zeta(x)\right|
+  \leq \|f\|_\infty\int
+      \frac{|V(y)\mathbin{\triangle}(V(y)+\rho^j w)|}{v(y)}\,d\zeta(y)
+       \ \longrightarrow\ 0 .
+\]
+Here the fraction is bounded by two and tends to zero by continuity
+of translations on $L^1(U)$ applied to the indicator of $V(y)$.
+This proves $U$-invariance of $\zeta$, and hence of $\xi$ and
+$\overline\eta$ by integration.
+
+The parameter $k$ recovered from the ordinary projection is unchanged
+by $U$.  Disintegration with respect to $k$ therefore makes $k_*\eta$
+$U$-invariant for almost every $k$, first for a countable dense
+subgroup and then by continuity for all of $U$.  Since $k$ commutes
+with $U$, the measure $\eta$ itself is $U$-invariant.  Restricting back
+to the original coordinates, forgetting the added columns modulo $c$,
+and varying $c$ proves invariance of $\theta$ under every real lower
+shear in every factor separately.
+
+\subsection{The orbit of a lower shear}
+
+\begin{proof}[Completion of the proof of \cref{free:lift}]
+Fix an arbitrary finite level $b$.  Reduce all the data modulo $b$,
+including the last column at the $p$- and $q$-parts of $b$.  At its
+remaining prime factors complete the missing columns independently
+and uniformly, as in the first step of the proof.  The real lower
+shears preserve these completed laws, since they transport the frame
+unchanged and basis changes permute the completions.  The ordinary
+projection in each factor remains Haar at full level $b$.
+
+Take a single factor.  For $s=0$ the marginal is already known.
+For $s>0$ use the one-parameter subgroup $U_1$ with ordinary block
+$I+tE_{m,1}$ and zero translation.  Decompose the completed marginal
+on $\Gamma(b)\backslash H_{s,d}(\R)$ into $U_1$-ergodic probabilities.
+Almost every component projects to ordinary Haar by ergodicity of
+that law under $U_1$ from \cref{homogeneous:shears}.  Moreover
+\eqref{free:nozero} holds almost surely in almost every component.
+
+Write $H=H_{s,d}(\R)$.  The group is a connected real Lie group,
+$\Gamma(b)$ is discrete, and $U_1$ acts by Ad-unipotent matrices
+since conjugation by a unipotent is unipotent on the matrix algebra.
+We apply Ratner's measure classification, as stated in
+M.~Ratner, \emph{Interactions Between Ergodic Theory, Lie Groups,
+and Number Theory}, ICM Z\"urich 1994, vol.~I (1995),
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1994.1/ICM1994.1.ocr.pdf#page=233}{Theorem~1,
+p.~161, with Definitions~1 and~2, p.~159}.
+Each such component is the invariant probability on a homogeneous
+orbit.  We may take the orbit group to contain $U_1$ by taking the
+full closed stabilizer of the probability.  It preserves its support
+and is transitive there.  Its identity component $L$ still contains
+$U_1$.  There are at most countably many $L$-orbits in the support,
+each Borel as a countable union of compact sets, so ergodicity gives
+one of them full mass.  The orbit map identifies this measure with
+the invariant probability on $\Sigma\backslash L$, where, for a
+representative of the orbit,
+\[
+    h_0=\begin{pmatrix}I_s&B_0\\0&g_0\end{pmatrix},\qquad
+                 \Sigma=h_0^{-1}\Gamma(b)h_0\cap L .
+\]
+Indeed this injective continuous orbit map has a Borel inverse on
+its image.  In particular $\Sigma$ is a lattice in $L$.
+
+\paragraph{The translation kernel.}
+Let $\pi$ denote projection onto $\operatorname{SL}_m(\R)$ in this
+factor.  The differential of $\pi$ on $L$ has full rank.  Otherwise
+the projected orbit would be covered by countably many smooth images
+of dimension less than $\dim\operatorname{SL}_m(\R)$, contradicting
+its Haar projection.  It follows that $\pi L=\operatorname{SL}_m(\R)$
+by connectedness.  The kernel consists of translations by a closed
+additive subgroup $V\subset\operatorname{Mat}_{s,m}(\R)$ stable
+under right multiplication by $\operatorname{SL}_m(\R)$, by
+conjugation.  In fact
+\begin{equation}\label{free:kernel}
+              V=\{B:\text{each column of }B\text{ belongs to }W\}
+\end{equation}
+for a real vector space $W\subseteq\R^s$.  Subtracting $B$ from
+$B(I+tE_{ij})$ puts any real multiple of column $i$ alone in column
+$j\ne i$.  Moving it back also gives column $i$ alone.  Summing
+proves \eqref{free:kernel} with $W$ the span of the columns occurring
+in $V$.
+
+The group $\pi\Sigma$ is contained in the discrete group
+$g_0^{-1}\operatorname{SL}_m(\Z)g_0$.  Its quotient carries the
+invariant probability projected from $\Sigma\backslash L$, so
+$\pi\Sigma$ has finite index there.  Also $\Sigma\cap V$ is a lattice
+in $V$.  Indeed over a small open set in the ordinary quotient,
+choose a smooth section $\sigma$ to $L$ of an ordinary local lift.
+The full inverse image is parametrized by $v\sigma(g)$ with
+$v\in(\Sigma\cap V)\backslash V$.  In these coordinates the Haar
+volume has a positive smooth base density times translation volume
+in $v$, by left invariance under $V$ on the covering group.  Infinite
+volume in a fibre would contradict finiteness on the total quotient.
+Conjugating translations by $h_0$ shows explicitly that
+\[
+      \Sigma\cap V
+         =\{B\in V: B g_0^{-1}\in b\operatorname{Mat}_{s,m}(\Z)\}.
+\]
+Right multiplication by $g_0^{-1}$ maps $V$ onto itself.  Thus $V$
+is spanned by integral matrices and $W$ is spanned by integral
+columns.
+
+\paragraph{A proper kernel would give a horizontal point.}
+If $W$ were proper, choose a nonzero integer row $u$ annihilating
+$W$.  For $(B,g)\in L$ in block notation, $uB=f(g)$ then depends
+only on $g$ and is smooth by local smooth sections of $\pi$.  The
+group law gives
+\[
+ f(gh)=f(g)h+f(h),\qquad
+ \phi([X,Y])=\phi(X)Y-\phi(Y)X,\quad \phi=df_I .
+\]
+For clarity, take an invertible trace-zero diagonal
+$D=\operatorname{diag}(d_i)$ avoiding $d_i-d_j+d_k=0$ for every
+$i\ne j$ and every $k$.  These are finitely many proper hyperplanes
+in the trace-zero space even for $m=2$.  With $a=\phi(D)D^{-1}$,
+the map $\psi(X)=\phi(X)-aX$ vanishes on $D$.  Commuting $D$ with
+other diagonal matrices gives $\psi=0$ on those matrices.
+Commuting it with $E_{ij}$ gives
+$(d_i-d_j+d_k)\psi(E_{ij})_k=0$, so $\psi$ is identically zero.
+Now $f(g)-a(g-I)$ is a cocycle with differential zero at the identity.
+Differentiating its identity for a varying first argument shows that
+its differential vanishes everywhere, hence
+\[
+                           f(g)=a(g-I).
+\]
+This argument also covers odd $m$.  Since $U_1\subset L$ has zero
+translation block we have $a_m=0$.
+
+For every representative $(B',g')$ of the form $h_0(B,g)$ on this
+orbit we now have
+\[
+               uB'=w g'-a,\qquad w=(uB_0+a)g_0^{-1}.
+\]
+For an element of $\Sigma$, the same product also has the form
+$\left(\begin{smallmatrix}I_s&K\\0&\gamma\end{smallmatrix}\right)h_0$
+with $K$ integral and $\gamma\in g_0(\pi\Sigma)g_0^{-1}$.  Comparing
+the two expressions gives $w(\gamma-I)=uK\in\Z^m$.  This holds for
+every $\gamma$ in that finite-index subgroup of
+$\operatorname{SL}_m(\Z)$.  As it contains a positive power of each
+$I+E_{ij}$, $i\ne j$, all coordinates of $w$ are rational.  Choose
+an integer $l\ge1$ with $lw\in\Z^m$.  Then
+\[
+                  ((lu)B'-(lw)g')_m=-l a_m=0
+\]
+throughout the orbit, contrary to \eqref{free:nozero}.  Consequently
+$W=\R^s$, so $L=H$ by surjectivity of $\pi$.  The completed marginal
+is Haar at level $b$.
+
+\paragraph{Independence.}
+The joint law at this level is invariant under the lower shear of any
+one factor acting alone.  Its conditional laws in that factor given
+the others are therefore invariant, first for a countable dense set
+of shear parameters and then for all parameters by continuity.
+Their average is the Haar marginal just proved, which is ergodic
+under that shear by \cref{homogeneous:shears}.  Extremality forces
+the conditional law to equal the marginal almost surely.  Applying
+this to each factor gives the product law.  Discard the additional
+columns and vary $b$ through the finite levels to obtain
+$\theta=\nu_{p,q}$.
+\end{proof}

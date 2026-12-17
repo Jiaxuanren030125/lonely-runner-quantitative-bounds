@@ -1,0 +1,1240 @@
+\section{Sampling near rational phases and centering a progression}
+\label{dcenter:section}
+
+Here \(n\) counts rows in the plane. The hit threshold is \(1/n\)
+throughout the geometric argument, even when rows are set aside.
+We allow arbitrary common factors and both signs. Let
+\(a_1,\ldots,a_n\) be distinct nonzero rows of \(\Z^2\), with at most
+\(m_*=o(n)\) on any line through the origin. The variable \(z\) has
+Haar probability measure on \(\T^2\). Write
+\[
+ P(u)=\sum_{\nu=1}^r u_\nu p_\nu,\qquad
+ u^\flat=(u_\nu/N_\nu)_{\nu=1}^r,\qquad V_N=\prod_{\nu=1}^r N_\nu .
+\]
+The step rows \(p_\nu\) are integral, the number \(r\ge1\) is fixed,
+\(N_\nu\to\infty\), and \(V_N\asymp n\). All these data except \(r\)
+may vary along the sequence. We use Euclidean length and assume
+\begin{equation}\label{dcenter:proper}
+ \inf_{\substack{0\ne u\in\Z^r\\P(u)=0}} |u^\flat|\longrightarrow\infty ,
+\end{equation}
+where the empty infimum is infinite. This says that the parametrization
+is eventually injective on every fixed dilate of the box. A window of
+size \(H\ge1\) consists of the rows satisfying
+\begin{equation}\label{dcenter:window}
+ m a_i=v+P(u),\qquad u\in\Z^r,\quad |u^\flat|\le H ,
+ \qquad 1\le m\le H .
+\end{equation}
+The integer \(m\) and the row \(v\in\Z^2\) are fixed within one
+window. Call it centered if \(v=0\).
+
+\begin{theorem}[Centering a translated box]\label{dcenter:centered}
+Assume
+\begin{equation}\label{dcenter:avoid}
+ \Pr\{\|a_i z\|>1/n\ \text{for all }i\}\longrightarrow0 .
+\end{equation}
+If some window of fixed size contains at least \(\alpha n\) rows,
+where \(\alpha>0\) is fixed, then on a subsequence there are fixed
+\(m\in\N,\ H<\infty,\ \alpha'>0\) such that
+\[
+ \#\{i:m a_i=P(u)\ \text{for some }u\in\Z^r,\ |u^\flat|\le H\}
+       \ \ge\ \alpha'n .
+\]
+In particular \(r\ge2\) and the steps span the plane eventually on
+this subsequence. Multiplying the entire table by \(m\) preserves the
+joint Haar law of the row phases.
+\end{theorem}
+
+The proof uses a change of probability measure. At a sampled point,
+a hit by any member of a large translated window will force a
+single constraint on its translate. The remaining rows are controlled
+by a local displacement. To justify the displacement we first estimate
+the fluctuations of sums of indicators in the sampled measure. This
+requires counting simultaneous frequency relations over all denominators,
+including the case where their span changes with the denominator.
+
+\subsection{The sampling measure}
+
+Fix \(0<c<1/2\), a bounded rectangular box \(I=\prod I_\nu\) of
+positive volume, and \(\Theta\in(\Q/\Z)^r\). Let \(\mathcal Q\) be
+a subset of the integers in \([cn,2cn]\). Put
+\[
+ E_q=\{z:q p_\nu z\in\Theta_\nu+ I_\nu/N_\nu\pmod1
+                       \text{ for every }\nu\},\qquad
+ W(z)=\sum_{q\in\mathcal Q}\ind_{E_q}(z).
+\]
+Use \(\Pr_W\) for the joint probability measure
+\(\ind_{E_q}(z)\,dz/\E W\), with counting measure on \(\mathcal Q\),
+whenever its denominator is positive. The marginal in \(z\) has
+density \(W/\E W\). The full interval of denominators, \(\Theta=0\)
+and \(I=[-\delta,\delta]^r\) suffice for the centering theorem.
+We give the frequency estimates also for denominators with no small
+prime factors, as needed for the higher rank case.
+
+\begin{lemma}[Approximation of arcs]\label{dcenter:poly}
+For an arc indicator \(f\) on \(\T\) and an integer \(d\ge2\) there
+are nonnegative trigonometric polynomials \(f^+,E_f\) of degree at
+most \(2d\) such that
+\[
+ f^+-2E_f\le f\le f^+,\qquad
+ E_f(t)\ll\sum_{e}(1+d\|t-e\|)^{-2},\qquad
+ \int E_f\ll 1/d ,
+\]
+where \(e\) ranges over the endpoints. Multiplication of the three
+functions by the same nonnegative weight is allowed, with the error
+bounds multiplied by that weight.
+\end{lemma}
+\begin{proof}
+Set \(F_d(t)=d^{-1}(\sin(\pi d t)/\sin(\pi t))^2\) by continuity,
+and \(J_d=F_d^2/\int F_d^2\). The sine bounds on \(\|t\|\le1/(2d)\)
+give \(\int F_d^2\gg d\), whence
+\(J_d(t)\ll d(1+d\|t\|)^{-4}\).
+The polynomial
+\(g_d(t)=(F_d(t)+F_d(t-1/(2d)))/d\)
+is comparable to \((1+d\|t\|)^{-2}\). For the lower bound the
+squares of the two numerators add to one, and for the upper bound
+use the sine bounds separately. The error of \(f*J_d\) is at most
+the kernel mass beyond the distance to the nearest endpoint. Thus
+\(E_f=C\sum_e g_d(\,\cdot-e)\) with an absolute \(C\) suffices and
+\(f^+=f*J_d+E_f\). This also covers a singleton. For a full or empty
+circle use the constant function and zero error.
+\end{proof}
+
+Products are bounded above by \(\prod f_i^+\) and below by
+\(\prod f_i^+-2\sum_i E_{f_i}\prod_{j\ne i} f_j^+\), by telescoping.
+A nonnegative polynomial has every Fourier coefficient bounded in
+modulus by its mean. In particular, choosing \(d=\lceil C M\rceil\)
+with \(C\ge2\) for arcs of length \(O(1/M)\) gives coefficients
+\(O(1/M)\) and mean error \(O(1/(CM))\).
+
+We record an elementary lattice fact. In fixed dimension a lattice in
+its span has a basis whose product of lengths is at most a dimensional
+constant times its covolume. Indeed, project orthogonally off a shortest
+nonzero vector, which is primitive. Lift a basis of the projected
+lattice by induction, reducing components along the first vector to
+at most half its length. Each lift has length at least that of the
+first vector, so its length is at most \(2/\sqrt3\) times that of its
+projection. The covolumes multiply under this decomposition. In such a
+basis the coordinate corresponding to \(b\) is \(O(|x|/|b|)\) for a
+vector \(x\), by the determinant formula. If the lattice points in a
+fixed ball about zero span the lattice over \(\R\), every basis length
+is bounded and the number of points in the ball is \(O(1/\det\Lambda)\).
+Here and below \(\det\Lambda\) denotes covolume, equal to one in
+dimension zero.
+
+\begin{lemma}[Denominator weights]\label{dcenter:weights}
+Under \eqref{dcenter:proper}, for nonempty \(\mathcal Q\),
+\[
+ \E W\sim \#\mathcal Q\,\vol(I)/V_N .
+\]
+For fixed \(0<u<1/10\) let
+\[
+ W_u=\sum_{1\le q\le un}\ind_{\{\|q p_\nu z\|\le u/N_\nu\
+                                  \text{for every }\nu\}} .
+\]
+There is \(C_0\) independent of \(u,\mathcal Q\) such that
+\begin{equation}\label{dcenter:weighttail}
+ W\ind_{\{W>C_0u^{-r}\}}\ll u^{-r}W_u,\qquad
+ \limsup_{n\to\infty}\E W_u\ll u^{r+1}.
+\end{equation}
+In particular \(W\) is uniformly integrable.
+For \(\mathcal Q\) consisting of all integers in the interval without
+a prime factor at most a fixed \(L\ge2\),
+\[
+ \#\mathcal Q\sim cn\rho_L,\qquad
+ \rho_L=\prod_{p\le L,\ p\ {\rm prime}}(1-1/p),\qquad
+ \rho_L^{-1}\ll(1+\log L)^3 .
+\]
+\end{lemma}
+\begin{proof}
+Since \(z\mapsto qz\) preserves Haar measure, every \(E_q\) has the
+same measure. Apply Lemma~\ref{dcenter:poly} with \(M=N_\nu\) in
+coordinate \(\nu\). With \(C\) fixed, \eqref{dcenter:proper} eliminates
+every nonconstant matching term in each product integral for all
+large \(n\). The relative error is \(O_I(1/C)\). Letting \(C\) grow
+proves the mean formula, also for every fixed subbox of positive
+volume. This yields the asserted bound for \(\E W_u\) by first fixing
+\(u\) and taking \(n\) to infinity.
+
+For the pointwise bound, \(W\) counts bounded points in a translate
+of the lattice
+\[
+ \left\{\left(q/n,(N_\nu(qp_\nu z-m_\nu))_\nu\right):
+            q\in\Z,\ m\in\Z^r\right\}
+\]
+of covolume \(V_N/n\asymp1\). Each \(q\) gives at most one point for
+large \(n\). If the differences spanned the full space, subtraction
+of one point and the ball count above would give \(W=O(1)\).
+Otherwise the points lie in an affine subspace of dimension at most
+\(r\). Cover the bounded part of it by \(O(u^{-r})\) sets of diameter
+at most \(u\). In the fullest set subtract a fixed point from the
+others. The differences have distinct nonzero first coordinates.
+Counting both signs gives \eqref{dcenter:weighttail} for sufficiently
+large \(C_0\). Integrating and then decreasing \(u\) proves uniform
+integrability.
+
+For the last assertion, count residue classes modulo the product of
+the primes up to \(L\). With \(s=1+1/\log L\), expansion of a finite
+Euler product gives
+\(\sum_{p\le L}1/p\le e\sum_{p\le L}p^{-s}
+ \le e\log\sum_{m\ge1}m^{-s}\le e\log(1+\log L)\).
+The terms of order at least two in \(\log \rho_L^{-1}\) have bounded
+sum.
+\end{proof}
+
+\subsection{Quotient lattices and divisor averages}
+
+We use the same coordinates for all relations in a given range.
+Put \(\Gamma=\{u^\flat:u\in\Z^r\}\), and extend
+\(u^\flat\mapsto P(u)\) linearly to \(\R^r\). A relation is a vector
+of \(\Gamma\) in the kernel. For a parameter \(B\ge1\), fix a
+sufficiently large constant \(C_*\) and let \(E(B)\) be the real span
+of the relations of length at most \(C_* B^2\). Let \(\pi\) project
+orthogonally onto \(E(B)^\perp\).
+The sublattice \(\Gamma\cap E(B)\) is saturated, so a basis extends to a
+basis of \(\Gamma\) by integer elimination. The remaining basis
+vectors project to a basis of \(\Omega=\pi\Gamma\). Thus
+\[
+ (\det\Omega)^{-1}=V_N\det(\Gamma\cap E(B))\ll n B^{2r},
+\]
+using independent short relations to bound the second determinant.
+The projected coordinate vectors span and have length at most one.
+Take a basis \(b_\nu^*\) of \(\Omega\) as above and put
+\(P_\nu=\max(1,1/|b_\nu^*|)\). In dimension \(d=\dim\Omega\),
+\begin{equation}\label{dcenter:quotient}
+ |b_\nu^*|\ll 1/P_\nu,\qquad
+ |\operatorname{coord}_\nu(y)|\ll P_\nu |y|,\qquad
+ \prod_{\nu=1}^d P_\nu\ll n B^{2r}.
+\end{equation}
+Indeed the basis lengths are bounded and their product is at least
+\(\det\Omega\). Take a single basis for each subspace, choosing
+the original coordinate basis of \(\Gamma\) when \(E(B)=0\).
+As the length cutoff ranges over all positive reals the spaces
+are nested, so there are at most \(r+1\) such choices in total.
+
+Write \(G_\nu\in\Z^2\) for the image of a lattice lift of \(b_\nu^*\).
+The map to the plane kills \(E(B)\), so this is well defined.
+If a row \(a\) has a representation
+\[
+ m a=P(U),\qquad U\in\Z^r,\quad 1\le m\le C' B,\quad |U^\flat|\le C' B ,
+\]
+then \(\pi U^\flat/m\) is uniquely determined by \(a\) at this scale.
+Indeed cross multiplication gives a relation of length at most
+\(2(C')^2 B^2\), and we take \(C_*\ge 2(C')^2\).
+Write its coordinates as \(\mathbf b/m_0\) in lowest terms, with
+\(m_0>0\) and \(\gcd(m_0,b_1,\ldots,b_d)=1\). In particular
+\begin{equation}\label{dcenter:coords}
+ m_0\mid m,\qquad |b_\nu|\ll B P_\nu,\qquad
+ m_0 a=\sum_\nu b_\nu G_\nu .
+\end{equation}
+Thus the rational coordinates also determine the row. There are
+\(O(n B^{C_1})\) choices, for some fixed \(C_1\). Only rows with an
+actual representation before projection are assigned coordinates this
+way. If \(\mathbf b\) has just one nonzero coordinate, a nonzero \(a\)
+lies on the corresponding line \(\R G_\nu\). Remove all rows on the
+nonzero images of these basis axes, for all spaces in the chain.
+This sets aside \(O_r(m_*)=o(n)\) rows once, independently of any
+frequency cutoff. We call this the axis removal for the given steps.
+
+The coordinates also control the sampled phases. For \(z\in E_q\)
+there are integers \(A_\nu\) and a vector \(\xi\) such that
+\begin{equation}\label{dcenter:phase}
+ qG_\nu z=A_\nu+\xi_\nu+O(1/P_\nu),\qquad
+ \#\{\text{possible }\xi\}\ll B^{C_2}.
+\end{equation}
+The list is independent of \(q,z\). To see this, take real lifts and
+write \(q p_j z=m_j+\Theta_j+\beta_j/N_j\), with \(m_j\in\Z\) and
+\(\beta\in I\). For a relation \(u^\flat\) from a short spanning set
+of \(E(B)\), the scalar product \(u^\flat\cdot\beta\) lies in
+\(-u\cdot\Theta+\Z\) and has magnitude \(O(B^2)\). Hence the projection
+of \(\beta\) onto \(E(B)\) has only polynomially many possibilities
+in \(B\). For a fixed lift \(w^\flat\) of \(b_\nu^*\),
+\[
+ qG_\nu z=w\cdot m+w\cdot\Theta+
+          (w^\flat-b_\nu^*)\cdot\beta+b_\nu^*\cdot\beta .
+\]
+The two middle terms give \(\xi_\nu\), and the final term gives the
+error. No bound on the lengths of the lifts is needed.
+
+Here are the divisor estimates used below. Put
+\(\tau_U(b)=\#\{d\in\N:d\le U,\ d\mid b\}\) for nonzero integers \(b\),
+and write \(\tau(b)\) for the full divisor count. For every positive
+integer \(k\) and \(U\ge1\),
+\begin{equation}\label{dcenter:divisors}
+ \sum_{1\le b\le X}\tau_U(b)^k\ll_k X(\log(2U))^{2^k}.
+\end{equation}
+Expand in \(k\) divisors and group by their least common multiple
+\(l\le U^k\). After division by \(X\) the sum is bounded by
+\(\sum_{l\le U^k}\tau(l)^k/l\).
+On each prime power of exponent \(e\),
+\((e+1)^k\le\binom{e+2^k-1}{2^k-1}\), by comparing successive ratios
+using \((1+x)^k\le1+(2^k-1)x\) for \(0\le x\le1\).
+Thus \(\tau(l)^k\) is bounded by the number of ordered factorizations
+of \(l\) into \(2^k\) positive factors, and the resulting harmonic
+sums give \eqref{dcenter:divisors}. We also use
+\(\tau(b)\ll_\epsilon |b|^\epsilon\). Indeed
+\(e+1\le2^e\le p^{\epsilon e}\) outside finitely many primes, and for
+each remaining prime \(\sup_e(e+1)p^{-\epsilon e}<\infty\).
+
+For use with pairs, consider two integer rows in identical coordinate
+boxes. Choose two columns, of half lengths \(B_1\ge B_2\ge1\), forming
+a nonzero minor \(\Delta\). Write the second column as \(g(a,b)^t\)
+with \(g>0,\ \gcd(a,b)=1,\ H=\max(|a|,|b|)\). For the first column
+\((x,y)^t\), write \(\Delta=g l\), where \(l=bx-ay\). The solutions
+for each \(l\) are spaced by the primitive vector \((a,b)^t\), so
+there are \(O(B_1/H)\) of them since \(H\le B_2\le B_1\), and
+\(|l|\le2B_1H\). By \eqref{dcenter:divisors}, the sum of
+\(\tau_U(l)^k\) over \(l\ne0\), counted with these multiplicities and
+divided by the number of first columns, is \(O_k((\log(2U))^{2^k})\).
+Among second columns the fraction with a specified content \(g\)
+is \(O(g^{-2})\), even allowing a zero component, since \(g\le B_2\).
+Use \(\tau_U(g l)\le\tau(g)\tau_U(l)\) and the bound for \(\tau(g)\).
+This gives the same moment estimate for the nonzero minors, averaged
+over the full box.
+
+In particular suppose a coordinate box, with any auxiliary discrete
+choices included, has at most \(O(n^a J^{C_3})\) elements for \(J\ge1\),
+and we use at most \(O(n^a)\) distinct elements. For a chosen nonzero
+coordinate or nonzero minor \(D\) as above and fixed \(Z>0\), we have
+\begin{equation}\label{dcenter:holder}
+ n^{-a}\sum_{\rm used}\tau_{J^Z}(D)\ll J^{1/4}.
+\end{equation}
+Here extra choices are counted as independent box coordinates, and
+the choice of the coordinate or column pair may be made separately
+for each element, from a fixed finite list. Indeed sum over that
+list and apply H\"older with fixed \(k>8 C_3\) to the full box moments.
+The factor \(J^{C_3/k}\) and the fixed power of \(\log(2J)\) are
+absorbed into \(J^{1/4}\). We will use \(a=1\) and \(a=2\).
+
+\subsection{One nonzero row frequency}
+
+For a subtable \(B_0\) consider the following two sparsity hypotheses.
+In each line the count is of indices for which integers as indicated
+exist, for every fixed \(H\ge1\).
+\begin{align}
+ &\#\{i\in B_0:m a_i=P(U),\
+       1\le m\le H,\ |U^\flat|\le H\}=o(n),
+       \label{dcenter:s1}\\
+ &\#\{i\ne j\text{ in }B_0:m a_i+m' a_j=P(U),\
+       1\le |m|,|m'|\le H,\ |U^\flat|\le H\}=o(n^2).
+       \label{dcenter:s2}
+\end{align}
+Pairs are ordered. For a fixed frequency cutoff \(C\), a nonzero
+integer row \(a\), and a positive integer \(h\), write
+\[
+ K(q,a,h)=\#\{(k,U)\in\Z\times\Z^r:
+     0<|k|\le Cn/h,\ |U_\nu|\le C N_\nu,\ k a=qP(U)\}.
+\]
+
+\begin{lemma}[Single frequency count]\label{dcenter:one}
+Make the axis removal once. For any remaining subtable \(B_0\),
+the quantity
+\[
+ n^{-2}\sum_{i\in B_0}\sum_{q=1}^n K(q,a_i,1)
+\]
+is bounded, and for each \(\epsilon>0\) its contribution from
+\(k/q\) outside some fixed finite set of nonzero rationals is at
+most \(\epsilon\) for all sufficiently large \(n\).
+Under \eqref{dcenter:s1} the whole quantity is \(o(1)\).
+Without sparsity, for \(q\in[cn,2cn]\) having no prime factor at
+most \(L\), the contribution from \(q\nmid k\) is \(O(L^{-\kappa})\)
+for some fixed \(\kappa>0\). This last bound remains valid on appending
+an arbitrary integral step of side parameter one, with axis removal
+for the enlarged system, uniformly in the appended step.
+\end{lemma}
+\begin{proof}
+For later use keep \(h\) in the calculation. Take
+\(\gamma n\le q\le2\gamma n\), \(0<\gamma\le1\), and \(K=K(q,a,h)>0\).
+In the real span of the counted points
+\((\gamma h k/q,U^\flat)\), take the lattice of all integer parameters
+satisfying the same equation, with no further restrictions. It is a
+lattice in that span since it is discrete and contains the spanning
+points. Write \(\{0\}\times E\) for the subspace with first coordinate
+zero and \(V_E=\det(\Gamma\cap E)\). The kernel lattice spans \(E\)
+by elimination of the integer first parameters. Its shortest nonzero
+length is at least one for large \(n\), so \(V_E\gg1\) and it has a
+basis of lengths \(O(V_E)\) by the lattice fact above. These bounds
+also hold with an appended step of side parameter one, since any
+relation involving it has last coordinate of magnitude at least one.
+
+The group of values of \(k/q\) in this lattice has positive generator
+\(m/t\) in lowest terms, so \(t\mid q\). Take a lift \(U_0^\flat\),
+and project orthogonally off \(E\) by \(\pi_E\). The points counted
+lie in a fixed ball. The ball count and the factorization of covolume
+into kernel and projected lengths give
+\begin{equation}\label{dcenter:onedet}
+ K\ll\frac{t}{V_E\max(\gamma h m,t|\pi_E U_0^\flat|)},
+ \qquad m a=tP(U_0).
+\end{equation}
+Use a dyadic \(J\) with \(J\le t/K<2J\), allowing \(J<1\).
+Then
+\[
+ K\le t/J,\qquad J\gg\gamma,\qquad
+ V_E,\ h m\ll J/\gamma,\qquad t|\pi_E U_0^\flat|\ll J .
+\]
+Reduce \(tU_0^\flat\) along the kernel basis to obtain
+\(U^\flat\) with \(m a=P(U)\) and \(|U^\flat|\ll B\), where
+\(B=\max(1,J/\gamma)\). Use the common quotient at this \(B\),
+with constants large enough to contain \(E\) in \(E(B)\).
+The projection of \(U^\flat\) is \(t\pi U_0^\flat\).
+Since \(\gcd(t,m)=1\), reduction of the coordinates in
+\eqref{dcenter:coords} gives
+\begin{equation}\label{dcenter:onecoords}
+ h m_0\ll B,\qquad |b_\nu|\ll J P_\nu,\qquad
+                      t\mid b_\nu\quad(1\le\nu\le d).
+\end{equation}
+For each possible \(t\), the sum of \(K/n\) over the associated
+\(q\)'s is at most \(2\gamma/J\), by counting multiples of \(t\).
+
+Now take \(h=1,\ a=a_i\). There are at most \(n\) distinct actual
+coordinate vectors with their reduced denominators in this band,
+and at least two numerator coordinates are nonzero after axis removal.
+For \(t\le B^{A_0}\), use any one nonzero coordinate and
+\eqref{dcenter:holder} with \(a=1,\ J\) there replaced by \(B\).
+The contribution normalized by \(n^2\) is
+\(O((\gamma/J)B^{1/4})=O(B^{-3/4})\).
+For larger \(t\), count both nonzero coordinates as multiples of
+\(t\). Including denominators and all other coordinates this gives
+\(O(n B^{C_4}/t^2)\) choices by \eqref{dcenter:quotient}.
+Thus the same estimate holds for the sum over larger \(t\) by fixing
+\(A_0>C_4+2\).
+
+For \(J<1\), the stronger bound in \eqref{dcenter:onecoords} gives
+\(O(JP_\nu/t)\) choices on each of two nonzero coordinates, with
+\(O(P_\nu)\) choices on every other coordinate. Including the
+\(O(B)\) denominators, summing \(t^{-2}\) over all \(t\) and using
+\(\gamma/J\ll1\) gives a second estimate \(O(B^{C_5}J^2)\).
+For sufficiently small \(\gamma\), sum the first estimate over
+\(B\ge\gamma^{-1/(C_5+2)}\), and the second over the rest, where
+\(J\le\gamma B<1\). The latter geometric sum is \(O(\gamma)\).
+There are only boundedly many \(J\)'s with \(B=1\).
+Consequently the normalized contribution for each \(\gamma\) is
+\(O(\gamma^{\kappa_0})\) for some \(\kappa_0>0\), enlarging constants
+on the remaining range of \(\gamma\).
+
+Sum over dyadic \(\gamma\) covering \(1\le q\le n\).
+After truncating small \(\gamma\), then large \(J\), the tail
+\(t>T\) in any remaining band costs \(O_{\gamma,J}(1/T)\) by the
+two-coordinate count. The other ratios \(k/q\) have denominator at
+most \(T\) and magnitude at most \(C/\gamma\). This proves the finite
+set assertion. In each fixed band only \(o(n)\) rows occur under
+\eqref{dcenter:s1}, by the original representation \(m a_i=P(U)\).
+For bounded \(t\) the contribution then tends to zero, proving the
+sparse assertion.
+
+Finally take \(\gamma=c\) and suppose the counted frequencies include
+one with \(q\nmid k\). Then \(t>1\) and hence \(t>L\) for the stated
+denominators. Sum \(O_c(J^{-3/4})\) over \(J>L^\sigma\), and in
+the smaller bands use \(O_c((1+J)^{C_4}\sum_{t>L}t^{-2})\).
+A sufficiently small fixed \(\sigma>0\) gives the power saving.
+All these estimates used only the lower bound one on nonzero
+relation lengths and \(V_N\asymp n\), which proves the assertion
+about the appended step.
+\end{proof}
+
+\subsection{Two nonzero row frequencies}
+
+Fix constants \(A,C>0\). For an ordered pair of nonparallel rows in
+\(B_0\), let \(K_{ij}(q)\) count the integer solutions to
+\begin{equation}\label{dcenter:pairmatch}
+ k a_i+l a_j=qP(U),\qquad 0<|k|,|l|\le Cn,\quad
+                                  |U_\nu|\le C N_\nu .
+\end{equation}
+Write \(K_{ij}^{\rm out}(q)\) for the count restricted to
+\(q\nmid k\) or \(q\nmid l\). In estimating either count we will
+set aside a set \(\mathcal R\) of denominator and index pairs,
+a set \(\mathcal D\) of ordered row pairs, and a set
+\(\mathcal Z\subset\T^2\). The sum \(\sum^*\) below runs over
+\(q\in\mathcal Q\) and the nonparallel ordered pairs in \(B_0\)
+for which
+\begin{gather*}
+ (q,i),(q,j)\notin\mathcal R,\qquad (i,j)\notin\mathcal D,\\
+ \text{there exists } z\in E_q\setminus\mathcal Z
+     \text{ with }\|a_i z\|,\|a_j z\|\le A/n .
+\end{gather*}
+The feasibility requirement is about the two actual hits. It is
+imposed before using a trigonometric majorant.
+
+\begin{lemma}[Double frequency count]\label{dcenter:two}
+Under \eqref{dcenter:s1} and \eqref{dcenter:s2}, for every
+\(\epsilon>0\) and all sufficiently large \(n\) the sets above can
+be chosen so that
+\[
+ \frac{|\mathcal R|+|\mathcal D|}{n^2}+\Pr(\mathcal Z)
+            +n^{-3}\sum\nolimits^* K_{ij}(q)\le\epsilon .
+\]
+If \(r\ge3\) and the denominators in \(\mathcal Q\) have no prime
+factor at most \(L\), no sparsity hypothesis is required for the
+following version. For some fixed \(\kappa>0\) the sets can be
+chosen with
+\[
+ \frac{|\mathcal R|}{n^2}+\Pr(\mathcal Z)
+     +n^{-3}\sum\nolimits^* K_{ij}^{\rm out}(q)\ll L^{-\kappa},
+ \qquad
+ \frac{|\mathcal D|}{n^2}\le O(L^{-\kappa})+o_L(1).
+\]
+Here \(o_L(1)\) tends to zero as \(n\to\infty\) for fixed \(L\).
+The implied constants are independent of \(L\). Neither assertion
+requires axis removal.
+\end{lemma}
+
+\begin{proof}
+For each \(q,i,j\) with \(K=K_{ij}(q)>0\), the pairs \((k,l)\)
+in \eqref{dcenter:pairmatch} span one or two dimensions. Use the
+full count \(K\) to determine the dimension and the dyadic band \(J\)
+below. We first treat large \(J\) in both dimensions without any
+sparsity or sieve. We will find for each such \(J\) exceptional
+fractions \(O(J^{-1/8})\) for \(\mathcal R\), \(O(J^{-2})\) for
+\(\mathcal D\) and \(\mathcal Z\), and a bound \(O(J^{-1/2})\) for
+the remaining normalized count. All set bounds are for unions over
+the relevant indices or denominators. In particular a row pair in
+\(\mathcal D\) will be estimated only once in the probability argument.
+
+\paragraph{One-dimensional frequency span.}
+Choose the primitive direction \((r_1,r_2)\) with \(r_1>0\).
+Both entries are nonzero. With \(a=r_1a_i+r_2a_j\ne0\),
+\(h=\max(|r_1|,|r_2|)\), the count is \(K(q,a,h)\).
+Use \eqref{dcenter:onedet} with \(\gamma=c\), grouping the bounded
+bands below one into \(J=1\), so that
+\(J\le\max(1,t/K)<2J\). For all these occurrences we have
+\begin{equation}\label{dcenter:line}
+ \begin{gathered}
+ K\ll t/J,\quad t\mid q,\quad \gcd(t,m)=1,\quad
+ m(r_1a_i+r_2a_j)=P(U),\quad hm,\ |U^\flat|\ll J,\\
+ \pi U^\flat\in t\Omega,\qquad
+ h m_0\ll J,\quad |b_\nu|\ll J P_\nu,\qquad t\mid b_\nu .
+ \end{gathered}
+\end{equation}
+We use the common quotient at scale \(J\), increasing the constants
+for \(c\). The first estimate when \(t/K<1\) follows from
+\eqref{dcenter:onedet}. For fixed \(i\) a record
+\((r_1,r_2,m_0,\mathbf b)\) determines \(j\), by distinctness of the
+rows. The full box of records has size \(O(nJ^{C_6})\). For fixed
+\(i,j,t\), the sum of \(K/n\) over the corresponding \(q\)'s is
+\(O(1/J)\), since \(t\mid q\). This last bound already includes
+all directions occurring for this \(t\).
+
+Fix a large exponent \(A_0\). For \(t\le J^{A_0}\), first take those
+\(i,j\) which give a single primitive direction throughout this band
+as \(q\) varies. For each fixed \(i\) there are at most \(n\) records
+of this type by uniqueness of the coordinates. Use a nonzero
+coordinate in \eqref{dcenter:holder} to count the possible \(t\)'s.
+This contributes \(O(J^{-3/4})\) after normalization.
+
+If two independent directions occur for a given pair in this band,
+solve their two equations in \eqref{dcenter:line} by Cramer's rule.
+Both \(a_i,a_j\) have representations with denominator and normalized
+numerator length \(O(J^2)\). Take a larger common quotient at scale
+a fixed sufficiently large multiple of \(J^2\), containing all
+previously removed relation spaces for this band in the new relation
+space. Write the two reduced coordinates as
+\(\mathbf c_i/e_i,\mathbf c_j/e_j\). They depend only on the rows
+and the band. Any occurring direction can be paired with an
+independent one to perform the same calculation. In each such
+calculation Cramer's rule expresses the two rows using the two
+original parameter vectors, so substitution back into the first
+equation gives, in the larger quotient,
+\[
+ m(r_1\mathbf c_i/e_i+r_2\mathbf c_j/e_j)\in t\Z^{d'} .
+\]
+Indeed the further projection sends the old \(t\Omega\) into \(t\)
+times the new lattice. This argument uses no simultaneous occurrence
+of the two directions at a common \(q\).
+
+Choose one fixed nonzero minor \(\Delta_*\) of the two numerator
+rows, which exists since \(a_i,a_j\) are nonparallel. Taking
+determinants in the chosen columns with each numerator row gives
+\[
+ m r_1\Delta_*/e_i,\quad m r_2\Delta_*/e_j\in t\Z .
+\]
+Multiply back by the denominators. Since \(\gcd(m,t)=1\) and
+\(\gcd(r_1,r_2)=1\), it follows that \(t\mid\Delta_*\).
+Thus the \(q\)-sum for small \(t\), divided by \(n\), is
+\(O(\tau_{J^{A_0}}(\Delta_*)/J)\) for this pair. Apply
+\eqref{dcenter:holder} with \(a=2\) to the actual pairs, whose
+coordinate box has size \(O(n^2 J^{C_7})\), for a contribution
+\(O(J^{-3/4})\). The fixed minor avoids counting a new record for
+each direction of the same pair.
+
+For \(t>J^{A_0}\) and at least two nonzero coordinates, use the full
+box of records at scale \(J\). For fixed \(i,t\) there are
+\(O(nJ^{C_6}/t^2)\) possibilities, by the simultaneous divisibility
+in \eqref{dcenter:line}. Summing gives
+\(O(J^{C_6-1-A_0})\) after normalization. This estimate allows a
+pair to have many records.
+
+\paragraph{A single nonzero coordinate of the combination.}
+Suppose that only coordinate \(\nu\) of the numerator is nonzero,
+of magnitude \(b\). Here \(G_\nu\ne0\). For fixed \(i,j,\nu\)
+the primitive direction is unique, since the inverse image of
+\(\R G_\nu\) under the invertible map
+\((x,y)\mapsto x a_i+y a_j\) is a line. Consequently, for fixed
+\(i\) there are \(O_r(n)\) such records. Set \(R=\gcd(q,b)\).
+Since \(t\mid R\), the sum of \(K/n\) for each record and each
+specified \(R\) is \(O(1/J)\), using \(K\ll R/J\) and \(R\mid q\).
+By \eqref{dcenter:holder}, the cases \(R\le J^{A_0}\) or
+\(b/R\le J^{Z_0}\) contribute \(O(J^{-3/4})\), for any fixed
+\(Z_0>0\).
+
+For each nonzero \(G_\nu\) put in \(\mathcal Z\) the event
+\[
+  \|k G_\nu z\|\le C_8J/n\quad\text{for some integer }
+                   1\le k\le n/J^4 ,
+\]
+with a sufficiently large fixed \(C_8\). Its Haar probability is
+\(O(J^{-3})\). At any feasible point outside it, put \(Y=G_\nu z\)
+using real lifts. The two hits, together with \(hm_0\ll J\), give
+\[
+ |bY-m'|\le C_8J/n,\qquad m'\in\Z .
+\]
+Divide by \(\gcd(b,m')\) and use the exceptional event. Increasing
+a fixed exponent \(C_9\) to cover the coordinate bounds and the
+list in \eqref{dcenter:phase} gives
+\[
+ n/J^4<b\ll nJ^{C_9},\qquad \gcd(b,m')\le bJ^4/n\ll J^{C_9+4}.
+\]
+With \(t'=b/R\), eliminate \(Y\) using \eqref{dcenter:phase}. For
+\(l'=m'q/R-t'A_\nu\) this yields
+\[
+ \begin{gathered}
+ |t'\xi_\nu-l'|\ll t'/P_\nu+(q/R)J/n\ll J/R,\\
+ |\xi_\nu-l'/t'|\ll J^5/n,\qquad
+ \gcd(l',t')=\gcd(m',t')\ll J^{C_9+4}.
+ \end{gathered}
+\]
+We used \(\gcd(q/R,t')=1\). For fixed \(\xi_\nu\), in a dyadic
+interval \(T\le t'<2T\) group by \(a'=\gcd(l',t')\). Distinct
+reduced fractions in that group have spacing at least
+\((a'/(2T))^2\), and each specifies one \(t'\) in the group. Hence
+the sum of reciprocals of possible \(t'\)'s in the interval is
+\[
+ \ll T^{-1}\sum_{a'\ll J^{C_9+4}}
+             \left(1+\frac{J^5T^2}{n(a')^2}\right)
+ \ll J^{C_9+4}/T+TJ^5/n .
+\]
+On the remaining range \(J^{Z_0}<t'\ll nJ^{C_9-A_0}\), summing
+dyadically gives \(O(J^{C_9+4-Z_0}+J^{C_9+5-A_0})\). Each \(t'\)
+allows \(O(nJ^{C_9}/t')\) records for a fixed \(i\), since \(t'\mid b\),
+and fixes \(R=b/t'\) on each record. Taking \(C_9\ge C_6\) large
+enough also for the \(O(J^{C_9})\) offsets, then \(A_0,Z_0>4C_9+20\),
+gives \(O(J^{-2})\) after normalization. This completes the large
+bands of dimension one.
+
+\paragraph{Two-dimensional frequency span.}
+Take the lattice \(\mathcal L\) of all solutions
+\((k/q,l/q,U^\flat)\) in the real span of the counted solutions
+of \eqref{dcenter:pairmatch}, dropping their size and nonzero
+restrictions. Put \(H\subset q^{-1}\Z^2\) for the projection to
+the first two coordinates. Its rank is two. The kernel has lattice
+\(\Gamma\cap E\) of covolume \(V_E\gg1\), with notation as for
+\eqref{dcenter:onedet}. Projecting off the kernel gives the graph
+of a linear map \(\beta:\R^2\to E^\perp\) on \(H\). Let
+\(H^+=H+\Z^2,\ m=[H^+:H]\). By the integer elementary divisor
+decomposition,
+\[
+ H^+/\Z^2\simeq\Z/s\Z\times\Z/t\Z,\qquad s\mid t,\quad t\mid q,
+ \qquad \det H=m/(st).
+\]
+In particular \(m\Z^2\subset H\). Also \(s^{-1}\Z^2\subset H^+\),
+since the subgroup killed by \(s\) has \(s^2\) elements, exhausting
+the \(s\)-torsion in \(\T^2\).
+The covolume of \(\mathcal L\) is
+\(V_E(m/(st))\sqrt{\det(I_2+\beta^t\beta)}\).
+Choose \(J\le\max(1,st/K)<2J\) dyadic. The ball count gives
+\begin{equation}\label{dcenter:twodet}
+ K\ll st/J,\qquad
+ V_E m\max(1,|\beta_1|,|\beta_2|)\ll J ,
+\end{equation}
+where \(\beta_1,\beta_2\) are the columns. Lift the two coordinate
+vectors multiplied by \(m\), reducing along the kernel lattice.
+This gives \(m a_i=P(U_i)\) and \(m a_j=P(U_j)\) with
+\(|U_i^\flat|,|U_j^\flat|\ll J\).
+
+At scale \(J\) use the common quotient containing \(E\) in its
+relation space. The two reduced coordinates are
+\(\mathbf b_i/m_i,\mathbf b_j/m_j\). They are nonproportional by
+the nonparallelism of the actual rows. Write \(B'\) for the matrix
+with these two rational rows. For every row \(v=(v_1,v_2)\in H\),
+\begin{equation}\label{dcenter:integral}
+                 v B'\in\Z^d .
+\end{equation}
+In fact the graph map followed by the common projection is linear,
+and evaluation on the two coordinate vectors multiplied by \(m\)
+identifies its coordinates with \(vB'\). Every \(v\in H\) has an
+integral parameter lift. In particular the identity holds even
+outside the frequency box.
+
+For some integral matrix \(C'\), the two rows of
+\((I_2+sC')/s\) belong to \(H\), by the inclusion for \(s^{-1}\Z^2\).
+Multiply \eqref{dcenter:integral} for these rows by the adjugate
+of \(I_2+sC'\). Its determinant is coprime to \(s\), so clearing
+denominators shows \(s\mid b_{i\nu},b_{j\nu}\) in every coordinate.
+For a minor \(\Delta\) of the two numerator rows, multiplying the
+corresponding columns of \eqref{dcenter:integral} by the adjugate
+of that numerator submatrix gives
+\[
+             \Delta v_1/m_i,\quad \Delta v_2/m_j\in\Z .
+\]
+Thus \(\Delta H^+\subset\Z^2\) and \(t\mid\Delta\), since \(t\) is
+the exponent of the quotient group. These arguments allow common
+factors between the denominators and \(q\).
+
+\paragraph{Common factors and small divisors.}
+In this band consider all rows admitting a representation with the
+bounds on \(m,|U_i^\flat|\) just obtained. Put \((q,i)\) in
+\(\mathcal R\) if
+\(\gcd(q,b_{i1},\ldots,b_{id})>J^{1/4}\).
+For any one nonzero coordinate \(b\), the number of such \(q\)'s
+divided by \(n\) is at most
+\(O(\sum_{l\mid b,\ l>J^{1/4}}1/l)\), with positive divisors.
+On \(1\le |b|\le X\), the \(k\)-th mean norm of this sum is
+\(O_k(J^{-1/4}(\log(2J))^{2^k})\), uniformly in \(X\).
+Indeed in a dyadic interval \(T\le l<2T\) use
+\(T^{-1}\tau_{2T}(b)\), apply \eqref{dcenter:divisors}, and sum the
+norms. Applying H\"older as in \eqref{dcenter:holder} with sufficiently
+large fixed \(k\) bounds \(|\mathcal R|/n^2\) for this band by
+\(O(J^{-1/8})\).
+
+For the remaining pairs \(s\le J^{1/4}\), whence
+\begin{equation}\label{dcenter:twocost}
+                   K\ll tJ^{-3/4},\qquad t\mid q .
+\end{equation}
+The sum of \(K/n\) over \(q\) for a specified \(t\) is
+\(O(J^{-3/4})\). Choose a fixed nonzero minor \(\Delta_0\) of
+the numerator rows using only their coordinates at this scale.
+For \(t\le J^{A_0}\), count the possible divisors of \(\Delta_0\)
+by \eqref{dcenter:holder}. This gives normalized contribution
+\(O(J^{-1/2})\). The same holds whenever
+\begin{equation}\label{dcenter:complement}
+           |\Delta_0|/\gcd(q,\Delta_0)\le J^Z
+\end{equation}
+for a fixed \(Z\). Indeed group by \(R=\gcd(q,\Delta_0)\), use
+\(K\ll R J^{-3/4}\), and count the possible complementary divisors
+by the same estimate. For each \(R\) we count its multiples just once.
+
+\paragraph{Adding the shared near-integer constraint.}
+Now take \(t>J^{A_0}\). At a feasible point use \eqref{dcenter:phase}
+with a common integer vector \(\mathbf A\) and offset \(\xi\).
+Choose \(m'_i,m'_j\in\Z\) with
+\(|a_i z-m'_i|,|a_j z-m'_j|\le A/n\) on real lifts. Put
+\[
+ \delta_i=m_i q m'_i-\mathbf b_i\cdot\mathbf A,\qquad
+ \delta_j=m_j q m'_j-\mathbf b_j\cdot\mathbf A .
+\]
+By \eqref{dcenter:coords} and \eqref{dcenter:phase},
+\[
+ |\delta_i-\mathbf b_i\cdot\xi|,\quad
+ |\delta_j-\mathbf b_j\cdot\xi|\ll J .
+\]
+Since \(qv\) and \(v B'\) are integral for every \(v\in H\),
+\[
+ v_1\delta_i/m_i+v_2\delta_j/m_j
+       =q(v_1m'_i+v_2m'_j)-(vB')\cdot\mathbf A\in\Z .
+\]
+The adjugate argument now gives \(t\) dividing all two-column minors
+of the extended rows \((\mathbf b_i,\delta_i),(\mathbf b_j,\delta_j)\).
+
+For a fixed possible \(\xi\), transform \(\Z^{d+1}\) by
+\[
+        (\mathbf b,\delta)\longmapsto
+        \big((b_\nu/P_\nu)_\nu,\ \delta-\mathbf b\cdot\xi\big).
+\]
+The image lattice has reciprocal covolume \(\prod_\nu P_\nu\).
+It is spanned by bounded vectors, using a nearest integer in the
+last coordinate for each of the first \(d\) units and adjoining the
+last unit. As in \eqref{dcenter:quotient}, take an integral basis
+\(e_1,\ldots,e_{d+1}\) in the original coordinates whose image
+lengths are \(O(1/Q_l)\), with
+\[
+ Q_1\ge\cdots\ge Q_{d+1}\ge1,\qquad
+ \prod_l Q_l\ll nJ^{O(1)} .
+\]
+In that basis each extended row has coordinate bounds
+\(B_l=\lceil C_{10}J Q_l\rceil\). The change of basis is unimodular,
+so the common divisibility of minors persists. Counting the possible
+\(\xi\)'s, the two denominators and the two extended rows in their
+full boxes gives at most \(O(n^2 J^{C_{11}})\) choices, where
+\(C_{11}\) is independent of \(A_0\). Each choice determines the
+original two rows. A pair may have several such choices, all included
+in this upper bound.
+
+\paragraph{Three available columns.}
+We give the counting argument in detail since it will also handle
+the bounded bands for the sieve. Suppose \(B_2\ge J^{B_*}\), and
+some column of index at least three is nonzero. Write one such
+column as \(g(a,b)^t\) as in the minor estimate. For the first two
+columns \((x_\nu,y_\nu)^t\) put \(D_\nu=bx_\nu-ay_\nu\).
+In the full boxes the fraction with \(D_\nu=0\), for a fixed chosen
+third column, is \(O(1/(H_0 B_\nu))\) with
+\(H_0=\max(|a|,|b|)\), by the same spacing of solutions. Put every
+actual pair having any such realization into \(\mathcal D\).
+This gives fraction \(O(J^{C_{11}-B_*})\), hence \(O(J^{-2})\)
+when \(B_*>C_{11}+2\).
+
+For \(D_1D_2\ne0\), we have
+\(t\mid D_*=g\gcd(|D_1|,|D_2|)\).
+The fraction of the full box with \(D_*>T\) and both \(D_\nu\ne0\)
+is \(O(T^{-1/2})\). First, \(g>\sqrt T\) has this bound by summing
+\(O(g^{-2})\). Otherwise some \(u>\sqrt T\) divides both \(D_\nu\).
+For the fixed third column the fraction of choices with nonzero
+\(D_\nu\) a multiple of \(u\) is \(O(1/u)\), by multiplying the
+\(O(B_\nu/H_0)\) solutions per value by the \(O(B_\nu H_0/u)\)
+nonzero multiples in range. The two columns vary independently
+in the full box. Sum \(O(u^{-2})\) over \(u>\sqrt T\).
+Using \(\tau(D_*)\ll D_*^{1/4}\) and summing dyadically, the
+full-box average number of divisors greater than \(T\) on these
+choices is therefore \(O(T^{-1/4})\), taking zero on other choices.
+Summing over the bounded list of possible column indices costs
+only a constant factor. With \(T=J^{A_0}\) this bounds the normalized
+count by \(O(J^{C_{11}-3/4-A_0/4})\), via \eqref{dcenter:twocost}.
+We take \(A_0\) large enough to make this \(O(J^{-2})\).
+
+\paragraph{The remaining two-dimensional planes.}
+If all columns beyond the second vanish, both extended rows lie in
+the plane generated by \(e_1,e_2\). Otherwise \(B_2<J^{B_*}\).
+Every minor involving only columns of index at least two is bounded
+by \(2J^{2B_*}<t\), provided \(A_0>2B_*+2\). Hence all these minors
+vanish. Since the rows are independent, the two tails span a line
+and are multiples of one primitive integer vector. In both cases
+write the rows as
+\[
+                x_i e_1+y_i w,\qquad x_j e_1+y_j w,
+ \qquad |x_i|,|x_j|\le B_1,\quad |y_i|,|y_j|\le B_2 .
+\]
+Here \(w=e_2\) in the first case, and otherwise \(w\) is a primitive
+combination of \(e_2,\ldots,e_{d+1}\) with coefficients bounded by
+\(J^{B_*}\). The scalars \(x_i,y_i,x_j,y_j\) are integers. The
+choices of \(\xi,w\) and both denominators are \(O(J^{C_{12}})\).
+If \(Q_1 Q_2<n/J^{B'}\), set aside all the resulting pairs in
+\(\mathcal D\). Their fraction is \(O(J^{C_{12}+4-2B'})\),
+which is \(O(J^{-2})\) for \(2B'>C_{12}+6\).
+
+For the other planes define, in the original extended coordinates,
+\[
+ G(\mathbf b,\delta)=\sum_\nu b_\nu G_\nu,\qquad
+ A(\mathbf b,\delta)=\mathbf b\cdot\mathbf A+\delta .
+\]
+The rows \(G(e_1),G(w)\) are independent, since their combinations
+give \(m_i a_i,m_j a_j\). The transformed basis bounds and
+\eqref{dcenter:phase} imply
+\[
+ |qG(e_1)z-A(e_1)|\ll 1/Q_1,\qquad
+ |qG(w)z-A(w)|\ll J^{C_{13}}/Q_2 .
+\]
+For \(w=e_2\) the second estimate follows directly. In the other case
+both the combination coefficients and \(Q_2\) are at most \(J^{B_*}\),
+which gives the estimate for a fixed \(C_{13}\).
+
+Put \(h=\gcd(q,A(e_1),A(w))\). If \(h>J^{B''}\), dividing these
+inequalities by \(h\) puts both phases for the integer rows
+\((q/h)G(e_1),(q/h)G(w)\) in short arcs about zero. The phases
+are jointly uniform under Haar measure, since the rows are
+independent. For each \(h\mid q\) the probability is therefore
+\(O(J^{C_{13}}/(h^2 Q_1Q_2))\). Put the union of these events into
+\(\mathcal Z\). Counting \(q\)'s divisible by \(h\) and using
+\(Q_1Q_2\ge n/J^{B'}\) bounds its measure by
+\[
+  O\left(J^{C_{12}+C_{13}+B'}\sum_{h>J^{B''}}h^{-3}\right)
+  =O(J^{-2})
+\]
+for sufficiently large \(B''\). This uses no enumeration of the
+integers \(\mathbf A\).
+
+It remains to treat a feasible point with \(h\le J^{B''}\). Put
+\(X=\left(\begin{smallmatrix}x_i&y_i\\x_j&y_j\end{smallmatrix}\right)\).
+The two definitions of \(\delta_i,\delta_j\) give
+\[
+ X\binom{A(e_1)}{A(w)}=q\binom{m_i m'_i}{m_j m'_j}.
+\]
+Multiplying by the adjugate and using B\'ezout's identity gives
+\(q/h\mid\det X\), even when neither entry on the left before
+multiplication by \(X\) is a unit modulo \(q\). Thus \(q/h\) divides
+each original numerator minor, in particular \(\Delta_0\).
+From \eqref{dcenter:quotient} and \eqref{dcenter:coords} we have
+\(|\Delta_0|\ll nJ^{O(1)}\). Since \(q\ge cn\), this proves
+\eqref{dcenter:complement} for some fixed sufficiently large \(Z\).
+The resulting estimate is counted once on the fixed original minor,
+regardless of how many planes realize it. All exponents may be chosen
+in order, first the full-box bounds, then \(B_*,C_{12},B',C_{13},B''\),
+and finally \(A_0,Z\) and the divisor moment orders. This proves
+the asserted bounds for the large bands.
+
+\paragraph{Bounded bands under the sparsity hypotheses.}
+Fix \(J_0\) large. Above \(J_0\) take unions of the exceptional sets
+and sum the bounds dyadically. All four bounds tend to zero as
+\(J_0\to\infty\). For \(J\le J_0\), a one-dimensional occurrence gives
+\eqref{dcenter:line} with both coefficients nonzero and bounded,
+so the set of ordered pairs is \(o(n^2)\) by \eqref{dcenter:s2}.
+In two dimensions both rows have bounded representations by
+\eqref{dcenter:twodet}, giving \(o(n^2)\) pairs by \eqref{dcenter:s1}.
+Include all of these in \(\mathcal D\), proving the first assertion.
+
+\paragraph{Bounded bands under the sieve.}
+For an occurrence with \(K_{ij}^{\rm out}(q)>0\) we have \(t>L\).
+In dimension one this follows from the generator \(m/t\) and
+primitivity of the frequency direction. In dimension two the
+quotient \(H^+/\Z^2\) is nontrivial. In both cases \(t\mid q\).
+Take \(J_0=L^\sigma\) for a small fixed \(\sigma>0\). The large
+bands already give a negative power of \(L\). In the remaining bands
+fix \(L\) first and take \(n\) sufficiently large. The common relation
+space is then zero by \eqref{dcenter:proper}, so \(P_\nu=N_\nu\).
+All polynomial losses below have exponents independent of \(L\)
+and \(\sigma\).
+
+In dimension one, a single nonzero numerator coordinate gives
+\(O_L(n\sum_\nu N_\nu)=o_L(n^2)\) ordered pairs. Fix \(i\) and
+count the coordinate, primitive direction and denominator.
+Put these pairs in \(\mathcal D\). For the other pairs count two
+nonzero coordinates divisible by \(t\). This costs
+\(O(J^{C_{14}}/L)\) since \(\sum_{t>L}t^{-2}\le 2/L\).
+
+In dimension two now place \((q,i)\) in \(\mathcal R\) whenever the
+numerator coordinates have a common factor with \(q\) greater than one.
+Such a factor \(l\) exceeds \(L\). A nonzero coordinate divisible by
+\(l\) gives a factor \(O(1/l)\) in counting the full box and \(l\mid q\)
+gives another \(O(1/l)\). The exceptional fraction is thus
+\(O(J^{C_{15}}/L)\). On the remainder \(s=1\) and \(K\ll t/J\).
+
+Order the original coordinates by nonincreasing \(N_\nu\).
+Use the first three columns of the two numerator rows, which is
+where \(r\ge3\) is needed. For fixed \(L\), pairs with a zero third
+column have fraction \(O_L(1/N_3^2)\), and with a nonzero third
+column the fraction having \(D_1D_2=0\), in the notation above,
+is \(O_L(1/N_2)\). Add both types to \(\mathcal D\).
+For the other pairs apply the three-column divisor count to
+the original box with \(T=L\). The full-box average number of
+possible \(t>L\) is \(O(L^{-1/4})\). Each \(t\) contributes
+\(O(1/J)\) to the sum of \(K/n\) over \(q\) on that pair.
+This bounds the normalized contribution by
+\(O(J^{C_{16}}L^{-1/4})\). Summing the bounded dyadic bands with
+\(\sigma\) sufficiently small gives a power saving in all estimates,
+apart from the indicated \(o_L(1)\) fraction of pairs. This proves
+the second assertion.
+\end{proof}
+
+\subsection{Probabilities for sparse subtables}
+
+Let
+\[
+ \mathcal L_1=\sum_D \E\left(\sum_{i:a_i\in D}
+                         \ind_{\{\|a_i z\|\le1/n\}}-1\right)_+ ,
+\]
+where \(D\) ranges over the unoriented lines through the origin.
+Under \eqref{dcenter:avoid}, the area bound of
+Lemma~\ref{direction:area} gives \(\mathcal L_1=o(1)\).
+Indeed the sum of the directional union measures is
+\(2-\mathcal L_1\ge1-o(1)\), and each is at most \(2m_*/n=o(1)\).
+We keep this overlap assumption explicit in the next result.
+
+\begin{proposition}[Sampling a sparse subtable]\label{dcenter:sampling}
+Use all denominators in \([cn,2cn]\), with \(I,\Theta\) as above.
+Suppose \(B_0\) satisfies \eqref{dcenter:s1}. Then any deterministic
+\(U\subset B_0\) satisfies
+\begin{equation}\label{dcenter:union}
+       \Pr_W\{\|a_i z\|\le1/n\ \text{for some }i\in U\}
+                    \le 2|U|/n+o(1).
+\end{equation}
+Suppose in addition that \(\mathcal L_1=o(1)\) and
+\eqref{dcenter:s2} holds. For deterministic \(0\le b_i,s_i\le A\),
+\(\|t_i\|\le A/n\), put
+\[
+ I_i=\ind_{\{\|a_i z-t_i\|\le s_i/n\}},\qquad
+ X=\sum_{i\in B_0} b_i I_i,\qquad
+ \mu=\frac2n\sum_{i\in B_0}b_i s_i,\qquad
+ D_2=\frac2n\sum_{i\in B_0} b_i^2 s_i .
+\]
+For each fixed \(\lambda>0\),
+\begin{equation}\label{dcenter:deviation}
+ \limsup_{n\to\infty}
+   \left(\Pr_W\{|X-\mu|>\lambda\}-\frac{4D_2}{\lambda^2}\right)\le0 .
+\end{equation}
+The conclusions hold also if only multiples of a fixed integer
+\(M\ge1\) in the interval are used.
+\end{proposition}
+
+\begin{proof}
+It suffices to consider all denominators. For multiples of \(M\)
+replace \(q\) by \(M Q\), the steps by \(M p_\nu\), and \(c\) by
+\(c/M\). The sparsity assumptions persist, since \(P(MU)=MP(U)\)
+and \(M\) is fixed.
+
+First make the axis removal from Lemma~\ref{dcenter:one} and use
+\(X,\mu,D_2\) for the resulting subtable. Write \(M_W=\E W\asymp1\).
+Under \eqref{dcenter:s1} alone,
+\begin{equation}\label{dcenter:first}
+ \E[W X]=M_W\mu+o(1),\qquad
+ \limsup_{n\to\infty}\E[W_u X]\ll_A u^{r+1}
+      \quad(0<u<1/10\ \text{fixed}).
+\end{equation}
+For the first equality use Lemma~\ref{dcenter:poly} with scale
+\(N_\nu\) for each progression coordinate and \(n\) for the row arc.
+The term where every frequency vanishes gives the product of the
+means, with total approximation error \(O(1/C)\) for approximation
+parameter \(C\). Terms with zero row frequency and a nonzero
+progression frequency cannot survive integration by
+\eqref{dcenter:proper}. For fixed \(C\) the other terms are bounded
+in total by
+\[
+ \frac{O(1)}{n V_N}\sum_{q,i} K(q,a_i,1)=o(1)
+\]
+using a cutoff depending on \(C\), by Lemma~\ref{dcenter:one}.
+This applies to the upper and lower products, and then \(C\)
+can be increased. The same calculation for \(W_u\) gives
+\(\E[W_u X]=\mu\E W_u+o_u(1)\), proving the bound. Applying the
+first equality to \(b_i^2\) controls the diagonal contribution by
+\(D_2+o(1)\) in the sampled measure.
+
+Two further consequences will be needed. First
+\eqref{dcenter:weighttail} and \eqref{dcenter:first} give
+\begin{equation}\label{dcenter:firsttail}
+ \lim_{K_0\to\infty}\limsup_{n\to\infty}
+               \E[W X\ind_{\{W>K_0\}}]=0 ,
+\end{equation}
+since the bound at \(K_0=C_0u^{-r}\) is \(O_A(u)\) after taking
+the limit superior in \(n\). Second, for any deterministic set
+\(\mathcal R\) of pairs \((q,i)\) in the remaining subtable,
+\begin{equation}\label{dcenter:qremove}
+ \E_W\sum_{i:(q,i)\in\mathcal R} b_i I_i
+          \ll |\mathcal R|/n^2+o(1).
+\end{equation}
+Use the same upper product with a fixed cutoff. The constant terms
+cost \(O(1/n^2)\) per pair, while all other terms together are still
+\(o(1)\). No conditional uniformity of a row at a fixed \(q\) is used.
+
+The rows set aside on the axes have total Haar probability \(o(1)\)
+of even one hit, by \(m_*=o(n)\). By Lemma~\ref{dcenter:weights}
+this remains \(o(1)\) under \(\Pr_W\). Thus \eqref{dcenter:first}
+applied to \(U\) proves \eqref{dcenter:union}, including these rows.
+We do not need a bound for their weighted first moment.
+
+For the deviation estimate let \(J_i^{2A}\) denote the retained
+center indicators of Lemma~\ref{direction:retained}, at radius \(2A/n\).
+We may assume \(A>0\). Put \(X_i=b_i I_i\),
+\(X_i^\circ=X_i J_i^{2A}\), \(X^\circ=\sum_i X_i^\circ\).
+Since \(X_i\le A\ind_{\{\|a_i z\|\le 2A/n\}}\), that lemma gives
+\begin{equation}\label{dcenter:concentric}
+ \E(X-X^\circ)=o(1),\qquad \E[(X^\circ)^2]\ll_A1,\qquad
+ \sum_{\substack{i\ne j\\a_i\parallel a_j}}\E X_i^\circ X_j^\circ=o(1).
+\end{equation}
+Fix a small error tolerance. First restrict to \(W\le K_0\)
+with \(K_0\) large by \eqref{dcenter:firsttail}. On this set
+replacing \(X\) by \(X^\circ\) costs \(o(1)\) in the first moment
+for fixed \(K_0\). Next use the sets from Lemma~\ref{dcenter:two}
+with hit bound \(2A/n\) and define
+\[
+ X'=\ind_{\{W\le K_0\}}\ind_{\{z\notin\mathcal Z\}}
+                   \sum_{i:(q,i)\notin\mathcal R}X_i^\circ .
+\]
+Removing \(\mathcal Z\) costs \(O_A(K_0\Pr(\mathcal Z)^{1/2}/M_W)\)
+by \eqref{dcenter:concentric}, and removing \(\mathcal R\) is covered
+by \eqref{dcenter:qremove}. In particular \(0\le X'\le X\) with
+arbitrarily small \(\E_W(X-X')\).
+
+For the second moment, use the original indicators on the diagonal
+and \eqref{dcenter:concentric} on the parallel pairs. The nonparallel
+pairs in \(\mathcal D\) contribute
+\(O_A(K_0|\mathcal D|/(M_W n^2))\) by Haar independence of their two
+phases, summing over \(q\) before applying \(W\le K_0\). For each
+remaining \(q,i,j\), an infeasible double hit contributes zero.
+Otherwise bound the integral by the full-space integral of the
+nonnegative product majorant of the original arcs and \(E_q\).
+In this order the retained centers and the exceptional sets create
+no additional Fourier frequencies.
+
+The constant terms, even on summing over all ordered pairs, give
+at most \(\mu^2+O(1/C)+o(1)\), using
+\(\#\mathcal Q\,\vol(I)/(M_W V_N)\to1\).
+Each other term has absolute coefficient \(O(1/(n^2V_N))\).
+Those with just one nonzero row frequency cost \(o(1)\) by
+Lemma~\ref{dcenter:one}, since the other row has at most \(n\)
+choices. The rest cost \(O(n^{-3}\sum^* K_{ij}(q))\).
+Thus for any \(\epsilon>0\), by choosing \(K_0\), then the
+approximation parameter and its cutoff, then the error in
+Lemma~\ref{dcenter:two}, and finally taking \(n\) sufficiently large,
+we obtain
+\[
+ \E_W(X-X')\le\epsilon,\qquad
+ |\E_W X'-\mu|\le2\epsilon,\qquad
+ \E_W[(X')^2]\le\mu^2+D_2+\epsilon .
+\]
+Consequently \(\E_W[(X'-\mu)^2]\le D_2+(1+4\mu)\epsilon\).
+Use the second moment for \(X'-\mu\) and the first for \(X-X'\),
+each with threshold \(\lambda/2\), and let \(\epsilon\downarrow0\).
+The axis rows change \(\mu,D_2\) by \(o(1)\) and can be restored
+in probability as above, first using a slightly smaller \(\lambda\)
+and then letting it increase to the stated value. This proves
+\eqref{dcenter:deviation}.
+\end{proof}
+
+\subsection{A sparse remainder and the proof of centering}
+
+The single-frequency estimate controls rows that we set aside.
+To use the two-frequency estimate, we first remove translates
+containing a positive proportion of the table.
+
+\begin{lemma}[Avoiding a subtable under the sampling measure]
+\label{dcenter:remainder}
+Assume \eqref{dcenter:proper}, \eqref{dcenter:avoid} and the
+positive proportion window hypothesis of Theorem~\ref{dcenter:centered}
+for the full list. Let \(B_0\) be a deterministic subtable satisfying
+\eqref{dcenter:s1}, with \(|B_0|\le(1-\alpha_1)n\) for some fixed
+\(\alpha_1>0\). On a subsequence there is \(p_0>0\) such that
+\begin{equation}\label{dcenter:remprob}
+  \liminf_{n\to\infty}\Pr_W
+     \{\|a_i z\|>1/n\ \text{for all }i\in B_0\}\ge p_0
+\end{equation}
+for all sufficiently small fixed \(\delta>0\), all sufficiently
+small fixed \(c>0\) depending on \(\delta\), and every fixed
+positive integer \(M\). Here \(\Theta=0\), \(I=[-\delta,\delta]^r\)
+and \(\mathcal Q\) consists of the multiples of \(M\) in
+\([cn,2cn]\). The subsequence, \(p_0\) and the allowed ranges
+of \(\delta,c\) are independent of \(M\).
+\end{lemma}
+
+\begin{proof}
+For \(j=1,2,\ldots\), remove a window of size \(j\) capturing the
+most rows of the current remainder of \(B_0\). The maximum is
+attained since the scores are integers between zero and \(n\).
+Keep the rows already removed out of the later counts. Pass to a
+subsequence such that each fixed removal has limiting proportion
+\(\sigma_j\) in the full table. Then \(\sum_j\sigma_j\le1\).
+Stop after \(J_n\to\infty\) steps so slowly that the sum of the
+absolute errors of these first \(J_n\) proportions tends to zero.
+This is possible by requiring error at most \(1/J^2\) in each of
+the first \(J\) proportions before advancing to \(J\).
+Write \(B\) for the resulting remainder.
+
+For each fixed \(H\) the maximum fraction of the full list in
+\(B\) and in any one window of size \(H\) is \(o(1)\).
+Indeed its upper limit is bounded by \(\sigma_j\) for every fixed
+\(j\ge H\), by maximality at step \(j\). Hence \(B\) satisfies
+\eqref{dcenter:s2}. For fixed \(i,m,m'\) the possible \(j\) in
+that relation lie in one translated window, after changing signs
+if necessary. Also, for every \(\xi>0\), finitely many of the
+removed windows with \(\sigma_j>0\) cover \(B_0\setminus B\)
+apart from at most \(\xi n\) rows for all large \(n\). This follows
+by bounding the tail of the convergent sum and the errors in the
+chosen proportions.
+
+Take the matrices of Lemma~\ref{direction:real}. The positive
+proportion window for the full list gives
+\(N_\nu|p_\nu T_n|\ll1\) by the last assertion of
+Lemma~\ref{direction:box}. Pass to a joint weak limit of the
+angular measures of the full list and of \(B\), assigning weight
+\(1/n\) to each row. The latter measure has total mass at most
+\(1-\alpha_1\) and each atom has mass strictly below \(1/2\).
+By Lemma~\ref{direction:adjust}, postmultiplying \(T_n\) by a
+fixed invertible matrix gives, for some fixed \(0<\eta<1/8\),
+\begin{equation}\label{dcenter:angle}
+       \frac2n\sum_{i\in B} E(a_iT_n)\preceq(1-4\eta)I_2
+\end{equation}
+for all sufficiently large \(n\). Tightness of lengths away from
+zero and infinity and the bounds for the steps persist.
+
+Put \(P_*=2^{-r-1}(1+1/\eta)^{-2}\) and take
+\(0<\xi<P_*/16\). Keep \(F\subset B\) by discarding at most
+\(\xi n\) rows in the two length tails. After a fixed scalar
+rescaling of \(T_n\) we have, for some \(C_0\ge1\),
+\[
+       1\le L_i=|a_iT_n|\le C_0\quad(i\in F),\qquad
+       N_\nu |p_\nu T_n|\le C_0\quad(1\le\nu\le r).
+\]
+The matrix estimate \eqref{dcenter:angle} still holds for \(F\).
+We apply Lemma~\ref{direction:potential} to \(F\) with all centers
+and no slow rows. Fix \(A\ge10\) with \(\eta A^2>2\), fix
+\(0<b<\eta/4\), and choose a finite \(b\)-net of \(|y|\le2A\)
+containing zero. Choose also a finite \(\eta/8\)-net of the unit
+circle. Let \(\tau=S/n\) where \(S\ge1\) is a large fixed number.
+For all large \(n\) the half-widths \(h_i=\tau L_i\) are uncapped.
+
+Write \(W_-\) for the sampling weight with \(\delta\) replaced by
+\(\delta/2\), using the same denominators. At a displacement
+\(T_n\tau y\) from a base point \(z\), the enlarged matrix of
+Lemma~\ref{direction:potential}, divided by \(n\) and tested in a
+unit direction \(u\), has quadratic form
+\[
+ X=\sum_{i\in F}\frac{u^{\mathsf T}E(a_iT_n)u}{S L_i}
+  \ind_{\{\|a_i z+\tau a_i T_n y\|\le(1+b)S L_i/n\}} .
+\]
+Both sparsity assumptions hold on \(F\), and \(\mathcal L_1=o(1)\).
+The shifts are bounded by \(2ASC_0/n\), so
+Proposition~\ref{dcenter:sampling} applies under \(\Pr_{W_-}\)
+at each pair of net points. Its parameters satisfy
+\[
+       \mu\le(1+b)(1-4\eta)\le1-3\eta,\qquad
+       D_2\le 2(1+b)/S .
+\]
+Choose \(S\) sufficiently large that the sum over the two nets of
+the bounds \(4D_2/(\eta/2)^2\) is below \(1/4\).
+For fixed sampling parameters and all large \(n\), with
+\(\Pr_{W_-}\)-probability at least \(1/2\), all these quadratic
+forms are at most \(1-5\eta/2\). A positive semidefinite matrix
+of norm \(t\) has a quadratic form at least \((1-\eta/4)t\) on
+the unit net, by testing near a top eigenvector. Thus the enlarged
+matrices divided by \(n\) have norm at most \(1-2\eta\) at every
+displacement net point. The ball test \eqref{direction:ball} follows.
+
+For \(|w|\le2A\tau\) the change in the \(\nu\)-th sampling phase
+is bounded by \(4cASC_0/N_\nu\). Impose \(4cASC_0\le\delta/2\).
+Then \(W_-(z)\le W(z+T_n w)\). The remaining length condition is
+\(2/(nL_i)\le A\tau\), immediate on \(F\).
+Since \(\E W_-/\E W\to 2^{-r}\) by Lemma~\ref{dcenter:weights},
+the weighted area inequality \eqref{direction:weighted} gives
+\begin{equation}\label{dcenter:F}
+   \liminf_n\Pr_W\{\|a_i z\|>1/n\ \text{for all }i\in F\}
+      \ge P_* .
+\end{equation}
+No factor depending on \(M\) enters this lower bound. The error
+terms in the sampling estimates are taken for each fixed \(M\).
+
+It remains to restore the removed windows. Fix the finite collection
+above with tolerance \(\xi\). Consider one of its windows of size
+\(H\), with translate \(v\). For any fixed \(K\), eventually
+there is no representation \(l v=P(w)\) with \(1\le l\le K\)
+and \(|w^\flat|\le K\). Otherwise every row captured at this
+step satisfies \(lm a_i=P(w+lu)\), contrary to
+\eqref{dcenter:s1} for \(B_0\) since \(\sigma_j>0\).
+On \(E_q\) any hit in this window implies
+\[
+                 \|qvz\|\le 2cH+\sqrt r\,H\delta .
+\]
+For fixed \(q\), use the Haar variable \(qz\) and majorize this
+arc and the \(r\) step arcs by Lemma~\ref{dcenter:poly}, with
+degree parameters \(\lceil C\rceil\) and
+\(\lceil C N_\nu\rceil\), respectively. For fixed \(C\) the
+product integral has only the constant term for all large \(n\).
+Indeed a nonzero translate frequency gives the forbidden
+representation of \(v\), and a zero one leaves
+\eqref{dcenter:proper}. Dividing by \(\Pr(E_q)\), using the
+mean estimate of Lemma~\ref{dcenter:weights} and then sending
+\(C\) to infinity bounds the upper limiting hit probability
+by \(4cH+2\sqrt r\,H\delta\). This bound also holds under
+\(\Pr_W\) since the majorized event has the same Haar integral
+for every \(q\).
+
+Choose \(\delta\) sufficiently small and then \(c\) sufficiently
+small, subject to the displacement condition, so that the sum
+of these finitely many bounds is below \(P_*/4\). The uncovered
+rows and the two length tails together have size at most \(2\xi n\).
+By \eqref{dcenter:union} on \(B_0\) their hit probability is at
+most \(4\xi+o(1)\). Subtraction from \eqref{dcenter:F} gives
+\eqref{dcenter:remprob} with \(p_0=P_*/2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dcenter:centered}]
+Suppose there is no such subsequence. Then the full list satisfies
+\eqref{dcenter:s1}, by taking one of the finitely many \(m\)'s
+for each fixed \(H\). Set aside the given positive proportion
+window. Apply Lemma~\ref{dcenter:remainder} to its complement,
+with \(M=1\). The set-aside window itself has hit probability
+of upper limit at most \(4cH+2\sqrt r\,H\delta\) by the same
+translate calculation, now using \eqref{dcenter:s1} on the full
+list. Make this upper bound less than \(p_0/2\).
+Thus full avoidance has positive lower limiting probability
+under \(\Pr_W\). By Lemma~\ref{dcenter:weights}, \(W\) is
+uniformly integrable and \(\liminf_n\E W>0\) for these fixed
+parameters, contradicting \eqref{dcenter:avoid}. If all steps
+spanned at most a line infinitely often on the resulting centered
+subsequence, \(m_*=o(n)\) would fail there. Finally
+\(z\mapsto mz\) preserves Haar probability, proving the claim
+about a common multiplier.
+\end{proof}

@@ -1,0 +1,920 @@
+\section{Transfer at polynomial separation}
+\label{bfree:sec}
+
+We now work with a scalar table of controlled height.  We will transfer
+near coverage to a torus using only polynomial bounds on the relations
+that have to be excluded.  A direct application of the spectral estimate
+to all the denominators would require a larger separation.  We apply it
+to the small denominators, then count hits for the large denominators
+conditionally on the residue classes used by the spectral estimate.
+
+\begin{proposition}[Transfer to a subtable on the free torus]
+\label{bfree:transfer}
+Fix $C\ge 1$ and put
+\[
+ \ell_2=\log\log(3N),\qquad H_N=\exp\bigl(\log(2N)\ell_2^2\bigr).
+\]
+There are finite thresholds $A=A(j,B,C)\ge 2$ and $N_0=N_0(j,B,C)$
+for integers $j\ge 2$ and $B\ge 1$ with the following property.
+Consider a sequence with $j\to\infty$, $N\to\infty$ and $N\ge N_0$,
+allowing $B$ to vary.  Let $V=X\sqcup Y$ be a set of $n\le N$ distinct
+positive integers at most $H_N^C$.  Suppose the speeds in $X$ have
+representations
+\begin{equation}
+ q_i^0 v_i=\langle a_i^0,z\rangle,\qquad
+ z,a_i^0\in\Z^s,\quad s\le j,\quad
+ 1\le q_i^0\le N^j,\quad q_i^0\in\Z,\quad
+ \|a_i^0\|_\infty\le N^B .
+ \label{bfree:input}
+\end{equation}
+Assume that $\langle u,z\rangle\ne0$ for every nonzero $u\in\Z^s$
+with $\|u\|_\infty\le N^A$.  Suppose that $Y$ is sparse in the sense of
+\eqref{bsparse:sparse}.  For each fixed $l\ge 1$ assume that all but
+$o(N^l)$ of the $l$-element subsets $U$ of $Y$ are regular, meaning
+that there is no relation
+\begin{equation}
+ \sum_{y\in U} b_y y=\langle u,z\rangle,\qquad
+ 0\ne b\in\Z^U,\quad u\in\Z^s,\quad
+ \max(\|b\|_\infty,\|u\|_\infty)\le N^A .
+ \label{bfree:regular}
+\end{equation}
+Then there is $X_0\subseteq X$ with free avoidance probability
+\[
+ \beta_0=\Pr_{\theta\in\T^s}\left(
+ \left\|\left\langle Q a_i^0/q_i^0,\theta\right\rangle\right\|>1/N
+ \text{ for every }v_i\in X_0\right)
+\]
+satisfying
+\begin{equation}
+ e^{-2}\beta_0\le j^{-1}+\sqrt{G_N(V)+2/j}+o(1).
+ \label{bfree:conclusion}
+\end{equation}
+Here $Q$ is any positive common multiple of the denominators in $X_0$.
+In particular, if $G_N(V)\to0$, the rows of $X_0$ in
+\eqref{bfree:input} give a free near cover.
+\end{proposition}
+
+All measures are normalized Haar measures unless specified otherwise.
+The probability defining $\beta_0$ is independent of the common
+multiple, since integer dilation preserves Haar measure.  We prove
+Proposition~\ref{bfree:transfer} in the following steps.  For estimates
+involving fixed powers of $N$ we first hold the stage $(j,B,C)$ fixed.
+We explain the choice of $A,N_0$ at the end of the proof.
+
+\subsection{Two ranges of denominators}
+
+After any elimination of coordinates, reduce each fraction
+$a_i^0/q_i^0$ by the gcd of its denominator and all its current
+coordinates. Use the reduced data in what follows.  Put
+\[
+ Q=\lcm_{v_i\in X}q_i^0,\qquad w_i=Q a_i^0/q_i^0,\qquad
+ B_i(\theta)=\ind_{\{\|\langle w_i,\theta\rangle\|\le 1/N\}} .
+\]
+We use $\nu$ for Haar measure on the free torus $\T^s$ and a star for
+the actual orbit $\theta=zt$, $t\in\T$.  On that orbit we test
+$Qv_it$ and also $Qyt$ for $y\in Y$. Write $p=2/N$ for the probability
+of an individual hit.  Empty least common multiples are $1$ and an
+empty $X$ can use the zero-dimensional torus.
+
+Take $h=j+3$ and let $D_0\ge1$ be the denominator exponent in
+Lemma~\ref{base:spectral} for accuracy $1/j$ and row denominators at
+most $m=N^{M/\ell_2}$.  The exponent $D_0$ can be chosen before $M$.
+Fix
+\[
+ \sigma=\frac{1}{200(s+4)},\qquad
+ \delta=\frac{\sigma}{4h+8},\qquad \eps=\frac{\delta}{j},\qquad
+ c=\frac1{1000}.
+\]
+Choose a fixed integer $J$ with
+\begin{equation}
+ J>32(2D_0+2h+10)/\sigma,\qquad Jc>10D_0+10 .
+ \label{bfree:gap}
+\end{equation}
+For each prime include in $Q_0$ its highest power dividing at least
+$\eps N$ of the $q_i^0$, with exponent zero if there is none.
+Summing $\log q_i^0$ over all rows gives $Q_0\le N^{j/\eps}$. Set
+\[
+ R=Q/Q_0,\qquad g_i=\gcd(q_i^0,Q_0),\qquad
+ q_i=q_i^0/g_i,\qquad a_i=(Q_0/g_i)a_i^0 .
+\]
+Then
+\begin{equation}
+ w_i=R a_i/q_i,\qquad \langle a_i,z\rangle=q_i Q_0v_i,\qquad
+ q_i\mid R,\qquad \gcd(q_i,a_{i1},\ldots,a_{is})=1 .
+ \label{bfree:reduced}
+\end{equation}
+Indeed, for any prime still dividing $q_i$, the multiplier $Q_0/g_i$
+is a unit at that prime. Each remaining prime divides fewer than
+$\eps N$ of the $q_i$. We need no coprimality between $Q_0$ and $R$.
+
+Choose $M_0$ as in Lemma~\ref{bfree:conditional} below.
+For $M=J^k M_0$ with $0\le k<j$, put
+\[
+ m=N^{M/\ell_2},\qquad x_0=m^J,\qquad
+ X_0=\{v_i\in X:q_i\le m\},\qquad D=\{i:q_i\ge x_0\}.
+\]
+The $j$ open gaps $(m,m^J)$ are disjoint, so choose $M$ with at most
+$N/j$ rows in the gap.  For fixed stage and sufficiently large $N$ we
+have $1<m<x_0\le N$.  Apply Lemma~\ref{base:spectral} on $X_0$ with
+integer speeds $Q_0v_i$, common multiple $R$ and numerator bound
+$N^{B+j/\eps}$.  We obtain a real trigonometric polynomial $F$ such that
+\begin{equation}
+ \E_\nu F=\E_* F=\beta_0,\qquad
+ \max(\E_\nu F^2,\E_* F^2)\le1,\qquad
+ \E_*\!\left[|F|\ind_{\{\text{some hit in }X_0\}}\right]\le 1/j .
+ \label{bfree:spec}
+\end{equation}
+A frequency $f$ of $F$ has $f/R=u/d$ with $d\mid R$,
+$1\le d\le m^{D_0}$ and $\|u\|_\infty\le N^{C_0}$ for a fixed stage
+constant $C_0$.  Counting these frequencies gives $\|F\|_\infty^2\le
+N^{B_F}$ for a fixed $B_F$, since each coefficient has modulus at most
+one. For $X_0$ empty we take $F=1$.
+
+Two distinct rows $i,k$ of $D$ are in \emph{conflict} if
+\[
+ \gcd(q_i,q_k)>\min(q_i,q_k)^\delta .
+\]
+For each $i$ we have $\sum_{k\in D}\log\gcd(q_i,q_k)\le\eps N\log q_i$
+by the bound for each prime. Charging a conflict to the smaller
+denominator shows that the degrees $d_i$ of the conflict graph satisfy
+\begin{equation}
+ \sum_{i\in D}d_i\le 2\eps N^2/\delta=2N^2/j .
+ \label{bfree:degree}
+\end{equation}
+An ordered tuple in $D$ is regular if the rows are distinct and
+pairwise free of conflict. Given any tuple $T$ of distinct rows, let
+$D_T$ consist of the unused rows free of conflict with every row of
+$T$.  Regularity in $Y$ will always refer to \eqref{bfree:regular}.
+
+\subsection{Two consequences of the scalar height bound}
+
+For integers $1\le U\le H_N^{C'}$ with $C'$ fixed at the stage
+and any fixed $0<\alpha<1$,
+\[
+ \log \sum_{d\mid U} d^{-\alpha}
+ \ll_\alpha \sum_{p'\mid U,\ p'\ \mathrm{prime}}(p')^{-\alpha}
+ \ll_\alpha (1+\log U)^{1-\alpha}=o(\log m).
+\]
+The first bound follows by geometric summation.  For the second,
+there are at most $\log_2 U$ distinct primes and the $k$th is at least
+$k+1$.  Thus, uniformly in $T\ge m$,
+\begin{equation}
+ \#\{d\mid U:d\le T\}\le T^{o(1)},\qquad
+ \sum_{\substack{d\mid U\\ d>T}}d^{-1}\le T^{-1/2+o(1)}.
+ \label{bfree:div}
+\end{equation}
+Indeed, multiply the weighted sum by $T^\alpha$ and take $\alpha$
+arbitrarily small for the first bound, and take $\alpha=1/2$ for the
+second.  Separately, for $U\le N^{C'}$ we use
+$\tau(U)\le N^{O_{C'}(1/\ell_2)}$. The primes up to $\sqrt{\log N}$
+each have $O_{C'}(\log N)$ exponent choices, and the larger primes
+have total multiplicity $O_{C'}(\log N/\ell_2)$.
+
+In any range $x\le q_i<2x$ with $x\ge x_0$ a fixed numerator $a_i$
+occurs at most $x^{1/2}$ times for large $N$. In fact the denominators
+are distinct divisors of the same nonzero $\langle a_i,z\rangle$ by
+\eqref{bfree:reduced} and distinctness of the $v_i$. Its absolute
+value is at most $N^{j+j/\eps}H_N^C$, so \eqref{bfree:div} gives even
+$x^{o(1)}$. Opposite numerators cannot occur, since all the inner
+products are positive.
+
+We also need the following bound for common factors of the speeds,
+\begin{equation}
+ \sum_{i,k\in D}\frac{\gcd(v_i,v_k)}{\sqrt{v_i v_k}}
+ \le N m^{o(1)} .
+ \label{bfree:gcd}
+\end{equation}
+To see it, attach independent uniform $t_q\in\T$ to primes
+$q\le H_N^C$ and set
+\[
+ \chi_v=\exp\left(2\pi i\sum_q \nu_q(v)t_q\right),\qquad
+ K=\prod_q P_{q^{-1/2}}(t_q),\qquad
+ P_a(t)=\frac{1-a^2}{|1-a\exp(2\pi i t)|^2}.
+\]
+Here $\nu_q$ is the exponent of $q$.  Since
+$\widehat P_a(b)=a^{|b|}$ by geometric summation, the left side of
+\eqref{bfree:gcd} is $\E K|\sum_{i\in D}\chi_{v_i}|^2$.
+The random variable $\log P_{q^{-1/2}}$ has nonpositive mean by
+Jensen's inequality and range of length $O(q^{-1/2})$. Its log
+moment generating function has second derivative $O(1/q)$, being
+the variance under exponential reweighting. Thus for $k>1$,
+\[
+ \log\|K\|_k\ll k\sum_{q\le H_N^C,\ q\ \mathrm{prime}}q^{-1}
+ \ll_C k\ell_2 .
+\]
+For the last step, the prime sum up to $T>1$ is at most
+$e\log\sum_{a\ge1}a^{-1-1/\log T}\le e\log(1+\log T)$ by expanding
+the Euler product and comparing the series with an integral.
+The characters are distinct and orthogonal. Interpolating the $L^2$
+and supremum bounds gives
+$\|\sum_i\chi_{v_i}\|_{2k/(k-1)}^2\le N^{1+1/k}$.
+Hölder's inequality with $k=\sqrt{\log N/\ell_2}$ now gives
+\eqref{bfree:gcd}, since $\sqrt{\log N\,\ell_2}=o(\log m)$.
+
+Write $L(v,w)=\max(v,w)/\gcd(v,w)$. On the actual circle, conditional
+on the faster phase, the slower phase is uniform on a translate of
+the $L(v,w)$ equally spaced points. Thus the double hit probability
+is at most $p(p+1/L(v,w))$. The same bound holds for parallel free
+rows, whose ratio equals the ratio of their speeds. Nonparallel free
+rows have independent phases by surjectivity of the two-row torus
+map. Since $1/L(v,w)\le\gcd(v,w)/\sqrt{vw}$, on either space
+\begin{equation}
+ \sum_{i,k\in D}\E[B_i B_k]\le m^{o(1)} .
+ \label{bfree:rawpairs}
+\end{equation}
+
+\subsection{Retained hits and their finite expansions}
+
+Fix an order on $D$.  A neighbour of $i$ is another row $k$ of $D$
+with $L(v_i,v_k)<N/4$. Retain a hit of $i$ if no earlier neighbour
+hits, and denote its indicator by $C_i$. This rule uses the original
+hits of the earlier rows. Thus the first hit is retained. In
+particular $M_C=\sum_{i\in D} C_i$ vanishes precisely when every
+row in $D$ avoids the closed arc. Define
+\[
+ \pi_i=\E_\nu C_i,\qquad \lambda_C=\sum_{i\in D}\pi_i\le p|D|.
+\]
+Conflicts were defined by denominators, while neighbours are defined
+by ratios of speeds.  If two rows are neighbours, $C_i C_k=0$. For
+all other distinct pairs $\E[C_i C_k]\ll N^{-2}$ on either space by
+the double hit bound. In particular \eqref{bfree:degree} gives
+\begin{equation}
+ \Pr(\text{two retained rows in conflict})\ll 1/j .
+ \label{bfree:badpair}
+\end{equation}
+
+For an earlier neighbour write $v_k/v_i=a/d$ in lowest terms.
+Then $a,d<N/4$, and $d w_k=a w_i$. Indeed
+$d q_i a_k-a q_k a_i$ annihilates $z$ and has polynomial height,
+so the assumed separation makes it zero.  Consequently $d$ divides
+$v_i$ and every coordinate of $w_i$.  On $B_i=1$ choose a lift and
+write
+\[
+ \langle w_i,\theta\rangle=k_i+u_i/N,\qquad k_i\in\Z,\quad |u_i|\le1.
+\]
+The neighbour hits exactly when $d\mid k_i$ and $|a u_i|\le d$.
+In fact a hit with nearest integer $l$ requires
+$|N(dl-ak_i)-a u_i|\le d$, which forces $dl=ak_i$ because $a+d<N$.
+Conversely these conditions give the hit. The divisibility condition
+is independent of the lift.
+
+Let $\Delta_i$ be the least common multiple of these earlier
+denominators $d$.  It divides $v_i$ and every coordinate of $w_i$.
+We have
+\[
+ C_i=B_i\,H_i(\gcd(k_i,\Delta_i),u_i),
+\]
+where $H_i(b,\cdot)$ on $[-1,1]$ is the indicator of the complement
+of the union of $|a u|\le d$ over earlier neighbours with $d\mid b$.
+This complement has at most two intervals. Expressions involving
+$k_i,u_i$ and multiplied by $B_i$ are set to zero off the hit.
+For $T\ge m$, define the signed expansion
+\begin{equation}
+ C_i^{[T]}=B_i
+ \sum_{\substack{e\mid\Delta_i\\ e\le T}}\ind_{\{e\mid k_i\}}
+ \sum_{b\mid e}\mu(e/b)H_i(b,u_i),
+ \label{bfree:expand}
+\end{equation}
+where $\mu$ is the Möbius function. If $\gcd(k_i,\Delta_i)\le T$,
+Möbius inversion gives $C_i^{[T]}=C_i$. Every term is, up to its
+sign, a test on the row $w_i/e$ using at most two intervals of total
+length at most $p/e$. For $e\mid\Delta_i$ the probability of
+$B_i=1,\ e\mid k_i$ equals $p/e$ on either space, since the divided
+row is integral and nonzero there.  By \eqref{bfree:div},
+\begin{align}
+ \Pr(B_i=1,\ \gcd(k_i,\Delta_i)>T)&\le pT^{-1/2+o(1)},\nonumber\\
+ \sum_{\text{terms in }\eqref{bfree:expand}}|\text{term}|
+ &\le T^{o(1)}B_i .
+ \label{bfree:expbounds}
+\end{align}
+Indeed, the number of pairs $(e,b)$ in the expansion is at most the
+square of the number of divisors of $\Delta_i$ up to $T$.
+In particular, for $\widetilde C_i=C_i^{[m]}$ and
+$\pi_i'=\E_\nu\widetilde C_i$,
+\begin{equation}
+ \sum_{i\in D}|\pi'_i-\pi_i|\le m^{-1/2+o(1)} .
+ \label{bfree:means}
+\end{equation}
+The cutoff $m$ will allow a conditional estimate. Later we use
+$T=N^K$ with $K$ large for a comparison of individual tuples.
+
+For a term with divisor $e$, write
+\begin{equation}
+ g=\gcd(e,a_{i1},\ldots,a_{is}),\qquad
+ a_i^*=a_i/g,\qquad q_i^*=q_i e/g,\qquad
+ w_i/e=R a_i^*/q_i^* .
+ \label{bfree:star}
+\end{equation}
+The new fraction is reduced by \eqref{bfree:reduced} and the
+definition of $g$. Since $w_i/e$ is integral, $q_i^*\mid R$.
+The divisor $e$ itself need not divide $R$.
+
+\subsection{A uniform conditional estimate}
+
+Write $\theta=(\xi+Z)/R$ in the free model, with $\xi$ uniform on
+$[0,1)^s$ and $Z$ independently uniform on $(\Z/R\Z)^s$. For
+$L\mid R$ let $\E_L$ mean conditional expectation under $\nu$ given
+$\xi$ and $Z\bmod L$. For a tuple $T$ in $D$ put
+$L_T=\lcm_{i\in T}q_i$.
+
+\begin{lemma}
+\label{bfree:conditional}
+One can choose an indicator $S=S(\xi)$ of a union of polynomially
+many disjoint boxes, with $\Pr_\nu(S=0)\le x_0^{-c}$, such that on
+$S=1$ both estimates
+\begin{align}
+ \sum_{i\in D_T}\E_L B_i
+   &=p|D_T|+O(x_0^{-c}),\nonumber\\
+ \sum_{i\in D_T}\E_L\widetilde C_i
+   &=\sum_{i\in D_T}\pi'_i+O(x_0^{-c})
+ \label{bfree:cond}
+\end{align}
+hold simultaneously for all tuples $T$ of at most $2h$ distinct
+rows, all $L$ with $L_T\mid L\mid R$ and
+$L/L_T\le m^{2D_0+2h+2}$, and every residue $Z\bmod L$.
+The tuple $T$ may contain conflicts.
+\end{lemma}
+
+\begin{proof}
+Group the terms of \eqref{bfree:expand} at cutoff $m$ by $(e,b,g)$
+in \eqref{bfree:star}.  In each group $q_i^*=c' q_i$ with the same
+$c'=e/g$.  Denote the signed term by $V_i$, omitting rows where
+this term is absent. Include the original indicators $B_i$ as one
+more group with $a_i^*=a_i$ and $q_i^*=q_i$. There are at most
+$1+m^3$ groups. In each group write
+\[
+ V_i=\psi_i\left(\frac{\langle a_i^*,\xi+Z\rangle}{q_i^*}\right),
+\]
+where $\psi_i$ is, up to sign, an indicator of at most two intervals
+of total length at most $p$.
+
+For $i\in D_T$ the projection $\E_L V_i$ depends on $L$ through
+$d=\gcd(q_i^*,L)$ only. Moreover,
+\begin{equation}
+ d\le q_i^{2h\delta} m^{2D_0+2h+3}\le q_i^{3\sigma/4}.
+ \label{bfree:smallproj}
+\end{equation}
+This uses $\gcd(q_i,L_T)\le\prod_{k\in T}\gcd(q_i,q_k)$, the
+definition of $D_T$, the factor $e/g\le m$ and \eqref{bfree:gap}.
+For a divisor $d\mid q_i^*$, write $b_i^*=q_i^*/d$.  Reduction of the
+fraction gives the exact formula
+\[
+ \E_d V_i=
+ \frac1{b_i^*}\sum_{l=0}^{b_i^*-1}
+ \psi_i\left(\frac{t_i+l}{b_i^*}\right),
+ \qquad t_i=\langle a_i^*,\xi+Z\rangle/d .
+\]
+Indeed, with $Z\bmod L$ fixed, the changes of the scalar numerator
+modulo $q_i^*$ run uniformly through the multiples of
+$\gcd(q_i^*,L)$.  This proves both the formula and
+$\E_L V_i=\E_d V_i$ for that gcd.
+
+\paragraph{Mean square over divisibility conditions.}
+Within one group consider $x\le q_i<2x$, $x=2^a x_0$ for $a\ge0$
+integral, sorted by increasing $q_i$ with ties in any order.
+By \eqref{bfree:smallproj} we need only $d\le x^\sigma$ for large $N$.
+For $d\mid R$ in this range, positive integer $u$ and an interval $I$
+of positions in the sorted group, put
+\[
+ A_{d,u,I}=\sum_{\substack{i\in I\\d\mid q_i^*,\ u\mid q_i}}
+             (\E_d V_i-\E_\nu V_i).
+\]
+The Fourier coefficient at $k\ne0$ of the projected function of
+$t_i$ is $\widehat\psi_i(b_i^* k)$, of modulus
+$O(\min(p,d/(x|k|)))$ by the interval formula.  For fixed $d$,
+$(\xi+Z)/d$ modulo one is Haar. Terms with nonparallel numerators
+are therefore orthogonal after centering. For parallel numerators
+write $a_i^*=c_i a$, $a_k^*=c_k a$ with $a$ primitive and the
+multipliers positive. With $H=\max(c_i,c_k)/\gcd(c_i,c_k)$ the larger
+of two matching harmonic indices has modulus $H l$ for an integer
+$l\ge1$. Thus the absolute covariance is at most
+\begin{equation}
+ \ll \frac{d}{xH}\sum_{l\ge1}\frac{\min(p,d/(xl))}{l}
+ \ll \frac{p d\log(2N)}{xH}.
+ \label{bfree:cov}
+\end{equation}
+The last bound follows by splitting at $N$, since $d\le x$.
+For fixed $c_i$, the sum of $1/H$ over distinct $c_k$ is
+$O_{j,B,\eps}(\tau(c_i)\log(2N))$. Write $c_k/c_i=a'/b'$ in lowest
+terms, use $b'\mid c_i$, and sum $1/\max(a',b')$ over the polynomial
+range of $a'$.  Each $c_k$ occurs at most $x^{1/2}$ times along this
+direction, as the divisor $g$ of the numerators is fixed in the group.
+
+For any collection $\mathcal I$ of disjoint intervals of positions,
+each pair occurs in at most one interval and for at most $\tau(q_i)$
+possible $u$. Summing absolute covariances, including the diagonal,
+we obtain
+\begin{equation}
+ \sum_{u\ge1}\sum_{I\in\mathcal I} \E_\nu |A_{d,u,I}|^2
+ \le N^{O(1/\ell_2)} x^{-1/2}d .
+ \label{bfree:ms}
+\end{equation}
+Here $\sum_i p\le2$, and the divisor estimates apply to the
+polynomially bounded $c_i,q_i$. The constant in this exponent may
+depend on $j,B,s,\eps$ but is independent of $M$.
+
+Let $U_x(\xi)$ be the maximum of $|A_{d,u,I}|$ over these $d,u$, all
+suffixes $I$ of the sorted group and all residues $Z\bmod d$.
+Each suffix is a disjoint union of $O(\log(2N))$ intervals in a
+dyadic tree on the positions. On each level \eqref{bfree:ms} applies
+to the whole level. Cauchy--Schwarz over the levels costs only a
+logarithmic factor. For fixed $d$ the maximum squared over $Z\bmod d$
+is bounded by $d^s$ times the corresponding mean square. Summing
+over $d\le x^\sigma$ gives
+\[
+ \E_\xi U_x^2\le N^{O(1/\ell_2)}x^{-1/2+(s+2)\sigma}.
+\]
+Since $L\le N^{2hj+2D_0+2h+2}$, we can now choose $M_0$ large enough
+that the last bound is at most $x^{-2/5}$ and
+$\tau(L)^4\le x^{1/50}$ for every admissible $L$. This uses
+$x\ge N^{JM_0/\ell_2}$.  Thus $U_x\le x^{-1/10}$ except on a set
+of $\xi$ of measure at most $x^{-1/5}$ for this group and range.
+
+\paragraph{Recovering the allowed rows.}
+Fix $T,L$. We use both $d=\gcd(q_i^*,L)$ and $d_0=\gcd(q_i,L)$.
+For fixed $d_0$, the restrictions for $i\in D_T$ amount to
+\[
+ \gcd(d_0,q_k)\le\min(q_i,q_k)^\delta\qquad(k\in T).
+\]
+Indeed $q_k\mid L$, and the restriction excludes $i=k$ since
+$q_i>1$. These inequalities select a suffix in the sorted order.
+The two exact gcd restrictions are imposed by the identity
+\[
+ \ind_{\{\gcd(q,L)=b\}}=
+ \sum_{v\mid L/b}\mu(v)\ind_{\{bv\mid q\}}\qquad(b\mid L)
+\]
+applied twice. For fixed $c'=q_i^*/q_i$, the conjunction
+$u_0\mid q_i$ and $v_0\mid q_i^*$ is equivalent to
+$\lcm(u_0,v_0/\gcd(v_0,c'))\mid q_i$.
+We need only the gcd pairs $(d,d_0)$ attained by some allowed row,
+so the outer projection index $d$ stays within $x^\sigma$ throughout.
+Hence the centered sum is a signed sum of at most $\tau(L)^4$
+of the $A_{d,u,I}$, counting also the choices of $d,d_0$.
+No union bound over $T,L$ is needed.  Keeping both gcd restrictions
+allows for prime powers shared by $q_i$ and $c'$.
+
+Summing the geometric bounds over $x$ and all groups gives a total
+error $O((1+m^3)x_0^{-1/10+1/50})$ outside a set of measure
+$O((1+m^3)x_0^{-1/5})$. The means subtracted here are those of the
+individual terms, so in the second line of \eqref{bfree:cond} they
+sum to $\pi_i'$.  Both bounds have room to spare by \eqref{bfree:gap}.
+
+Finally all projected functions are constant off their boundary
+hyperplanes in each cell of the resulting partition.  A boundary
+in $[0,1)^s$ has the form
+$\langle a_i^*,\xi\rangle=q_i^*\alpha+k$ for an interval endpoint
+$\alpha$ and an integer $k$.  The possible integer offsets and the
+number of such hyperplanes are polynomially bounded since
+$q_i^*\le N^{j+1}$ and $\|a_i^*\|_\infty\le N^{B+j/\eps}$.
+Cover the cube by a regular grid of mesh $1/\lceil N^b\rceil$.
+For each hyperplane the volume of cells meeting it is $O_s(N^{-b})$,
+by slicing in the coordinate with largest normal component.  Choose
+the fixed $b$ so that the total discarded volume is $o(x_0^{-2})$.
+Discard also the cells where a maximum $U_x$ exceeds its threshold,
+and let $S$ indicate the remaining half-open boxes. This proves
+the lemma.
+\end{proof}
+
+\subsection{Weighted moments on the free torus}
+
+Let $\mathcal T_r$ be the ordered regular $r$-tuples in $D$.
+For $A_i=B_i$ or $C_i$, write
+\[
+ A_T=\prod_{i\in T}A_i,\qquad
+ J_r^A=\sum_{T\in\mathcal T_r} A_T,\qquad I_r^A=J_r^A/r!.
+\]
+In particular $J_0^A=1$.  The analogous product of the
+$\widetilde C_i$ is denoted by $\widetilde C_T$. All orders appearing
+in asymptotic identities are fixed as $N$ grows.
+
+\paragraph{Bounds for the original hits.}
+On $S=1$, fix a tuple $T$ of at most $h$ distinct rows, their
+residues and also a residue modulo $e\mid R$ with $e\le m^{2D_0}$.
+More precisely, condition on $\xi,Z\bmod\lcm(e,L_T)$. The expected
+number of ordered regular $r$-tuples of hits $B_i=1$ in $D_T$ is at
+most $3^r$ for $r\le h$.  Indeed the first line of
+\eqref{bfree:cond} bounds the sum for one added row by $2+o(1)$.
+For several rows condition on the residues of all but the last added
+row, apply the bound to the last row and iterate. At each step the
+tuple used for conditioning has size at most $2h$. The original
+tuple $T$ need not be regular.
+
+For $a=0,1,2$ split $F^a=\sum_e G_e$ according to the least positive
+denominator $e$ of the frequency divided by $R$. We have
+$e\mid R$, $e\le m^{2D_0}$ and $G_e$ is measurable with respect to
+$\xi,Z\bmod e$. Indeed $\E_d$ on a character retains it exactly when
+its denominator divides $d$. Hence
+\begin{equation}
+ G_e=\sum_{d\mid e}\mu(e/d)\E_d F^a,\qquad
+ \sum_e \E_\nu |G_e|\le\sum_{e\le m^{2D_0}}\tau(e)\le m^{3D_0}
+ \label{bfree:blocks}
+\end{equation}
+for large $N$, by \eqref{bfree:spec} and summation of the divisor
+function. For $a=0$ or $2$, condition each term
+$S G_e B_T\sum_{i\in D_T}B_i$ on $\xi,Z\bmod\lcm(e,L_T)$ and use
+\eqref{bfree:cond}.  The main coefficient $p|D_T|$ is independent
+of $e$.  Recombining the blocks in this main term yields
+\[
+ \E_\nu [S F^a J_{r+1}^B]
+ =\sum_{T\in\mathcal T_r}p|D_T|\E_\nu[S F^a B_T]
+    +O_r(x_0^{-c}m^{3D_0}).
+\]
+For the error we used
+$\E_\nu[S |G_e|J_r^B]\le3^r\E_\nu |G_e|$ by the conditional bound
+with empty initial tuple. The error tends to zero by
+\eqref{bfree:gap}.  As $F^a$ is nonnegative for these two exponents,
+induction gives
+\begin{equation}
+ \E_\nu[S J_r^B]\le 2^r+o(1),\qquad
+ \E_\nu[S F^2 J_r^B]\le 2^r+o(1).
+ \label{bfree:raw}
+\end{equation}
+
+We also record the cost of missing rows in $D_T$.  With
+$a_T=p(|D|-|D_T|)$, we have $a_T\le2$ and
+$a_T\le p\sum_{i\in T}(1+d_i)$. Fix one row $i$ in a regular tuple
+and use the conditional bound on the other rows. For $r\ge1$ this
+gives
+\[
+ \E_\nu\!\left[S\sum_{T\in\mathcal T_r}a_T B_T\right]
+ \le r3^{r-1}p^2\sum_{i\in D}(1+d_i)
+ \ll_r N^{-1}+j^{-1}
+\]
+by \eqref{bfree:degree}.  The cost is zero for $r=0$. By
+Cauchy--Schwarz and \eqref{bfree:raw},
+\begin{equation}
+ \E_\nu\!\left[S(1+|F|)\sum_{T\in\mathcal T_r}a_T B_T\right]=o(1).
+ \label{bfree:miss}
+\end{equation}
+This error has no factor from summing absolute values in
+\eqref{bfree:blocks}.
+
+\paragraph{Controlling the exceptional set of the expansion.}
+For $r\ge1$ put
+\[
+ W_r^A=\sum_{T\in\mathcal T_{r-1}}A_T
+            \left(\sum_{i\in D_T}A_i\right)^2 .
+\]
+We claim
+\begin{equation}
+ \E_\nu[S W_r^B]\le m^{o(1)},\qquad
+ \E_\nu[S W_r^C]\ll_r 1 .
+ \label{bfree:extension}
+\end{equation}
+In the expanded square the diagonal and the distinct nonconflicting
+pairs give $J_r^A$ and $J_{r+1}^A$ respectively.  Both are controlled
+by \eqref{bfree:raw} since $0\le C_i\le B_i$. For a conflicting pair
+$i,k$ first fix its two rows, bound the other factors by the original
+indicators, and sum over the regular $(r-1)$-tuples avoiding conflicts
+with both. The conditional estimate with initial tuple $(i,k)$ gives
+at most $3^{r-1}\E_\nu[B_i B_k]$ for this pair.  For $A=B$ use
+\eqref{bfree:rawpairs}.  For $A=C$ a neighbouring pair contributes
+zero before the bound, and every other pair costs $O_r(N^{-2})$.
+This proves \eqref{bfree:extension}.
+
+For any event $E$ the identity
+$J_r^B=\sum_{T\in\mathcal T_{r-1}}B_T\sum_{i\in D_T}B_i$
+and Cauchy--Schwarz give
+\begin{align*}
+ \E_\nu[S\ind_E J_r^B]
+ &\le \bigl(\E_\nu[S\ind_E J_{r-1}^B]\,\E_\nu[S W_r^B]\bigr)^{1/2}\\
+ &\le m^{o(1)}\Pr_\nu(E)^{2^{-r}} .
+\end{align*}
+Take $E$ to be the union over $i\in D$ of the events
+$B_i=1,\ \gcd(k_i,\Delta_i)>m$. Its probability is at most
+$m^{-1/2+o(1)}$ by \eqref{bfree:expbounds}.  For each tuple,
+$|\widetilde C_T-C_T|\le m^{o(1)}\ind_E B_T$.
+Another application of Cauchy--Schwarz, with
+\eqref{bfree:raw}, gives
+\begin{equation}
+ \E_\nu\!\left[S(1+|F|)
+       \sum_{T\in\mathcal T_r}|\widetilde C_T-C_T|\right]
+ \le m^{-2^{-r-2}+o(1)}=o(1).
+ \label{bfree:replace}
+\end{equation}
+Only the constant and linear weights are used in this replacement.
+The expansion may take negative values. The square weight will be
+handled by $C_i\le B_i$.
+
+\paragraph{The main term for retained hits.}
+For $a=0,1$, use \eqref{bfree:replace} at order $r+1$ to write
+\[
+ \E_\nu[S F^a J_{r+1}^C]
+ =\sum_{T\in\mathcal T_r}
+ \E_\nu\!\left[S F^a \widetilde C_T
+                    \sum_{i\in D_T}\widetilde C_i\right]+o(1).
+\]
+Fix a frequency block $G_e$ of $F^a$ and one expansion term for each
+row of $T$. Write the associated denominator as $q_k^*=q_k e_k/g_k^*$
+for $k\in T$ using \eqref{bfree:star}.  The block and these terms
+are measurable given $\xi,Z\bmod L$, where
+\[
+ L=\lcm(e,q_k^*:k\in T),\qquad
+ L_T\mid L,\qquad L/L_T\mid e\prod_{k\in T}(e_k/g_k^*) .
+\]
+The last divisibility follows because $L_T e\prod_{k\in T}(e_k/g_k^*)$
+is a multiple of every entry in the least common multiple.  In
+particular prime powers arising from different factors may add.
+The second line of \eqref{bfree:cond} applies to the sum over $D_T$.
+Its error after summation is at most
+\[
+ O_r\left(x_0^{-c}m^{o(1)}
+        \sum_e\E_\nu[S|G_e|J_r^B]\right)
+ =O_r(x_0^{-c}m^{3D_0+o(1)})=o(1)
+\]
+by \eqref{bfree:expbounds}, the conditional bound for the original
+hits and \eqref{bfree:blocks}.
+
+The resulting main coefficient $\sum_{i\in D_T}\pi_i'$ depends
+only on the tuple of positions.  First sum all the blocks and all
+the expansion terms back together. Now
+$\E_\nu[S(1+|F|)\sum_{T\in\mathcal T_r}|\widetilde C_T|]\ll_r1$
+by \eqref{bfree:raw} and \eqref{bfree:replace}, so
+\eqref{bfree:means} allows us to replace $\pi_i'$ by $\pi_i$ in
+this coefficient. Applying \eqref{bfree:replace} to the first $r$
+positions gives
+\[
+ \E_\nu[S F^a J_{r+1}^C]
+ =\sum_{T\in\mathcal T_r}\left(\sum_{i\in D_T}\pi_i\right)
+                  \E_\nu[S F^a C_T]+o(1).
+\]
+The coefficient differs from $\lambda_C$ by at most $a_T$.
+Equation~\eqref{bfree:miss} controls the resulting error since
+$C_T\le B_T$.  Starting with $\E_\nu S=1+o(1)$ and
+$\E_\nu[S F]=\beta_0+o(1)$, and using \eqref{bfree:raw} directly
+for the square, we conclude
+\begin{align}
+ \E_\nu[S I_r^C]&=\lambda_C^r/r!+o(1),\nonumber\\
+ \E_\nu[S F I_r^C]&=\beta_0\lambda_C^r/r!+o(1),\nonumber\\
+ \E_\nu[S F^2 I_r^C]&\le 2^r/r!+o(1).
+ \label{bfree:moments}
+\end{align}
+
+\subsection{Joint comparison with the sparse speeds}
+\label{bfree:joint}
+
+Use the same time $Qt$ for all speeds. In $Y$ retain a hit if no
+earlier neighbour in $Y$ hits, with the same bound $L<N/4$ as in
+$D$. The order within $Y$ is arbitrary. Write $C_y$ for its retention
+event, $p_y=\Pr_*(C_y)$, $M_Y=\sum_{y\in Y}\ind_{C_y}$ and
+$\lambda_Y=\sum_{y\in Y}p_y$. In this section $\Pr_*$ always refers
+to the actual common time. Put
+\[
+ I_l^Y=\sum_{\substack{U\subseteq Y,\ |U|=l\\ U\ {\rm regular}}}
+            \prod_{y\in U}\ind_{C_y},\qquad I_0^Y=1,
+\]
+using \eqref{bfree:regular}. As with the large denominators, the first
+hit in $Y$ is retained. In particular $M_Y=0$ gives avoidance of $Y$.
+The two retention rules never compare rows in different sets.
+
+\begin{lemma}[Comparison for each tuple]\label{bfree:compare}
+Set $P=4j+10$. With a sufficiently large stage exponent $A$ and
+threshold $N_0$, for any $T\subseteq D$ and regular $U\subseteq Y$
+with $|T|,|U|\le j+1$, and for $a=0,1,2$, one has
+\begin{equation}
+ \left|\E_*\!\left[S F^a C_T\prod_{y\in U}\ind_{C_y}\right]
+       -\E_\nu[S F^a C_T]\prod_{y\in U}p_y\right|
+ \le N^{-P}.
+ \label{bfree:compare-formula}
+\end{equation}
+Here $S$ on the torus is evaluated at $\xi=R\theta\bmod1$, coordinate
+by coordinate, and on the actual circle at $\xi=Rzt\bmod1$.
+There is no regularity condition on $T$.
+\end{lemma}
+
+\begin{proof}
+For the second expectation in \eqref{bfree:compare-formula} use
+$\theta$ with law $\nu$ and a separate uniform $t_y\in\T$ for each
+$y\in U$, all independent. In the retention event for $y$, use $Qt_y$
+for the speed $y$ and all earlier neighbours tested by that event.
+This realizes the product of the $p_y$ while preserving every test
+within an individual event.
+
+For $y\in U$, let $\Delta_y$ be the least common multiple of the
+reduced denominators of $v/y$ over earlier neighbours $v$ in $Y$.
+As before $\Delta_y\mid y$. On a hit write $Qyt=k_y+u_y/N$, with
+$|u_y|\le1$, or use $t_y$ in place of $t$ in the independent model.
+The same integer calculation used for \eqref{bfree:expand} gives that
+expansion also for $\ind_{C_y}$, with $\Delta_y$ and with the offset
+test determined by its neighbours in $Y$. Each term tests at most
+two intervals at phase $(Qy/e)t$ or $(Qy/e)t_y$, with $e\mid\Delta_y$.
+The bounds \eqref{bfree:expbounds} hold under either law since
+$\Delta_y\le y\le H_N^C$ and $Qy/e$ is a nonzero integer.
+
+Fix the stage and take the cutoff $N^K$ for \emph{both} expansions,
+with $K>2(P+B_F+3)$. On either probability space the chance that any
+of the selected indicators differs from its expansion is at most
+$N^{-K/2+o(1)}$ by \eqref{bfree:expbounds} and the union bound.
+The sum of the absolute values of all the terms in the expanded
+product is at most $N^{o(1)}$ pointwise, at this fixed stage and $K$.
+Since $|F|^a\le N^{B_F}$, this replacement costs $o(N^{-P})$ in each
+integral. This argument allows signed terms and requires no joint
+distribution estimate for the exceptional divisors.
+
+Expand $S$ as a sum of products of coordinate intervals on $R\theta$.
+By Lemma~\ref{bfree:conditional} the number of boxes is polynomial in
+$N$. For each product, smooth every interval test, including those
+in the two expansions, by convolution on $\T$ with the probability
+Fej\'er kernel of order $L_0=\lceil N^{B_0}\rceil$. An indicator of
+at most two intervals has $L^1$ error $O(L_0^{-1/2})$. Indeed the
+endpoint neighbourhoods of width $L_0^{-1/2}$ cost this much and
+the kernel mass outside that width is $O(L_0^{-1/2})$ by the bound
+$1/(4L_0\|x\|^2)$. Each single phase is uniform under both laws.
+For a box coordinate this uses $z_\ell\ne0$ by separation, and for
+a divided row it uses integrality and nonvanishing of that row on
+both spaces. All the unsigned interval factors before and after
+smoothing lie in $[0,1]$, so the errors add within each product.
+The number of products is polynomial by the box count and
+\eqref{bfree:div}. Thus we may choose the fixed $B_0$ large enough
+to make the total error, including the factor $N^{B_F}$, $o(N^{-P})$.
+
+It remains to compare trigonometric polynomials exactly. The frequency
+on $\theta$ of the part involving $S,F^a$ and $T$ is a sum of at
+most two frequencies of $F$, a vector $R k$ from the box, and
+harmonics of $w_i/e_i$ from the divided rows. After division by
+$Q=Q_0R$ it has the form $u/d$ with $u\in\Z^s$, $d\in\N$ of
+polynomial height. Indeed, before division by $Q_0$ the contributing
+vectors are sums of the fractions $f/R$ described after
+\eqref{bfree:spec}, the vector $k$, and
+$k_i a_i/(q_i e_i)$ with $|k_i|,\|k\|_\infty<L_0$ and $e_i\le N^K$.
+There are at most $j+1$ divided rows and $Q_0\le N^{j/\eps}$.
+No bound for $R$ is required.
+
+The actual frequency divided by $Q$ is consequently
+\[
+     \langle u,z\rangle/d+\sum_{y\in U} k_y' y/e_y,\qquad
+          |k_y'|<L_0,\quad e_y\le N^K .
+\]
+To see the required separation explicitly, we can take
+\[
+ E=j/\eps+2D_0+(j+1)(j+K),\qquad
+ E'=E+\max(C_0,B_0+B+j/\eps)+3 .
+\]
+Using the product of all denominators, including $Q_0$, gives
+$d\le N^E$ since $m\le N$. The bound for each numerator before
+clearing the denominators then gives $\|u\|_\infty\le N^{E'}$.
+Choose $A\ge E'+(j+1)K+1$ so that after multiplication by
+$d\prod_{y\in U}e_y$ all coefficients are bounded by $N^A$.
+If the actual frequency is zero,
+\eqref{bfree:regular} forces all $k_y'=0$. Separation then forces
+$u=0$. These are precisely the conditions for the character to
+have nonzero integral on the independent space. In that case both
+integrals are one. This proves equality after smoothing, and the
+two approximation bounds give \eqref{bfree:compare-formula}.
+\end{proof}
+
+For fixed $l$, since $p_y\le2/N$ and all but $o(N^l)$ sets are
+regular,
+\[
+ \sum_{\substack{U\subseteq Y,\ |U|=l\\ U\ {\rm regular}}}
+      \prod_{y\in U}p_y=\frac{\lambda_Y^l}{l!}+o(1).
+\]
+In the expansion of $\lambda_Y^l$ the repeated positions cost
+$O_l(1/N)$ and the nonregular sets cost $o(1)$. Apply
+Lemma~\ref{bfree:compare} term by term to \eqref{bfree:moments} and
+to the estimate for $W_r^C$ in \eqref{bfree:extension}. In the
+expanded square of $W_r^C$, collapse a repeated position by
+$C_i^2=C_i$ before using the lemma. All remaining sets of positions
+are allowed, even those with a conflict. For $0\le r,l\le j$ the
+number of terms in each comparison is at most $N^{r+1+l}$, so the
+total error from \eqref{bfree:compare-formula} tends to zero.
+We obtain, for each fixed $r,l\ge0$,
+\begin{align}
+ \E_*[S I_r^C I_l^Y]
+   &=\frac{\lambda_C^r\lambda_Y^l}{r!\,l!}+o(1),\nonumber\\
+ \E_*[S F I_r^C I_l^Y]
+   &=\beta_0\frac{\lambda_C^r\lambda_Y^l}{r!\,l!}+o(1),\nonumber\\
+ \E_*[S F^2 I_r^C I_l^Y]
+   &\le\frac{2^r\lambda_Y^l}{r!\,l!}+o(1),\nonumber\\
+ \E_*[S W_r^C I_l^Y]&\ll_{r,l}1\qquad(r\ge1).
+ \label{bfree:mixed}
+\end{align}
+Taking both sets empty and $a=0$ in the comparison also gives
+$\Pr_*(S=0)=o(1)$.
+
+\subsection{Truncation and avoidance at one common time}
+
+Put $M=M_C+M_Y$ for this subsection and write
+$\lambda=\lambda_C+\lambda_Y$. Since the two sets of rows are disjoint,
+\begin{equation}
+ 0\le\lambda\le p(|D|+|Y|)\le2 .
+ \label{bfree:rate}
+\end{equation}
+For fixed $l$ define the positive measure
+$d\mu_l=S I_l^Y\,dt$ on the actual circle. Its mass is bounded by
+\eqref{bfree:mixed}. For any event $E$ and $r\ge1$,
+\[
+ \int_E J_r^C\,d\mu_l
+ \le \left(\int_E J_{r-1}^C\,d\mu_l
+                 \int W_r^C\,d\mu_l\right)^{1/2}
+ \ll_{r,l}\mu_l(E)^{2^{-r}} .
+\]
+The first inequality is Cauchy--Schwarz in the time and the ordered
+prefix of length $r-1$. The second follows by induction using
+\eqref{bfree:mixed}. This is why the comparison had to include
+pairs of extensions that are in conflict.
+
+For $K>2l+4$ let $E_K=\{M>K\}$. Since $M_C=I_1^C$, the mixed bound
+gives $\mu_l(M_C>K/2)\ll_l1/K$. Lemma~\ref{bsparse:tails} applies
+to $Y$ by sparsity, the count of regular sets, and
+\eqref{bfree:regular} with $u=0$ and $A\ge2$. Hence
+\[
+ \mu_l(M_Y>K/2)\le \E_*[I_l^Y\ind_{\{M_Y>K/2\}}]
+                  \ll_l (K/2-l)^{-1}+o(1).
+\]
+Here and below a cutoff in a count may be rounded down. Together
+these estimates give
+$\lim_{K\to\infty}\limsup_{N\to\infty}\mu_l(E_K)=0$.
+Applying Cauchy--Schwarz to the square bound in \eqref{bfree:mixed}
+and using the preceding induction yields, also for $r=0$,
+\begin{equation}
+ \lim_{K\to\infty}\limsup_{N\to\infty}
+ \E_*[S |F| I_r^C I_l^Y\ind_{E_K}]=0 .
+ \label{bfree:tails}
+\end{equation}
+No high moment of the unrestricted count $M$ has been used.
+
+For $d\ge0$ write $\mathcal I_d=\sum_{r+l=d}I_r^C I_l^Y$. By counting
+subsets of the retained positions, $0\le\mathcal I_d\le\binom Md$.
+Equality holds unless there is a retained pair in conflict in $D$
+or a nonregular retained set of size at most $d$ in $Y$. These
+events together have probability $o(1)$ for fixed $d$, by
+\eqref{bfree:badpair} and \eqref{bsparse:rare}. On $M\le K$ the
+difference is at most $\binom Kd$, so its integral on this set
+against $S|F|$ is $o(1)$ for fixed $K,d$ by \eqref{bfree:spec}.
+Using \eqref{bfree:tails} and summing the linear moments in
+\eqref{bfree:mixed} now gives
+\begin{equation}
+ \lim_{K\to\infty}\limsup_{N\to\infty}
+ \left|\E_*\!\left[S F\ind_{\{M\le K\}}\binom Md\right]
+             -\beta_0\frac{\lambda^d}{d!}\right|=0 .
+ \label{bfree:cutmoments}
+\end{equation}
+All means and intensities on the right can vary with $N$.
+
+For integers $a\ge1$, the absolute error of approximating
+$\ind_{\{M=0\}}$ by $\sum_{d<a}(-1)^d\binom Md$ is at most
+$\binom Ma$, by Pascal's identity. For fixed $K\ge a$, the integral
+of this upper bound on $M\le K$ against $S|F|$ is at most
+\begin{align*}
+ \E_*[S|F|\mathcal I_a]+o(1)
+ &\le\bigl(\E_*[S\mathcal I_a]\E_*[S F^2\mathcal I_a]\bigr)^{1/2}+o(1)\\
+ &\le\frac{\bigl(\lambda(2+\lambda_Y)\bigr)^{a/2}}{a!}+o(1)
+ \le\frac{(\sqrt8)^a}{a!}+o(1)
+\end{align*}
+by \eqref{bfree:mixed} and \eqref{bfree:rate}. Thus we can apply
+the finite sum to the signed weight. Use \eqref{bfree:cutmoments},
+first taking $N\to\infty$ and then $K\to\infty$. The Taylor
+remainder for $e^{-\lambda}$ is at most $2^a/a!$, so the final
+error tends to zero as $a\to\infty$. By Cauchy--Schwarz the cost of
+removing $S$ from the integral on $M=0$ is at most
+$\Pr_*(S=0)^{1/2}$. We have proved
+\begin{equation}
+ \E_*[F\ind_{\{M_C=0,\,M_Y=0\}}]
+       =\beta_0 e^{-\lambda_C-\lambda_Y}+o(1).
+ \label{bfree:void}
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{bfree:transfer}]
+On the event in \eqref{bfree:void}, no row in $D$ or $Y$ hits.
+The integral of $|F|$ where some row in $X_0$ hits is at most $1/j$
+by \eqref{bfree:spec}. Elsewhere on this event, either all of $V$
+avoids or a row in the omitted denominator gap hits. The union has
+measure at most $G_N(V)+2/j$, since at most $N/j$ rows were omitted
+and multiplication by $Q$ preserves Haar measure. By
+\eqref{bfree:spec}, Cauchy--Schwarz bounds the integral of $|F|$
+on that union by $\sqrt{G_N(V)+2/j}$. Together with
+\eqref{bfree:rate} this proves \eqref{bfree:conclusion}.
+
+We specify the order of choices to justify the sequence of estimates.
+For each $(j,B,C)$ and dimension $s\le j$, choose $h,\sigma,\delta,\eps$
+as above. Obtain $D_0$ from Lemma~\ref{base:spectral} for accuracy
+$1/j$, then choose $J$ by \eqref{bfree:gap}. The divisor estimates
+in Lemma~\ref{bfree:conditional} determine a sufficient $M_0$ without
+using the numerator bound for the spectrum of $F$. For each of the
+finitely many choices of the gap, the spectral lemma now fixes a
+separation exponent and the bounds $C_0,B_F$. Choose the grid in
+Lemma~\ref{bfree:conditional}. Fix $P=4j+10$ and then the divisor
+cutoff exponent and smoothing order in Lemma~\ref{bfree:compare}.
+Take $A\ge2$ large enough for that comparison, the spectral lemma
+and the neighbour identities, maximizing over the dimensions and
+all choices of the gap. All these thresholds depend only on
+$(j,B,C)$. In dimension zero $X$ is empty, so we take $F=S=1$
+and all sums over $D$ empty. Only the comparison on $Y$ and its
+tail estimate are needed in this case.
+
+Finally, at each stage take $N_0$ large enough that the bounds
+obtained by letting $N$ grow at fixed parameters hold simultaneously
+for the finitely many choices just listed. For orders at most $j$,
+the errors tending to zero at fixed stage in the conditional estimates,
+the moment recursions and their replacements can all be made at
+most $1/j$, including the fixed constants in those bounds. The
+losses from the degree sum in \eqref{bfree:degree} are separately
+$O_r(j^{-1}+N^{-1})$ before taking square roots. These disappear
+for each fixed order as $j\to\infty$. The sparse tail lemma and
+the counts of nonregular sets are used along the sequence itself,
+only at fixed orders. They impose no uniform rate on the choice of
+$N_0$. The final truncation of $M$ and the degree of the alternating
+sum are taken to infinity after the sequence limit. Neither enters
+the choice of the stage exponents.
+\end{proof}

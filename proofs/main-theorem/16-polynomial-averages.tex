@@ -1,0 +1,935 @@
+\section{Polynomial observables on the common orbit}
+\label{nil:section}
+
+We extend the framed lattice law in \cref{homogeneous:haar} to functions
+on compact nilmanifolds. Two features of the extension will be used.
+A prime-denominator translation averages out precisely the coordinates
+removed by the corresponding uncoloured projection. Multiplication of
+time by primes gives a different averaging argument for the first
+moment of the retained centres. In both arguments all the points in
+one box are evaluated on a single polynomial.
+
+We use a fixed finite separated family of boxes as in
+\cref{homogeneous:haar}. In each box, $d\ge1$, $s\ge0$, $m=d+1$ and
+$r=s+m$ are fixed. Write $W=(M^{\mathsf T},D^{\mathsf T})^{\mathsf T}$,
+$J=\operatorname{diag}(I_s,L)$ and
+$\Delta=\operatorname{diag}(J^{-1},N)$. The diagonal entries of $L$
+tend to infinity and $\det L=N$. For each fixed $C$, eventually there
+is no nonzero integral $(u,y)$ with
+\[
+ uM+yD=0,\qquad |u|_\infty,\ |yL^{-1}|_\infty\le C.
+\]
+Separation concerns the long directions only. For boxes $i,j$ with
+$d_i=d_j$, bounded embeddings in both directions are eventually
+excluded at each fixed bound $C$. In one direction such an embedding
+means $bD_j=E' D_i$ with $E'$ integral, $1\le b\le C$ integral and
+$|L_jE'L_i^{-1}|_\infty\le C$ in the maximum entry norm.
+
+In a local basis chart we have
+\[
+ G=\gamma U_W(t)\Delta,\qquad \gamma=[E\mid A\mid\ell]\in H(\Z),
+ \qquad
+ H=\left\{\begin{pmatrix} I_s&B\\0&g\end{pmatrix}
+                  \ \middle|\ g\in\mathrm{SL}_m(\R)\right\}.
+\]
+Here $E$ consists of the first $s$ unit columns and
+$U_W(t)=\left(\begin{smallmatrix}I_{r-1}&tW\\0&1\end{smallmatrix}\right)$.
+The original horizontal row of a local integral row $h$ is $y=hA$.
+Its scaled value $yL^{-1}$ is the horizontal part of $hG$.
+We keep the complete frame $\gamma\bmod b$ and use normalized time
+on $[0,b]$ or on a whole number of such periods. A common multiple
+is understood when several moduli occur.
+
+\subsection{Extracting the polynomial coefficients}
+
+In each box let $G_0/\Gamma_0$ be a fixed compact quotient of a
+connected, simply connected nilpotent Lie group by a lattice. Write
+$\mathfrak g$ for its Lie algebra. We allow
+\begin{equation}\label{nil:input}
+ g_N(y)=\exp\left(\sum_{|\alpha|\le D_0}v_{\alpha,N}y^\alpha\right),
+ \qquad v_{\alpha,N}\in\mathfrak g,
+\end{equation}
+with $D_0\ge1$ fixed and arbitrary real coefficients. A fixed finite
+list in the same box is treated by taking a direct product. For
+example $g^{\kappa_N(y)}z$, with $g,z$ varying in $G_0$ and
+$\kappa_N$ any integral affine form, has this form by the finite
+Baker--Campbell--Hausdorff formula.
+
+We specify the rational coordinates used below. By the Mal'cev basis
+theorem, in the form recalled by Green and Tao in
+\href{https://arxiv.org/pdf/0709.3562v6\#page=11}{\emph{The quantitative
+behaviour of polynomial orbits on nilmanifolds}, Definition~2.1 and
+the following remarks, p.~11}, choose a basis adapted to the lower
+central series in which $\Gamma_0$ has integral coordinates of the
+second kind. Bracketing a basis vector with $\mathfrak g$ lands in
+the span of later vectors. Thus
+\href{https://arxiv.org/pdf/0709.3562v6\#page=53}{Lemmas~A.2(i)
+and A.3, pp.~53--54} give polynomial coordinate changes and group
+operations. To check rationality, consider the second-kind coordinates
+of the commutator of $\exp(uX_i)$ and $\exp(vX_j)$ for two basis
+vectors. These polynomials take integral values on $\Z^2$, so
+interpolation on a sufficiently large integral grid gives rational
+coefficients. The coefficient of $uv$ is $[X_i,X_j]$, since the
+coordinate change has identity linear part and the commutator starts
+in degree two. Consequently the structure constants are rational.
+The two coordinate changes now have rational coefficients and zero
+constant terms. In first-kind coordinates, for a fixed integer
+$K_0\ge1$ we have
+\begin{equation}\label{nil:rational}
+ K_0\Z^{\dim\mathfrak g}\subseteq\log\Gamma_0
+                   \subseteq K_0^{-1}\Z^{\dim\mathfrak g}.
+\end{equation}
+
+Write $\mathfrak g^{(1)}=\mathfrak g$,
+$\mathfrak g^{(j+1)}=[\mathfrak g,\mathfrak g^{(j)}]$,
+let $c$ be the nilpotency class and put
+$\mathfrak g_k=\mathfrak g^{(\lceil k/D_0\rceil)}$ for $k\ge1$.
+Then $[\mathfrak g_i,\mathfrak g_j]\subseteq\mathfrak g_{i+j}$
+and $\mathfrak g_k=0$ for $k>cD_0$. Write
+$L^\alpha=\prod_i L_i^{\alpha_i}$.
+
+\begin{lemma}[Separation of coefficients]\label{nil:extract}
+Every sequence has a subsequence on which, for integral $y$,
+\[
+ g_N(y)\Gamma_0
+    =\sigma_N(y)\,p_N(y)\,\tau(y\bmod q)\Gamma_0,\qquad
+ \log p_N(y)=\sum_{1\le|\alpha|\le cD_0}w_{\alpha,N}y^\alpha .
+\]
+The modulus $q$ and the representatives $\tau$ are fixed, with
+$\log\tau$ rational. On bounded sets of $yL^{-1}$,
+$\sigma_N(y)$ differs uniformly by $o(1)$ from $\sigma(yL^{-1})$
+for a fixed continuous function $\sigma$. There are rational
+subspaces $S_k\subseteq\mathfrak g_k$ with $w_{\alpha,N}\in S_k$
+for $|\alpha|=k$. Every nonzero rational linear functional $\lambda$
+on $S_k$ satisfies
+\begin{equation}\label{nil:divergence}
+ \max_{|\alpha|=k} L^\alpha\|\lambda(w_{\alpha,N})\|
+                   \longrightarrow\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $g_N(0)=b_N\gamma_N^0$ with $\gamma_N^0\in\Gamma_0$ and $b_N$
+in a fixed compact set. Start with the middle factor
+$b_N^{-1}g_N(y)(\gamma_N^0)^{-1}$, whose logarithm has zero constant
+term. Its degree $k$ coefficients belong to $\mathfrak g_k$, since a
+bracket of degree $k$ needs at least $\lceil k/D_0\rceil$ positive-degree
+inputs. We may pass to a subsequence on which $b_N$ converges.
+
+Work in increasing degrees $k$. For the current coefficients
+$v_\alpha$ of degree $k$, pass to a diagonal subsequence so that
+$\max_{|\alpha|=k} L^\alpha\|\lambda(v_\alpha)\|$ is bounded or tends
+to infinity for every rational linear functional on $\mathfrak g_k$.
+Choose a maximal linearly independent family $\lambda_j$ from the
+bounded ones, and rational vectors $e_j$ with
+$\lambda_i(e_j)=\delta_{ij}$. Write
+\[
+ \lambda_j(v_\alpha)=m_{j,\alpha}+\delta_{j,\alpha},
+ \quad m_{j,\alpha}\in\Z,\quad
+ |\delta_{j,\alpha}|=O(1/L^\alpha).
+\]
+Set $E_k(y)=\sum_{j,\alpha}e_j\delta_{j,\alpha}y^\alpha$ and
+$I_k(y)=\sum_{j,\alpha}e_jm_{j,\alpha}y^\alpha$.
+For the current three factors $(\sigma_N,p,\tau_N)$ perform the
+exact update
+\[
+ (\sigma_N,p,\tau_N)\longmapsto
+ \big(\sigma_N\exp E_k,\ \exp(-E_k)p\exp(-I_k),\
+                                      \exp I_k\,\tau_N\big).
+\]
+Initially the outside factors are $b_N$ and the identity, since the
+right lattice factor can be dropped. New brackets in the middle
+factor have degree greater than $k$ and respect the filtration.
+Degree $k$ is now in $S_k=\bigcap_j\ker\lambda_j$. Extend a nonzero
+rational functional on $S_k$ by zero on the span of the $e_j$.
+It reads the same coefficients before and after the update and is
+independent of the chosen $\lambda_j$. Maximality proves
+\eqref{nil:divergence}. Later steps preserve this degree.
+
+There are only finitely many steps. The normalized coefficients in
+each $E_k$ are bounded, so subsequential convergence gives the
+assertion about $\sigma_N$. The logarithm of the right factor is a
+polynomial with coefficients in $D_*^{-1}\Z^{\dim\mathfrak g}$ for
+a fixed $D_*$. If $X$ belongs to this same grid and $Y$ is divisible
+by a sufficiently large fixed integer in integral coordinates,
+then $\log(\exp(-X)\exp(X+Y))\in K_0\Z^{\dim\mathfrak g}$.
+Indeed every surviving term contains $Y$, and all other denominators
+are bounded in the finite bracket expansion. By \eqref{nil:rational}
+the right coset depends only on $X$ modulo a fixed integral grid.
+Taking $q$ sufficiently divisible gives periodicity in $y$ and only
+finitely many possible cosets. A final extraction fixes their
+rational representatives.
+\end{proof}
+
+\subsection{The group of polynomial maps}\label{nil:group}
+
+For $h\in\R^r$ let $V_k$ be the space of scalar homogeneous forms of
+degree $k$ in $h$, with its monomial basis. Generate a Lie algebra of
+polynomial maps by $V_k\otimes S_k$ using pointwise brackets. It is
+\begin{equation}\label{nil:graded}
+ \mathfrak p=\bigoplus_{k=1}^K V_k\otimes T_k,\qquad
+ B_k=\sum_{\substack{i+j=k\\i,j\ge1}}[T_i,T_j],\qquad
+ T_k=S_k+B_k .
+\end{equation}
+In fact products of monomials of degrees $i,j$ span $V_{i+j}$,
+so the degree $k$ part of $[\mathfrak p,\mathfrak p]$ is
+$V_k\otimes B_k$. Here $K\le cD_0$ is the largest nonzero degree,
+with $K=0$ allowed. The group $\mathcal P=\exp\mathfrak p$ uses
+pointwise multiplication. Invertible matrices act by
+$(\rho(C)Z)(h)=Z(hC)$, with the same notation for polynomials in
+the Lie algebra and $\rho_k$ for the action on $V_k$.
+
+Fix rational bases of the $T_k$ and write $\mathfrak p_{\Z}$ for
+integral coordinates in the resulting bases. For a sufficiently
+divisible fixed positive integer $c_*$ define
+\[
+              \Lambda(a)=\exp(c_*a\,\mathfrak p_{\Z}),
+                     \qquad a=1,2,\ldots .
+\]
+These are cocompact lattices. Indeed, in coordinates
+$X\mapsto\exp(c_*aX)$ the multiplication polynomials have integral
+coefficients, since every bracket of length $j\ge2$ acquires a
+factor $(c_*a)^{j-1}$. Reduction in increasing degrees by left
+multiplication gives bounded representatives. Integral unimodular
+changes of variables preserve every lattice. Also choose $c_*$
+so that for every integral $h$ and each of the finitely many $\tau$,
+\begin{equation}\label{nil:eval}
+        \lambda(h)\in\tau\Gamma_0\tau^{-1}
+                         \qquad(\lambda\in\Lambda(1)).
+\end{equation}
+It suffices to clear the denominators of the chosen bases and of
+$\operatorname{Ad}(\tau^{-1})$ and use \eqref{nil:rational}.
+For fixed $a$, reduction of integral coordinates modulo $l$ on
+$\Lambda(a)$ has kernel $\Lambda(al)$. Hence for pairwise coprime
+$l_i$ the map
+\begin{equation}\label{nil:crt}
+ \Lambda(a)/\Lambda(a\textstyle\prod_i l_i)
+            \longrightarrow\prod_i\Lambda(a)/\Lambda(al_i)
+\end{equation}
+is a group isomorphism by coordinatewise Chinese remaindering.
+
+Use the group $\widetilde H=H\ltimes\mathcal P$ with multiplication
+\[
+ (G,Z)(G',Z')=(GG',Z\,\rho(G)Z'),\qquad
+ \widetilde\Gamma(b,a)=\Gamma(b)\ltimes\Lambda(a),
+\]
+where $\Gamma(b)$ is the principal congruence subgroup of $H(\Z)$.
+Take the product of these groups and lattices over the boxes.
+The quotient on the left has compact fibres over the framed
+uncoloured space. It has a finite invariant measure, since $H$ is
+unimodular with a lattice and its action on $\mathfrak p$ has
+determinant one. The latter follows from generation by elementary
+unipotents and free translations. Normalize this measure to $\Pi$.
+In each uncoloured chart it disintegrates as base Haar probability
+and fibre Haar probability on $\Lambda(a)\backslash\mathcal P$,
+box by box.
+
+In one box put $Z_N^0(u,y,l)=p_N(y)^{-1}$. The lifted observation
+$\mathcal N_N(t)$ is represented by
+\[
+ (U_W(t),1)(\Delta,Z_N^0)=(U_W(t)\Delta,Z_N^0),
+\]
+since the last variable is unused. Its period divides $b$. In a
+chart with the original integral basis change $\gamma$, its local
+polynomial representative is
+\begin{equation}\label{nil:read}
+             Z(h)=p_N(hA)^{-1}.
+\end{equation}
+The inverse is essential. By \eqref{nil:eval} the expression
+$Z(h)^{-1}\tau\Gamma_0$ is unchanged under $Z\mapsto\lambda Z$,
+$\lambda\in\Lambda(a)$. If representatives of the uncoloured real
+basis change by $\delta\in H(\Z)$ then the frame changes by left
+multiplication by $\delta$ and $Z$ changes by $\rho(\delta)$.
+Thus on bounded charts, for fixed integral $h$, the original point
+$g_N(hA)\Gamma_0$ is uniformly approximated by
+\begin{equation}\label{nil:point}
+          \sigma(hAL^{-1})Z(h)^{-1}
+                      \tau(hA\bmod q)\Gamma_0 .
+\end{equation}
+This uses uniform continuity of the left action on a compact set
+times the compact quotient. We enlarge $b$ to a multiple of $q$
+when necessary.
+
+\subsection{Haar measure for the lifted observation}
+
+\begin{theorem}[Joint law of polynomial coefficients]\label{nil:haar}
+After the extraction of \cref{nil:extract}, for every fixed $b,a$
+the law of $\mathcal N_N(t)$ tends weakly to $\Pi$. This is the
+product law across boxes. Given the full uncoloured data, the
+coefficient in each local chart has the Haar law on
+$\Lambda(a)\backslash\mathcal P$. The laws at all fixed levels are
+compatible under projection. In particular the finer coefficient
+levels $al_i$, given the old level $a$ and the uncoloured data, are
+conditionally independent for pairwise coprime $l_i$.
+\end{theorem}
+
+\begin{proof}
+Use \cref{homogeneous:haar} to choose times $t_N$ and integral
+changes of basis in $\Gamma(b)$ putting all uncoloured representatives
+in a fixed compact set. The compact polynomial fibres let us choose
+$\widetilde\gamma_N\in\widetilde\Gamma(b,a)$ so that
+\[
+ \widetilde\gamma_N (U_W(t_N),1)(\Delta,Z_N^0)
+\]
+stay in a compact set of the product group. Here and below the
+orbit factors are taken simultaneously in all boxes. The group is
+connected and the orbit subgroup is $\operatorname{Ad}$-unipotent,
+since it acts unipotently both on the base Lie algebra and on each
+space of homogeneous forms. Its value at time $b$ lies in
+$\widetilde\Gamma(b,a)$.
+
+By the periodic criterion in \cref{homogeneous:periods}, it suffices
+to show that for every infinite set of indices the Lie algebra
+$\mathfrak l$ generated by the derivatives of
+\[
+ S_N(t)=\widetilde\gamma_N(U_W(t),1)\widetilde\gamma_N^{-1}
+\]
+on that set is the full Lie algebra. Indeed this gives regularity
+at the identity coset for the inverse flows. In
+\href{https://people.math.osu.edu/shah.595/limitmeasures.pdf\#page=4}{Mozes
+and Shah, \emph{On the space of ergodic invariant measures of unipotent
+flows}, Corollary~1.5 and the preceding definitions, pp.~3--4},
+the averaging times can then be arbitrarily large multiples of the
+period. Passing to the inverse quotient and translating by the
+convergent centred representatives along a further subsequence yields
+the claimed measure.
+
+Fix any such infinite set. The algebra $\mathfrak l$ is rational,
+since the lattice elements have rational coordinates and
+conjugation has rational differential there. We use $\mathfrak h$
+and $\mathfrak p$ also for the direct sums over all boxes.
+By \cref{homogeneous:generation} applied to these same base
+representatives, $\mathfrak l$ projects onto $\mathfrak h$.
+Write $\mathfrak w=\mathfrak l\cap\mathfrak p$. In the abelianization
+\[
+ V=\mathfrak p/[\mathfrak p,\mathfrak p]
+     =\bigoplus_{\text{boxes}}\bigoplus_k V_k\otimes(T_k/B_k)
+\]
+the image $W'$ of $\mathfrak w$ is the kernel of the projection
+of the image of $\mathfrak l$ onto $\mathfrak h$. In particular
+$W'$ is rational and invariant under $\mathfrak h$.
+
+\smallskip
+\noindent\emph{Ordinary variables.}
+Set $u=0$ in every form, giving the ordinary spaces $V_k^0$ in
+$m$ variables $x$. Suppose the image of $W'$ in the sum of these
+ordinary spaces with their multiplicities is proper. Then in some
+one box and degree $k$ a nonzero rational functional $\lambda$ on
+$T_k/B_k$ annihilates the corresponding combination of ordinary
+forms in $W'$.
+
+Here is the representation argument for this assertion. For a fixed
+box write $\pi$ for the infinitesimal action of $\mathfrak{sl}_m$.
+For bases $X_i,Y_i$ dual under the trace form its quadratic Casimir
+operator on ordinary forms of degree $k$ is
+\[
+ \sum_i\pi(X_i)\pi(Y_i)
+   =\sum_{a,b} x_a\partial_b\,x_b\partial_a
+             -\frac1m\left(\sum_a x_a\partial_a\right)^2
+   =c_k\,\mathrm{Id},\qquad c_k=\frac{k(m-1)(m+k)}m .
+\]
+The formula follows by subtracting the scalar-matrix direction
+from the trace pairing on all matrices. These eigenvalues are
+distinct and nonzero for $k\ge1$, and the operator vanishes on
+the other boxes. Polynomial interpolation separates the boxes and
+degrees. A rational traceless diagonal matrix with generic entries
+then separates the monomials of a fixed degree, since two different
+exponent vectors of equal sum cannot differ by a constant vector.
+The operators $x_a\partial_b$ transfer powers between variables in
+both directions, so the same rational multiplicity subspace occurs
+at each monomial. A proper multiplicity subspace has the required
+annihilator.
+
+\smallskip
+\noindent\emph{The possible graph.}
+Let $Z_\lambda^0$ denote the additive coordinate of $Z\in\mathcal P$
+obtained by passing to $V$, setting $u=0$ and applying $\lambda$ in
+the chosen summand. In the corresponding image of $\mathfrak l$,
+this coordinate is a rational linear function
+$\psi:\mathfrak h\to V_k^0$ of the base, with
+\[
+       \psi([X,Y])=\pi(X)\psi(Y)-\pi(Y)\psi(X).
+\]
+Only the selected ordinary block acts on $V_k^0$. The other box
+algebras are perfect, because $\mathfrak{sl}_m$ is perfect and its
+brackets with the free rows span those rows. Hence $\psi$ vanishes
+there. On the selected $\mathfrak{sl}_m$ put
+\[
+          v=c_k^{-1}\sum_i\pi(X_i)\psi(Y_i).
+\]
+It is rational and $\psi(X)=\pi(X)v$. To see this, apply $\pi(X)$
+to the sum. The two terms with $[X,X_i]$ and $[X,Y_i]$ cancel by
+invariance of the trace pairing, leaving $c_k\psi(X)$.
+On free translations write $\mathcal J(B)=\psi(B)$. The bracket
+identity gives $\mathcal J(-BX)=\pi(X)\mathcal J(B)$, whence
+\[
+     \mathcal J(Bg^{-1})=R(g)\mathcal J(B)
+\]
+by connectedness, where $R(g)$ denotes the action on $V_k^0$.
+This retains any possible intertwining map in dimension two.
+
+For $G=\left(\begin{smallmatrix}I_s&B\\0&g\end{smallmatrix}\right)$
+the map to the affine group of $V_k^0$ given by
+\[
+       (G,Z)\longmapsto
+       \big(R(g),\, Z_\lambda^0-\mathcal J(Bg^{-1})\big)
+\]
+is a homomorphism. Indeed the normalized free block of a product
+is $B_1g_1^{-1}+B_2g_2^{-1}g_1^{-1}$. On $\mathfrak l$ the
+translation differential is $\pi(X)v$, so each $S_N(t)$ fixes
+$-v$ in this action. If $(R(g(t)),z(t))$ denotes the image of
+$\widetilde\gamma_N(U_W(t),1)(\Delta,Z_N^0)$, then
+\[
+                      R(g(t))^{-1}(z(t)+v)
+\]
+is independent of $t$. It is bounded at $t_N$. At time zero it equals
+\begin{equation}\label{nil:origin}
+ R(\operatorname{diag}(L^{-1},N))^{-1}
+      \big(P_{\lambda,N}+R(g_{\gamma,N})^{-1}(z_{\gamma,N}+v)\big),
+\end{equation}
+where $(R(g_{\gamma,N}),z_{\gamma,N})$ is the image of
+$\widetilde\gamma_N$ and $P_{\lambda,N}=(Z_N^0)_\lambda^0$.
+The second term in parentheses has a common bounded denominator
+independent of $N$. This follows from rationality of the fixed maps,
+integrality of $g_{\gamma,N}$ and its inverse, and the fixed rational
+logarithm lattice. A pure horizontal monomial $y^\alpha$ in
+\eqref{nil:origin} has its coefficient multiplied by $L^\alpha$.
+The corresponding coefficient in $P_{\lambda,N}$ is
+$-\lambda(w_{\alpha,N}\bmod B_k)$. Since $S_k+B_k=T_k$,
+the pullback of $\lambda$ is nonzero on $S_k$. Multiplying it by
+the common denominator contradicts \eqref{nil:divergence}.
+This proves surjectivity onto all ordinary summands.
+
+\smallskip
+\noindent\emph{Free variables and brackets.}
+Filter $V$ by the minimum number of free variables in its monomials,
+counted with multiplicity. A free derivative $uB\cdot\nabla_x$
+increases this number by one. In one selected summand, lift
+$(xw)^k$ with $w\ne0$ to $W'$ so that every other ordinary component
+is zero. Apply $j$ free derivatives, choosing each $Bw$ to be any
+prescribed unit column. Modulo terms with at least $j+1$ free
+factors, the result in that summand is
+\[
+       \frac{k!}{(k-j)!}\,u_{i_1}\cdots u_{i_j}(xw)^{k-j},
+                           \qquad 0\le j\le k .
+\]
+All other summands vanish at this grade. Pure powers span the forms
+of a given degree, by comparison of coefficients in $w$. Thus $W'$
+surjects at every grade and equals $V$.
+
+Finally $\mathfrak p=\mathfrak w+[\mathfrak p,\mathfrak p]$.
+If $\mathfrak p=\mathfrak w+\mathfrak p^{(j)}$, taking brackets
+shows $[\mathfrak p,\mathfrak p]\subseteq
+\mathfrak w+\mathfrak p^{(j+1)}$ since $\mathfrak w$ is a subalgebra.
+Nilpotence gives $\mathfrak w=\mathfrak p$. This completes the
+generation argument.
+
+The conditional Haar assertion follows from the disintegration
+above, also at every finer uncoloured level. In a common chart,
+given an old representative $Z$, its lifts to level $al$ have the
+form $\delta Z$ with $\delta$ uniform in
+$\Lambda(al)\backslash\Lambda(a)$. Formula \eqref{nil:crt}
+proves conditional independence. All statements about the full
+frame may equivalently be read at the finitely many levels used
+in a given test.
+\end{proof}
+
+\subsection{Rational changes of time and central characters}
+
+We record the effect of two time changes in the charts of
+\cref{homogeneous:actions}. Write $P_p=\operatorname{diag}(I_{r-1},p)$.
+For $v=bj/p$, and with primes marking the output chart, we have
+\begin{equation}\label{nil:transport}
+ \begin{array}{c|ccc}
+ \text{time} & G' & C & Z'\\ \hline
+ t+v & CG & \gamma' U_W(v)\gamma^{-1} & \rho(C)Z\\[2pt]
+ pt  & CGP_p & \gamma'P_p^{-1}\gamma^{-1} & \rho(C)Z .
+ \end{array}
+\end{equation}
+In the second row $U_W(t)\Delta P_p=P_p U_W(pt)\Delta$.
+The formulas for $Z'$ follow from \eqref{nil:read}, since
+$U_W(v)$ and $P_p$ leave the horizontal unit columns unchanged.
+
+Here $pC$ is integral. For fixed $p$ the matrix $C$ can be chosen
+using only a finite uncoloured level. To see this in the first row,
+lift the input frame and $W$ modulo $bp^2$ to fixed integral
+representatives $\gamma_0\in H(\Z)$ and $W_0$. With
+$C=U_{W_0}(v)\gamma_0^{-1}$ the matrix
+$\gamma'=C\gamma U_W(-v)$ is integral and congruent to $I$ modulo
+$b$, by clearing the two factors of $p$. For the second row use
+$C=P_p^{-1}\gamma_0^{-1}$ and $\gamma'=C\gamma P_p$.
+Further integral changes into the chosen output chart simply left
+multiply $C$. These constructions agree in overlapping charts up
+to the same changes of representative. We may fix the residues of
+$W$ at every fixed modulus by subsequence extraction. If $K_*$ is
+at least the largest degree in any box, then
+\begin{equation}\label{nil:fine}
+                 \rho(C)\Lambda(ap^{K_*})\subseteq\Lambda(a),
+\end{equation}
+by the degree of each homogeneous block. Thus the two observations
+at any fixed $p$ can be read together on a fixed finer level. Local
+formulas are continuous on each sheet, or one can partition into
+charts with Haar-null boundaries. The time period for the input can
+be enlarged to accommodate all these fixed levels.
+
+In a box of highest degree $K>0$, the subgroup with Lie algebra
+$\mathcal C_K=V_K\otimes T_K$ is central in $\mathcal P$.
+In an uncoloured chart its translations act through the torus
+$\mathcal C_K/(c_*a\mathcal C_{K,\Z})$, where the subscript denotes
+integral coordinates. A continuous compactly supported test can be
+localized to finitely many such charts and uniformly approximated
+there by finite sums of central Fourier modes. Indeed convolution
+in the central torus with product Fej\'er kernels converges uniformly
+on the compact support enlarged by that torus. A mode of frequency
+$\xi$ acquires the factor
+\[
+     \exp\big(2\pi\mathrm i\,\langle \xi,z\rangle/(c_*a)\big)
+                  \quad\text{under translation by }\exp z
+\]
+for an integral dual vector $\xi$. The zero mode descends to the
+quotient by this layer, with the projected lattice. All laws and
+time-change formulas descend as well.
+
+Given all required uncoloured data and the input coefficient at
+level $a$, the conditional mean of an output mode is zero unless
+\begin{equation}\label{nil:integer}
+                    \eta=\rho_K(C)^*\xi
+                       \quad\text{is integral}.
+\end{equation}
+Here the dual denotes precomposition of a functional with the
+indicated linear operator, acting separately on each coefficient
+direction in $T_K$. Indeed, in the uniform lifts of \cref{nil:haar}
+one may multiply on the left by $\exp(c_*a z)$ for any integral
+$z\in\mathcal C_K$. This fixes the old level and multiplies the
+output by $\exp(2\pi\mathrm i\langle\eta,z\rangle)$. Centrality
+prevents any change to lower layers. This argument uses the
+unweighted Haar law alone.
+
+\subsection{Projection under common translations}
+
+Fix $b,a$ and let $p$ run through primes not dividing $b$. For
+each fixed $p$ the table limit is taken first, with stabilized
+residues as above. Pass to a sequence of primes on which the
+following choices stabilize. Remove a whole box when $D\not\equiv
+0\bmod p$. In each remaining box retain the ordinary block. The
+rows $u\in\Z^s$ with $uM\equiv0\bmod p$ eventually form, in the
+sense of eventual membership of each fixed $u$, a saturated submodule.
+Indeed we stabilize these countably many tests by a diagonal choice,
+and each fixed nonzero integer is eventually invertible modulo $p$.
+Use a fixed integral unimodular free basis in which this submodule
+is spanned by a subset of coordinate rows. Retain those rows and
+remove the other free rows. The notation now refers to this basis.
+
+Let $\mathcal R$ be the resulting projection. On a surviving box it
+takes the indicated submatrix of the base and frame, and restricts
+a polynomial by setting the removed free variables equal to zero.
+The block form of $H$ makes these maps compatible with $\rho$.
+Restriction is onto on the polynomial group and on every polynomial
+lattice, by extension using just the retained variables. Denote by
+$P_0F$ the conditional expectation of a test $F$ under $\Pi$ given
+$\mathcal R$, regarded as a function of the retained observation.
+
+For clarity, $P_0$ carries continuous compactly supported functions
+to continuous compactly supported functions. For a surviving box use
+a local retained base and represent the missing free rows modulo
+$b\Z^m g$ as in \cref{homogeneous:charts}. Over a fixed base, the
+kernel of polynomial restriction consists of the terms containing
+removed variables in logarithmic coordinates. The kernel is normal,
+and extension by retained variables gives a group section preserving
+the lattice. Over a local representative of the retained polynomial,
+integrate on the left quotient of the kernel by its lattice.
+This is a compact fibre with Haar probability, as follows also by
+the triangular degree coordinates. Together these integrations give
+the conditional law, with continuous dependence in local charts.
+Removed boxes are simply integrated against their probability
+laws. Compact support follows by projecting the original support.
+
+\begin{proposition}[Common prime translations]\label{nil:shift}
+For continuous compactly supported tests $F_1,F_2$ at the fixed
+levels, uniformly in $1\le j<p$,
+\begin{align}
+ \lim_{N\to\infty}\E_t
+    F_1(\mathcal N_N(t))\overline{F_2(\mathcal N_N(t+bj/p))}
+ &=\int (P_0F_1)\overline{(P_0F_2)}\,d(\mathcal R_*\Pi)
+                                  +o_{p\to\infty}(1).
+ \label{nil:pair}
+\end{align}
+In particular, for each such $F$,
+\begin{equation}\label{nil:average}
+ \lim_{p\to\infty}\limsup_{N\to\infty}
+ \left\|\frac1p\sum_{j=0}^{p-1}F(\mathcal N_N(t+bj/p))
+                -(P_0F)(\mathcal R\mathcal N_N(t))\right\|_{L^2(dt)}=0 .
+\end{equation}
+The norm uses normalized time over a period. For a product test
+across boxes $P_0$ acts separately in the boxes.
+\end{proposition}
+
+\begin{proof}
+The retained observation is unchanged by each translation for
+all sufficiently large $p$ and then sufficiently large $N$.
+Indeed the retained shear is integral and congruent to $I$ modulo
+$b$, and it fixes $Z_N^0$. Projection commutes with the actual
+orbit, since $p_N$ only reads the horizontal variables.
+For the uncoloured data \eqref{nil:pair} is
+\cref{homogeneous:mixing}. In particular its two-time limit consists
+of independent draws conditional on the common retained data.
+For fixed $p$ the lifted two-time limit exists by
+\eqref{nil:transport} and \cref{nil:haar}.
+
+Induct on the number of nonzero degree layers, taking one box and
+its current highest degree $K$. Localize both tests in uncoloured
+charts and expand in its central torus. A retained frequency means
+one pulled back from restriction to the retained variables, or the
+zero frequency if the whole box is removed. We first show that a
+nonretained output frequency has vanishing limiting correlation,
+even with an arbitrary input test at the old level.
+
+On the two compact chart supports $C=G'G^{-1}$ is bounded. Condition
+\eqref{nil:integer} leaves only finitely many possible $\eta$ and
+requires
+\begin{equation}\label{nil:match}
+                       \rho_K(G)^*\eta=\rho_K(G')^*\xi .
+\end{equation}
+Select a nonretained coefficient direction of $\xi$, and use the
+same letters for this block. The corresponding equality is closed
+on the compact chart supports. It has probability zero under the
+limiting uncoloured pair law. Indeed evaluate it on $(hz)^K$,
+for a column $z$ with nonzero ordinary part. The right side is
+$Q_\xi(G'z)$, where $Q_\xi(w)=\xi((hw)^K)$ is a nonzero homogeneous
+polynomial, as pure powers span $V_K$. If the whole box is removed,
+$G'z$ has a density conditional on the first observation. The map
+from $\mathrm{SL}_m(\R)$ to the image of a nonzero column is a
+submersion for $m\ge2$, and the free rows give independent continuous
+coordinates in charts. Thus this polynomial takes any prescribed
+value with probability zero.
+
+If only free rows are removed, $Q_\xi$ depends genuinely on a
+removed coordinate. Fix the retained rows of $G'$. Their independence
+as vectors makes the map from $z$ to the retained entries of $G'z$
+surjective. Some rational $z$ with nonzero ordinary part therefore
+leaves a nonconstant polynomial in the missing entries, since
+failure is a proper algebraic condition. There are only countably
+many such choices to consider. The missing entries have a joint
+density conditional on the first observation and the retained
+data, again giving probability zero. Taking the upper limit on the
+closed sets \eqref{nil:match} and using the uniform uncoloured law
+proves the required vanishing. The inverse translation treats a
+nonretained input frequency as well. Each such mode also has
+conditional mean zero given $\mathcal R$, by translation along the
+removed central directions.
+
+For a removed box only the zero modes remain and we can pass to
+the quotient by the top layer. For a surviving box let
+$\overline{\mathcal N}$ denote that quotient. A mode with retained
+frequency can be written locally as a finite sum of products
+\begin{equation}\label{nil:factor}
+                 f(\overline{\mathcal N})\,
+                              \psi(\mathcal R\mathcal N).
+\end{equation}
+To verify this, choose bases for the retained rows first and complete
+them locally by the removed rows. On the retained quotient with
+the top layer removed, cover the relevant compact set by local
+sections of the retained central torus bundle. Multiply its local
+characters of the specified frequency by square roots of a subordinate
+partition of unity, with supports inside the section domains.
+This gives functions $\psi_i$ extending by zero and satisfying
+$\sum_i|\psi_i|^2=1$ on that set. Multiplication of the original
+mode by $\overline{\psi_i}\circ\mathcal R$ makes it invariant under
+the entire top torus. This gives \eqref{nil:factor} after summing,
+since the top lattice maps onto the retained top lattice.
+
+For two such products the factors $\psi_1,\psi_2$ are read on the
+same retained observation. Conditional on the full input with the
+top layer removed, including the finer levels needed to read both
+lower observations, the retained top torus at the old level is
+uniform. Indeed one first fills in the full top torus at the finer
+level by Haar measure and projects onto the retained old torus.
+Consequently $\psi_1\overline{\psi_2}$ can be replaced by its fibre
+integral, a function of the retained lower data. Apply induction
+to the two lower tests with this function absorbed into the first.
+This gives exactly the right side of \eqref{nil:pair}, since the
+same uniform conditional law implies
+\[
+ P_0\big(f(\overline{\mathcal N})\psi(\mathcal R\mathcal N)\big)
+       =\psi(\mathcal R\mathcal N)\,
+           \E_\Pi[f(\overline{\mathcal N})\mid
+                                \mathcal R\overline{\mathcal N}] .
+\]
+This completes the induction and uniform approximation removes
+the Fourier truncations.
+
+Finally expand the squared norm in \eqref{nil:average}. The equal
+shifts contribute $O(1/p)$ to the squared average, every distinct
+pair reduces to \eqref{nil:pair} by periodicity, and the cross term
+uses the exact invariance of $\mathcal R\mathcal N_N$ and
+\cref{nil:haar}. The limiting terms cancel. Product disintegration
+gives the last assertion.
+\end{proof}
+
+\subsection{A first moment for polynomial observations}
+
+Let $X$ consist of at most $N$ distinct positive integer speeds with no
+restriction on their height or common divisor. Let $Y\subseteq X$ be
+far from every box in the sense of \eqref{remote:far}. At each rational
+centre keep the slowest row of the whole of $X$. Thus for $x\in Y$
+and $0\le u\le B$, with $B$ fixed, put
+\begin{equation}\label{nil:weight}
+ \begin{aligned}
+ A_x(c)&=\ind_{\{\text{there is no }y\in X
+                          \text{ with }y<x\text{ and }yc\in\Z\}},\\
+ U_{x,u}(t)&=\sum_{j\in\Z}A_x(-j/x)
+                            \ind_{\{|N(xt+j)|\le u\}}.
+ \end{aligned}
+\end{equation}
+The choice is made before restricting to $Y$ or to any subset of it.
+
+\begin{theorem}[Polynomial observations and retained centres]
+\label{nil:first}
+Use the family of boxes of this section at a fixed complete frame
+level $b$. In bounded injective charts take a fixed bounded function
+of the real data and the frames, continuous almost everywhere for
+the base Haar law, including the cutoff to the charts. Multiply it
+by a fixed finite number of factors of the form
+\[
+             f_N\big(g_N(hA)\Gamma_0\big).
+\]
+In each factor $h$ is a fixed local integral row of the corresponding
+box, $g_N$ is as in \eqref{nil:input} on a fixed compact nilmanifold,
+and the $f_N$ are uniformly bounded and equicontinuous. Repeated and
+dependent rows are allowed. For such a test $F_N$, or a fixed finite
+sum of them,
+\begin{equation}\label{nil:rowwise}
+ \sum_{x\in Y}\sup_{0\le u\le B}
+    \left|\E_t F_N U_{x,u}-\E_t F_N\,\E_t U_{x,u}\right|=o(1).
+\end{equation}
+In particular this applies to $g_N(y)=g^{\kappa_N(y)}z$ with $g,z$
+varying and with any varying integral affine form $\kappa_N$.
+The estimate counts overlaps between distinct centres with
+multiplicity.
+\end{theorem}
+
+\begin{proof}
+First fix $0<u\le B$ and any $S\subseteq Y$, which may vary with
+$N$. Write
+\[
+ U_R=\sum_{x\in S}U_{x,u/R},\qquad
+ \lambda_N=\E U_1,\qquad \beta_N=|S|/N .
+\]
+By \cref{remote:first} with the selection \eqref{remote:slowest},
+for fixed $R\ge1$ and bounded almost everywhere continuous
+uncoloured tests $\phi$ at any fixed frame level, we have
+\begin{equation}\label{nil:base}
+ \begin{aligned}
+  \E U_R&=\lambda_N/R,\qquad 0\le\lambda_N\le 2u\beta_N,\\
+  \E U_R^2&\le\lambda_N/R+(2u\beta_N/R)^2,\\
+  \E\big[U_R\,\phi(\mathcal X_N)\big]
+       &=(\lambda_N/R)\int\phi\,d\nu+o(1).
+ \end{aligned}
+\end{equation}
+Here $\mathcal X_N$ denotes the uncoloured observation and $\nu$ its
+limiting law at the level used. Only $S$ needs the far condition in
+this application.
+
+Pass from any subsequence to one on which $\lambda_N\to\lambda$,
+the residues of the generating columns stabilize at each fixed
+modulus, and \cref{nil:extract} holds for the joint polynomial in
+each box. By compactness and equicontinuity we can also assume that
+all the $f_N$ converge uniformly to continuous functions. By
+\eqref{nil:point}, on the charts the required factors differ uniformly
+by $o(1)$ from fixed continuous functions of the lifted variables
+at a sufficiently large fixed level. Indeed $hAL^{-1}$ stays bounded,
+and the right factor needs only the frame modulo $q$. Use a common
+multiple of $b$ and all these moduli for the time period. This does
+not change the original expectations. With the cutoffs, the resulting
+fixed test $F$ is continuous $\Pi$-almost everywhere. The uniform
+errors in the weighted expectations cost $o(1)$ by \eqref{nil:base}.
+
+It suffices to prove at every fixed pair of levels that
+\begin{equation}\label{nil:fixed}
+             \E_t F(\mathcal N_N(t))U_1(t)
+                     \longrightarrow \lambda\int F\,d\Pi .
+\end{equation}
+We may prove this first for continuous compactly supported $F$.
+Such tests approximate a bounded almost everywhere continuous test
+in $L^2(\Pi)$. By \cref{nil:haar} the squared errors have the same
+limiting integrals under actual time, so Cauchy--Schwarz and
+\eqref{nil:base} justify the extension. Localize in uncoloured charts
+and use the central Fourier approximation above. Induct on the
+number of nonzero degree layers over all boxes. With none, the result
+is \eqref{nil:base}. A zero mode in the top degree of a chosen box
+descends to the quotient by that layer. All unweighted laws, lattices
+and time changes needed in the induction descend with it. Consider
+a nonzero mode of that degree $K$, normalized to have modulus at
+most one. Its Haar integral is zero. We show its weighted integral
+also tends to zero.
+
+\smallskip
+\noindent\emph{Multiplication and the centre rule.}
+For a nonempty finite set of primes $\mathcal S$, set
+$D_*=\sum_{p\in\mathcal S}1/p$. For every bounded periodic test
+$H$ with an integral period,
+\begin{equation}\label{nil:multiply}
+ \E_t H(t)U_1(t)=
+ \frac1{D_*}\sum_{p\in\mathcal S}\E_t H(pt)U_p(t)
+       +O\left(\frac{u\beta_N\|H\|_\infty}{\sqrt{D_*}}\right).
+\end{equation}
+In fact, choose a period $T$ divisible by the period of $H$ times
+$\prod_{p\in\mathcal S}p$. Multiply each summand indexed by $j$
+in \eqref{nil:weight} by
+$D_*^{-1}\sum_{p\in\mathcal S}\ind_{\{p\mid j\}}$.
+For a given $x$, the unrestricted $j$ modulo $xT$ have equal arc
+masses $2u/(NxT)$, joining pieces across the period endpoints.
+The multiplier has mean one and variance at most $1/D_*$ on these
+residues by the Chinese remainder theorem, including when $p\mid x$.
+Ignoring $A_x$ when bounding the absolute error thus costs at most
+$2u\beta_N\|H\|_\infty/\sqrt{D_*}$.
+
+For the term $p\mid j$ substitute $j=pj'$ and $t=pt'$. The new
+normalized integral has period $T/p$ and weight $U_p(t')$ with
+$A_x(-pj'/x)$ in place of $A_x(-j'/x)$. This modified weight is at
+most $U_p$, because every slower row integral at $c$ remains integral
+at $pc$. Taking $H=1$ and using $\E U_p=\lambda_N/p$ bounds the sum
+of the mean differences divided by $D_*$ by $2u\beta_N/\sqrt{D_*}$.
+Nonnegativity pays for the replacement for general $H$, proving
+\eqref{nil:multiply}. All the resulting integrals can again use any
+common multiple of the required periods.
+
+
+\smallskip
+\noindent\emph{One exceptional set for a whole prime interval.}
+Use $H(t)=F(\mathcal N_N(t))$. In the chosen box select a nonzero
+block $\xi$ of the frequency, in one basis direction of $T_K$.
+Write $G$ for an input representative and $G_p=C_p G P_p$ for the
+representative in the output chart at $pt$. If this output meets
+the support of $F$ and $\eta=\rho_K(C_p)^*\xi$ is integral, then
+$\eta\ne0$ and
+\[
+    \rho_K(G_p)^*\xi=\rho_K(P_p)^*\rho_K(G)^*\eta .
+\]
+The left hand side has norm at most a fixed $C$ by compact support.
+Use the Euclidean norm in the dual monomial basis. In that basis
+$\rho_K(P_p)^*$ multiplies each component with $j$ copies of the
+last variable by $p^j$. Write $\operatorname{pr}_v$ for the projection
+onto all components with $j\ge1$. For every $p\in[P,2P)$ the
+integrality exception lies in the same event
+\begin{equation}\label{nil:exception}
+ E_P=\left\{\begin{array}{l}
+     \text{there exists }0\ne\eta\in V_{K,\Z}^*\text{ with }
+              |\rho_K(G)^*\eta|\le C,\\
+     \hfill |\operatorname{pr}_v\rho_K(G)^*\eta|\le C/P
+          \end{array}\right\}.
+\end{equation}
+Here $V_{K,\Z}^*$ is the integral dual in the monomial basis. A
+different integral basis for $G$ permutes the possible $\eta$, so
+this is a measurable uncoloured event.
+
+We have $\nu(E_P)\to0$. Indeed for fixed $G$ the first bound allows
+only finitely many $\eta$. If the second bound holds for one such
+$\eta$ for arbitrarily large $P$, its pure last component vanishes,
+giving
+\[
+                       \eta\big((h G e_r)^K\big)=0 .
+\]
+This is a nonzero polynomial equation in the last column $G e_r$,
+since pure powers span $V_K$. The last column has a density in every
+base chart. In the ordinary block the last column map on
+$\mathrm{SL}_m(\R)$ is a submersion for $m\ge2$, and the free block
+adds unrestricted entries. The union of these null sets over integral
+$\eta\ne0$ is null. This argument needs no uniform bound for the
+number of possible dual vectors over the noncompact base.
+
+\smallskip
+\noindent\emph{Concentration before weighting.}
+Take a fixed finite union of dyadic prime intervals $[P,2P)$.
+For these primes, read all the values at $pt$ in
+\eqref{nil:multiply} at common finer levels using
+\eqref{nil:transport} and \eqref{nil:fine}. Take a further joint weak
+limit of this input and the finitely many $U_p,U_P$ as $N\to\infty$.
+Tightness follows from \cref{nil:haar} and \eqref{nil:base}. Write
+$V_R$ for a limiting weight. Its first moment passes to the limit by
+uniform integrability, and its second moment is bounded by truncation.
+The weights remain nonnegative and nonincreasing in $R$, since
+these are closed conditions. In particular
+\begin{equation}\label{nil:marginal}
+ \E V_P^2\ll_B P^{-1},\qquad
+ \E V_P=\lambda/P,\qquad
+ \E V_P\ind_{E_P}=(\lambda/P)\nu(E_P).
+\end{equation}
+For the last identity, the continuous uncoloured tests in
+\eqref{nil:base} identify the entire $V_P$-weighted marginal in the
+limit, so \eqref{nil:exception} needs no boundary assertion. The
+products in \eqref{nil:multiply} also pass to the limit, by truncation
+and the almost everywhere continuous local transport formulas.
+
+In this limit write $F_p$ for the observation of the mode at $pt$.
+Put $X_p=\ind_{E_P^c}F_p$ for $P\le p<2P$. Condition on the
+uncoloured input at the common finer level and the polynomial input
+at the original level $a$. Under the unweighted law the $X_p$ are
+conditionally independent by \cref{nil:haar}, since $F_p$ uses only
+the lift at $ap^{K_*}$. They have modulus at most one and conditional
+mean zero by \eqref{nil:integer} and \eqref{nil:exception}. No weight
+$V_R$ is included in this conditioning.
+
+Let $p_1<\cdots<p_J$ be the primes of the interval. For $\epsilon>0$
+the resulting unweighted estimate is
+\begin{equation}\label{nil:prefix}
+ \Pr\left\{\max_{j\le J}
+         \left|\sum_{i\le j}X_{p_i}\right|>\epsilon J\right\}
+                     \le 4J\exp(-\epsilon^2J/4).
+\end{equation}
+For either real component, convexity on $[-1,1]$ bounds its conditional
+exponential moment at $\theta$ by $\cosh\theta\le\exp(\theta^2/2)$.
+Multiply for a prefix and optimize at threshold $\epsilon J/\sqrt2$.
+Sum over the two signs, two components and $J$ prefixes.
+
+On each sample, summation by parts gives
+\[
+     \left|\sum_{i=1}^J X_{p_i}V_{p_i}\right|
+           \le V_P\max_{j\le J}\left|\sum_{i\le j}X_{p_i}\right|.
+\]
+On $E_P$ use $J V_P$ for the original sum. Off $E_P$ bound the
+last maximum by $\epsilon J$ except on the event in
+\eqref{nil:prefix}, where it is at most $J$. By \eqref{nil:marginal}
+and Cauchy--Schwarz,
+\begin{equation}\label{nil:cost}
+ \frac P J\left|\E\sum_{i=1}^J F_{p_i}V_{p_i}\right|
+ \le \lambda\big(\nu(E_P)+\epsilon\big)
+          +O_B\left(\sqrt{PJ}\exp(-\epsilon^2J/8)\right).
+\end{equation}
+This bound applies to every joint limit, including one attaining
+the limit superior of the error.
+
+Use full dyadic intervals with $J\ge\sqrt P$ and take
+$\epsilon=J^{-1/4}$. The right side of \eqref{nil:cost} tends to zero
+as $P\to\infty$. The discarded intervals have a finite sum of
+reciprocals of primes, bounded by $\sum_{j\ge0}2^{-j/2}$. The sum
+over all primes diverges, since the finite Euler products for the
+harmonic series are unbounded. Each selected interval contributes at
+least $J/(2P)$ to $D_*$. Hence we can first take the table limit for
+each finite collection, and then send both its smallest $P$ and
+$D_*$ to infinity. Equations \eqref{nil:multiply} and \eqref{nil:cost}
+give zero limiting contribution for the nonzero mode. This completes
+the induction proving \eqref{nil:fixed}.
+
+\smallskip
+\noindent\emph{Uniformity over the rows.}
+Returning to the original tests by the approximation above and
+\cref{nil:haar}, we obtain
+\[
+      \E F_N U_1-\lambda_N\E F_N=o(1)
+\]
+for every choice of $S$, since every subsequence admitted the
+extractions used in the proof. Write $e_x(u)$ for the expression
+inside the absolute value in \eqref{nil:rowwise}. Choosing $S$ by
+the positive and negative signs of its real and imaginary parts
+in turn gives $\sum_{x\in Y}|e_x(u)|=o(1)$ at fixed $u$. At $u=0$
+the error is zero. For a common bound $M$ on $|F_N|$ we have
+\[
+   |e_x(u)-e_x(u')|\le 4M|u-u'|/N
+\]
+by the at most $x$ retained centres modulo $x$. On a fixed mesh
+of $[0,B]$ the maximum is bounded by the sum over the mesh. Replacing
+the mesh by the whole interval adds at most $4M$ times its spacing
+after summation over $Y$. Let $N$ tend to infinity before refining
+the mesh to prove \eqref{nil:rowwise}.
+\end{proof}

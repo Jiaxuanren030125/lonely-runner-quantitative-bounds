@@ -1,0 +1,603 @@
+\section{Separating additive structure from a near cover}
+\label{boxes:section}
+
+We work at the original denominator \(N\to\infty\).  Let \(W\) consist
+of at most \(N\) distinct positive integer speeds, with no restriction
+on their heights or common divisor.  For a set \(S\) of speeds write
+\[
+  E_+(S)=\#\{(a,b,c,d)\in S^4:a+b=c+d\}.
+\]
+All expectations in this section use one common uniform time on
+\(\T=\R/\Z\), except where independent phases are specified.
+
+For a partition \(W=X\sqcup Y\), retain at each rational centre \(c\)
+the least \(v\in X\) with \(vc\in\Z\), if it exists.  For
+\(\mathbf r=(r_v)_{v\in X}\in[0,1]^X\) let \(U_X(\mathbf r)\) count the
+retained arcs containing the time, with time half-width \(r_v/(Nv)\).
+The selection is made in \(X\) before any widths are changed.  In
+particular \(U_X=U_X(\mathbf 1)\) counts the different active centres
+in \(X\), since the arcs about a common centre are nested at full width.
+For \(\mathbf b=(b_y)_{y\in Y}\in[0,1]^Y\) put
+\[
+ J_Y(\mathbf b)=\ind_{\{\exists\,y\in Y:\ \|yt\|\le b_y/N\}},
+ \qquad G_N(Y)=1-\E J_Y(\mathbf 1).
+\]
+Here all \(Y\) rows are tested.  Each width vector is deterministic
+and may depend on the table.
+
+\begin{proposition}\label{boxes:decomposition}
+Suppose \(G_N(W)\to0\) and, for a fixed \(b>1\),
+\[
+ P_b(W)=
+ \#\{(v,w)\in W^2:v\ne w,\ \max(v,w)/\gcd(v,w)<N^b\}=o(N^2).
+\]
+There is a subsequence with partitions \(W=X\sqcup Y\) such that
+\[
+ \begin{gathered}
+ E_+(X)=o(N^3),\qquad G_N(Y)\longrightarrow\beta>0,\\
+ |X|/N\longrightarrow x,\qquad
+ \E U_X\longrightarrow x_0,\qquad 1\le x_0\le 2x .
+ \end{gathered}
+\]
+Uniformly in both width vectors,
+\begin{equation}\label{boxes:covariance}
+ \E\big[U_X(\mathbf r) J_Y(\mathbf b)\big]
+    =\E U_X(\mathbf r)\,\E J_Y(\mathbf b)+o(1).
+\end{equation}
+If \(C_{X,Y}\) counts the centres active in both groups at full
+width, each centre counted once, then
+\begin{equation}\label{boxes:common}
+                         \E C_{X,Y}=o(1).
+\end{equation}
+In addition, with \(B=2\sum_{y\in Y} b_y/N\), uniformly in
+\(\mathbf b\in[0,1]^Y\),
+\begin{equation}\label{boxes:area}
+                       \E J_Y(\mathbf b)\le B-B^2/4+o(1).
+\end{equation}
+\end{proposition}
+
+We will use \(b=2.856\).  The proof first constructs the partition and
+establishes \eqref{boxes:covariance} and \eqref{boxes:common} for
+arbitrary \(W\).  The hypothesis on pairs will enter only through
+the directions of the rows in a finite-dimensional torus.
+
+\subsection{Extracting progressions}
+
+An integer progression of rank \(k\) and volume \(\prod_i \ell_i\) is
+\[
+ M+\sum_{i=1}^k D_i\{0,\ldots,\ell_i-1\},
+ \qquad M,D_i\in\Z,\quad \ell_i\in\N,\quad \ell_i\ge1.
+\]
+We allow collisions among its representations.  We give the
+Balog--Szemer\'edi--Gowers step with its dependence on the edge
+density, since another application needs that dependence.
+
+\begin{lemma}[Four-step walks]\label{boxes:graph}
+Let a simple bipartite graph on two sets of integers of size at most
+\(M\) have at least \(\rho M^2\) edges, \(0<\rho\le1\).  For fixed
+\(\theta\in\Q\setminus\{0\}\), suppose the labels \(x+\theta y\) of
+edges from left vertex \(x\) to right vertex \(y\) take at most \(L\)
+values.  There is a subset \(A\) of the left vertices with
+\[
+ |A|\ge 3\rho M/8,\qquad
+ |A-A|\le 2^{18}\rho^{-7}L^4/M^3 .
+\]
+\end{lemma}
+
+\begin{proof}
+Select each right vertex with probability \(1/M\) in a single draw,
+using a null outcome for the remaining probability.  Write \(T\) for
+its neighbourhood, empty for the null outcome.  Since
+\(\E|T|\ge\rho M\) and \(|T|\le M\), the probability of
+\(|T|\ge\rho M/2\) is at least \(\rho/2\).
+Put \(\lambda=\rho^3/256\).  Call an ordered pair of left vertices
+bad if it has fewer than \(\lambda M\) common neighbours.  The
+expected number of bad pairs in \(T^2\) is at most \(\lambda M^2\).
+Thus we can have \(|T|\ge\rho M/2\) with at most
+\(4\lambda M^2/\rho\le |T|^2/16\) bad pairs.  Remove vertices of
+\(T\) with more than \(|T|/4\) bad partners in \(T\).  The remaining
+set \(A\) has size at least \(3|T|/4\).
+
+Fix \(x_0,x_2\in A\).  At least \(|T|/2\) choices of \(x_1\in T\)
+form good pairs with both.  Each admits at least \((\lambda M)^2\)
+walks \(x_0,y_1,x_1,y_2,x_2\), allowing repeated vertices.  The
+alternating sum of the four labels is \(x_0-x_2\), and the labels
+together with \(x_0\) recover the walk successively since
+\(\theta\ne0\).  Choose one pair of endpoints for each difference.
+The resulting walks all give distinct label quadruples, so
+\[
+ |A-A|\,\rho\lambda^2 M^3/4\le L^4 .
+\]
+\end{proof}
+
+\begin{lemma}\label{boxes:inverse}
+For every fixed \(0<\eps\le1\), if \(|S|\le N\) and
+\(E_+(S)\ge\eps N^3\), some integer progression of rank
+\(O_\eps(1)\) and volume \(O_\eps(N)\) contains
+\(\gg_\eps N\) members of \(S\).
+\end{lemma}
+
+\begin{proof}
+Write \(r(s)\) for the number of ordered representations of \(s\) in
+\(S+S\).  The terms \(r(s)<\eps N/2\) contribute at most
+\(\eps N^3/2\) to \(\sum_s r(s)^2\).  Since \(r(s)\le N\), at least
+\(\eps N^2/2\) pairs give the other sums, of which there are at most
+\(2N/\eps\).  Use these pairs as edges between two copies of \(S\).
+Lemma~\ref{boxes:graph} with \(M=N\), \(\theta=1\) gives
+\(A\subseteq S\), \(|A|\gg_\eps N\), \(|A-A|\ll_\eps |A|\).
+
+For completeness, use the minimal growth argument of
+\href{https://arxiv.org/pdf/1101.3507v3\#page=5}{Petridis,
+Proposition~2.1}.  Minimize \(K=|B-A|/|B|\) over nonempty
+\(B\subseteq A\).  For any finite set \(F\), add its elements \(f\)
+one at a time.  If \(B_f\) consists of the \(b\) for which \(b+f\)
+is new in \(B+F\), then \((B\setminus B_f)-A+f\) has already been
+covered in \(B-A+F\).  The increment there is at most
+\(|B-A|-K|B\setminus B_f|=K|B_f|\).  Summing and taking \(F=-A\)
+gives
+\[
+ |A+A|\le |B-A-A|\le K|B-A|=K^2|B|
+ \le |A-A|^2/|A|.
+\]
+By \href{https://arxiv.org/pdf/math/0505198v2\#page=2}{Green and
+Ruzsa, \emph{Freiman's theorem in an arbitrary abelian group},
+Theorem~1.1}, \(A\) lies in a proper coset progression of bounded
+rank and cardinality \(O_\eps(|A|)\).  Its finite subgroup is trivial
+in \(\Z\), and properness identifies cardinality with volume.
+Alternatively, the progression bound in \ref{wlift:box} applied
+directly to \(A\) with a fixed upper bound on \(|A-A|/|A|\) and dilation one
+already gives the required subset.
+\end{proof}
+
+\begin{lemma}[Successive removal]\label{boxes:peeling}
+For any sequence of tables \(W\), on a subsequence there are partitions
+\(W=X\sqcup Y\) with \(E_+(X)=o(N^3)\) and increasing finite prefixes
+\(Y_j\) of \(Y\) for which
+\begin{equation}\label{boxes:tails}
+          \lim_{j\to\infty}\limsup_{N\to\infty}
+                   \frac{|Y\setminus Y_j|}{N}=0 .
+\end{equation}
+For each fixed \(j\), \(Y_j\) consists of at most \(j\) disjoint
+blocks, each of size \(\gg_j N\) and each contained in a progression
+of rank at most \(j\) and volume at most \(jN\).
+\end{lemma}
+
+\begin{proof}
+Set \(S_0=W\).  At step \(i\ge1\), intersect \(S_{i-1}\) with a
+progression of rank at most \(i\) and volume at most \(iN\) giving
+the largest possible intersection \(B_i\).  This maximum exists
+since the possible counts are integers between zero and \(|W|\).
+Set \(S_i=S_{i-1}\setminus B_i\).  Pass to a subsequence where
+\(|B_i|/N\to a_i\) for each fixed \(i\), so \(\sum_i a_i\le1\).
+Choose \(m=m(N)\to\infty\) sufficiently slowly to have
+\(\sum_{i\le m}\big||B_i|/N-a_i\big|\to0\).
+Take \(Y=\bigcup_{i\le m,\ a_i>0} B_i\), \(X=W\setminus Y\), and
+form \(Y_j\) by using \(i\le\min(j,m)\) in the same union.  This
+gives \eqref{boxes:tails}.
+
+If \(E_+(S_m)\ge\eps N^3\) infinitely often for fixed \(\eps>0\),
+Lemma~\ref{boxes:inverse} gives a progression hitting
+\(\ge c_\eps N\) rows of \(S_m\) on those tables.  For every
+sufficiently large fixed \(i\), its rank and volume are admissible
+at step \(i\), and eventually \(S_m\subseteq S_{i-1}\).
+Consequently \(a_i\ge c_\eps\) for every such \(i\), contradicting
+summability.  The blocks with \(i\le m\) and \(a_i=0\) contribute
+\(o(N)\) more rows to \(X\).  Each added row occurs in at most
+\(4N^2\) ordered equal-sum quadruples, giving the asserted energy.
+\end{proof}
+
+One useful consequence is uniform over all finite \(S\subseteq\Q\)
+with \(|S+S|\le C N\) for a fixed \(C\).  Cauchy--Schwarz on sums
+of pairs from \(S\cap X\) gives
+\begin{equation}\label{boxes:sparse}
+       |S\cap X|^4\le |S+S| E_+(X)=o_C(N^4).
+\end{equation}
+
+\subsection{Coordinates for a fixed prefix}
+\label{boxes:normalisation}
+
+Fix \(j\).  Constants with subscript \(j\) may depend on this prefix
+and the chosen subsequence, and are independent of \(N\).
+We use the following notation for a box.  Its column
+of generators and its diagonal matrix of scales are
+\[
+   \mathcal W=\binom{M}{D}\in\Z^{s+d},\qquad
+   J=\operatorname{diag}(I_s,L),\qquad
+   L=\operatorname{diag}(L_1,\ldots,L_d).
+\]
+Here \(s\ge0\) and \(d\ge1\) are fixed, \(L_i\to\infty\), and
+\(\det L=N\).  We call the first \(s\) coordinates free and the
+remaining \(d\) ordinary.  For an integral row \(z=(u,a)\) set
+\(\rho(z)=\|zJ^{-1}\|_\infty\), using the maximum absolute entry.
+We require
+\begin{equation}\label{boxes:height}
+ H(\mathcal W)=
+ \min_{\substack{z\in\Z^{s+d}\setminus\{0\}\\ z\mathcal W=0}}
+              \rho(z)\longrightarrow\infty
+\end{equation}
+with empty minimum \(+\infty\).
+
+For boxes \(i,k\) with the same ordinary dimension, an embedding
+of \(k\) into \(i\) with bound \(C\) consists of a positive integer
+\(p\le C\) and an integer matrix \(F\) such that
+\begin{equation}\label{boxes:embedding}
+           pD_k=FD_i,\qquad \|L_k F L_i^{-1}\|_\infty\le C .
+\end{equation}
+The matrix norm here is again the maximum absolute entry.  A family
+is separated if, for every fixed \(C\), eventually no two distinct
+boxes with equal ordinary dimension admit embeddings in both
+directions with bound \(C\).
+
+\begin{lemma}\label{boxes:normal}
+After further passage to a subsequence each fixed \(Y_j\) can be
+assigned to finitely many separated boxes satisfying
+\eqref{boxes:height}.  Each \(y\in Y_j\) has one chosen representation
+in its assigned box,
+\begin{equation}\label{boxes:row}
+       q_y y=z_y\mathcal W,\qquad z_y=(u_y,a_y)\in\Z^{s+d},
+       \qquad q_y\in\Z,\quad 1\le q_y\le C_j,\quad
+       \rho(z_y)\le C_j ,
+\end{equation}
+where the number of boxes, their dimensions and \(C_j\) are fixed
+for this prefix.
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction of a single block.}
+Consider one positive-mass block of \(Y_j\).  It lies in a signed
+box
+\[
+ \{zV:z\in\Z^m,\ |z_i|\le S_i\},\quad
+ V\in\Z^m,\quad S_i\ge1,\quad P=\prod_i S_i=O_j(N),
+\]
+initially by including the offset as a generator of scale one.
+Among such descriptions on infinite subsequences choose the least
+possible fixed \(m\), allowing any fixed volume constant.  Counting
+the coefficient choices gives \(P\gg_j N\).
+
+Set \(S=\operatorname{diag}(S_i)\) and use the Euclidean lattice
+\(\Lambda=\Z^m S^{-1}\) of covolume \(1/P\).
+If a nonzero kernel vector \(\xi=zS^{-1}\), \(zV=0\), has bounded
+length along a further subsequence, we can take it primitive in
+\(\Lambda\) by dividing out its content.  Orthogonally project
+onto \(\xi^\perp\) by \(\pi\).  Completing \(\xi\) to a lattice
+basis and factoring its volume along \(\xi\) shows that
+\(\Lambda'=\pi\Lambda\) is a lattice with
+\[
+       \operatorname{covol}(\Lambda')=\frac{1}{P|\xi|}.
+\]
+The map \(\pi(wS^{-1})\mapsto wV\) is a well-defined integer-valued
+homomorphism.  For \(m=1\) the assumed relation would give \(V=0\),
+which is impossible.
+
+We recall the elementary basis estimate used in this projection.
+Every rank-\(k\) Euclidean lattice generated by vectors of length
+at most one has a basis \(v_1,\ldots,v_k\) with
+\[
+      |v_i|\ll_k 1,\qquad
+      \prod_i |v_i|\ll_k\operatorname{covol}(\text{lattice}).
+\]
+Take a shortest nonzero vector \(v_1\) and apply induction to the
+lattice projected perpendicular to \(v_1\).  The projected generators
+still have length at most one.  Lift each basis vector with component
+along \(v_1\) of length at most \(|v_1|/2\).  Every nonzero projected
+vector has length at least \(\sqrt 3\,|v_1|/2\) by this lift and
+minimality of \(|v_1|\).  Lifting therefore costs a factor at most
+\(2/\sqrt 3\) in length.  Primitivity and the same volume
+factorization prove the basis and product assertions, starting with
+rank one.
+
+Apply the estimate to \(\Lambda'\), generated by the projections
+of the scaled coordinate vectors.  Every point of the signed box
+has a projected representative of length at most \(\sqrt m\).
+By Cramer's rule and the product estimate its integral coordinate
+on \(v_i\) has absolute value at most \(C_m/|v_i|\).
+Choose \(C_m\) so these bounds are at least one.  Their product is
+\[
+       \ll_m 1/\operatorname{covol}(\Lambda')
+       =P|\xi|=O_j(N)
+\]
+by the determinant bound \(\operatorname{covol}(\Lambda')\le
+\prod_i |v_i|\).  The integer images of the basis now give a signed
+box of smaller dimension, contrary to the choice of \(m\).
+
+Thus the shortest scaled relation diverges.  Pass to a subsequence
+where each \(S_i\) is bounded or tends to infinity.  At least one
+tends to infinity.  Use the bounded ones as free coordinates of
+scale one and multiply the remaining scales by a common factor
+bounded above and away from zero to make their product \(N\).
+This preserves divergence of the shortest relation and gives
+\eqref{boxes:row} with \(q_y=1\) in this block.
+
+\emph{Combining blocks.}
+Repeat the construction for the finitely many blocks.  For each
+pair of equal ordinary dimension pass to a subsequence on which
+the smallest common bound for the two embeddings stays bounded
+or diverges.  Two-way bounded embeddability is an equivalence
+relation, since the matrices and scalar denominators in
+\eqref{boxes:embedding} compose and the normalized matrices
+multiply.  Choose one ordinary column \(D_i\) per class.  Rewrite
+every row of box \(k\) in that class using
+\[
+       p y=p u_y M_k+(a_y F)D_i .
+\]
+The new ordinary coefficients are bounded in the required scales
+by \eqref{boxes:embedding}.  Join all the free columns in this
+class, allowing zero coefficients in the other blocks.
+
+If the resulting column has a nonzero relation of bounded normalized
+length on a subsequence, it has a nonzero free coefficient, because
+the ordinary column alone satisfies \eqref{boxes:height}.
+Pass to a subsequence fixing the bounded free coefficients.
+For a relation \(uM+aD_i=0\) with \(u_\nu\ne0\), multiply every
+representation by \(|u_\nu|\) and substitute for
+\(|u_\nu|M_\nu\) from this relation.  The new denominators and
+normalized lengths remain bounded.  This removes one free
+coordinate and leaves \(D_i,L_i\) unchanged.  Finitely many such
+steps suffice to get \eqref{boxes:height}.  Different classes remain
+separated.  Finally select a diagonal subsequence over the fixed
+prefixes \(j\).  Their coordinate choices need not agree.
+\end{proof}
+
+\subsection{Reading actual hits in the lattice charts}
+\label{boxes:reading}
+
+For a fixed nonempty prefix choose a fixed integer \(Q\) divisible
+by every denominator allowed in \eqref{boxes:row}.  Give each box
+\(i\) a column \(\zeta_i\) of \(s_i+d_i\) phases of period \(Q\).
+The common-time model takes \(\zeta_i=t\mathcal W_i\) for one
+\(t\) uniform on \([0,Q)\).  The independent model takes all entries
+of all \(\zeta_i\) independently uniform on \([0,Q)\).  In both
+models test a row \(y\) assigned to box \(i\) by
+\begin{equation}\label{boxes:phasetest}
+                   \|z_y\zeta_i/q_y\|\le b_y/N .
+\end{equation}
+Write \(J_j\) for the union indicator of these tests in the
+common-time model and \(J_j^{\rm ind}\) for its counterpart in the
+independent model.  In the first model this is the original hit
+union on \(Y_j\), and both it and the \(X\) counts are one-periodic.
+
+\begin{lemma}\label{boxes:fixed}
+For the partition of Lemma~\ref{boxes:peeling} in the coordinates
+of Lemma~\ref{boxes:normal}, and each fixed \(j\), one has
+\begin{align}
+       \E J_j &= \E_{\rm ind} J_j^{\rm ind}+o_j(1),
+                        \label{boxes:independent}\\
+       \E[U_X(\mathbf r)J_j]
+          &=\E U_X(\mathbf r)\,\E J_j+o_j(1).
+                        \label{boxes:weighted}
+\end{align}
+The errors tend to zero as \(N\to\infty\), uniformly in the width
+vectors.  An empty prefix gives zero indicators.
+\end{lemma}
+
+\begin{proof}
+\emph{Rows far from the boxes.}
+For a fixed integer \(K\ge1\), in each box consider the speeds
+\(v\in X\) admitting \(qv=z\mathcal W\) with \(1\le q\le K\) and
+\(\rho(z)\le K\).  At fixed \(q\), all the rational numbers
+\(z\mathcal W/q\) with these coefficient bounds form a set with
+sumset size \(O_{j,K}(N)\).  Indeed, the free coefficients in its
+sumset have boundedly many possibilities and the ordinary
+coefficients have \(O_{j,K}(\prod_i L_i)=O_{j,K}(N)\) possibilities.
+By \eqref{boxes:sparse} the union of these exceptions over all boxes
+and \(q\le K\) has size \(o_{j,K}(N)\).  Take \(K=K(N)\to\infty\)
+sufficiently slowly that the exceptions still have size \(o_j(N)\).
+The remaining rows are far from every box in the sense required
+in \ref{transfer:main}.  When summing their retained counts we keep
+the selection rule on the entire \(X\).  Omitting the exceptional
+summands changes any expectation against a test bounded by one
+by at most \(2/N\) per omitted row.
+
+\emph{A finite test.}
+For now take the \(b_y\) in a fixed finite set.  Suppress the box
+index and use the charts in Lemma~\ref{homogeneous:charts}, with
+the notation of \eqref{homogeneous:frame},
+\[
+ G=\gamma\begin{pmatrix}I_{s+d}&\zeta\\0&1\end{pmatrix}
+          \operatorname{diag}(J^{-1},N),\qquad
+ \gamma=[\,E\mid A\mid\ell\,].
+\]
+Here the full frame records \(\gamma\bmod Q\).  A nonzero integral
+row \(h\) of length \(s+d+1\) with
+\(h\gamma=(u,a,l)\) gives
+\[
+               hG=\big(u,\ aL^{-1},\ N((u,a)\zeta+l)\big).
+\]
+Given the original horizontal coefficients \((u,a)\), store
+as their colour the list of pairs \((q_y,b_y)\) of assigned rows
+having \(z_y=(u,a)\).  This is a finite alphabet independent of
+\(N\), since for any one \(q_y\) these coefficients determine \(y\).
+For fixed \(h\), the free part \(hE\) is fixed, so the colour is a
+function of \(hA\) alone.
+
+The test \eqref{boxes:phasetest} holds for some assigned row exactly
+when for some \(h\) a listed pair \((q,b')\) satisfies
+\begin{equation}\label{boxes:charttest}
+             h\ell\equiv0\pmod q,\qquad |(hG)_{s+d+1}|\le q b'.
+\end{equation}
+In fact, the nearest integer in \eqref{boxes:phasetest} gives
+\(l\) equal to its negative times \(q\), and unimodularity gives
+\(h=(u,a,l)\gamma^{-1}\).  Conversely the congruence allows exact
+division by \(q\).  The horizontal part is nonzero because \(y>0\).
+On a chart with bounded \(G,G^{-1}\), the row \(hG\) is bounded in
+every coordinate for any such hit, by \eqref{boxes:row} and
+\eqref{boxes:charttest}.  Hence a fixed finite list of \(h\)'s
+suffices.  The vertical endpoints in \eqref{boxes:charttest} have
+Haar measure zero.  Indeed for each nonzero \(h\) the last entry of
+\(hG\) is a nonconstant real analytic function on the connected
+group \(H_{s,d}(\R)\).  If its free component is nonzero we may
+vary a free translation, and otherwise the ordinary block acts
+transitively on nonzero rows of length \(d+1\).
+
+Thus on finitely many bounded charts the indicator, restricted
+to their union, is a finite sum of products of permitted horizontal
+colours, frame conditions and real windows with null boundaries.
+Here one first partitions the charts into disjoint pieces and
+expands the finite Boolean union.  The hypotheses on relations and
+separation in \ref{transfer:main} are exactly
+\eqref{boxes:height} and the two-way condition following
+\eqref{boxes:embedding}.  Its unweighted assertion gives
+\eqref{boxes:independent} on these charts.  Its weighted assertion,
+summed over the far rows with their individual \(r_v\), gives
+\eqref{boxes:weighted} there, with the preceding bound to restore
+the omitted summands.
+
+\emph{Removing the cutoffs.}
+For any \(\delta>0\), take finitely many relatively compact
+injective charts with null boundaries, covering all but \(\delta\)
+of the product Haar measure.  Theorem~\ref{homogeneous:haar}
+gives exceptional probability at most \(\delta+o(1)\) in the
+common-time model.  Unweighted transfer for their indicator gives
+the same bound in the independent model.  For arbitrary \(b_y\)
+round down to a fixed mesh of step at most \(\delta\).  The
+probability that the union changes is at most \(2\delta |Y_j|/N\)
+in either model by the union bound.  Each row phase is uniform
+in the independent model since \(Qz_y/q_y\) is a nonzero integral
+row acting on \(\zeta_i/Q\).  In the common-time model, any event
+\(\mathcal E\) with small probability also satisfies
+\begin{equation}\label{boxes:error}
+   \E[U_X(\mathbf r)\ind_{\mathcal E}]
+       \le \sqrt{6\,\Pr(\mathcal E)},\qquad
+   \E U_X(\mathbf r)\le 2|X|/N\le 2 ,
+\end{equation}
+by Corollary~\ref{fold:select} and \(U_X(\mathbf r)\le U_X\).
+Let \(N\to\infty\) first and then \(\delta\downarrow0\).  These
+bounds apply to every sequence of width choices, yielding the
+stated uniformity.
+\end{proof}
+
+\begin{corollary}\label{boxes:joint}
+For arbitrary \(W\), the partition of Lemma~\ref{boxes:peeling}
+on the subsequence of Lemma~\ref{boxes:normal} satisfies
+\eqref{boxes:covariance} and \eqref{boxes:common}.
+Both estimates hold uniformly upon replacing \(X,Y\) by any
+\(X'\subseteq X,\ Y'\subseteq Y\), with representatives chosen
+afresh in \(X'\).
+\end{corollary}
+
+\begin{proof}
+The probability that \(J_Y(\mathbf b)\ne J_j\) is at most
+\(2|Y\setminus Y_j|/N\).  Apply \eqref{boxes:error} to this event
+and use \eqref{boxes:weighted}, taking \(N\to\infty\) before
+\(j\to\infty\).  By \eqref{boxes:tails} this gives
+\eqref{boxes:covariance}.
+For the subset assertion, \(E_+(X')\le E_+(X)\), so the same
+argument applies with the selection rule on all of \(X'\).
+For \(Y'\) use only the assigned representations in \(Y'\cap Y_j\)
+in the colour lists.  The tail error is bounded by the same
+quantity.  The argument below applies to these choices as well.
+
+Now multiply all widths in both groups by the same fixed
+\(0<\lambda<1\).  At each common centre the two group unions
+are given by their respective slowest rows.  The length of their
+intersection is multiplied by precisely \(\lambda\).  At each time,
+the number of such active common centres after shrinking is at most
+\(U_X(\lambda\mathbf1)J_Y(\lambda\mathbf1)\).  Summing the lengths,
+then applying \eqref{boxes:covariance}, gives
+\[
+ \lambda\,\E C_{X,Y}
+ \le \E[U_X(\lambda\mathbf1)J_Y(\lambda\mathbf1)]
+ \le \frac{2\lambda|X|}{N}\frac{2\lambda|Y|}{N}
+       +o_\lambda(1)\le \lambda^2+o_\lambda(1).
+\]
+Divide by \(\lambda\) and take the limits \(N\to\infty\) and
+then \(\lambda\downarrow0\).  This estimates the number of
+different common centres, allowing all multiplicities at a centre.
+\end{proof}
+
+\subsection{The directions in the independent model}
+
+\begin{lemma}\label{boxes:direction}
+For each fixed prefix with \(|Y_j|\gg_j N\), there is a partition
+into nonempty classes \(Y_{j,D}\), each lying in
+\[
+             d_D\{1,\ldots,\lfloor K_j N\rfloor\}
+\]
+for some positive integer \(d_D\) and fixed \(K_j\).  One has
+\begin{equation}\label{boxes:directionbound}
+          G_N(Y_j)\ge c\min_D G_N(Y_{j,D})-o_j(1)
+\end{equation}
+for an absolute \(c>0\).  If \(P_b(W)=o(N^2)\) for fixed \(b>1\),
+then \(\max_D |Y_{j,D}|=o_j(N)\) and
+\begin{equation}\label{boxes:prefixarea}
+ \E J_j\le B_j-B_j^2/4+o_j(1),\qquad
+ B_j=\frac2N\sum_{y\in Y_j}b_y .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Stack the generator columns of the fixed family into a single
+column \(\mathcal V\).  In the independent model stack the phase
+columns \(\zeta_i/Q\) into a Haar point \(\xi\) of the product torus.
+For a row \(y\) in box \(i\), let \(c_y\) be \(Qz_y/q_y\) in the
+corresponding coordinates and zero elsewhere.  These are nonzero
+integer rows with
+\[
+      c_y\mathcal V=Qy,\qquad
+      \|c_y\|_\infty\le K_j N .
+\]
+The latter follows from \eqref{boxes:row} since every ordinary
+length is at most \(N\) once all are at least one.  The hit test
+is \(\|c_y\xi\|\le b_y/N\).
+
+Group the rows by their unoriented lines \(D\) through the origin.
+For a primitive integer row \(h_D\) on a represented line, choose
+its sign so \(w_D=h_D\mathcal V>0\), possible since \(Qy>0\).
+Then
+\[
+           c_y=k_y h_D,\qquad
+           1\le k_y\le K_j N,\qquad Qy=k_yw_D .
+\]
+Thus \(d_D=w_D/\gcd(w_D,Q)\) works for the stated progression.
+On this direction the single phase \(h_D\xi\) is uniform on \(\T\).
+At common time the corresponding phase \(w_Dt/Q\) is also uniform
+when \(0\le t<Q\), and multiplication by \(k_y\) gives \(yt\).
+The avoidance probability of this direction at full width is
+therefore exactly \(G_N(Y_{j,D})\).  Theorem~\ref{direction:comparison}
+applies with \(|Y_j|\) rows and radius \(1/N\le1/|Y_j|\).
+Using \eqref{boxes:independent} for the complement proves
+\eqref{boxes:directionbound}.  Its constant is independent of the
+dimension and the prefix.
+
+For fixed \(j\), two distinct rows in one direction have reduced
+height at most \(K_j N<N^b\) for all sufficiently large \(N\).
+Thus every class size \(m\) satisfies \(m(m-1)\le P_b(W)\).
+Under the sparsity hypothesis the maximum class size is \(o_j(N)\).
+In particular every directional union of the shrunk strips has
+measure at most \(2\max_D |Y_{j,D}|/N=o_j(1)\).  The sum of these
+union measures is at most \(B_j\le2\).  Apply the area bound of
+Lemma~\ref{direction:area} in the independent model and return by
+\eqref{boxes:independent} to obtain \eqref{boxes:prefixarea}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{boxes:decomposition}]
+Take the partition above, and pass to a subsequence on which
+\(|Y|/N,\ |X|/N,\ G_N(Y)\) and \(\E U_X\) have limits.  The
+energy conclusion is Lemma~\ref{boxes:peeling}, and the joint
+estimates are Corollary~\ref{boxes:joint}.  If \(|Y|=o(N)\),
+the union bound gives \(\beta=1\) and \eqref{boxes:area}.
+Otherwise every sufficiently large fixed \(j\) satisfies
+\(|Y_j|\gg_j N\).  In Lemma~\ref{boxes:direction} each direction
+has avoidance at least \(1-2\max_D|Y_{j,D}|/N=1-o_j(1)\).
+Consequently
+\[
+    G_N(Y)\ge G_N(Y_j)-\frac{2|Y\setminus Y_j|}{N}
+             \ge c-o_j(1)-\frac{2|Y\setminus Y_j|}{N}.
+\]
+Let \(N\to\infty\), then \(j\to\infty\), to get \(\beta\ge c\).
+Likewise \(B_j\le B\le2\) and \(u-u^2/4\) is increasing on
+\([0,2]\).  Adding at most \(2|Y\setminus Y_j|/N\) to
+\eqref{boxes:prefixarea} proves \eqref{boxes:area} in the same
+order of limits.
+
+Finally, whenever \(Y\) avoids and \(W\) hits, \(U_X\ge1\).
+Taking full widths in \eqref{boxes:covariance} gives
+\[
+   G_N(Y)-G_N(W)
+      \le \E\big[U_X\cdot(1-J_Y(\mathbf1))\big]
+      =\E U_X\,G_N(Y)+o(1).
+\]
+As \(G_N(W)\to0\) and \(\beta>0\), we get \(x_0\ge1\).
+The other inequality follows from \(\E U_X\le 2|X|/N\).
+\end{proof}

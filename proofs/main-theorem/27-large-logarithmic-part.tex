@@ -1,0 +1,508 @@
+\section{Subpower coefficients with large logarithm}\label{wlarge:section}
+
+The difficult divisor counts here concern a fixed pair of actual speeds.
+We first control the primes at which the three valuations differ, using
+two independent completions of that pair. A partition then makes it
+possible to predict divisors from the known speeds alone. When too many
+primes remain, they impose congruences on a rational slope. The last
+step counts these slopes by sampling primes up to a stopping time.
+
+\subsection{A simultaneous partition for many labels}
+
+\begin{lemma}[Modes on weighted blocks]\label{wlarge:modes}
+Let \(r\in\{2,3\}\). Take \(r\) disjoint vertex sets of size at most
+\(N\) each, with a probability measure on edges consisting of one
+vertex from each set. Let \(\Lambda\to\infty\). Assume that any
+specified pair of vertices in different sets has probability at most
+\(N^{-2}\Lambda^{o(1)}\) of occurring together, uniformly in the pair.
+Give each vertex a family of labels indexed by \(p\), and let \(R_p\)
+be the probability that the labels at \(p\) on a random edge are not
+all equal.
+
+There is a partition into blocks, with some vertices possibly
+discarded, such that edges contained in a single retained block have
+probability \(1-o(1)\). In every block, take \(m_p\) to be a most
+frequent label at \(p\) among its vertices, with ties broken arbitrarily.
+For each \(p\), at most
+\[
+               rN(\log\Lambda)^3 R_p
+\]
+retained vertices differ from their own block's \(m_p\).
+Consequently, for any nonnegative \(w_p\),
+\begin{equation}\label{wlarge:off}
+ \mathbb E\left[\ind_{\rm retained}
+      \sum_{p:\,\text{at least two vertices differ from }m_p} w_p\right]
+       \le \Lambda^{o(1)}\sum_p w_p R_p^2 .
+\end{equation}
+The expectation uses the original probability measure. The same
+conclusions apply to a projection onto two parts, with the weights of
+all preimages added and the whole preimage of a discarded edge removed.
+\end{lemma}
+
+\begin{proof}
+Put \(\kappa=(\log\Lambda)^{-3}\). Start with the union of the parts.
+At a current block \(S\) of size less than \(N/\Lambda\), discard the
+block. Otherwise, if a nontrivial split \(S=S_1\sqcup S_2\) has
+crossing mass less than
+\[
+            \frac{\kappa}{N}\min(|S_1|,|S_2|),
+\]
+remove the crossing edges and continue on each side. Crossing mass
+counts only edges contained in \(S\) and meeting both sides.
+If no such split exists, retain the block. All masses are measured
+before any renormalization.
+
+At each split assign its loss equally to the vertices on a smaller
+side. A vertex can be assigned a loss at most
+\(1+\log_2(r\Lambda)\) times, since on each such occasion the
+containing block at least halves in size, and a split requires size
+at least \(N/\Lambda\). Thus these losses sum to
+\(O_r(\kappa\log\Lambda)=o(1)\). In a discarded block \(S\) the
+internal mass is at most \(|S|^2N^{-2}\Lambda^{o(1)}\) by counting
+pairs in two fixed parts. Summing over disjoint discarded blocks
+gives at most \(r\Lambda^{-1+o(1)}\).
+
+In a retained block each class of a label different from \(m_p\)
+contains at most half the vertices. Separating this class from its
+complement therefore crosses mass at least \(\kappa/N\) times the
+class size. Summing over these classes and blocks counts each
+nonconstant edge at most \(r\) times and each constant edge zero
+times. This proves the vertex bound simultaneously for all labels.
+The pair probability bound now gives at most
+\(N^{-2}\Lambda^{o(1)}(rN R_p/\kappa)^2\) for a retained edge to
+contain two such vertices. Summation gives \eqref{wlarge:off}.
+Projection merely aggregates the probability measure on the indicated
+pair of parts.
+\end{proof}
+
+\subsection{The coefficient range and the fixed probability measure}
+
+\begin{proposition}\label{wlarge:large}
+Fix \(A,K<\infty\) and \(D>2\). Let \(N\to\infty\), and let
+\(V\subset[1,N^A]\) consist of \(n\le N\) distinct positive integers,
+with arbitrary common divisor. Take a family of ordered triples
+\(e=(x,y,z)\) of distinct speeds in \(V\), each included at most once.
+For each triple choose one primitive relation
+\[
+ h_xx+h_yy+h_zz=0,\qquad h_i\in\Z\setminus\{0\},\qquad
+ H=H_e=\max_i |h_i|.
+\]
+Write \(L(i,j)=\max(i,j)/\gcd(i,j)\). Uniformly in \(e\), suppose
+\[
+  (\log N)^{33/100}\le\log H,\qquad
+  \log H=o(\log N),\qquad
+  \max_{i\ne j\text{ in }e} L(i,j)\ge N^{D-o(1)}.
+\]
+For the common start at zero let \(p_e(t)\) be nonnegative measurable
+weights on \(\T\), supported where \(\|it\|\le 1/N\) for all three
+speeds and the three centres \(m_i/i\bmod 1\) are distinct, with
+\(m_i\) the nearest integer to \(it\). For every choice of two slots
+and the actual speeds in those slots, the sum of \(p_e(t)\) over
+all completions is at most \(K\) at each \(t\). Then
+\[
+                 \sum_e W_e=o(N^2),\qquad
+                 W_e=N^2\int_{\T}p_e(t)\,dt .
+\]
+\end{proposition}
+
+Suppose to the contrary that \(\sum_e W_e\gg N^2\) along a
+subsequence. Write \(i,j,k\) for the three slots in any order,
+also using their names for the actual speeds. On the support of
+each weight, \(\left|\sum_i h_i m_i\right|\le 3H/N<1\), so the
+nearest integers satisfy the same relation. If \(j/i=a/b\) in
+lowest terms, then
+\[
+                  \frac{k}{i}=-\frac{h_i b+h_j a}{h_k b}.
+\]
+This and the corresponding formula with \(i,j\) interchanged show
+that every pair has height at least the largest height divided by
+\(2H\), hence at least \(N^{D-o(1)}\).
+Apply Lemma~\ref{wterminal:moduli} on the full square
+\([-1,1]^2\) with unequal centres. Modulus \(1\) bounds the total
+\(W\) at each fixed pair by \(4K\).
+With modulus \(H=|h_k|\) at a largest coefficient, the other two
+coefficients are jointly primitive modulo \(H\), and the speed
+and nearest-integer congruences both hold. This gives \(W_e\le4K/H\).
+
+Set
+\[
+ B=\log N,\qquad \beta=\frac{33}{100},\qquad
+ \delta=1-\beta=\frac{67}{100},\qquad
+ c=\frac{\delta}{1+\delta}=\frac{67}{167}.
+\]
+Write
+\[
+ g=\gcd(i,j,k),\qquad d_i=\frac{\gcd(j,k)}{g},\qquad
+ r_i=\frac{h_i}{d_i},\qquad X_i=\frac{i}{g d_j d_k}.
+\]
+The \(d_i\) are pairwise coprime and \(d_i\mid h_i\) by the speed
+relation and \(\gcd(i/g,d_i)=1\). In particular \(X_i\) is integral
+and \(d_i\mid j/\gcd(i,j)\). Apply Lemma~\ref{wwalk:clean} and pass
+to a subsequence. It gives a family \(\mathcal E\) of positive-weight
+edges and a scale \(T=e^J\) with
+\begin{equation}\label{wlarge:scale}
+\begin{gathered}
+ B^\beta\le J=o(B),\qquad H=T^{1+o(1)},\qquad
+ W_0=\sum_{e\in\mathcal E}W_e\ge N^2 J^{-o(1)},\\
+ d_i=T^{t_i+o(1)},\qquad |r_i|=T^{\rho_i+o(1)},\qquad
+ t_i,\rho_i\ge0,\quad t_i+\rho_i\le 1,\\
+ X_i\ge N^{D-o(1)},\qquad
+ \gcd(h_i,h_j)\le T^{o(1)},\qquad S_J(r_i)\le T^{o(1)} .
+\end{gathered}
+\end{equation}
+Here \(S_J(a)\) is the part of \(|a|\) supported on primes
+\(p\le e^{\sqrt J}\). All bounds hold uniformly in the selected
+family. In the rest of this proof, freeze the edge probability
+\(\Pr(e)=W_e/W_0\) on \(\mathcal E\). In particular, each specified
+pair of speeds in two slots has probability at most
+\(N^{-2}J^{o(1)}\). Further deletions always refer to this measure.
+
+\subsection{Two completions and a directional divisor estimate}
+
+Let \(\nu_p\) denote the \(p\)-adic valuation and set
+\[
+ R_p=\Pr\bigl(\nu_p(x),\nu_p(y),\nu_p(z)
+                   \text{ are not all equal}\bigr).
+\]
+We claim
+\begin{equation}\label{wlarge:moments}
+            \sum_p R_p^2\log p\ll J,\qquad
+            \sum_p R_p\log p\le 3AB .
+\end{equation}
+The second bound follows from \(xyz\le N^{3A}\). If the least
+valuation occurs only at \(i\), then \(p\mid d_i\). Primes with a
+unique minimum therefore contribute at most \(\sum_i\log d_i=O(J)\)
+on each edge, even before squaring their event probabilities.
+
+For a unique maximum at \(k\) and equal valuations in the other two
+slots, let
+\[
+ q_p(i,j)=\Pr\bigl(\nu_p(i)=\nu_p(j)<\nu_p(k)\mid i,j\bigr).
+\]
+Draw the pair \(i,j\) from its actual marginal, then draw two
+completions independently under the conditional law. Denote their
+coefficient vectors by \(h,h'\). If the event holds for both, then
+\[
+                        p\mid h_i h'_j-h'_i h_j .
+\]
+Indeed, divide both speed relations by \(p^{\nu_p(i)}\). Modulo
+\(p\) the two coefficient pairs satisfy the same nonzero homogeneous
+linear equation. When the determinant is nonzero the sum of the
+logarithms of these primes is at most \((2+o(1))J\).
+
+To bound the probability of a zero determinant, fix \(i,j\) and a
+rational value \(s=h_i/h_j\). By \eqref{wlarge:scale}, the number
+of choices for the signed pair \(h_i,h_j\) with this value is
+\(T^{o(1)}\). Each choice gives
+\[
+                r_k\mid h_i i+h_j j=-h_k k\ne0,\qquad
+                d_k\mid \gcd(i,j).
+\]
+The integer in the first divisibility has absolute value
+\(N^{O(1)}\). The divisor bounds of Lemma~\ref{wwalk:divisors},
+using \(S_J(r_k)\le T^{o(1)}\), give at most \(T^{o(1)}\) choices
+for \(r_k\) and at most \(T^{\delta+o(1)}\) for \(d_k\).
+These determine \(k\). Thus the unnormalized weight \(W_{ij,s}\)
+at a fixed pair and slope is at most \(T^{-1+\delta+o(1)}\), by
+the single-edge bound. With \(W_{ij}=\sum_s W_{ij,s}\), the
+probability of a zero determinant is at most
+\[
+   \frac{1}{W_0}\sum_{i,j:\,W_{ij}>0}
+                 \frac{\sum_s W_{ij,s}^2}{W_{ij}}
+       \le \frac{N^2}{W_0}T^{-1+\delta+o(1)}
+       \le T^{-\beta+o(1)} .
+\]
+This uses no positive lower bound on individual pair weights.
+On a collision the crude bound \(3AB\) for the sum of prime
+logarithms suffices, since \(B\le J^{1/\beta}\). It follows that
+\(\sum_p\mathbb E[q_p(i,j)^2]\log p\ll J\). Jensen's inequality,
+the three choices of \(k\), and the unique-minimum estimate give
+the first part of \eqref{wlarge:moments}.
+
+For \(c\le\lambda<1/2\) put \(Z_\lambda=\sum_p R_p p^{-\lambda}\)
+and \(P=B^2/J\). Cauchy--Schwarz up to \(P\) and the first moment
+above \(P\) yield
+\begin{equation}\label{wlarge:euler}
+\begin{aligned}
+ Z_\lambda
+ &\ll_\lambda \sqrt J\left(\sum_{2\le a\le P}
+                              a^{-2\lambda}\right)^{1/2}
+             + B P^{-\lambda}\\
+ &\ll_\lambda B^{1-2\lambda}J^\lambda .
+\end{aligned}
+\end{equation}
+The constants are uniform for \(\lambda\) near \(c\). Since
+\(1-2c=\beta(1-c)\) and \(J\ge B^\beta\), we obtain
+\[
+              Z:=Z_c\ll J,\qquad
+              Z_{\lambda_J}=o(J),\qquad
+              \lambda_J=c+(\log J)^{-1/2}.
+\]
+Indeed the second estimate gains a factor
+\(P^{-1/\sqrt{\log J}}\) in \eqref{wlarge:euler}, and \(P\ge J\).
+
+For \(M_{ij}=j/\gcd(i,j)\), the expectation of
+\(\sum_{p\mid M_{ij}}p^{-\lambda_J}\) is at most \(Z_{\lambda_J}\).
+By Markov's inequality, outside an exceptional set of probability
+\(o(1)\) this sum is \(o(J)\) uniformly in all six directions.
+Record these exceptions for deletion after partitioning.
+On the other pairs an Euler product gives, for each bounded
+\(a\ge0\),
+\begin{equation}\label{wlarge:direction}
+ \#\{b>0:b\mid M_{ij},\ b\le T^{a+o(1)}\}
+ \le T^{\lambda_J a+o(1)}
+     \prod_{p\mid M_{ij}}(1-p^{-\lambda_J})^{-1}
+ \le T^{ca+o(1)} .
+\end{equation}
+The exceptional set is independent of \(a\). We will also use the
+following consequence of the same argument. If
+\(\sum_{p\in Q}\log p\le J^{1+o(1)}\), then at most \(T^{o(1)}\)
+positive integers up to \(T^2\) have all prime factors in \(Q\),
+allowing arbitrary multiplicities. For fixed \(0<\lambda<1\),
+\(\sum_{p\in Q}p^{-\lambda}\ll_\lambda |Q|^{1-\lambda}=o(J)\).
+The product bound is then \(T^{2\lambda+o(1)}\), and one may let
+\(\lambda\) tend to zero after taking the upper limit.
+
+\subsection{Divisors visible from a given pair}
+
+Apply Lemma~\ref{wlarge:modes} with \(\Lambda=J\) to three
+disjoint copies of the speeds, one for each slot, labelled by their
+valuations. Write \(m_p\) for the mode in the block containing a
+retained edge. This symbol always denotes a block label when the
+subscript is a prime. For such an edge put
+\[
+ \mathcal D(e)=\{p:\text{at least two of the three valuations
+                         differ from }m_p\}.
+\]
+By \eqref{wlarge:off} and \eqref{wlarge:moments},
+\(\mathbb E[\ind_{\rm retained}\sum_{p\in\mathcal D(e)}\log p]
+\le J^{1+o(1)}\). Remove the previously recorded exceptions and
+use Markov's inequality, multiplying this expectation bound by
+\(\log J\), to ensure
+\begin{equation}\label{wlarge:double}
+             \sum_{p\in\mathcal D(e)}\log p\le J^{1+o(1)}
+\end{equation}
+on every remaining edge. The total probability removed, including
+the partition losses, is \(o(1)\).
+
+Separate \(d_i=d_i^-d_i^+\), placing the full prime power at \(p\)
+in \(d_i^-\) if \(\nu_p(i)<m_p\), and in \(d_i^+\) otherwise.
+For given speeds in slots \(i,j\), their block and hence each
+\(m_p\) are known. Two sets of primes can therefore be read from
+this pair alone,
+\[
+\begin{aligned}
+ Q^-_{ij}&=\{p:\nu_p(i)<m_p,\ \nu_p(j)>\nu_p(i)\},\\
+ Q^+_{ij}&=\{p:\min(\nu_p(i),\nu_p(j))>m_p\}.
+\end{aligned}
+\]
+Every prime in \(Q^-_{ij}\) either has a unique minimum at \(i\)
+or has both \(i,k\) below the mode. Every prime in \(Q^+_{ij}\)
+has both \(i,j\) above the mode. On any surviving completion the
+sum of the logarithms in the union is thus bounded by
+\(\log d_i+\sum_{p\in\mathcal D(e)}\log p\le J^{1+o(1)}\).
+Since
+\[
+             \nu_p(d_i)=
+             \max\{0,\min(\nu_p(j),\nu_p(k))-\nu_p(i)\},
+\]
+the primes of \(d_i^-\) lie in \(Q^-_{ij}\), and those of \(d_k^+\)
+lie in \(Q^+_{ij}\). Each of these two factors therefore has at most
+\(T^{o(1)}\) choices given the pair.
+
+Partition the three quantities \(\log d_i^-/J\) into intervals of
+length \(1/\log J\). Take a joint class \(\mathcal E_1\) of largest
+weight and pass to a subsequence so that
+\[
+ \Pr(\mathcal E_1)\ge J^{-o(1)},\qquad
+ d_i^-=T^{l_i+o(1)},\qquad 0\le l_i\le t_i .
+\]
+The number of joint classes is \(O((\log J)^3)\).
+Since \(d_i^+\mid M_{ij}\), all its possible divisors of size at
+most \(T^{a+o(1)}\) together have at most \(T^{ca+o(1)}\) choices
+by \eqref{wlarge:direction}. Since \(d_k^-\mid\gcd(i,j)\), use
+the general divisor bound of Lemma~\ref{wwalk:divisors} for this
+factor. In particular, for every fixed pair \(i,j\), on this same
+family we have
+\begin{equation}\label{wlarge:counts}
+\begin{aligned}
+ \#\{d_i\}&\le T^{A_i+o(1)}, & A_i&=c(t_i-l_i),\\
+ \#\{d_k\}&\le T^{B_k+o(1)}, & B_k&=\delta l_k .
+\end{aligned}
+\end{equation}
+All counts range over the possible completions of the specified
+actual pair in its specified slots.
+
+\subsection{From shared prime factors to a unique high valuation}
+
+Choose \(\epsilon=\epsilon_J\downarrow0\) so slowly that the
+\(J^{o(1)}\) losses above, including \(1/\Pr(\mathcal E_1)\), are
+\(J^{o(\epsilon)}\) and \(J^{\epsilon/2}/\log J\to\infty\). Put
+\[
+ \mathcal P=\{p:J\le p\le e^{\sqrt J},\quad
+                           0<R_p\le J^{-4\epsilon}\}.
+\]
+For a vertex \(u\) in a retained block, define
+\[
+ F_u=\{p\in\mathcal P:\nu_p(u)>m_p\},\qquad
+ M_u=\sum_{p\in F_u}R_p .
+\]
+Take \(F_u=\varnothing\) for discarded vertices. The letter \(u\)
+includes the slot, so these quantities depend on one vertex alone.
+For an ordered pair of slots with vertices \(u,v\), the pair
+probability bound and Lemma~\ref{wlarge:modes} give
+\begin{align*}
+ &\mathbb E\left[\ind_{\mathcal E_1}\ind_{M_u\le J^{1-\epsilon}}
+                                     |F_u\cap F_v|\right]\\
+ &\quad\le N^{-2}J^{o(\epsilon)}
+    \sum_{u:\,M_u\le J^{1-\epsilon}}\sum_{p\in F_u}
+                         \#\{v:p\in F_v\}\\
+ &\quad\le N^{-1}J^{o(\epsilon)}
+    \sum_{u:\,M_u\le J^{1-\epsilon}} M_u
+       \le J^{1-\epsilon+o(\epsilon)} .
+\end{align*}
+In the middle bound we used
+\(\#\{v:p\in F_v\}\le 3N(\log J)^3R_p\).
+Thus the event \(M_u\le J^{1-\epsilon}\) and
+\(|F_u\cap F_v|\ge J^{1-\epsilon/2}\) within \(\mathcal E_1\)
+has original probability at most \(J^{-\epsilon/2+o(\epsilon)}\).
+Deleting it for all six ordered slot pairs costs \(o(\Pr(\mathcal E_1))\).
+By \eqref{wlarge:double} we also have
+\[
+  |\mathcal D(e)|\le J^{1+\epsilon},\qquad
+  \sum_{p\in\mathcal D(e)\cap\mathcal P}R_p\le J^{1-3\epsilon}.
+\]
+
+Divide the remaining edges into at most eight classes according
+to which of the three slots \(x\) satisfy
+\begin{equation}\label{wlarge:many}
+              \#\{p\in\mathcal P:p\mid d_x^+\}
+                         \ge J^{1-\epsilon/2}.
+\end{equation}
+Keep one class \(\mathcal E_2\) of largest weight. In particular
+\(\sum_{e\in\mathcal E_2}W_e\ge N^2J^{-o(1)}\).
+
+Suppose first that no slot satisfies \eqref{wlarge:many}. For known
+\(i,j\), every prime of \(d_i^+\) divides \(j\) and has \(R_p>0\),
+since every edge in the original law has positive weight. Primes
+with \(p<J\) or \(R_p>J^{-4\epsilon}\) have total logarithm at most
+\[
+         J\log J+J^{8\epsilon}\sum_p R_p^2\log p
+                           \le J^{1+o(1)}.
+\]
+Their contribution to \(d_i^+\) has \(T^{o(1)}\) possibilities by
+the small-support estimate following \eqref{wlarge:direction}.
+Factors above \(e^{\sqrt J}\) can be selected with repetition at
+most \(O(\sqrt J)\) times from \(O(B)\) primes of \(j\).
+This gives another \(T^{o(1)}\) possibilities. In \(\mathcal P\)
+we choose fewer than \(J^{1-\epsilon/2}\) distinct primes from the
+same list and give each a multiplicity \(O(J)\). The logarithm of
+this count is \(O(J^{1-\epsilon/2}\log J)=o(J)\).
+Together with the bound for \(d_i^-\), this shows that each
+known \(d_i\) has at most \(T^{o(1)}\) possibilities given \(i,j\).
+Lemma~\ref{wwalk:exclusion} rules out this case.
+
+Now suppose that slot \(x\) satisfies \eqref{wlarge:many}, and denote
+the other two slots by \(u,v\). Each prime counted there satisfies
+\(\nu_p(u),\nu_p(v)>\nu_p(x)\ge m_p\), so
+\(|F_u\cap F_v|\ge J^{1-\epsilon/2}\). By the deletions in both
+directions, \(M_u,M_v>J^{1-\epsilon}\). Define
+\[
+ E_k(e)=\{p\in\mathcal P:\nu_p(i)=\nu_p(j)<\nu_p(k)\},
+ \qquad \{i,j,k\}=\{x,u,v\}.
+\]
+For \(k=u,v\), a prime in \(F_k\setminus\mathcal D(e)\) has both
+other valuations equal to the mode. We conclude that every edge in
+\(\mathcal E_2\) satisfies both inequalities
+\begin{equation}\label{wlarge:unique}
+             \sum_{p\in E_k(e)}R_p\ge
+             J^{1-\epsilon}-J^{1-3\epsilon}
+             \ge \tfrac12 J^{1-\epsilon},\qquad k=u,v .
+\end{equation}
+
+\subsection{Counting slopes by a stopped sample of primes}
+
+Fix \(k\) among \(u,v\), the speeds in the other slots \(i,j\),
+and the two values \(d_i,d_j\). For \(p\in E_k(e)\) set
+\(a=\nu_p(i)=\nu_p(j)\). Then \(d_i,d_j\) are units modulo \(p\).
+The speed relation gives
+\begin{equation}\label{wlarge:line}
+         d_i(i/p^a)r_i+d_j(j/p^a)r_j\equiv0\pmod p .
+\end{equation}
+For two candidates sharing this prime the same linear equation
+holds, so \(p\mid r_i r'_j-r'_i r_j\). This conclusion also holds
+if both entries of one pair vanish modulo \(p\).
+
+Choose one realizing edge in \(\mathcal E_2\) for each possible
+rational slope \(r_i/r_j\). Use a common bound
+\[
+ U=1+2\bigl(\max_{\mathcal E_2}|r_i|\bigr)
+         \bigl(\max_{\mathcal E_2}|r_j|\bigr),\qquad
+ \log U=(\rho_i+\rho_j+o(1))J .
+\]
+All the determinants have absolute value strictly less than \(U\).
+Independently draw primes with replacement according to the law
+\(R_p p^{-c}/Z\), stopping the first time their product exceeds
+\(U\). Here \(Z>0\) by \eqref{wlarge:unique}. A slope succeeds if
+all draws are distinct and lie in \(E_k(e)\) for its chosen edge.
+Success for two different slopes is impossible, since the product
+of the distinct primes would divide their determinant by
+\eqref{wlarge:line}.
+
+For a lower bound on one success probability, draw instead from the
+corresponding \(E_k(e)\) without replacement with probabilities
+proportional to \(R_p\), using the same stopping rule. This procedure
+stops after at most \(1+\lfloor\log U/\log J\rfloor=O(J/\log J)\)
+draws. Indeed, the total weight depleted in that many draws is
+\(O((J/\log J)J^{-4\epsilon})=o(J^{1-\epsilon})\). The available
+weight \(b_s\) just before step \(s\) is therefore always at least
+\(J^{1-\epsilon}/3\). For any such stopped sequence \(p_1,\ldots,p_m\)
+the ratio of the original sampling probability to this new one is
+\begin{equation}\label{wlarge:stop}
+\begin{aligned}
+  \left(\prod_{s=1}^m\frac{b_s}{Z}\right)
+  \left(\prod_{s=1}^m p_s\right)^{-c}
+   &\ge \exp\bigl(-O(\epsilon J+J/\log J)\bigr)
+                  (Ue^{\sqrt J})^{-c}\\
+   &\ge T^{-c(\rho_i+\rho_j)-o(1)}.
+\end{aligned}
+\end{equation}
+Here \(Z\ll J\), and the last prime is at most \(e^{\sqrt J}\).
+No stopped sequence can be a proper prefix of another. Summing
+\eqref{wlarge:stop} over the second procedure, which has total
+probability one, gives the same lower bound for success in the
+original sampling. Disjointness now bounds the number of slopes by
+\(T^{c(\rho_i+\rho_j)+o(1)}\).
+
+Given a slope, the bound
+\(\gcd(r_i,r_j)\le\gcd(h_i,h_j)\le T^{o(1)}\) leaves only
+\(T^{o(1)}\) signed pairs. As in the argument with two completions, with
+\(h_i,h_j\) fixed there are \(T^{o(1)}\) choices of \(r_k\).
+Counting \(d_i,d_j,d_k\) by \eqref{wlarge:counts}, each remaining
+choice determines \(k\) uniquely by the speed relation. For fixed
+actual \(i,j\) the total number of completions is thus at most
+\[
+            T^{A_i+A_j+c(\rho_i+\rho_j)+\delta l_k+o(1)} .
+\]
+There are at most \(N^2\) choices of \(i,j\), and an ordered triple
+occurs at most once. Since \(W_e\le T^{-1+o(1)}\) while the total
+weight on \(\mathcal E_2\) is at least \(N^2J^{-o(1)}\), we obtain
+\begin{equation}\label{wlarge:price}
+ 1\le A_i+A_j+c(\rho_i+\rho_j)+\delta l_k
+       \le c(2-l_i-l_j)+\delta l_k,\qquad k=u,v .
+\end{equation}
+The last estimate uses \(t_i+\rho_i,t_j+\rho_j\le1\).
+
+Relabel so that \(l_u\le l_v\). Taking \(k=u\) in
+\eqref{wlarge:price} gives
+\[
+ (\delta-c)l_u\ge1-2c+c l_x,\qquad
+ l_v\ge l_u\ge\frac{1-2c}{\delta-c}
+               =\frac{3300}{4489}>\delta .
+\]
+The counts for \(d_i^-\) and the unknown \(d_k\), together with
+the full divisor bound \eqref{wlarge:direction}, hold on this same
+family for every ordering. We now have two exponents strictly above
+\(\delta\), the other case excluded by Lemma~\ref{wwalk:exclusion}.
+This contradiction proves Proposition~\ref{wlarge:large}.
+\qed

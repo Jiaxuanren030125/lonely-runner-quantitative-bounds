@@ -1,0 +1,719 @@
+\section{Common rational vectors for short relations}
+\label{wlift:section}
+
+Factoring a coefficient at a row \(v\) as \(D_v f_{e,v}\) replaces the
+speed in the relation by \(D_vv\). Many rows can then have the same
+value. We shall use sets of distinct values to find additive structure,
+and count the original rows when estimating the weight lost in making
+this structure common to many relations.
+
+\begin{proposition}[A common representation for each row]
+\label{wlift:lift}
+Let \(V\) consist of \(n\le N\) distinct positive integers, with arbitrary
+common divisor and no upper bound on the speeds. Fix \(C\ge1\) and
+\(\eta>0\). Let \(N\to\infty\) and set
+\[
+ J_0=(\log N)^{33/100},\qquad H_0=\exp(J_0),\qquad
+ J\to\infty,\quad J\le J_0.
+\]
+Take a family of ordered triples \(e\) of distinct rows in \(V\), each
+ordered triple occurring at most once. On each triple let \(h_e\) be a
+primitive integer vector with all three entries nonzero and
+\[
+ \sum_{v\in e}h_{e,v}v=0,\qquad
+ H_e=\max_{v\in e}|h_{e,v}|\le H_0.
+\]
+Every pair \(u,v\) occurring together must satisfy
+\(L(u,v)=\max(u,v)/\gcd(u,v)\ge N^{1+\eta}\).
+Suppose the weights satisfy \(0\le W_e\le C/H_e\), and fixing the rows
+in any two positions leaves total weight at most \(C\). Suppose also that
+there is one positive integer \(D_v\) per row such that
+\[
+ h_{e,v}=D_v f_{e,v},\qquad f_{e,v}\in\Z,\qquad
+ 1\le |f_{e,v}|\le e^J .
+\]
+After discarding triples of total weight \(O_C(N^2(\log J)^{-8})\), one
+can assign to each remaining row a single nonzero rational vector
+\(X_v=g_vY_v\), independent of position, with \(g_v\in\Q_{>0}\) and
+\(Y_v\) a primitive integer vector. There is a common linear functional
+\(\varphi\) such that
+\[
+ \varphi(X_v)=D_vv,\qquad
+ \sum_{v\in e} f_{e,v} X_v=0
+ \quad\text{for every remaining triple }e .
+\]
+For every remaining row and every pair occurring together on a remaining
+triple we have
+\begin{equation}\label{wlift:prime}
+ \sum_{\substack{p\le e^{2J}\\\nu_p(g_v)\ne0}}\log p\le J^{20},
+ \qquad Y_u\wedge Y_v\ne0,\qquad
+ \sum_{\substack{p\le e^{2J}\\p\mid Y_u\wedge Y_v}}\log p\le J^{20}.
+\end{equation}
+Here \(p\) runs over primes, \(\nu_p\) is the valuation on nonzero
+rationals, and divisibility of a wedge means divisibility of every
+two-by-two minor.
+\end{proposition}
+
+The loss is absolute on the \(N^2\) scale. No lower bound on the weight
+is needed. Only the integrated weight inequalities in the statement are
+used here. An estimate for the weight sharing a prescribed congruence
+requires additional information about the original rows at common times.
+
+\subsection{Extracting an integer progression from a small difference set}
+
+We give the additive input in detail. The use of an entropy minimizer
+and of a large Fourier spectrum follows ideas of Rushil Raghavan,
+\emph{Improved Bounds for the Freiman--Ruzsa Theorem},
+\href{https://arxiv.org/abs/2512.11217v2}{arXiv 2512.11217v2},
+Sections 3--4, especially Propositions 3.1, 4.2 and 4.3, pp.~8--14.
+We use an entropy penalty on distributions supported on the given set,
+alternating sums and a direct count of lattice classes. The argument below
+proves the integer case needed here.
+
+\begin{lemma}[Extraction in the integers]\label{wlift:box}
+Let \(A\subset\Z\) be finite and nonempty, \(m=|A|\),
+\(|A-A|\le Km\), \(K\ge1\), and \(k=\log(3K)\).
+For each real \(T\ge1\) there are integers \(b,w_1,\ldots,w_d\)
+and positive integers \(L_1,\ldots,L_d\), with \(d=O(k)\), such that
+\[
+ Q=\left\{\sum_{i=1}^d u_i w_i\ \middle|\ u_i\in\Z,\ |u_i|\le L_i\right\},
+ \qquad |A\cap(b+Q)|\ge m\exp\big(-O(k\log(2kT))\big).
+\]
+The map from coefficients to sums is injective even for
+\(|u_i|\le T L_i\), and
+\[
+ \prod_{i=1}^d(2\lfloor T L_i\rfloor+1)
+       \le m\exp\big(O(k\log(2k))\big).
+\]
+Rank zero is allowed. The constants are absolute.
+\end{lemma}
+
+\begin{proof}
+\emph{Entropy growth.}
+For a finite random variable \(U\) with probabilities \(p_u\) write
+\(\mathsf H(U)=-\sum_u p_u\log p_u\), with \(0\log0=0\).
+Conditional entropy is the average over the conditioning variable.
+Factoring joint probabilities gives the chain rule. Concavity of entropy
+shows that additional conditioning can only lower conditional entropy,
+and the uniform distribution maximizes entropy on a given finite set.
+For independent \(U,V\) put
+\[
+ \Delta(U,V)=\mathsf H(U-V)-\tfrac12(\mathsf H(U)+\mathsf H(V)).
+\]
+This is nonnegative by conditioning on each summand in turn. Write
+\[
+ D=\lceil e^{20} k\rceil,\qquad M=k\log D,\qquad
+ \tau=(100\log D)^{-1},\qquad \delta=D^{-2}.
+\]
+Minimize
+\[
+ \Delta(X,Y)+\tau\big(2\log m-\mathsf H(X)-\mathsf H(Y)\big)
+\]
+over two independent laws supported on \(A\). Compactness and continuity
+give a minimum. Testing the uniform laws gives at most \(\log K\), so
+at the minimum
+\begin{equation}\label{wlift:min}
+ \Delta(X,Y)\le k,\qquad
+ \min(\mathsf H(X),\mathsf H(Y))\ge\log m-100M .
+\end{equation}
+For mutually independent copies \(X_i,Y_i\) use signs
+\(\sigma_i=(-1)^{i-1}\) and define
+\[
+ \begin{gathered}
+ S_j=\sum_{i=1}^j\sigma_i X_i,\qquad
+ T_j=\sum_{i=1}^j\sigma_i Y_i,\qquad
+ \Delta_j=\Delta(S_j,T_j),\\
+ u_j=\mathsf H(S_j)+\mathsf H(T_j)-\mathsf H(X)-\mathsf H(Y).
+ \end{gathered}
+\]
+Both entropies of sums are nondecreasing by independence. For \(j\ge2\)
+let \(\overline\Delta\) be the average of \(\Delta\) applied to the
+conditional laws of \(X_j\) given \(S_j\) and \(Y_j\) given \(T_j\).
+The two variables remain independent conditional on the two sums.
+An invertible change in the joint variable gives
+\[
+ \begin{aligned}
+ &\mathsf H(S_{j-1}-T_{j-1})+\mathsf H(X_j-Y_j)\\
+ &\quad=\mathsf H(S_j-T_j)+\mathsf H(X_j-Y_j\mid S_j-T_j)\\
+ &\quad\ge \mathsf H(S_j-T_j)+\mathsf H(X_j-Y_j\mid S_j,T_j).
+ \end{aligned}
+\]
+Subtract half the sum of the two marginal identities, of which the first is
+\(\mathsf H(S_{j-1})+\mathsf H(X_j)=
+\mathsf H(S_j)+\mathsf H(X_j\mid S_j)\).
+The result is \(\Delta_{j-1}+\Delta_1\ge\Delta_j+\overline\Delta\).
+The conditional laws are still supported on \(A\), so minimality gives
+\(\overline\Delta\ge\Delta_1-\tau(u_j-u_{j-1})\).
+Summing in \(j\) yields
+\[
+ \Delta_j\le\Delta_1+\tau u_j.
+\]
+For independent \(U,U',V\), with \(U,U'\) identically distributed,
+\[
+ \mathsf H(U-U')+\mathsf H(V)
+ \le\mathsf H(U-V,U'-V)\le2\mathsf H(U-V).
+\]
+Indeed the pair determines \(U-U'\), and conditioning further on
+\(U,U'\) leaves entropy \(\mathsf H(V)\).
+When \(j=1\) or \(j\) is even, \(S_{2j}\) has the law of a difference of
+independent copies of \(S_j\). For even \(j\) this uses the symmetry of
+the alternating sum. The same holds for \(T_j\). Apply the last inequality
+to the two orders of \(S_j,T_j\) and add to obtain
+\[
+ u_{2j}\le u_j+4\Delta_j\le (1+4\tau)u_j+4k .
+\]
+Starting at \(u_1=0\) and doubling \(a=\lceil8\log_2 D\rceil\le13\log D\)
+times proves
+\begin{equation}\label{wlift:growth}
+ 0\le u_j\le4ka\exp(4\tau a)\le100M\qquad(1\le j\le D^8).
+\end{equation}
+
+\emph{Overlap and Fourier concentration.}
+Some \(1\le\ell<D^2\) has
+\(\mathsf H(S_{\ell+1})-\mathsf H(S_\ell)\le100M/(D^2-1)\le1/16\).
+Write \(\sigma=\sigma_{\ell+1}\), let \(P_x\) be the law of
+\(S_\ell+\sigma x\), and let \(P\) be the law of \(S_{\ell+1}\).
+For relative entropy \(D_{\rm KL}(P_x\Vert P)
+=\sum_yP_x(y)\log(P_x(y)/P(y))\), expansion gives
+\[
+ \E_{x\sim X}D_{\rm KL}(P_x\Vert P)
+ =\mathsf H(S_{\ell+1})-\mathsf H(S_\ell)\le1/16.
+\]
+Convexity of \(t\log t\) gives nonnegativity and shows that grouping
+outcomes does not increase relative entropy. Grouping according to
+\(P_x(y)\ge P(y)\) gives the bound
+\(D_{\rm KL}(P_x\Vert P)\ge\|P_x-P\|_1^2/2\).
+Indeed the binary divergence, as a function of its first probability
+\(s\), has second derivative \(1/s+1/(1-s)\ge4\) and vanishes with
+its first derivative when the two probabilities coincide. The difference
+of the two grouped probabilities is \(\|P_x-P\|_1/2\). Endpoints follow
+by limits.
+
+Let \(A_0\) be the set of \(x\) in the support of \(X\) with divergence
+at most \(1/8\). Then \(q=\Pr(X\in A_0)\ge1/2\), and
+\[
+ \log m-100M\le\mathsf H(X)
+ \le\log2+q\log|A_0|+(1-q)\log m .
+\]
+Thus \(|A_0|\ge m e^{-202M}\). Each \(P_x\) for \(x\in A_0\) has
+\(\ell^1\) distance at most \(1/2\) from \(P\). For \(x,x'\in A_0\)
+the triangle inequality gives
+\[
+ \sum_y \min(P_x(y),P_{x'}(y))\ge1/2.
+\]
+Write \(e(t)=\exp(2\pi i t)\) and
+\(\widehat U(\theta)=\E e(\theta U)\). Define
+\[
+ \begin{aligned}
+ \Omega&=\{\theta\in[-1/2,1/2]\mid
+                    |\widehat S_\ell(\theta)|\ge1-D^{-4}\},\\
+ \mathcal B_b&=\{z\in\Z\mid \|z\theta\|\le b
+                          \text{ for every }\theta\in\Omega\}.
+ \end{aligned}
+\]
+For \(\theta\in\Omega\), choose \(|\omega|=1\) with
+\(\omega\widehat S_\ell(\theta)\ge0\). Then
+\[
+ \sum_y P_x(y)|\omega e(\theta y)-e(\sigma\theta x)|^2\le 2D^{-4}.
+\]
+Replace \(P_x,P_{x'}\) in their respective inequalities by their
+pointwise minimum. The overlap bound and
+\(|z+z'|^2\le2|z|^2+2|z'|^2\) imply
+\(\tfrac12|1-e(\theta(x-x'))|^2\le8D^{-4}\).
+As \(|1-e(t)|\ge4\|t\|\), we obtain
+\begin{equation}\label{wlift:bohr}
+ A_0-A_0\subseteq\mathcal B_\delta .
+\end{equation}
+
+Let \(s=D^6\), take \(U\) uniform on \(A\) and independent, and put
+\(Z=S_{s\ell}-U\). Given \(X_1-U\), the remaining noise in \(Z\) is
+independent of \(U\). Consequently
+\[
+ \begin{aligned}
+ \mathsf H(Z)-\mathsf H(S_{s\ell})
+ &=\mathsf H(U)-\mathsf H(U\mid Z)\\
+ &\le\mathsf H(U)-\mathsf H(U\mid X_1-U)
+ =\mathsf H(X_1-U)-\mathsf H(X).
+ \end{aligned}
+\]
+Since \(s\ell\le D^8\), \eqref{wlift:growth} and the difference-set
+bound give \(\mathsf H(Z)\le\log m+101M\).
+Use Lebesgue measure on \([-1/2,1/2]\). Independence gives
+\(F=|\widehat Z|^2=|\widehat S_\ell|^{2s}|\widehat U|^2\), since
+changing signs preserves Fourier magnitudes. Orthogonality of the
+integer characters and Jensen's inequality yield
+\[
+ \int F=\sum_z\Pr(Z=z)^2\ge e^{-\mathsf H(Z)}
+ \ge e^{-101M}/m,\qquad
+ \int_{\Omega^c}F\le e^{-2D^2}\int|\widehat U|^2=e^{-2D^2}/m .
+\]
+Hence \(\int_\Omega F\ge e^{-101M}/(2m)\).
+If \(U'\) is uniform on any nonempty finite subset \(A'\) of
+\(\mathcal B_{1/8}\), then \(\operatorname{Re}\widehat U'\ge1/\sqrt2\)
+on \(\Omega\). Thus
+\[
+ |A'|^{-1}=\int|\widehat U'|^2\ge\int F|\widehat U'|^2
+ \ge e^{-101M}/(4m).
+\]
+Combining this with \eqref{wlift:bohr} gives
+\begin{equation}\label{wlift:volume}
+ |\mathcal B_{1/8}|\le4m e^{101M},\qquad
+ |\mathcal B_{1/8}|/|\mathcal B_\delta|\le4 e^{303M}.
+\end{equation}
+
+\emph{A lattice of phases.}
+For \(z\in\Z\) let \(R(z)\) be the real function on \(\Omega\)
+given by the representative of \(z\theta\bmod1\) in \([-1/2,1/2)\).
+Continuity at zero gives \([-a_0,a_0]\subseteq\Omega\) for some
+\(a_0>0\), so \(R\) is injective. Let
+\(E=R(\mathcal B_\delta)\) and give its real span \(W\) the supremum
+norm. We claim \(d=\dim W<r=\lceil400k\rceil\).
+
+Otherwise choose successively \(v_i\in E\) maximizing the distance
+\(h_i>0\) to the span of the previous choices for \(1\le i\le r\).
+The \(D^r\) translates
+\[
+ 3\sum_{i=1}^r c_i v_i+E,\qquad c_i\in\{0,\ldots,D-1\},
+\]
+are disjoint. If \(j\) is the last index where the coefficients differ,
+the difference of the translations has distance at least \(3h_j\) to
+the span of the first \(j-1\) vectors. Every element of \(E-E\)
+has distance at most \(2h_j\) to that span. All the translated functions
+are integer phases modulo one, with norm at most
+\((3rD+1)\delta<1/8\), hence belong to \(R(\mathcal B_{1/8})\).
+This contradicts \eqref{wlift:volume} because \(D^r\ge e^{400M}\).
+
+Put \(\Gamma=\langle E\rangle_{\Z}\). Each \(\gamma\in\Gamma\) determines
+a unique integer \(\psi(\gamma)\) satisfying
+\(\gamma(\theta)\equiv\psi(\gamma)\theta\bmod1\) on \(\Omega\).
+Existence follows by summing phases and uniqueness follows from the
+interval in \(\Omega\). Thus \(\psi\) is a homomorphism. If
+\(z=\psi(\gamma)\ne0\), evaluating at
+\(\theta=\min(a_0,1/(2|z|))\) gives
+\(\|\gamma\|_\infty\ge\min(a_0,1/2)\). If \(z=0\) and \(\gamma\ne0\),
+some value of \(\gamma\) is a nonzero integer. Hence \(\Gamma\) is
+discrete. On its ball of radius \(\delta\), \(\psi\) is a bijection
+onto \(\mathcal B_\delta\), since the functions in this ball already
+take the specified representatives and \(E\) supplies all of them.
+
+We use the elementary fact that a discrete subgroup spanning a real
+space of dimension \(t\) has a \(\Z\)-basis of size \(t\).
+Indeed \(t\) independent elements generate a subgroup of finite index,
+as its bounded fundamental parallelepiped meets the discrete group in
+finitely many points. In these coordinates, multiplying by the index
+embeds the group in \(\Z^t\). Taking a vector of smallest positive
+first coordinate and applying induction to the kernel of that
+coordinate gives a basis.
+
+\emph{Counting residue classes and placing the progression.}
+If \(d=0\), \eqref{wlift:bohr} makes \(A_0\) a singleton, which suffices.
+For \(d\ge1\) choose \(a_i\) successively in \(\Gamma\) of least norm
+outside the real span of the previous vectors. Write
+\(\lambda_i=\|a_i\|_\infty\). Since \(E\) spans \(W\), we have
+\(0<\lambda_1\le\cdots\le\lambda_d\le\delta\).
+For \(j\ge0\) the lattice points of norm at most \(2^{1-j}\delta\)
+span dimension
+\(r_j=\#\{i\mid\lambda_i\le2^{1-j}\delta\}\) by the choice of \(a_i\).
+In one occupied class of \(E\) modulo \(2^j\Gamma\), subtract a fixed
+member and divide by \(2^j\). The resulting vectors belong to that
+ball, so they generate a subgroup \(H\) of rank at most \(r_j\).
+Their images modulo \(2\Gamma\) number at most \(|H/2H|\le2^{r_j}\).
+This bounds the number of occupied subclasses modulo \(2^{j+1}\Gamma\).
+For large \(j\) all the classes distinguish individual elements of \(E\)
+by discreteness. Counting the \(j\) with \(2^{1-j}\delta\ge\lambda_i\)
+for each \(i\) gives
+\[
+ |E|\le \prod_{j\ge0}2^{r_j}\le
+              \prod_{i=1}^d \frac{4\delta}{\lambda_i}.
+\]
+Take \(w_i=\psi(a_i)\) and \(L_i=\lfloor\delta/(Td\lambda_i)\rfloor\).
+Even the enlarged coefficient box maps into the ball of radius \(\delta\)
+in \(\Gamma\). Independence of the \(a_i\) and injectivity of \(\psi\)
+on this ball give the required injectivity and the enlarged volume bound
+by \eqref{wlift:volume}. The undilated progression satisfies
+\[
+ |Q|=\prod_i(2L_i+1)\ge\prod_i\frac{\delta}{Td\lambda_i}
+ \ge |E|/(4Td)^d .
+\]
+Fix \(x_0\in A_0\). Since \(Q\subseteq\mathcal B_\delta\),
+\eqref{wlift:bohr} gives
+\(A_0-Q\subseteq x_0+\mathcal B_{2\delta}\).
+Summing \(|A_0\cap(b+Q)|\) over integer \(b\) gives \(|A_0||Q|\),
+so some \(b\) satisfies
+\[
+ |A_0\cap(b+Q)|\ge
+ \frac{|A_0||Q|}{|\mathcal B_{1/8}|}
+ \ge \frac{m e^{-505M}}{4(4Td)^d}.
+\]
+Here we used \(|E|=|\mathcal B_\delta|\) and \eqref{wlift:volume}.
+Since \(d<r\) and \(\log D=O(\log(2k))\), this is the claimed size.
+Drop all axes of zero length.
+\end{proof}
+
+\subsection{Integer coordinates in a quotient lattice}
+
+Relations that hold at the actual values of some generators may fail
+formally in their coefficient vectors. The following lemma imposes all
+such relations simultaneously, while controlling the volume of an
+integer box for the resulting vectors.
+
+\begin{lemma}\label{wlift:quotient}
+Take integers \(L_1,\ldots,L_d\ge1\), \(d\ge1\), a real \(U\ge1\),
+and a finite family of integer vectors \(r\) in \(\Z^d\) with
+\(|r_i|\le U L_i\). Suppose there is a nonzero \(y\in\Z^d\) with
+\(r\cdot y=0\) for each \(r\).
+There exist \(1\le q\le d\), a homomorphism
+\(\Pi\colon\Z^d\longrightarrow\Z^q\) killing each \(r\), and a linear
+functional \(\varphi\) with \(\varphi(\Pi a)=a\cdot y\).
+The images of all integer \(a\) satisfying \(|a_i|\le U L_i\)
+belong to a box with positive integer half-widths \(M_i\) and
+\[
+ \prod_{i=1}^q(2M_i+1)\le
+ (5\sqrt d\,U)^q 4^{q(q-1)/2}(\sqrt d\,U)^d\prod_{i=1}^d L_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(S=\operatorname{diag}(1/L_i)\), \(\Lambda=S\Z^d\),
+\(R=\operatorname{span}_{\R}\{Sr\}\), and let \(\pi\) denote
+orthogonal projection onto \(R^\perp\). The group \(\Lambda\cap R\)
+has rank \(\dim R\) and is saturated in \(\Lambda\), since \(R\)
+is a real subspace. Hence a basis of this subgroup extends to a lattice
+basis. To see this, a first basis vector of a saturated subgroup is
+primitive in the ambient lattice. In lattice coordinates its entries
+have gcd one, so the Euclidean algorithm completes it to a basis.
+Pass to the quotient by that vector, where the image of the subgroup
+is still saturated, and continue.
+
+The projections of the complementary basis vectors give a basis of
+\(\Gamma=\pi\Lambda\). Orthogonal block coordinates in
+\(R\oplus R^\perp\) give
+\[
+ \frac{1}{\operatorname{covol}(\Gamma)}
+ =\frac{\operatorname{covol}(\Lambda\cap R)}
+        {\operatorname{covol}(\Lambda)}
+ \le (\sqrt d\,U)^d\prod_i L_i.
+\]
+Indeed a maximal independent set of scaled constraints \(Sr\) generates
+a sublattice of \(\Lambda\cap R\) of covolume at most
+\((\sqrt d\,U)^{\dim R}\) by the product of their lengths. Passing to
+the containing lattice divides this covolume by the index. We give a
+zero-dimensional lattice covolume one. The functional obtained by pairing
+with \(S^{-1}y\) vanishes on \(R\), and its value on \(\pi Sa\)
+is \(a\cdot y\). Thus \(q=\dim R^\perp\ge1\).
+
+In \(\Gamma\) choose a shortest nonzero vector and continue in the
+successive orthogonal quotients. Each such vector is primitive in the
+current lattice. The basis extension just proved allows one to lift
+these choices to a basis \(b_1,\ldots,b_q\) of \(\Gamma\).
+Let \(b_i^*\) be its Gram--Schmidt vectors and
+\(\ell_i=|b_i^*|_2\). All successive lattices are generated by projections
+of the original axis vectors of lengths \(1/L_i\le1\), so
+\(\ell_i\le1\). Subtracting integer multiples of earlier \(b_i\) in
+reverse order gives
+\[
+ b_j=b_j^*+\sum_{i<j}\mu_{ji}b_i^*,\qquad |\mu_{ji}|\le1/2.
+\]
+In the quotient where \(b_i^*\) was shortest, the projection of
+\(b_{i+1}\) has squared length at most
+\(\ell_{i+1}^2+\ell_i^2/4\). Thus
+\(\ell_{i+1}\ge(\sqrt3/2)\ell_i\).
+
+Take \(\Pi a=(z_i)\) to be the integer coordinates of \(\pi Sa\)
+in this basis. This kills the required constraints and gives the
+functional above in integer coordinates. If \(|a_i|\le U L_i\), the
+projected norm is at most \(\sqrt d\,U\), whence
+\[
+ |z_i|\le\frac{\sqrt d\,U}{\ell_i}+\tfrac12\sum_{j>i}|z_j|
+ \le 4^{q-i}\frac{\sqrt d\,U}{\ell_i}.
+\]
+For the second inequality, descend from \(i=q\). After dividing by the
+proposed bound, the sum contributes at most
+\(\tfrac12\sum_{t\ge1}(2/(4\sqrt3))^t<1/2\), and the first term
+contributes at most \(1/4\) when \(i<q\).
+Use the ceiling of the last bound as \(M_i\).
+Since \(2\lceil x\rceil+1\le5x\) for \(x\ge1\), and
+\(\prod_i\ell_i=\operatorname{covol}(\Gamma)\), the claimed volume follows.
+\end{proof}
+
+\subsection{From repeated values back to the original rows}
+
+\begin{proof}[Proof of Proposition~\ref{wlift:lift}]
+Ignore zero-weight triples and isolated rows. Then \(D_v\le H_0\).
+Write \(z_v=D_vv\) and suppress \(e\) in \(f_{e,v}\) when the triple
+is understood. We have
+\(\sum_{v\in e} f_v z_v=0\).
+The total weight is at most \(CN^2\). For a fixed unordered pair of
+rows there are at most six choices of their two positions and order,
+so its total weight is at most \(6C\). In particular any row has
+weighted degree at most \(6CN\).
+Set
+\[
+ \eps=(\log J)^{-8},\qquad \ell=10J/\eps .
+\]
+
+\emph{Keeping comparable multipliers.}
+Discard triples having some \(D_u<e^{-10J}\max_{v\in e}D_v\).
+For a fixed position of \(u\) and fixed other rows \(a,b\), let
+\(A=\max(D_a,D_b)\). Each of at most \(8e^{3J}\) signed coefficient
+triples \(f\) fixes \(z_u\). There are then at most \(A e^{-10J}\)
+choices of \(D_u\), each yielding at most one row. Since each weight
+is at most \(C/A\), the loss summed over all positions and rows is
+\(O_C(N^2 e^{-7J})\).
+
+Partition the \(\log D_v\) axis into half-open intervals of length
+\(\ell\) with offset uniform modulo \(\ell\).
+Every surviving triple crosses an interval boundary with probability
+at most \(10J/\ell=\eps\), so we can fix the offset with loss at most
+\(C\eps N^2\) on removing all crossing triples.
+An interval containing \(s\) rows has internal weight at most \(Cs^2\).
+Thus intervals with \(s<\eps N\) cost at most \(C\eps N^2\) altogether.
+
+In each remaining interval fix \(B\) equal to its original maximum
+multiplier, so that \(B e^{-\ell}\le D_v\le B\). Put \(M=N/B\).
+Each value of \(z_v\) has at most \(B\) preimages there, since
+specifying \(D_v\) as well fixes \(v\).
+Remove the values having fewer than \(B e^{-2\ell}\) preimages in
+the interval. For any fixed other two rows the number of candidate
+values in the third position is at most \(8e^{3J}\) as before.
+Each such discarded value has fewer than \(B e^{-2\ell}\) rows, each
+completion of weight at most \(Ce^\ell/B\). The loss is therefore
+\(O_C(N^2 e^{3J-\ell})\). The number of remaining distinct values in
+this interval satisfies
+\begin{equation}\label{wlift:value-count}
+ \#\{z_v\}\le M e^{2\ell}.
+\end{equation}
+We keep this upper bound under subsequent deletions. A lower bound
+on the multiplicities after a cut will be established separately.
+
+\emph{Expansion on the rows.}
+Start with the rows in each interval as one part. Repeatedly remove
+any row of current weighted degree less than \(\eps N\), or split a
+part into two nonempty sets \(S,T\) if the weight of triples meeting
+both is less than \(\eps|S||T|\), discarding these triples. Stop when
+neither operation is possible. Each row is removed at most once and
+each pair of rows is separated by at most one cut. The loss is bounded
+by \(2\eps N^2\). Every nonempty remaining part \(P\) satisfies
+\begin{equation}\label{wlift:cut}
+ \begin{gathered}
+ |P|\ge \eps N/(6C),\qquad W(P)\ge\eps N |P|/3,\\
+ W(S,P\setminus S)\ge\eps |S|\,|P\setminus S|
+       \qquad(S\subseteq P).
+ \end{gathered}
+\end{equation}
+Here \(W(P)\) is the internal weight and \(W(S,P\setminus S)\)
+is the total weight of triples in \(P\) meeting both sides, each
+triple counted once.
+The first two inequalities follow from the degree bound
+\(6C|P|\) inside \(P\) and the fact that each triple contributes to
+three degrees. There are at most \(6C/\eps\) parts.
+
+\emph{A set of initial generators.}
+Fix a part \(P\) and retain the parameters \(B,M\) of its interval.
+For this step only, omit rows whose value has fewer than \(B e^{-4\ell}\)
+preimages in \(P\). By \eqref{wlift:value-count} these rows number
+at most \(N e^{-2\ell}\). The weight incident to them is at most
+\(6CN^2e^{-2\ell}\), so \eqref{wlift:cut} leaves
+\(\gg_C\eps^2N^2\) weight for this step.
+Hence the first two positions give \(\gg_C\eps^2N^2\) distinct
+ordered pairs of rows. Choose a triple for each pair and keep the
+most frequent signed coefficient tuple \((f_1,f_2,f_3)\).
+Passing to distinct pairs of values costs a factor at most \(B^2\).
+There are consequently
+\[
+ \gg_C\eps^2 e^{-3J}M^2
+\]
+distinct pairs \((x,y)\) of values in these positions. In the resulting
+simple bipartite graph, the labels
+\(x+(f_2/f_1)y=-(f_3/f_1)z\) are determined by the third value \(z\).
+Thus both vertex sets and the label set have size at most
+\(m_0=\lceil M e^{2\ell}\rceil\).
+The edge count is \(\rho m_0^2\) with
+\(\rho^{-1}\le\exp(O_C(\ell))\), since \(M\ge N/H_0\to\infty\).
+
+Lemma~\ref{boxes:graph} gives a set \(A\) of left values with
+\[
+ |A|\ge3\rho m_0/8,\qquad |A-A|\le2^{18}\rho^{-7}m_0 .
+\]
+In particular \(\log(3|A-A|/|A|)=O_C(\ell)\).
+Lemma~\ref{wlift:box} with \(T=1\) places at least
+\(M\exp(-O_C(\ell\log(2\ell)))\) of these values in a single
+translated integer progression of rank \(O_C(\ell)\) and volume
+at most \(M\exp(O_C(\ell\log(2\ell)))\).
+Take all rows in \(P\) having any of these selected values.
+The local multiplicity bound in this step gives at least
+\begin{equation}\label{wlift:start}
+ B e^{-4\ell}M\exp(-O_C(\ell\log(2\ell)))
+       =N\exp(-O_C(\ell\log(2\ell)))
+\end{equation}
+initial rows. Each has an integer expression in the generators of the
+progression and its translation. The translation is one more generator
+of half-width one.
+
+\emph{Extending the same expressions across a part.}
+Restore the full part \(P\) and all triples used in \eqref{wlift:cut}.
+Let \(S\) denote the rows already expressed.
+For each crossing triple designate one old row \(a\in S\), one new
+row \(b\in P\setminus S\), and call the third row \(c\).
+Some fixed \(c\) receives weight at least
+\(\eps |S|\,|P\setminus S|/|P|\) by \eqref{wlift:cut}.
+For fixed \(b,c\) the total weight is at most \(6C\), so this choice
+gives at least
+\[
+ \frac{\eps}{12C}\min(|S|,|P\setminus S|)
+\]
+distinct new rows \(b\). Introduce just one new generator, with value
+\(z_c\) and half-width one. For each such \(b\) choose one of its
+designated triples and use
+\[
+ z_b=-\frac{f_a z_a+f_c z_c}{f_b}.
+\]
+Use the old expression for \(z_a\) and the new generator for \(z_c\).
+An auxiliary generator may have the same numerical value as an earlier
+one, or its row may later be discarded. Each row keeps its first
+expression for use in all the final constraints.
+
+Stop when at most \(\eps|P|\) rows of the part remain unexpressed.
+Until half the part is reached, \(|S|\) grows by a factor at least
+\(1+\eps/(12C)\). Afterwards the complement shrinks by a factor at most
+\(1-\eps/(12C)\). By \eqref{wlift:start} the number of steps is
+\[
+ O_C\big(\eps^{-1}(\ell\log(2\ell)+\log(2/\eps))\big)
+          =O_C\big(J(\log J)^{17}\big).
+\]
+Over all parts the unexpressed rows cost at most \(6C\eps N^2\) in
+weight. Retain every triple of the part with all three rows expressed.
+
+\emph{Imposing every remaining relation.}
+Within \(P\) let \(y\in\Z^d\) be the list of generator values, with
+half-widths \(L_s\ge1\), and express
+\[
+ z_v=(a_v\cdot y)/d_v,\qquad a_v\in\Z^d,\quad d_v\in\Z_{>0}.
+\]
+Extend earlier expressions by zero in every unused column. Define
+\[
+ U_v=\max\big(1,d_v,\max_s |a_{v,s}|/L_s\big).
+\]
+Initially \(U_v=1\). Combining an old expression with a single new
+generator gives \(U_b\le2e^J U_a\).
+For every remaining triple form the integer constraint
+\[
+ r_e=\sum_{v\in e} f_{e,v}\,a_v
+                       \prod_{u\in e\setminus\{v\}} d_u .
+\]
+It satisfies \(r_e\cdot y=0\).
+Clearing the three denominators separately on each triple thus gives
+one bound \(U\ge1\) with
+\begin{equation}\label{wlift:cost}
+ \begin{gathered}
+ d_v\le U,\quad |a_{v,s}|,\ |r_{e,s}|\le U L_s,\qquad
+ \log U=O_C\big(J^2(\log J)^{17}\big),\\
+ d=O_C\big(J(\log J)^{17}\big),\qquad
+ \prod_s L_s\le M\exp\big(O_C(\ell\log(2\ell))\big).
+ \end{gathered}
+\end{equation}
+In fact if the expression bound is \(U_1\), then
+\(U=3e^J U_1^3\) suffices. Only the initial progression contributes
+to the product of half-widths.
+
+Since every \(z_v\) is positive, \(y\ne0\).
+Apply Lemma~\ref{wlift:quotient} and write \(w_v=\Pi a_v\),
+\(X_v=w_v/d_v\). Its functional satisfies \(\varphi(X_v)=z_v\),
+and \(\Pi r_e=0\) gives \(\sum_{v\in e}f_{e,v}X_v=0\).
+The numerators lie in an integer box
+\(\mathcal B=\prod_{i=1}^q([-M_i,M_i]\cap\Z)\).
+Each pair \((w_v,d_v)\) determines \(z_v\), hence has at most \(B\)
+preimages. With \(F=\max_w\#\{v\in P\mid w_v=w\}\) over expressed rows,
+the quotient lemma and \eqref{wlift:cost} give
+\begin{equation}\label{wlift:density}
+ \begin{gathered}
+ q\le d,\qquad F\le BU,\qquad
+ |\mathcal B|\le (N/B)\exp\big(O_C(J^3(\log J)^{34})\big),\\
+ F\,|\mathcal B|/N\le\exp\big(O_C(J^3(\log J)^{34})\big).
+ \end{gathered}
+\end{equation}
+Indeed the logarithmic cost beyond \(\log M\) is at most a constant
+times \(d\log(dU)+d^2+\ell\log(2\ell)\).
+
+If \(X_v,X_u\) are parallel, both have a nonzero entry in some common
+coordinate \(i\), and applying \(\varphi\) gives
+\[
+ \frac{v}{u}=\frac{w_{v,i}\,d_uD_u}{w_{u,i}\,d_vD_v},\qquad
+ L(v,u)\le M_i U B\le N\exp\big(O_C(J^3(\log J)^{34})\big).
+\]
+Only one factor \(B\) enters each side of the fraction.
+The range \(J\le(\log N)^{33/100}\) gives
+\[
+ J^3(\log J)^{34}
+ \ll(\log N)^{99/100}(\log\log N)^{34}=o(\log N).
+\]
+For large \(N\) the last bound on \(L(v,u)\) is strictly below
+\(N^{1+\eta}\), excluding parallelism for every used pair.
+
+\emph{Controlling small prime divisors.}
+For \(a\in\Z\setminus\{0\}\) write
+\(\omega_J(a)=\sum_{p\le e^{2J},\,p\mid a}\log p\).
+Put \(R_*=J^{12}\). If \(\omega_J(a)>R_*\), a first partial product
+of its distinct small primes exceeding \(e^{R_*}\) gives a divisor
+\(Q\in(e^{R_*},e^{R_*+2J}]\). The sum of reciprocals of all squarefree
+integers in this interval with prime factors at most \(e^{2J}\) satisfies
+\begin{equation}\label{wlift:tail}
+ \sum_Q \frac1Q
+ \le e^{-R_*/J}\prod_{p\le e^{2J}}(1+p^{-1+1/J})
+ \le \exp(-J^{11}+O(J)).
+\end{equation}
+For the last step it suffices to use \(p^{1/J}\le e^2\) and
+\(\sum_{m\le e^{2J}}1/m\le1+2J\).
+
+First count uniformly over \(\mathcal B\).
+The probability that a given coordinate is nonzero and divisible by
+\(Q\) is at most \(1/Q\), by counting nonzero multiples in the
+symmetric interval. By \eqref{wlift:tail} we may flag the points
+having any nonzero coordinate with \(\omega_J>R_*\) at a cost of at
+most \(q\exp(-J^{11}+O(J))\) of the box.
+
+Now count over \(\mathcal B^2\), using two independent uniform points.
+Consider pairs of unflagged points with a given nonzero two-by-two
+minor \(a\). Let \(L\) be the larger of the two coordinate half-widths.
+If \(L\le e^{R_*+2J}\), then
+\(\omega_J(a)\le\log(2L^2)\le 2R_*+4J+\log2\).
+Otherwise one of the two entries in the longer coordinate can be
+chosen as a variable \(z\) so that the minor is \(a=uz+v'\) with
+\(u\ne0\). Indeed at least one of the shorter entries is nonzero.
+Take a union bound over the two choices. With the other entries fixed,
+the coefficient \(u\) is a signed shorter entry, so only
+\(\omega_J(u)\le R_*\) needs consideration. If \(\omega_J(a)>2R_*\),
+its primes outside those of \(u\) give a divisor \(Q\) as above coprime
+to \(u\). Divisibility by \(Q\) then confines \(z\) to one class
+modulo \(Q\). Since \(Q\le L\), this costs at most \(2/Q\) of its
+full interval. We used the unrestricted interval for \(z\) even if
+some of its choices give flagged points. It follows that the fraction
+of pairs of unflagged points with some nonzero minor of
+\(\omega_J>3R_*\) is \(O(q^2)\exp(-J^{11}+O(J))\) in the full
+product box.
+
+To bound counts of actual rows relative to \(N\), multiply the fraction
+of flagged box points by \(F|\mathcal B|/N\). For actual pairs relative
+to \(N^2\) multiply the fraction of exceptional pairs by the square
+of this factor. Equation~\eqref{wlift:density} absorbs the multiplicity
+of repeated values. Summing over at most \(6C/\eps\) parts, the
+counts are \(o(NJ^{-10})\) and \(o(N^2J^{-10})\), respectively.
+Discard all triples incident to any of these rows or pairs. The degree
+and pair bounds \(6CN,6C\) make this loss \(o(N^2J^{-10})\).
+
+Finally let \(c_v\) be the positive gcd of the entries of \(w_v\).
+Set \(g_v=c_v/d_v\), \(Y_v=w_v/c_v\). If \(\nu_p(g_v)\ne0\), then
+\(p\) divides \(d_v\) or a fixed nonzero coordinate of \(w_v\).
+The corresponding sum of logarithms is at most
+\(\log U+R_*\le J^{20}\) for large \(J\).
+For a used pair, nonparallelism provides a nonzero minor of
+\((w_u,w_v)\). Every prime dividing \(Y_u\wedge Y_v\) divides that
+minor, so the second sum in \eqref{wlift:prime} is at most
+\(3R_*\le J^{20}\).
+Take the direct sum of the coordinate spaces of all parts, padding
+each row by zeros outside its own part, and sum the functionals on
+these spaces. All surviving triples lie in a single part each.
+The assignments are therefore common across positions, and the prime
+bounds are unchanged. All discarded weights together are
+\(O_C(\eps N^2)\), uniformly for \(J\to\infty\) in the stated range.
+\end{proof}

@@ -1,0 +1,779 @@
+\section{Centered progressions of rank at least three}
+\label{dprofiles:section}
+
+The denominator averages retain information about rational coordinates in a
+progression.  We keep the real coordinates and their residues together.
+Rows in translates of the progression can then be treated by averaging
+characters on the space of translations.  The rows centered at the origin
+give a single measure to which all the finite congruence tests apply.
+
+\begin{proposition}\label{dprofiles:exclusion}
+Let \(a_1,\ldots,a_n\) be distinct nonzero rows in \(\Z^2\), with
+\(n\to\infty\), all starting at the origin.  Suppose the largest
+unoriented direction class has size \(o(n)\) and the sum of the measures
+of the direction unions at radius \(1/n\) tends to \(2\).
+Let \(T_n\) be invertible real matrices such that the empirical measures of
+\(v_i=a_iT_n\) converge weakly on \(\R^2\setminus\{0\}\) to a probability
+measure \(\nu\) satisfying \(\nu(\ell)<1/2\) for each line \(\ell\)
+through the origin.
+
+Fix \(r\ge3\).  Write \(P(u)=\sum_{k=1}^r u_kp_k\) for integer steps
+\(p_k\in\Z^2\), and \(u^\flat=(u_k/N_k)_k\), where \(N_k\to\infty\)
+and \(\prod_k N_k\asymp n\).  The steps and lengths may vary with \(n\).
+Assume that for each fixed \(H\), eventually \(P\) is injective on the
+integer points with \(|u^\flat|\le H\).
+Suppose that for fixed \(m\in\N_{>0}\), \(H_0<\infty\) and \(\alpha_0>0\),
+\begin{equation}\label{dprofiles:initial}
+  \#\{i:m a_i=P(u),\ u\in\Z^r,\ |u^\flat|\le H_0\}
+     \ \ge\ \alpha_0 n .
+\end{equation}
+Then for Haar \(z\in\T^2\),
+\[
+    \liminf_{n\to\infty}\Pr\{\|a_i z\|>1/n\text{ for all }i\}>0 .
+\]
+There is no upper bound on the sizes of the rows or restriction on their
+common divisor.
+\end{proposition}
+
+We prove the proposition by passing to a subsequence on which strict
+avoidance tends to zero.  The centered block in \eqref{dprofiles:initial}
+is the input furnished by the centering result in
+Theorem~\ref{dcenter:centered}.  Here and throughout this section, empirical
+measures of subsets give mass \(1/n\) to each row.
+
+\subsection{Extraction of one family of limiting measures}
+
+By tightness, a fixed positive fraction of the table belongs to
+\eqref{dprofiles:initial} and has bounded \(|v_i|\).  With the
+coordinates other than \(k\) fixed, there are at most
+\(1+O(1/|p_kT_n|)\) such rows, since the corresponding \(m v_i\) are
+spaced by at least \(|p_kT_n|\).  There are \(O(n/N_k)\) fibers.
+Thus \(N_k|p_k T_n|\ll1\).  Passing to a subsequence, set
+\[
+   B_k=\lim_n N_k p_kT_n,\qquad Bx=\sum_{k=1}^r x_k B_k .
+\]
+The linear map \(B\) is nonzero, since otherwise all the lengths in
+\eqref{dprofiles:initial} tend uniformly to zero.
+
+For \emph{every} \(D=d/e\in\Q_{>0}\) in lowest terms and every
+positive integer \(H\), arrange on this same subsequence that
+\begin{equation}\label{dprofiles:diagonal}
+ \frac1n\#\{i:e a_i=dP(c),\ c\in\Q^r,\
+           \operatorname{den}(c)\le H,\ |D c^\flat|\le H\}
+ \quad\text{converges}.
+\end{equation}
+Here \(\operatorname{den}(c)\) is the least positive common denominator.
+These are countably many bounded sequences.  This is the extraction in
+Corollary~\ref{dlift:scales}, made before choosing any sieve cutoff or observation
+box.  Every subsequent extraction preserves these limits.
+
+For a parameter \(H\), a window consists of the rows satisfying
+\[
+  m' a_i=t+P(u),\quad u\in\Z^r,\quad |u^\flat|\le H
+\]
+for one \(t\in\Z^2\) and one \(1\le m'\le H\).  A translation \(t\)
+may depend on \(n\).  First remove the window in
+\eqref{dprofiles:initial}, increasing \(H_0\) to at least \(m\) if
+necessary.  At each subsequent step \(k=1,2,\ldots\), remove a window
+of parameter \(k\) with the most rows in the remaining table.
+The maximum exists since the possible counts are integers between
+zero and \(n\).  Pass to a subsequence on which the fraction removed at
+each fixed step converges.  The limits sum to at most one.  Perform
+only \(k_n\to\infty\) steps, increasing \(k_n\) so slowly that the sum
+of the absolute errors in the first \(k_n\) fractions is \(o(1)\).
+Return all the zero-limit steps to the remainder \(U\), adding only
+\(o(n)\) rows.
+
+Index the positive-limit layers, in order, by \(j\).  Their tails have
+arbitrarily small upper limiting mass.  For every fixed \(H\), the
+largest number of rows of \(U\) in any window of parameter \(H\) is
+\(o(n)\).  Indeed, after division by \(n\) its upper limit is bounded
+by the limit at each fixed step \(k\ge H\), and those limits tend to
+zero.  In each fixed positive layer fix the multiplier \(m_j\) by
+subsequence extraction.  Its translation \(t_j\) has bounded
+\(|t_jT_n|\) since the layer contains a row of bounded length and
+the scaled steps are bounded.
+
+Process these translations successively.  Given translations
+\(M_1,\ldots,M_s\) retained so far, if along a further subsequence
+\[
+     t_j=P(d')+\sum_{l\le s} b_l M_l
+\]
+with \(b\) fixed and rational and \(d'\in\Q^r\) of bounded denominator
+and bounded \(|(d')^\flat|\), keep such a representation on that
+subsequence.  Otherwise retain \(M_{s+1}=t_j\).  In the initial layer
+use the zero representation.  A diagonal subsequence preserves each
+fixed finite prefix and gives limits of \(M_l T_n\) for all retained
+translations.  For every nonzero finitely supported integer vector \(k\)
+and fixed \(H\), eventually
+\begin{equation}\label{dprofiles:independent}
+   \sum_l k_l M_l\ne P(u)
+   \quad\text{for every }u\in\Z^r\text{ with }|u^\flat|\le H .
+\end{equation}
+Otherwise solving for the last \(M_l\) with nonzero coefficient on an
+infinite subsequence gives a representation at the step when it was
+retained.
+
+Let \(\mathcal B\) be the rational vector space of finitely supported
+vectors indexed by the retained translations, and put
+\(M(b)=\sum_l b_l\lim_n M_lT_n\).
+Dividing by \(m_j\), we obtain for layer \(j\)
+\begin{equation}\label{dprofiles:form}
+  a_i=P(c_i)+\sum_l b^{(j)}_l M_l,\qquad
+  x_i=c_i^\flat,\qquad V_j(x)=Bx+M(b^{(j)}).
+\end{equation}
+Here \(b^{(j)}\in\mathcal B\) is fixed and all \(c_i\) in this layer
+belong to \(m_j'{}^{-1}\Z^r\) for a fixed positive integer \(m_j'\),
+with \(x_i\) bounded.  In particular \(v_i-V_j(x_i)\to0\) uniformly
+within the layer.  The bounds may depend on \(j\).
+
+Write \(\widehat{\Z}=\varprojlim_m\Z/m\Z\), and use the natural
+embedding of rational vectors in
+\(\mathcal V=\bigcup_{m\ge1}m^{-1}\widehat{\Z}^{\,r}\).
+Let \(\zeta_i\) be the image of \(c_i\).  Each layer has its marks in
+one compact metrizable subgroup.  Take simultaneous weak limits
+\(\nu_j\) of the empirical measures of \((x_i,\zeta_i)\) in the
+layers and \(\nu_U\) of the physical vectors \(v_i\) in \(U\).
+In a fixed layer, distinct rows have distinct \(c_i\) by
+\eqref{dprofiles:form}.  Counting the rectangular grid of mesh
+\((1/(m_j'N_k))_k\) shows that the real marginal of \(\nu_j\) has
+density bounded by \((m_j')^r\limsup_n(\prod_k N_k/n)\).  This
+bound also applies after restriction to a residue class.  By the
+tail bound for the layers,
+\begin{equation}\label{dprofiles:mass}
+   \nu=\nu_U+\sum_j (V_j)_*\nu_j,\qquad
+   \rho=\sum_{j:\,b^{(j)}=0}\nu_j,\qquad
+   \alpha=\|\rho\|\ge\alpha_0>0 .
+\end{equation}
+We call the layers in \(\rho\) central.  Tightness on the punctured
+plane gives zero mass at \(v=0\) and no loss at infinity.
+
+\subsection{Counting multiples of central labels}
+
+For every \(D>0\) rational and nonnegative \(f\in C_c(\R^r)\), we have
+\begin{equation}\label{dprofiles:density}
+ D^r\sum_{l\ge1}\int \ind_{\{l\zeta\in D\widehat{\Z}^{\,r}\}}
+                       f(lx)\,d\rho(x,\zeta)
+       \ \le\ C\int_{\R^r}f(x)\,dx,\qquad
+ C=\limsup_n\frac{\prod_k N_k}{n}.
+\end{equation}
+Indeed, take finitely many \emph{central} layers and \(1\le l\le K\).
+Remove the \(o_K(n)\) rows with a parallel partner of reduced ratio
+height at most \(K\), by Lemma~\ref{direction:retained}.
+This changes the truncated sum by \(o(1)\) for fixed \(D,K,f\).
+All the remaining vectors \(l c_i\) are distinct.  Equality would
+give \(l a_i=l' a_{i'}\), by centrality, and each row is nonzero.
+The residue condition is clopen on each layer's mark group and for
+rational labels means exactly \(l c_i\in D\Z^r\), by divisibility of
+the numerators after clearing denominators.  Thus the empirical
+expression is bounded, up to \(o(1)\), by
+\[
+       \frac{D^r}{n}\sum_{u\in\Z^r} f((Du)^\flat).
+\]
+Its upper limit is \(C\int f\) by Riemann sums.  After taking the
+limit in \(n\), increase the number of central layers and \(K\) by
+monotone convergence.  This proves \eqref{dprofiles:density} with
+the same \(C\) at all rational scales.
+
+For fixed \(D\), let \(s=s_D(\zeta)\) be the least positive integer
+with \(s\zeta\in D\widehat{\Z}^{\,r}\).  The permissible \(l\) are
+exactly the multiples of \(s\).  Testing on the unit ball counts
+\(\lfloor 1/(s|x|)\rfloor\) such multiples, and \(x=0\) has zero mass.
+Consequently
+\begin{equation}\label{dprofiles:int}
+        \int \bigl(1+(s_D(\zeta)|x|)^{-1}\bigr)\,d\rho<\infty .
+\end{equation}
+The denominator \(s_D(\zeta)\) will enter the averaging estimate for
+all the central layers together.
+
+\subsection{The joint law of residues and phases}
+
+Fix \(D=d/e\) as in \eqref{dprofiles:diagonal}, \(h\in\N_{>0}\),
+\(a\in(\Z/h\Z)^r\), and \(\Theta=a/h\) with fixed representatives.
+Let \(I=\prod_k I_k\) be a bounded box with nonempty interior and
+\(0\notin\overline I\).  Use the rescaling
+\begin{equation}\label{dprofiles:scale}
+  a'_i=e a_i,\qquad p'_k=d p_k,\qquad
+  N'_k=N_k/D,\qquad T'_n=T_n/e .
+\end{equation}
+The physical rows and scaled steps are unchanged.  The new parameter
+boxes still have eventual injectivity on every fixed enlargement.
+Multiplication by \(e\) preserves Haar measure on the torus, so all
+joint hit probabilities and the direction union measures are
+unchanged.
+
+Fix \(R>1\) and a sieve cutoff \(L\).  Use the joint probability
+\(\Pr_W\) on \((q,z)\) obtained by restricting counting measure times
+Haar measure to
+\begin{equation}\label{dprofiles:law}
+ \begin{gathered}
+   n/(2R)\le q\le n/R,\qquad p\mid q\Longrightarrow p>L
+                         \quad\text{for primes }p,\\
+   w=qz,\qquad
+   d p_k w=\Theta_k+D\beta_k/N_k\pmod1\quad(1\le k\le r),
+                \qquad \beta\in I ,
+ \end{gathered}
+\end{equation}
+and normalizing.  Thus \(W(z)\) counts the permitted \(q\) at \(z\).
+For large \(n\) the lift \(\beta\in I\) is unique.  The marginal of
+\(w\) is Haar conditioned on the step box in the second line,
+independent of the uniformly sampled permitted denominator in the
+first line.  This follows by applying Haar invariance under
+multiplication by \(q\) separately for each \(q\).
+Write \(\lambda=n/(qR)\).  For fixed \(L,R\), periodic counting gives
+the limiting density \(2/\lambda^2\) on \([1,2]\).
+
+Define a random character \(\theta\) on \(\mathcal V\) which on
+\(D\widehat{\Z}^{\,r}\) takes the prescribed values
+\(\theta(Du)=a\cdot u/h\bmod1\).  On
+\((D/K)\widehat{\Z}^{\,r}\) its law is given by
+\begin{equation}\label{dprofiles:theta}
+   \theta(\zeta)=\frac{(a+hA)\cdot(K\zeta/D)}{hK}\pmod1,
+   \qquad A\text{ uniform in }(\Z/K\Z)^r .
+\end{equation}
+Only \(K\zeta/D\bmod hK\) is read.  Restrictions from \(K'\) to
+\(K\mid K'\) reduce \(A'\) modulo \(K\), so these laws are compatible.
+One can sample successively along the factorials by uniform lifts.
+For \(\xi=K\zeta/D\), the order of the image of
+\(A\mapsto A\cdot\xi/K\bmod1\) is
+\(K/\gcd(K,\xi_1,\ldots,\xi_r)=s_D(\zeta)\), where the gcd uses
+representatives modulo \(K\).  Thus \(\theta(\zeta)\) is uniform on
+the \(s_D(\zeta)\) solutions of
+\[
+      s_D(\zeta)t=a\cdot(s_D(\zeta)\zeta/D)/h\pmod1.
+\]
+
+Independently, take a random additive character
+\(\varphi:\mathcal B\to\T\).  On any finite list of basis vectors
+divided by a common integer, prescribe independent Haar values.
+These laws are consistent under enlarging the integer by divisibility
+and adding basis vectors.  They give the same law in any rational
+basis, since after clearing denominators any finite list of rationally
+independent vectors gives an integer matrix of full row rank, inducing
+a surjective torus homomorphism.  In particular, for a rational
+subspace \(\mathcal H\) and \(b\notin\mathcal H\), the value
+\(\varphi(b)\) remains uniform given \(\varphi|_{\mathcal H}\), by
+extending a basis of \(\mathcal H\).  This assertion concerns each
+such \(b\) individually.
+
+\begin{lemma}\label{dprofiles:phase}
+In the limit, \(\beta,\lambda,\theta,\varphi\) can be taken independent,
+with \(\beta\) uniform in \(I\) and the other laws as above.
+Jointly with \(\beta,\lambda\), the empirical measure of
+\((v_i,a'_i w\bmod1)\) converges in distribution under \(\Pr_W\) to
+\begin{equation}\label{dprofiles:phase-law}
+  \nu_U(dv)\,dt+\sum_j (V_j,\psi_j)_*\nu_j,\qquad
+  \psi_j(x,\zeta)=\beta\cdot x+\theta(\zeta)+\varphi(b^{(j)})\pmod1 ,
+\end{equation}
+where \(dt\) is normalized Haar measure on \(\T\).
+All layers use the same characters.
+\end{lemma}
+
+\begin{proof}
+First consider finitely many layers.  Choose a common integer \(K\)
+such that \((K/D)c_i\) and \(eK b^{(j)}\) are integral on them.
+Take \(w=K w'\) by conditioning Haar \(w'\) on the step box for \(w\).
+Then
+\[
+   d p_k w'=(\Theta_k+A_k+D\beta_k/N_k)/K\pmod1,\qquad
+   A\in(\Z/K\Z)^r .
+\]
+We verify that \(A,\beta\) and the finitely many \(M_l w'\) in use
+have independent uniform limiting laws.  Fix \(A\) and a subbox
+\(J\subset I\) for \(\beta\).  The corresponding arcs for \(d p_k w'\)
+have lengths \(D|J_k|/(K N_k)\).  Use the arc polynomials of
+Lemma~\ref{dcenter:poly} at degrees \(O(C_1 N_k)\), with \(C_1\) large
+and fixed.  In the product majorant and its product error terms, the
+only surviving pure step frequency is zero, by eventual injectivity.
+The integral of the difference between the majorant and the product
+of the actual indicators is therefore \(O(1/(C_1 n))\), by the
+one-coordinate integral errors and \(\prod N_k\asymp n\).  This
+also bounds the error in the integral against any character of
+modulus one.  For a nontrivial character in the \(M_l w'\), a surviving
+frequency would imply \(\sum_l k_l M_l=dP(u)\) with
+\(|u^\flat|\ll C_1\), excluded by \eqref{dprofiles:independent}
+applied to \(du\).
+
+For the trivial character the main term is the product of the arc
+lengths, up to the same error.  The conditioning event has probability
+asymptotic to \(D^r|I|/\prod N_k\), by the calculation with \(K=1\)
+and \(J=I\).  Dividing and then letting \(C_1\to\infty\) yields
+\(K^{-r}|J|/|I|\) for the trivial character and zero otherwise.
+Approximation by trigonometric polynomials proves the claimed joint
+law.  This argument uses the distribution over the step box, without
+an equidistribution assumption on any single fiber of \(K w'=w\).
+
+By \eqref{dprofiles:form}, the phase of each row in the selected
+layers is exactly
+\[
+   a'_i w=\beta\cdot x_i+(c_i/D)\cdot(\Theta+A)
+           +\sum_l eK b^{(j)}_l (M_l w')\pmod1 .
+\]
+The last two terms have the limiting laws in \eqref{dprofiles:theta}
+and \(\varphi(b^{(j)})\), jointly across the layers.  For the latter,
+one may enlarge \(K\) to contain a common denominator \(m'\) of the
+\(b^{(j)}\) and use the \(eK/m'\) multiples of the limiting Haar
+variables at the basis vectors divided by \(m'\).
+The marking functions are locally constant on each layer's compact
+group.  The weak convergence defining \(\nu_j\) and the uniform
+convergence in \eqref{dprofiles:form} now give the finite layer claim.
+
+On \(U\), for any nonzero fixed integer \(k\) and bounded deterministic
+coefficients \(f_i\), we have
+\[
+   \E_W\left|\frac1n\sum_{i\in U} f_i
+                    \exp(2\pi i k e a_i w)\right|^2=o(1).
+\]
+Indeed, majorize the conditioning indicator by the nonnegative
+step polynomial with fixed cutoff.  After division by the box
+probability, each coefficient is bounded, since its modulus is at
+most the mean of the majorant before division.  In the expansion
+of the square only matches \(ke(a_i-a_{i'})=dP(u)\) with
+\(|u^\flat|\ll1\) contribute.  There is at most one such \(u\)
+per pair.  For fixed \(i\) the possible \(i'\) in \(U\) lie in a
+single window of bounded parameter, using multiplier \(|k|e\)
+and absorbing \(d\) into the integer coordinates.  There are
+\(o(n)\) such \(i'\), uniformly in \(i\).  This proves the estimate.
+The zero frequency gives the empirical limit \(\nu_U\).  Approximating
+continuous tests on compact sets by sums of products of physical
+and trigonometric tests and using tightness gives convergence in
+probability to \(\nu_U(dv)\,dt\).  It holds jointly with the finite
+layer limits.  The omitted layers have vanishing upper limiting
+mass as the number retained increases, proving \eqref{dprofiles:phase-law}.
+\end{proof}
+
+\subsection{Slices and a uniform integral estimate}
+
+Write \(\delta_{\Z}(t)=\sum_{m\in\Z}\delta(t-m)\).  For each layer
+we define a random measure on the physical plane by
+\begin{equation}\label{dprofiles:sigma}
+  \sigma_j(f)=\int f(V_j(x))\delta_{\Z}(\psi_j(x,\zeta))\,
+                     d\nu_j(x,\zeta),\qquad
+  \sigma=\nu_U+\sum_j\sigma_j .
+\end{equation}
+In each fixed layer split the marks into the finitely many classes
+needed in \eqref{dprofiles:theta}.  On one class the phase has form
+\(\beta\cdot x+t_0\), and the real marginal is \(g(x)\,dx\).
+The integral in \eqref{dprofiles:sigma} on this class means
+\[
+  \sum_{m\in\Z}
+   \frac1{|\beta|}\int_{\beta\cdot x=m-t_0}
+                 f(V_j(x))g(x)\,dS_x ,
+\]
+where \(dS_x\) denotes Euclidean surface measure.  In integrals over
+\(\beta\) one can instead use the hyperplanes in \(\beta\) with
+factor \(1/|x|\) and then integrate in \(x\).  Indeed, where
+\(\beta_k\ne0\), solve for \(x_k\) with factor \(1/|\beta_k|\).
+Where also \(x_l\ne0\), changing \(\beta_l\) to \(x_k\) has
+absolute derivative \(|x_l/\beta_k|\) and gives the factor
+\(1/|x_l|\) for solving for \(\beta_l\).  Partition into such charts
+and sum first for nonnegative functions.  The point \(x=0\) has
+surface measure zero in the slices.  These formulas give measurable
+random measures and show that changing the Borel density versions
+affects only a null set of parameters.
+
+Let \(K\) be a nonnegative periodic kernel of period one and mass
+one per period, including the possibility of a periodic point mass.
+The kernel may depend on the row coordinates and on independent
+parameters.  For a central label with \(x\ne0\),
+\begin{equation}\label{dprofiles:bound}
+   \E_{\beta,\theta}K(\beta\cdot x+\theta(\zeta))
+       \ \ll_I\ 1+\frac{1}{s_D(\zeta)|x|}.
+\end{equation}
+In fact, averaging the \(s=s_D(\zeta)\) equally spaced translations
+gives period \(1/s\) and mass \(1/s\) per period.  Integrate in the
+coordinate of \(\beta\) with largest corresponding \(|x_k|\).
+The two possible end pieces add at most \(2/(s|x_k||I_k|)\) to
+the normalized integral.  For a noncentral layer the uniform
+\(\varphi(b^{(j)})\) gives mean exactly one on averaging that phase.
+For a point mass this statement follows by slicing also in that
+phase, where the derivative is one.
+
+By \eqref{dprofiles:int} and \eqref{dprofiles:bound}, \(\sigma\) is
+almost surely finite, with zero mass at \(v=0\).  The same bounds
+control, uniformly over these kernels, the expected contributions
+of omitted layers, of the two tails of \(|x|\), and of the two
+tails of \(|v|\) in the layer integrals.  Indeed the central
+contributions have the integrable majorant in
+\eqref{dprofiles:bound} and every noncentral one has its original
+mass in expectation.  In particular, for almost every \(\beta,\theta\),
+\begin{equation}\label{dprofiles:mean}
+   \E_{\varphi}\sigma_j=(V_j)_*\nu_j\qquad (b^{(j)}\ne0).
+\end{equation}
+
+On \(\beta\)-space let \(T_{D,h,a}\) denote the locally finite measure
+\[
+   T_{D,h,a}
+    =\int \E_{\theta}\delta_{\Z}(\beta\cdot x+\theta(\zeta))\,
+                                      d\rho(x,\zeta),
+\]
+using the hyperplanes in \(\beta\) just described.  Local finiteness
+follows by bounding the integral on any bounded box as in
+\eqref{dprofiles:bound}.  By the interchange of slicing orders, this
+measure is absolutely continuous away from zero and
+\begin{equation}\label{dprofiles:central-mean}
+    Z=\sum_{j:\,b^{(j)}=0}\|\sigma_j\|,
+    \qquad \E_{\beta,\theta} Z=\frac{T_{D,h,a}(I)}{|I|}.
+\end{equation}
+
+We next give an approximation statement for the kernels that occur
+in the denominator averages.  Fix an invertible real \(2\times2\)
+matrix \(T\), a column \(y\in\R^2\) and \(a_0>0\).  Write
+\(u=vT\), \(l=|u|\), and for \(l>0\) set
+\begin{equation}\label{dprofiles:kernel}
+  K_\epsilon(t;v)=\frac{\lambda}{2a_0\epsilon l}
+       \sum_{m\in\Z}
+          \ind_{\{|\lambda(m-t)-\epsilon u y|\le a_0\epsilon l\}} .
+\end{equation}
+The period integral is one for every \(\lambda\in[1,2]\).
+
+\begin{lemma}\label{dprofiles:approx}
+For each fixed bounded measurable \(f\) on the punctured plane,
+\begin{equation}\label{dprofiles:approx-eq}
+ \nu_U(f)+\sum_j\int f(V_j(x))K_\epsilon(\psi_j(x,\zeta);V_j(x))
+                      \,d\nu_j(x,\zeta)
+   \ \longrightarrow\ \sigma(f)
+\end{equation}
+in \(L^1(\beta,\theta,\varphi,\lambda)\) as \(\epsilon\downarrow0\).
+\end{lemma}
+
+\begin{proof}
+By the tail bounds we may work to arbitrary accuracy with finitely
+many layers on which \(|x|\) and \(l\) are restricted to compact
+subintervals of \((0,\infty)\).  Split into the finite residue
+classes as above.  On finitely many measurable pieces approximate
+\(l\) and \(u y\) by constants to within \(\delta\), keeping the
+length bounded below.  On the real line the endpoints of the
+normalized interval kernel change by \(O(\epsilon\delta)\) while its
+length is bounded below by a fixed multiple of \(\epsilon\).
+The \(L^1\) error is \(O(\delta)\), including the change in the
+normalization.  Periodization does not increase this norm.  Integrating
+the absolute error along the largest coordinate of \(x\) in the
+\(\beta\)-box gives \(O(\delta)\) since \(|x|\) is bounded below.
+The estimate is uniform in \(\epsilon,\lambda\).
+
+With constant kernel parameters on a piece, include \(f(V_j(x))\)
+and the piece indicator in the integrable density on \(x\)-space.
+Approximate this density in \(L^1(dx)\) by smooth compactly supported
+functions supported a fixed distance from zero.  The same integration
+in \(\beta\) controls the error for both the interval kernels and the
+point masses, uniformly.  For a smooth approximant the pushforward
+under \(x\mapsto\beta\cdot x\) has a continuous density of bounded
+support, uniformly bounded for \(\beta\in I\).  This follows by
+solving for a coordinate with \(|\beta_k|\ge|\beta|/\sqrt r\)
+and using \(0\notin\overline I\).  Its periodization is continuous.
+The translated normalized intervals shrink to zero, so integration
+against that periodization tends to evaluation at the prescribed
+phase.  Bounded convergence, followed by removal of the approximations
+and truncations, proves \eqref{dprofiles:approx-eq}.
+\end{proof}
+
+\subsection{A projection deficit gives a fixed change of coordinates}
+
+We will show that near coverage forces
+\begin{equation}\label{dprofiles:domination}
+      T_{D,h,a}\ \ge\ \alpha\,d\beta
+              \qquad\text{on }\R^r\setminus\{0\}
+\end{equation}
+for every choice of \(D,h,a\).
+Suppose this fails.  By approximation of continuous compactly supported
+tests by rectangular step functions, we may fix \(D,h,a,I\) as above
+with \(T_{D,h,a}(I)<\alpha|I|\).  The measure is absolutely continuous
+near the box, so its boundary does not matter.  From
+\eqref{dprofiles:central-mean} there is \(\kappa>0\) such that
+\begin{equation}\label{dprofiles:deficit}
+    \Pr_{\beta,\theta}\{Z\le\alpha-\kappa\}>0 .
+\end{equation}
+
+\begin{lemma}\label{dprofiles:adjust}
+Under \eqref{dprofiles:deficit} there exist one fixed invertible real
+matrix \(T\), \(0<\eta<1/10\) and \(p>0\) such that, with
+\(E_T(v)=(vT)^{\mathsf T}(vT)/|vT|^2\),
+\begin{equation}\label{dprofiles:margin}
+  \Pr\left\{ 2\int E_T(v)\,d\sigma(v)
+                   \preceq(1-5\eta)I_2\right\}>p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For almost every \(\beta\), \(B(\beta^\perp)=\operatorname{im}B\).
+Indeed, failure requires \(\beta\) to lie in the image of the dual
+map of \(B\), of dimension at most two, and \(r\ge3\).  Each
+hyperplane integral in \eqref{dprofiles:sigma} therefore pushes
+forward to a measure absolutely continuous on the affine space
+\(M(b^{(j)})+\operatorname{im}B\), by integration along the fibers
+of the restricted map.  This holds simultaneously for all the
+countably many layers and slices.
+
+We first obtain positive probability of the two inequalities
+\[
+      \|\sigma\|<1,\qquad
+      \sigma(\ell)<1/2\quad\text{for every line through the origin}.
+\]
+If \(B\) has rank two, the slices charge no line, and
+\(\nu_U(\ell)\le\nu(\ell)<1/2\).  Given \(\beta,\theta\) in
+\eqref{dprofiles:deficit}, equations \eqref{dprofiles:mass}
+and \eqref{dprofiles:mean} give
+\(\E_\varphi\|\sigma\|=1-\alpha+Z\le1-\kappa\), as required.
+
+If \(B\) has rank one, write \(\ell_0=\operatorname{im}B\) and
+\(\mathcal H=\{b\in\mathcal B:M(b)\in\ell_0\}\), a rational
+subspace.  A layer outside \(\mathcal H\) has an absolutely continuous
+distribution on a line parallel to and disjoint from \(\ell_0\),
+both before and after slicing.  Thus it gives zero mass to every
+line through the origin.  Let \(\gamma\) be the original total mass
+of layers with \(0\ne b^{(j)}\in\mathcal H\).  We have
+\[
+    \nu_U(\ell_0)+\alpha+\gamma=\nu(\ell_0)<1/2 .
+\]
+Given \(\beta,\theta\) in \eqref{dprofiles:deficit}, sample first
+\(\varphi|_{\mathcal H}\).  By \eqref{dprofiles:mean}, the sum of
+the new masses of these noncentral layers has expectation \(\gamma\).
+With positive probability it is at most \(\gamma+\kappa/3\).
+On this event the mass on \(\ell_0\) is strictly less than \(1/2\).
+Each remaining \(\varphi(b^{(j)})\) is still conditionally uniform,
+so by the same slicing calculation the conditional expected total
+mass is at most \(1-2\kappa/3\).  This gives positive probability
+of total mass below one.  Other line masses come only from \(\nu_U\).
+
+On this positive probability set, apply Lemma~\ref{direction:adjust}
+to the measure on unoriented directions induced by \(\sigma\).
+For some invertible \(T\) the operator norm of \(2\int E_T\,d\sigma\)
+is strictly below one.  The matrix integral is continuous in \(T\)
+by bounded convergence.  Taking a countable dense family of
+invertible matrices and rational positive margins gives a single
+matrix and a single margin with positive probability.  This proves
+\eqref{dprofiles:margin}.
+\end{proof}
+
+\subsection{From averaged arcs to the local potential}
+
+Fix \(T,\eta,p\) from Lemma~\ref{dprofiles:adjust}.  Choose
+\(A_0\ge10\) with \(\eta A_0^2>2\) and \(b_0>0\) so small that
+\(a_0=1+b_0\) satisfies \(a_0(1-5\eta)\le1-4\eta\).
+Take a finite \(b_0\)-net \(\mathcal Y\) of the closed disk
+\(|y|\le2A_0\) containing zero.  We use
+\[
+   T_*=T'_nT,\qquad u_i=a'_iT_*=v_iT,\qquad
+   l_i=|u_i|,\qquad E_i=E_T(v_i).
+\]
+For \(\epsilon>0\), \(R>1\) with \(S=\epsilon R>1\), let
+\(\tau=S/n\).  Call a row active if \(l_i\ge1/S\), and slow
+otherwise.  We take \(1/S\) to be a continuity point of the
+distribution of \(l=|vT|\) under \(\nu\).  For fixed \(\epsilon\)
+this excludes at most countably many \(R\).
+
+For active rows put \(h_i=\min(1/2,\tau l_i)\).  Test the matrices
+and the slow count
+\begin{equation}\label{dprofiles:actual}
+ \begin{aligned}
+   X(y)&=\sum_{l_i\ge1/S}\frac{E_i}{n h_i}
+      \ind_{\{\|a'_i z+\tau u_i y\|\le\min(1/2,a_0 h_i)\}},
+             && y\in\mathcal Y,\\
+   X_s&=\sum_{l_i<1/S}\ind_{\{\|a'_i z\|\le C_s/n\}},
+             && C_s=1+2A_0 .
+ \end{aligned}
+\end{equation}
+Write \(Y(y)\) and \(Y_s\) for their termwise averages under
+\([F]_q(t)=q^{-1}\sum_{j\bmod q}F(t+j/q)\), acting on the phase
+of each row.  This is an arithmetic averaging operator.  The
+argument below does not require uniformity of the individual row
+phases on a fiber \(qz=w\).
+
+\paragraph{Exact averages.}
+Write \(t_i=a'_i w\bmod1\).  On any fixed bounded length range,
+for large \(n\) we have \(h_i=\tau l_i\) and \(a_0 h_i<1/2\) on
+the active rows.  Counting the \(q\) equally spaced points gives
+\begin{equation}\label{dprofiles:averages}
+ \begin{aligned}
+ Y_i(y)&=\frac{\lambda E_i}{n\epsilon l_i}
+     \sum_{m\in\Z}
+      \ind_{\{|\lambda(m-t_i)-\epsilon u_i y|\le a_0\epsilon l_i\}}
+       =\frac{2a_0}{n} E_i K_\epsilon(t_i;v_i),\\
+ (Y_s)_i&=\frac{\lambda R}{n}
+       \sum_{m\in\Z}\ind_{\{|\lambda(m-t_i)|\le C_s/R\}}
+                 \qquad\text{on slow rows}.
+ \end{aligned}
+\end{equation}
+Indeed \(q\tau=\epsilon/\lambda\), and the arc length is strictly
+less than a full period, so even closed endpoints give no double
+count for one residue.  The slow expression multiplied by
+\(n/(2C_s)\) is also a kernel of period integral one.  For active
+rows of arbitrary length, including capped arcs, we always have
+\begin{equation}\label{dprofiles:long-bound}
+    \|Y_i(y)\|_{\mathrm{op}}
+       \le\frac{2\min(1/2,a_0 h_i)+1/q}{n h_i}
+       \le\frac{2a_0+2R}{n},
+\end{equation}
+since \(n h_i\ge1\) for large \(n\).
+
+\paragraph{Order of the limits.}
+We take \(n\to\infty\), then \(L\to\infty\), then \(R\to\infty\)
+through the allowed values, and finally \(\epsilon\downarrow0\).
+First fix \(\epsilon,R,L\).  For a bounded measurable \(f\), use
+the notation
+\[
+  \mathcal A_{\epsilon,y}(f)=\nu_U(f)+
+    \sum_j\int f(V_j(x)) K_\epsilon(\psi_j(x,\zeta);V_j(x))\,
+                        d\nu_j(x,\zeta).
+\]
+For matrix functions this is read entrywise.  Lemma~\ref{dprofiles:phase}
+and \eqref{dprofiles:averages} give the joint limiting matrices
+\begin{equation}\label{dprofiles:limit}
+       Y(y)\ \Longrightarrow\
+       2a_0\mathcal A_{\epsilon,y}
+                 \bigl(\ind_{\{l\ge1/S\}} E_T\bigr)
+                  \qquad (y\in\mathcal Y).
+\end{equation}
+The slow average has the corresponding limit using the slow kernel,
+the indicator \(l<1/S\), and factor \(2C_s\).
+To justify these applications, first impose an upper length cutoff
+at a continuity point.  The kernels are bounded for fixed parameters
+on the indicated ranges.  Arc endpoints have zero mass almost surely
+in the limiting measures.  On each layer this follows by integrating
+first in \(\beta\) at fixed \(x\ne0\) and fixed other parameters,
+and on \(U\) it follows from uniform phase.  Thus weak convergence
+applies to these finitely many tests.  Equation
+\eqref{dprofiles:long-bound} and tightness remove the upper cutoff.
+The limiting kernels for \(l\ge1/S\) are also bounded by the same
+count of integers in an interval after the factor \(2a_0\) is
+included.  The averages are uniformly bounded for fixed
+\(\epsilon,R\), so their expectations converge as well.  Their
+limiting laws are independent of \(L\).
+
+For fixed \(\epsilon\), as \(R\to\infty\) the slow limiting
+expectation tends to zero.  The indicator tends to zero at each
+\(l>0\), and \eqref{dprofiles:bound} supplies an integrable majorant
+for the averaged kernels on the central layers, with unit mean on
+the others and on \(U\).  The same argument removes the lower
+cutoff from \eqref{dprofiles:limit} in \(L^1\).  Lemma~\ref{dprofiles:approx}
+then shows that as \(\epsilon\downarrow0\) all the matrices in
+\eqref{dprofiles:limit} converge jointly in probability to
+\[
+                    2a_0\int E_T(v)\,d\sigma(v).
+\]
+By \eqref{dprofiles:margin}, this common matrix has norm at most
+\(1-4\eta\) with probability greater than \(p\).
+
+\paragraph{Transfer to the actual arcs.}
+We show that \(X_s=0\) and all \(X(y)\) are close to \(Y(y)\)
+with probability tending to one in the indicated iterated limits.
+Use the lifting estimates in Lemma~\ref{dlift:first} and Theorem~\ref{dlift:lift}
+at the rescaling \eqref{dprofiles:scale} with \(c=1/(2R)\).
+The common extraction \eqref{dprofiles:diagonal} works for every
+fixed rational scale as in Corollary~\ref{dlift:scales}.
+In the first moment estimates, omit the exceptional \(o(n)\) rows
+specified there.  Their weighted contributions can be restored in
+probability.  Indeed for any fixed \(L,R,\epsilon\) their original
+Haar expected contribution in each test is \(o(1)\), by the
+coefficient times arc length bound \(O(1/n)\).  Thus by Markov's
+inequality, uniform integrability of \(W\) and its positive mean
+lower bound from Lemma~\ref{dcenter:weights}, the omitted contribution
+vanishes in \(\Pr_W\)-probability.  The corresponding averages are
+\(o(1)\) pointwise by \eqref{dprofiles:averages} and
+\eqref{dprofiles:long-bound}.  For the remaining slow rows the
+first moment estimate compares their expected count to their
+expected average with error tending to zero as \(n\) and then \(L\)
+tend to infinity.  The preceding slow kernel estimate therefore
+gives
+\[
+  \limsup_{R\to\infty}\limsup_{L\to\infty}\limsup_n
+          \Pr_W(X_s>0)=0
+                  \qquad(\epsilon\text{ fixed}).
+\]
+
+Test \(X(y)\) and \(Y(y)\) on the two coordinate unit columns
+and their normalized sum. For each such column \(w_0\) the active
+row coefficient and scaled radius are
+\[
+      b_i=\frac{w_0^{\mathsf T}E_i w_0}{n h_i}\le1,\qquad
+      s_i=n\min(1/2,a_0h_i),\qquad b_i s_i\le a_0 .
+\]
+First restrict to \(l_i\le H\) for a fixed upper continuity point
+\(H\).  Then \(s_i\) and \(n|\tau u_i y|\) are bounded in terms
+of the fixed parameters, independently of \(q,z,n,L\).
+Set all other coefficients to zero and retain the original number
+of rows. For the scalar sums \(X_H,Y_H\) the lifting estimate gives
+for any \(\delta>0\)
+\begin{equation}\label{dprofiles:transfer}
+ \limsup_{L\to\infty}\limsup_n
+ \left(\Pr_W\{|X_H-Y_H|>\delta\}
+      -\frac{4}{\delta^2}\E_W D_{2,H}\right)\le0,
+ \qquad
+ D_{2,H}=\sum_{1/S\le l_i\le H} b_i\,w_0^{\mathsf T}Y_i(y)w_0 .
+\end{equation}
+For large \(n\) on this range \(b_i\le1/(S l_i)\).
+By the same convergence as in \eqref{dprofiles:limit}, the upper
+limit of the diagonal expectation is bounded independently of \(H\)
+by
+\[
+       2a_0\,\E\,\mathcal A_{\epsilon,y}
+                     \left(\frac{\ind_{\{l\ge1/S\}}}{S l}\right).
+\]
+The extra weight is bounded by one and tends to zero at every
+\(l>0\) as \(R\to\infty\).  The integral bound
+\eqref{dprofiles:bound}, with \eqref{dprofiles:int}, again gives
+convergence of this expectation to zero.
+
+For \(l_i>H\), the unrestricted-center first moment upper bound of
+Lemma~\ref{dlift:first} applies because \(b_i\le1\), \(s_i\le n/2\) and
+\(b_i s_i\le a_0\).  After the stated omission, its upper limit
+as \(n\) and then \(L\) tend to infinity is \(O(\nu\{l>H\})\)
+with a constant depending on \(\epsilon,R,I\) and the fixed data,
+independent of \(H\).  Use Markov's inequality for the actual tail
+and \eqref{dprofiles:long-bound} for the averaged tail.  At fixed
+\(\epsilon,R\), \(H\) may be arbitrarily large, and the bound for
+the diagonal is independent of \(H\).  It follows that the scalar
+differences for the full active set converge to zero in probability
+in the limits \(n,L,R\), in that order.  If the three discrepancies
+are less than \(\eta/4\), the diagonal entries of the matrix difference
+have modulus less than \(\eta/4\) and the off-diagonal entries less
+than \(\eta/2\).  Its operator norm is then less than \(\eta\).
+The net is finite, so this control holds simultaneously over it.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{dprofiles:exclusion}]
+First choose \(\epsilon\) small and then \(R\) large.  The strict
+open condition \(\max_{y\in\mathcal Y}\|Y(y)\|_{\mathrm{op}}<1-3\eta\)
+has probability with lower limit greater than \(3p/4\) as
+\(n\to\infty\) for each fixed \(L\), by \eqref{dprofiles:limit}
+and \eqref{dprofiles:margin}.  Using the preceding probability
+bounds, we may also make the upper limiting probability of any slow
+hit or matrix error of size at least \(\eta\) less than \(p/3\)
+by taking \(R\) sufficiently large, fixing the upper cutoff, and
+then taking \(L\) sufficiently large.  Thus for fixed parameters
+and all sufficiently large \(n\) we have
+\begin{equation}\label{dprofiles:good}
+  \Pr_W(\mathcal G_n)\ge p/4,\qquad
+  \mathcal G_n=\{X_s=0,\ X(y)\preceq(1-2\eta)I_2
+                                      \text{ for all }y\in\mathcal Y\}.
+\end{equation}
+All probabilities were estimated under the joint law.  In particular
+the lifting estimates were used before restricting to any event
+involving the limiting characters.
+
+The event \(\mathcal G_n\) itself depends only on \(z\).  By
+Lemma~\ref{dcenter:weights}, for fixed parameters we can choose \(K\)
+so large that \(\E[W\ind_{\{W>K\}}]\le p\,\E W/8\) for all large
+\(n\), with \(\liminf_n\E W>0\).  Equation \eqref{dprofiles:good}
+then gives Haar probability at least \(p\,\E W/(8K)\).
+
+Apply Lemma~\ref{direction:potential} with \(T_*\), \(\tau\),
+\(\eta\), \(A_0\) and the net \(\mathcal Y\).
+Every active row has \(2/(n l_i)\le2\tau\le A_0\tau\).
+Every slow row on \(\mathcal G_n\) has
+\(\|a'_i z\|>C_s/n>1/n+A_0\tau l_i\).
+For active rows the net condition is precisely
+\eqref{dprofiles:actual} multiplied by \(n\).  Moving from a net
+point by at most \(b_0\tau\) changes an uncapped phase by at most
+\(b_0 h_i\), and a capped test is identically one.  Hence strict
+avoidance for all \(a'_i\) has Haar probability at least that of
+\(\mathcal G_n\) divided by \((1+1/\eta)^2\).  This contradicts
+vanishing avoidance, which was preserved by \eqref{dprofiles:scale}.
+
+We have proved \eqref{dprofiles:domination} for every \(D,h,a\)
+for the same measure \(\rho\) in \eqref{dprofiles:mass}.
+Equation \eqref{dprofiles:density} gives \eqref{dinversion:bound},
+and the extension law \eqref{dprofiles:theta} is the one in
+\eqref{dinversion:extension}.  Theorem~\ref{dinversion:exclusion}
+therefore gives \(\rho=0\), contradicting \(\alpha>0\).
+\end{proof}

@@ -1,0 +1,878 @@
+\section{Comparison with a single direction}\label{direction:section}
+
+In this section and the ensuing proofs for the plane, $n$ is the number
+of rows of a finite list. A row is a nonzero vector $a_i\in\Z^d$ acting
+on a Haar point $z\in\T^d$, with $\T=\R/\Z$. A hit means
+$\|a_i z\|\le r_i$. A direction $D$ is an unoriented line through
+the origin represented in the list. Write $m_D$ for its multiplicity,
+$m_*=\max_D m_D$, and set
+\[
+ p=\Pr\{\|a_i z\|>r_i\ \text{for every }i\},\qquad
+ p_D=\Pr\{\|a_i z\|>r_i\ \text{whenever }a_i\in D\}.
+\]
+Endpoints of all the strips have measure zero. The restriction to
+homogeneous strips is important, including in the comparison of
+overlaps on the same line.
+
+\begin{theorem}[Comparison of avoidance probabilities]\label{direction:comparison}
+There are absolute constants $c>0$ and $n_0$ such that
+for every $d\ge1$, $n\ge n_0$ and $0\le r_i\le 1/n$,
+\[
+                   c\min_D p_D\ \le\ p\ \le\ \min_D p_D .
+\]
+Rows may repeat or have opposite signs. Their sizes and common
+divisors are unrestricted.
+\end{theorem}
+
+\begin{proposition}[Small direction classes]\label{direction:diffuse}
+There are absolute $\alpha,p_0>0$ and $n_0$ such that, under the same
+conditions, $m_*\le\alpha n$ implies $p\ge p_0$.
+\end{proposition}
+
+We prove the proposition by excluding a sequence in the plane with
+$m_*/n\to0$ and $p\to0$. First we put the real lengths on a common
+scale. A positive lower bound on additive energy then supplies a
+translated box. The later sections of this argument move the box to
+the origin and rule it out separately in rank two and in higher
+rank. We give the exact deduction at the end of this section.
+Two results we invoke are from J.~Ren,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/tag/v1.1}%
+{\emph{Quantitative Bounds and Local Spectra for the Lonely Runner
+Problem}, version~1.1}. We refer to its studies by their codes S4
+and S5 and use their own numbering.
+
+\subsection{The area left by a family of strips}
+
+Choose one primitive integer row $u_D$ in each direction. The union
+of its hits is a condition $u_Dz\in B_D$ for a finite union of
+intervals $B_D\subseteq\T$. Write
+\[
+        \lambda_D=|B_D|,\qquad \lambda=\sum_D\lambda_D,\qquad
+        a=\max_D\lambda_D .
+\]
+The phases $u_Dz,u_{D'}z$ are independent and uniform when
+$D\ne D'$, since the corresponding map to $\T^2$ is surjective.
+
+\begin{lemma}[Area bound]\label{direction:area}
+For arbitrary such $B_D$ with $\lambda\le2$, the probability $p$
+of avoiding them satisfies
+\[
+ p\ \ge\
+ \begin{cases}
+ (1-\lambda/2)^2 &\text{if }a\le\lambda/2,\\
+ (1-a)(1-\lambda+a)&\text{if }a>\lambda/2 .
+ \end{cases}
+\]
+In particular, for any sequence with $a=o(1)$ and
+$\lambda\le b\le2$, the union has measure at most
+$b-b^2/4+o(1)$. For strips of radii $r_i\le 1/N$,
+$n\le N$, $m_*=o(N)$ one can take $b=\sum_i 2r_i$.
+\end{lemma}
+
+\begin{proof}
+Avoid a largest direction first. Each of the others has its usual
+probability conditional on this avoidance if $a<1$. The union bound
+gives the second estimate, which also holds when $a=1$.
+For the first estimate we give the argument of S5, Lemma~6.1
+(p.~S5-14, combined PDF p.~260), including the reduction for
+multiple intervals. The weighted nearest-point method is adapted
+from Alon, Buci\'c and Davies,
+\href{https://arxiv.org/pdf/2609.36220v1}{\emph{Hadwiger--Nelson
+Problem for Typical Norms}}, Section~2.3, pp.~7--9. We use a
+quadratic penalty depending on a base point to estimate area.
+The cases $\lambda=0,2$ are immediate. In the other cases at least
+two directions have positive width. Restrict to translates of
+$Q\T^2$ for an integer $d\times2$ matrix $Q$ preserving independence
+of every pair of different directions. Each forbidden determinant
+is a nonzero polynomial in the entries of $Q$. Their product cannot
+vanish on the whole integer lattice, by induction on the number of
+variables. The restrictions have the same direction widths, by
+uniformity of each nonzero character. Averaging over the translates
+recovers the original probability.
+
+In the plane, split the direction sets into intervals with disjoint
+interiors within each direction. Discard null intervals. Use one
+row $A_i$ per interval, its centre $\theta_i$ and full width $q_i$,
+and let $A$ be the matrix of these rows, with $m$ rows in all.
+Set $\rho=\lambda/2\in(0,1)$, $b_i=q_i/\rho$. Their sum is two
+and the sum in any direction is at most one. Given $\eps>0$ there
+are $w_i>0$ such that, for $W=\operatorname{diag}(w_i)$ and
+$M=A^{\mathsf T}WA$,
+\begin{equation}\label{direction:leverage}
+               w_i A_i M^{-1} A_i^{\mathsf T}\ge b_i-\eps .
+\end{equation}
+Indeed take $w_i=\exp s_i$ and minimize
+\[
+           \log\det M-\sum_i b_i s_i+\delta\sum_i s_i^2
+                          \qquad (s_i\ge0).
+\]
+The largest $s_i$ and the largest $s_j$ outside its direction sum
+to at least $\sum b_i s_i$. Their squared minor is at least one.
+By Cauchy--Binet the first two terms together are nonnegative.
+The minimum exists and $\delta\sum s_i^2\le\log\det(A^{\mathsf T}A)$
+there. Taking right derivatives and choosing $\delta>0$ sufficiently
+small gives \eqref{direction:leverage}.
+
+Put $v_i=\theta_i+1/2$ using real representatives. For each
+$y\in[0,1)^2$ minimize over $x\in\R^2$, $k\in\Z^m$ the expression
+\[
+ (Ax-v-k)^{\mathsf T}W(Ax-v-k)
+       +\frac{1-\rho}{\rho}(x-y)^{\mathsf T}M(x-y).
+\]
+Comparison with rounding at $x=y$ bounds $x$ and $k$ uniformly in
+$y$. For fixed $k$ the minimizing point is
+\[
+             x=(1-\rho)y+\rho M^{-1}A^{\mathsf T}W(v+k).
+\]
+Changing $k_i$ by $\pm1$ and reoptimizing $x$ changes the minimum
+by $w_i(1-\rho w_i A_i M^{-1}A_i^{\mathsf T}\mp 2(Ax-v-k)_i)$.
+Thus $2|(Ax-v-k)_i|\le1-\rho w_i A_iM^{-1}A_i^{\mathsf T}<1$
+and $\|A_i x-\theta_i\|\ge(q_i-\rho\eps)/2$.
+If two outputs differ by $u\in\Z^2$, strict rounding forces
+their integer vectors to differ by $Au$. The affine formula now
+forces the inputs to differ by $u$ as well. Choosing the first
+minimizing $k$ in a fixed order gives a measurable, piecewise affine
+map injective modulo one with Jacobian $(1-\rho)^2$. Its image
+avoids the interiors of the shortened intervals. Let $\eps$ tend
+to zero and discard the null endpoints.
+
+For the last assertion, if $a>\lambda/2$ then $\lambda=o(1)$.
+Otherwise use monotonicity of $b-b^2/4$ on $[0,2]$.
+The strip formulation follows from $\lambda_D\le2m_D/N$.
+\end{proof}
+
+\subsection{Keeping one row at each rational centre}
+
+For the planar argument suppose throughout that
+\begin{equation}\label{direction:assume}
+       n\to\infty,\qquad r_i=1/n,\qquad
+       m_*=o(n),\qquad p\to0 .
+\end{equation}
+These assumptions are made for a contradiction. We allow repetitions
+until we invoke additive energy. Write $a_i=\pm q_i u_D$ with
+$q_i\in\N$. For fixed $C>0$ let
+\[
+ I_i^C=\ind_{\{\|a_i z\|\le C/n\}},\qquad
+ \mathcal L_C=\E\sum_D\left(\sum_{i\in D}I_i^C-1\right)_+ ,
+\]
+where $i\in D$ abbreviates $a_i\in D$. Put
+$\kappa=\sum_D(m_D/n)^2\le m_*/n$.
+Here $\lambda=2-\mathcal L_1\ge1-p$ and $a=o(1)$.
+Lemma~\ref{direction:area} yields
+\begin{equation}\label{direction:loss}
+                0\le\mathcal L_1\le 2\sqrt p=o(1).
+\end{equation}
+On a sublist of size $(\sigma+o(1))n$ with $0<\sigma<1$,
+the excess in each direction can only decrease. Hence its total
+direction width is $2\sigma+o(1)$ and Lemma~\ref{direction:area}
+gives avoidance probability at least $(1-\sigma)^2-o(1)$.
+
+\begin{lemma}[Retained centres]\label{direction:retained}
+For this lemma it suffices that \(m_*=o(n)\) and
+\(\mathcal L_1=o(1)\). The finite estimates hold without either
+limit assumption.
+In any sublist, assign each centre $j/q_i\bmod 1$ in the direction
+circle to a row containing that centre with the smallest $q_i$,
+breaking ties once and for all. Let $J_i^C$ count only the arcs
+of $I_i^C$ at centres assigned to $i$. For fixed $C>0$ and
+$n>2\max(1,C)$,
+the union is unchanged and, within this sublist,
+\[
+ \E\sum_i(I_i^C-J_i^C)\le C\mathcal L_1,\qquad
+ \E J_i^C J_j^C\le \frac{4C^2}{n^2}\quad(i\ne j),\qquad
+ \mathcal L_C\le C\mathcal L_1+2C^2\kappa
+\]
+where the last inequality holds for the full list.
+Consequently if $0\le X_i\le A I_i^C$ and $X_i^\circ=X_iJ_i^C$,
+then
+\[
+ \E\sum_i(X_i-X_i^\circ)=o(1),\qquad
+ \E\left(\sum_i X_i^\circ\right)^2\le A^2(2C+4C^2),\qquad
+ \sum_{\substack{i\ne j\\a_i\parallel a_j}}
+       \E X_i^\circ X_j^\circ\le4A^2 C^2\kappa .
+\]
+For distinct rows, only $o_H(n)$ rows have a parallel partner
+whose absolute ratio in lowest terms has both entries at most
+a fixed $H$.
+\end{lemma}
+
+\begin{proof}
+On the primitive circle the radii are $C/(nq_i)$. At every discarded
+centre a retained arc contains the discarded one. The deleted
+length counted with multiplicity scales exactly by $C$, and at
+$C=1$ is bounded by the excess.
+
+Here is a more general intersection estimate used below. For two
+rows on the same line let the phase half-widths be $b_i,b_j$,
+giving real intervals of radii $b_i/q_i,b_j/q_j$ about their
+respective centres. Periodize by adding copies, counting
+multiplicities. Let $K$ be the convolution on $\R$ of the two
+centred interval indicators. We may also convolve $K$ with an
+even probability density nonincreasing on the positive half-line,
+to average a relative displacement on the primitive circle.
+In either case $K$ is even and nonincreasing on $[0,\infty)$,
+by writing each factor as a positive mixture of centred intervals.
+For $l=\lcm(q_i,q_j)$ and $g=\gcd(q_i,q_j)$ the differences of
+the full centre grids are the multiples of $1/l$ modulo one, each
+occurring $g$ times by the kernel of the difference homomorphism.
+Restricting to distinct centres modulo one and possibly discarding
+more centres, the total integrated product is at most
+\begin{equation}\label{direction:offcentre}
+ g\sum_{s\in\Z\setminus\{0\}} K(s/l)
+ \ \le\ gl\int_{\R}K
+ \ =\ 4b_i b_j .
+\end{equation}
+The sum allows even the nonzero integer differences. Its bound
+uses monotonicity separately on the two half-lines.
+
+For $b_i=b_j=C/n$ this proves the stated pair estimate on a
+line. Different directions are independent. The excess after
+assignment is bounded by the number of unordered pairs of retained
+hits on the same line, giving the bound for $\mathcal L_C$.
+The moment assertions follow by expansion.
+
+Finally, a pair of reduced ratio $s/t$ shares
+$\gcd(q_i,q_j)$ centres. Those overlaps alone have total length
+$2/(n\max(s,t))$. In a distinct list each row has at most $2H^2$
+potential partners of this kind, allowing either sign. If $k\ge2$
+rows on the line hit, the ordered pairs in question number at most
+$2H^2 k\le4H^2(k-1)$. Integration bounds the number of such
+ordered pairs by $2H^3n\mathcal L_1=o_H(n)$.
+\end{proof}
+
+\subsection{A restriction on vanishing projections}
+
+\begin{lemma}\label{direction:projection}
+Under \eqref{direction:assume}, take arbitrary real columns
+$w_n\in\R^2$. Every subsequential weak limit on $[0,\infty]$
+of the empirical laws of $t_i=|a_i w_n|$ has mass at zero
+outside $[1/2,1)$.
+\end{lemma}
+
+\begin{proof}
+For a sublist $F$ put $X_F=\sum_{i\in F}I_i^1$ and
+$Z_F=\sum_{i\in F}J_i^1$, assigning centres within $F$.
+Lemma~\ref{direction:retained} gives
+\[
+ \E|X_F-Z_F|\le\mathcal L_1,\qquad
+ \E Z_F=2|F|/n+o(1),\qquad \E Z_F^2\le6 .
+\]
+Write $\tau_s z=z+sw_n/n$ and put a bar over a function to mean
+its average at $\tau_s z$ for $0\le s\le R$, $R>0$. We have
+\begin{equation}\label{direction:timevar}
+ \operatorname{Var}(\overline Z_F)
+ \le \frac2n\sum_{i\in F}\min\left(1,\frac2{Rt_i}\right)
+         +\frac4n+4\kappa ,
+\end{equation}
+using 1 in the minimum when $t_i=0$.
+Indeed the raw phase travels a length $l=Rt_i/n$.
+Complete turns contribute their exact mean. For $l>0$ the
+remainder gives $\overline I_i^1\le 2/n+2/(nl)$, and the
+average is also at most one. Using $\E\overline I_i^1=2/n$
+and $\overline J_i^1\le\overline I_i^1$ bounds the diagonal
+second moment by $4/n^2+(2/n)\min(1,2/(Rt_i))$.
+The averages in different directions are independent in pairs.
+For a pair in one direction the product of averages uses two
+independent uniform times $s,s'$ in $[0,R]$. The relative
+displacement $(s-s')u_Dw_n/n$ on the primitive circle has a
+triangular density on the real line before reduction, or is
+zero. Thus \eqref{direction:offcentre} gives $4/n^2$ for each
+ordered pair. This argument imposes no upper bound on $t_i$.
+
+Suppose a weak limit has mass $\sigma\in[1/2,1)$ at zero.
+Using positive continuity points tending slowly to zero to cut
+the list, obtain a slow sublist $S$ and complement $F$ with
+\begin{equation}\label{direction:slow}
+ \frac{|S|}{n}\to\sigma,\qquad
+ \max_{i\in S} t_i\to0,\qquad
+ \lim_{\delta\downarrow0}\limsup_n
+       \frac{\#\{i\in F:t_i\le\delta\}}n=0 .
+\end{equation}
+For example, use the $j$th cutoff only once its empirical mass
+is within $1/j$ of the limiting mass below it. For each fixed
+larger continuity point subtract the mass of $S$ to get the last
+limit.
+The event $E=\{X_S=0\}$ has probability at least
+$(1-\sigma)^2-o(1)$ by the area bound. For fixed $R$,
+\[
+    \sup_{|s|\le R}\Pr(E\mathbin{\triangle}\tau_s^{-1}E)
+                \le(2R/n)\sum_{i\in S}t_i=o(1).
+\]
+By translation invariance and Cauchy--Schwarz we may replace
+$Z_F$ by $\overline Z_F$ in $\E(\ind_E Z_F)$ with error $o(1)$
+for fixed $R$. The upper limit in $n$ of
+\eqref{direction:timevar} tends to zero with $R\to\infty$,
+by first separating $t_i\le\delta$ using \eqref{direction:slow}.
+Consequently
+\begin{equation}\label{direction:half}
+       \Pr(E)-p\le\E(\ind_E X_F)
+                        =2(1-\sigma)\Pr(E)+o(1).
+\end{equation}
+Thus $\sigma=1/2$. The slack $\E(\ind_E X_F)-(\Pr(E)-p)$ equals
+the expected excess $\E[\ind_E(X_F-1)_+]$, and
+$\Pr(E,X_F=0)=p$. We have proved
+\begin{equation}\label{direction:one}
+                       \Pr(E,X_F\ne1)=o(1).
+\end{equation}
+
+We may arrange that no mass remains at infinity. Indeed if the
+mass there is $\beta\in(0,1/2)$, choose $L\to\infty$ slowly
+enough that the proportions above $L$ and above $L^3$ both
+converge to $\beta$, using continuity points. Replacing $w_n$ by
+$w_n/L^2$ makes the mass at zero $1-\beta\in(1/2,1)$, already
+excluded by \eqref{direction:half}. If $\beta=1/2$, divide
+$w_n$ by the median of the $t_i$ in $F$, which tends to infinity.
+On a further subsequence the new law has mass at zero between
+$1/2$ and $3/4$, and mass at infinity at most $1/4$.
+The same arguments leave only mass $1/2$ at zero and no mass at
+infinity. Redefine $S,F,E$ at this scale so that
+\eqref{direction:slow} and \eqref{direction:one} again hold.
+
+Choose $0<d_0<D_0<\infty$ so that the event $G$ that $E$ holds,
+exactly one row $i$ of $F$ hits and $d_0\le t_i\le D_0$ has
+positive lower limiting probability $p_*$. This is possible
+because the hit probability on either discarded tail is bounded
+by twice its proportion. The forward exit boundary for this row
+occurs at $s_i\in[0,2/d_0]$, determined by the phase of $i$.
+Fix $0<\eps<\min(1,1/(2D_0))$. Take $U,V$ independent and
+uniform on $[\eps,2\eps]$, independent of $z$. At
+\[
+                 s_-=s_i-U,\qquad s_+=s_i+V
+\]
+the row $i$ hits and misses, respectively, for all sufficiently
+large $n$. At the second time it is still within phase distance
+$2/n$. The first time may be negative.
+
+Fix $R>2/d_0+2$. By near invariance of $E$ and
+\eqref{direction:one},
+$\sup_{|s|\le R}\Pr(E,X_F(\tau_s z)\ne1)=o(1)$.
+On $G$, given $z$, each of $s_-,s_+$ has density at most
+$1/\eps$ on this interval. Integrating the preceding probabilities
+there shows that on $G$ both counts are one, up to an event of
+probability $o(1)$. If the new hit $j$ is parallel to $i$, there
+are two parallel hits at radius $2/n$ at $s_+$. The same density
+bound and Lemma~\ref{direction:retained} give probability at most
+$(2R/\eps)\mathcal L_2=o(1)$ for this case.
+
+For $j$ in another direction it suffices to bound a change of hit
+status between the two times. Enlarge the portion of $G$ selecting
+$i$ to the event $I_i^1=1$ for each $i$ in the fixed length range,
+defining $s_i$ by that row alone. Conditional on its phase and
+on $U,V$, the phase of $j$ is uniform. The change probability
+is at most $\min(4/n,8\eps t_j/n)$ by the symmetric difference
+of two intervals. Summing over $i,j$ with the initial factor
+$2/n$ for row $i$ yields
+\[
+        p_*\le \limsup_n\frac{16}{n}\sum_j\min(1,\eps t_j).
+\]
+The right side tends to zero as $\eps\downarrow0$ by tightness at
+the upper end. This rules out equality.
+\end{proof}
+
+\subsection{Real changes of coordinates and local displacements}
+
+All real matrices below act on local displacements. No change
+of Haar variables by a nonintegral matrix is assumed. For a
+nonzero real row $v$ write
+$E(v)=v^{\mathsf T}v/|v|^2$, with $|\cdot|$ the Euclidean norm.
+
+\begin{lemma}[Adjusting the angles]\label{direction:adjust}
+Let $\nu$ be a positive finite measure on unoriented lines in the
+plane with all atoms of mass strictly less than $1/2$. If $\nu$
+has mass one, some invertible real matrix $T$ gives
+$\int E(vT)\,d\nu([v])=I_2/2$.
+If it has mass less than one, some such $T$ gives
+$\|2\int E(vT)\,d\nu([v])\|_{\rm op}<1$.
+\end{lemma}
+
+\begin{proof}
+For a probability measure use unit representatives $v$ and
+minimize $\int\log(vQv^{\mathsf T})\,d\nu$ over positive
+definite symmetric $Q$ of determinant one. Every sufficiently
+narrow cone has mass at most $1/2-\zeta$ for some $\zeta>0$.
+Otherwise a convergent subsequence of cone axes would give
+an atom of mass at least $1/2$. If $s$ is the larger eigenvalue,
+the integrand is at least $\log s-O(1)$ outside such a cone
+about the small eigenvector and at least $-\log s$ inside.
+Thus a minimum is attained. Vary $Q$ along
+$Q^{1/2}\exp(tH)Q^{1/2}$ with $H$ symmetric and traceless.
+At the minimum $\int E(vQ^{1/2})\,d\nu$ is orthogonal to
+every such $H$ in the trace pairing and has trace one.
+
+For mass $\beta\in(0,1)$ apply this to $\nu/\beta$ if possible.
+Otherwise one line has mass $m\ge\beta/2$. Stretching along
+its perpendicular by a factor tending to infinity gives limiting
+eigenvalues $m,\beta-m$ by bounded convergence. Both are below
+$1/2$, so a finite stretch suffices. Zero mass is immediate.
+\end{proof}
+
+Let $F,S$ be disjoint sublists of active and slow rows. For an
+invertible real $T$ put $L_i=|a_iT|$, $e_i=(a_iT)^{\mathsf T}/L_i$
+and $E_i=e_i e_i^{\mathsf T}$. For $\tau>0$ let
+$h_i=\min(1/2,\tau L_i)$ on $F$. In the next lemma one may use
+all centres of these rows or assign centres within $F$ as in
+Lemma~\ref{direction:retained}. Write $\mathcal C_i$ for the
+centres used on row $i$, and put
+\[
+ \begin{split}
+ V_0(x)&=\sum_{i\in F}\sum_{c\in\mathcal C_i}
+       \frac{(h_i-q_i\|u_Dx-c\|)_+^2}{h_iL_i^2},\\
+ M(x)&=\sum_{\substack{i\in F\\h_i<1/2}}
+       \frac{E_i}{h_i}\sum_{c\in\mathcal C_i}
+                      \ind_{\{q_i\|u_Dx-c\|\le h_i\}}
+            +\sum_{\substack{i\in F\\h_i=1/2}}2E_i ,
+ \end{split}
+\]
+using the direction $D$ of the summand $i$. With all centres,
+$M(x)=\sum_{i\in F}E_i\ind_{\{\|a_i x\|\le h_i\}}/h_i$.
+
+\begin{lemma}[Local displacement and area]\label{direction:potential}
+Suppose $0<\eta<1/4$, $A\ge10$, $\eta A^2>2$ and
+$2/(nL_i)\le A\tau$ on $F$, with $n\ge5$.
+Let $B$ be a measurable set of base points $z$ satisfying
+\begin{equation}\label{direction:ball}
+ \begin{split}
+ \|a_i z\|&>1/n+A\tau L_i\qquad(i\in S),\\
+ M(z+Tw)&\preceq(1-2\eta)nI_2\qquad(|w|\le2A\tau).
+ \end{split}
+\end{equation}
+The matrix test with all centres follows by testing $w=\tau y$
+on any finite $b$-net of $|y|\le2A$ containing zero, with
+the indicator half-widths enlarged to
+$\min(1/2,(1+b)h_i)$ and the coefficients unchanged.
+For nonnegative integrable weights $W_-,W$ with
+$W_-(z)\le W(z+Tw)$ for $z\in B$ and $|w|\le A\tau$,
+\begin{equation}\label{direction:weighted}
+          \int_B W_-(z)\,dz
+          \ \le\ (1+1/\eta)^2
+          \int_{\{\|a_i x\|>1/n\ \forall i\in F\cup S\}}W(x)\,dx .
+\end{equation}
+In particular one can take both weights equal to one.
+\end{lemma}
+
+\begin{proof}
+For an uncapped row the phase changes by at most
+$b\tau L_i=bh_i$ on passing to the nearest net point.
+Capped rows already have constant matrix contribution.
+At $z\in B$ we have
+$V_0(z)\le\tau^2\operatorname{tr}M(z)\le2n\tau^2$,
+since $h_i\le\tau L_i$ and at most one term per row is positive.
+Minimize $V_0(z+Tw)+\eta n|w|^2$ over $|w|\le2A\tau$.
+Every minimizer $w_*$ satisfies $|w_*|<A\tau$. Put $x=z+Tw_*$,
+so all slow rows are safe.
+
+Along any unit speed segment in $w$, the smooth parts of $V_0$
+have second derivative at most twice the quadratic form of $M$
+in the segment direction. This follows by differentiating each
+quadratic piece. At a cutoff edge the first derivative is
+continuous. At each transverse crossing of a centre the first
+derivative jumps down, and a term constant along the segment has
+zero derivative. These statements also apply if a segment lies
+in a boundary line. A minimizer cannot be at a centre used in
+$V_0$, by looking along its normal. Thus the gradient at $x$
+exists and the penalized first derivative vanishes.
+
+If an active row hits at $x$, then some active row $i$ hits at
+a centre used in $V_0$. Indeed the assignment used the smallest
+$q_i$ there and hence the widest arc for the original radius.
+Write $d_i\le1/n$ for that row's phase distance. Move from
+$w_*$ in direction $\pm e_i$ towards the centre by
+$l=2/(nL_i)$, staying inside the tested ball. At $d_i/L_i$
+the derivative drops by $4/L_i$. The increment of the penalized
+function is at most
+\[
+      (1-\eta)nl^2-\frac4{L_i}(l-d_i/L_i)
+                           \le-\frac{4\eta}{nL_i^2}<0 .
+\]
+This contradiction includes equality at the original threshold.
+
+Each output $x$ determines its displacement and base point by
+\[
+ w_*=-\frac{T^{\mathsf T}\nabla V_0(x)}{2\eta n},\qquad
+              z=x+\frac{TT^{\mathsf T}\nabla V_0(x)}{2\eta n}
+                                                \pmod{\Z^2}.
+\]
+On the smooth pieces the derivative of this reverse map is
+similar to $I_2+T^{\mathsf T}(\nabla^2 V_0)T/(2\eta n)$.
+The second term is positive semidefinite and bounded above by
+$M(x)/(\eta n)$. Restrict the reverse map to safe points where
+the gradient exists, $M(x)\preceq(1-2\eta)nI_2$,
+$|w_*|<A\tau$ and the displayed base point belongs to $B$.
+Their images cover $B$. The map is piecewise affine with area
+factor at most $(1+1/\eta)^2$ on these pieces. The remaining
+cutoff edges have images of area zero. Integrating over pieces,
+counting any image overlap with multiplicity, proves
+\eqref{direction:weighted} by the weight inequality.
+\end{proof}
+
+\begin{lemma}[Real normalization]\label{direction:real}
+Under \eqref{direction:assume} one can choose real invertible
+matrices $T_n$ for which $L_i=|a_iT_n|$ satisfy
+\begin{equation}\label{direction:tight}
+ \frac1n\sum_i E(a_iT_n)=\frac{I_2}{2},\qquad
+ \lim_{H\to\infty}\limsup_n
+       \frac1n\#\{i:L_i\notin[H^{-1},H]\}=0 .
+\end{equation}
+In every weak limit of the corresponding angular probability
+measures each atom has mass strictly less than $1/2$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{direction:adjust} to each sufficiently large
+finite list, since $m_*/n\to0$. Scale $T_n$ so that the length
+in position $\lceil3n/4\rceil$ in increasing order is one.
+Take an arbitrary joint weak limit of lengths and angles in
+$[0,\infty]\times\mathbb{RP}^1$, with angular marginal $\nu$.
+
+\paragraph{The upper tail and the angles.}
+The mass $\beta$ at infinite length is at most $1/4$.
+If positive, take $L\to\infty$ slowly with the proportions above
+$L$ and $L^3$ both tending to $\beta$. Choose a unit column $v$
+whose perpendicular line is not an atom of $\nu$. Test
+$w_n=T_n v/L^2$ in Lemma~\ref{direction:projection}.
+Rows of length at most $L$ have projection at most $1/L$.
+Among those of length above $L^3$, projection at most a fixed
+$C$ forces $|a_i T_n v|/L_i\le C/L$. This has vanishing proportion
+by first using a fixed closed cone and then shrinking it.
+The resulting mass at zero is $1-\beta\in[3/4,1)$, impossible.
+Thus $\beta=0$ and at least $1/4$ of the mass has positive finite
+length. The angular second moment remains $I_2/2$. Testing a line
+of mass at least $1/2$ against its own unit vector would force
+mass exactly $1/2$ on that line and the rest on its perpendicular.
+Take $v$ along one of these axes carrying positive finite length
+with positive probability. The projection for $w_n=T_n v$ has
+mass at zero between $1/2$ inclusive and one exclusive, again
+impossible. Here we can restrict first to bounded length because
+there is no mass at infinity.
+
+\paragraph{The lower tail.}
+Suppose the mass at length zero is $\sigma>0$, necessarily
+$\sigma<1$. Choose $d\downarrow0$ slowly with both $d^2,d$
+continuity cutoffs. Let $S$ be the rows of length $\le d^2$ and
+$F$ those of length $\ge d$. They have proportions tending to
+$\sigma,1-\sigma$ and leave only $o(n)$ rows. Take a further limit
+of the angular measures on $F$, with each row still weighted by
+$1/n$. This submeasure of $\nu$ has mass below one and every atom
+has mass below $1/2$. By Lemma~\ref{direction:adjust} we may
+postmultiply $T_n$ by a fixed invertible matrix for this part of
+the proof. The modified lengths and directions, denoted here by
+$L_i,E_i$, satisfy for some fixed $0<\eta<1/8$
+\[
+ \frac2n\sum_{i\in F} E_i\preceq(1-4\eta)I_2,\qquad
+             \frac{\max_S L_i}{\min_F L_i}\to0 .
+\]
+Let $T$ be the modified matrix and take
+\[
+       \tau=\frac1{n\sqrt{(\max_S L_i)(\min_F L_i)}} .
+\]
+Then $\tau\sum_S L_i=o(1)$ and $\min_F n h_i\to\infty$.
+Fix $A\ge10$ with $\eta A^2>2$. Enlarging the slow thresholds
+as in \eqref{direction:ball} costs at most
+$2A\tau\sum_S L_i=o(1)$, so the slow condition holds with
+probability at least $(1-\sigma)^2-o(1)$.
+
+We verify the matrix condition in \eqref{direction:ball} with
+probability $1-o(1)$, assigning centres within $F$. Take
+$0<b<1/2$ with $(1+b)(1-4\eta)\le1-3\eta$ and a fixed finite
+$b$-net of the ball of radius $2A$. At each net point use the
+enlarged phase half-width $b_i=(1+b)h_i$ on uncapped rows,
+counting all integer translates of the retained arcs with
+multiplicity. This dominates the counts throughout the associated
+neighborhood by the same displacement estimate as before.
+For an uncapped row the count $U_i$ is at most two and has
+mean at most $2b_i$. With capped contributions still constant,
+the enlarged matrix thus has mean at most $(1-3\eta)nI_2$.
+Each entry of $E_i U_i/h_i$ has variance $O(1/h_i)$.
+For distinct rows in one direction,
+\eqref{direction:offcentre} at this common translation gives
+$\E U_i U_j\le4b_i b_j$, so the normalized covariance is
+$O(1)$. Different directions are independent in pairs.
+The variance of each matrix entry is therefore
+\[
+      O\left(\sum_{i\in F}\frac1{h_i}+\kappa n^2\right)
+                                                        =o(n^2).
+\]
+Chebyshev's inequality at the finitely many net points proves
+the matrix condition. This uses the varying widths directly,
+without extending a fixed-$C$ estimate to unbounded $C$.
+
+Lemma~\ref{direction:potential} with unit weights now gives a
+positive lower bound for the probability of avoiding $F\cup S$.
+The omitted $o(n)$ rows cost $o(1)$, contradicting
+\eqref{direction:assume}. Thus every joint limit gives both
+length endpoints zero mass in the original balanced coordinates.
+Failure of \eqref{direction:tight} would give a subsequence with
+a positive proportion in tails escaping every fixed compact
+subinterval of $(0,\infty)$. Testing fixed closed tails in a
+joint limit gives a contradiction.
+\end{proof}
+
+\subsection{From additive energy to a translated box}
+
+We use the following elementary lattice fact. In fixed dimension
+$k$ a lattice $\Gamma$ in its real span has a basis $b_j$ with
+$\prod_j |b_j|\ll_k\det\Gamma$, where the determinant is the
+covolume in the span. Take a shortest nonzero vector $b_1$.
+It is primitive and can be extended to a lattice basis by the
+Euclidean algorithm on its integer coordinates. The orthogonal
+projection along it is therefore a lattice of determinant
+$\det\Gamma/|b_1|$. Lift an inductively obtained basis of the
+projection, reducing each component along $b_1$ to length at
+most $|b_1|/2$. Each projected vector has length at least
+$\sqrt{3}|b_1|/2$ by minimality of $b_1$, so lifting costs a
+bounded factor. This proves the fact. Cramer's rule gives the
+coordinate estimates
+\begin{equation}\label{direction:basis}
+         x=\sum_j x_j b_j \quad\Longrightarrow\quad
+                            |x_j|\ll_k |x|/|b_j| .
+\end{equation}
+In particular if the lattice contains $k$ independent vectors of
+bounded length, each $|b_j|$ is bounded, by testing on one such
+vector with nonzero $j$th coordinate.
+
+\begin{lemma}[Extraction of a box]\label{direction:box}
+Suppose $V$ consists of $n$ distinct integer rows in the plane
+with $n\to\infty$ and
+\[
+ \#\{(a,b,c,d)\in V^4:a+b=c+d\}\ge\gamma n^3
+\]
+for fixed $\gamma>0$. On a subsequence a fixed positive proportion
+of $V$ lies in a set
+\[
+     a_0+\{P(u):u\in\Z^r,\ |u_j|\le N_j\},\qquad
+          P(u)=\sum_{j=1}^r u_j p_j .
+\]
+Here $r\ge1$ is fixed, $a_0,p_j$ are integral,
+$\min_j N_j\to\infty$, $\prod_j N_j\asymp n$, and with
+$u^\flat=(u_j/N_j)_j$,
+\begin{equation}\label{direction:proper}
+       \inf_{0\ne u\in\Z^r,\ P(u)=0}|u^\flat|\to\infty
+\end{equation}
+with empty infimum $+\infty$. Thus every fixed dilate of the
+parameter box eventually maps injectively.
+If \eqref{direction:tight} holds, such a box satisfies
+$N_j |p_j T_n|\ll1$ for every $j$. This last conclusion also
+holds whenever a fixed positive proportion of the rows satisfies
+$m a_i=a_0+P(u)$, $|u^\flat|\le H$ with $m,H$ bounded,
+$m$ a common positive integer.
+\end{lemma}
+
+\begin{proof}
+Let $r(d)$ count ordered differences in $V$ and put
+$D=\{d:r(d)\ge\gamma n/2\}$. Since
+$\sum r(d)^2\ge\gamma n^3$, $\sum r(d)=n^2$ and $r(d)\le n$,
+there are at least $\gamma n^2/2$ ordered pairs with difference
+in $D$ and $|D|\le2n/\gamma$. Join these pairs between two copies
+of $V$. At least $\gamma n/4$ right vertices have degree
+$\ge\gamma n/4$. Call a left ordered pair sparse if it has fewer
+than $\xi n$ common neighbors. There are at most $\xi n^3$ triples
+of a sparse pair and one common neighbor. With $\xi>0$ sufficiently
+small in terms of $\gamma$, some right neighborhood $B$ of size
+$\ge\gamma n/4$ therefore contains at most $|B|^2/100$ sparse
+pairs. Each nonsparse difference has at least $\xi n$ distinct
+representations in $D-D$, by using different common neighbors.
+The set $D'$ of such differences has size $O_\gamma(n)$.
+
+Discard from $B$ the points with more than $|B|/5$ sparse
+partners there. The remaining set $U$ has size at least
+$19|B|/20$. Any two points in $U$ have at least $3|B|/5$
+common nonsparse partners in $B$, giving this many distinct
+representations of their difference in $D'-D'$. Hence
+$K=|U-U|/|U|\ll_\gamma1$.
+
+\paragraph{A fixed-rank progression.}
+We give the bounded-$K$ argument explicitly. For fixed $s,t\ge0$
+we have $|sU-tU|\le K^{s+t}|U|$, using sumset notation.
+Indeed take nonempty $W\subseteq U$ minimizing
+$\theta=|W-U|/|W|$. For each finite set $T$,
+$|W-U+T|\le\theta |W+T|$. Add translates indexed by $T$ one
+at a time. If the part $W'$ of the new copy of $W$ is already
+covered, the corresponding translate of $W'-U$ is covered as
+well, so the increment on the left is at most
+$|W-U|-|W'-U|\le\theta(|W|-|W'|)$. Iterating gives
+$|W-sU|\le K^s |W|$. For each difference in $sU-tU$ take one
+representation $x-y$ and map it together with $w\in W$ to
+$(x-w,w-y)$. Injectivity proves the sumset bound.
+
+Choose an integral linear functional nonzero on all nonzero
+members of $8U-8U$, and temporarily work with its integer image.
+Put $q=4|8U-8U|$ in the image, so $q\asymp_\gamma n$.
+Take an odd prime $p$ greater than $q$ and twice every absolute
+difference in this finite set. For uniform $\theta'\ne0\bmod p$
+each nonzero difference multiplied by $\theta'$ has its centred
+representative divisible by $q$ with probability at most $1/q$.
+Fix a multiplier avoiding all these events. Keep the subset whose
+representatives of $\theta' U$ in $[0,p)$ lie in a most populated
+one of sixteen equal intervals. Reducing these representatives
+modulo $q$ gives a subset $A$ of $G=\Z/q\Z$ of density
+$\delta\gg_\gamma1$. Indeed differences of eight-term sums of
+these representatives have absolute value $<p/2$. Thus equality
+modulo $q$ is equivalent to equality of the original sums, and
+the same holds for shorter equal-length sums by padding.
+
+For $f=\ind_A$ on $G$ with Fourier coefficients normalized by
+averaging, put $\Lambda=\{\xi:|\widehat f(\xi)|\ge
+\delta^{3/2}/2\}$. Parseval gives $|\Lambda|\le4/\delta^2$
+and $\sum_{\xi\notin\Lambda}|\widehat f(\xi)|^4\le\delta^4/4$.
+If $\|\xi t/q\|\le1/10$ for $\xi\in\Lambda$, then
+\[
+       \Re\sum_{\xi\in G} |\widehat f(\xi)|^4
+                                \exp(2\pi i \xi t/q)>0 .
+\]
+The zero frequency alone contributes $\delta^4$ and the other
+retained terms have nonnegative real parts. The sum represents
+the convolution of two copies of $f$ and two reflected copies.
+Thus $t\in2A-2A$.
+
+List the frequencies with $1$ adjoined as an integer column
+$\omega$ of length $k=O_\gamma(1)$. The lattice
+$\omega\Z+q\Z^k$ has covolume $q^{k-1}$ by reduction modulo $q$.
+Take a basis as in \eqref{direction:basis}. The sums
+$\sum_j h_j b_j$ with
+$|h_j|\le\lfloor q/(20k|b_j|)\rfloor$ have norm at most $q/20$.
+Reading their coordinate of frequency one modulo $q$ gives
+distinct elements of $2A-2A$, since that coordinate determines
+every coordinate modulo $q$. Their number is at least
+$\prod_j q/(20k|b_j|)\gg_\gamma q$.
+The inverse on $A$ extends to $2A-2A$ by taking differences of
+sums of the original rows. Four-term equalities give
+well-definedness and injectivity, and six-term equalities
+preserve $x+y=z$ within this domain. Walking from zero in the
+parameter box gives an injectively parametrized symmetric
+progression $P_0\subseteq 2U-2U$ of size $\gg_\gamma n$ and
+bounded rank.
+
+Since $|U+P_0|\le|3U-2U|\ll_\gamma n$, a maximal disjoint
+collection of translates $u+P_0$, $u\in U$, has bounded size.
+Their corresponding $u+(P_0-P_0)$ cover $U$. One therefore
+contains a fixed positive proportion of all rows, in a box of
+parameter volume $O_\gamma(n)$ obtained by doubling each
+half-length of $P_0$.
+
+\paragraph{Reduction of the rank.}
+Pass to a subsequence of fixed rank. A bounded half-length
+along a subsequence permits us to fix the corresponding
+coordinate, adjust the translate and retain a positive
+proportion. Otherwise every half-length tends to infinity.
+If \eqref{direction:proper} fails, pass to a subsequence with
+$0\ne h\in\ker P\cap\Z^r$ and $|h^\flat|=O(1)$.
+Project $\Gamma=\{u^\flat:u\in\Z^r\}$ orthogonally off the
+line through $h^\flat$. The projected lattice has determinant
+$\gg1/n$, since $\det\Gamma=1/\prod N_j$ and the primitive
+kernel generator has length at most $|h^\flat|$. This determinant
+identity follows by extending that generator to a lattice basis.
+The projected coordinate vectors span and have bounded lengths.
+Hence a basis $b_j$ as in \eqref{direction:basis} has bounded
+lengths, and every projected point of the old box has coordinates
+$O_r(1/|b_j|)$. The resulting integer parameter box has volume
+\[
+      \ll_r\prod_j\max(1,|b_j|^{-1})
+      \ll_r \frac1{\det(\text{projected lattice})}\ll n .
+\]
+The map $u^\flat\mapsto P(u)$ factors through this projection,
+so lifting the basis gives integral steps for a box of smaller
+rank containing the original one. Iterate. Rank zero cannot
+contain a positive proportion of distinct rows. In the final box
+the parameter volume is also $\gg n$ by counting rows.
+
+\paragraph{Size of each step in the real coordinates.}
+By \eqref{direction:tight}, a positive proportion of the given
+rows in the box have bounded $|a_i T_n|$. Fix all parameters
+except $u_j$. On that fibre their number is
+$O(1+1/|p_jT_n|)$, since $m$ is bounded. There are
+$O(n/N_j)$ fibres, proving $N_j|p_jT_n|\ll1$ because
+$N_j\to\infty$.
+\end{proof}
+
+\subsection{Deduction of the comparison}
+
+\begin{proof}[Proof of Proposition~\ref{direction:diffuse}]
+First exclude \eqref{direction:assume} for distinct planar rows.
+For all large $n$ its hypotheses give both
+$m_*\le 10^{-5}n$ and $p\le10^{-5}$. Apply S5,
+\emph{Large coefficients in central triples of integer characters},
+Theorem~1.3 (p.~S5-2, combined PDF p.~248), proved in Section~6
+of that study (combined PDF pp.~259--261). The theorem assumes
+at least five distinct nonzero integer rows, the two bounds above
+and radius $1/n$. It allows deletion of at most $10^{-4}n$ rows.
+With no deletion it gives ordered additive energy at least
+$\gamma n^3$ for some absolute $\gamma>0$. Nonprimitive rows
+are allowed and their sizes are unrestricted.
+
+Lemmas~\ref{direction:real} and~\ref{direction:box} give the
+real normalization and a translated box on a subsequence.
+By Theorem~\ref{dcenter:centered}, proved below, some fixed
+$m\ge1$, $H<\infty$ give a positive proportion of rows with
+$m a_i=P(u)$ and $|u^\flat|\le H$. The steps span the plane,
+as a single line would violate $m_*=o(n)$. If $r=2$ this
+contradicts Proposition~\ref{dtwo:main}. If $r\ge3$, the same
+box satisfies \eqref{direction:proper} and
+$N_j|p_jT_n|\ll1$. The total direction width of the full table
+tends to two by \eqref{direction:loss}. Since the real lengths are
+tight away from zero and infinity, pass to a further subsequence
+on which the empirical laws of $a_iT_n$ converge to a probability
+on the punctured plane. Every atom of its angular law has mass
+strictly below one half by Lemma~\ref{direction:real}.
+These are the inputs to Proposition~\ref{dprofiles:exclusion},
+which rules out this case. Those three results use the preceding
+area, normalization and extraction arguments independently of
+the present proposition.
+
+For repeated rows, each extra exact copy costs $2/n$ in
+$\mathcal L_1$ by deleting copies while leaving the unions
+unchanged. Thus only $o(n)$ copies are removed. Increasing
+the radius to the reciprocal of the new number of rows can
+only decrease avoidance, giving the impossible distinct case.
+Failure of the uniform planar statement would now allow one
+to take $n\ge j$, $m_*/n\le 1/j$ and $p<1/j$ for each $j$,
+enlarging each radius to $1/n$ if necessary. This proves the
+statement for $d=2$ and arbitrary permitted radii.
+
+For a fixed finite list in dimension $d\ge2$, choose integer
+$d\times2$ matrices $Q_j$ preserving nonzero rows and all
+independent pairs, with $u^{\mathsf T}Q_j\ne0$ for every
+$0\ne u\in\Z^d$ of length at most $j$. The polynomial avoidance
+argument in Lemma~\ref{direction:area} applies to these finitely
+many conditions at each $j$. The pushforwards by $Q_j$ of Haar
+measure on $\T^2$ converge weakly to Haar measure on $\T^d$,
+since the integral of each fixed nonconstant character eventually
+vanishes, and trigonometric polynomials are uniformly dense in
+the continuous functions. The boundary of the avoidance event
+is null. Applying the planar bound to the rows $a_i Q_j$ and
+passing to the limit therefore gives the same constants in all
+dimensions. In dimension one the hypothesis is empty on taking
+$\alpha<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{direction:comparison}]
+The upper bound is inclusion. For the lower bound take
+$0<\alpha<1$ as in Proposition~\ref{direction:diffuse}, decreasing
+it if needed. That proposition suffices if $m_*\le\alpha n$.
+Otherwise consider a largest direction with all radii initially
+set to $1/n$. In its primitive circle the absolute multipliers
+are positive integers. If fewer than $\alpha n/2$ distinct
+values occur, the extra copies alone cost at least $\alpha$
+in the sum of the hit lengths minus the union length there.
+Otherwise choose one copy of each of the $k\ge\alpha n/2$
+distinct values. For large $n$, $k\ge2$ and $\alpha/(2k)\le1/n$.
+By S4, \emph{Overlap of homogeneous Bohr sets at small scales},
+Theorem~1.1 (p.~S4-1, combined PDF p.~238), with lower bound
+proved in Sections~2--5 (combined PDF pp.~239--245), the deficit
+at phase radius $\alpha/(2k)$ is at least
+$c_1\exp(-C_1/\alpha)$ for absolute $c_1,C_1>0$.
+Indeed S4 uses full width parameter $x=\alpha$ and list size
+$k$. The deficit is the integral of the positive part of the
+hit count minus one, so it cannot decrease on enlarging the
+radii or adding the other rows of the direction.
+
+In both cases the sum of direction union widths for the full
+radii is at most $2-\delta$ for some absolute $0<\delta\le1$.
+Returning to the actual radii only decreases this sum.
+If $a\le\lambda/2$, Lemma~\ref{direction:area} gives
+$p\ge\delta^2/4$. Otherwise it gives
+\[
+      p\ge(1-a)(1-\lambda+a)
+           \ge(\delta/2)\min_D p_D .
+\]
+Taking the minimum of $p_0,\delta^2/4,\delta/2$ proves the claim.
+\end{proof}

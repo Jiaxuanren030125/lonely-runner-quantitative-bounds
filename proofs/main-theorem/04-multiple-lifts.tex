@@ -1,0 +1,575 @@
+\section{Retaining all multiples of the sampling denominator}
+\label{dlift:section}
+
+When many rows lie in a centered box, conditioning on the steps can
+change the expected number of hits. The relevant comparison keeps
+every row frequency divisible by the sampling denominator. We prove
+a probability estimate for this comparison, including the case of
+unbounded multiplicities along individual directions.
+
+Let \(a_1,\ldots,a_n\) be distinct nonzero rows of \(\Z^2\), of either
+sign and with arbitrary common factors. Write \(z\) for a Haar point
+of \(\T^2\) and \(\E\) for Haar expectation. Group the rows by
+unoriented lines \(D\) through zero. Assume
+\begin{equation}\label{dlift:loss}
+ m_*=\max_D\#\{i:a_i\in D\}=o(n),\qquad
+ \sum_D \Pr\{\|a_i z\|\le 1/n\text{ for some }a_i\in D\}
+       \longrightarrow 2 .
+\end{equation}
+Fix \(r\ge3\). Write \(P(u)=\sum_{\nu=1}^r u_\nu p_\nu\) with
+\(p_\nu\in\Z^2\), \(u^\flat=(u_\nu/N_\nu)_\nu\),
+\(N_\nu\to\infty\), and \(V_N=\prod_\nu N_\nu\asymp n\).
+Assume the injectivity condition \eqref{dcenter:proper}. Thus no
+nonzero integral relation among the steps has bounded normalized
+length along a subsequence. Suppose that for real invertible matrices
+\(T_n\) we have
+\[
+ \max_\nu N_\nu |p_\nu T_n|\ll 1,\qquad
+ \frac1n\sum_i\delta_{|a_iT_n|}
+          \text{ tight on }(0,\infty).
+\]
+
+Fix \(0<c<1/2\), \(\Theta\in(\Q/\Z)^r\) and a bounded rectangular
+box \(I=\prod_\nu I_\nu\) of positive volume. In the notation of
+Section~\ref{dcenter:section} take
+\[
+ \begin{aligned}
+ \mathcal Q&=\{q\in\N:cn\le q\le 2cn,\
+                       p\mid q\Rightarrow p>L\text{ for every prime }p\},\\
+ E_q&=\{z:q p_\nu z\in\Theta_\nu+I_\nu/N_\nu\pmod1
+                                    \text{ for every }\nu\},\\
+ W&=\sum_{q\in\mathcal Q}\ind_{E_q},\qquad M=\E W,\qquad
+ d\Pr_W(q,z)=M^{-1}\ind_{E_q}(z)\,dz
+                    \quad(q\in\mathcal Q).
+ \end{aligned}
+\]
+The measure in \(q\) is counting measure. For each fixed \(L\ge2\),
+Lemma~\ref{dcenter:weights} gives
+\begin{equation}\label{dlift:mass}
+ M\sim cn\rho_L\,\vol(I)/V_N,\qquad
+ \rho_L=\prod_{p\le L,\ p\ {\rm prime}}(1-1/p),\qquad
+ \rho_L^{-1}\ll (1+\log L)^3 .
+\end{equation}
+Throughout this section \(o(1)\) for a sampled estimate means that
+the upper limit of the absolute error tends to zero as first \(n\)
+and then \(L\) tend to infinity. All constants may depend on the
+fixed data.
+
+For a fixed \(A>0\) take
+\begin{equation}\label{dlift:windows}
+ F_i(t)=b_i\ind_{\{\|t-t_i\|\le s_i/n\}},\qquad
+ 0\le b_i,s_i\le A,\qquad n\|t_i\|\le A .
+\end{equation}
+The parameters may vary with \(i,n,L\) and are independent of the
+sample \((q,z)\). Define
+\[
+ \begin{aligned}
+ [F]_q(t)&=\frac1q\sum_{h=0}^{q-1}F(t+h/q),&
+ X_i&=F_i(a_i z),& Y_i&=[F_i]_q(a_i z),\\
+ X&=\sum_i X_i,& Y&=\sum_i Y_i,& D_2&=\sum_i b_iY_i .
+ \end{aligned}
+\]
+Subscripts on sums restrict their row sets. In particular
+\(X_U=\sum_{i\in U} X_i\) for a set of indices \(U\).
+
+\begin{theorem}[Comparison with the residue average]\label{dlift:lift}
+Under the hypotheses above, for each fixed \(\delta>0\),
+\begin{equation}\label{dlift:bound}
+ \limsup_{L\to\infty}\limsup_{n\to\infty}
+ \left(\Pr_W\{|X-Y|>\delta\}
+                 -\frac{4}{\delta^2}\E_W D_2\right)\le 0 .
+\end{equation}
+\end{theorem}
+
+\subsection{The contribution of frequencies divisible by \(q\)}
+
+Put \(w=qz\). Under \(\Pr_W\) the variables \(q,w\) are independent.
+The first is uniform on \(\mathcal Q\), and the second has Haar law
+conditioned on
+\[
+ \mathcal H_n=\{w:p_\nu w\in\Theta_\nu+I_\nu/N_\nu\pmod1
+                                      \text{ for every }\nu\}.
+\]
+Indeed multiplication by \(q\) preserves Haar measure. The average
+\(Y_i\) is determined by \(q,w\). It can differ from the conditional
+expectation of \(X_i\) given \(q,w\). For example, if both coordinates
+of \(a_i\) are divisible by \(q\), the phase \(a_i z\) is the same
+on all lifts of \(w\). The operator \([\,\cdot\,]_q\) always averages
+over all \(q\) residues. It keeps exactly the frequencies in \(q\Z\).
+
+For some first moment estimates we also allow
+\begin{equation}\label{dlift:long}
+ 0\le s_i\le n/2,\qquad 0\le b_i\le A,\qquad b_i s_i\le A,
+ \qquad t_i\in\T\ \text{arbitrary}.
+\end{equation}
+By increasing \(A\) this includes \eqref{dlift:windows} for large \(n\).
+In either case the grid count gives
+\begin{equation}\label{dlift:grid}
+ 0\le Y_i\le b_i(2s_i/n+1/q)\ll_{A,c}1/n .
+\end{equation}
+
+Let \(\beta_\nu\in I_\nu\) be given by
+\(p_\nu w=\Theta_\nu+\beta_\nu/N_\nu\bmod 1\). The conditional
+distribution of \(\beta\) converges weakly to the uniform law on
+\(I\), by the subbox estimate in Lemma~\ref{dcenter:weights}.
+For each \(\ell>0\),
+\begin{equation}\label{dlift:noatom}
+ \lim_{\eps\downarrow0}\limsup_{n\to\infty}
+ \sup_{\substack{i:\,|a_iT_n|\ge\ell\\t\in\T}}
+ \Pr\{\|a_iw-t\|\le\eps\mid \mathcal H_n\}=0 .
+\end{equation}
+To prove this, take a putative counterexample with centers converging
+on the circle. Suppose first that on a subsequence
+\(m a_i=P(U)\) for fixed \(m\in\N\) and integral \(U\) with
+\(|U^\flat|\) bounded. Pass to limits of \(U^\flat\) and
+\(U\cdot\Theta\bmod1\). The former limit is nonzero since
+\(m\ell\le\sum_\nu |U_\nu/N_\nu|N_\nu|p_\nu T_n|\).
+The limiting distribution of
+\[
+ m a_i w=U\cdot\Theta+U^\flat\cdot\beta\pmod1
+\]
+is therefore atomless. Otherwise, for every fixed \(m\ne0\) and
+every fixed normalized cutoff, eventually there is no such relation.
+In the integral of \(\exp(2\pi\mathrm i m a_i w)\) over
+\(\mathcal H_n\), replace its indicator by the product of the upper
+polynomials of Lemma~\ref{dcenter:poly}, of degrees
+\(O(CN_\nu)\). With \(C\) fixed the resulting integral vanishes
+eventually by orthogonality. The error divided by
+\(\Pr(\mathcal H_n)\) is \(O_I(1/C)\), by \eqref{dcenter:proper}
+applied to the step factors. Letting \(C\to\infty\) yields convergence
+to Haar law on the circle by trigonometric approximation. In both
+cases a fixed positive mass in the shrinking arcs is impossible.
+
+Use Lemma~\ref{dcenter:poly} with parameter \(\lceil Cn\rceil\)
+for the row factors and \(\lceil C N_\nu\rceil\) for the step
+factors, with \(C\ge2\). For an endpoint \(e\) of a row arc, set
+\(g(t)=(1+Cn\|t\|)^{-2}\). Keeping a nearest grid point and summing
+the inverse squares of the remaining distances in grid units gives
+\[
+ n[g]_q(a_i z-e)
+    \ll_c (1+C\|a_i w-qe\|)^{-2}+C^{-2}.
+\]
+Consequently \([F_i^+]_q\) and \([E_{F_i}]_q\) are \(O_{A,c}(1/n)\)
+uniformly in \(C\). Moreover
+\begin{equation}\label{dlift:errors}
+ \lim_{C\to\infty}\limsup_{n\to\infty}
+ \sup_{cn\le q\le2cn}
+ \E\left[\sum_i [E_{F_i}]_q(a_i z)\,\middle|\, E_q\right]=0 .
+\end{equation}
+Indeed, tightness makes the fraction of rows with
+\(|a_iT_n|<\ell\) arbitrarily small. On the other rows use
+\eqref{dlift:noatom} at the centers \(qe\), then take \(C\) large
+outside the short arcs. This argument is uniform in the endpoint
+choices.
+
+Consider a product of \(\ind_{E_q}\) with one or two row factors
+\(X_i\) or \(Y_i\). In its polynomial upper or lower bound, the
+terms with every row frequency divisible by \(q\) give precisely
+the integral obtained by applying \([\,\cdot\,]_q\) to every row
+polynomial. This follows by expanding the factors separately, using
+the product bounds following Lemma~\ref{dcenter:poly}. After summing
+over any deterministic choice of indices or ordered pairs, this
+integral differs from the corresponding integral with every \(X_i\)
+replaced by \(Y_i\) by
+\[
+ \Pr(E_q)\,\varepsilon_{n,C},\qquad
+       \lim_{C\to\infty}\limsup_{n\to\infty}|\varepsilon_{n,C}|=0
+\]
+uniformly in \(q\). In fact the excess mass in the step factors is
+\(O_I(\Pr(E_q)/C)\), since only the constant term survives for
+products of step polynomials. It is multiplied by a bounded sum of
+averaged row products. With the exact step indicator in place the
+row errors are bounded by \eqref{dlift:errors} times a constant,
+using \eqref{dlift:grid} for the other factor. Summing in \(q\) and
+dividing by \(M\) preserves this error bound.
+
+\subsection{First and mixed moments}
+
+Let \(S\) be the set of rows left after the axis removal of
+Lemma~\ref{dcenter:one}. The exception set has size
+\(O_r(m_*)=o(n)\) and can be fixed for all cutoffs.
+
+\begin{lemma}\label{dlift:first}
+Under \eqref{dlift:windows}, for every deterministic \(U\subset S\),
+\begin{equation}\label{dlift:moments}
+ \E_W X_U=\E_W Y_U+o(1),\qquad
+ \E_W(X_UY_U)\ge \E_W(Y_U^2)-o(1).
+\end{equation}
+Under \eqref{dlift:long}, for all sufficiently large \(n\) at each
+fixed \(L\), every deterministic \(\mathcal R\subset\mathcal Q\times S\)
+satisfies
+\begin{equation}\label{dlift:rough}
+ \E_W\!\sum_{i:(q,i)\in\mathcal R}X_i
+ \ll \frac{\#\mathcal R}{n^2\rho_L}+\frac{L^{-\kappa}}{\rho_L},
+ \qquad
+ \E_W X_U\ll\frac{|U|}{n}+\frac{L^{-\kappa}}{\rho_L}
+ \quad(U\subset S)
+\end{equation}
+for some \(\kappa>0\). The bounds are uniform over the indicated
+sets. In both cases \(X_{S^c}\to0\) in \(\Pr_W\)-probability for
+each fixed \(L\), and \(Y_{S^c}+\sum_{i\notin S} b_iY_i=o(1)\)
+uniformly in the sample.
+\end{lemma}
+
+\begin{proof}
+In a single row integral, after the polynomial approximation, the
+remaining terms have
+\[
+ k a_i=qP(U'),\qquad q\nmid k,\qquad
+ |k|\ll_C n,\qquad |(U')^\flat|\ll_C1 .
+\]
+The sign of the step frequencies is absorbed in \(U'\).
+Each coefficient product has modulus \(O(1/(nV_N))\), since the
+majorants and errors are nonnegative with bounded means at their
+respective scales. This also holds for \eqref{dlift:long}, because
+the row mean is at most \(2b_i s_i/n\) before approximation.
+Lemma~\ref{dcenter:one} bounds the total contribution in absolute
+value after division by \(M\) by \(O_C(L^{-\kappa}/\rho_L)\).
+For the first equality of \eqref{dlift:moments}, let \(n,L\) tend
+to infinity in that order and finally let \(C\to\infty\).
+For \eqref{dlift:rough} fix \(C\). The averaged row majorant is
+\(O(1/n)\), and the step majorant has integral \(O(1/V_N)\).
+This gives the first inequality. Take \(\mathcal R=\mathcal Q\times U\)
+and use \(\#\mathcal Q\sim cn\rho_L\) for the second.
+
+In \(X_iY_j\) the second row frequency is \(qd\) with
+\(|d|\ll_{C,c}1\). For each \(j\) append \(a_j\) to the list of
+steps with side parameter one, so that
+\(k a_i=q(P(U')-d a_j)\) is a single frequency equation.
+Use this enlarged list only for counting terms with \(q\nmid k\).
+Omit the \(O_r(m_*)\) exceptional choices of \(i\) for each \(j\)
+from the lower bound, and also the rows parallel to \(a_j\).
+All omitted products are nonnegative. Their comparison terms
+\(Y_iY_j\) cost \(O(nm_*/n^2)=o(1)\) by \eqref{dlift:grid}.
+For the retained pairs apply the product lower bound.
+Lemma~\ref{dcenter:one} applies to the enlarged list uniformly in
+\(j\), and the second row coefficient contributes \(O(1/n)\).
+Summing in \(j\) thus gives the same vanishing error as before.
+The contribution of frequencies divisible by \(q\) is still computed
+using the original steps. This proves the mixed bound.
+
+Finally \(\E X_{S^c}\ll |S^c|/n\) for Haar measure. Apply Markov's
+inequality there and use uniform integrability of \(W\) with
+\eqref{dlift:mass} to pass to \(\Pr_W\) for each fixed \(L\).
+The remaining assertion follows from \eqref{dlift:grid}. We make no
+first moment assertion under \(\Pr_W\) for the deleted rows.
+\end{proof}
+
+\subsection{Short denominators}
+
+To pass from first moments to a probability estimate we need to
+control the integral of \(W X_S\) where \(W\) is large. Uniform
+integrability of \(W\) alone would only control the corresponding
+probability. In this and the next subsection assume
+\eqref{dlift:windows}. Recall the unsieved weight
+\[
+ W_u(z)=\sum_{1\le q\le un}
+    \ind_{\{\|qp_\nu z\|\le u/N_\nu\text{ for every }\nu\}},
+                 \qquad 0<u<1/10 .
+\]
+
+For \(H\ge1\) let \(B_H\subset S\) consist of the rows admitting a
+representation
+\begin{equation}\label{dlift:label}
+ \begin{gathered}
+  a_i=P(c_i),\qquad c_i=(k_i/d_i)w_i,\qquad
+  k_i,d_i\in\N,\quad \gcd(k_i,d_i)=1,\quad w_i\in\Z^r\ \text{primitive},\\
+  z_i=|w_i^\flat|,\qquad D_i=\max(d_i,k_i z_i)\le H .
+ \end{gathered}
+\end{equation}
+Here \(P\) is extended linearly to rational vectors, and \(w_i\)
+includes its sign. The representation is unique for each fixed
+\(H\) and all large \(n\). Indeed two such labels give an integral
+relation of normalized length at most \(2H^2\) after clearing
+denominators. By \eqref{dcenter:proper} their rational vectors coincide.
+
+Keep one row per unoriented line \(\R w_i\) in \(B_H\), giving a set
+\(B_H^\circ\). Then
+\begin{equation}\label{dlift:primitive}
+ |B_H\setminus B_H^\circ|=o_H(n),\qquad
+ \frac1n\sum_{i\in B_H^\circ}(1+z_i^{-1})\ll 1 ,
+\end{equation}
+with the second constant independent of \(H\). For the first bound,
+temporarily discard \(k_i>K\). At each given \(k_i,d_i\), the
+vectors with two or more nonzero coordinates have at most
+\(O_H(n/k_i^2)\) choices. On two nonzero coordinates count
+\(O_H(N_\nu/k_i)\) possibilities each, using
+\(|w_i^\flat|\le H/k_i\), and bound the others by \(O_H(N_\nu)\).
+The labels supported on a single axis give in total
+\(O_H(\sum_\nu N_\nu)=o_H(n)\) rows. For \(k_i\le K\), rows
+sharing a label direction have a parallel partner with absolute
+ratio of reduced height at most \(KH\). By
+Lemma~\ref{direction:retained} they number \(o_{H,K}(n)\).
+This construction discards at most \(O_H(n/K)+o_{H,K}(n)\) rows,
+and keeping one per direction discards the minimum possible.
+Take \(n\to\infty\) and then \(K\to\infty\).
+For the second bound, primitive vectors with at least two nonzero
+coordinates and \(|w^\flat|\le t\le1\) number \(O(nt^2)\) by the
+same coordinate count. Sum over dyadic \(t\), using the distinct
+directions. The primitive axes cost at most \(\sum_\nu N_\nu\).
+
+\begin{lemma}\label{dlift:short}
+For every fixed \(u,H\) as above,
+\begin{equation}\label{dlift:small}
+ \limsup_{n\to\infty}\E(W_u X_S)\ll u^r,\qquad
+ \limsup_{n\to\infty}\E(W_u X_{S\setminus B_H})
+                            \ll u^r(u+H^{-1/2}) .
+\end{equation}
+The constants are independent of \(u,H\).
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{dcenter:poly} with degrees \(O(N_\nu/u)\) on
+steps and \(O(n)\) on rows. Each matching term in the upper bound
+has absolute value \(O_A(u^r/n^2)\). The terms with zero row
+frequency contribute \(O_A(u^{r+1})\), since for fixed \(u\)
+the only matching step frequency is eventually zero.
+The remaining matches have
+\begin{equation}\label{dlift:match}
+  j a_i=qP(U),\qquad 0<|j|\ll n,\quad |U^\flat|\ll 1/u,
+                       \quad 1\le q\le un .
+\end{equation}
+For any \(\xi>0\), Lemma~\ref{dcenter:one} allows us to restrict
+\(j/q\) to a fixed finite set of nonzero rationals at a cost of
+at most \(\xi n^2\) matches for large \(n\). Apply it at a cutoff
+depending on the fixed \(u\). Now \(c_i=(q/j)U\) satisfies
+\eqref{dlift:label} with some fixed bound \(H'\ge H\) depending
+on this finite set and on \(u,H\). All such labels for a row
+coincide by uniqueness. We can discard
+\(B_{H'}\setminus B_{H'}^\circ\) at a further cost of \(o(n^2)\)
+matches. Indeed each \(q,i\) has only finitely many choices of
+\(j\) bounded in number by the size of the fixed set, and at most
+one \(U\) for each by \eqref{dcenter:proper}.
+
+For the remaining rows, \(U=s w_i\) for a nonzero integer \(s\),
+and \(j=q s d_i/k_i\). Hence \(k_i/\gcd(q,k_i)\) divides \(s\).
+The number of matches at fixed \(q,i\) is at most
+\begin{equation}\label{dlift:count}
+ C_A\,\frac{\gcd(q,k_i)}{k_i}
+          \min\left(\frac1{u z_i},\frac{n k_i}{q d_i}\right) .
+\end{equation}
+Summing over \(q\le un\) and dividing by \(n\) gives
+\(O_A(z_i^{-1})\) immediately. For \(i\notin B_H\) we use a
+second estimate. If \(0\le t<1\), then
+\[
+ \sum_{q\le un}\gcd(q,k)q^{-t}
+ \le \sum_{\substack{d\mid k\\d\le un}}
+ d^{1-t}\sum_{a\le un/d}a^{-t}
+ \ll_t \tau(k)(un)^{1-t},
+\]
+where \(\tau\) counts positive divisors. Bound the minimum in
+\eqref{dlift:count} by the product of its two entries to powers
+\(1-t,t\). The same normalized sum is
+\[
+ \ll_{A,t}\tau(k_i)(k_i z_i)^{t-1}d_i^{-t}.
+\]
+Taking the better of \(t=0\) and \(t=1/2\), then pairing divisors
+to get \(\tau(k_i)\le2\sqrt{k_i}\), bounds it by
+\[
+ C_A\frac{\tau(k_i)}{\sqrt{k_i z_i D_i}}
+                 \ll_A z_i^{-1/2} H^{-1/2}.
+\]
+Average over the rows using \eqref{dlift:primitive} with \(H'\).
+The constants in these bounds do not depend on the finite set.
+Take \(n\to\infty\) and then \(\xi\downarrow0\) at fixed \(u,H\).
+Multiplication by the coefficient bound proves \eqref{dlift:small}.
+\end{proof}
+
+\subsection{Controlling the large values of the sampling weight}
+
+Write \(B=1+\log L\), choose \(u=B^{-20}\), \(H=B^8\), and set
+\(K_0=C_0u^{-r}\) with \(C_0\) from \eqref{dcenter:weighttail}.
+
+\begin{lemma}\label{dlift:tail}
+For all sufficiently large \(L\),
+\begin{equation}\label{dlift:tailbound}
+ \limsup_{n\to\infty}\E_W\!\left[X_S\ind_{\{W>K_0\}}\right]
+                       \ll (1+\log L)^{-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{dlift:rough} and \eqref{dlift:primitive}, the contribution
+of \(B_H\setminus B_H^\circ\) to this upper limit is
+\(O(L^{-\kappa}/\rho_L)\). Here \(H\) is fixed when \(n\) tends
+to infinity. On \(S\setminus B_H\), use
+\(W\ind_{\{W>K_0\}}\ll u^{-r}W_u\) from
+\eqref{dcenter:weighttail}. The second bound of
+\eqref{dlift:small} gives a contribution \(O((u+H^{-1/2})/\rho_L)\).
+For \(B_H^\circ\), on the event that at most one of its terms
+is positive, the sum is at most \(A\). The same weight inequality
+and \(\limsup_n\E W_u\ll u^{r+1}\) give \(O_A(u/\rho_L)\).
+
+Suppose that \(i,j\in B_H^\circ\) are distinct and
+\(X_i,X_j>0\). Choose integer lifts \(m'_i,m'_j\) so that
+\(|a_i z-m'_i|,|a_j z-m'_j|\le 2A/n\). For each \(q\) counted by
+\(W(z)\), choose \(m(q)\in\Z^r\) to put the last \(r\) coordinates of
+\[
+ v_q=\left(q/n,\big(N_\nu(qp_\nu z-m_\nu(q)-\Theta_\nu)\big)_\nu\right)
+\]
+in \(I\), using fixed real lifts of \(z,\Theta\).
+The vector
+\[
+ \xi_i=d_i\big(n(a_i z-m'_i),-c_i^\flat\big)
+\]
+has length at most \(C_A H\) and pairs integrally with every
+difference, since
+\[
+ \xi_i\cdot(v_q-v_{q'})
+  =d_i\big(c_i\cdot(m(q)-m(q'))-(q-q')m'_i\big)\in\Z .
+\]
+The same holds for \(\xi_j\). These vectors are independent already
+in their last \(r\) coordinates because the label directions in
+\(B_H^\circ\) are distinct. The plane rows themselves may be parallel.
+
+Partition the bounded region containing the \(v_q\) into
+\(O_A(H^{r+1})\) pieces of diameter less than \(1/(2C_AH)\).
+Differences within each piece are orthogonal to both vectors, since
+the integer pairings have modulus less than one. The points in
+each piece therefore lie in an affine space of dimension at most
+\(r-1\). As \(Hu\le1\), they can be covered by
+\(O_A((Hu)^{-(r-1)})\) sets of diameter at most \(u\).
+In total this takes \(O_A(H^2 u^{-(r-1)})\) sets. For large \(L\),
+\(K_0\) exceeds twice this number since \(H^2u\to0\).
+If \(W>K_0\), subtract the point of smallest \(q\) in a fullest
+set from all its other points. The resulting denominators are
+distinct positive integers at most \(un\), all counted by the
+unsieved \(W_u\). Thus on this event of two hits,
+\[
+ W\ind_{\{W>K_0\}}\ll_A H^2 u^{-(r-1)}W_u .
+\]
+The first bound of \eqref{dlift:small} now gives
+\(O_A(H^2u/\rho_L)\). Combining the estimates, the upper limit in
+\eqref{dlift:tailbound} is
+\[
+ \ll \rho_L^{-1}\big(L^{-\kappa}+u+H^{-1/2}+H^2u\big)\ll B^{-1}
+\]
+by \eqref{dlift:mass} and the choices of \(H,u\).
+\end{proof}
+
+\subsection{The second moment after deletions}
+
+\begin{proof}[Proof of Theorem~\ref{dlift:lift}]
+Fix the polynomial cutoff parameter \(C\). Use the sieved conclusion
+of Lemma~\ref{dcenter:two} on \(S\), with hit radius \(2A/n\) and
+frequency bounds large enough for the polynomials above. It gives
+exceptions \(\mathcal R\subset\mathcal Q\times S\),
+\(\mathcal D\subset S\times S\), \(\mathcal Z\subset\T^2\).
+For some \(\kappa'>0\),
+\[
+ \frac{\#\mathcal R}{n^2}+\Pr(\mathcal Z)
+      +n^{-3}\sum\nolimits^* K_{ij}^{\rm out}(q)\ll_C L^{-\kappa'},
+ \qquad
+ \frac{\#\mathcal D}{n^2}\ll_C L^{-\kappa'}+o_L(1).
+\]
+Here \(o_L(1)\) tends to zero at fixed \(L\). The starred sum
+requires a nonparallel pair, neither index excluded at \(q\), the
+ordered pair outside \(\mathcal D\), and simultaneous hits of
+radius \(2A/n\) somewhere in \(E_q\setminus\mathcal Z\).
+
+For \(i\in S\) put \(X_i^\circ=X_iJ_i^{2A}\), retaining assigned
+centers as in Lemma~\ref{direction:retained}. Its hypotheses follow
+from \eqref{dlift:loss} and \(X_i\le A\ind_{\{\|a_i z\|\le 2A/n\}}\).
+Set
+\[
+ X'=\ind_{\{W\le K_0\}}\ind_{\mathcal Z^c}
+              \sum_{i\in S:\,(q,i)\notin\mathcal R}X_i^\circ .
+\]
+Then \(0\le X'\le X_S\) and \(\E_W(X_S-X')=o(1)\) at every fixed
+\(C\). Indeed Lemma~\ref{dlift:tail} controls \(W>K_0\).
+On \(W\le K_0\) the loss in assigning centers is at most
+\((K_0/M)\E\sum_{i\in S}(X_i-X_i^\circ)\), which tends to zero
+at fixed \(L\). The cost of \(\mathcal Z\) is at most
+\[
+ \frac{K_0}{M}
+ \left(\E\left(\sum_{i\in S}X_i^\circ\right)^2\right)^{1/2}
+                   \Pr(\mathcal Z)^{1/2}
+ \ll_A \frac{K_0}{M}\Pr(\mathcal Z)^{1/2} .
+\]
+The factor \(K_0/M\) grows at most as a fixed power of \(1+\log L\)
+in the iterated limits. The cost of \(\mathcal R\) tends to zero by
+\eqref{dlift:rough}. We keep the original normalization \(M\)
+throughout.
+
+Expand \(\E_W[(X')^2]\). The diagonal is at most
+\(\E_W\sum_{i\in S} X_i^2=\E_W\sum_{i\in S}b_iY_i+o(1)\)
+by \eqref{dlift:moments} with weights \(b_i^2\).
+The parallel off-diagonal terms together cost
+\(O_A(K_0m_*/(Mn))\) by Lemma~\ref{direction:retained}.
+For nonparallel pairs in \(\mathcal D\), sum first over \(q\)
+and use \(W\le K_0\). Two nonparallel integral rows give independent
+Haar phases, so each ordered pair costs \(O_A(K_0/(Mn^2))\).
+Both totals tend to zero in the stated order of limits.
+
+For every remaining \(q,i,j\) giving a nonzero term, a true double
+hit as required by the starred sum exists. Only now majorize the
+integral by the product of the upper polynomials for the original
+step and row indicators over the full torus. The terms with both
+row frequencies divisible by \(q\), summed over these choices, are
+at most \(\E_W(Y_S^2)\) up to the approximation error proved above,
+since the comparison products are nonnegative. Each other matching
+term costs \(O_A(1/(Mn^3))\). If one row frequency vanishes, the
+other is covered by Lemma~\ref{dcenter:one}, with at most \(n\)
+choices for the zero frequency row. If both are nonzero the
+starred sum applies. In either case the total tends to zero for
+fixed \(C\).
+
+Since \(Y_S\) is bounded, the mixed bound in
+\eqref{dlift:moments} gives
+\(\E_W(X'Y_S)\ge \E_W(Y_S^2)-o(1)\).
+Combining these estimates yields
+\[
+ \limsup_{C\to\infty}\limsup_{L\to\infty}\limsup_{n\to\infty}
+ \left(\E_W[(X'-Y_S)^2]-\E_W D_2\right)\le0 .
+\]
+Apply Markov's inequality to the square with threshold
+\(\delta^2/4\). At fixed \(C\), the probability that
+\((X-X')+Y_{S^c}>\delta/2\) tends to zero by the first moment
+loss on \(S\) and the probability assertion of
+Lemma~\ref{dlift:first}. This proves \eqref{dlift:bound}, which
+itself is independent of \(C\).
+\end{proof}
+
+\subsection{Length cutoffs and rational rescaling}
+
+\begin{corollary}\label{dlift:scales}
+Theorem~\ref{dlift:lift} holds under \eqref{dlift:long} if for
+each fixed \(R\) the quantities \(s_i,n\|t_i\|\) are bounded
+uniformly on \(|a_iT_n|\le R\), by a constant depending on \(R\).
+For any fixed positive rational \(D=d/e\), with \(d,e\in\N\),
+the theorem and Lemma~\ref{dlift:first} apply with the replacements
+\begin{equation}\label{dlift:rescale}
+ a_i'=e a_i,\qquad p_\nu'=d p_\nu,\qquad
+ N_\nu'=N_\nu/D,\qquad T_n'=T_n/e .
+\end{equation}
+One may first take a common subsequence on which the proportions
+\[
+ \frac1n\#\{i:e a_i=d P(c')\text{ for some }c'\in\Q^r,\
+          \operatorname{den}(c')\le H,\ |D(c')^\flat|\le H\}
+\]
+converge for all positive rational \(D\) and all \(H\in\N\).
+Here the denominator of a vector is the least positive integer
+clearing all its coordinates.
+\end{corollary}
+
+\begin{proof}
+Apply the theorem first to the rows with \(|a_iT_n|\le R\).
+On the omitted rows the sum of the \(Y_i\) is small uniformly by
+\eqref{dlift:grid} and tightness. For the corresponding sum of
+the \(X_i\), use \eqref{dlift:rough} on \(S\) and restore \(S^c\)
+in probability. For any fixed \(0<\eta<\delta\) the probability
+that these omitted sums exceed \(\eta\) in total vanishes as
+\(n,L,R\) tend to infinity in that order. Use threshold
+\(\delta-\eta\) on the restricted sum. Its diagonal comparison
+is bounded by the full \(D_2=O_{A,c}(1)\), so letting
+\(\eta\downarrow0\) proves the claim.
+
+Under \eqref{dlift:rescale} the joint Haar law of row phases is
+unchanged by the map \(z\mapsto e z\), preserving
+\eqref{dlift:loss}. The vectors \(a_iT_n\) and \(N_\nu p_\nu T_n\)
+are unchanged, the volume is multiplied by \(D^{-r}\), and
+normalized relation lengths are multiplied by \(D\).
+The common subsequence exists by a countable diagonal extraction.
+The bounds above hold along every such subsequence with each
+scale fixed, with no choice of subsequence depending on \(L\).
+\end{proof}

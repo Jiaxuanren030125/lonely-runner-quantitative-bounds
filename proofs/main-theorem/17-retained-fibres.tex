@@ -1,0 +1,771 @@
+\section{Integer row colours and the retained first moment}
+\label{thin:section}
+
+The horizontal row of a lattice point may carry an arbitrary bounded
+function of its original integer coordinates.  We prove a first moment
+formula for finitely many such observations.  The comparison with
+independent integer matrices is used only for nonnegative functions
+under unweighted time.  The weight stays on the original orbit.
+We first give two estimates for encoding the rows.  They are independent
+of the comparison and also apply in its proof.
+
+\subsection{Interval approximation and an inner window}
+
+For a finitely supported $f$ on $\Z^d$ put
+\begin{equation}\label{thin:cube}
+ \mathcal U_{j,N}(f)^{2^j}
+ =N^{-(j+1)}
+  \sum_{x,v_1,\ldots,v_j\in\Z^d}
+  \prod_{\omega\in\{0,1\}^j}
+       \mathcal C^{|\omega|}f\left(x+\sum_{i=1}^j\omega_i v_i\right),
+       \qquad j\ge2 ,
+\end{equation}
+where $\mathcal C$ denotes complex conjugation.
+We use $N$ as a volume parameter.
+On a finite abelian group $D$ the usual $U^j(D)$ norm uses the
+average over $D^{j+1}$ in place of the scaled sum.
+On a consecutive integer interval $I$, $\|f\|_{U^j[I]}$ is the cyclic
+norm of the zero extension divided by that of $\ind_I$, on a cycle
+of length at least $2^j|I|$.  The ratio is independent of this length.
+Indeed every contributing cube lifts uniquely to an integer cube,
+as the equations on its two-dimensional faces hold without wraparound.
+For any fixed bounded support, the same argument in each coordinate
+gives the triangle inequality in \eqref{thin:cube} from the finite
+group norm.  We use monotonicity in $j$ on a \emph{common finite group}
+before changing normalisations.
+
+\begin{lemma}[Interval approximation]\label{thin:inverse}
+Fix an integer $k\ge4$ and $\eta>0$.  On each interval $I=I_N$ a
+function $f_N$ with values in $[0,1]$ has an approximation
+\begin{equation}\label{thin:approx}
+   s_N(v)=\Phi_N(g_N^v\Gamma),\qquad 0\le s_N\le1,\qquad
+   \|f_N-s_N\|_{U^k[I]}\le\eta .
+\end{equation}
+The space $G_0/\Gamma$ can be fixed along a subsequence.  It is a compact
+quotient of a connected simply connected nilpotent Lie group.
+The functions $\Phi_N$ are uniformly bounded and equicontinuous.
+One can make these choices simultaneously for any fixed finite list.
+\end{lemma}
+
+\begin{proof}
+Use Green, Tao and Ziegler,
+\emph{An inverse theorem for the Gowers $U^{s+1}[N]$-norm},
+\href{https://arxiv.org/pdf/1009.3998v5\#page=2}{arXiv:1009.3998v5,
+pp.~2--4}, with the norm on p.~2 and Conjecture~1.2 as established
+by Theorem~1.3, $s=k-1$. See also the
+\href{https://terrytao.wordpress.com/wp-content/uploads/2024/04/erratum-4.pdf}{authors'
+erratum}, especially \S3 on the linearisation step in the original proof.
+If a real residual $y$ of absolute value at
+most one has norm exceeding $\eta$, the theorem gives a linear
+nilsequence $u$ with $|u|\le1$ and $\E_{v\in I}y(v)u(v)\ge c(k,\eta)>0$,
+after rotation and taking real parts.  The quotient belongs to a finite
+list and the functions have uniformly bounded Lipschitz constants.
+Translation of the interval is absorbed into the initial point.
+Writing that point as $a\Gamma$ with $a$ in a fixed compact set, use
+$g^v a=a(a^{-1}ga)^v$ and absorb left translation into the function.
+This preserves equicontinuity.
+
+Start at $s=0$ and use $y=f_N-s$.  Replace $s$ by the projection of
+$s+cu$ onto $[0,1]$.  Before projection the mean square error decreases by
+at least $2c^2-c^2=c^2$, and projection cannot increase it.  After a
+bounded number of steps the desired norm bound holds.  Taking direct
+products of the spaces realises all additions and projections by an
+equicontinuous family of functions.  Pass to a subsequence to fix the
+spaces when necessary.
+\end{proof}
+
+Let $L=\operatorname{diag}(L_1,\ldots,L_d)$ have
+$L_i\to\infty$ and $\prod_i L_i=N$, with $d$ fixed.  Choose odd
+integers $B_i\asymp L_i$, and put
+\begin{equation}\label{thin:digits}
+ \begin{split}
+ P_0&=1,\qquad P_i=B_1\cdots B_i,\qquad T=(P_d-1)/2,\qquad
+ I=[-T,T]\cap\Z,\\
+ \mathcal D&=\prod_{i=1}^d\bigl([-(B_i-1)/2,(B_i-1)/2]\cap\Z\bigr),
+ \qquad \kappa(a)=\sum_{i=1}^d P_{i-1}a_i .
+ \end{split}
+\end{equation}
+Successive balanced remainders give a bijection $\mathcal D\to I$.
+The map $\kappa$ is defined by the same integral linear form on all
+of $\Z^d$.  Its inverse on $I$ is denoted by $a(v)$.
+
+\begin{lemma}[Residual on a prescribed rectangle]\label{thin:mother}
+Fix $C_0>0$, $k\ge4$ and $\eta>0$.  Choose
+$\chi\in C_c^\infty(\R)$ with $0\le\chi\le1$, equal to one on
+$[-C_0,C_0]$ and supported on $[-C_1,C_1]$, $C_1=C_0+1$.
+Take $B_i>10C_1L_i+10$ in \eqref{thin:digits}.
+For any $f_N\colon\Z^d\to[0,1]$, apply Lemma~\ref{thin:inverse} to
+$v\mapsto f_N(a(v))$.  Then
+\[
+ R_N(a)=\left(\prod_i\chi(a_i/L_i)\right)
+               \bigl(f_N(a)-s_N(\kappa(a))\bigr)
+\]
+agrees with the uncut residual on $\|aL^{-1}\|_\infty\le C_0$.
+For every positive integer $p$ let $R_N^{(p)}(n)$ equal $R_N(n/p)$
+on $p\Z^d$ and zero elsewhere.  For $2\le j\le k$,
+\begin{equation}\label{thin:mother-bound}
+ \mathcal U_{j,N}(R_N^{(p)})=\mathcal U_{j,N}(R_N)
+                  \le C\eta+o(1),
+\end{equation}
+where $C$ depends only on the fixed scales of the digit boxes,
+the cutoff and the orders.  The equality holds for every $p$.
+\end{lemma}
+
+\begin{proof}
+A cube contributing after dilation has base point and all its neighbours
+in $p\Z^d$.  Divide the base point and all steps by $p$ to get the
+first equality.  For the bound write
+$y_N(v)=f_N(a(v))-s_N(v)$ and $\widetilde\chi(v)=\prod_i\chi(a_i(v)/L_i)$
+on $I$, using zero extension for the product.
+The unnormalised cube sums of $R_N$ and $\widetilde\chi y_N$ coincide.
+To see this, decode a contributing scalar cube at each vertex.
+In any two-dimensional face the alternating sum of the first digits
+is divisible by $B_1$ and has magnitude at most $4C_1L_1<B_1$.
+It vanishes.  Divide the remaining relation by $B_1$ and repeat for all
+digits.  The face equations now hold coordinatewise, so the base point
+and its neighbours reconstruct a unique vector cube.  Linear encoding
+gives the converse.  This argument uses only digits in the inner window.
+
+For $[x]_{\rm bal}\in[-1/2,1/2)$ representing $x\bmod 1$,
+\[
+ [v/P_i]_{\rm bal}=a_i(v)/B_i+O(1/B_i).
+\]
+Indeed the lower digits contribute at most $(P_{i-1}-1)/(2P_i)$
+and the digits through place $i$ lie strictly inside half a period.
+The periodic functions
+$\phi_{i,N}(x)=\chi((B_i/L_i)[x]_{\rm bal})$ vanish near the cut.
+Their second derivatives are uniformly bounded.  Hence by two
+integrations by parts their Fourier coefficients have uniformly bounded
+absolute sum.  Uniformly on $I$ we have
+\[
+    \widetilde\chi(v)=\prod_i\phi_{i,N}(v/P_i)+o(1).
+\]
+Multiplication by $e^{2\pi i\theta v}$ preserves the integer cube norm
+for every real $\theta$ and $j\ge2$.  Absolute Fourier summation and
+the triangle inequality therefore bound
+$\mathcal U_{j,N}(\widetilde\chi y_N)$ by
+$O(\mathcal U_{j,N}(y_N))+o(1)$.  The uniform error costs $o(1)$ since
+$|I|\asymp N$ and a cube is determined by $j+1$ vertices.
+On a single cycle of length $Q\asymp_k|I|$, $Q>2^k|I|$, the cyclic
+$U^j$ norm of $y_N$ is at most its cyclic $U^k$ norm, hence at most
+$\eta$ by \eqref{thin:approx}.  Returning to \eqref{thin:cube} costs
+the bounded factor $(Q/N)^{(j+1)/2^j}$.
+\end{proof}
+
+\subsection{Linear forms with congruences on the digits}
+
+\begin{lemma}\label{thin:forms}
+Use \eqref{thin:digits}.  Let $A$ have $r$ independent uniform rows
+in $\mathcal D$, and $z_a=\kappa(A_{a,\cdot})$ for $1\le a\le r$.
+Let $\Lambda_1,\ldots,\Lambda_t$ be fixed nonzero rational linear
+forms on $\Q^r$, with $\Lambda_1$ nonparallel to each of the others.
+Let $W_N(A)$ be any function of $A\bmod m$ of modulus at most one,
+with $m$ fixed.  Use functions $u_{i,N}$ bounded in modulus by one on
+the integers, evaluated as zero at nonintegers.  Suppose $u_{1,N}$ is
+zero off $I$ and $\|u_{1,N}\|_{U^k[I]}\le\eta$ with $k\ge t+r+2$.
+Then
+\begin{equation}\label{thin:forms-bound}
+ \lim_{\eta\downarrow0}\limsup_{N\to\infty}
+ \left|\E_A W_N(A)\prod_{i=1}^t u_{i,N}(\Lambda_i(z))\right|=0 .
+\end{equation}
+The estimate is uniform in the functions, which may also depend on
+$\eta$.  There is no restriction on coincidences among the other forms.
+
+In the one-dimensional digit case $d=1$ one may instead average the
+variables $z_a$ in arbitrary integer intervals of lengths $\asymp N$
+inside $[-CN,CN]$ with $C$ fixed.  It suffices then that the zero-extended
+target have support in $[-C'N,C'N]$ and
+$\mathcal U_{k,N}(u_{1,N})\to0$.  The average tends to zero.
+\end{lemma}
+
+\begin{proof}
+For a single row the balanced digits satisfy
+\[
+ a_i(v)=
+ \left\lfloor v/P_{i-1}+1/2\right\rfloor
+      -B_i\left\lfloor v/P_i+1/2\right\rfloor.
+\]
+For $i\ge1$ the residue of $\lfloor v/P_i+1/2\rfloor$ modulo $m$
+is determined by a fixed partition into intervals of the circle
+coordinate $v/(mP_i)$.  With $v$ uniform on $I$, a $\delta$-neighbourhood
+of the endpoints has probability $O_m(\delta+1/P_i)$, by counting
+over periods of length $mP_i$ and using $P_i\le |I|$.
+The case $P_0=1$ uses the exact residue of $v$.
+Approximate the interval indicators by bounded continuous cutoffs and
+then by trigonometric polynomials, for instance by Fej\'er means.
+Expanding the finitely many residue conditions gives an approximation
+of $W_N$ in normalised $L^1$ by a sum of real-frequency characters of
+$z$.  For any fixed accuracy the number of terms and coefficient bounds
+are fixed, even when $B_i\bmod m$ varies.  The error is paid under the
+full independent measure since the remaining factors have modulus at
+most one.  For $d=1$ the digit is just $v$, so no approximation of
+residues is needed.
+
+Split each variable as $z_a=bw_a+c_a$, where $b$ clears all form
+denominators and $0\le c_a<b$.  Discard classes on which a form is
+nonintegral.  The remaining forms are integral affine forms with
+linear parts $\lambda_i=b\Lambda_i$.  For each $i>1$ fix a nonzero
+two-column minor of the rows $\lambda_1,\lambda_i$.
+Choose a cyclic order $Q\asymp N$ coprime to all those minors and
+to one fixed nonzero coefficient of $\lambda_1$.  For example take
+$Q$ congruent to one modulo the product of their absolute values.
+Take the implicit size constant large enough that $Q>2^k|I|$
+and that the variable intervals and all affine values on them lie
+within the central representatives modulo $Q$.
+Use zero extension of the target to the cycle and arbitrary bounded
+extensions of the other factors from their needed ranges.  The normalising
+cost of averaging over the whole cyclic box with interval indicators
+is bounded.
+
+The interval indicators times the real-frequency characters can now
+be approximated in normalised $L^1$ by bounded finite sums of cyclic
+characters.  Indeed for a frequency $\alpha$ take the nearest integer
+$n$ to $Q\alpha$ and remove $e^{2\pi i n w_a/Q}$.  The remaining
+factor on the interval is a function of $w_a/Q$ with uniformly bounded
+Lipschitz constant.  Smoothing the two endpoints costs arbitrarily
+little in $L^1$, and a fixed Fej\'er approximation suffices uniformly
+after smoothing.  All these errors precede the choice of $\eta$.
+
+To handle one resulting character, extend $\lambda_1$ to an invertible
+coordinate system modulo $Q$ by adjoining the $r-1$ coordinate forms
+other than the coordinate with the chosen unit coefficient.  The
+character factors in these coordinates.  Absorb its first factor into
+the target, up to a constant of modulus one, and adjoin the others as
+extra factors.  Multiplying by a character preserves cyclic $U^k$.
+Each nontarget row $\lambda$ now admits a vector $v$ modulo $Q$ with
+$\lambda v=0$ and $\lambda_1v=1$, by the unit minor condition.
+
+For each such row in turn, average over the translation $w\mapsto w+hv$
+with $h$ uniform modulo $Q$.  The factors belonging to this row,
+including copies made in earlier steps, are independent of $h$.
+Cauchy--Schwarz in the other variables removes those factors.
+Expanding the square and translating one of the two copies back
+replaces the target by its multiplicative difference with the uniform
+step $h'-h$.  The new step is independent of all previous steps.
+After $a$ eliminations the original absolute average to the power
+$2^a$ is bounded by the order $a$ cube average of the target, because
+$\lambda_1 w$ is uniform.  With no eliminations take its ordinary mean.
+Thus the bound is at most the cyclic $U^k$ norm, using $a\le t+r-2$
+and monotonicity.  This is at most $\eta$ under the interval
+normalisation.  For the final assertion one chooses the cycle large
+enough also for the stated target support.  Its $U^k$ norm is then
+$(N/Q)^{(k+1)/2^k}\mathcal U_{k,N}(u_{1,N})$.
+The finitely many character and residue terms can all be paid for
+by decreasing $\eta$ after the approximation accuracy is fixed.
+\end{proof}
+
+\subsection{The conditional first moment statement}
+
+Take a fixed finite family of boxes indexed by $i$.  In one box,
+suppressing $i$, write
+\[
+ W=\binom{M}{D}\in\Z^{s+d},\qquad
+ J=\operatorname{diag}(I_s,L),\qquad r=s+d+1,\qquad
+ H(W)=\min_{\substack{0\ne z\in\Z^{r-1}\\zW=0}}
+                      \|zJ^{-1}\|_\infty .
+\]
+The minimum over the empty set is infinite.  The dimensions $s\ge0$
+and $d\ge1$ are fixed, the long scales satisfy the conditions of
+\eqref{thin:digits}, and $H(W)\to\infty$ in each box.
+The boxes are separated.  For each pair of the same long dimension
+and every fixed $C$, eventually there are no simultaneous embeddings in
+both directions, where an embedding in one direction means
+\[
+       b'D_j=R D_i,\qquad 1\le b'\le C,\qquad
+       \|L_jR L_i^{-1}\|_\infty\le C
+\]
+for an integer $b'$ and an integer matrix $R$ (maximum entry norm).
+No joint lower bound for relations involving several boxes is imposed.
+
+Set $E$ equal to the first $s$ unit columns in dimension $r$.
+Use local real representatives
+\begin{equation}\label{thin:chart}
+ G=\gamma U_W(t)\operatorname{diag}(J^{-1},N),\qquad
+ U_W(t)=\begin{pmatrix}I_{r-1}&tW\\0&1\end{pmatrix},\qquad
+ \gamma=[E\mid A\mid\ell]\in{\rm SL}_r(\Z).
+\end{equation}
+Thus $G$ belongs to the real determinant-one group fixing $E$.
+An injective chart chooses one representative modulo the integer
+subgroup.  The complete frame at level $b$ is $\gamma\bmod b$ in
+that chart.  We average one time $t$ over an integral multiple of
+the common level $b$.  Replacing $t$ by $t+b$ replaces $\gamma$ by
+$\gamma U_W(-b)$ in the same chart, preserving $A$ and the frame.
+Any fixed larger common multiple can therefore be used.
+
+A test $F_N$ is a fixed finite sum of products of bounded, fixed
+almost everywhere continuous functions of the real representatives
+and complete frames in bounded injective charts, times factors
+\begin{equation}\label{thin:colour}
+                   f_{i,h,N}(hA_i).
+\end{equation}
+The nonzero local integer rows $h$ form fixed finite lists.
+The functions in \eqref{thin:colour} are arbitrary uniformly bounded
+functions on $\Z^{d_i}$.  The charts are taken with Haar-null boundary,
+with the tests set to zero off them.
+
+Let $X$ consist of at most $N$ distinct positive integers.  Suppose
+$Y\subseteq X$ is far from each box.  For every fixed $C$, eventually
+there is no solution
+\[
+ qx=zW_i,\qquad x\in Y,\quad 1\le q\le C,\quad
+ \|zJ_i^{-1}\|_\infty\le C,\qquad q,z\ \text{integral}.
+\]
+At each rational centre retain the slowest row in \emph{all} of $X$.
+For $x\in Y$ and $0\le u\le B$ define
+\begin{equation}\label{thin:retain}
+ \begin{split}
+ a_x(c)&=\ind_{\{\text{no }y\in X,\ y<x,\ \text{has }yc\in\Z\}},\\
+ U_{x,u}(t)&=\sum_{j\in\Z}a_x(-j/x)\ind_{\{|N(xt+j)|\le u\}} .
+ \end{split}
+\end{equation}
+In particular each retained numerator modulo $x$ contributes
+$2u/(Nx)$ to the mean.
+
+\begin{proposition}[All row colours]\label{thin:first}
+In the setting above assume the following inputs for the given family.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item The uncoloured variables $\mathcal X$ have limiting product
+ Haar law $\nu$ at every fixed complete level.  In a real chart,
+ conditional on the real data, the frame is uniform in the finite
+ group fixing $E$ with determinant one.  For any $S\subseteq Y$,
+ fixed $0<u\le B$ and fixed $R\ge1$, put
+ $U_R=\sum_{x\in S}U_{x,u/R}$ and $\lambda=\E U_1$.
+ Use the uncoloured estimate of \cref{remote:first},
+ \begin{equation}\label{thin:uncoloured}
+ \E U_R=\lambda/R,\qquad \E U_R^2\ll_B R^{-1},\qquad
+ \E U_R\psi(\mathcal X)
+     =(\lambda/R)\int\psi\,d\nu+o(1)
+ \end{equation}
+ for bounded fixed almost everywhere continuous $\psi$ at such a level.
+ \item Use the structured first moment of \cref{nil:first}.
+ For $F_N$ with all row factors of the form
+ $\Phi_N(g_N^{\kappa_N(hA_i)}\Gamma)$ as in
+ Lemma~\ref{thin:inverse} and arbitrary integral linear forms
+ $\kappa_N$, one has $\E F_N U_1-\lambda\E F_N=o(1)$.
+ \item Assume the following unweighted comparison, proved later in
+ \cref{transfer:positive} using only the two preceding subsections
+ of this section and the independent unweighted estimates.
+ On a fixed compact product of input charts $\mathcal K$, choose
+ digit boxes $\mathcal D_i$ containing every row of $A_i$ there.
+ If $B_N(\mathbf A)$ is nonnegative on
+ $\prod_i\mathcal D_i^{r_i}$ and is a fixed finite sum of bounded
+ products of row functions \eqref{thin:colour} and fixed matrix
+ congruence conditions, then
+ \begin{equation}\label{thin:positive}
+ \E_t\ind_{\mathcal K}B_N(\mathbf A)
+ \le C(\mathcal K)\prod_i\frac{|\mathcal D_i|^{r_i}}{N^{r_i}}\,
+                \E_{\rm mat} B_N(\mathbf A)+o(1).
+ \end{equation}
+ Here the independent average uses uniform matrices in those digit
+ boxes.  The leading constant is independent of the lists, congruences
+ and expansion.  The error may depend on all the fixed data.
+\end{enumerate}
+Then for every such $F_N$ and every fixed finite $B$,
+\begin{equation}\label{thin:result}
+ \sum_{x\in Y}\ \sup_{0\le u\le B}
+      \left|\E F_N U_{x,u}-\E F_N\,\E U_{x,u}\right|=o(1).
+\end{equation}
+Both the subset $Y$ and all the subsets $S$ in the inputs may vary with
+$N$.  The conclusion concerns a first moment with the original centre
+rule.  It gives no factorisation of the probability of a union of remote
+hits.
+\end{proposition}
+
+\subsection{Multiplication of the common time}
+
+We prove Proposition~\ref{thin:first}.  Start with fixed $0<u\le B$ and
+arbitrary $S\subseteq Y$.  It suffices for now to prove
+\begin{equation}\label{thin:intermediate}
+                 \E F_N U_1-\lambda\E F_N=o(1).
+\end{equation}
+We reduce to one product of factors taking values in $[0,1]$, multiplied
+by the indicator of a product of output rectangles and complete frame
+conditions.  Indeed, split complex factors into real and imaginary parts
+and then into positive and negative parts, rescaling first by a fixed
+bound.  In each box combine all multiples of a primitive row, of either
+sign, into a single function on that row.  Denote the resulting pairwise
+nonparallel primitive rows by $\mathcal H_i$.
+
+The rectangles use open intervals in matrix entries whose endpoints have
+zero marginal mass in the charts, and have closures in real injective
+charts.  Finite sums of such rectangle tests and fixed frame conditions
+approximate the uncoloured factors to arbitrary accuracy in $L^2(\nu)$
+by subdivision.  The same approximation works in limiting $L^2$ under
+actual time by the uncoloured law.  Cauchy--Schwarz with
+\eqref{thin:uncoloured} controls the weighted error uniformly in the row
+functions.  We fix this approximation first.  Later, for the input time
+$t$, use finitely many compact product charts with null boundaries
+covering all but $\epsilon$ of the Haar mass.  They need only cover
+that much of the space, since their complement can be charged directly
+using \eqref{thin:uncoloured}.
+
+For a finite set of primes $\mathcal P$ set
+$D_*=\sum_{p\in\mathcal P}1/p$.  The following identity holds for
+every $b$-periodic test $F$ with $|F|\le1$,
+\begin{equation}\label{thin:multiply}
+ \E F(t)U_1(t)
+     =D_*^{-1}\sum_{p\in\mathcal P}\E F(pt)U_p(t)
+                                      +O_B(D_*^{-1/2}).
+\end{equation}
+This is \eqref{nil:multiply}, whose proof uses only periodicity,
+boundedness and the selection rule \eqref{thin:retain}. In particular
+the rule is still applied in all of $X$. The proof uses a multiple
+of $b\prod_{p\in\mathcal P}p$ as averaging period before restricting
+the numerator to multiples of $p$. No prime in the formula needs to
+be coprime to the rows.
+
+Use a finite union of complete dyadic prime intervals $P\le p<2P$
+with $J_P\ge\sqrt P$ primes each.  Both the smallest $P$ and $D_*$
+can be made arbitrarily large.  Indeed the sum of reciprocal primes
+diverges by Euler's product and divergence of the harmonic series,
+while omitted dyadic intervals cost at most $\sum_{P=2^j}P^{-1/2}$.
+Also $J_P/P\to0$, since the primes in the interval divide
+$\binom{2P}{P}\le4^P$ apart from a possible endpoint.
+Fix this entire finite choice before sending $N$ to infinity.
+
+\subsection{Simultaneous lists and deletion of parallel rows}
+
+Fix an input product chart inside the chosen compact part.
+For a prime $P\le p<2P$, the output data refer to $pt$ in the
+prescribed output rectangles.  Suppress the box index again.  Put
+$T_p=\operatorname{diag}(I_{r-1},p)$.  If the output is present, then
+\begin{equation}\label{thin:lift}
+ \begin{aligned}
+ K_p&=\gamma_p\operatorname{diag}(pI_{r-1},1)\gamma^{-1},
+ & G_p&=(K_p/p)G T_p,\\
+ \gamma_p&=(K_p/p)\gamma T_p,
+ & K_p E&=pE,\\
+ A_p&=K_p A/p,& \ell_p&=K_p\ell .
+ \end{aligned}
+\end{equation}
+These identities follow from $U_W(t)T_p=T_pU_W(pt)$.
+In particular $K_p$ is integral, $\det K_p=p^{r-1}$, and
+$\|K_p\|_\infty\ll P$ by $K_p/p=G_p T_p^{-1}G^{-1}$.
+For each $h\in\mathcal H$ the row needed at the output is
+\begin{equation}\label{thin:pull}
+          hA_p=k_{p,h}A/p,\qquad k_{p,h}=hK_p .
+\end{equation}
+If one box has no output, set the entire prime term to zero.
+
+Conversely list every $K$ satisfying the fixed entry bound,
+integrality, determinant and unit-column constraints just given.
+For a fixed real $G$, mark those $K$ with $(K/p)G T_p$ in the output
+rectangle.  Of these, keep those with $KA\equiv0\bmod p$ and the
+required output frame modulo $b$.  The latter tests use only
+$A\bmod bp$ and $\ell\bmod b$.  On actual input these tests suffice,
+since \eqref{thin:lift} then gives a legal integer basis and a real
+representative in the output chart.  Injectivity makes the output unique.
+
+There are polynomially many possible patterns of the real rectangle
+tests, simultaneously over the primes of the interval.  In one box
+at most $O(P^{r^2+1})$ affine hyperplanes in at most $r^2$ real entries
+are involved.  For $n_0$ hyperplanes in dimension $a$, the number of
+open regions is $O_a((1+n_0)^a)$ by adding a hyperplane at a time
+and counting the new regions on it by induction.  Including equality
+faces costs at most another factor $O_a((1+n_0)^a)$, by specifying at
+most $a$ independent equations for their affine hulls.  Restricting to
+admissible representatives can only decrease the number of sign
+patterns.  The product over boxes thus has at most
+\begin{equation}\label{thin:patterns}
+         O(P^{C_*})\quad\text{patterns},\qquad
+         C_*=\sum_i 3(r_i^2+1)^2 .
+\end{equation}
+
+Within one dyadic interval delete a prime term if any of its $k_{p,h}$
+is imprimitive.  Among the remaining terms delete both primes in
+every pair with parallel lifted rows in the same box.  Perform the
+deletions jointly across all boxes, before any prefix is taken.
+For any actual input with outputs at the relevant primes the following
+bounds apply under the limiting uncoloured law.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The row $h\gamma_p$ is primitive and
+\[
+ k_{p,h}\gamma=(p h E,\ p h A_p,\ h\ell_p).
+\]
+Thus the greatest common divisor of the lifted row is either $1$
+or $p$, with the latter case equivalent to $p\mid h\ell_p$.
+The output at $pt$ has the same law as at $t$ on a common period
+including the level $p$.  Given the output real representative, if
+$hE\ne0$, a free component of the last column is uniform modulo $p$
+and has nonzero coefficient for every sufficiently large $p$.
+If $hE=0$, the last column of the ordinary block is uniform on
+nonzero vectors modulo $p$.  In either case the probability of
+an output with $p\mid h\ell_p$ is $O(1/p)$, even after dropping any
+other frame or input restrictions.
+
+\item Primitive parallel rows at distinct primes $p,q$ are equal up to
+sign.  Their free parts give $p hE=\pm q h'E$, which for sufficiently
+large distinct primes forces both parts to vanish, since the list
+is fixed.  Write the common row up to sign as $(0,k)$ and denote the
+ordinary block of the input real representative by $g$.  By
+\eqref{thin:lift},
+\[
+                    |k|\ll P,\qquad |(kg)_{d+1}|\ll1.
+\]
+One coordinate of the last column of $g$ has absolute value bounded
+below uniformly on the input compact set.  Fixing the other $d$
+coordinates of $k$ leaves only boundedly many possibilities for this
+one.  There are $O(P^d)$ candidates for each $g$.
+For a fixed primitive $k$ the first $d$ entries of its product with
+the input ordinary frame must vanish modulo both $p$ and $q$ by
+\eqref{thin:pull}.  Given the real input, these frames are independent
+at the two primes by the Chinese remainder theorem.  Multiplication
+by the uniform determinant-one frame sends $k$ uniformly onto
+nonzero rows, by transitivity.  The probability at $p$ is
+$(p-1)/(p^{d+1}-1)$ and likewise at $q$.  Summing over the candidates
+costs $O(P^{-d})$ per prime pair.  Within a prime, $K_p$ is invertible
+over $\Q$ and preserves nonparallelism.
+\end{enumerate}
+
+More explicitly, all these deletion events on the old chart are
+determined by the real pattern and the complete frames at a fixed
+enlarged level.  Their boundaries have Haar measure zero.  Indeed
+each map $G\mapsto(K/p)G T_p$ is a smooth diffeomorphism of the real
+group fixing $E$ with determinant one.  This also justifies computing
+the first bound on the output chart, by invariance of uniform time
+under multiplication on the enlarged period.  With $D_P$ the
+number of deletions on the compact part we obtain, after
+the $N$ limit,
+\begin{equation}\label{thin:delete}
+  \limsup_N \E D_P\ll J_P/P+\sum_i J_P^2/P^{d_i}=o_{P\to\infty}(J_P).
+\end{equation}
+Here and below the compact part may be partitioned among its finitely
+many charts.  Estimate \eqref{thin:uncoloured} and $U_p\le U_P$ give
+$\limsup_N\E D_P U_P=o_{P\to\infty}(J_P/P)$.  Constant weights $1/p$
+give the same cost.  Outside the chosen compact part the corresponding
+cost is at most $O_B(\epsilon J_P/P)$ in the upper limit, by the same
+uncoloured estimate.  All costs are for the whole interval of primes.
+
+\subsection{A uniform estimate over all real patterns}
+
+Choose the boxes $\mathcal D_i$ in \eqref{thin:digits} large enough
+to contain every input matrix row on the chosen compact charts and
+every output vector $hA_{i,p}$ on the output rectangles.  This requires
+only fixed multiples of the long scales by \eqref{thin:chart}.
+In particular the choice works for all prime intervals at once.
+For each factor on a primitive row use Lemma~\ref{thin:inverse} on
+the scalar function $v\mapsto f_{i,h,N}(a_i(v))$ on $I_i$, where
+$a_i$ now denotes the digit inverse for the entire box $i$.
+Write $s_{i,h,N}$ for the resulting approximation.
+The order and accuracy will be chosen below.  Let $F_N^\natural$
+keep the real and frame conditions of $F_N$ and replace each colour by
+$s_{i,h,N}(\kappa_i(hA_i))$.  The approximations are the same for
+every prime, input chart and time.
+
+Fix one of the simultaneous real patterns in \eqref{thin:patterns} and
+a choice of $\ell_i\bmod b$ in every box.  On \emph{all} input digit
+matrices, use the first admissible $K_p$ in a fixed ordering for each
+box and prime under the prescribed real pattern and the congruence
+tests.  Declare missing outputs zero as before and perform both
+deletions on this entire list.  The list is determined by the fixed
+data and each $A_i$ modulo $b\prod_{P\le p<2P}p$ over the primes of
+the interval.  This construction need not give completable integer
+bases on arbitrary digit matrices.
+
+To specify the virtual prime values, put
+$z_{i,a}=\kappa_i(A_{i,a,\cdot})$ and use the scalar argument
+\begin{equation}\label{thin:scalar}
+                     k_{p,h} z_i/p=\kappa_i(k_{p,h}A_i/p).
+\end{equation}
+The vector is integral whenever the prime is used.  Read the encoded
+original function and its approximation at this scalar, both extended
+by zero off $I_i$.  On actual inputs these are the correct values by
+\eqref{thin:pull} and the choice of digit boxes.  On other matrices
+\eqref{thin:scalar} is simply an integer linear identity after
+division by $p$.  We require no assertion about decoding a vector
+outside the digit box.  In particular each scalar value is a bounded
+function of the single row $k_{p,h}A_i$, with arbitrary bounded
+extension on inadmissible vectors.  Let $\Delta_p(\mathbf A)$ be
+the difference of the two virtual products, set to zero for missing
+or deleted terms.  In this notation $|\Delta_p|\le1$.
+
+For any prefix of the primes in increasing order and positive
+integer $m$, form the nonnegative function
+\begin{equation}\label{thin:moment}
+          B_N(\mathbf A)=\left|\sum_{p\ {\rm in\ prefix}}
+                                        \Delta_p(\mathbf A)\right|^{2m}.
+\end{equation}
+At fixed primes, all the possible lists split into finitely many
+matrix congruence classes.  After expanding on each class this function
+satisfies the hypotheses of \eqref{thin:positive}.  That comparison
+is applied to the \emph{whole} nonnegative function.
+
+For the independent matrix average we claim
+\begin{equation}\label{thin:moment-estimate}
+ \limsup_N\E_{\rm mat} B_N
+       \le C_m J_P^m+o_{\eta\downarrow0}(1)
+\end{equation}
+if $k\ge 2m\sum_i|\mathcal H_i|+\max_i r_i+4$.
+To prove this expand the moment into tuples of $2m$ primes.
+There are at most $C_m J_P^m$ tuples in which every occurring prime
+appears at least twice.  Their total contribution is bounded directly
+by this number, before splitting into any congruence classes.
+
+For another tuple choose a prime occurring exactly once.
+After fixing one matrix residue class in each box, the term vanishes
+if that prime is deleted or missing.  Otherwise expand the difference
+at that prime as a telescoping sum of single-factor differences,
+expanding the other products in the ordinary way.  In each nonzero
+term one box contains a designated residual at a form $k_{p,h}z_i/p$.
+Within that box every other form is nonparallel to this one, by both
+deletions and invertibility at the same prime.  No independence between
+the original colours is required.  Under the independent matrix average
+the $z_{i,a}$ are independent and uniform on $I_i$.  Thus
+Lemma~\ref{thin:forms}, with the digit residue condition of this box,
+bounds the designated average by a quantity tending to zero after
+the $N$ upper limit as $\eta\downarrow0$.  Factors in other boxes
+are bounded and use other variables.  The number of these terms
+and residue classes is fixed before choosing $\eta$, proving
+\eqref{thin:moment-estimate}.
+
+Return to actual time.  Let $\Delta_p(t)$ denote
+$F_N(pt)-F_N^\natural(pt)$ with the same deletions and with value zero
+off the input compact part.  On that part every prefix agrees with
+one of the virtual prefixes just considered.  Apply
+\eqref{thin:positive} to \eqref{thin:moment} for each fixed pattern
+and vertical residue, without imposing the event that this pattern
+occurs.  Nonnegativity permits this enlargement.  Markov's inequality
+and the union bound over \eqref{thin:patterns}, the finitely many
+vertical residues, the input charts and at most $2P$ prefixes show
+that the main contribution to the probability of
+\[
+ \mathcal E_P=\left\{\max_{j\le J_P}
+       \left|\sum_{a\le j}\Delta_{p_a}(t)\right|>P^{-1/16}J_P\right\},
+                \qquad p_1<\cdots<p_{J_P},
+\]
+is at most
+\[
+ C_m' P^{C_*+1+m/8}J_P^{-m}
+           \le C_m' P^{C_*+1-3m/8}.
+\]
+The constant here is independent of the congruence modulus, the
+complexity of the approximations and the prime intervals.  Take
+$m=8(C_*+5)$, then $k$ as above, and finally $\eta$ sufficiently
+small for the entire finite choice of prime intervals.
+Equations \eqref{thin:positive} and \eqref{thin:moment-estimate} now
+give simultaneously
+\begin{equation}\label{thin:bad}
+                  \limsup_N\Pr(\mathcal E_P)\ll P^{-3}.
+\end{equation}
+The virtual pattern argument avoids conditioning the integer matrix
+distribution on the real representative.
+
+\subsection{Restoring the common weight}
+
+The nonnegative weights $U_p(t)$ decrease as $p$ increases.  By
+summation by parts, for each $t$ the weighted sum of the $\Delta_p(t)$
+has modulus at most the largest absolute prefix sum times $U_P(t)$.
+Off $\mathcal E_P$ its integrated contribution is at most
+$P^{-1/16}J_P\lambda/P$.  On $\mathcal E_P$ its integral in absolute
+value is at most
+\[
+ J_P\|U_P\|_2\Pr(\mathcal E_P)^{1/2},
+\]
+whose upper limit is $O_B(J_P/P^2)$ by \eqref{thin:uncoloured} and
+\eqref{thin:bad}.  The same bounds with constants depending on $B$
+hold for the decreasing constant weights $\lambda/p$.  Restoring
+deleted terms and the complement of the compact part by
+\eqref{thin:delete} costs
+$(O_B(\epsilon)+o_{P\to\infty}(1))J_P/P$ for either weight.
+
+For the constant weights use $\E F(pt)=\E F(t)$ on the common period.
+For the other weights apply \eqref{thin:multiply} to both tests.
+Since $D_*\asymp\sum_P J_P/P$, the resulting inequality is
+\begin{equation}\label{thin:assembly}
+\begin{split}
+ \limsup_N|\E F_N U_1-\lambda\E F_N|
+ &\le\limsup_N|\E F_N^\natural U_1-\lambda\E F_N^\natural|\\
+ &\quad+O_B(\epsilon+D_*^{-1/2})+o_{P_{\min}\to\infty}(1).
+\end{split}
+\end{equation}
+The first term on the right vanishes by input (ii), since each
+$\kappa_i$ is integral linear and the quotients and order are fixed on
+the chosen subsequence.  More precisely, along a purported failing
+subsequence first fix the output approximation and the compact input
+part.  Then take a sufficiently large lower endpoint $P_{\min}$ and
+a finite choice with sufficiently large $D_*$.  Only then choose
+$m,k,\eta$ and pass to a further subsequence for the approximations.
+All uses of the three inputs are at fixed complexity.  The leading
+bounds above are independent of the later choices of $\eta$ and of
+the nilmanifolds.  Hence \eqref{thin:assembly} contradicts any fixed
+failure after the initial errors are made small.  This proves
+\eqref{thin:intermediate}.
+
+Finally denote the difference inside the absolute value of
+\eqref{thin:result} by $e_x(u)$.  For fixed $u$, apply
+\eqref{thin:intermediate} to the positive and negative real parts
+and the positive and negative imaginary parts by selecting their
+respective row subsets $S$.  This gives
+$\sum_{x\in Y}|e_x(u)|=o(1)$, also true at $u=0$.
+Each row has at most $x$ retained numerators modulo $x$, so
+\[
+ |e_x(u)-e_x(v)|\le4\|F_N\|_\infty |u-v|/N.
+\]
+On a fixed mesh of width $\delta$ in $[0,B]$, the maximum of the
+absolute values is bounded by their sum over the mesh.  The error
+between mesh points, summed over all rows, is at most
+$4\delta\|F_N\|_\infty$.  Let $N\to\infty$ and then $\delta\downarrow0$.
+This proves Proposition~\ref{thin:first}.\hfill$\square$
+
+\subsection{Reading rationally represented rows}\label{thin:rational}
+
+Here is a useful consequence of Proposition~\ref{thin:first}.
+Take at most $N$ positive integer rows $y$, selecting for each one a
+representation in a box with
+\[
+   qy=(u_0,a)W,\qquad 1\le q\le K,\qquad
+   \|(u_0,a)J^{-1}\|_\infty\le K ,
+\]
+where $K$ is fixed and $q,u_0,a$ are integral.  One can take arbitrary
+subsets and choose a single representation when there are overlaps.
+Use a fixed number of tests with row-dependent shifts and radii
+\[
+              \|yt+\beta_y\|\le b_y/N,\qquad
+            0\le b_y\le B,\qquad \|\beta_y\|\le B/N .
+\]
+The indicator of at least one hit in each specified subset, and any
+fixed Boolean combination of these indicators, can serve as $F_N$
+in \eqref{thin:result}.
+
+Indeed choose the shortest real representative for $\beta_y$.
+A hit is equivalent to the existence of $j\in q\Z$ with
+\[
+             |N((u_0,a)Wt+j)+Nq\beta_y|\le qb_y .
+\]
+Thus the unshifted vertical coordinate lies in $[-2KB,2KB]$.
+At a common frame level divisible by every $q$, search over local
+integer rows $h$ with
+\[
+ h\gamma=(u_0,a,j),\qquad
+ hG=(u_0,aL^{-1},N((u_0,a)Wt+j)).
+\]
+On fixed compact charts only finitely many $h$ are needed because
+$G^{-1}$ is bounded.  The zero row cannot represent a positive speed.
+The condition $q\mid h\ell$ is read from the frame.  At a fixed $h$
+the value $hE$ is fixed and $hA$ determines the possible rows for
+each $q$.  Thus the chosen representation, subset membership and
+rounded values of $N\beta_y,b_y$ can all be tested by finitely many
+functions of $hA$.  Every fixed vertical endpoint is Haar-null for a
+nonzero $h$, by the free translations when $hE\ne0$ and otherwise
+by the ordinary determinant-one action on nonzero rows.
+After rounding, the desired Boolean operation expands into finitely
+many permitted products.
+
+Use meshes of width $\delta$ including the extreme values and zero.
+Rounding changes the hit decision on a set of probability
+$O(\delta/N)$ per row and test, since $yt$ is uniform modulo one.
+Omitting the complement of the compact charts costs arbitrarily small
+unweighted probability by the uncoloured law.  To pass these errors
+to the entire sum of suprema, let $D$ be the event on which the
+original and approximating indicators differ.  The resulting total
+error is at most
+\[
+ \E\left[\ind_D\sum_{x\in Y} U_{x,B}\right]
+       +\Pr(D)\sum_{x\in Y}\E U_{x,B}
+       \ll_B \Pr(D)^{1/2}
+\]
+by \eqref{thin:uncoloured}.  Take the large-$N$ limit first and then
+let the mesh and the omitted mass tend to zero.  This permits the
+stated finite Boolean tests without any claim about arbitrary
+relations among the labels of several hits.

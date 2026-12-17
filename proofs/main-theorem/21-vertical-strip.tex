@@ -1,0 +1,524 @@
+\section{A comparison on a vertical strip}\label{strip:section}
+
+We need to bound the probability of a union of many events read from
+one lattice.  The number of events will be fixed during the limit in
+$N$, but it can be large.  We first truncate their sum at one, then
+divide the time by a random prime.  An entropy estimate permits one
+replacement of a finite frame for the whole truncated sum.  Only after
+this replacement do we separate the events and use the determinant
+sieve.
+
+\subsection{The comparison}
+
+Write $m=d+1$ and $r=s+m$.  We use either $s=0$, $d\ge2$, or
+$s=1$, $d\ge1$.  In the second case every row read below must have a
+nonzero free coordinate.  Let
+\[
+ L=\operatorname{diag}(L_1,\ldots,L_d),\qquad
+ J=\operatorname{diag}(I_s,L),\qquad
+ W=\binom{M}{D}\in\Z^{s+d}.
+\]
+Assume $L_i\to\infty$, $\prod_i L_i=N$ and
+\begin{equation}\label{strip:height}
+ \min_{\substack{0\ne z\in\Z^{1\times(s+d)}\\zW=0}}
+             |zJ^{-1}|_\infty\longrightarrow\infty ,
+\end{equation}
+with empty minimum $+\infty$.  We impose no height or coprimality
+condition on $W$.  Let $E$ consist of the first $s$ unit columns of
+the $r$ by $r$ identity.  In a real chart write
+\begin{equation}\label{strip:chart}
+ \begin{aligned}
+ G&=\gamma U_W(t)\operatorname{diag}(J^{-1},N),
+ &\gamma&=[E\mid A\mid\ell]\in\Gamma,\\
+ U_W(t)&=\begin{pmatrix}I_{r-1}&tW\\0&1\end{pmatrix},
+ &\Gamma&=\left\{\begin{pmatrix}I_s&B\\0&g_0\end{pmatrix}
+       \ \middle|\ B\in\Z^{s\times m},\ g_0\in\mathrm{SL}_m(\Z)\right\}.
+ \end{aligned}
+\end{equation}
+The real group is defined by the same blocks over $\R$.
+We use a bounded set $\mathcal K$ in this group on which the quotient
+by $\Gamma$ is injective, with Haar-null boundary.  An expression
+restricted to $\mathcal K$ is zero if no representative lies there.
+For a nonzero row $h\in\Z^{1\times r}$ its free label is $u=hE$,
+empty for $s=0$.  The horizontal integer label is $hA$.  Explicitly,
+\[
+ hG=(u,x,y),\qquad
+ x=(hA)L^{-1},\qquad
+ y=N\big(t(uM+(hA)D)+h\ell\big).
+\]
+
+Let $f_{\lambda,N}$ be a fixed finite family of real functions on
+$\Z^{1\times d}$, bounded in absolute value by one, vanishing outside
+$|aL^{-1}|_\infty\le A_0$ for fixed $A_0$.  Consider fixed finite
+polynomials with evaluations
+\begin{equation}\label{strip:polynomials}
+ B_{j,N}(A)=c_j+\sum_{\nu} b_{j,\nu}
+      \prod_{h\in I_{j,\nu}}
+          f_{\lambda(j,\nu,h),N}(hA).
+\end{equation}
+Every $I_{j,\nu}$ is nonempty and consists of pairwise nonparallel
+nonzero integer rows satisfying the free-label condition above.
+Assume each polynomial is nonnegative when the entry for each
+$(h,\lambda)$ is assigned any value in $[-1,1]$, consistently across
+its occurrences.  In particular $c_j\ge0$.
+For each monomial suppose there are at most $g$ integer columns
+$v\in\Z^r$, each with a nonzero projection onto the last $m$ coordinates,
+such that every row $h$ of the monomial satisfies $hv=0$ for at least
+one of these columns.  The columns may depend on the monomial.
+Take $g\ge2$.
+
+\begin{proposition}\label{strip:bound}
+Let $a$ be the maximum of $2$ and the integers $|I_{j,\nu}|-1$, and
+put $k_*=2^a-1$.  Suppose
+$\mathcal U_{k_*,N}(f_{\lambda,N})\to0$ for every $\lambda$, in the
+integer cube normalization \eqref{line:norm}, with volume $N$.
+For $t$ uniform on any positive integer number of periods and every
+$\varepsilon>0$,
+\begin{equation}\label{strip:inequality}
+ \limsup_{N\to\infty}\E_t\left[
+  \ind_{\mathcal K}(G)\min\left\{1,\sum_j B_{j,N}(A)\right\}\right]
+ \le \varepsilon+C_{\varepsilon,\mathcal K,m,s}\,2^g\sum_j c_j .
+\end{equation}
+The constant is independent of the number of polynomials, their
+coefficients, the rows, the columns and $A_0$.
+The same bound holds with an additional outer $\limsup_{\eta\downarrow0}$
+if $\limsup_N\mathcal U_{k_*,N}(f_{\lambda,N})\le\eta$, with the
+polynomials, rows, support bound and dimensions fixed.
+\end{proposition}
+
+\subsection{A single prime in a joint limit}
+
+Take an arbitrary subsequence and let $\tau$ be the original time
+on a growing number of periods, eventually divisible by each fixed
+positive integer.  The factorial of the sequence index suffices.
+Write $G$ for the real representative at $\tau$ in this subsection.
+For each $q\ge1$ record the complete frame $F_q=\gamma\bmod q$,
+including the last column.  For an integer shift by $q$ we can use
+$\gamma U_W(-q)$ in the shifted chart.  It has the same horizontal
+labels and the same reduction modulo $q$.  Thus any fixed finite set
+of frames and the horizontal readings have exactly the law obtained
+on a common multiple of their periods, eventually along the sequence.
+We only use the complete frame law with this period convention.
+
+Fix finitely many eligible free labels $u$.  Record marks
+$\xi_h=(f_{\lambda,N}(hA))_\lambda$ for \emph{all} nonzero rows
+with those labels.  They are transported under $G\mapsto T G$,
+$T\in\Gamma$, by $F_q\mapsto T F_q$ and
+$\xi_h\mapsto \xi_{hT}$.  Pass to a common joint weak limit for the
+real lattice, all frames and these marks.  Indeed,
+Theorem~\ref{homogeneous:haar} gives tightness of the real part.  In local
+charts the remaining coordinates lie in compact countable products.
+One can use a countable cover by relatively compact charts with null
+boundaries, taking the first available chart, and pass to the limit
+on finite coordinate sets.  On each compact part finitely many
+charts suffice.  The change of representatives is the one in
+Lemma~\ref{homogeneous:charts}.  We continue to use $G,F_q,\xi_h$ for the
+limiting variables.  Conditional on $G$ alone the frames at coprime
+levels are independent and uniform.  By Theorem~\ref{homogeneous:haar} the
+intensity in each slice $hG=(u,x,y)$ is $dx\,dy$, with the zero row
+omitted.
+
+Apply any fixed finite alphabet encoding to the marks, the same at
+every row of a given slice.  In particular we can round their real
+entries \emph{in the limit law}.  For fixed $A_1,B_1>0$ let $S_Q$
+list the encoded marks at all eligible rows satisfying
+\begin{equation}\label{strip:window}
+                |x|_\infty\le A_1,\qquad |y|\le B_1 Q .
+\end{equation}
+Their indices are determined by $G$.  Write $\mathcal P_Q$ for the
+primes in $[Q,2Q)$ and $Y_j=(F_p)_{p\in\mathcal P_{2^j}}$.
+In the next lemma $\mathrm H$ and $\mathrm I$ denote conditional
+entropy and mutual information with natural logarithms.
+
+\begin{lemma}\label{strip:entropy}
+After passing to a subsequence on which $JW/|JW|_\infty$ converges,
+every such joint limit satisfies, for $2^{j_0}>b\ge1$ with $b$ an
+integer,
+\begin{equation}\label{strip:sum}
+ \sum_{j\ge j_0}2^{-j}
+     \mathrm I(S_{2^j};Y_j\mid G,F_b)<\infty .
+\end{equation}
+Let $Z_Q=(G,F_b,S_Q)$, and let $U_p$ denote the uniform law on the
+finite frame group at level $p$.  Along arbitrarily large dyadic
+$Q$,
+\begin{equation}\label{strip:replacement}
+ \frac{1}{|\mathcal P_Q|}\sum_{p\in\mathcal P_Q}
+  \big\|\mathcal L(Z_Q,F_p)-\mathcal L(Z_Q)\otimes U_p
+      \big\|_{\mathrm{TV}}=o(1).
+\end{equation}
+Here total variation distance is the supremum over events.
+\end{lemma}
+
+\begin{proof}
+The dyadic summation follows the entropy decrement in
+\href{https://arxiv.org/pdf/1708.02610v2\#page=20}{Tao and Ter\"av\"ainen,
+arXiv 1708.02610v2, proof of Proposition 3.5, pp.~20--21}.
+Here the rows have different shear velocities, so the two halves of
+the list must be formed separately at each velocity scale.
+
+\smallskip
+\noindent\emph{Stationarity.}
+Put $T_N=|JW|_\infty$ and write $\binom{\beta}{c}$ for the limit
+of $JW/T_N$, with $c$ a column of length $d$.
+At finite $N$, adding $t/(NT_N)$ to $\tau$ acts in the transported
+basis by
+\[
+ (u,x,y)\longmapsto
+ \left(u,x,y+t\,\frac{uM+xLD}{T_N}\right)
+\]
+and preserves the frame and marks in that basis.  This shift
+preserves the law at every fixed finite set of levels by the period
+convention.  For each fixed $t$, right multiplication by these
+shears converges to the shear $\theta_t$ adding $t w_u(x)$ to $y$,
+where
+\[
+                 w_u(x)=u\beta+xc .
+\]
+The free term is absent for $s=0$.  The limiting action preserves
+the joint law.  In fact, the local change of basis is constant near
+each point whose source and image avoid chart boundaries, a set of
+full measure by the real Haar law.  The finite coordinates after a
+change of basis are read from finitely many original coordinates
+on each such neighbourhood.  Reselecting the representative multiplies
+the frame on the left by a matrix determined by $G,t$.  The inverse
+shear recovers the original data.  Consequently
+\begin{equation}\label{strip:invariant}
+       \theta_t^{-1}\sigma(G,F_q)=\sigma(G,F_q)
+                 \qquad(q\ge1)
+\end{equation}
+up to null sets.  This permits a simultaneous translation of all
+lists in an averaged conditional entropy.  We do not assume
+stationarity at an individual value of $G$.
+
+On every selected slice $w_u$ is nonzero as an affine function.
+If $c=0$, then $s=1$, $|\beta|=1$ and each $u$ is nonzero.
+By the intensity formula there are almost surely no selected
+points at which $w_u(x)=0$.  This argument includes $d=1,s=1$.
+
+\smallskip
+\noindent\emph{Splitting the list.}
+On $|x|_\infty\le A_1$ divide the rows into bands
+$2^{-k-1}<|w_u(x)|\le2^{-k}$, with $k\ge k_0$ for some fixed $k_0$.
+Write $z=y/w_u(x)$, so that $\theta_t$ adds $t$ to $z$.
+In band $k$ let $X_j^k$ be the encoded list in
+\[
+          -a_{jk}\le z<a_{jk},\qquad a_{jk}=B_1 2^{j+k+1}.
+\]
+The full list $X_j=(X_j^k)_{k\ge k_0}$ contains $S_{2^j}$ and uses
+only $|y|\le2B_1 2^j$.  Its conditional entropy given
+$\mathcal B=\sigma(G,F_q)$ is bounded by
+\[
+ \mathrm H(X_j\mid\mathcal B)
+ \le 4B_1(2A_1)^d\,2^j\,n_u\log|\mathcal A|,
+\]
+where $n_u$ is the number of selected slices and $\mathcal A$ the
+alphabet.  Indeed, the indices are known given $G$, so it suffices
+to bound the expected number of points.
+
+We claim
+\begin{equation}\label{strip:double}
+          \mathrm H(X_{j+1}\mid\mathcal B)
+              \le2\mathrm H(X_j\mid\mathcal B).
+\end{equation}
+First keep only $k_0\le k\le K$, using the chain rule in the order
+$K,K-1,\ldots,k_0$.  Denote the earlier, slower bands by $X_j^{>k}$.
+For the current band $k$, the preimages of the reading interval
+under the two shears $t=\pm a_{jk}$ partition the reading interval
+at $j+1$.  For every earlier band $\ell>k$ we have
+$a_{j\ell}\ge a_{jk}$, so each translated interval is contained in
+its interval at $j+1$.  The required sublists and reindexings are
+determined by $G$.  Subadditivity, dropping some conditioning, and
+\eqref{strip:invariant} therefore give
+\[
+ \begin{aligned}
+ &\mathrm H(X_{j+1}^k\mid\mathcal B,X_{j+1}^{>k})\\
+ &\qquad\le\sum_{t=\pm a_{jk}}
+   \mathrm H(X_j^k\circ\theta_t\mid
+             \mathcal B,X_j^{>k}\circ\theta_t)
+   =2\mathrm H(X_j^k\mid\mathcal B,X_j^{>k}).
+ \end{aligned}
+\]
+Sum over $k$ and let $K\to\infty$.  The expected number of omitted
+points tends to zero by the intensity bound and the nullity of the
+zero velocity set.  Multiplied by $\log|\mathcal A|$, this bounds
+the omitted conditional entropy and proves \eqref{strip:double}.
+
+\smallskip
+\noindent\emph{Summation and replacement.}
+Let $\mathcal B_j=\sigma(G,F_b,Y_{j_0},\ldots,Y_{j-1})$.
+The Chinese remainder theorem identifies this information with the
+real lattice and one finite frame.  Apply \eqref{strip:double} with
+conditioning $\mathcal B_{j+1}$ on both sides.  For
+$h_j=2^{-j}\mathrm H(X_j\mid\mathcal B_j)$ it yields
+\[
+ 0\le h_{j+1}\le h_j-
+     2^{-j}\mathrm I(X_j;Y_j\mid\mathcal B_j).
+\]
+Given $(G,F_b)$, the new frame block is independent of the earlier
+ones.  Hence
+\[
+ \begin{aligned}
+ I_j:=\mathrm I(S_{2^j};Y_j\mid G,F_b)
+ &\le\mathrm I(X_j;Y_j\mid G,F_b)\\
+ &\le\mathrm I(X_j;Y_j\mid\mathcal B_j).
+ \end{aligned}
+\]
+Indeed, adding earlier blocks to the conditioning preserves the
+entropy of $Y_j$ and can only decrease the entropy of $Y_j$ given
+$X_j$.  Telescoping proves \eqref{strip:sum}.  The harmonic series
+diverges, so along a subsequence $I_j=o(2^j/j)$.  Independence
+within the block before conditioning on the list gives, for $Q=2^j$,
+\[
+       \sum_{p\in\mathcal P_Q}\mathrm I(S_Q;F_p\mid G,F_b)
+                      \le I_j .
+\]
+Each summand is the relative entropy of the joint law in
+\eqref{strip:replacement} with respect to its product comparison.
+It dominates twice the squared total variation distance.  To see
+this, project to an event and its complement by the log-sum
+inequality.  Binary relative entropy as a function of the first
+probability has minimum zero at the second probability and second
+derivative at least four in the interior.  Take the supremum over
+events.  Cauchy--Schwarz now bounds the average in
+\eqref{strip:replacement} by $\sqrt{I_j/(2|\mathcal P_Q|)}$.
+
+For completeness, $|\mathcal P_Q|\gg Q/\log Q$ follows from
+$\binom{2Q}{Q}\ge4^Q/(2Q+1)$.  If
+$\vartheta(x)=\sum_{p\le x}\log p$, the primes in $(n,2n]$ divide
+$\binom{2n}{n}\le4^n$.  Summing over successive halvings with
+integer rounding gives $\vartheta(x)\le2x\log 2+O(\log^2(2x))$.
+Each prime at most $\sqrt{2Q}$ contributes at most $\log(2Q)$
+to the logarithm of the binomial coefficient by the factorial
+valuation formula.  The larger primes occur at most once and those
+in $(2Q/3,Q]$ contribute nothing for large $Q$.  The primes at most
+$2Q/3$ thus contribute at most
+$(4Q/3)\log 2+O(\sqrt Q\log Q)$ in total.  The remaining contribution
+is $\gg Q$, proving the count and \eqref{strip:replacement}.
+\end{proof}
+
+\subsection{Division of the time and the congruence condition}
+
+\begin{proof}[Proof of Proposition \ref{strip:bound}]
+Take a subsequence realizing the limit superior, then a joint
+limit as above using the unrounded marks on the slices occurring in
+\eqref{strip:polynomials}.  Until the final diagonal argument we
+assume that the stated input norms tend to zero.  For a fixed dyadic
+$Q$ choose $p$ uniformly from $\mathcal P_Q$, independently of
+$\tau$, and set
+\[
+  t=\tau/p,\qquad R=Q^{1/m},\qquad
+  D_Q=\operatorname{diag}(I_s,R I_d,R/Q),\qquad
+  P_p=\operatorname{diag}(I_{r-1},1/p).
+\]
+The chart and horizontal labels at $t$ have period one, so for each
+fixed $Q$ the average at $t$ equals the original average for all
+sufficiently large sequence indices.  No complete frame at $t$
+enters the test.
+
+Right multiplication of the old lattice by $D_Q$ preserves its
+limiting Haar law since $R^m=Q$.  Choose a compact region $K_0$ of
+the quotient, with null boundary and Haar complement of measure less
+than $\varepsilon$.  Use finitely many bounded charts there, with
+null boundaries and a fixed order of selection.  This choice depends
+only on $\varepsilon,m,s$.  On this event write
+\[
+ \widetilde G=\widetilde\gamma U_W(\tau)
+       \operatorname{diag}(J^{-1},N)D_Q,\qquad
+ \widetilde\gamma=[E\mid\widetilde A\mid\widetilde\ell].
+\]
+We use $\ind_{K_0}$ for the event that this scaled old lattice lies
+in $K_0$.  Discarding its complement costs at most $\varepsilon$ in
+the limit since the entire test is bounded by one.
+
+Let $G'$ be the representative at $t$ in $\mathcal K$, when it
+exists, with integer basis $\gamma'$.  The identity
+$U_W(\tau)P_p=P_p U_W(t)$ gives
+\begin{equation}\label{strip:division}
+ \begin{aligned}
+ C&=\gamma' P_p^{-1}\widetilde\gamma^{-1}
+   =[E\mid Z]=\begin{pmatrix}I_s&Z_f\\0&B(Z)\end{pmatrix},
+      &\det B(Z)&=p,\\
+ G'&=C\widetilde G D_Q^{-1}P_p,
+      & A'&=C\widetilde A .
+ \end{aligned}
+\end{equation}
+Here $Z$ is an $r$ by $m$ integer matrix and $B(Z)$ its bottom
+$m$ rows.  Since $C=G'P_p^{-1}D_Q\widetilde G^{-1}$ and the ordinary
+diagonal entries of $P_p^{-1}D_Q$ are $R$ or $pR/Q<2R$, we have
+$|Z|_\infty\le C_0R$.  The constant $C_0$ depends only on the real
+charts and dimensions.  Conversely, for any such matrix with the
+real output in $\mathcal K$, the basis
+$\gamma'=C\widetilde\gamma P_p$ is in $\Gamma$ exactly when
+\begin{equation}\label{strip:congruence}
+                C\widetilde\ell\equiv0\pmod p .
+\end{equation}
+Indeed only its last column requires a divisibility check.
+
+The uniqueness of the candidate holds even if
+$\widetilde\ell\bmod p$ is replaced by any column $l_0$ whose
+ordinary part is nonzero.  The integer rows $z$ with
+$zl_0=0\bmod p$ form a sublattice of index $p$.  Every candidate
+$C$ satisfying this condition has determinant $p$, hence its rows
+form a basis for that very sublattice.  Any two such matrices have
+integral left quotient of determinant one fixing $E$, so their
+outputs represent the same real lattice.  Injectivity on
+$\mathcal K$ forces the outputs and then the matrices to agree.
+
+For each tested row $h$, a candidate in the chart satisfies
+\[
+    hC\widetilde G D_Q^{-1}=hG'P_p^{-1}=(u,x,y),\qquad
+    |x|_\infty\le A_1,\quad |y|\le B_1Q .
+\]
+Here $A_1,B_1$ can be chosen for the entire fixed family of rows,
+independently of $Q,p$.  Thus all its readings come from the old
+strip \eqref{strip:window}.  Left changes of basis for the scaled
+lattice merely permute the row indices using $G,Q$.  We denote the
+transported unrounded marks by $\widetilde\xi$.  In particular the
+entry $f_{\lambda,N}(hA')$ in finite coordinates is represented in
+the joint limit by $\widetilde\xi_{hC,\lambda}$.
+
+These calculations pass to the chosen joint limit for every fixed
+$Q$.  Only finitely many candidates occur on the compact region.
+On its charts their real output maps in \eqref{strip:division} are
+smooth diffeomorphisms of the real group for fixed $C,p,Q$, so
+preimages of the null chart boundaries are null.  The congruences
+are discrete tests and the truncated polynomials are continuous in
+finitely many transported marks on each such chart.  The original
+representative can also be restricted to finitely many charts here,
+since the inverse image of $K_0$ by right translation by $D_Q$
+is compact for fixed $Q$.  This explains why we use weak convergence
+before making any comparison conditional on the real lattice.
+
+\smallskip
+\noindent\emph{One replacement for all the candidates.}
+Fix $\rho>0$.  Round the marks in the joint limit to a fixed finite
+alphabet in $[-1,1]$ in each coordinate, finely enough that the
+truncated sum on any candidate changes by at most $\rho$.
+This is possible by uniform continuity on the finite cube of
+arguments, independently of $Q$.  The rounded test at $p$, including
+the chart restriction, depends only on $G,S_Q,F_p$.  It is still in
+$[0,1]$ for every permissible frame by uniqueness.  Apply
+\eqref{strip:replacement} with $b=1$.  Along the resulting dyadic
+scales replace $F_p$ by an independent uniform frame, with error
+$o(1)$ on average over $p$.  The left change of basis to
+$\widetilde G$ preserves uniformity conditional on the other data.
+We may realize the independent frame independently of all unrounded
+marks as well, then undo the rounding at cost at most $\rho$.
+The cost so far, including the compact restriction, is at most
+$\varepsilon+2\rho+o(1)$ for the full truncated test.
+
+For fixed $C$ of determinant $p$, its reduction modulo $p$ has
+rank $r-1$ since two missing ranks would imply $p^2\mid\det C$.
+Its kernel line contains no nonzero vector supported on the free
+coordinates because $CE=E$.  In a uniform frame the last column
+has uniform nonzero ordinary part and independent uniform free part.
+In fact $\mathrm{SL}_m(\Z/p\Z)$ acts transitively on nonzero
+columns for $m\ge2$.  The probability of \eqref{strip:congruence}
+is therefore
+\begin{equation}\label{strip:probability}
+              \frac{p-1}{p^s(p^m-1)}\ll_m Q^{1-r}.
+\end{equation}
+Only these individual probabilities will be used.
+
+\smallskip
+\noindent\emph{Extending the readings to the matrix box.}
+Write
+$\widetilde G=\left(\begin{smallmatrix}I_s&\widetilde B\\
+0&\widetilde g\end{smallmatrix}\right)$.
+Choose $0\le\psi\le1$ smooth and compactly supported on $\R^m$,
+equal to one on $[-A_1,A_1]^d\times[-B_1,B_1]$.  For $k\in\Z^{1\times m}$
+put
+\begin{equation}\label{strip:function}
+ F_{u,\lambda,Q}(k)=\widetilde\xi_{(u,k),\lambda}
+     \,\psi\left(\frac{u\widetilde B+k\widetilde g}{R}\right).
+\end{equation}
+Set the value to zero at the omitted zero row.  On $K_0$ these
+functions are supported on $|k|_\infty\le C_1 R$ for fixed $C_1$.
+If $(u,x,y)=(u,k)\widetilde G D_Q^{-1}$, the argument of $\psi$
+is $(x,y/Q)$.  Thus substituting $F_{hE,\lambda,Q}(hZ)$ in
+\eqref{strip:polynomials} gives a polynomial $B_j^\circ(Z)$ agreeing
+with every reading at a candidate in the chart, since
+$hC=(hE,hZ)$.  For all other matrices the same substitution satisfies
+\[
+       0\le B_j^\circ(Z)\le c_j+\sum_\nu |b_{j,\nu}|.
+\]
+
+By Proposition~\ref{line:bound}, for each selected slice and mark,
+\begin{equation}\label{strip:small}
+ \lim_{Q\to\infty}
+   \E\left[\ind_{K_0}\mathcal U_{a,Q}(F_{u,\lambda,Q})^{2^a}\right]=0 .
+\end{equation}
+In detail, for fixed $Q$ the cube sum on these charts is a finite
+continuous expression in the marks and real entries off the chart
+boundaries.  In the finite samples the mark in \eqref{strip:function}
+is $f_{\lambda,N}((u,k)\widetilde A)$.  This test is unchanged by
+integer translates of $\tau$.  Estimate \eqref{line:estimate}
+therefore passes to this joint limit.  Its input
+order is $2^a-1$, and its output volume is $R^m=Q$.  Changing a
+single value at the zero row costs $O(Q^{-1})$ in the normalized
+cube sum, since fixing any vertex leaves $O(Q^a)$ choices for the
+remaining independent increments.  The finitely many output norms
+are consequently small simultaneously in probability on $K_0$.
+In particular this holds on the scales selected by the entropy
+argument.
+
+\smallskip
+\noindent\emph{The prime determinant.}
+Now drop the upper truncation and the output chart restriction by
+nonnegativity.  Sum over the candidates using \eqref{strip:probability}
+and the prime count in the proof of Lemma \ref{strip:entropy}.
+Each $Z$ determines $p=\det B(Z)$, so the weight after averaging over
+primes is $O_m(Q^{-r}\log Q)=O_m(R^{-rm}\log R)$.  With the preceding
+errors accounted for, we need only bound a dimension-dependent
+constant times
+\begin{equation}\label{strip:sparse}
+ \E\left[
+   \ind_{K_0} R^{-rm}
+   \sum_{|Z|_\infty\le C_0R}(\log R)\,
+   \ind_{\{\det B(Z)\in\mathcal P_Q\}}\,
+            \sum_j B_j^\circ(Z)\right].
+\end{equation}
+In the case $d=1,s=1$ we have $m=2,r=3$.
+The probability in \eqref{strip:probability} is then
+$(p-1)/(p(p^2-1))$, giving exactly the normalization $R^{-6}$
+in \eqref{strip:sparse}.  The direction estimate
+\eqref{strip:small} here uses only the noncentral slice case of
+Proposition~\ref{line:bound}.
+
+Apply the nonnegative determinant sieve of Proposition~\ref{sieve:bound} on the
+fixed box $[-C_0,C_0]^{rm}$ with $\delta=2^{-g-4}$.
+Indeed the primes in question are at least $R^m>R^\delta$.
+The majorant \eqref{sieve:majorant} costs $16c_\chi 2^g$
+for the whole nonnegative sum.  Only now expand that sum.
+For each monomial assign each row to a column $v$ with $hv=0$.
+The product in a group is invariant under
+$Z\mapsto Z+v t^{\mathsf T}$ for all integer columns $t$ of length
+$m$.  Empty groups may be filled with ones.  The nonzero ordinary
+part of each $v$ is precisely the required condition on these
+translations.  Any row of the monomial can be the target, since
+the rows are pairwise nonparallel, and $a$ is at least two and at
+least the number of other rows.  By \eqref{strip:small} and
+\eqref{sieve:cancel} the nonconstant contributions tend to zero.
+This uses the uniform comparison with the fixed-modulus weight
+first for fixed modulus cutoff as $R\to\infty$, then as the cutoff
+tends to infinity.  Exceptional samples are bounded using the total
+sieve mass and the fixed coefficient sums above.  The constant terms
+cost at most
+\[
+  16c_\chi 2^g (2C_0)^{rm}
+       \left(\prod_{i=2}^{m}\zeta(i)^{-1}\right)\sum_j c_j+o(1)
+\]
+by \eqref{sieve:mass}.  Neither the support of the extended readings
+nor the number or heights of the rows enter this main coefficient.
+
+The original limit superior was fixed before $Q$ was chosen.
+Let $Q$ increase along the dyadic subsequence for the chosen
+rounding, then let $\rho\downarrow0$.  This proves
+\eqref{strip:inequality}.  If the assertion for input tolerances
+failed, one could choose $\eta_i\downarrow0$ and, from each
+corresponding sequence, an index so large that all input norms are
+at most $\eta_i+1/i$, all $L_j$ and the minimum in
+\eqref{strip:height} exceed $i$, and the bound still fails by a
+fixed positive amount.  The resulting diagonal sequence contradicts
+the zero-norm limit just proved.
+\end{proof}
