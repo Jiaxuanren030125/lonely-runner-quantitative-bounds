@@ -1,132 +1,82 @@
-# Quantitative Bounds and Local Spectra for the Lonely Runner Problem
+# Arithmetic structure and height bounds in the Lonely Runner Conjecture
 
-**Jiaxuan Ren** · Research report · Version 1.1 · Black-and-white edition · December 2026
+**Jiaxuan Ren** · University of California, Santa Barbara · Independent research · Research edition 2.0
 
-[**Download LaTeX**](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/download/v1.1/Lonely-Runner-Black-and-White.tex) · [**Read the PDF**](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/download/v1.1/Lonely-Runner-Black-and-White.pdf) · [Checksums](SHA256SUMS.txt)
+**The general Lonely Runner Conjecture remains open in this project.** This edition studies which arithmetic patterns must occur if the intervals of bad times cover almost the entire circle. Its principal result limits reduced ratios of actual speeds. The written arguments have undergone internal, AI-assisted review. External peer review and formal verification are outstanding.
 
-The report and 22 studies are collected in a single 399-page volume. Both diagrams and all bibliographies are included in the editable source. The tables of contents on pages 12 and 182 link to each study. Version 1.1 changes the presentation only. [Version 1.0](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/tag/v1.0) preserves the separate volumes, programs and certificates.
+[**Four-page research summary**](research-summary/Jiaxuan_Ren_LRC_Research_Summary.pdf) · [**Full paper and proofs**](papers/main-paper.pdf) · [Proof guide](PROOF_DEPENDENCIES.md) · [Open problem](OPEN_PROBLEMS.md) · [Verification](VERIFICATION_STATUS.md)
 
-## Introduction
+## What must a near cover look like?
 
-How large a separation can one guarantee between a stationary runner and all the others at the same time? Take $n$ distinct positive integer speeds $V$ and count the stationary runner in $N=n+1$. Everyone starts together. For distance to the nearest integer $\lVert x\rVert$, define
+Take $n$ distinct positive integer speeds $V$ relative to a stationary observer. Starting from the same point of the unit circle, can they all be at distance at least $1/(n+1)$ from the observer at a common time? Write $\lVert x\rVert$ for distance to the nearest integer.
+
+For a separate integer parameter $N\ge n$, define
 
 $$
-M(V)=\max_{t\in\mathbb R/\mathbb Z}\min_{v\in V}\lVert vt\rVert,\qquad
-U=\frac{\max V}{\gcd(V)}.
+G_N(V)=\operatorname{meas}\{t\in[0,1)\mid \lVert vt\rVert>1/N\text{ for every }v\in V\},
+\qquad L(u,v)=\frac{\max(u,v)}{\gcd(u,v)}.
 $$
 
-The conjectured inequality is $M(V)\ge 1/N$. **The general conjecture remains unresolved in this work.** The collection gives quantitative results, conditional reductions and local classifications. The 22 studies include earlier and later arguments with substantial overlap.
+**Theorem 1.2 in the manuscript.** There exist absolute constants $c>0$ and $N_0$ such that for every integer $N\ge N_0$ and every such $V$ with $n\le N$,
 
-**The author extends special thanks to ChatGPT 6.3.** OpenAI Codex contributed extensively to mathematical arguments, programming, drafting and internal review. This material has not undergone external peer review or formal proof verification. Independent replays check specified finite parts.
+$$
+G_N(V)<c\quad\Longrightarrow\quad
+\#\{(u,v)\in V^2\mid u\ne v,\ L(u,v)<N^{2.856}\}\ge cN^2.
+$$
 
-## Main results and prior work
+Pairs are ordered. The original speeds may be arbitrarily large and may have a common divisor. The proof gives no effective value for $c$ or $N_0$. A counterexample at sufficiently large $n$ would have to obey this restriction with $N=n+1$.
 
-| Study | Contribution proposed here | Comparison and limits |
-| --- | --- | --- |
-| [H](papers/height.tex) | For every $N\ge 2$, the conjectured distance holds if $20000U\le 40001N$. | Uses residue and doubling ideas from [Silver](https://doi.org/10.5281/zenodo.24822932), folding and counting ideas from [Dumitru–Nacu](https://hexagonmath.org/2612.01658v1), and explicit estimates from [Bennett et al.](https://doi.org/10.1215/ijm/1552442669). [Wu–Peng](https://doi.org/10.5281/zenodo.25114713) already obtain an explicit positive increment for large populations. |
-| [G1](papers/paired-gap.tex) | For every $n\ge 2$, the proportion of times at which *all* distances exceed $0.504/n$ is greater than $10^{-18}$. | Paired sampling, a conditional divisibility argument and certified arithmetic build on a line of work including [Tao](https://arxiv.org/abs/1701.02048v4), [Green–Walker](https://arxiv.org/abs/2012.02078v2), [Hu–Jing](https://arxiv.org/abs/2610.23790v1) and [Uyar](https://doi.org/10.5281/zenodo.24852175). G3 requires $n\ge\exp(\exp(1000))$ for $0.508/n$. |
-| [D](papers/dispersed.tex) | The $0.75847/n$ estimate concerns sufficiently large sets with a suitable sparse-pair hypothesis. The mixed third-moment obstruction allows an excluded group of size at most one fifth of the auxiliary scale. | The quantitative pair condition differs from [Su](https://aixiv.online/abs/2612.03227) and [Uyar](https://doi.org/10.5281/zenodo.24852175). Section 6 gives the separate conditional statement involving $0.757145$ in the presence of a background component. |
-| [R](papers/rank.tex) | For the specified complete ternary sections, cancellation on repeated supports leads to the sharp rank-five Fourier ratio $26$ without a support or determinant cutoff. | See [Yi et al.](https://arxiv.org/abs/2610.40694v3), [Allikvere](https://doi.org/10.5281/zenodo.23304361) and the [rank-four](https://github.com/jerryckim16/Math-Research/blob/a79c4cd829f799ff162aeb5685860d2fbba4ee9c/notes/lonely-runner/bound-rank4-exclusion.md) and [rank-five](https://github.com/jerryckim16/Math-Research/blob/a79c4cd829f799ff162aeb5685860d2fbba4ee9c/notes/lonely-runner/bound-rank5.md) notes of jerryckim16. Some low-rank tables and equality examples have precedents. |
-| [L1–L6](papers/local-spectrum.tex) | Close to a dilated initial progression, the papers bound missing entries, study simultaneous changes, classify local extrema and prove a law on entire nonstandard spectral records. Its total variation error has order $X^{-1+o(1)}$ in the exponent. | [Goddyn–Wong](https://doi.org/10.5281/zenodo.8275490) study accelerations. A single high replacement formula is due to [Silver](https://doi.org/10.5281/zenodo.24662550). See also [Fan–Sun](https://doi.org/10.37236/13840). The random parameter is the population up to $X$. The hypothesis on the speed set is essential. |
+The gain from $2.93832$ to $2.856$ reduces the pair-height cutoff by a factor $N^{0.08232}$ for the whole table. It gives no direct improvement to the universal lower bound on the distance. For example, $V=\{1,\ldots,N-1\}$ has $G_N(V)=0$ and still meets the conjectured bound at $t=1/N$.
 
-The report and the introductions of the studies distinguish cited results, adaptations, direct consequences and proposed contributions. The comparison is necessarily incomplete and does not establish exclusive priority. Each study has its own numbering and states its assumptions. B uses a lower-dimensional hypothesis. T requires additional relations and resonance conditions. P1–P3 concern specific divisibility regimes.
+## Read the research
 
-## Reading guide
+| Question | Document | Pages | Source |
+| --- | --- | ---: | --- |
+| What are the result and the outstanding issue? | [Research summary](research-summary/Jiaxuan_Ren_LRC_Research_Summary.pdf) | 4 | [TeX](research-summary/Jiaxuan_Ren_LRC_Research_Summary.tex) |
+| Where is the full proof? | [Arithmetic structure and height bounds](papers/main-paper.pdf) | 342 | [TeX](papers/main-paper.tex) · [Sections](proofs/main-theorem/) |
+| What came from arithmetic tensor geometry? | [First-order information and joint estimates](papers/arithmetic-methods.pdf) | 30 | [TeX](papers/arithmetic-methods.tex) |
+| What can one sparse sample tell us? | [Sparse sampling of minimal near covers](papers/sparse-sampling.pdf) | 8 | [TeX](papers/sparse-sampling.tex) |
+| Which tools work independently? | [Auxiliary arithmetic and analytic tools](papers/auxiliary-tools.pdf) | 27 | [TeX](papers/auxiliary-tools.tex) |
+| Which signed estimate would suffice? | [A residual discrepancy problem](open-problems/residual-discrepancy.pdf) | 58 | [TeX](open-problems/residual-discrepancy.tex) |
+| Where do the known approaches lose information? | [Current bottlenecks](open-problems/current-bottlenecks.pdf) | 27 | [TeX](open-problems/current-bottlenecks.tex) |
+| What was automated and how was it checked? | [AI-assisted mathematical research](methodology/multi-agent-research.pdf) | 14 | [TeX](methodology/multi-agent-research.tex) |
 
-Start with the 11-page report. The page ranges below count the contents page of each volume as page 1. Click a study title to open its editable source.
+For a focused first reading, start with pp. 5–8 of the main paper. Read the assembly of the proof on pp. 299–300, then examine the three inputs in §§11, 30 and 37. The exact constants, intermediate assumptions and relevant sources are in the [proof guide](PROOF_DEPENDENCIES.md).
 
-### Volume I · Bounds, divisibility and relations
+## How the arithmetic argument works
 
-| Code | PDF pages | Study |
-| --- | --- | --- |
-| H | 2–15 | [The lonely runner bound up to height 2.00005 N for every N](papers/height.tex) |
-| G1 | 16–38 | [A uniform lower bound for the lonely runner problem](papers/paired-gap.tex) |
-| G2 | 39–62 | [A uniform measure bound for the lonely runner problem](papers/universal-gap.tex) |
-| G3 | 63–79 | [Endpoint sums and a 0.508 bound for large sets of lonely runner speeds](papers/large.tex) |
-| D | 80–89 | [Triple dilation and dispersed speeds in the lonely runner problem](papers/dispersed.tex) |
-| B | 90–118 | [A conditional subexponential height bound for lonely runners](papers/subexponential-height.tex) |
-| P1 | 119–128 | [Prime divisibility and the lonely runner problem](papers/prime-split.tex) |
-| P2 | 129–138 | [Conditional avoidance for two blocks of runner speeds](papers/conditional-avoidance.tex) |
-| P3 | 139–149 | [Missing residues and the distribution of runner speeds](papers/missing-residues.tex) |
-| R | 150–162 | [Sharp Fourier ratios for ternary sections of ranks three, four and five](papers/rank.tex) |
-| T | 163–170 | [Four disjoint triples and a central relation in the lonely runner problem](papers/triangle-forest.tex) |
+OpenAI's [Family 385 manuscripts](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676) suggested asking what first-order arithmetic information survives a loss of rank. Here the points are rational and come from the speeds themselves. Evaluating the quotient after removing a primitive linear factor gives a nonzero integer at a simple root. It bounds the same local divisibility that the determinant argument forces from below.
 
-### Volume II · Additive structure and local spectra
+![Dashed arrow from conceptual inspiration at left, solid implications from classical polynomial division and determinant estimates to a joint bound with four rows followed by five](figures/arithmetic-method-transfer/route.png)
 
-| Code | PDF pages | Study |
-| --- | --- | --- |
-| S1 | 2–23 | [Lonely runners and small sumsets](papers/small-sumsets.tex) |
-| S2 | 24–44 | [Lonely runners in affine progressions](papers/affine-progressions.tex) |
-| S3 | 45–56 | [Choosing a primitive direction in a random plane lattice](papers/primitive-directions.tex) |
-| S4 | 57–65 | [Overlap of homogeneous Bohr sets at small scales](papers/bohr-overlap.tex) |
-| S5 | 66–83 | [Large coefficients in central triples of integer characters](papers/central-triples.tex) |
-| L1 | 84–95 | [Sharp local stability for the lonely runner problem](papers/local-stability.tex) |
-| L2 | 96–126 | [Local stability and sharp measure bounds for the lonely runner problem](papers/local-measure.tex) |
-| L3 | 127–143 | [Speed sets with small positive measure near a dilated initial progression](papers/gap-classification.tex) |
-| L4 | 144–176 | [Exact local extrema for the lonely runner problem](papers/exact-extrema.tex) |
-| L5 | 177–201 | [Single replacements in the lonely runner problem](papers/single-replacement.tex) |
-| L6 | 202–218 | [A logarithmic bound and a limit law for local lonely runner spectra](papers/local-spectrum.tex) |
+The dashed arrow records inspiration. The proof uses no Family 385 theorem, ABC inequality or conjectural Vojta estimate. It does use substantial results on sets of integers, homogeneous dynamics and uniformity. See the [technical comparison](papers/arithmetic-methods.pdf), [version and page checks](references/arithmetic-sources.md), [external inputs](EXTERNAL_DEPENDENCIES.md) and [TikZ source](figures/arithmetic-method-transfer/route.tex).
 
-## Compile the black-and-white edition
+## Two ways to approach the remaining question
 
-Download [the single LaTeX file](Lonely-Runner-Black-and-White.tex) and run
+**Actual endpoints.** Can the same positive density of pairs be forced inside every prescribed half at height $KN$? Failure would force a signed bias of order $N$ on a finite list of tests at actual endpoints of time intervals. One suitable cut with simultaneous $o(N)$ bounds on this list, along a subsequence of each candidate sequence, would contradict that conclusion. The relevant Fourier multipliers are already between $dN$ and $CN$. Controlling those multipliers leaves the speed ratios undetermined. [Exact question](OPEN_PROBLEMS.md) · [Reduction](open-problems/residual-discrepancy.pdf)
 
-```sh
-tectonic --untrusted Lonely-Runner-Black-and-White.tex
-```
+**Sparse sampling.** In a minimal near cover, a suitably marked part of a random sample of vanishing density limits all but $o(N)$ speeds to a list of size $N^{1+o(1)}$. The marking may depend on the whole table. Under an additional cross-pair sparsity hypothesis, a second statement forces simultaneous correlations after removing nearby partners separately for each probe. The adaptive choice of the marking is a central issue in any proposed cancellation estimate. [Short proof](papers/sparse-sampling.pdf)
 
-Alternatively, run XeLaTeX until the cross-references settle. Use a TeX distribution with TeX Gyre Pagella and Heros. No separate figures or bibliography files are needed. The published PDF includes additional Unicode mappings for searching and copying mathematical symbols.
+## Check or continue the work
 
-## Reproduce the original separate volumes (v1.0)
+- [Research handoff](RESEARCH_HANDOFF.md) · [Notation](NOTATION.md) · [Bottlenecks](CURRENT_BOTTLENECKS.md) · [Counterexamples and failed approaches](FAILED_APPROACHES.md)
+- [Theorem index](THEOREM_INDEX.md) · [Core statements](data/core-results.json) · [Historical data](data/README.md) · [Graph of 537 records](figures/proof-dependency-graph/README.md)
+- [Internal reviews](verification/independent-audits/README.md) · [Counterexample tests](verification/counterexamples/audit.md) · [Finite checks](verification/README.md) · [Reproduction instructions](REPRODUCIBILITY.md)
+- [Literature review and comparisons](references/literature-review.md) · [Related AI mathematics](references/ai-mathematics.md) · [Bibliography](references/bibliography.bib)
+- [Edition changes](CHANGELOG.md) · [File inventory](RELEASE_FILES.md) · [SHA-256](SHA256SUMS-v2.txt)
 
-[Report](Ren-Lonely-Runner-Report.pdf) · [Volume I](Ren-Lonely-Runner-Volume-I.pdf) · [Volume II](Ren-Lonely-Runner-Volume-II.pdf) · [LaTeX sources and checks](Ren-Lonely-Runner-LaTeX-and-Checks.zip)
+To reproduce the current finite checks and the catalogue consistency tests, use CPython 3.11 or later with assertions enabled.
 
-The repository contains the full articles in [papers/](papers/) and the [verification suites](checks/). For the checksummed archival version, extract [the source archive](Ren-Lonely-Runner-LaTeX-and-Checks.zip), open the `lonely-runner-v1` directory and run the commands there. The internal SHA-256 manifest covers every other file inside the archive. The two citation files and this guide include repository information in the GitHub edition. Run the checksum command inside the extracted archive. Additional files created during compilation are ignored.
+~~~sh
+python -I -B -X utf8 verification/replay.py current
+python -I -B -X utf8 data/check_catalogue.py
+~~~
 
-```sh
-python -B verify.py
-tectonic --untrusted report.tex
-```
+## Previous edition, citation and acknowledgements
 
-The report is self-contained LaTeX. It includes its bibliography. `references.bib` supplies the same 26 entries for reuse. Each study has its own additional references. To build the report and the two volumes with bookmarks and checked cross-references, install Tectonic and use Python 3.10 or newer. The reference build used Tectonic 0.17.0 and pypdf 6.21.4.
+The [first edition and its build and verification instructions](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/1e0dd558a77ad718ff046ba786ff756b3c0e71a8/README.md) remain available, including the [collected studies](Lonely-Runner-Black-and-White.pdf) and [original check suites](checks/README.md). Several early numerical distance bounds have been matched or exceeded in other manuscripts. We make no current record claim.
 
-```sh
-python -m pip install pypdf==6.21.4
-python -B build.py --jobs 3
-```
+Please cite Jiaxuan Ren, *Arithmetic Structure and Height Bounds in the Lonely Runner Conjecture*, research edition 2.0, 2026, and give the paper name, theorem or section and Git revision used. [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff). The existing [license text](LICENSE.md) identifies the first edition. This update adds no new licensing terms.
 
-The output goes in `build/`. Tectonic needs access to its TeX bundle on first use. Add `--offline` once the bundle is cached. Each file in `papers/` can also be typeset separately. The two accompanying vector figures are included. `papers/figures.py` can regenerate them with ReportLab. Build timestamps may change the PDF bytes.
+The author thanks the researchers who made their papers, proofs and computational material available. OpenAI models and multiple AI agents contributed extensively to discovery, derivations, criticism, programming and writing. The [case study](methodology/multi-agent-research.pdf) describes that work and its limitations. This is independent research. No funding, review or endorsement by UCSB or OpenAI is implied.
 
-## Reproduce the computations
-
-Use Python 3.10 or newer with assertions enabled. The reference runs used Python 3.12.5. The first two suites need only the standard library. The full run requires a C11 compiler with 128-bit integer support and a CaDiCaL build providing textual LRAT output. We used Clang and CaDiCaL 2.1.2. Set `CC` and `CADICAL` to the respective executable paths if necessary. On Windows, the scripts also recognize the toolchain described in study H. No proof assistant is required.
-
-```sh
-python -B -X utf8 checks/run.py dispersed
-python -B -X utf8 checks/run.py spectrum
-python -B -X utf8 checks/run.py all --jobs 4
-```
-
-Replace `all` by a single suite name to run only that group. The checks compile C programs locally where needed. For a quick check, start with `dispersed` and `spectrum`. Full scans can take substantially longer. The numerical checks and typesetting are independent.
-
-| Suite | Reference computation |
-| --- | --- |
-| `dispersed` | D, exact arithmetic for the dilation estimate, moment bound and conditional branch, plus a separate implementation. |
-| `spectrum` | L6, 1,968 sample patterns and 37,714 exact threshold comparisons. This tests finite formulas. The asymptotic proof is in the text. |
-| `gap` | G1, 19 ranges and 62,410 bands. The minimum comparison margin is 10,269 units of $10^{-9}$. |
-| `large` | G3, regenerate the price transcript, compare its tokens and check the partition with 2,564 terminal cells. |
-| `rank` | R, check the rank-three enumeration, rerun 174,085,991 rank-five last-row trials, compare the transcript and check the equality kernels. Counts include equivalent presentations. |
-| `supplement` | G2, T, P1 and L5. Includes the 45,611-band check, rational inequalities, prime loops up to $10^8$ and the local finite cases. |
-| `height` | H, ten groups with integer scans, proof-trace verification and two trial-division implementations. A solver exit code alone is insufficient. |
-
-The `checks/reference/` directory records successful runs. Worker counts, ordering, compiler and executable hashes may vary. The height log records the direct ten-group replay. The height source manifest retains its nine computational entries. Three documentation comments were updated. Historical comments referring to `shells.md`, `single.md` and `triadic.md` describe derivations now covered by G1, G3, L5 and P1. The corresponding internal notes are unnecessary for the checks.
-
-The replays do not prove the reduction to the finite cases. External mathematical inputs retain the status described in each study. Neither external Lean projects nor earlier large modular sieves are bundled or claimed to have been independently reconstructed.
-
-## Citation and licenses
-
-Ren, Jiaxuan (2026). *Quantitative Bounds and Local Spectra for the Lonely Runner Problem*. Research report, version 1.1 (black-and-white edition). [GitHub](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/tag/v1.1).
-
-Use [CITATION.bib](CITATION.bib) or [CITATION.cff](CITATION.cff). For a specific claim, add the study code and theorem or section number, and cite the relevant original sources directly. See [references.bib](references.bib) and the bibliography of each study.
-
-Original text, figures, data and certificates are available under CC BY 4.0. Original Python and C code is available under the MIT License. See [LICENSE.md](LICENSE.md).

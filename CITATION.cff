@@ -1,25 +1,27 @@
 cff-version: 1.2.0
-message: "Please cite the research report below. For an individual result, also give the study code and theorem or section number."
-title: "Quantitative Bounds and Local Spectra for the Lonely Runner Problem"
+message: "Please cite this research edition and the specific document, section or theorem and source revision used."
+title: "Arithmetic Structure and Height Bounds in the Lonely Runner Conjecture"
 authors:
   - family-names: "Ren"
     given-names: "Jiaxuan"
-version: "1.1"
+version: "2.0"
+date-released: 2026-12-17
+type: dataset
 repository-code: "https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds"
-license:
-  - CC-BY-4.0
-  - MIT
+url: "https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds"
 keywords:
   - "Lonely Runner Conjecture"
-  - "Diophantine approximation"
   - "additive combinatorics"
-  - "computer-assisted proofs"
+  - "Diophantine approximation"
+  - "determinant method"
+  - "uniform distribution"
 preferred-citation:
   type: report
-  title: "Quantitative Bounds and Local Spectra for the Lonely Runner Problem"
   authors:
     - family-names: "Ren"
       given-names: "Jiaxuan"
+  title: "Arithmetic Structure and Height Bounds in the Lonely Runner Conjecture"
   year: 2026
-  version: "1.1"
-  url: "https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/releases/tag/v1.1"
+  version: "2.0"
+  url: "https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/main/papers/main-paper.pdf"
+  notes: "Independent research manuscript. Includes AI-assisted work and internal review."
