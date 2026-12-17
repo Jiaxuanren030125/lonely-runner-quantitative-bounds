@@ -1,0 +1,4320 @@
+\documentclass[11pt]{article}
+\input{../typesetting/lrc-style.tex}
+\renewcommand{\ShortTitle}{A residual discrepancy problem}
+\begin{document}
+\ResearchTitle{A Residual Discrepancy Problem\\in the Lonely Runner Conjecture}{Open problem and reduction}
+\begin{abstract}
+We study a proposed necessary condition for near coverage by the
+closed arcs \(\|vt\|\le 1/N\) of at most \(N\) distinct positive integer
+speeds. The condition asks for a positive density of pairs of reduced
+height \(O(N)\) inside every subtable of \(\lceil N/2\rceil\) rows.
+Its failure would force a signed discrepancy of order \(N\) at actual
+right endpoints of hit intervals. One test retains a single representative
+of each probe centre and reads the complement at the endpoint itself.
+Another uses every probe label and finitely many binary tests at
+prescribed shifts. We locate a correlation at Fourier multipliers
+\(dN\le k\le CN\) and explain why this leaves the reduced speed
+ratios undetermined. We also construct a cut that excludes fixed
+rational ratios across it after a negligible deletion of probes.
+Finally we express a normalized discrepancy through sets of blocking
+rows. With probability tending to one, testing a prescribed random
+sample of \(O(N(\log\log N)^2/\log N)\) blocking rows still gives
+absolute discrepancy at least \(N^{-o(1)}\). The exit and probe labels
+remain fixed. The reductions leave the half-table assertion and the
+Lonely Runner Conjecture open.
+\end{abstract}
+\ResearchNote
+
+\medskip\ResearchLinks\clearpage\tableofcontents
+
+\clearpage
+
+\section{What failure of the half-table assertion would force}
+\label{residual:overview}
+
+All speeds are distinct positive integers, all starts coincide, and
+there are \(n\le N\) relative speeds with \(N\) an integer. Work at
+a single time \(t\in\T=\R/\Z\) with Haar probability. Write
+\(\|u\|=\min_{k\in\Z}|u-k|\) and define
+\[
+ F_U(t)=\ind_{\{\|vt\|>1/N\ \text{for every }v\in U\}},
+ \qquad G_N(U)=\int F_U,\qquad L(v,w)=\frac{\max(v,w)}{\gcd(v,w)}.
+\]
+Thus a hit is closed, including its endpoints. A near cover means a
+sequence with \(N\to\infty\) and \(G_N\to0\). The exact Lonely Runner
+Conjecture uses \(N=n+1\) and accepts equality in every distance bound.
+The distinction will matter even for the initial interval of speeds.
+Indeed, for \(V=\{1,\ldots,n\}\) and \(N=n+1\), two of the \(N\)
+points \(0,t,\ldots,nt\) on the circle are at distance at most
+\(1/N\) by cyclic spacing. Thus \(G_N(V)=0\), although \(t=1/N\)
+meets the conjectured bound with equality.
+
+\begin{conjecture}[Half-table assertion H]\label{residual:H}
+There are absolute \(K,\rho_0,c_0>0\) such that for all sufficiently
+large \(N\), every table \(V\) with \(G_N(V)<c_0\) and every
+\(A\subseteq V\) of size \(\lceil N/2\rceil\) satisfy
+\[
+ \#\{(v,w)\in A^2:v\ne w,\ L(v,w)\le KN\}\ge\rho_0N^2 .
+\]
+\end{conjecture}
+
+We give two ways of testing a necessary consequence of failure.
+Both concern right endpoints of actual hit intervals at which an open
+gap starts. For each pair of rows we count labels with positive and
+negative signs before adding across pairs. The discrepancy has order
+\(N\) in a sum of \(O(N^2)\) terms of size \(O(1/N)\).
+A third conclusion locates a correlation at Fourier multipliers
+between two fixed positive multiples of \(N\). The frequencies in that
+statement are products \(ky\) with \(y\) a probe speed. There is no
+identification of \(k\) with \(L(x,y)\) for any row \(x\).
+The last part of the paper passes from exposed endpoints to the
+rows preventing exposure. In Theorem~\ref{supp:random} a common
+random subset of those rows suffices for a weaker discrepancy, with
+the exit and probe labels kept fixed.
+
+\subsection{The sequence and the choice of a cut}
+
+Call \(W\) minimal along a near-cover sequence if, for every fixed
+\(\delta>0\), all subtables obtained by deleting at least \(\delta N\)
+rows have \(G_N\ge c_\delta>0\) eventually. The constants may depend on
+the sequence. For finite subsets \(A,B\) of the table, write
+\[
+ \begin{aligned}
+ P_{\le h}(A,B)&=\#\{(v,w)\in A\times B:v\ne w,\ L(v,w)\le h\},\\
+ E_+(A)&=\#\{(v,w,u,z)\in A^4:v+w=u+z\}.
+ \end{aligned}
+\]
+Write \(d[K N]=\{d,2d,\ldots,\lfloor KN\rfloor d\}\).
+
+\begin{definition}\label{residual:data}
+Consider a minimal near cover \(W\), with \(|W|\le N\), and the
+following data, after passage to a subsequence.
+\begin{enumerate}[label=(\roman*)]
+\item A scale \(T=T_N\gg N\) and \(W=Z\sqcup W_f\) satisfy
+\[
+ \frac{\max(Z\cup\{0\})}{T}\longrightarrow0,\qquad
+ \lim_{B\to\infty}\limsup_N
+     \frac{|W_f\setminus[T/B,BT]|}{N}=0 .
+\]
+Write \(z=\lim |Z|/N\). We take \(\lim |W_f|/N>1/2\).
+\item There is \(R_*\subseteq W\) with
+\begin{equation}\label{residual:dispersed}
+ \begin{gathered}
+ \lim |R_*|/N>1/2,\qquad E_+(R_*)=o(N^3),\\
+ P_{\le KN}(R_*,W)=o_K(N^2)\quad\text{for each fixed } K>0 .
+ \end{gathered}
+\end{equation}
+Here \(o_K\) denotes a limit in \(N\) at fixed \(K\).
+The complement \(S=W\setminus R_*\) has increasing prefixes \(S_j\)
+with \(\lim_{j\to\infty}\limsup_N |S\setminus S_j|/N=0\).
+For fixed \(j\), each \(S_j\) is covered by a bounded number of sets
+\(B\) with \(|B+B|=O_j(N)\).
+\end{enumerate}
+\end{definition}
+
+Set \(S_*=R_*\cap W_f\) and \(m_N=\lceil N/2\rceil-|Z|\).
+For some fixed \(\rho>0\), eventually
+\begin{equation}\label{residual:slack}
+ m_N\ge\rho N,\qquad |S_*|\ge m_N+\rho N .
+\end{equation}
+Indeed \(m_N\ge |W_f|-\lfloor N/2\rfloor\), and
+\(|S_*|-m_N\ge |R_*|-\lceil N/2\rceil\).
+A permitted cut selects
+\[
+ Y\subseteq S_*,\qquad |Y|=m_N,\qquad X=W_f\setminus Y.
+\]
+In particular \(Z\sqcup Y\) has exactly \(\lceil N/2\rceil\) rows and
+\(\rho N\le |X|\le N/2\). These cuts are made on \(W\) with the original
+\(N\). They need not reproduce a half-table violating H in the original
+table.
+
+Fix \(0<a<b\) so that the inner part \(P_0=Y\cap[aT,bT]\) always has
+at least \(\rho N/2\) rows. The second condition in (i) makes this
+possible. We use larger fixed cutoffs
+\[
+ X'=X\cap[T/R,RT],\qquad
+ Y'=(Y\cap[a'T,b'T])\setminus E_N,\qquad
+ 0<a'<a<b<b',\quad R>1 .
+\]
+One may take \(E_N=\varnothing\), or ignore at most \(\eta_N N\)
+probes, for any prescribed \(\eta_N\to0\). Ignored probes stay in
+\(Y\). All choices of representatives in \(Y\) are made before this
+truncation. Fix any \(D_N\to\infty\) slow enough that
+\(P_{\le D_N N}(R_*,W)=o(N^2)\), possible by a diagonal choice. Use
+\[
+ \mathcal H_N=\{(x,y)\in X'\times Y':L(x,y)>D_NN\}.
+\]
+The deletion here concerns individual pairs. Section~\ref{residual:cuts}
+also constructs a cut for which the minimum of \(L\) across the two
+sides tends to infinity after ignoring \(o(N)\) probes.
+
+\subsection{Endpoint labels}
+
+At a rational centre \(c\) of reduced denominator \(d\), put
+\[
+ a_U(d)=\min\{v\in U:d\mid v\},\qquad \min\varnothing=+\infty .
+\]
+The arc of \(a_U(d)\), when present, contains all arcs of \(U\)
+with this centre at the original radius. We call this speed the
+representative. A different selection governs gap boundaries. Put
+\[
+ t_{xm}=\frac{m+1/N}{x}\pmod 1,\qquad 0\le m<x.
+\]
+For \(x\in C\), let \(j^C_{x,m}=1\) exactly when \(t_{xm}\) starts an
+open interval of avoidance of \(C\) and \(x\) is the least speed
+ending a hit there. Otherwise \(j^C_{x,m}=0\). A mere contact of
+closed arcs does not create a gap. An exposed endpoint is necessarily
+that of a centre representative. To compute \(j^C\), take for each
+\(v\in C\) the signed least residue \(s_v\) of \(v(Nm+1)\) modulo
+\(Nx\), with the negative choice at a tie. The label vanishes precisely
+when some \(v\) has
+\begin{equation}\label{residual:mark}
+ |s_v|<x,\qquad\text{or}\qquad
+ s_v=-x,\qquad\text{or}\qquad s_v=x\text{ and }v<x .
+\end{equation}
+These are exactly an interior hit, a hit beginning here, and a
+winning tie. Finiteness gives a right gap whenever none occurs.
+
+Let \(\langle u\rangle\in[-1/2,1/2)\) be the signed representative
+modulo one. At \(t_{xm}\) use the actual lift
+\[
+ n'=\lfloor yt_{xm}+1/2\rfloor,\quad
+ u=N(yt_{xm}-n'),\qquad
+ b_y(n')=\ind_{\{y=a_Y(y/\gcd(y,n'))\}} .
+\]
+Changing the lift of time by an integer changes \(n'\) by a multiple of
+\(y\) and preserves these tests. In particular no coprimality condition
+is placed on \(m\) or \(n'\). For a label \(\ell_{x,m}\) write
+\(\bar\ell_x=x^{-1}\sum_{m=0}^{x-1}\ell_{x,m}\), using all labels of
+the row before any pairwise exclusions.
+
+\begin{theorem}[Two tests on actual right endpoints]\label{residual:main}
+If H fails, there is a subsequence of counterexample tables from
+which one can take actual subtables and divide by their respective
+common divisors to obtain Definition~\ref{residual:data} with
+\(\max W\le N^{C_0}\) for an absolute constant \(C_0\).
+For any sequence as in that definition the following hold. The
+cutoffs and all fixed parameters can be chosen once along the sequence.
+For every sufficiently large \(N\) and every permitted cut, both
+conclusions hold, with some \(c>0\) uniform over those cuts.
+The starting index may depend on the prescribed sequences \(D_N\)
+and \(\eta_N\). At a given \(N\) we allow all ignored sets of
+size at most \(\eta_N N\).
+\begin{enumerate}[label=(\alph*)]
+\item Set \(C=X'\cup Z\) if \(z>0\), and \(C=X'\) if \(z=0\).
+There are fixed \(M>2\), \(0<s<1/4\). Put \(r_y=1-s\) on \(P_0\)
+when \(z=0\) and \(r_y=1\) elsewhere, and set
+\[
+ P_{r,M}(u)=\operatorname{sgn}(u)
+ \left(\min(|u|,r)-\frac rM\min(|u|,M)\right).
+\]
+Then
+\begin{equation}\label{residual:right}
+ \sum_{(x,y)\in\mathcal H_N}\frac1y
+ \sum_{\substack{0\le m<x\\x\nmid my}}
+ j^C_{x,m}\, b_y(n')\,[-P_{r_y,M}(u)]\ \ge cN .
+\end{equation}
+The inequality persists, with a possible decrease of \(c\), upon
+subtracting \(\bar j^C_x\) from \(j^C_{x,m}\). Positive weight in
+the original formula is on \(u<0\), when the probe is approaching its
+centre. For fast \(x\), the only slow-row test needed when \(z>0\)
+is \(F_Z(t_{xm})\).
+\item A second conclusion uses only the fast complement and all probe
+labels. There is a fixed finite list of quadruples
+\((I_1,I_2,J,\mathcal A)\) of bounded half-open intervals and finite
+sets \(\mathcal A\subset\Q\), possibly empty. For at least one entry
+of the list, put
+\[
+ \ell_{x,m}=j^{X'}_{x,m}
+        \prod_{h\in\mathcal A}F_{X'}(t_{xm}+h/(NT)).
+\]
+Then
+\begin{equation}\label{residual:binary}
+ \left|\sum_{\substack{(x,y)\in\mathcal H_N\\
+                  x/T\in I_1,\ y/T\in I_2}}\frac1x
+       \sum_{\substack{0\le m<x\\x\nmid my}}
+  (\ell_{x,m}-\bar\ell_x)
+       \ind_{\{N\langle my/x\rangle\in J\}}\right|\ge cN .
+\end{equation}
+The entry may depend on \(N\) and the cut. All translated readings are
+at prescribed offsets of the same endpoint on the same complement.
+\end{enumerate}
+Each conclusion has \(\gg N^2\) distinct ordered pairs contributing
+in the direction of its total by \(\gg1/N\) each.
+\end{theorem}
+
+The first test keeps the orientation of the difference and a single
+time. The second dispenses with the probe mask and the slow background.
+It takes an absolute value only after summing all signed contributions.
+A single permitted cut with small discrepancy for the finite family
+would already suffice to contradict the second conclusion. We give the
+precise sufficient condition in Section~\ref{residual:limits}.
+
+\subsection{How the tests fit together}
+
+The extraction in Section~\ref{residual:extract} uses the common-time
+comparison in the companion paper. Once the data are fixed, the
+different tests follow separate arguments. The table lists what
+is read at the probe and the complement in each one.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}
+  >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Conclusion & Probe information & Complement information\\
+\midrule
+Directed sum \eqref{residual:right}
+  & Slowest representative at each centre of \(Y\)
+  & Ownership at \(t_{xm}\), including \(F_Z(t_{xm})\) if \(z>0\)\\
+\addlinespace
+Band \eqref{residual:linearsum}
+  & All labels and a shorter radius on \(P_0\)
+  & Fast avoidance and a local average of that same function\\
+\addlinespace
+Binary sum \eqref{residual:binary}
+  & All labels in a prescribed residue interval
+  & Fast ownership and finitely many rational shifts of the same time\\
+\addlinespace
+Random blocks, Theorem~\ref{supp:random}
+  & Fixed representatives and a signed weight on the probe phase
+  & A sample of the blocking rows, keeping the original representatives\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The direct proof of \eqref{residual:right} is in
+Section~\ref{residual:direct}. The proof of \eqref{residual:binary}
+passes through Sections~\ref{residual:spectrum} and~\ref{residual:finite}.
+Section~\ref{residual:cuts} applies to both. Sections~\ref{residual:exp}
+and~\ref{residual:fibres} give additional conclusions that may be
+skipped on the way from the direct test to the random blocks.
+
+\section{Reduced heights and pairs of rational centres}\label{foldres:section}
+
+The estimates in this section allow arbitrarily large speeds and
+common factors.  Write
+\[
+ L(v,w)=\frac{\max(v,w)}{(v,w)},\qquad
+ L_{\rm g}(v,w)=\frac{\sqrt{vw}}{(v,w)},\qquad (v,w)=\gcd(v,w).
+\]
+The table size is at most \(N\).  Later the phase scale \(M\) will
+be allowed to vary up to \(N\), so one can also apply the estimates
+to wider arcs.  For two tables of size at most \(N\) each, all the
+estimates apply to their union with size bound \(2N\).
+We first control how often a specified pair of rows can have small
+reduced height, or many large primes in their reduced ratio.
+
+\subsection{A graph estimate using prime valuations}
+
+\begin{lemma}\label{foldres:graph}
+Let \(n_0\) distinct positive integers lie in the union of at most
+two intervals of the form \([T,2T]\), with arbitrary positive left
+endpoints.  Let a simple undirected graph on these vertices have
+\(\rho=2|E|/n_0^2>0\), with \(L_{\rm g}\le D\) on every edge.  Then
+\(\rho^2n_0\ll D\).
+
+More precisely, an induced subgraph on \(m\ge\rho^2n_0\) vertices
+has at least \(\rho n_0^{1/2}m^{3/2}\) oriented edges and the
+following properties.  Take a uniform oriented edge \((X,Y)\) in
+this subgraph.  For each prime \(p\) let \(k_p\) be an integer median
+of \(\nu_p(X)\), put \(m_p=\E|\nu_p(X)-k_p|\), and let \(H_p\) be
+the entropy of \(\nu_p(X)\) in natural logarithms.  Put
+\[
+ \xi=\prod_p p^{k_p},\qquad
+ R(x)=a_x b_x \quad\text{where}\quad
+ x/\xi=a_x/b_x,\quad (a_x,b_x)=1.
+\]
+Then
+\begin{equation}\label{foldres:entropy}
+ \sum_p(m_p\log p-H_p)_+
+      +\E\bigl(\log(R(X)/m)\bigr)_+
+             \ll 1+\log_+(D/m).
+\end{equation}
+Here \(\log_+ u=\max(0,\log u)\).  All constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Maximise the number of oriented edges divided by the \(3/2\) power
+of the number of vertices over nonempty induced subgraphs.
+The whole graph gives the lower bound \(\rho n_0^{1/2}\) for the
+maximum.  The trivial upper bound \(m^2\) on the selected edge
+count gives both asserted size estimates.  Let \(\pi\) be the common
+marginal law of \(X,Y\).  For a subset of the selected vertices
+with relative size \(x\), marginal mass \(t\) and probability \(w\)
+of containing both ends, extremality gives
+\[
+       w\le x^{3/2},\qquad 1-2t+w\le(1-x)^{3/2}.
+\]
+For \(t\le1/2\) it follows that, with \(\kappa=2^{-1/2}\),
+\begin{equation}\label{foldres:cuts}
+       w\le\min(\kappa t,4t^{3/2}).
+\end{equation}
+Indeed \(w^{2/3}+(1-2t+w)^{2/3}\le1\).  At \(w=\kappa t\)
+the left side is concave in \(t\) and equals one at both endpoints
+of \([0,1/2]\), so \(w\) cannot be larger.  Also
+\(x\le 1-(1-2t)^{2/3}\le 2t\).
+
+For every subset we also have
+\begin{equation}\label{foldres:marginal}
+                         t\le4\sqrt x .
+\end{equation}
+For \(0<x\le1/2\), adjoin a uniformly chosen subset of the complement
+of the same cardinality as the given subset.  The expected internal
+edge proportion is at least
+\(w+2(t-w)x/(1-x)\ge xt\) and at most \((2x)^{3/2}\).
+This proves the claim, with the other sizes immediate.
+
+Set \(\ell_p=m_p\log p\), \(L_0=\sum_p\ell_p=\E\log R(X)\) and
+\(S_0=\sum_p(\ell_p-H_p)_+\).  All prime sums involving these
+valuations have finite support.  At \(p\), take all the tail sets
+\(\nu_p\ge k_p+j\) and \(\nu_p\le k_p-j\), \(j\ge1\).  Their marginal
+masses sum to \(m_p\), and each is at most \(1/2\).  Each separating
+cut counts one unit of \(|\nu_p(X)-\nu_p(Y)|\), with separation
+probability \(2(t-w)\).  Using
+\(\log L_{\rm g}(X,Y)=\frac12\sum_p|\nu_p(X)-\nu_p(Y)|\log p\)
+and \eqref{foldres:cuts} gives
+\begin{equation}\label{foldres:loss}
+ L_0-\log D
+    \le\sum_p\min(\kappa,4\sqrt{m_p})\,\ell_p.
+\end{equation}
+
+For a finite set of primes \(P_0\), group vertices by their valuations
+there.  Ignore groups of zero \(\pi\)-mass.  In a group of mass \(r\)
+replace \(\xi\) by its product with
+\(\prod_{p\in P_0}p^{\nu_p(X)-k_p}\), constant on the group.
+Write \(R_0(X)\) for the resulting product of numerator and
+denominator.  In one of the two rescaled intervals \([A,2A]\),
+reduced fractions \(a/b\) with \(ab\le z\) have
+\(b\le\sqrt{z/A}\), so distinct values are separated by at least
+\(A/z\).  Each group thus has at most \(4z\) vertices with
+\(R_0\le z\) when \(z\ge1\), and none when \(z<1\).
+Putting \(z=mr e^{-y}\) in each group and summing gives at most
+\(4m e^{-y}\) vertices for \(y\ge0\).  By
+\eqref{foldres:marginal} the event has probability at most
+\(\min(1,8e^{-y/2})\).  Integrating yields
+\[
+                  \E\bigl(\log(mr/R_0(X))\bigr)_+\ll1 .
+\]
+With \(P_0\) empty this bounds \(\E(\log(m/R(X)))_+\).
+In general \(\E\log R_0=L_0-\sum_{p\in P_0}\ell_p\) and
+\(-\E\log r\le\sum_{p\in P_0}H_p\) by subadditivity of entropy.
+Taking \(P_0=\{p:\ell_p>H_p\}\) gives
+\begin{equation}\label{foldres:lower}
+                       L_0\ge\log m+S_0-O(1).
+\end{equation}
+
+We detail the summation in \eqref{foldres:loss}.  For \(0<z<1\),
+comparison with the probability on \(\Z\) proportional to \(z^{|j|}\)
+gives
+\begin{equation}\label{foldres:reference}
+ H_p\le m_p\log(1/z)+\log\frac{1+z}{1-z}.
+\end{equation}
+This follows by applying Jensen's inequality to the logarithm of
+the ratio of that probability to the law of \(\nu_p(X)-k_p\)
+on the latter's support.  The same argument with the product of
+the marginals proves the entropy subadditivity used above.
+We claim
+\[
+   \sum_p\min(\kappa,4\sqrt{m_p})\,\ell_p
+                         \le \tfrac9{10}S_0+O(1).
+\]
+For large \(p\), the terms with \(m_p\le p^{-3/4}\) are bounded by
+\(4p^{-9/8}\log p\), a summable sequence.  If
+\(p^{-3/4}<m_p\le10^{-3}\), take \(z=p^{-3/4}\) in
+\eqref{foldres:reference}.  Then \(H_p\le 0.8\ell_p\) for sufficiently
+large \(p\), while \(4\sqrt{m_p}<0.18\).  For \(m_p>10^{-3}\), take
+\(z=p^{-1/10}\), giving \(H_p\le0.15\ell_p\) for sufficiently
+large \(p\) and \(\kappa<0.9(1-0.15)\).
+For the finitely many remaining primes the latter choice gives
+\(H_p\le0.1\ell_p+O_p(1)\), sufficient since \(\kappa<0.81\).
+All thresholds here are absolute.
+
+Together \eqref{foldres:loss} and \eqref{foldres:lower} yield
+\(\log m+S_0/10\le\log D+O(1)\).  Hence \(m\ll D\) and
+\(S_0\ll1+\log_+(D/m)\).  The same inequalities bound
+\(L_0-\log m\) from above by \(O(1+\log_+(D/m))\).
+The already proved negative-part bound for \(\log(R(X)/m)\)
+then gives \eqref{foldres:entropy}.
+\end{proof}
+
+\begin{corollary}[Counting low pairs]\label{foldres:count}
+In a table of at most \(N\) distinct positive integers, the number
+of ordered distinct pairs with \(L(v,w)\le H\) is
+\(O(N^{3/2}H^{1/2})\) for every \(H>0\).
+Restricting to pairs whose dyadic interval indices differ by at
+least \(r_0\ge0\) gains an additional factor \(2^{-r_0/4}\).
+\end{corollary}
+
+\begin{proof}
+Let \(n_i\) count rows in \([2^i,2^{i+1})\).  Between intervals
+\(i,i+r\) with \(r\ge0\), the geometric height is at most
+\(H2^{(1-r)/2}\).  Apply Lemma~\ref{foldres:graph} to the graph of
+the stated pairs in these intervals.  The oriented edge count is
+\[
+          O\bigl(H^{1/2}2^{-r/4}(n_i+n_{i+r})^{3/2}\bigr),
+\]
+also valid for \(r=0\).  For each \(r\) sum using
+\(\sum_i(n_i+n_{i+r})\le2N\), then sum the geometric series over \(r\).
+\end{proof}
+
+\begin{lemma}[Exceptional ratios]\label{foldres:exception}
+Let \(0<M\le N\) and \(W\) be sufficiently large.  In a table of
+at most \(N\) distinct rows, at most \(O(N^2/W)\) ordered pairs with
+\(MW\le L(v,w)<2MW\) have the following property.  Writing
+\(v=ga,\ w=gb,\ g=(v,w)\) and \(P=(\log W)^4\), they satisfy
+\begin{equation}\label{foldres:bad}
+                   \sum_{\substack{p\mid ab\\p>P}}\frac{\log p}{p}>1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{foldres:count}, dyadic index differences
+\(r>20\log_2 W\) contribute \(O(N^2 W^{-9/2})\) pairs even before
+imposing \eqref{foldres:bad}.  Suppose more than \(N^2/W\) of the
+remaining pairs satisfy \eqref{foldres:bad}.  Summing the available
+vertex counts over the possible interval pairs gives \(O(N\log W)\).
+Thus in some pair of intervals the graph of these exceptional pairs
+has \(\rho n_0\gg N/(W\log W)\) in the notation of
+Lemma~\ref{foldres:graph}.  Its selected subgraph has
+\[
+        m\gg N/(W\log W)^2,\qquad D=2MW\le2NW .
+\]
+Consequently \(S_0=\sum_p(\ell_p-H_p)_+\ll\log W\).
+On a uniform oriented edge of this subgraph, \(p\mid ab\) means that
+the valuations differ, an event of probability at most \(2m_p\).
+For \(p>P\) and \(m_p\ge p^{-1/2}\), \eqref{foldres:reference} with
+\(z=p^{-1/2}\) gives \(H_p\le0.7\ell_p\) for large \(W\).  The
+expected sum in \eqref{foldres:bad} is thus at most
+\[
+           2\sum_{j>P} j^{-3/2}\log j+ O(S_0/P)=o(1).
+\]
+This contradicts \eqref{foldres:bad} on every selected edge.
+\end{proof}
+
+\subsection{Denominator labels on intervals of differences}
+
+Keep \(g,a,b\) as above and put \(Q=gab=\lcm(v,w)\).
+For an integer \(k\), let \(K_k\) be the law of
+\[
+                  \big((m,v),(l,w)\big)
+\]
+on a uniform solution of \(bm-al=k\) modulo simultaneous translation
+by \((v,w)\).  There are \(g\) solutions in this quotient, since all
+solutions form a translate of \(\Z(a,b)\).  Let \(K_*\) be the law of
+the same two labels for independent uniform \(m\bmod v,\ l\bmod w\).
+
+\begin{lemma}[Labels on one side or both sides]\label{foldres:labels}
+Let \(MW\le L(v,w)<2MW\), \(W\to\infty\), and assume
+\eqref{foldres:bad} fails.  Fix \(B,\epsilon>0\).  In any interval
+\(I\subset[-BW,BW]\) of length at least \(\epsilon W\), choose a
+uniform nonzero integer \(k\), then sample from \(K_k\).  The
+resulting law has total variation distance \(o_{B,\epsilon}(1)\)
+from \(K_*\), uniformly in the pair, the interval and the scale \(M\).
+In particular one can apply this separately to two such intervals.
+For fixed parameters the same assertion holds with \(L(v,w)/M\)
+in the bounds on location and length in place of \(W\).
+\end{lemma}
+
+\begin{proof}
+The homomorphism
+\[
+ \Z/v\Z\times\Z/w\Z\longrightarrow\Z/Q\Z,\qquad
+                     (m,l)\longmapsto bm-al
+\]
+is well defined and surjective.  The kernel is the subgroup of order
+\(g\) generated by \((a,b)\).  Thus a uniform point of the fibre
+at \(k\bmod Q\) gives \(K_k\), and averaging over \(k\bmod Q\)
+gives \(K_*\).  By the Chinese remainder theorem the conditional law
+is a product over \(p\mid Q\).  Write \(c_p=\nu_p(Q)\).  Multiplying
+both numerator coordinates by a common local unit preserves the
+two gcd labels.  Hence the local law depends only on
+\(j=\min(\nu_p(k),c_p)\), taking \(j=c_p\) at zero.  Denote it
+by \(K_{p,j}\) and put
+\[
+       \Delta_{p,0}=K_{p,0},\qquad
+       \Delta_{p,j}=K_{p,j}-K_{p,j-1}\quad(1\le j\le c_p).
+\]
+Identify the pair of gcd labels with its array of valuation pairs.
+The signed measures \(C_d=\bigotimes_{p\mid Q}\Delta_{p,\nu_p(d)}\)
+for \(d\mid Q\) satisfy the exact identities
+\begin{equation}\label{foldres:kernel}
+             K_k=\sum_{\substack{d\mid Q\\d\mid k}}C_d,\qquad
+             K_*=\sum_{d\mid Q}\frac{C_d}{d}.
+\end{equation}
+The first follows by telescoping at each prime and the second by
+averaging the divisibility indicators.  Use the \(\ell^1\) norm on
+signed measures, so \(\|C_d\|_1\) is the product of the local norms.
+
+For \(j\ge1\) the trivial bound is \(\|\Delta_{p,j}\|_1\le2\).
+When \(p\nmid ab\) we have the stronger bound
+\begin{equation}\label{foldres:couple}
+                         \|\Delta_{p,j}\|_1\le 4p^{-j}.
+\end{equation}
+Indeed, both local numerator moduli are \(p^{c_p}\).
+Use the same uniform \(m\) in the two fibres with
+\(k=p^{j-1},p^j\), and solve \(l=a^{-1}(bm-k)\bmod p^{c_p}\).
+The first label is identical in both samples.  The two \(l\)'s
+agree modulo \(p^{j-1}\), so their truncated valuations can differ
+only if at least one \(l\) is divisible by \(p^j\).  Each is uniform,
+so the probability is at most \(2p^{-j}\).  This coupling proves
+\eqref{foldres:couple}, also when \(j=c_p\).
+
+For clarity we bound the two divisor sums needed in averaging.
+For some absolute exponent \(A\),
+\begin{equation}\label{foldres:logmass}
+       \sum_{d\mid Q}\frac{\|C_d\|_1(1+\log d)}d
+                     \ll(1+\log P)^A,\qquad P=(\log W)^4 .
+\end{equation}
+In the sum without \(\log d\), a prime outside \(ab\) contributes a
+factor at most \(1+4/(p^2-1)\), whose product is bounded.  A prime
+dividing \(ab\) contributes at most \(1+2/(p-1)\).  For \(p>P\)
+the sum of \(1/p\) over these primes is at most \(1/\log P\)
+by the failure of \eqref{foldres:bad}.  For the remaining primes
+\(\sum_{p\le P}1/p\ll\log(1+\log P)\).  Indeed at
+\(s=1+1/\log P\),
+\[
+       \sum_{p\le P}1/p
+          \le e\sum_{p\le P}p^{-s}
+          \le e\log\!\left(\sum_{n\ge1}n^{-s}\right)
+          \le e\log(1+\log P)
+\]
+by expansion of the finite Euler product and integral comparison.
+This proves the required bound without the logarithmic weight.
+Expanding \(\log d=\sum_{p\mid Q}\nu_p(d)\log p\) costs at most an
+additional factor
+\[
+  \sum_{p\mid Q}\sum_{j=1}^{c_p}
+         \|\Delta_{p,j}\|_1\,j(\log p)p^{-j}
+   \ll \sum_p\frac{\log p}{p^2}
+                  +\sum_{p\mid ab}\frac{\log p}{p}
+   \ll 1+(\log P)^2 .
+\]
+Here each omitted local product factor is at least one, and the
+last estimate uses \eqref{foldres:bad} with the opposite inequality
+and a sum over all integers up to \(P\).  This proves
+\eqref{foldres:logmass}.
+
+For the specified random \(k\), uniformly in \(d\),
+\[
+ \left|\Pr(d\mid k)-\frac1d\right|
+             \ll_{B,\epsilon}\min(1/W,1/d).
+\]
+The first bound follows by counting multiples, including the possible
+removal of zero.  The second follows since \([-BW,BW]\) has at most
+\(2BW/d\) nonzero multiples.  By \eqref{foldres:kernel}, the
+\(\ell^1\) difference of the averaged law from \(K_*\) is at most
+a constant times
+\[
+ \sum_{d\mid Q}\|C_d\|_1\min(1/W,1/d)
+    \ll (1+\log P)^A\left(W^{-1/2}+\frac2{\log W}\right)=o(1).
+\]
+To see the inequality, split at \(d=\sqrt W\).  Below the split
+use \(1/W\le W^{-1/2}/d\), above it use \(1\le 2\log d/\log W\),
+then apply \eqref{foldres:logmass}.  Finally \(W\le L(v,w)/M<2W\),
+so using the exact pair scale only changes fixed constants.
+\end{proof}
+
+\begin{corollary}[Reading a second row at an endpoint]\label{foldres:endpoint}
+Fix \(B\ge1\) and \(A_0\ge1\).  Consider any collection of ordered
+pairs \(x,y\) of distinct rows in a table of at most \(N\) rows with
+\[
+             A_0^{-1}\le y/x\le A_0,\qquad L(x,y)>D_N N,
+                      \qquad D_N\longrightarrow\infty .
+\]
+For \(0\le m<x\) integral, take a real \(\theta\) with
+\(|\theta|\le B\), let \(l\) be a nearest integer to
+\(y(m+\theta/N)/x\), and put
+\[
+       u=N\bigl(y(m+\theta/N)/x-l\bigr),\qquad
+       \lambda=\big((m,x),(l,y)\big).
+\]
+The right endpoint has \(\theta=1\).  For each possible label
+\(\lambda\), choose a union \(I_\lambda\subset[-B,B]\) of at most
+\(B\) intervals.  Write \(\nu_{xy,I}(\lambda)\) for \(1/x\) times
+the number of the above \(m\) with \(x\nmid my\), label \(\lambda\)
+and \(u\in I_\lambda\).  Let \(\pi_{xy}\) be the independent gcd law
+\(K_*\) for \(x,y\).  Then
+\begin{equation}\label{foldres:endpoint-error}
+ \sum_{x,y}\sup_{\theta,(I_\lambda)}
+       \sum_{\lambda}
+          \left|\nu_{xy,I}(\lambda)
+              -\frac{|I_\lambda|}{N}\pi_{xy}(\lambda)\right|=o(N).
+\end{equation}
+The displacement \(\theta\) is common to all \(m\) for a given pair.
+\end{corollary}
+
+\begin{proof}
+Write \(x=ga,\ y=gb\) as before.  For \(k=bm-al\) we have
+\(u=(Nk+b\theta)/a\).  If \(|u|\le B\), then \(l\) is uniquely
+nearest for large \(N\), and \(|k|\le B(a+b)/N<a\).
+Thus \(x\nmid my\) is equivalent here to \(k\ne0\).
+Each \(k\) has exactly \(g\) representatives with \(0\le m<x\).
+It follows that
+\[
+     \nu_{xy,I}(\lambda)=\frac1a
+        \sum_{\substack{k\ne0\\(Nk+b\theta)/a\in I_\lambda}}
+                                   K_k(\lambda).
+\]
+Group pairs into \(NW\le L(x,y)<2NW\) with \(W=2^jD_N,\ j\ge0\).
+On each such group \(a\asymp_{A_0} NW\).
+In the displayed sum the count of \(k\) divisible by \(d\) differs
+from \(a|I_\lambda|/(Nd)\) by \(O_{A_0,B}(\min(1,W/d))\).
+Indeed there are boundedly many intervals, and the support contains
+at most \(O_{A_0,B}(W/d)\) nonzero multiples of \(d\).
+Use \eqref{foldres:kernel} and take absolute values before summing
+over \(\lambda\).  For a pair outside \eqref{foldres:bad}, the
+error in the inner sum of \eqref{foldres:endpoint-error} is at most
+\[
+      \frac{O_{A_0,B}(1)}N
+            \sum_{d\mid Q}\|C_d\|_1\min(1/W,1/d)=o(1/N)
+\]
+by Lemma~\ref{foldres:labels} and its proof.  This is uniform since
+\(W\ge D_N\).  Every pair has error \(O_{A_0,B}(1/N)\) by using the
+full support for all labels.  Lemma~\ref{foldres:exception} gives
+\(O(N^2/D_N)\) exceptional pairs after summing over \(j\), proving
+the claim.
+\end{proof}
+
+\subsection{The integrated pair estimate}
+
+Take \(N\to\infty\), \(M\to\infty\), \(M\le N\), and a fixed integer
+\(B\ge1\).  For a row \(v\), choose any function \(f_v\) on the
+positive divisors of \(v\) with values in \([0,1]\), and let
+\(I_v\subset[-B,B]\) be a union of at most \(B\) intervals.
+For \(t\) uniform on \(\R/\Z\), use the test
+\[
+ Z_v(t)=\sum_{m\in\Z} f_v((m,v))\,\ind_{I_v}\bigl(M(vt-m)\bigr),
+ \qquad
+ \mu_v=\E Z_v=\frac{|I_v|}{M}\,\bar f_v,\quad
+ \bar f_v=\frac1v\sum_{m\bmod v}f_v((m,v)).
+\]
+The expectation follows by unfolding the translates of each
+residue class.  Use a prime to denote independently chosen tests
+in the second slot.  In \(Z_v Z'_w\) retain the terms with distinct
+real centres \(m/v\ne l/w\) and denote their sum by
+\((Z_v Z'_w)_{\ne}\).  For \(M>2B\) the distinction agrees with
+inequality of centres modulo one at every simultaneous hit.
+
+\begin{proposition}[Factorisation on selected pairs]\label{foldres:pair}
+Let \(\mathcal E\) be any set of ordered distinct pairs from a table
+of size at most \(N\).  Suppose
+\begin{equation}\label{foldres:dispersion}
+   \#\{(v,w)\in\mathcal E:L(v,w)\le K M\}=o(N^2)
+                         \quad\text{for every fixed } K>0 .
+\end{equation}
+Then
+\begin{equation}\label{foldres:pairerror}
+     \sum_{(v,w)\in\mathcal E}
+        \sup_{Z_v,Z'_w}
+         \big|\E(Z_v Z'_w)_{\ne}-\mu_v\mu'_w\big|
+                              =o\bigl((N/M)^2\bigr).
+\end{equation}
+Only the pairs in \(\mathcal E\) need satisfy
+\eqref{foldres:dispersion}.  The windows may also depend on the
+row's own gcd label, with the same bounds on support and number
+of intervals for each label.  In that case \(\mu_v\) denotes the
+actual mean of the modified test.
+\end{proposition}
+
+\begin{proof}
+First take one fixed window per row in the given pair.  Write
+\(J_v=I_v/(Mv)\), \(J_w=I'_w/(Mw)\), and
+\(F(z)=|J_v\cap(J_w-z)|\).  With \(g,a,b,Q\) as before, the
+identity \(m/v-l/w=(bm-al)/Q\) gives
+\begin{equation}\label{foldres:grid}
+    \E(Z_v Z'_w)_{\ne}
+      =g\sum_{k\ne0} F(k/Q)
+             \int f_v(d_1) f'_w(d_2)\,dK_k(d_1,d_2).
+\end{equation}
+Each of the \(g\) solution classes at \(k\) contributes its weight
+times one real integral, since simultaneous translation by \((v,w)\)
+corresponds to translation of time by one.  The full symmetric windows
+with bounds \(B_1,B_2\le B\) and weight one give the useful estimate
+\begin{equation}\label{foldres:cost}
+ \Pr\left(
+ \begin{gathered}
+ |vt-m|\le B_1/M,\quad |wt-l|\le B_2/M\\[-2pt]
+ \text{for some }m,l\in\Z,\quad 0\ne bm-al\in h\Z
+ \end{gathered}\right)
+                  \le \frac{4B_1B_2}{h M^2}
+                       \quad(h\in\N,\ h\ge1).
+\end{equation}
+Indeed the symmetric \(F\) is even and nonincreasing to the right
+of zero.  The two right-endpoint sums with step \(h/Q\), starting
+away from zero, total at most \(Q\int F/h\).  Now use
+\(\int F=|J_v||J_w|\) and \(gQ=vw\).  The same argument works for
+any positive \(B_1,B_2<M/2\).  In particular, for arbitrary permitted
+tests the absolute pair error is at most \(4B^2/M^2\).
+
+For \(MW\le L(v,w)<2MW\) with \(W\) large, consider a pair outside
+\eqref{foldres:bad}.  The signed expansion \eqref{foldres:kernel}
+allows one to evaluate the entire weighted sum without fixing
+subintervals.  The overlap \(F\) satisfies
+\[
+      \|F\|_\infty+\operatorname{Var}_{\R} F
+               \ll_B 1/(M\max(v,w)).
+\]
+For this, integrate translates of the indicator belonging to the
+smaller speed against the other indicator.  Its variation is at most
+\(2B\) and the integrating set has length at most
+\(2B/(M\max(v,w))\).
+For each \(d\mid Q\), Riemann summation on cells of length \(d/Q\)
+gives
+\[
+ \left|g\sum_{j\ne0}F(jd/Q)-\frac{gQ}{d}\int_\R F\right|
+ \ll_B \frac1{M^2}\min(1/W,1/d).
+\]
+The variation bound and omission of the zero term give
+\(O_B(g/(M\max(v,w)))\), proving the first estimate.
+The second follows by enlarging to full symmetric windows in
+\eqref{foldres:cost} and bounding the integral term directly.
+Use this in \eqref{foldres:grid} after expanding \(K_k\) by
+\eqref{foldres:kernel}.  The error is bounded by
+\[
+    \frac{O_B(1)}{M^2}
+         \sum_{d\mid Q}\|C_d\|_1\min(1/W,1/d)=o_B(M^{-2})
+\]
+uniformly as \(W\to\infty\), by the last estimate in the proof of
+Lemma~\ref{foldres:labels}.  The main term uses
+\(\sum_{d\mid Q} C_d/d=K_*\), so it equals
+\(gQ\,|J_v||J_w|\bar f_v\bar f'_w=\mu_v\mu'_w\).
+
+Fix a large \(W_0\).  The pairs below \(MW_0\) contribute
+\(o((N/M)^2)\) by \eqref{foldres:dispersion}.  For the remaining
+pairs use \(W=2^j W_0\), \(j\ge0\).  By
+Lemma~\ref{foldres:exception} there are \(O(N^2/W_0)\) exceptional
+pairs in total.  Their contribution is \(O_B((N/M)^2/W_0)\).
+On all other pairs the bound after multiplication by \(M^2\) tends
+uniformly to zero as \(W_0\to\infty\).  Taking the limits in this
+order gives \eqref{foldres:pairerror}.
+
+For windows varying with the gcd label, take a fixed mesh of size
+at most \(\delta>0\) on \([-B,B]\).  For each label use the unions
+of grid cells contained in, or meeting, its window.  The lower
+and upper tests are finite sums of the preceding type, one test
+per cell with a label-dependent weight.  Use disjoint cells with
+any consistent endpoint convention, since individual endpoints have
+zero measure.  For fixed mesh, expanding the two products gives a
+fixed finite number of sums of the proved kind.  The means in one
+slot differ by \(O_B(\delta/M)\) because only cells adjacent to a
+window endpoint can affect that label.  The independent main terms
+therefore differ by \(O_B(\delta/M^2)\) per pair.  Sandwiching the
+distinct-centre products and then letting \(\delta\downarrow0\)
+proves the extension.
+\end{proof}
+
+At \(M=N\) this is an \(o(1)\) total error.  For \(M=o(N)\),
+Corollary~\ref{foldres:count} gives \eqref{foldres:dispersion}
+automatically for every table.  In this latter use, multiplying
+the tests by \(M/N\) in both slots again makes the total error
+\(o(1)\).  At either scale, choosing for each reduced denominator
+the smallest speed divisible by it is a permissible mask.  Distinct
+rows with that common assignment cannot have a retained centre in
+common, including after restriction to selected subgroups of rows.
+The statement concerns the two gcd labels.  It does not permit
+arbitrary colours on reduced numerators.
+
+\subsection{A common integer window for weighted low pairs}
+
+For a finite table, call weights \(x_v\) \emph{allocable by
+denominator} if there are nonnegative numbers \(f(v,d)\), \(d\mid v\),
+such that
+\begin{equation}\label{foldres:alloc}
+       v x_v=\sum_{d\mid v} f(v,d),\qquad
+       \sum_{v:\,d\mid v} f(v,d)\le\varphi(d).
+\end{equation}
+Thus \(0\le x_v\le1\).  The fraction of numerators retained in row
+\(v\) by the smallest-speed rule is of this type.  Assign all
+\(\varphi(d)\) numerators of reduced denominator \(d\) to the
+smallest available multiple of \(d\).  Passing to a subset of the
+rows with the same assignment still satisfies \eqref{foldres:alloc}.
+
+\begin{lemma}\label{foldres:divisibility}
+Fix \(0<\lambda<1\).  For an integer \(B\ge1\), let \(J\) be
+uniform modulo \(\lcm(1,\ldots,B)\).  Then
+\[
+   \Delta_\lambda(B)=
+   \Pr\bigl(\text{some integer }b\in[\lambda B,B]\text{ divides }J\bigr)
+                          \longrightarrow0
+                 \quad\text{as } B\to\infty .
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(u=\sum_{p\le B}1/p\).  Since the Euler product over these
+primes at exponent one dominates \(\sum_{j\le B}1/j\) and its
+logarithm is at most \(2u\), we have \(u\to\infty\).
+For \(b\) uniform in \(\{1,\ldots,B\}\), let \(\omega(b)\) count
+its distinct prime divisors.  Counting multiples gives
+\(\E\omega(b)\ge u-1\) and \(\E\omega(b)^2\le u^2+u\), since joint
+divisibility by distinct primes \(p,q\) has probability at most
+\(1/(pq)\).  Thus \(\E(\omega(b)-u)^2\le3u\).  The at most \(75B/u\)
+integers with \(\omega(b)<0.8u\) contribute at most \(75/(\lambda u)\)
+to the union bound on the event in the lemma.
+
+Let \(W_J\) count primes \(p\le B\) dividing \(J\).  The indicators
+are independent, so the mean is \(u\) and the variance at most \(u\).
+Given \(b\mid J\), the prime factors of \(b\) are forced, and all
+other indicators remain independent with their original means.
+Thus the conditional mean is at least \(u+\omega(b)/2\) and the
+variance at most \(u\).  Discard \(W_J>1.2u\) at probability cost
+at most \(25/u\).  For every remaining \(b\) with
+\(\omega(b)\ge0.8u\), Chebyshev's inequality gives
+\(\Pr(W_J\le1.2u\mid b\mid J)\le25/u\).
+Summing over \(\lambda B\le b\le B\) costs at most \(25/(\lambda u)\)
+more, as \(\Pr(b\mid J)=1/b\).  All three bounds tend to zero.
+\end{proof}
+
+\begin{proposition}[Concentration of weighted pairs]\label{foldres:inverse}
+Fix \(C,\rho>0\).  On two tables with at most \(N\) rows each,
+take weights \(x_v,y_w\) each satisfying \eqref{foldres:alloc} on
+its own table.  Let \(\mathcal E\) be any set of ordered pairs
+between the tables with \(L(v,w)\le CN\) and
+\(\sum_{\mathcal E}x_v y_w\ge\rho N^2\).  There are constants
+\(K<\infty,\ c>0\) depending only on \(C,\rho\) such that for
+sufficiently large \(N\) some positive integer \(D\) satisfies
+\[
+             \sum_{\substack{(v,w)\in\mathcal E\\
+                              v,w\in D[KN]}} x_v y_w\ge cN^2 ,
+ \qquad D[KN]=\{Dj:j\in\N,\ 1\le j\le KN\}.
+\]
+The two tables may coincide or overlap.  No polynomial dependence
+on \(1/\rho\) is asserted.
+\end{proposition}
+
+\begin{proof}
+In this proof implied constants may depend on \(C,\rho\).
+Discard the at most \(N\) diagonal pairs and all pairs of weight
+less than \(\rho/4\).  For large \(N\), weight at least
+\(\rho N^2/2\) remains, hence at least this many ordered pairs.
+Forget orientations temporarily, keeping an undirected edge if
+at least one direction remains.  There are \(\gg N^2\) such edges.
+By Corollary~\ref{foldres:count}, we can restrict to a bounded
+difference of dyadic interval indices while keeping \(\gg N^2\)
+edges.  As the total number of vertices counted over all these
+interval pairs is \(O(N)\), one pair of intervals has
+\(\gg N n_0\) edges on its \(n_0\) vertices.  In particular
+\(n_0\gg N\) and the graph has density bounded below.  The two
+intervals lie in a common \([T,C_0T]\) with \(C_0\ll1\).
+
+Apply Lemma~\ref{foldres:graph} with geometric height bound \(CN\).
+The selected subgraph has \(m\gg N\) vertices and \(\gg N^2\)
+edges.  Equation~\eqref{foldres:entropy} bounds
+\(\E(\log(R(X)/m))_+\) by a constant.  By Markov's inequality,
+for a sufficiently large constant \(C_1\) fewer than one quarter
+of the oriented edges have \(R(X)>C_1N\).  The other endpoint has
+the same distribution.  Thus \(\gg N^2\) edges have both endpoints
+of the form
+\[
+ \begin{gathered} v=\xi a/b,\qquad (a,b)=1,\quad b\mid\xi,\\
+ 1\le a\le A=\left\lfloor\sqrt{C_1 C_0 TN/\xi}\right\rfloor,\quad
+ 1\le b\le B=\left\lfloor\sqrt{C_1\xi N/T}\right\rfloor .\end{gathered}
+\]
+These bounds follow from \(ab\le C_1N\) and
+\(T\le\xi a/b\le C_0T\).  In particular \(AB\ll N\) and
+\(\xi A^2\ll TN\).  The integer \(\xi\) is common to the entire
+selected graph.  For each remaining edge recover one of its original
+orientations of weight at least \(\rho/4\).
+
+Choose a sufficiently small fixed \(\lambda>0\).  There are at most
+\(\lambda AB\) possible left vertices with \(b<\lambda B\), each
+incident to at most \(N\) original directed edges in that slot.
+Removing these leaves \(\gg N^2\) directed edges.  For the set
+\(S\) of their left endpoints we have
+\[
+                      \sum_{v\in S}v x_v\gg TN,
+\]
+since \(|S|\gg N\), \(v\ge T\) and \(x_v\ge\rho/4\).
+
+For each fixed \(a\) put \(Q_a=\xi a\).  Every such \(v\) in \(S\)
+with this numerator is \(Q_a/b\) for a divisor \(b\) of \(Q_a\)
+in \([\lambda B,B]\).  By \eqref{foldres:alloc}, the sum of \(v x_v\)
+over these vertices is bounded by the sum of \(\varphi(d)\) over
+those \(d\) dividing some \(Q_a/b\).  For a uniform integer
+\(j\bmod Q_a\), the reduced denominator \(d\) of \(j/Q_a\) has
+probability \(\varphi(d)/Q_a\).  The condition \(d\mid Q_a/b\)
+is exactly \(b\mid j\).  The least common multiple of the permitted
+\(b\)'s divides both \(Q_a\) and \(\lcm(1,\ldots,B)\), so this union
+of divisibility events has probability at most
+\(\Delta_\lambda(B)\).  Consequently
+\[
+     TN\ll\sum_{v\in S}v x_v
+        \le \sum_{a\le A} Q_a\,\Delta_\lambda(B)
+        \le \xi A^2\Delta_\lambda(B)
+        \ll TN\,\Delta_\lambda(B).
+\]
+Lemma~\ref{foldres:divisibility} forces \(B\) to be bounded in
+terms of \(C,\rho\).
+
+Finally set \(Q_0=\lcm(1,\ldots,B)\) and \(D=\xi/(\xi,Q_0)\).
+For either endpoint \(v=\xi a/b\), \(b\mid(\xi,Q_0)\), so \(v/D\)
+is an integer at most \(Q_0A\ll N\).  All the retained edges
+therefore lie in the same window.  Their original weights were
+bounded below by \(\rho/4\), which proves the proposition.
+\end{proof}
+
+\section{Averages of retained arcs and the cost of shortening them}
+\label{residual:local}
+
+The next estimates apply at arbitrary speeds and common divisor.
+For the retained arcs of \(U\), let \(b^U_v(m)\) be the indicator that
+\(v=a_U(v/\gcd(v,m))\) and put
+\[
+ U(\mathbf r;t)=
+  \sum_{v\in U}\sum_{m\in\Z}
+ b^U_v(m)\ind_{\{|vt-m|\le r_v/N\}},\qquad
+ x_v^U=\frac1v\sum_{m\bmod v} b^U_v(m).
+\]
+In this notation \(U\) in a set expression denotes the set itself.
+The bold argument denotes its retained count, so
+\(\int U(\mathbf r)=2\sum_v r_v x_v^U/N\), and \(U(\mathbf1)\)
+vanishes exactly when \(F_U=1\). Restrictions to a subfamily of
+representatives are implemented by zero widths, up to null sets, or by
+deleting those summands. In all integral identities widths zero can be
+treated as empty. Throughout, the real lifts in a period count the
+correct labels even at a cut of the time circle.
+
+\subsection{Consequences of the pair estimates}
+
+We use the pair estimates of Section~\ref{foldres:section} in three
+forms. Corollary~\ref{foldres:count} gives
+\(O(N^{3/2}M^{1/2})\) ordered distinct pairs of height at most \(M\)
+in a set of at most \(N\) rows. Proposition~\ref{foldres:pair}
+compares distinct-centre products with products of means, with
+summable absolute errors on pairs dispersed at the chosen scale. The
+inverse result in Proposition~\ref{foldres:inverse} says that positive total
+weight \(\gg N^2\) on selected ordered pairs of height \(O(N)\)
+forces \(\gg N^2\) of that weight in a common \(d[KN]\), for some
+fixed \(K\). The weights on the two ends may be fractions retained
+from allocations of rational centres. The masks \(b^U_v\) give
+such an allocation, since the \(\varphi(d)\) centres of denominator
+\(d\) go to a single row. We also use Lemma~\ref{foldres:labels}
+below, before applying an endpoint mark.
+
+\begin{lemma}[Widening and averaging]\label{residual:occupation}
+Let \(|U|\le N\) and let \(0\le c_{v,m}\le1\) depend only on \(v\)
+and \(\gcd(m,v)\). At any rational \(c\) require
+\(\sum_{v\in U:\,vc\in\Z}c_{v,vc}\le1\).
+Set \(\lambda=2\sum_{v\in U}v^{-1}\sum_{m\bmod v}c_{v,m}/N\).
+Then
+\begin{equation}\label{residual:wide}
+ \lim_{M\to\infty}\limsup_N
+ \left\|\sum_{v\in U}\sum_{m\in\Z}
+       \frac{c_{v,m}}{M}\ind_{\{|vt-m|\le M/N\}}-\lambda\right\|_2=0 .
+\end{equation}
+For \(0\le r_v\le1\) take \(c_{v,m}=r_v b^U_v(m)\).
+If \(v\ge T_*>0\) on the contributing rows and \(H_N\to\infty\),
+write \(h=H_N/(NT_*)\). Then
+\begin{equation}\label{residual:average}
+ \left\|\frac1{2h}\int_{-h}^h U(\mathbf r;\,\cdot+w)\,dw
+            -\lambda\right\|_2=o(1).
+\end{equation}
+The same conclusion holds with any subset of retained rows, keeping
+the old masks, taking the corresponding mean. The constants are
+uniform over the stated data.
+\end{lemma}
+
+\begin{proof}
+It is enough first to take \(M\to\infty\), \(M/N\to0\).
+Put \(Q=\lfloor N/M\rfloor\), \(M'=N/Q\).
+For the unscaled functions
+\(W_v=\sum_m c_{v,m}\ind_{\{|vt-m|\le1/Q\}}\),
+the first pair count gives \(o_K(N^2)\) pairs of height at most
+\(KQ\) for every fixed \(K\). Thus Proposition~\ref{foldres:pair}, at scale \(Q\),
+gives
+\[
+ \sum_{v\ne w}\left|
+    \int(W_vW_w)_{\mathrm{distinct\ centres}}
+       -\int W_v\int W_w\right|=o((N/Q)^2).
+\]
+After division by \(M'^2\) this contributes \(o(1)\).
+In the scaled sum each single centre contributes at most \(1/M'\)
+pointwise, so all products from the same centre, including diagonals,
+have integral at most \(\lambda/M'\). Different centres in one row
+have disjoint interiors. The scaled sum has mean \(\lambda\), giving
+variance \(o(1)\) at \(M'\). For the width \(M\), the sum is bounded
+above pointwise by \(M'/M\) times the sum at \(M'\), with the same
+mean. As \(M'/M=1+o(1)\), the variance conclusion follows there too.
+Failure of the displayed iterated limit would yield a diagonal with
+\(M\to\infty\) and \(M/N\to0\) on which this estimate fails.
+
+For the average take \(M=\sqrt{\min(H_N,N)}\).
+Couple the two arc measures at each centre by linear rescaling of their
+offsets. Their masses agree, and transport distance is at most
+\(\Delta=(M+1)/(NT_*)=o(h)\). Write \(V_M\) for the wide count
+and \(K^{\rm time}_h\) for the average on \([-h,h]\).
+On the real line, using all periodic lifts, we have
+\[
+ (1-\Delta/h)K^{\rm time}_{h-\Delta}V_M
+ \le K^{\rm time}_h U(\mathbf r)
+ \le(1+\Delta/h)K^{\rm time}_{h+\Delta}V_M .
+\]
+This remains valid for \(h>1\). Both bounds converge in \(L^2\) to
+the varying mean by contraction of averages. All arguments work for
+any varying admissible inputs, which gives the stated uniformity.
+\end{proof}
+
+A useful elementary bound for original radii is
+\begin{equation}\label{residual:pairbound}
+ \Pr(\text{distinct centres of }v,w\text{ hit at radius }J/N,\
+       l\mid (wm_v-vm_w)/\gcd(v,w))
+           \le \frac{4J^2}{lN^2}.
+\end{equation}
+Here \(0<J<N/2\), \(l\in\N\), and \(m_v,m_w\) are the actual nearest
+integers at that time. For \(g=\gcd(v,w)\), a signed integer difference
+\((wm_v-vm_w)/g=k\) occurs in \(g\) translates per period, at centre
+separation \(kg/(vw)\). The overlap of two intervals as a function of
+their signed separation is even and nonincreasing on the positive
+axis. Summing over nonzero multiples of \(l\) is bounded by the
+two right-endpoint Riemann sums with spacing \(lg/(vw)\).
+The integral of this overlap is the product of the two interval
+lengths. This proves \eqref{residual:pairbound}, and with \(J=1\)
+it gives \(\int U(\mathbf1)^2\le2+4=6\).
+
+\begin{lemma}[Loss at common centres]\label{residual:loss}
+If \(\sum_{v\in U}(1-x_v^U)=o(N)\), then \(P_{\le KN}(U,U)=o_K(N^2)\)
+for every fixed \(K\).
+In a minimal near cover \(W\), if \(A\subseteq W\) has
+\(P_{\le KN}(A,A)=o_K(N^2)\) for all fixed \(K\), then also
+\(P_{\le KN}(A,W)=o_K(N^2)\).
+\end{lemma}
+
+\begin{proof}
+In the first assertion, discard the \(o(N)\) rows with \(x_v^U<1/2\).
+If there were still \(\gg N^2\) indicated edges,
+Proposition~\ref{foldres:inverse} with weights \(x_v^U x_w^U\) would place
+\(\ge\rho_1N\) rows in \(d[K_1N]\) for fixed \(\rho_1,K_1>0\).
+Write these as \(di\) and retain only \(x_{di}^U>1-1/P\), with \(P\)
+large and fixed. At least \(\rho_1 N/2\) remain. For primes \(p<q\le P\)
+both \(pj\) and \(qj\) cannot remain, as the faster row \(dqj\)
+shares \(1/q\) of its centres with \(dpj\). Thus
+\((i,p)\mapsto i/p\), for primes \(p\mid i,\ p\le P\), is injective
+on the remaining indices with such a prime marked.
+
+For uniform \(i\le K_1N\) the number of these prime factors has
+mean \(A_P+o(1)\) and variance at most \(A_P+o(1)\), where
+\(A_P=\sum_{p\le P}1/p\). These follow by counting multiples of the
+individual primes and of their pairwise products at fixed \(P\).
+The partial Euler products dominate the harmonic sums up to \(P\),
+so \(A_P\to\infty\). Take \(A_P>32K_1/\rho_1\). Chebyshev's inequality
+leaves at least \(\rho_1N/4\) retained indices each with at least
+\(A_P/2\) marks. This contradicts injectivity into \([K_1N]\).
+
+For the second assertion minimality gives
+\[
+ \lim_{\epsilon\downarrow0}\limsup_N
+       N^{-1}\#\{v\in W:x_v^W<\epsilon\}=0.
+\]
+Indeed deleting all these rows loses at most \(2\epsilon\) in union
+measure, since the other representatives remain. On a positive-density
+set of cross edges one could therefore keep positive weight
+\(x_v^W x_w^W\) in units of \(N^2\), by first fixing a sufficiently small
+\(\epsilon\). The inverse estimate on those edges puts \(\gg N\) rows
+of \(A\) in a common \(d[K_1 N]\), contrary to the internal hypothesis.
+\end{proof}
+
+\subsection{The endpoint crossing estimate}
+
+Use a scale \(T\) with \(NT\to\infty\), set \(e=(NT)^{-1}\), and
+write
+\[
+ K_H f(t)=\frac1{2H}\int_{-H}^H f(t+ue)\,du .
+\]
+Call \(U/T\) tight if both tails satisfy the second limit of
+Definition~\ref{residual:data}(i) for \(U\). It is upper tight if only
+the tail \(v>BT\) is required. For a tight set, \eqref{residual:average}
+applies in \(L^1\) to \(K_{H_N}\) whenever \(H_N\to\infty\).
+Indeed first restrict to \(v\ge T/B\) with the masks unchanged and
+use \(H_N/B\) in \eqref{residual:average}, then let \(B\to\infty\),
+paying for the omitted rows and their means by \(4/N\) each.
+
+\begin{lemma}[Shortening a designated set]\label{residual:shorten}
+Suppose \(U/T\) is upper tight and
+\(P\subseteq U\cap[aT,bT]\), with \(a,b\) fixed positive and
+\(P_{\le KN}(P,U)=o_K(N^2)\) for every fixed \(K\).
+Start with any subcollection of the original arcs, with avoidance
+indicator \(F_0\). Reduce the phase radii on the chosen arcs of \(P\)
+from \(1/N\) to \((1-s)/N\), leaving all others unchanged. Write
+\(F_s\) for the new avoidance indicator. For \(0<s<\min(1/4,a/(6b))\)
+and \(h=2se/a\),
+\begin{equation}\label{residual:crossing}
+ F_s(t)\le F_0(t)+F_0(t+h)+F_0(t-h)+\ind_{\mathcal B_s}(t),
+ \qquad \lim_{s\downarrow0}\limsup_N\frac{\meas(\mathcal B_s)}s=0 .
+\end{equation}
+The error is uniform under common upper bounds for the tails and
+the indicated pair counts.
+\end{lemma}
+
+\begin{proof}
+At a point requiring the error term, the only original hits at \(t\)
+are in the shortened tips of arcs of \(P\). If all are right tips,
+they have all ended before \(t+h\), so an arc covering \(t+h\) must
+begin between the two times. Left tips are handled by reflection.
+If both kinds are present, take one right tip and one left tip at
+\(t\). In each case, after reflection if necessary, the distance from
+a centre on \(y\in P\) to the next chosen centre on \(v\in U\) lies in
+\[
+ \frac1{Ny}+\frac1{Nv}+[-3s,3s]e/a .
+\]
+It is positive by the restriction on \(s\). The case \(v=y\) is
+impossible for large \(N\), since the distance would be smaller than
+\(1/y\). All distances here use compatible lifts of the same times.
+
+Put \(g=\gcd(y,v)\). The distance grid has spacing \(g/(yv)\)
+and multiplicity \(g\) per period. For a given centre pair the
+available times are in a tip of the first arc and in a translate of
+the second arc. Thus each of the three cases costs at most
+\begin{equation}\label{residual:crossing-cost}
+ (6se\,yv/a+g)\min(se/a,2/(Nv))
+\end{equation}
+for the ordered pair. The sum of the terms with \(6se\,yv/a\) is
+\[
+ \ll_{a,b} \frac{s}{N}\sum_{v\in U}\min(sv/T,1),
+\]
+which is \(o(s)\) in the iterated limit by upper tightness.
+To bound the \(g\) terms, discard \(v>BT\), \(B>b\), first paying
+\(4|U\cap(BT,\infty)|/N\) by a union bound at \(t\pm h\).
+There is no such loss for opposite tips. For fixed \(B\) a feasible
+positive distance implies \(g\ll_{a,b,B}T/N\). The pairs with
+\(L\le KN\) therefore cost \(o_{K,B}(1)\). On all others
+\(g\le BT/(KN)\), with total cost \(O_{a,B}(s/K)\).
+Take \(N\) to infinity, then \(K\), then \(B\), all for fixed \(s\).
+Finally let \(s\downarrow0\).
+\end{proof}
+
+\begin{lemma}[Local avoidance in a half-table]\label{residual:blank}
+For \(U/T\) tight with \(|U|\le N/2+o(N)\),
+\begin{equation}\label{residual:localblank}
+ \lim_{\epsilon\downarrow0}\limsup_{H\to\infty}
+       \limsup_N\Pr(K_H F_U<\epsilon)=0 .
+\end{equation}
+This also holds uniformly over subfamilies with a common tightness
+bound and a common size bound of the stated form.
+\end{lemma}
+
+\begin{proof}
+Otherwise take a diagonal with \(H_N\to\infty\),
+\(\epsilon_N\to0\) such that
+\(D=\{K_{H_N}F_U<\epsilon_N\}\) has measure bounded away from zero.
+Write \(K=K_{H_N}\). From \(1-F_U\le U(\mathbf1)\) and
+\(\|KU(\mathbf1)-\int U(\mathbf1)\|_1=o(1)\) we obtain
+\(\int U(\mathbf1)\ge1-o(1)\) by integrating on \(D\).
+It is at most \(2|U|/N\le1+o(1)\). Hence the loss in
+Lemma~\ref{residual:loss} is \(o(N)\), yielding internal pair
+sparsity. Select fixed \(a,b>0\) such that
+\(P=U\cap[aT,bT]\) contributes at least \(1/2\) to the retained mean.
+
+Shorten just these representatives as in
+Lemma~\ref{residual:shorten}. The mean of the resulting count
+is at most \(1-s/2+o(1)\). Averaging it gives
+\(\int_D KF_s\ge(s/2)\meas(D)-o(1)\).
+On the other hand a shift of \(2se/a\) changes \(KF_U\) by at most
+\(O(s/(aH_N))\) pointwise. Applying \(K\) to
+\eqref{residual:crossing} bounds the last integral by
+\(3\epsilon_N+O(s/(aH_N))+\meas(\mathcal B_s)\).
+This contradicts the iterated limit there. The proof allows a different
+bad table on each step of the diagonal and gives uniformity.
+\end{proof}
+
+\section{Obtaining the input from failure of H}
+\label{residual:extract}
+
+We specify the upstream results used here. This makes the endpoint
+argument, which needs only Definition~\ref{residual:data}, separable
+from the extraction. In particular, it never assumes a power-height
+bound on the original table or a density hypothesis on all its pairs.
+
+\subsection{Inputs from the companion proof}
+
+We use two inputs from the companion paper~\cite{res:companion} on the
+original denominator \(N\). We restate the consequences needed here,
+including the assertions valid for arbitrary subsets.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Polynomial height.}\label{residual:powinput}
+By the corollary following the opening theorem in
+\emph{An actual subfamily of polynomial height}, a near cover has,
+on a subsequence, a minimal near-cover subtable
+whose maximum after division by its common divisor is at most
+\(N^{C_0}\), for an absolute \(C_0\). Only this conclusion uses
+the height reduction. For minimality alone one can take the infimum
+of limits of \(|U|/N\) over near-cover subtables on all subsequences.
+A diagonal choice with \(G_N(U)\to0\) attains it. A violation of
+minimality on a further subsequence would lower the infimum.
+\item \emph{Separation of additive structure.}\label{residual:boxinput}
+We use the lemma \emph{Successive removal}, the corollary on
+arbitrary subsets following the chart argument, and the first
+assertion of the lemma in \emph{The directions in the independent model},
+all in \emph{Separating additive structure from a near cover}.
+Along a subsequence of any \(W\) there is a partition
+\(W=R_*\sqcup S\) with \(E_+(R_*)=o(N^3)\) and the prefixes in
+Definition~\ref{residual:data}(ii). In fact each of the boundedly
+many covering progressions for \(S_j\) has bounded rank and volume
+\(O_j(N)\), so its sumset has size \(O_j(N)\) by doubling the
+coordinate ranges. We use two further properties of this partition.
+For each fixed \(j\) with \(|S_j|\gg_j N\) there is a partition into
+nonempty classes \(S_{j,D}\), each in some \(d_D[K_jN]\) with fixed
+\(K_j\), such that for an absolute \(c_*>0\)
+\begin{equation}\label{residual:direction}
+ G_N(S_j)\ge c_*\min_D G_N(S_{j,D})-o_j(1).
+\end{equation}
+For \(A\subseteq R_*, B\subseteq S\), denote by \(J_B(\mathbf b)\)
+the indicator of any hit of a row \(v\in B\) at phase radius
+\(b_v/N\). With representatives chosen in \(A\), for arbitrary
+deterministic vectors \(\mathbf b\in[0,1]^B\) and
+\(\mathbf r\in[0,B_0]^A\) with \(B_0\ge1\) fixed,
+\begin{equation}\label{residual:joint}
+ \int A(\mathbf r)J_B(\mathbf b)
+ =\int A(\mathbf r)\int J_B(\mathbf b)+o(1).
+\end{equation}
+The stated corollary gives \(B_0=1\). We justify the extension
+next. These inputs precede the assumption in the companion argument
+that few pairs lie below a superlinear power.
+\end{enumerate}
+
+The range of \(B_0\) and the choice of partition matter when a
+blocking row is tested later.
+
+\begin{lemma}[Range of the first moment]\label{residual:jointext}
+Equation~\eqref{residual:joint} holds for every fixed \(B_0\) as
+above and for every partition with the energy and prefix properties
+of Definition~\ref{residual:data}(ii).
+\end{lemma}
+
+\begin{proof}
+Start with the companion partition. For the extension, in the proof
+for a fixed prefix keep the colours, widths \(\mathbf b\), chart
+cutoffs and the exceptional rows exactly as in the companion paper.
+The weighted conclusion of its theorem \emph{Common-time comparison}
+already takes the supremum over the phase width parameter of each
+retained row in \([0,B_0]\). It applies with the slowest rows selected
+in \(A\). Its separation hypothesis on the rows of \(A\) follows
+unchanged there from the small equal-sum count, since the sets of
+bounded combinations in each chart still have sumset size \(O(N)\)
+at fixed bounds. The \(o(N)\) exceptional summands cost at most
+\(2B_0/N\) each. The removal of chart cutoffs, mesh errors in
+\(\mathbf b\), and passage from a fixed prefix to the full
+structured part use Cauchy--Schwarz on events of small probability.
+Here
+\[
+ \int A(\mathbf r)^2\le 2B_0+4B_0^2
+\]
+by \eqref{residual:pairbound} and the unique choice at each
+centre. Thus the same errors still tend to zero.
+
+Let \(R^0,S^0\) be this partition and \(R_*,S\) any other as in the
+lemma. For a finite set \(D\) with \(|D+D|=O(N)\), Cauchy--Schwarz
+gives \(|D\cap R_*|^4\le |D+D| E_+(R_*)=o(N^4)\), and the same holds
+for \(R^0\). Applying this to each set of any fixed prefix of \(S^0\)
+and then using the tail bound gives \(|R_*\cap S^0|=o(N)\).
+Interchanging the partitions gives \(|R^0\cap S|=o(N)\).
+We may replace \(A,B\) by \(A\cap R^0,B\cap S^0\).
+Each removed row of \(B\) costs at most \(2/N\) in probability,
+so the weighted change is \(o(1)\) by the second moment.
+For \(A\), at a centre whose representative changes, the old
+representative \(v\) was removed and any new representative is faster.
+Both arcs lie within \(B_0/(Nv)\) of this centre. The change in
+the count therefore has \(L^1\) norm at most \(2B_0/N\) per
+removed row after summing over its centres. This proves the claim
+on any subsequence where the companion partition is available.
+Applying it to any putative failing subsequence proves the assertion
+on the original sequence.
+\end{proof}
+
+For later use, if \(H_{A,B}\) counts common active centres of \(A,B\)
+at radius \(1/N\), each centre once, then
+\begin{equation}\label{residual:shared}
+ \int H_{A,B}=o(1).
+\end{equation}
+Indeed at radius \(\lambda/N\) the overlap length at each common
+centre scales by \(\lambda\), for fixed \(0<\lambda\le1\). The
+scaled count is bounded by \(A(\lambda\mathbf1)J_B(\lambda\mathbf1)\).
+Its mean is at most \(4\lambda^2+o(1)\) by
+\eqref{residual:joint}. Divide by \(\lambda\) and let it decrease to
+zero. With all rows of \(A,B\) bounded by \(R_0T\), each common
+centre contributes at least \(2/(NR_0T)\) before scaling. Thus the
+number of such centres is \(o(NT)\) for fixed \(R_0\).
+
+\subsection{A strict majority on the highest speed scale}
+
+\begin{lemma}\label{residual:upper}
+Every minimal near cover has, on a subsequence, the split in
+Definition~\ref{residual:data}(i). In particular, its size divided by
+\(N\) stays strictly above \(1/2\) there.
+\end{lemma}
+
+\begin{proof}
+The union bound gives \(|W|\ge(1-o(1))N/2\). Take \(T\) to be
+the \(\lceil N/4\rceil\)-th largest speed, so \(T\gg N\).
+The change of any avoidance indicator under translation satisfies
+\begin{equation}\label{residual:slow}
+ \|F_B(\cdot+w)-F_B\|_1\le 2|w|\sum_{v\in B}v ,
+\end{equation}
+by summing the changes at the two ends of each of the \(v\) arcs.
+
+First \(W/T\) is upper tight. If it were not, we could pass to a
+subsequence and take \(J_N\to\infty\) so that
+\[
+ A=\{v>J_N^2T\},\qquad B=\{v\le J_NT\},\qquad
+ |A|\gg N,\quad |W\setminus(A\cup B)|=o(N),
+\]
+where both sets are restricted to \(W\).
+For example, take a subsequential limit of the measures
+\(N^{-1}\sum_{v\in W}\delta_{v/T}\) on \([0,\infty]\) with positive
+mass at infinity. Let \(J_N\) grow slowly through common continuity
+cutoffs \(J,J^2\) for the finite part. Here \(|A|\le N/4\).
+Use the average of half-length \(h=(NTJ_N^{3/2})^{-1}\).
+For \(A\) the parameter in \eqref{residual:average} is \(J_N^{1/2}\),
+and by \eqref{residual:slow} each shift of \(F_B\) by at most \(h\)
+has \(L^1\) error \(O(J_N^{-1/2})\). Its \(L^2\) error tends to zero
+too, since the indicator is bounded. Pairing with \(A(\mathbf1)\)
+using its bounded second moment gives
+\[
+ G_N(B)-o(1)\le\int F_B A(\mathbf1)
+      =G_N(B)\int A(\mathbf1)+o(1)\le\tfrac12 G_N(B)+o(1).
+\]
+The first inequality uses near coverage and the \(o(N)\) omitted
+rows. Minimality bounds \(G_N(B)\) away from zero, a contradiction.
+
+Now take a limit of the same measures and isolate the mass at zero
+by a slowly decreasing lower cutoff \(\xi_N\to0\). Put
+\(Z=W\cap(0,\xi_N T]\), \(W_f=W\setminus Z\), so \(W_f/T\) is tight
+and \(|W_f|\ge N/4\). Take \(H_N\to\infty\) sufficiently slowly that
+\(H_N\xi_N\to0\). The previous pairing argument with \(K_{H_N}\)
+gives, uniformly for deterministic radii \(0\le r_v\le1\),
+\begin{equation}\label{residual:fastpair}
+ \int F_Z W_f(\mathbf r)=G_N(Z)\int W_f(\mathbf r)+o(1).
+\end{equation}
+Here tightness gives the averaged \(L^1\) estimate above
+Lemma~\ref{residual:shorten}, and the unsmoothed retained count is
+bounded in \(L^2\) by the original one. At full widths near coverage
+forces the left side to be at least \(G_N(Z)-o(1)\).
+Minimality gives \(G_N(Z)\gg1\), whence
+\(\lim |W_f|/N\ge1/2\).
+
+In case of equality we have \(\int W_f(\mathbf1)\to1\), so
+Lemma~\ref{residual:loss}, first internally and then across \(W\),
+gives \(P_{\le KN}(W_f,W)=o_K(N^2)\) for each fixed \(K\).
+A fixed band \([aT,bT]\) contributes at least \(1/2\) of a unit to
+this mean by tightness. Reduce the radii of its retained rows to
+\((1-s)/N\). Together with the original \(Z\) arcs the unshortened
+representatives cover exactly the original union. Thus
+\eqref{residual:crossing} bounds the newly uncovered measure by
+\(\eta(s)+o_N(1)\) where \(\eta(s)=o(s)\), in the sense of a
+limsup in \(N\) first. Equation~\eqref{residual:fastpair} now gives
+\[
+ G_N(Z)-\eta(s)-o_N(1)
+ \le\int F_Z W_f(\mathbf r)\le (1-s/2)G_N(Z)+o_N(1).
+\]
+This fails for small fixed \(s>0\). The strict inequality follows.
+\end{proof}
+
+\subsection{A strict majority after removing additive structure}
+
+\begin{proposition}\label{residual:input}
+If H fails, there is a sequence as asserted in
+Theorem~\ref{residual:main}, with the additional properties
+\eqref{residual:direction}--\eqref{residual:shared}.
+\end{proposition}
+
+\begin{proof}
+Negate H with \(K=j,\ \rho_0=c_0=1/j\) and increasing \(N=N_j\).
+We obtain \(G_N(V)\to0\) and \(A_0\subseteq V\) of size
+\(\lceil N/2\rceil\) having \(o_K(N^2)\) pairs of height at most
+\(KN\) for every fixed \(K\). Take the minimal subtable and divide by
+its common divisor \(g_0\) as in the first input. Multiplication of
+time by \(g_0\) preserves Haar probability, and scaling both rows
+preserves \(L\). Every \(d[KN]\) in the divided table \(W\) lifts
+into \(g_0d[KN]\) in \(V\). Two rows in the latter window have
+height at most \(KN\), so it meets \(A_0\) in only \(o_K(N)\) rows,
+uniformly in \(d\). Consequently
+\begin{equation}\label{residual:window}
+ \sup_{d\ge1}|W\cap d[KN]|\le N/2+o_K(N)
+\end{equation}
+for each fixed \(K\). No size assumption on the intersection of
+\(A_0\) with the minimal subtable has been made.
+
+Apply Lemma~\ref{residual:upper} and the second input above. Pass to
+limits of the normalized sizes and set \(r_*=\lim|R_*|/N\).
+For any set \(B\) with \(|B+B|=O(N)\), Cauchy--Schwarz gives
+\begin{equation}\label{residual:smallset}
+ |R_*\cap B|^4\le |B+B| E_+(R_*)=o(N^4).
+\end{equation}
+In particular \(|R_*\cap d[KN]|=o_K(N)\) uniformly in \(d\).
+Suppose the number of internal pairs of height at most \(KN\) were
+\(\gg N^2\) on a subsequence. The minimality argument in
+Lemma~\ref{residual:loss} followed by Proposition~\ref{foldres:inverse}
+would contradict this window estimate. Hence the cross version
+of that lemma yields \eqref{residual:dispersed} apart from the size
+assertion.
+
+If \(r_*=0\), fix \(j\) large enough that \(|S_j|\gg N\).
+Since \(\lim |W|/N>1/2\), \eqref{residual:window} implies that each
+class in \eqref{residual:direction} omits at least \(\delta N\) rows
+of \(W\), for the same fixed \(\delta>0\) and all sufficiently large
+\(N\) depending on \(j\). Minimality gives the same lower bound
+\(c_\delta>0\) for its avoidance. Thus
+\[
+ c_*c_\delta\le\liminf_N G_N(S_j)
+ \le2\limsup_N |W\setminus S_j|/N.
+\]
+The right side tends to zero as \(j\to\infty\). This proves
+\(r_*>0\) and hence \(G_N(S)\gg1\) by minimality. From
+\eqref{residual:joint},
+\[
+ G_N(S)-G_N(W)\le\int F_S R_*(\mathbf1)
+    =G_N(S)\int R_*(\mathbf1)+o(1).
+\]
+It follows that \(r_*\ge1/2\).
+
+If \(r_*=1/2\), then \(|R_*\cap W_f|\gg N\) by
+Lemma~\ref{residual:upper}. Choose \(P\subseteq R_*\cap[aT,bT]\)
+of positive limiting proportion for fixed \(a,b\). The mean of the
+unshortened \(R_*\) representatives assigned to \(P\) is at least
+\(G_N(W\setminus P)-G_N(W)\ge u_0>0\). Indeed, if deleting \(P\)
+uncovers a point, some centre covering it must have been assigned
+to \(P\), since a slower representative outside \(P\) would still
+cover that point. Shorten exactly those representatives to radius
+\((1-s)/N\), keeping the full arcs of \(S\). The full cross bound
+\(P_{\le KN}(R_*,W)=o_K(N^2)\) allows
+Lemma~\ref{residual:shorten}, including crossings between two
+residual rows. Using \eqref{residual:joint} at these widths gives
+\[
+ G_N(S)-\eta(s)-o_N(1)
+ \le\int F_S R_*(\mathbf r)
+ \le (1-su_0)G_N(S)+o_N(1),\qquad \eta(s)=o(s).
+\]
+Again this is impossible for sufficiently small fixed \(s\).
+This proves the proposition without requiring a numerical lower bound
+for either strict majority.
+\end{proof}
+
+\section{A directed discrepancy at a single time}
+\label{residual:direct}
+
+We first prove Theorem~\ref{residual:main}(a). A comparison between
+short and wide arcs will do the work, without truncating a Fourier
+series. In particular we will know the sign before taking the sum
+over pairs.
+
+\subsection{The mass left to the probes}
+
+Fix the data of Definition~\ref{residual:data} and use the cuts of
+Section~\ref{residual:overview}. By minimality and
+\eqref{residual:slack} there is a uniform \(b_0>0\) such that
+\begin{equation}\label{residual:baseline}
+ G_N(X)\ge G_N(W\setminus Y)\ge b_0,\qquad
+ G_N(C)\ge G_N(W\setminus Y)\ge b_0 .
+\end{equation}
+The original representatives in \(Y\) assigned to \(P_0\) have total
+length
+\begin{equation}\label{residual:innermass}
+ \frac2N\sum_{y\in P_0}x_y^Y
+ \ \ge\ G_N(W\setminus P_0)-G_N(W)\ \ge\ u_0>0 .
+\end{equation}
+Indeed the centre of any hit lost by deleting \(P_0\) must have had
+its \(Y\)-representative in \(P_0\). The last inequality follows
+from \(|P_0|\ge\rho N/2\) and minimality. The same argument applied
+to any group of at least \(\rho N/2\) rows shows that its own
+representatives have total length bounded below, uniformly.
+
+Let \(0<s<\min(1/4,a/(6b))\). We shall use the following consequence
+of Lemma~\ref{residual:shorten} several times. In \(W\) use either
+all the \(Y\) arcs or just their representatives, together with the
+original \(X,Z\) arcs. Shorten the \(P_0\) arcs in that collection to
+phase radius \((1-s)/N\). The total avoidance after shortening is at
+most
+\begin{equation}\label{residual:budget}
+ 3G_N(W)+\eta(s)+o_N(1),\qquad \eta(s)=o(s)\quad(s\downarrow0).
+\end{equation}
+The error is taken at fixed \(s\), uniformly over cuts.
+Before shortening either collection has exactly the full union.
+For crossings we use \(P_0\subseteq R_*\) and
+\eqref{residual:dispersed} on \(R_*\times W\). Crossings within \(Y\)
+also enter this estimate.
+
+Use the radii \(r_y\) of Theorem~\ref{residual:main}(a), with
+shortening only for \(z=0\). For \(M>2\) define
+\[
+ \begin{aligned}
+ U(t)&=\sum_{y\in Y'}\sum_{l\in\Z} b_y(l)
+            \ind_{\{|N(yt-l)|\le r_y\}},\\
+ V_M(t)&=\sum_{y\in Y'}\sum_{l\in\Z} b_y(l)
+           \frac{r_y}{M}\ind_{\{|N(yt-l)|\le M\}},\qquad
+ \lambda=\int U=\int V_M=\frac2N\sum_{y\in Y'} r_y x_y^Y .
+ \end{aligned}
+\]
+These weights retain at most one unit at a centre. By
+Lemma~\ref{residual:occupation},
+\(\lim_{M\to\infty}\limsup_N\|V_M-\lambda\|_1=0\).
+Write the cost of the real truncations and ignored probes as
+\[
+                 e_N=2(|X\setminus X'|+|Y\setminus Y'|)/N .
+\]
+It has arbitrarily small upper limit by tightness and the bound on
+the ignored set.
+
+When \(z>0\), we have \(\lambda\le 2m_N/N=1-2z+o(1)\).
+At a time with \(F_C=1\), failure of \(U\) to register a hit costs
+at most \(G_N(W)+e_N\) in measure. Therefore
+\[
+ \int F_C(U-V_M)
+ \ \ge\ (1-\lambda)G_N(C)-G_N(W)-e_N-\|V_M-\lambda\|_1 .
+\]
+When \(z=0\), \eqref{residual:innermass} gives
+\(\lambda\le1+1/N-su_0\) by shortening before ignoring any probes.
+We now use \eqref{residual:budget}, and pay also for the omission
+of the slow rows. Thus
+\[
+ \int F_C(U-V_M)
+ \ \ge\ (su_0-1/N)b_0-\eta(s)-e_N-\|V_M-\lambda\|_1-o_N(1).
+\]
+In this last case fix \(s\) so small that
+\(\eta(s)<b_0u_0s/8\). In either case take sufficiently inclusive
+fixed real cutoffs, then \(M\) sufficiently large and fixed.
+For some \(c_1>0\) we have, eventually and uniformly,
+\begin{equation}\label{residual:positive}
+                    \int F_C(U-V_M)\ \ge\ c_1 .
+\end{equation}
+All bounds permit further enlargement of the real bands, if needed
+for the second test. We will use the same small \(s\) there, also
+when \(z>0\).
+
+\subsection{Integration over the avoidance intervals}
+
+For each \(y\in Y'\) put
+\[
+      Q_y(t)=\frac1{Ny}\sum_{l\in\Z}
+                      b_y(l)P_{r_y,M}\big(N(yt-l)\big).
+\]
+It is periodic, continuous, odd and piecewise linear. Periodicity
+and oddness use \(b_y(l+y)=b_y(l)=b_y(-l)\). Since
+\[
+ P'_{r,M}(u)=\ind_{\{|u|<r\}}-\frac rM\ind_{\{|u|<M\}}
+ \quad\text{almost everywhere},
+\]
+we have \(\sum_y Q_y'=U-V_M\). At \(N>2M\) at most one summand
+of any \(Q_y\) can be nonzero at a time. At the endpoint \(t_{xm}\)
+its integer is the actual nearest integer \(n'\) of the theorem,
+possibly outside the range \(0,\ldots,y-1\).
+
+On each open gap \((t_0,t_1)\) of \(C\), the integral of \(Q_y'\)
+is \(Q_y(t_1)-Q_y(t_0)\). Reflection interchanges starts and ends
+of gaps, preserves ownership by the least speed and negates \(Q_y\).
+Summing on real lifts of the gaps gives the exact identity
+\begin{equation}\label{residual:identity}
+ \int F_C(U-V_M)
+    = -\frac2N\sum_{x\in C,\ y\in Y'}\frac1y
+         \sum_{m=0}^{x-1} j^C_{x,m}\,b_y(n') P_{r_y,M}(u).
+\end{equation}
+The minus sign occurs because the right endpoint of a hit is the
+start of a gap. This also proves the identity for a nonnegative
+bounded function in place of \(F_C\) that vanishes off the gaps,
+is constant on each gap and is invariant under reflection. Multiply
+each owner label by the value on the gap. The same proof works for
+a constant probe mask \(b_y=1\).
+
+\subsection{Actual integer labels, zero residues and slow rows}
+
+Let \(g=\gcd(x,y),\ q=x/g,\ p=y/g\). For any contributing label
+\[
+     u=\frac Nq(pm-qn')+\frac yx,\qquad
+     |my-xn'+y/N|\le Mx/N .
+\]
+Each integer \(k=pm-qn'\) in this range determines \(m\bmod q\).
+All \(g=x/q\) lifts in \(0\le m<x\) occur, with \(n'\) determined
+by each lift. This statement is before any owner or representative
+test. The range has length \(2Mq/N\) in \(k\), so the number of
+labels is at most \(2Mx/N+g\). If a nonzero \(k\) occurs then
+\(g\le(y+Mx)/N\). Thus for \(x\nmid my\) the absolute cost per pair
+in \eqref{residual:identity} is
+\begin{equation}\label{residual:distinctcost}
+                   \ll_M \frac{1+x/y}{N^2}.
+\end{equation}
+These formulas allow all the lifts to receive different labels.
+
+For \(x\in X'\) and \(x\mid my\), \(y/x\le b'R\), so eventually
+\(u=y/x>0\). Such terms in \eqref{residual:identity} are nonpositive.
+When \(x\in Z\), the nearest integer can wrap around even on this
+zero residue. A positive contribution would require
+\(u=y/x-Ni\in(-M,0)\) for an integer \(i\ge1\).
+In that case \(g\le x\le y/(N-M)\). There are at most \(g\)
+zero-residue labels, so these positive contributions cost at most
+\(2/(N(N-M))\) per pair.
+
+Discard nonpositive zero-residue terms. The discarded pairs with
+\(L(x,y)\le D_NN\) cost at most \(o(1)\) by
+\eqref{residual:distinctcost}, the positive zero-residue bound and
+the choice of \(D_N\). For the remaining slow rows \(x<y\) we have
+\(g<y/(D_N N)\). Even the full count \(2Mx/N+g\) gives a total
+absolute cost for these pairs of
+\[
+         O\left(\frac{M\max(Z\cup\{0\})}{a'T}+\frac1{D_N}\right)
+            =o(1).
+\]
+Together \eqref{residual:positive} and \eqref{residual:identity}
+give \eqref{residual:right} with lower bound
+\((c_1-o(1))N/2\). Finally for every fast \(x\), if \(C=X'\cup Z\),
+\begin{equation}\label{residual:slowlabel}
+             j^C_{x,m}=j^{X'}_{x,m} F_Z(t_{xm}).
+\end{equation}
+Indeed a slow interior hit or a slow hit beginning here precludes
+a right gap. A slow hit ending here wins the tie. All slow speeds
+are smaller than every \(x\in X'\) for large \(N\).
+
+\subsection{Centring without losing the sign}
+
+For \((x,y)\in\mathcal H_N\), \(q\gg D_NN\). In any fixed bounded
+interval \(I\) the proportion of unmarked labels with \(u\in I\)
+is \(|I|/N+O(1/q)\), also after deleting \(x\mid my\). The
+representative predicate \(b_y(n')\) could select different labels
+on different parts of this interval. We therefore use the stronger
+Corollary~\ref{foldres:endpoint}.
+
+In fact if \(a_{xy}(d_1,d_2)\) is an arbitrary uniformly bounded
+real function of the two gcd labels, that corollary gives
+\begin{equation}\label{residual:centred}
+ \sum_{(x,y)\in\mathcal H_N}
+ \left|\frac1y\sum_{\substack{0\le m<x\\ x\nmid my}}
+    a_{xy}\big((m,x),(n',y)\big)P_{r_y,M}(u)\right|=o(N).
+\end{equation}
+To see this, restrict to \([-M,M]\) and approximate the odd kernel
+there to error \(\epsilon\) by an odd step function with a fixed
+finite number of intervals for both possible radii. One can include
+singleton endpoints or bound the contribution of each discontinuity
+by \(O(1/q)\) in row proportion. In the corollary take \(\theta=1\),
+and multiply the error by the bounded factor \(x/y\). The main term
+is zero since the integral of the step function vanishes. The
+approximation costs \(O_M(\epsilon N)+o(N)\) by the unmarked count
+on the support. Let \(\epsilon\downarrow0\).
+Now take \(a_{xy}=\bar j^C_x b_y(n')\), which has the required form.
+This proves the centred assertion of Theorem~\ref{residual:main}(a).
+All sums in that assertion have summands per pair bounded in absolute
+value by \(C_1/N\) for a fixed \(C_1\), by the label count. A signed
+sum at least \(cN\) over at most \(N^2\) pairs must have at least
+\(cN^2/(2C_1)\) pairs individually contributing at least \(c/(2N)\).
+This proves the multiplicity assertion too.
+
+\begin{corollary}[Two opposite intervals]\label{residual:mirror}
+The directed lower bound can also be tested with finitely many
+pairs of mirror intervals. In the centred or uncentred version one
+can restrict \(x/T,y/T\) to intervals, replace \(1/y\) by \(1/x\),
+and replace \(-P_{r_y,M}(u)\) by
+\(\ind_{\{-u\in I\}}-\ind_{\{u\in I\}}\), where \(I\subset(0,M]\)
+is an interval. For some choice from a fixed finite list the resulting
+sum is at least \(c' N\) with \(c'>0\).
+\end{corollary}
+
+\begin{proof}
+For \(0<\theta< r(1-r/M)\) the positive superlevel interval of
+\(P_{r,M}\) is
+\[
+       \left(\frac{\theta}{1-r/M},\ M(1-\theta/r)\right).
+\]
+Integrating the difference of its reflected and original indicators
+recovers \(-P_{r,M}\). A finite lower step approximation in the
+level variable with mesh \(\epsilon\) has uniform error at most
+\(2\epsilon\). The weight \(x/y\) is positive and bounded on the
+fixed bands. Approximate it uniformly by nonnegative constants on
+finitely many rectangles in \(x/T,y/T\), split also at the two
+cutoffs for \(P_0\). Endpoints of the speed intervals may be assigned
+according to membership in \(P_0\). They affect at most a bounded
+number of rows if a half-open convention is imposed instead.
+The total cost of the approximations is \(O_M(\epsilon N)+o(N)\).
+All coefficients in the resulting finite linear combination are
+nonnegative and have bounded sum. Take \(\epsilon\) sufficiently
+small and retain a term contributing in the stated direction.
+\end{proof}
+
+
+\subsection{When can the probe mask be omitted?}
+
+Here we keep the same fixed outer bands and a sequence of cuts.
+For a rational centre \(c\) let
+\[
+ h(c)=\#\{y\in Y':yc\in\Z\},\qquad
+ T_D^{\rm raw}=\frac1N\sum_{y\in Y'}\frac1y
+                    \#\{0\le l<y:h(l/y)>D\}.
+\]
+This is a tail of the original labels, weighted by inverse speeds.
+
+\begin{proposition}\label{residual:tail}
+In \(V_M\) replace \(b_y(l)\) by one, obtaining \(V_M^{\rm raw}\)
+with mean \(\lambda^{\rm raw}\). For \(3/4\le r_y\le1\),
+\[
+ \lim_{M\to\infty}\limsup_N
+       \|V_M^{\rm raw}-\lambda^{\rm raw}\|_1=0
+ \quad\Longleftrightarrow\quad
+ \lim_{D\to\infty}\limsup_N T_D^{\rm raw}=0 .
+\]
+Under this tail condition the discrepancy
+\eqref{residual:right}, including its centred version, holds with
+all \(b_y(n')=1\), for the same choice of radii and possibly larger
+fixed \(M\).
+\end{proposition}
+
+\begin{proof}
+For fixed \(D\), restrict to \(h(c)\le D\) and divide all weights
+by \(D\). The weights depend only on the denominator of each centre
+at a fixed row, and sum to at most one at any centre.
+Equation~\eqref{residual:wide} applies. After restoring the factor
+\(D\), the cost of the omitted part and its mean is at most
+\(4T_D^{\rm raw}\) in \(L^1\). Take \(N\), then \(M\), then \(D\)
+to infinity.
+Conversely there are at most \(b'TN/D\) distinct centres with
+\(h>D\), since \(\sum_{y\in Y'}y\le b'TN\). Their widened arcs are
+supported on a set of measure at most \(2Mb'/(a'D)\).
+That part of the count has mean at least \(3T_D^{\rm raw}/2\).
+Integrating the full nonnegative count minus its mean, at most two,
+over this set gives
+\[
+ \|V_M^{\rm raw}-\lambda^{\rm raw}\|_1
+       \ge \tfrac32 T_D^{\rm raw}-4Mb'/(a'D).
+\]
+Take the upper limit in \(N\), let \(D\to\infty\) at fixed \(M\),
+then \(M\to\infty\).
+
+For the last assertion the raw short count dominates \(U\). The
+raw mean still satisfies the same upper bounds used in
+\eqref{residual:positive}. Indeed at \(z=0\) shortening all original
+arcs of \(P_0\) saves at least \(su_0\) before ignoring any row.
+Hence \eqref{residual:positive} follows again and the ensuing argument
+applies with constant probe mask.
+\end{proof}
+
+The equivalence concerns the wide-arc comparison. Even when that
+comparison fails, the directed inequality itself could still hold.
+No such tail assumption enters the binary test below.
+
+
+\section{A correlation at linear Fourier multipliers}
+\label{residual:spectrum}
+
+We now remove the representative mask on the probe side and the slow
+rows on the complement side. We pay for this by allowing the mark at
+a fast endpoint to depend on nearby times. First we establish a
+signed correlation with the whole fast avoidance function and a
+local average derived from it. All Fourier coefficients use
+\(\widehat f(h)=\int_\T f(t)\exp(-2\pi iht)\,dt\).
+
+\subsection{Two choices of weight on the gaps}
+
+The symbol \(F\) in this section has either of two meanings.
+In the first version take \(F=F_X\). In the second take \(F=F_{X'}\).
+In both set \(E=F_Z\) and
+\[
+ B_H=K_H\left(\frac1{\max(\epsilon,K_H F)}\right),\qquad
+ A_0=F B_H,\qquad 0<\epsilon<1 .
+\]
+For the first version use \(A=A_0\). For the second version use
+\[
+ A(t)=
+ \begin{cases}
+     \inf_{u\in I} B_H(u)&t\in I,\quad I\text{ an open gap of }X',\\
+     0&F(t)=0 .
+ \end{cases}
+\]
+Both functions depend only on the indicated fast complement and the
+chosen constants. They are even, since reflection takes gaps to gaps.
+Use the raw probe radii
+\[
+ \sigma_y=
+ \begin{cases}
+    1-s& y\in P_0,\\
+    1& y\notin P_0 .
+ \end{cases}
+\]
+Here \(P_0\) is shortened in both cases \(z>0\) and \(z=0\), unlike
+the single-time test. For any \(D\subseteq Y\) write
+\[
+ f_D(t)=\sum_{y\in D}\ind_{\{\|yt\|\le1/N\}},\qquad
+ g_D(t)=f_D(t)-\sum_{y\in D}\ind_{\{\|yt\|\le\sigma_y/N\}} .
+\]
+We never need a bound on the second moment of the raw count \(f_D\).
+
+\begin{lemma}[Local normalization]\label{residual:normal}
+For \(L>H\) both versions satisfy
+\[
+ F\le A\le A_0\le F/\epsilon,\qquad
+ \int A_0=\int\min(1,K_H F/\epsilon),\qquad
+ K_L A\le 1+H/L .
+\]
+For any \(\delta>0\) one can take first \(\epsilon\) sufficiently
+small, then a sufficiently large fixed \(R\) in the second version,
+then \(H\) sufficiently large and fixed so that, uniformly over cuts,
+\begin{equation}\label{residual:normmass}
+                    \int EA\ge \int E-\delta-o_N(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The bounds involving \(F\) follow from \(1\le B_H\le1/\epsilon\).
+Self-adjointness of the averaging operator gives the formula for the
+integral. Integrate \(A_0\) over an interval of half-length \(Le\)
+on the real line. Exchange integration in \(t\) and in the centre
+\(u\) of the average. For each \(u\), the integral in \(t\) is
+bounded by \(K_H F(u)/\max(\epsilon,K_H F(u))\le1\), and only
+centres in the interval enlarged by \(He\) at each end occur.
+This proves the bound on \(K_LA\).
+
+Similarly, \eqref{residual:slow} gives
+\[
+ \left|\int E A_0-\int E\min(1,K_H F/\epsilon)\right|
+       \le \frac{2He}{\epsilon}\sum_{v\in Z} v=o_N(1)
+\]
+for fixed \(H,\epsilon\). We have \(F\ge F_X\) and
+\(|X|\le N/2\). Apply Lemma~\ref{residual:blank} to the tight family
+of all \(X\), choosing \(\epsilon\) small and \(H\) large. This proves
+\eqref{residual:normmass} with \(A_0\) and error \(\delta/2\).
+
+For the second version fix \(R\) so that \(|X'|\ge\rho N/2\), before
+taking \(H\) large. In the coordinate \(u=t/e\) the Lipschitz constant
+of \(B_H\) is at most \(1/(H\epsilon)\), by comparing the integrating
+intervals. On a gap \(I\) with \(|I|/e\le\sqrt H\) the loss in passing
+to its infimum is thus at most \(1/(\epsilon\sqrt H)\).
+On the middle half of a longer gap, \(K_{\sqrt H/4}X'(\mathbf1)=0\)
+almost everywhere. The mean of this retained count is uniformly
+bounded below by the argument of \eqref{residual:innermass}.
+Its average differs from the mean by a quantity tending to zero in
+\(L^1\) as \(N\), then \(H\), tend to infinity. This follows from
+\eqref{residual:average} with \(T_*=T/R\) and parameter
+\(\sqrt H/(4R)\), by a diagonal sequence if the iterated assertion
+fails. Hence the total length of all longer gaps, twice that of their
+middle halves, tends to zero in this order. The cost there is at
+most \(1/\epsilon\) times that length. This proves the remaining
+assertion. No pointwise positive lower bound on \(K_H F\) was used.
+\end{proof}
+
+\begin{proposition}[A signed time integral]\label{residual:integral}
+Put \(\mathcal D=I-K_{L_0}\) with \(L_0>H\).
+There are fixed parameters and a number \(\gamma_0>0\) such that
+in both versions, for every sufficiently large fixed \(L_0\),
+\begin{equation}\label{residual:diff}
+        \int(\mathcal D A) f_{Y'}-\int(\mathcal D F)g_{Y'}
+                 \ge\gamma_0
+\end{equation}
+eventually, uniformly over the cuts of the theorem.
+The assertion also holds with all of \(Y\) in place of \(Y'\).
+\end{proposition}
+
+\begin{proof}
+Begin with \(f=f_Y,\ g=g_Y\) and \(\mu=\int f=2m_N/N\).
+The slow union bound gives
+\(\int E\ge1-2|Z|/N\ge\mu-1/N\).
+We have the pointwise inequality
+\begin{equation}\label{residual:raw}
+      Af-Fg\ \ge\ AE-FE\ind_{\{f-g=0\}}-AE\ind_{\{f=0\}} .
+\end{equation}
+Indeed if \(f-g\ge1\) the left side is at least \(A\). If \(f=g>0\)
+it is at least \(A-F\), and if \(f=0\) the right side is nonpositive.
+The middle term on the right costs at most
+\(3G_N(W)+\eta(s)+o_N(1)+2|X\setminus X'|/N\), by
+\eqref{residual:budget}. The last term costs at most
+\((G_N(W)+2|X\setminus X'|/N)/\epsilon\). The terms with
+\(X\setminus X'\) are unnecessary for the first version. In
+particular \(\eta(s)\) is paid without a factor \(1/\epsilon\).
+We have applied \eqref{residual:raw} directly to the chosen \(A\).
+An \(L^1\) error in replacing it by a gap infimum could not simply
+be multiplied by \(f\).
+
+The raw \(g\) dominates the difference of the original and shortened
+counts of the \(Y\)-representatives on \(P_0\). That difference has
+mean at least \(su_0\). Applying \eqref{residual:average} to the two
+counts with \(T_*=aT\), averaging parameter \(aL_0\), and using
+\(0\le F\le1\), we obtain
+\[
+                \int (K_{L_0}F)g\ge b_0su_0-\delta-o_N(1)
+\]
+for all sufficiently large fixed \(L_0\). This is again the iterated
+form of \eqref{residual:average}, using \eqref{residual:baseline}.
+The other averaged term satisfies
+\(\int(K_{L_0}A)f\le(1+H/L_0)\mu\). Combining with
+\eqref{residual:normmass} gives
+\[
+ \begin{aligned}
+ \int(\mathcal D A) f-\int(\mathcal D F)g
+ \ \ge\ & b_0su_0-\eta(s)-2\delta-\mu H/L_0\\
+ &{}-2(1+1/\epsilon)|X\setminus X'|/N-o_N(1).
+ \end{aligned}
+\]
+Replacing \(Y\) by \(Y'\) costs at most
+\(4|Y\setminus Y'|/(N\epsilon)+4s|P_0\setminus Y'|/N\) by the
+supremum bounds on the two differences.
+
+For precision take \(s\) with \(\eta(s)<b_0su_0/8\), then
+\(\delta=b_0su_0/16\). Choose \(\epsilon\) as in
+Lemma~\ref{residual:normal}, and the real cutoffs \(R,a',b'\)
+so that all truncation costs combined are eventually at most
+\(b_0su_0/8\). Take \(H\) as required in the lemma, then \(L_0\)
+large enough that \(\mu H/L_0\le b_0su_0/8\).
+There is a fixed positive margin, as claimed.
+\end{proof}
+
+
+\subsection{Removing the two ends of the spectrum}
+
+On the phase circle write
+\[
+ D_j(t)=\sum_{l=0}^{j-1}\exp(2\pi ilt),\qquad
+ P_j=|D_j|^2/j,\qquad
+ B^{\rm ph}_j=\frac{P_j^2}{\int P_j^2},\qquad
+ V^{\rm ph}_j=2P_{2j}-P_j .
+\]
+These phase kernels will be used only in this and the next section.
+Take fixed \(0<d<C_{\rm f}/4\), and
+\[
+ m_0=\lfloor dN\rfloor,\qquad M_0=\lfloor C_{\rm f}N/2\rfloor,\qquad
+ \Phi_N(k)=(1-\widehat V^{\rm ph}_{m_0}(k))\widehat B^{\rm ph}_{M_0}(k).
+\]
+For \(k>0\) and \(r=1,1-s\), set
+\begin{equation}\label{residual:coeff}
+ \begin{gathered}
+   a_r(k)=\Phi_N(k)\frac{N\sin(2\pi kr/N)}{\pi k},
+       \qquad \alpha(k)=a_1(k),\qquad \beta_y(k)=a_1(k)-a_{\sigma_y}(k),\\
+   w(h)=1-\frac{\sin(2\pi hL_0/(NT))}{2\pi hL_0/(NT)},\qquad w(0)=0 .
+ \end{gathered}
+\end{equation}
+In particular \(\beta_y\) vanishes outside the inner band. All these
+weights are prescribed by the fixed parameters and the scales.
+They do not depend on the endpoint labels.
+
+\begin{theorem}[Linear multipliers]\label{residual:band}
+With the choices above, one may take \(L_0\) sufficiently large,
+then \(C_{\rm f}\) sufficiently large and \(d>0\) sufficiently small,
+all fixed, so that in both versions
+\begin{equation}\label{residual:linearsum}
+ \sum_{y\in Y'}\sum_{dN\le k\le C_{\rm f}N} w(ky)
+    \left(\alpha(k)\operatorname{Re}\widehat A(ky)
+           -\beta_y(k)\operatorname{Re}\widehat F(ky)\right)
+      \ge \gamma N
+\end{equation}
+with fixed \(\gamma>0\), uniformly over the permitted cuts for
+sufficiently large \(N\). We have
+\(|\alpha(k)|\le2,\ |\beta_y(k)|\le4,\ 0\le w\le2\).
+At least \(\gg N\) rows have inner sum at least a positive constant.
+When \(\max W\le N^{C_0}\) for some fixed \(C_0\), there are
+\(N^{2-o(1)}\) distinct positive frequencies \(h=ky\asymp NT\)
+at which one of the two signed terms is positive and its corresponding
+Fourier coefficient has magnitude \(N^{-1+o(1)}\).
+\end{theorem}
+
+\begin{proof}
+The Fourier coefficients of \(P_j\) are \((1-|k|/j)_+\). Thus
+\(\widehat V^{\rm ph}_{m_0}\) equals one on \(|k|\le m_0\), equals
+zero on \(|k|\ge2m_0\) and stays in \([0,1]\).
+Also \(B^{\rm ph}_{M_0}\) is nonnegative with integral one and
+Fourier support in \(|k|\le 2M_0-2\). Its coefficients are
+nonnegative by convolution of the two triangles. Consequently
+\(0\le\Phi_N\le1\), giving the bounds of the theorem.
+We will use
+\[
+ \int_\T\|t\|B^{\rm ph}_j(t)\,dt\ll1/j,\qquad
+ \|P_j'\|_1\ll j,\qquad \|V^{\rm ph}_j\|_1\le3 .
+\]
+For the first estimate, \(\int P_j^2\asymp j\) by summing the
+squared triangles and
+\(|D_j(t)|\le\min(j,1/(2\|t\|))\) by the geometric sum.
+Split the integral at \(\|t\|=1/j\). For the second,
+\(2\|D_j\|_2\|D_j'\|_2/j\ll j\) by orthogonality.
+The third follows from positivity and normalization of \(P_j\).
+
+Let \(\phi_r=\ind_{\{\|t\|\le r/N\}}\) on the phase circle, put
+\(\psi_r=B^{\rm ph}_{M_0}*\phi_r\), and replace \(\phi_r\) by
+\(\psi_r-V^{\rm ph}_{m_0}*\psi_r\). First,
+\(\|\psi_r-\phi_r\|_1\ll1/M_0\) by the translation bound for an
+interval and the first moment just proved. As \(y\) is an integer,
+substitution \(t\mapsto yt\) preserves the error. The total cost
+of the first replacement in \eqref{residual:diff} is
+\(O(1/(\epsilon C_{\rm f}))\).
+For the second replacement transfer the self-adjoint operator
+\(\mathcal D\) to the probe side. With
+\(R_r=V^{\rm ph}_{m_0}*\psi_r\) one has
+\(\|R_r'\|_1\ll m_0/N\) by differentiation of the first factor.
+Consequently
+\[
+       \sum_{y\in Y'}\|\mathcal D[R_r(y\cdot)]\|_1
+             \ll \sum_{y\in Y'}\frac{L_0y}{NT}\frac{m_0}N
+             \ll b'L_0d .
+\]
+The same bound holds with the radius varying by row.
+The total error after multiplication by \(A,F\) can thus be made
+smaller than half the margin in \eqref{residual:diff}, in the
+stated order of choices. These choices can be made with any larger
+fixed lower bound on \(L_0,C_{\rm f}\) and any smaller positive
+upper bound on \(d\), in that order.
+
+Now \(\mathcal D\) has multiplier \(w\), and the replaced interval
+has coefficient \(a_r(k)/N\) at \(k>0\) and zero constant term.
+Combining positive and negative frequencies makes the integral
+\(2/N\) times the left side of \eqref{residual:linearsum}. This gives
+the lower bound. Each replaced interval has \(L^1\) norm at most
+\(8/N\), so this same integral representation bounds each inner
+sum in absolute value by \(O(1/\epsilon)\). This proves the claim
+about the number of rows.
+
+For polynomial height, any \(h=ky\) has at most
+\(\tau(h)=N^{o(1)}\) representations in the sum, where \(\tau\)
+counts positive divisors. Indeed for fixed \(\nu>0\),
+\(j+1\le p^{\nu j}\) for all \(j\ge1\) at primes \(p\ge 2^{1/\nu}\).
+For each of the finitely many smaller primes a constant factor
+suffices. Multiplication gives \(\tau(h)\ll_\nu h^\nu\), and
+\(h\le C_{\rm f}N^{C_0+1}\). By Parseval, for \(D=A,F\) we have
+\(\sum_h|\widehat D(h)|^2\le\epsilon^{-2}\). For fixed \(\nu>0\)
+the terms with \(|\widehat D(h)|>N^{-1+\nu}\) therefore cost at
+most \(O_\epsilon(N^{1-\nu+o(1)})\) in absolute sum, using
+\(|\widehat D(h)|\le N^{1-\nu}|\widehat D(h)|^2\) there.
+The terms with \(|\widehat D(h)|<N^{-1-\nu}\) cost
+\(O_{C_{\rm f}}(N^{1-\nu})\) by the number of summands.
+At least \(\gg N\) positive weight remains from the two terms.
+Each frequency supplies at most \(N^{-1+\nu+o(1)}\) of this,
+so at least \(N^{2-\nu-o(1)}\) different positive frequencies
+are necessary. Letting \(\nu\) decrease sufficiently slowly gives
+the last assertion.
+\end{proof}
+
+In particular we recover the version with \(Y'=Y\), \(F=F_X\)
+and \(\sigma_y=1-s\) for every probe by selecting \(Y\) inside
+\(S_*\cap[aT,bT]\). We may initially choose \([a,b]\) so that
+\(|W_f\setminus[aT,bT]|<\rho N/2\) eventually. This leaves enough
+rows for such a choice by \eqref{residual:slack}. A cut controlling
+all fixed rational ratios will require the more general formulation.
+
+
+\begin{figure}[htbp]\centering
+\input{../figures/remaining-obstructions/frequency.tex}
+\caption{Two uses of linear scale. The Fourier conclusion does not by itself identify a speed pair. Here \((x,y)\) denotes the gcd.}
+\end{figure}
+
+\section{From the frequency band to finite binary tests}
+\label{residual:finite}
+
+We use the second version of Theorem~\ref{residual:band}.
+The functions \(A-F\) and \(F\) are constant and nonnegative on
+every gap of \(X'\) and vanish elsewhere. Define two right-endpoint
+labels, both set to zero off the owned endpoints,
+\[
+     \ell^0_{x,m}=j^{X'}_{x,m},\qquad
+     \ell^1_{x,m}=\inf_{t\in I}B_H(t)-1
+           \quad\text{if }j^{X'}_{x,m}=1 .
+\]
+Here \(I\) is the gap starting at \(t_{xm}\).
+Thus \(\ell^0\) and \(\ell^1\) are the jumps of \(F\) and \(A-F\)
+there. A value at the endpoint itself would give the wrong trace.
+
+\subsection{The kernel and its sign}
+
+For \(r\in\{1,1-s\}\) put
+\[
+ \mathcal P_{r,y,N}(v)
+      =\sum_{k>0}\frac{w(ky)a_r(k)}{2\pi k}\sin(2\pi kv).
+\]
+Let \(\mathcal S\) denote the left side of
+\eqref{residual:linearsum}. Regrouping gives coefficients \(a_1\)
+on \(A-F\) and \(a_{\sigma_y}\) on \(F\). For an even piecewise
+constant \(D\) with these gaps and jumps \(\ell\) at their starts,
+integration of the cosine on each gap gives
+\[
+ \operatorname{Re}\widehat D(h)
+    =-\frac{2}{2\pi h}\sum_{x,m}\ell_{x,m}\sin(2\pi h t_{xm})
+       \qquad (h>0).
+\]
+The factor two uses reflection before restricting any labels.
+Consequently
+\begin{equation}\label{residual:jump}
+ \begin{aligned}
+ \mathcal S=-2\sum_{x\in X',\,y\in Y'}\frac1y\sum_{m=0}^{x-1}
+   \big(&\ell^1_{x,m}\mathcal P_{1,y,N}(v_{xym})\\
+       &{}+\ell^0_{x,m}\mathcal P_{\sigma_y,y,N}(v_{xym})\big),
+     \qquad v_{xym}=\frac{my}{x}+\frac{y}{Nx}.
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{residual:kernel}
+The choices of \(L_0,C_{\rm f},d\) in Theorem~\ref{residual:band}
+can be made so that for both radii, \(a'T\le y\le b'T\) and
+\(a'/R\le z_1\le b'R\),
+\begin{equation}\label{residual:kernelsign}
+ \mathcal P_{r,y,N}(z_1/N)\ge\tfrac14\min(r,z_1)
+\end{equation}
+for all sufficiently large \(N\).
+For fixed parameters uniformly on \(\T\),
+\begin{equation}\label{residual:kerneldecay}
+             |\mathcal P_{r,y,N}(v)|\ll (1+N\|v\|)^{-2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First replace \(w\) and \(\Phi_N\) by one for all positive integers.
+At \(z_1/N\) the resulting sum equals
+\[
+ \sum_{k=1}^{\infty}
+        \frac{N\sin(2\pi kr/N)\sin(2\pi kz_1/N)}{2\pi^2 k^2}
+       =\tfrac12\min(r,z_1)-rz_1/N
+\]
+for \(N>r+z_1\). This follows from the cosine difference identity
+and the Fourier series
+\(\sum_{k\ge1}\cos(2\pi kt)/k^2=\pi^2(t^2-t+1/6)\) on \([0,1]\).
+The latter follows by integrating twice by parts for the
+coefficients of the continuous periodic extension of the quadratic,
+with absolute convergence. For either the original or the replaced
+series, \(k>QN\) costs \(O(1/Q)\), and \(k<\tau N\) costs
+\(O_{b',R}(\tau)\) by the sine bounds. Choose \(Q\) large and
+\(\tau\) small so these errors are small compared with
+\(\min(1-s,a'/R)\). On the remaining range,
+\[
+ |1-w(ky)|\ll1/(\tau a'L_0),\qquad
+ |1-\widehat B^{\rm ph}_{M_0}(k)|\ll Q/C_{\rm f},\qquad
+ \widehat V^{\rm ph}_{m_0}(k)=0\quad(2d<\tau).
+\]
+The middle bound uses the first distance moment from the preceding
+proof. The sum of absolute values of the unfiltered terms on this
+range is bounded independently of \(N\). Taking \(L_0,C_{\rm f},d\)
+in the prescribed order proves \eqref{residual:kernelsign}.
+
+For the decay let \(\Delta\) be the first forward difference on
+integer sequences. The sine coefficients are \(1/N\) times
+\(\Phi_N(k)\) times a smooth function of \(k/N\), whose derivatives
+up to order two are uniformly bounded. Indeed with \(\nu=y/T\)
+this function on \([d,C_{\rm f}]\) is
+\[
+ \left(1-\frac{\sin(2\pi L_0\nu t)}{2\pi L_0\nu t}\right)
+             \frac{\sin(2\pi rt)}{2\pi^2 t^2}.
+\]
+Multiply by a smooth cutoff equal to one there and supported on
+\([d/2,2C_{\rm f}]\). The sequence \(1-\widehat V^{\rm ph}_{m_0}\)
+has first difference \(O(1/N)\) and second difference with
+\(\ell^1\) norm \(O(1/N)\) by piecewise linearity.
+For \(\widehat B^{\rm ph}_{M_0}\) use the convolution of two
+triangles \(b=\widehat P_{M_0}\) divided by \((b*b)(0)\asymp M_0\).
+Since \(\|b\|_\infty=1,\ \|\Delta b\|_1=2\), putting one difference
+on each factor gives the second-difference bound, and putting one
+on a single factor gives the first. By the difference product rule
+the coefficient sequence extended by zero has second difference with
+\(\ell^1\) norm \(O(N^{-2})\). Its own \(\ell^1\) norm is \(O(1)\).
+Multiplying the exponential sum by \((1-\exp(2\pi iv))^2\) and
+taking the imaginary part of the original sum gives the claimed
+decay.
+\end{proof}
+
+\subsection{All lifts and the row mean}
+
+In \eqref{residual:jump} the terms with \(x\mid my\) have
+\(v_{xym}=y/(Nx)\bmod 1\). They are nonpositive as a whole by
+\eqref{residual:kernelsign}. This sign uses the sum over \(k\).
+Individual Fourier summands can have either sign. We can therefore
+discard the zero residues in proving a lower bound.
+
+For every pair, with \(q=x/\gcd(x,y)\), the residues
+\(my/x\bmod1\) run over the \(q\) grid points with \(x/q\)
+repetitions each. Each of the two kernels on the nonzero residues
+then contributes in absolute value per pair at most
+\begin{equation}\label{residual:gridcost}
+ \ll \frac{x}{yq}\sum_{i\ge1}(1+Ni/q)^{-2}\ll\frac1N .
+\end{equation}
+Indeed the shift in \(N\)-scaled coordinates is bounded by \(b'R\)
+and costs a fixed factor in \eqref{residual:kerneldecay}. The sum is
+at most \(q/N\) by integration. Thus removing the \(o(N^2)\) pairs
+outside \(\mathcal H_N\) costs \(o(N)\).
+
+For the remaining pairs \(q\gg D_NN\), so \(q>C_{\rm f}N\)
+eventually. Over all \(m\), the sum of
+\(\exp(2\pi ikmy/x)\) vanishes for \(1\le k\le C_{\rm f}N\),
+since \(q\nmid k\). Hence we may restore the zero residues,
+subtract \(\bar\ell^i_x\) from each label \(\ell^i_{x,m}\) on the
+full grid and remove the zero residues again. Each of the two
+changes of grid costs at most \(O(x/(yq))\) per pair, totalling
+\(O(N/D_N)=o(N)\). We still have a lower bound of order \(N\).
+The bars are averages over the original \(x\) labels, even when
+only a small fraction of those labels are read in the test.
+
+\begin{proposition}[A finite family of intervals]\label{residual:rect}
+For some fixed finite list of triples \(I_1,I_2,J\) of bounded
+half-open intervals, one triple and one \(i\in\{0,1\}\) satisfy
+\eqref{residual:binary} with label \(\ell^i\) in place of \(\ell\).
+The lower bound is uniform over all permitted cuts, allowing the
+choice from the list to depend on the cut and \(N\).
+\end{proposition}
+
+\begin{proof}
+Let \(w'=N\langle my/x\rangle\).
+Repeating \eqref{residual:gridcost} over \(i\ge J_0 q/N\)
+shows that \(|w'|\ge J_0\) costs \(O(1/(NJ_0))\) per pair on
+\(\mathcal H_N\), for fixed \(J_0\ge2\) and large \(N\).
+Take \(J_0\) sufficiently large and restrict to \([-J_0,J_0)\),
+charging the far endpoint to this tail.
+
+Write \(\xi=x/T,\ \nu=y/T\). After factoring out \(1/x\) the
+coefficient of each centred label is
+\[
+           -2(\xi/\nu)\,
+            \mathcal P_{r,\nu T,N}\big((w'+\nu/\xi)/N\big).
+\]
+In this expression the trigonometric formula defining
+\(\mathcal P\) extends to real \(\nu T\). On the compact ranges
+the expression is uniformly bounded and uniformly Lipschitz in
+\(\xi,\nu,w'\) at either fixed \(r\). Differentiation of the sine
+or of \(w(k\nu T)\) costs a bounded factor because \(k/N\) lies
+in \([d,C_{\rm f}]\), and the remaining coefficients have bounded
+absolute sum. First divide \(\nu\) according to membership in the
+inner band. A boundary at a speed cutoff changes at most one row,
+costing \(O(1)\) by \eqref{residual:gridcost}. We can therefore use
+half-open intervals throughout.
+
+A sufficiently fine fixed rectangular mesh approximates these
+coefficients uniformly to any prescribed error \(\epsilon'>0\).
+Only the values of the constants on the rectangles may depend
+on \(N\). The number of labels in the compact interval of \(w'\)
+is \(O_{J_0}(x/N)\) per pair, since the full grid has multiplicity
+\(x/q\) and \(q\gg D_NN\). The total error is \(O_{J_0}(\epsilon'N)\).
+Choose \(\epsilon'\) small enough to keep a positive margin.
+The resulting sum is a fixed finite linear combination with bounded
+coefficients of the proposed signed counts. The triangle inequality
+gives the assertion.
+\end{proof}
+
+
+\subsection{Approximating a gap weight by binary readings}
+
+\begin{lemma}\label{residual:bits}
+For any fixed \(\delta>0\), the label \(\ell^1_{x,m}\) is uniformly
+approximable to within \(\delta\) by a fixed finite real linear
+combination of the labels
+\begin{equation}\label{residual:shift}
+       j^{X'}_{x,m}\prod_{h\in\mathcal A}F_{X'}(t_{xm}+he),
+          \qquad \mathcal A\subset\Q\text{ finite}.
+\end{equation}
+The coefficients and the sets of shifts can be chosen independently
+of the table, cut, \(N,x,m\), once the fixed parameters are chosen.
+\end{lemma}
+
+\begin{proof}
+At an owned endpoint use \(u=(t-t_{xm})/e\). Every connected
+component of the closed union of the hits of \(X'\) has length at
+least \(2/R\) in this coordinate, since each individual arc does.
+Let \(g\) be the length of the following gap in this coordinate.
+When \(g\ge4H\), \(B_H\) equals one at \(u=2H\) because every
+interval used by the two averages lies in the gap up to its boundary.
+Since \(B_H\ge1\), in all cases its infimum on the open gap equals
+the minimum of its continuous extension on \([0,\min(g,4H)]\).
+
+Take a rational mesh \(0<h_0<\min(1,1/R)\).
+Read \(F=F_{X'}\) at the positive mesh points up to \(4H\).
+Take the initial run of consecutive ones and include the origin
+as a point at which to evaluate \(B_H\). This set is within
+Hausdorff distance \(h_0\) of the required closed interval. Indeed
+the first following hit component cannot be skipped by the mesh,
+even if the first positive reading already lies on it.
+Thus the minimum changes by at most \(h_0/(H\epsilon)\).
+
+At every selected point we can also evaluate \(B_H\) to uniform
+accuracy using only the binary readings on the mesh in
+\([-6H-2,6H+2]\). Extend the readings as a nearest-mesh-point
+step function. On every interval of length \(2H\) the number of
+changes of \(F\) is \(O(1+HR)\), by the lower bound on hit component
+lengths. The integral of the approximation error on such an interval
+is therefore \(O((1+HR)h_0)\), including possible equality at mesh
+points. The inner average costs \(O((1+HR)h_0/H)\), the truncated
+reciprocal has Lipschitz constant \(\epsilon^{-2}\), and the outer
+average does not increase the resulting supremum error.
+For sufficiently fine mesh we thus obtain \(\ell^1_{x,m}\) within
+\(\delta\) by evaluating a fixed function of finitely many bits,
+subtracting one and multiplying by \(j^{X'}_{x,m}\).
+
+For a finite set of bits \(b_i\), any real-valued function is the
+sum of its values on strings times their indicators
+\(\prod_{i:b_i^*=1}b_i\prod_{i:b_i^*=0}(1-b_i)\). Expanding the latter
+factors gives exactly a finite linear combination of
+\eqref{residual:shift}, including the empty product.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{residual:main}(b)]
+If Proposition~\ref{residual:rect} chooses \(\ell^0\), use the empty
+product. Otherwise apply Lemma~\ref{residual:bits} and subtract the
+full row mean on each term. This doubles the uniform approximation
+error at most. For each fixed \(J\) only \(O_J(x/N)\) labels per
+pair are read, so the aggregate cost is \(O_J(\delta N)\).
+Choose \(\delta\) sufficiently small after fixing the finite list in
+Proposition~\ref{residual:rect}. At least one signed count in the
+linear combination then has absolute value \(\gg N\). Its sign may
+depend on the cut. The per-pair bound \(O_J(1/N)\) gives the
+multiplicity assertion as in the proof of part (a).
+\end{proof}
+
+On the sequence constructed in Proposition~\ref{residual:input},
+\(T\) is itself an integer speed. The shifted reading for any fixed
+\(h\in\Q\) can be made by the exact tests
+\[
+       \dist\big(v(Nm+1)+hvx/T,\ Nx\Z\big)>x
+                    \qquad(v\in X').
+\]
+Clearing denominators makes these integer inequalities.
+The ownership test is \eqref{residual:mark}, including the two
+different rules for left and right equality.
+
+\section{Choosing a cut to control fixed rational ratios}
+\label{residual:cuts}
+
+The pair threshold in the sums of Theorem~\ref{residual:main} does
+not control a third row. A complement row at a fixed rational ratio
+to a probe can block a positive proportion of the labels being
+tested, even when the row whose endpoint we read has very high
+reduced height relative to the probe. We first show how to choose
+a cut suppressing this source of bias on the extracted sequence.
+
+\begin{proposition}\label{residual:cut}
+Under Definition~\ref{residual:data} there are permitted cuts
+\(Y=Y_N\) such that for every fixed \(B\)
+\[
+       \#\{(y,v)\in Y\times(W\setminus Y):L(y,v)\le B\}=o_B(N).
+\]
+For these cuts there are exceptional sets \(E_N\subseteq Y\)
+of size \(o(N)\) and \(B_N\to\infty\) such that
+\begin{equation}\label{residual:min}
+            \min_{y\in Y\setminus E_N,\,v\in W\setminus Y}
+                       L(y,v)>B_N .
+\end{equation}
+Both conclusions of Theorem~\ref{residual:main} continue to hold
+for \(Y'\) defined with these exceptional sets.
+\end{proposition}
+
+\begin{proof}
+Fix a positive rational ratio \(r\). For \(y\in S_*=R_*\cap W_f\),
+the number with \(ry\in Z\) is \(o(N)\), since \(ry=o(T)\)
+there and \(W_f/T\) is tight. If \(ry\in S_j\), each set \(D\)
+of the fixed prefix cover gives \(|r^{-1}D+r^{-1}D|=O_j(N)\).
+Equation~\eqref{residual:smallset}, which uses only the energy
+hypothesis, gives \(o_j(N)\) such \(y\). Let \(j\to\infty\)
+using \(|S\setminus S_j|\) for the remaining image points.
+Thus \(ry\in W\setminus S_*\) occurs for only \(o(N)\) rows.
+There are at most \(B^2\) reduced ratios of height at most a fixed
+integer \(B\), so the corresponding edges from \(S_*\) to its exterior
+are \(o_B(N)\).
+
+Inside \(S_*\), group rows by the product of their prime powers for
+primes \(p>B\), including the empty product. For each \(p\le B\)
+partition the integer axis of \(\nu_p(y)\) into consecutive blocks
+of length \(M_1\), with an independent uniform integer offset
+modulo \(M_1\). Intersect all these partitions with the grouping.
+Each cell has at most \(M_1^{\pi(B)}\) rows because the full
+factorization determines a row, where \(\pi(B)\) counts primes up to
+\(B\). Any pair of height at most \(B\) agrees in the large-prime
+grouping. Its separation probability is at most
+\[
+ \frac1{M_1}\sum_{p\le B}|\nu_p(y)-\nu_p(v)|
+                   \le\frac{2\log_2 B}{M_1},
+\]
+by the union bound and the two reduced factors of the ratio.
+There are at most \(B^2N\) such ordered pairs. Take offsets for which
+at most the expected number are separated. Choose whole cells in
+any order to fill \(m_N\) places, splitting at most one last cell.
+This is possible by \eqref{residual:slack}. The split costs at most
+\(2B^2M_1^{\pi(B)}\) additional directed edges, since each row has
+at most \(B^2\) neighbours of these heights.
+
+For each fixed \(B\) first take \(M_1\) sufficiently large, then
+\(N\) sufficiently large. A diagonal choice through integer \(B\)
+gives \(B_N\to\infty\) with \(o(N)\) cross edges of height at most
+\(B_N\). Ignore their \(Y\) endpoints only in the probe list. This
+proves \eqref{residual:min} and costs \(o(N)\) probes. Apply the
+uniform result with \(\eta_N=|E_N|/N\). The representatives on \(Y\)
+and all complement memberships are unchanged.
+\end{proof}
+
+In \eqref{residual:min} the minimum is over all rows on the other
+side. Only divergence of \(L\) is asserted there. The stronger
+inequality \(L>D_NN\) is imposed on the individual summed pairs.
+It is available for all but \(o(N^2)\) pairs and does not assert
+that \(\min L/N\to\infty\).
+
+
+\subsection{An obstruction when the probe pool is prescribed}
+
+\begin{example}\label{residual:fixedexample}
+Consider the weaker input of a fast band, a designated pool of small
+energy, slack in its cardinality, and only \(o(N^2)\) pairs of height
+at most \(DN\) from that pool to the whole table at each fixed \(D\).
+These assumptions alone do not give a cut with \(o(N)\) discrepancy
+for every fixed test \eqref{residual:binary}. The following construction
+uses only integers in short intervals.
+
+Let \(N\) run over multiples of \(100\), set \(T=N^6\), and take
+\(Z=\{1,\ldots,0.35N\}\). Choose a set \(S_0\) of \(0.26N\) integers
+in \([T,T+N^4]\) whose unordered pair sums are distinct, allowing a
+repeated summand. This can be done greedily. Adding \(u\) to a set
+of size \(k\) excludes its current elements and the values
+\(v+w-z\) or \((v+w)/2\) with \(v,w,z\) already chosen. There are
+\(O(k^3+1)\) exclusions, fewer than the available integers.
+Then \(E_+(S_0)=2|S_0|^2-|S_0|\).
+Take \(P\) to be the first \(0.05N\) integers of
+\([10T+20N^4,10T+21N^4]\), and put
+\[
+      W_f=S_0\sqcup 2S_0\sqcup P,\qquad W=Z\sqcup W_f .
+\]
+Except for \((y,2y)\), every distinct pair from \(y\in S_0\) to
+\(W\) has gcd \(O(N^4)\). For another \(y'\in S_0\) use
+\(y'-y\) or \(2y'-2y\), and for \(x\in P\) use \(x-10y\),
+which is nonzero. A slow row bounds its own gcd. Thus these heights
+are \(\gg N^2\). Also every \(x\in P\) has gcd \(O(N^4)\) with
+every other row by the same reasoning, using \(x-x'\) for \(x'\in P\).
+
+Prescribe the pool \(S_0\) and choose any \(Y\subseteq S_0\)
+of size \(0.15N=\lceil N/2\rceil-|Z|\). Then
+\(X'=X=W_f\setminus Y\) has size \(0.42N\), using \(R=17\).
+Use \(Y'=Y\), the empty product in \eqref{residual:shift}, and
+\[
+         I_1=[8,17),\qquad I_2=[1,3),\qquad J=[-1/8,1/8).
+\]
+With \(D_N=\log N\) all pairs from \(P\times Y\) are retained.
+The speed restrictions select exactly these pairs. For \(x\in P\),
+if \(N\langle my/x\rangle\in J\), then
+\[
+           N\|2y t_{xm}\|\le 1/4+2y/x\le3/4 .
+\]
+Since \(2y\) is in \(X\), it prevents \(x\) from owning this exit.
+On the other hand each other row \(v\in X\) hits at at most
+\(2x/N+O(\gcd(x,v))\) of the \(x\) labels, by translating the full
+residue grid. From \eqref{residual:mark},
+\[
+       \bar j^X_x\ge 1-0.84-O(N^5/T)>0.15
+\]
+eventually. The proportion of labels in \(J\) with \(x\nmid my\)
+is \(1/(4N)+O(N^4/T)\) by that same grid. The signed sum in
+\eqref{residual:binary} before taking absolute values is therefore
+at most \(-cN\) for some fixed \(c>0\), for every choice of \(Y\).
+
+This table is far from near coverage. We have \(G_N(Z)\ge0.30\).
+The hits of \(y,2y\) together have measure \(3/N\), since the
+intersection has measure \(1/N\) at the common centres and there is
+no other overlap for large \(N\). The indicator of this union has
+period \(1/y\). The avoidance set of \(Z\) is a union of \(O(N^2)\)
+intervals. On each interval the integral of this union indicator
+differs from its mean times the interval length by \(O(1/T)\),
+by removing full periods. The same is true for each row of \(P\).
+A union bound on this avoidance set now gives
+\[
+ \liminf_N G_N(W)
+    \ \ge\ 0.30(1-3\cdot0.26-2\cdot0.05)=0.036 .
+\]
+This example addresses the weaker prescribed-pool assertion. The
+pool omits each partner \(2y\), so the construction lacks the
+external-ratio property proved in the first paragraph of the proof
+of Proposition~\ref{residual:cut}. It gives no counterexample to H.
+\end{example}
+
+
+\section{One-sided shifts and a derivative inside each gap}
+\label{residual:exp}
+
+We give two extensions that avoid a direct reading of \(Z\).
+They clarify which time restrictions are compatible with the
+orientation of the signed sum. The proof for \(z>0\) uses the
+moment bound of Theorem~\ref{supp:moment}, proved below for arbitrary
+tables independently of the discrepancy arguments.
+
+In this section \(F=F_{X'}\), \(E=F_Z\), \(j=j^{X'}_{x,m}\) and
+\(t_0=t_{xm}\). When \(j=1\) let \(t_1>t_0\) be the next end of the
+gap on the real lift. Write
+\[
+ \mathcal T(\ell,b;\mathbf r)=
+ \sum_{(x,y)\in\mathcal H_N}\frac1y
+     \sum_{\substack{0\le m<x\\x\nmid my}}
+       \ell_{x,m} b_y(n')[-P_{r_y,M}(u)] .
+\]
+The symbols \(b\) and \(1\) in its second slot refer to the
+representative mask and to all original labels respectively.
+For a positive \(h\) and integer \(K\ge0\) use the local notation
+\[
+ p_\pm(t)=\int_0^\infty e^{-v/h}F(t\pm ve)\,\frac{dv}{h},\qquad
+ b_K(p)=\sum_{i=0}^K(1-p)^i,\qquad B_K(p)=\int_0^p b_K(w)\,dw .
+\]
+The polynomial \(b_K\) is unrelated to the probe mask.
+Define two labels, zero when \(j=0\), and otherwise given by
+\[
+  L_0^*=\frac{b_K(p_+(t_0))+b_K(p_-(t_0))}{2},\qquad
+  L_1^*=\frac{b_K(p_+(t_0))+b_K(p_-(t_1))}{2}.
+\]
+
+\begin{proposition}\label{residual:expclaim}
+Under the hypotheses of Theorem~\ref{residual:main} one can choose
+fixed parameters in each of the following assertions so that the
+indicated bound holds eventually, uniformly in the cut.
+\begin{enumerate}[label=(\roman*)]
+\item With representatives,
+\(\mathcal T(L_0^*,b;\mathbf r)\ge cN\) with the radii of
+Theorem~\ref{residual:main}(a). In fact some member of a fixed finite
+list of labels
+\[
+      j\prod_{v\in D}\big(1-F(t_0+ve)\big)
+\]
+also gives this directed lower bound, with possibly smaller \(c>0\).
+Each \(D\) is finite and consists of rationals of a single strict sign.
+The empty set is permitted.
+\item With all original probe labels, when \(z>0\) we have
+\(\mathcal T(L_1^*,1;\mathbf1)\ge cN\).
+When \(z=0\), at least one of
+\[
+       \mathcal T(L_1^*-j,1;\mathbf1),\qquad
+       \mathcal T(j,1;\boldsymbol\sigma)
+\]
+is at least \(cN\). Here \(\boldsymbol\sigma\) has entries
+\(\sigma_y\) from Section~\ref{residual:spectrum}.
+\end{enumerate}
+These conclusions allow subtraction of the full row mean of the
+label in each test. In (ii) a finite list of labels of the form
+\eqref{residual:shift} suffices for an absolute value bound.
+\end{proposition}
+
+\subsection{A strict margin from slow rows}
+
+When \(z>0\) we claim
+\begin{equation}\label{residual:margin}
+                 \liminf_N\left(\int E-2|Y|/N\right)>0.
+\end{equation}
+Indeed the difference equals the sum of the original slow arc
+lengths minus their union measure, up to \(O(1/N)\).
+If it tends to zero on a subsequence, the mean of the slow
+representative count \(U_Z=Z(\mathbf1)\) is trapped between the
+two and tends to \(2z\). We then have
+\(\int(U_Z-1)_+\to0\), and Lemma~\ref{residual:loss} gives sparsity
+of internal pairs of height at most \(KN\) for each fixed \(K\).
+Proposition~\ref{foldres:pair} for \(M=N\) now gives
+\[
+        \int U_Z(U_Z-1)=\left(\int U_Z\right)^2+o(1)\to4z^2 .
+\]
+Indeed equal centres were assigned only once and the sum of the
+individual squared means is at most \(4/N\). But on \(U_Z\le J\),
+\(U_Z(U_Z-1)\le J(U_Z-1)_+\), and the remaining integral tends
+uniformly to zero as \(J\to\infty\) by Theorem~\ref{supp:moment}
+with \(U=Z\). This contradiction proves \eqref{residual:margin}.
+
+\subsection{An identity for the two averages}
+
+Primes in the next display denote derivatives in \(t/e\).
+The exponential integrals are absolutely continuous, and moving
+their endpoints gives almost everywhere
+\begin{equation}\label{residual:expdiff}
+   hp_\pm'=\pm(p_\pm-F),\qquad
+   F b_K(p_\pm)=1-(1-p_\pm)^{K+1}\mp h(B_K(p_\pm))'.
+\end{equation}
+The second formula uses \(p b_K(p)=1-(1-p)^{K+1}\).
+Let
+\[
+       A_0^*=F\frac{b_K(p_+)+b_K(p_-)}2,
+\]
+and let \(A_1^*\) be the function taking the value \(L_1^*\) throughout
+the corresponding open gap, and zero on hits. Inside a gap \(p_+\)
+is nonincreasing and \(p_-\) is nondecreasing. Since \(b_K\) is
+nonincreasing, we have
+\[
+       F\le A_1^*\le A_0^*\le (K+1)F .
+\]
+Both functions are even. We have \(0\le B_K\le H_{K+1}\), where
+\(H_l=\sum_{i=1}^l1/i\). Integrating \eqref{residual:expdiff} over
+a period gives \(\int A_0^*\le1\), and over any interval of normalized
+length \(L\) it gives
+\begin{equation}\label{residual:cap}
+                \int_I A_0^*(t)\,\frac{dt}e\le L+hH_{K+1}.
+\end{equation}
+
+For any \(\xi>0\), first take \(K\) large, then \(R\) large enough,
+then \(h\) sufficiently large and fixed. We claim eventually
+\begin{equation}\label{residual:expmean}
+               \int E A_i^*\ge\int E-\xi,\qquad i=0,1 .
+\end{equation}
+Indeed \(p_\pm\) dominates \(2\exp(-2)\) times the average of \(F\)
+on the corresponding one-sided interval of normalized length \(2h\).
+A translation places the centre of that interval at the observation
+time, so
+\[
+ \int(1-p_\pm)^{K+1}
+ \le\Pr(K_h F_X<\epsilon)+(1-2\exp(-2)\epsilon)^{K+1}.
+\]
+Use Lemma~\ref{residual:blank} first with small \(\epsilon\), then
+large \(K\) and sufficiently large \(h\). Integrating the derivative
+term of \eqref{residual:expdiff} against \(E\) costs at most
+\(2heH_{K+1}\sum_{v\in Z}v=o_N(1)\) by integration over the gaps
+of \(Z\). This gives \eqref{residual:expmean} with room to spare for
+\(A_0^*\). On a gap of normalized length at most \(\sqrt h\), the
+gain in \(A_0^*\) over \(A_1^*\) is at most
+\(K(K+1)/(2\sqrt h)\), using \(|p_\pm'|\le1/h\).
+The longer gaps have total length tending to zero as \(N\), then
+\(h\), tend to infinity by the middle-half argument in
+Lemma~\ref{residual:normal}, at the chosen \(R\). This proves the claim.
+
+\subsection{The order of the two scales}
+
+\begin{proof}[Proof of Proposition~\ref{residual:expclaim}]
+For part (i) at \(z=0\) simply take \(K=0\) and use
+Theorem~\ref{residual:main}(a). For \(z>0\) fix \(\xi\) smaller than
+one tenth of the margin in \eqref{residual:margin}. Choose \(K\),
+then the real cutoffs with \((K+1)e_N<\xi\) eventually and
+\(|X'|\ge\rho N/2\). Use \(U,V_M\) of Section~\ref{residual:direct}
+with all \(r_y=1\). Fix \(M\) large enough that
+\((K+1)\|V_M-\lambda\|_1<\xi\) eventually. Finally choose \(h\)
+large. On \(EF=1\) we have \(U\ge1\) except on a set of measure
+at most \(G_N(W)+e_N\), so
+\[
+ \int A_0^*U\ge\int E-2\xi-o_N(1),\qquad
+ \int A_0^* V_M\le 2|Y|/N+\xi .
+\]
+This gives a fixed positive difference. When integrating with \(Q_y\)
+on each gap, the inside traces of \(A_0^*\) at the gap starts are
+exactly \(L_0^*\). In addition to the jumps we must pay for the
+derivative in the interior of the gaps. There,
+\[
+ \left|\frac{d A_0^*}{dt}\right|\le\frac{K(K+1)}{2he},
+ \qquad
+ \sum_{y\in Y'}\|Q_y\|_1
+      \le\sum_{y\in Y'}\frac{2M}{N^2 y}\le \frac{2Me}{a'} .
+\]
+Thus the extra cost is at most \(MK(K+1)/(a'h)\), as small as needed
+by fixing \(h\) last. The zero residues and low pairs are handled as
+in \eqref{residual:identity}--\eqref{residual:distinctcost}, since
+the traces are nonnegative and bounded. This proves the directed
+bound with \(L_0^*\).
+
+Each \((1-p_\pm(t_0))^k\) is the expectation of a product of \(k\)
+hit indicators at independent shifts on the same side, with the
+exponential density of mean \(h\) for their absolute values.
+Truncate the shifts at a large fixed distance, paying their tail
+probability, and round to a fine mesh of nonzero rational points
+on that side. On the fixed observation interval the number of jumps
+of \(F\) is uniformly bounded by the component length argument of
+Lemma~\ref{residual:bits}. The probability of rounding across a jump
+is thus uniformly small. Apply a union bound to the \(k\) shifts.
+The resulting label is uniformly approximated by a finite sum of
+the stated products with nonnegative coefficients of bounded total.
+Since the kernel support uses only \(O_M(x/N)\) labels per pair,
+the aggregate error can be made arbitrarily small compared to \(N\).
+At least one product retains a positive directed bound.
+
+For (ii) use all probe labels and fix \(h\) \emph{before} \(M\).
+For a vector \(\mathbf r\) write \(V^{\rm raw}_{M,\mathbf r}\)
+for the wide count with weights \(r_y/M\) and no mask.
+A wide arc on row \(y\) has normalized length \(2MT/y\).
+Applying \eqref{residual:cap} on each of its \(y\) arcs and using
+\(A_1^*\le A_0^*\) gives
+\begin{equation}\label{residual:rawcap}
+ \int A_1^*V^{\rm raw}_{M,\mathbf1}
+ \ \le\sum_{y\in Y'}\left(\frac2N+\frac{yhH_{K+1}}{MNT}\right)
+ \ \le\frac{2|Y'|}N\left(1+\frac{b'hH_{K+1}}{2M}\right).
+\end{equation}
+At \(z>0\), choose \(\xi,K\), real cutoffs and then \(h\) as in
+\eqref{residual:expmean}, with the same small costs as in part (i).
+The integral \(\int A_1^* f_{Y'}\) is at least
+\(\int E-2\xi-o_N(1)\). For large fixed \(M\) this beats the
+right side of \eqref{residual:rawcap} by a fixed amount. Since
+\(A_1^*\) is constant on each gap, no derivative cost occurs
+in \eqref{residual:identity}. This proves the first case of (ii).
+
+At \(z=0\) put \(f=f_{Y'}\), \(g=g_{Y'}\).
+Take \(s\) as in Proposition~\ref{residual:integral}, then take
+\(\xi\) sufficiently small compared with \(b_0su_0\).
+Choose \(K\), the real cutoffs and \(h\) in the preceding order,
+again with \((K+1)e_N<\xi\). Apply \eqref{residual:raw} to \(A_1^*\).
+The new omission of probes costs at most their union measure in
+each of the two avoidance errors, multiplied by the indicated weight.
+Since \(\int E=1-o_N(1)\), this gives
+\[
+           \int\big((A_1^*-F)f+F(f-g)\big)
+                   \ge 1-\eta(s)-3\xi-o_N(1).
+\]
+The corresponding wide expression before integration is
+\[
+       A_1^* V^{\rm raw}_{M,\mathbf1}
+          - F\big(V^{\rm raw}_{M,\mathbf1}
+                         -V^{\rm raw}_{M,\boldsymbol\sigma}\big).
+\]
+The first term has integral at most \(1+\xi+o_N(1)\) by
+\eqref{residual:rawcap} for \(M\) sufficiently large. The difference
+in parentheses dominates \(s\) times the wide count on
+\(P_0\cap Y'\) with weights \(b_y(l)/M\) from all of \(Y\).
+That retained wide count has mean at least \(u_0-o_N(1)\)
+by \eqref{residual:innermass}, since \(|P_0\setminus Y'|=o(N)\).
+By \eqref{residual:wide} and \eqref{residual:baseline} the subtracted
+term has integral at least \(b_0su_0-\xi-o_N(1)\) for large fixed
+\(M\). A positive margin remains. Apply \eqref{residual:identity}
+separately to \(A_1^*-F\) at radius one and to \(F\) at radii
+\(\boldsymbol\sigma\). Both gap weights are nonnegative. At least
+one of the two stated tests has the desired positive lower bound.
+
+For all these labels, \eqref{residual:centred} permits subtraction
+of the row mean. To turn \(L_1^*\) into binary readings at \(t_0\),
+let \(g_1=(t_1-t_0)/e\). Equation~\eqref{residual:expdiff} on
+the gap gives
+\[
+       1-p_-(t_1)=\exp(-g_1/h)(1-p_-(t_0)).
+\]
+Truncate \(g_1\) at a sufficiently large constant, paying an
+exponentially small error. A fine rational mesh detects the first
+following hit component up to one mesh step, as in
+Lemma~\ref{residual:bits}. Approximate both averages at \(t_0\)
+by the shift mesh of part (i). The resulting function of finitely many
+bits expands as in Lemma~\ref{residual:bits}, with possibly signed
+coefficients. This yields the absolute value conclusion of (ii).
+\end{proof}
+
+The order of parameters separates the two arguments. With a derivative
+inside the gap the loss contains \(M/h\). For raw labels the upper
+bound on wide arcs contains \(h/M\), and constancy on each gap
+removes the derivative. A change in a shifted bit may occur at a
+nearby time. It need not be an obstruction at the original endpoint.
+
+
+\section{Matching actual labels on opposite sides of a probe centre}
+\label{residual:fibres}
+
+We return to the unshifted test \eqref{residual:right}. The following
+arithmetic refinement permits us to match two lifts even after fixing
+some residue information on each row. It gives an individual blocking
+row at one of the two observation times. The later count of all
+blocking rows in Section~\ref{supp:section} will use a different
+argument and does not require this refinement.
+
+\subsection{Additional residues on both rows}
+
+Use pairs in \(\mathcal H_N\), or more generally any collection of
+ordered distinct pairs in a table of size at most \(N\) with
+\(y/x\) in a fixed compact subinterval of \((0,\infty)\) and
+\(L(x,y)>D_NN\), \(D_N\to\infty\). Put
+\[
+ g=(x,y),\quad q=x/g,\quad p=y/g,\quad Q=gpq,\quad
+ H_1=q/N,\quad \mathcal E(H)=\exp((\log\log H)^3).
+\]
+Here \(H_1\to\infty\) uniformly. For each pair choose
+\begin{equation}\label{residual:moduli}
+   A\mid x,\qquad B\mid y,\qquad K=\lcm(A,B)\le H_1/\mathcal E(H_1)
+\end{equation}
+with positive integer moduli. Consider the label
+\[
+       \lambda(m,l)=\big((m,x),(l,y),m\bmod A,l\bmod B\big).
+\]
+Let \(\pi_{xy}\) be its law for independent uniform \(m\bmod x\)
+and \(l\bmod y\). For an interval \(I\subset[-M,M]\), define the
+measure on labels
+\[
+ \nu_{xy,I}(a)=\frac1x
+ \#\{0\le m<x:x\nmid my,\ u\in I,\ \lambda(m,n')=a\}.
+\]
+Both measures depend on the chosen moduli.
+
+\begin{theorem}[Two additional residue labels]\label{residual:extra}
+For each fixed \(M\) the following estimate holds on this collection
+of pairs, with either endpoint convention on intervals,
+\begin{equation}\label{residual:tv}
+     \sum_{x,y}\sup_{A,B,I}
+        \sum_a\left|\nu_{xy,I}(a)-\frac{|I|}{N}\pi_{xy}(a)\right|
+          =o(N).
+\end{equation}
+Consequently \eqref{residual:centred} holds for uniformly bounded
+\(a_{xy}\) depending on the full label \(\lambda(m,n')\).
+\end{theorem}
+
+\begin{proof}
+Group pairs by \(NW\le L(x,y)<2NW\), \(W=2^jD_N\), \(j\ge0\).
+Thus \(H_1\asymp W\). Put \(P=(\log W)^4\). By
+Lemma~\ref{foldres:exception}, except for \(O(N^2/W)\) pairs
+in this group,
+\begin{equation}\label{residual:primebound}
+              \sum_{\substack{\ell\mid pq\\\ell>P}}
+                      \frac{\log\ell}{\ell}\le1 ,
+\end{equation}
+where \(\ell\) always denotes a prime. For every pair the mass
+bound \(2M/N+O(1/q)\) gives a cost \(O_M(1/N)\) in
+\eqref{residual:tv}. The exceptions therefore cost \(O_M(N/D_N)\)
+over all groups.
+
+Fix a remaining pair. Write \(j'=pm-ql\). In the observation
+interval \(u=j'/H_1+p/q\), every \(j'\) has exactly \(g\)
+lifts with \(0\le m<x\) and \(l=n'\). These are precisely the
+solutions in the fibre of
+\[
+      (\Z/x\Z)\times(\Z/y\Z)\longrightarrow\Z/Q\Z,
+                     \qquad (m,l)\longmapsto pm-ql
+\]
+above \(j'\bmod Q\), by the argument of
+Lemma~\ref{foldres:labels}. In a bounded observation interval
+\(|j'|<q\) eventually, so the removed residue is exactly \(j'=0\).
+When \(|I|\ge\delta>0\), the actual sampling of \(j'\) is uniform
+on the nonzero integers of an interval of length \(\gg_\delta W\)
+in \([-C_MW,C_MW]\). The reference sampling is uniform modulo \(Q\).
+In both cases the lift is uniform conditional on \(j'\).
+
+\emph{Local data.}
+For reference sampling we may add independent higher base-\(\ell\)
+digits at each prime, including primes outside \(Q\). Thus any fixed
+congruence test of \(j'\) has the usual uniform law. Equivalently one
+can first choose \(j'\) modulo a common multiple of the finitely many
+moduli being tested. Infinite valuations have probability zero.
+For \(\ell\mid Q\) set \(e_\ell=\nu_\ell(Q)\),
+\(k_\ell=\nu_\ell(K)\), and \(d_\ell=\min(\nu_\ell(j'),e_\ell)\).
+Conditional on \(j'\), the local laws of the lift form a product by
+the Chinese remainder theorem. At \(\ell\) the local label law is
+determined by \(d_\ell\) and, when \(d_\ell<e_\ell\), by
+\begin{equation}\label{residual:unit}
+       (j'/\ell^{d_\ell})\bmod \ell^{\min(k_\ell,e_\ell-d_\ell)} .
+\end{equation}
+Indeed for two values with the same data, a local unit equal to
+one modulo \(\ell^{k_\ell}\) takes one to the other modulo
+\(\ell^{e_\ell}\). Use the ratio of their unit parts modulo
+\(\ell^{e_\ell-d_\ell}\) if \(k_\ell\le e_\ell-d_\ell\), and the
+unit one otherwise. Multiplication of both lift coordinates by this
+unit preserves all the stated labels and bijects their fibres.
+
+\emph{Large primes.}
+For each positive integer \(d\), the actual sampling satisfies
+\(\Pr(d\mid j')\ll_{M,\delta}1/d\), since zero was removed.
+The reference probability is \(1/d\). For primes \(\ell>P\)
+dividing \(K\), the event that any divides \(j'\) has probability
+\(O_{M,\delta}(\log W/P)\) in either sampling since \(K\ll W\).
+Outside this event the local information for them is in \(j'\bmod K\).
+
+For \(\ell>P,\ \ell\nmid K\) there are no extra residue labels.
+If \(\ell\mid q\), then \(\ell\mid m\) precisely when
+\(\ell\mid j'\), and \(l\) is locally uniform since \(p\) is a unit
+and the lift step is \((q,p)\). Replacing the valuation of \(m\)
+by zero, then by its independent reference law, costs in \(\ell^1\)
+at most \(2(\ind_{\{\ell\mid j'\}}+1/\ell)\).
+For \(\ell\mid p\) exchange the coordinates. The expected total
+cost is \(O_{M,\delta}(1/\log P)\) by \eqref{residual:primebound}.
+For \(\ell\mid g\) with \(\ell\nmid pqK\), both marginals are
+uniform. The probability of both valuations being positive is
+\(\ind_{\{\ell\mid j'\}}/\ell\) in the fibre, and \(1/\ell^2\)
+under independence. Since the marginals agree, the \(\ell^1\)
+difference of the two probability arrays is at most four times
+the sum of these probabilities. Indeed the differences on the
+zero row, zero column and origin are determined by the subarray
+with both indices positive. The expected sum of these costs is
+\(O_{M,\delta}(1/P)\). These replacements are made one local factor
+at a time in the conditional product. Averaging their costs requires
+no independence of divisibility events for the actual \(j'\).
+
+\emph{Small primes.}
+After these changes it suffices to compare the data
+\[
+      D=\prod_{\ell\le P}\ell^{\nu_\ell(j')},\qquad
+      j'\bmod KD .
+\]
+They retain the extra digits in \eqref{residual:unit}.
+Write \(U_1=\log\log W\), \(D_0=\exp(U_1^3/4)\). In either sampling
+\[
+         \E\log D\ll_{M,\delta}\sum_{\ell\le P}\frac{\log\ell}{\ell-1}
+                        \ll_{M,\delta}1+(\log P)^2 ,
+\]
+by summing the divisibility bounds over prime powers. Thus \(D>D_0\)
+has probability \(o_{M,\delta}(1)\).
+
+Fix a possible value \(d\le D_0\) and a residue \(a\bmod K\).
+We need \(j'=d z,\ z\equiv a\bmod K\), and no prime \(\ell\le P\)
+dividing \(z\). For a subset of these primes with product \(L\),
+the inclusion-exclusion term imposing \(L\mid z\) is empty if
+\((K,L)\nmid a\), and otherwise gives one class of \(j'\) modulo
+\(d\lcm(K,L)\). The probabilities of this term under the two laws
+therefore differ by \(O_{M,\delta}(1/W)\), including removal of zero.
+For each chosen subset its reference probability summed over
+\(a\bmod K\) is \(1/(dL)\).
+
+Use the two consecutive inclusion-exclusion bounds through orders
+\(r-1,r\), where \(r=\lceil U_1^{3/2}\rceil\). Their total lattice
+counting errors, summed over all \(d,a\), are at most
+\[
+     O_{M,\delta}\!\left(D_0 K(1+P)^{r+1}/W\right)
+       \le \exp\big(-3U_1^3/4+O_{M,\delta}(U_1^{5/2})\big)=o(1)
+\]
+by \eqref{residual:moduli} and \(H_1\asymp W\).
+The difference of the two reference bounds, summed first over
+\(a\) and then \(d\), is at most
+\[
+        (1+\log D_0)(1+\log P)^r/r!=o(1).
+\]
+Here the elementary symmetric sum of degree \(r\) in \(1/\ell\)
+is bounded by the \(r\)-th power of their sum divided by \(r!\),
+and \(r/\log P\to\infty\). These upper and lower estimates give
+\(o_{M,\delta}(1)\) in \(\ell^1\) for the joint data and hence for
+the label laws.
+
+The actual total mass is \(|I|/N+O(1/q)\). The result for
+\(|I|\ge\delta\) is thus \(o_{M,\delta}(1/N)\) per nonexceptional
+pair, uniformly as \(W\to\infty\). For shorter intervals the sum
+of the two masses is at most \(2\delta/N+O(1/q)\).
+Summing and taking \(N\to\infty\), then \(\delta\downarrow0\),
+proves \eqref{residual:tv}. The step approximation in
+\eqref{residual:centred} now applies verbatim to the enlarged labels.
+\end{proof}
+
+\begin{example}[The unit digits matter]\label{residual:units}
+Take \(x=45,\ y=48,\ A=B=3\), so \(p=16,\ q=15\).
+The values \(j'=3,-3\) have the same prime valuations and residue
+modulo three. Their fibres in the chosen lifts are respectively
+\[
+     (3,3),\ (18,19),\ (33,35)
+       \qquad\text{and}\qquad
+     (12,13),\ (27,29),\ (42,45).
+\]
+On the event \(9\mid m\), the other coordinate is \(1\bmod3\) in
+the first fibre and \(2\bmod3\) in the second. Thus a valuation
+together with the residue of the original difference can lose
+information present in the unit after removing its prime power.
+This concerns the conditional law, before averaging over differences.
+\end{example}
+
+
+\subsection{Paired readings and a third actual row}
+
+\begin{proposition}\label{residual:witness}
+In the setting of Theorem~\ref{residual:main}(a), choose any moduli
+as in \eqref{residual:moduli} for each pair of \(\mathcal H_N\).
+For \(\gg N^2\) of these pairs we can choose \(\gg x/N\) pairs of
+actual readings
+\[
+        (m_-,n_-),\quad(m_+,n_+),\qquad
+        t_\pm=(m_\pm+1/N)/x,\qquad u_\pm=N(yt_\pm-n_\pm),
+\]
+where \(n_\pm\) are the nearest integers. Each \(m\) is used at most
+once within its row pair. The following properties hold.
+\begin{enumerate}[label=(\roman*)]
+\item Both readings have the same label \(\lambda\), with
+\(x\nmid m_\pm y,\ b_y(n_\pm)=1\), and \(x\) is the representative
+in \(C\) at both its centres. For some fixed \(\delta_0>0\),
+\[
+         \delta_0\le -u_-,u_+\le M-\delta_0,\qquad
+                        |u_-+u_+|=o(1)
+\]
+uniformly. The two owner bits are \(j^C_{x,m_-}=1\) and
+\(j^C_{x,m_+}=0\).
+\item For each pair of readings there is a row \(v\in C\setminus\{x\}\)
+that prevents ownership at \(t_+\) and does not prevent it at \(t_-\).
+It is the representative in \(C\) at its centre at \(t_+\), and
+\[
+ \|vt_+\|\le 1/N,\qquad x/(x,v)\nmid A,\qquad
+ L(y,v)>D_NN,\qquad L(x,v)\ge N/2 .
+\]
+The three observed centres of \(x,y,v\) at \(t_+\) are distinct.
+The probe \(y\) is assured only the wider radius \(M/N\).
+\item Give each such matched pair weight \(1/(Nx)\) and assign it
+to one such \(v\). The total weight is \(\gg1\).
+For any two of the slots \(x,y,v\), holding their rows fixed, the
+weight of all completions is \(O(N^{-2})\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First remove \(|u|<\delta_0\) and \(|u|>M-\delta_0\) in
+\eqref{residual:right}. These parts cost \(O(\delta_0 N)\) because
+the kernel is Lipschitz, vanishes at zero and at the ends of its
+support, and each pair has \(O_M(x/N)\) possible labels. Choose
+\(\delta_0\) sufficiently small. Partition the remaining range of
+\(|u|\) into fixed intervals of length at most \(\epsilon>0\).
+Within each row pair, interval and label, match as many of the
+negative readings as possible with different positive readings,
+without using the owner bits. By \eqref{residual:tv} the unmatched
+mass with weight \(1/x\) is \(o_\epsilon(N)\), since the two
+reference measures for mirror intervals coincide. The common label
+fixes \(b_y\). Replacing the positive kernel by its value at a
+single point of each interval costs \(O(\epsilon N)\) in the sum.
+The factor \(x/y\) is bounded above and below. Therefore a total
+mass \(\gg N\) in weight \(1/x\) has the two owner bits \(1,0\)
+in the stated order and \(b_y=1\). Indeed the opposite configuration
+has negative sign, and equal bits give no difference.
+
+An owned endpoint forces \(x\) to be the slowest row at its centre,
+since a slower one would cover it in the interior. The centre
+denominator \(x/(m_\pm,x)\) agrees at both observations, so \(x\)
+also represents the second centre. At \(t_+\) there must be a
+blocking row by \eqref{residual:mark}. Replace it if necessary by
+the slowest row of \(C\) at the same centre. A strictly slower
+replacement makes the hit interior. This cannot give \(x\) since
+\(x\) is at its boundary. If \(x/(x,v)\mid A\), congruence of the
+two \(m\)'s modulo \(A\) would give the same \(v\) phase at both
+times, so the blocking decision could not change. The centre of
+\(v\) cannot equal that of \(x\). A faster row at this centre
+does not reach the endpoint, and a slower one contradicts
+representative status. With \(l_v\) the nearest integer at \(t_+\),
+\[
+             (x,v)\le |vm_+-xl_v|\le(x+v)/N,
+\]
+which yields \(L(x,v)\ge N/2\). The \(x\) and \(y\) centres are
+different by \(x\nmid m_+y\).
+
+For the remaining possible coincidence put \(d=y/(n_\pm,y)\)
+and \(v_0=a_C(d)\). If \(v_0\) is finite, any blocker centred at
+\(n_+/y\) implies \(u_+\le y/v_0\). But ownership at \(t_-\)
+forces \(-u_-\ge y/v_0\), since a smaller distance gives an interior
+hit on \(v_0\). Both comparisons use the actual lifts at the two
+times, with \(v_0/y\) bounded above. Remove the bins meeting this
+threshold, at most two per label. The reference cost per pair in
+units of \(1/x\) is \(O(\epsilon/N)\), since the label probabilities
+sum to one. The error over all pairs is \(o_\epsilon(N)\) by summing
+\eqref{residual:tv} first over the fixed bins. This pays for one
+threshold per label regardless of the number of possible blockers.
+With this removal all three centres are distinct. Taking a diagonal
+choice \(\epsilon\downarrow0\) sufficiently slowly gives the stated
+uniform \(o(1)\) and keeps a fixed positive mass in units of \(1/(Nx)\).
+
+Choose one blocker for each match. For counting purposes thicken
+\(t_+\) to an interval of half-length \(e=1/(NT)\). Throughout this
+interval the three chosen centres are still within phase radius
+\(J/N\) for any fixed \(J>M+\max(R,b')+2\). The weight \(1/(Nx)\)
+is comparable to the interval length. At any time the multiplicity
+of these intervals is at most
+\[
+                         Z_{C,J} Z_{Y,J}
+\]
+in the notation of Theorem~\ref{supp:moment}. Indeed the two centres
+recover their representatives \(x,y\) in the original \(C,Y\), and
+then \(m_+\bmod x\), which was used at most once at that row pair.
+By that theorem the product is uniformly integrable, for instance
+by using the \(5/2\) moments of the two factors and Hölder's inequality.
+The union of times at which some \(y,v\) with \(L(y,v)\le D_N N\)
+are within these widened radii at distinct centres has measure
+\(o(1)\), by \eqref{residual:pairbound} and the choice of \(D_N\).
+We may therefore remove all such matched pairs at cost \(o(1)\)
+in total weight.
+
+Fix \(K_*>0\) large. Remove intervals on more than half of which
+\(Z_{C,J}+Z_{Y,J}>K_*\). Their total weight is bounded by a constant
+times the integral of \(Z_{C,J} Z_{Y,J}\) on this exceptional set,
+which is uniformly small by the same moment estimates.
+The remaining good parts each have length at least \(e\) and their
+multiplicity is at most \(K_*^2\). For two specified rows in any
+two slots their good parts all lie in the event of simultaneous
+widened hits at distinct centres, of measure at most \(4J^2/N^2\).
+This gives the completion bound. Finally remove the row pairs
+\((x,y)\) having fewer than \(\eta x/N\) remaining matches. They
+cost at most \(\eta\) in total weight, so we may fix \(\eta>0\)
+small and use the completion bound to obtain \(\gg N^2\) pairs.
+\end{proof}
+
+The intervals in this argument serve only to count matches.
+The two endpoint observations are at \(t_-\) and \(t_+\) separately.
+There is no assertion that the blocker continues to obstruct throughout
+a thickened interval, or that a primitive linear relation among three
+rows has the same relation among their nearest integers.
+
+\begin{example}\label{residual:flip}
+A change of owner with matched labels is possible on a very small
+table. Take \(N=10,\ C=\{31,202\},\ Y=\{100\}\), \(x=202,\ y=100\)
+and the two labels \(m_-=14,\ m_+=6\). The nearest integers for
+\(y\) are \(7,3\). With \(A=B=2\) the labels agree and equal
+\((2,1,0,1)\). The signed probe values are \(-20/101,20/101\),
+and the two signed values of \(N\langle31t_\pm\rangle\) are
+\(331/202,-129/202\) respectively. Hence the owner bits are \(1,0\).
+This finite calculation illustrates a possible flip. It does not
+test the asymptotic assumptions on \(H_1\), the moduli or near coverage.
+\end{example}
+
+
+\subsection{Using the extra residues to exclude some blockers}
+
+\begin{corollary}\label{residual:witnessalternative}
+For every sufficiently large \(N\) either \(\gg N^2\) pairs of
+\(X'\times Y'\) have
+\begin{equation}\label{residual:threshold}
+                 L(x,y)\le N^2\exp\big(3(\log\log N)^3\big),
+\end{equation}
+or one can choose the moduli of Proposition~\ref{residual:witness}
+so that its matches all violate \eqref{residual:threshold} and also
+satisfy \(L(x,v)>D'_N N\) with \(D'_N\to\infty\) sufficiently slowly.
+The alternative may vary with \(N\) and the cut.
+\end{corollary}
+
+\begin{proof}
+If fewer than a sufficiently small fixed multiple of \(N^2\) pairs
+satisfy \eqref{residual:threshold}, discard them before forming the
+matches. This costs only a small fraction of the margin in
+\eqref{residual:right} by the absolute per-pair bound. The constants
+in the remaining weight lower bound and the completion upper bound
+can be fixed independently of the moduli.
+
+Fix \(J_1>1\) and a small \(\gamma>0\). All but \(\gamma N^2\)
+ordered distinct pairs of \(C\) with \(L(x,v)\le J_1N\) can be
+covered by the internal pairs of a bounded list of windows
+\(d_i[K_0N]\), with \(K_0\) fixed. Indeed, by minimality as in
+Lemma~\ref{residual:loss}, choose \(\epsilon>0\) small enough
+that removing all rows with \(x_v^W<\epsilon\) costs fewer than
+\(\gamma N^2/2\) pairs. While there remain at least
+\(\gamma N^2/2\) uncovered pairs among the other rows, apply
+Proposition~\ref{foldres:inverse} to those pairs and the original
+weights. Each new window covers at least a fixed multiple of
+\(N^2\) of them. The number of windows is bounded in terms of the
+fixed choices, uniformly over all cuts.
+
+Ignore \(x\)'s in intersections of windows for which
+\(L(d_i,d_j)>\log N\). Each such intersection has size at most
+\(K_0N/\log N\) by counting common multiples. The cost in
+\eqref{residual:right} is \(o(N)\). For each other \(x\), take
+\(A_x\) to be the least common multiple of the \(x/d_i\) for all
+windows containing \(x\), or one if there are none. It divides \(x\).
+Using any one of these windows as base \(d_0\), adding a new
+\(x/d_i\) multiplies the least common multiple by at most
+\[
+      \frac{x/d_i}{(x/d_i,x/d_0)}
+            =\frac{d_0}{(d_i,d_0)}\le\log N .
+\]
+Thus \(A_x\le K_0N(\log N)^{s_1}\) with \(s_1\) the fixed bound
+on the number of windows.
+
+On the retained pairs \(H_1\gg N\exp(3(\log\log N)^3)\).
+The function \(H/\mathcal E(H)\) is eventually increasing, since
+its logarithmic derivative with respect to \(\log H\) is
+\(1-3(\log\log H)^2/\log H\). At the given lower bound it is
+\(\gg N\exp(2(\log\log N)^3)\). Hence \(A=A_x,\ B=1\) are
+admissible for these pairs. If \(x,v\) were in a common chosen
+window then \(x/(x,v)\mid x/d_i\mid A_x\), contrary to the matching
+condition in Proposition~\ref{residual:witness}. The remaining
+\(\gamma N^2\) low pairs cost \(O(\gamma)\) total weight by
+the completion bound there. Choose \(\gamma\) small, independently
+of \(J_1\), and apply the same final truncation in the number of
+matches per pair. Finally let \(J_1=D'_N\to\infty\) by diagonal
+selection. The fixed margins are uniform in this choice.
+\end{proof}
+
+\section{What cancellation would suffice}
+\label{residual:limits}
+
+The endpoint conclusions are necessary consequences of a hypothetical
+failure of H. They also give precise sufficient targets for proving H.
+For example, fix a sequence as in Definition~\ref{residual:data}.
+For a quadruple \(D=(I_1,I_2,J,\mathcal A)\) let
+\(S_D(Y)\) denote the signed sum inside the absolute value in
+\eqref{residual:binary}, with the label \eqref{residual:shift}.
+Use the cutoffs, ignored-set rule and pair threshold of the theorem.
+If H fails, one such sequence has a finite list \(\mathcal L\) with
+\begin{equation}\label{residual:quantifiers}
+          \liminf_N\min_{Y\ \mathrm{permitted}}
+                    \max_{D\in\mathcal L}\frac{|S_D(Y)|}{N}>0 .
+\end{equation}
+In particular it would suffice, for every candidate sequence and
+every such finite list, to find along a subsequence a single
+permitted cut at each \(N\) making all the sums on that list
+\(o(N)\). Equivalently, the minimum in
+\eqref{residual:quantifiers} would have lower limit zero. Choosing a
+different cut for each member of the list reverses the quantifiers
+and does not give this implication. One can seek the same cancellation
+under the additional restriction \eqref{residual:min}, because
+Proposition~\ref{residual:cut} constructs such cuts.
+
+Other sufficient tests retain the direction of the inequalities.
+For the chosen constants a cut with nonpositive lower limit of
+\(\mathcal T(j^C,b;\mathbf r)/N\) would contradict
+\eqref{residual:right}, and the corresponding assertion for
+\(\mathcal S/N\) would contradict \eqref{residual:linearsum}.
+Each would have to be obtained on every putative failure sequence.
+There is no deduction here that the owner labels are independent
+of the residues. In particular \eqref{residual:tv} averages the
+specified arithmetic labels before the ownership test.
+Example~\ref{residual:fixedexample} shows how an additional row can determine
+that test on a whole interval of residues.
+
+The independent result on the whole table in the companion
+paper~\cite{res:companion} uses a height bound \(L<N^{2.856}\)
+for many ordered pairs. Even the linear multipliers in
+Theorem~\ref{residual:band} do not reduce that exponent. A nonzero
+coefficient of the avoidance indicator of an entire set can involve
+several rows. If one had an actual row \(x\) and a collision
+\(ky=lx\) with \(k,l\le KN\), cancellation of \(\gcd(k,l)\)
+would give \(L(x,y)\le KN\). The frequency \(ky\) alone supplies
+neither a second row nor this collision.
+Corollary~\ref{residual:witnessalternative} also
+leaves an alternative and concerns selected matches. The rest of
+the paper studies a different necessary condition by reading actual
+blocking sets at the same endpoint.
+
+\section{A signed count of blocked endpoints}
+\label{supp:section}
+
+Use the data of Definition~\ref{residual:data} and the fixed parameters
+of Theorem~\ref{residual:main}(a). In particular, these data are
+available if H fails by Proposition~\ref{residual:input}. Choose any
+permitted cut, which may vary with \(N\). The argument starts with a discrepancy
+among exposed endpoints. We will transfer it to a discrepancy among
+blocked endpoints, keeping track of which rows can cause each obstruction.
+We can then vary the set of rows tested for obstruction while leaving
+the list of potential exits fixed. The threshold denominator remains
+\(N\) throughout.
+
+Write
+\[
+ B=C\cap S,\qquad V=C\cap R_*,\qquad C=B\sqcup V,\qquad e=\frac1{NT}.
+\]
+Here \(S=W\setminus R_*\) is approximated by the structured prefixes,
+and \(V\) is part of the set of small additive energy. We use
+\(C=X'\sqcup Z\) for \(z>0\) and \(C=X'\) for \(z=0\). In particular
+\(v\le RT\) for \(v\in C\) eventually, even though \(V\) or \(B\) may
+contain slow rows. Recall
+\[
+ \begin{gathered}
+ X'\subseteq[T/R,RT],\qquad Y'\subseteq[a'T,b'T],\qquad Y\subseteq R_*,
+ \\
+ \mathcal H_N=\{(x,y)\in X'\times Y':L(x,y)>D_NN\}.
+ \end{gathered}
+\]
+We always take \(D_N\to\infty\) slowly enough to have
+\(P_{\le D_NN}(R_*,W)=o(N^2)\), as provided by
+\eqref{residual:dispersed}. This requirement involves the entire
+residual set.
+
+\subsection{The records and their weights}
+
+Recall \(a_U(d)=\min\{v\in U:d\mid v\}\), with value
+\(\infty\) if empty. For each integer \(m\) with \(0\le m<x\), put
+\[
+ t_{xm}=(m+1/N)/x,\qquad n'=\lfloor yt_{xm}+1/2\rfloor,\qquad
+ u=N(yt_{xm}-n'),\qquad d=\frac{y}{\gcd(y,n')}.
+\]
+On denominators with \(a_Y(d)<\infty\), write
+\[
+       \theta_d=\frac{a_Y(d)}{a_C(d)},\qquad 1/\infty=0 .
+\]
+The condition \(b_y(n')=1\) means \(y=a_Y(d)\). Thus even a row of
+\(Y\) omitted from \(Y'\) can determine whether a label is retained.
+The odd function \(P_{r_y,M}\) of Theorem~\ref{residual:main} is
+supported on \([-M,M]\), is positive for \(0<u<M\), and has absolute
+value and Lipschitz constant at most one.
+
+\begin{definition}[Records and blocking rows]\label{supp:records}
+For a fixed \(0<\delta<1/2\), form one record \(a=(x,y,m)\) for each
+\((x,y)\in\mathcal H_N\) and \(0\le m<x\) satisfying
+\begin{equation}\label{supp:conditions}
+ \begin{gathered}
+   x\nmid my,\qquad x=a_C\bigl(x/\gcd(x,m)\bigr),\qquad b_y(n')=1,\\
+   \delta\le |u|\le M-\delta,\qquad |u|\ge\theta_d+\delta .
+ \end{gathered}
+\end{equation}
+Use \(t_a=t_{xm}\) and the signed weight
+\(w_a=P_{r_y,M}(u)/(Ny)\). Define two disjoint subsets of
+\(C\setminus\{x\}\) for this record.
+\begin{enumerate}[label=(\roman*)]
+\item If \(x\in V\), put \(R_a=\varnothing\). If \(x\in B\), let
+\(R_a\) consist of the rows in \(B\setminus\{x\}\) that individually
+prevent \(x\) from owning the right endpoint. Such a row covers
+\(t_a\) in the interior of an arc, starts a hit there, or ends a hit
+there with speed smaller than \(x\), as in \eqref{residual:mark}.
+\item Let \(Q_a\) consist of rows \(v\in C\setminus\{x\}\), restricted
+to \(v\in V\) when \(x\in B\), with
+\begin{equation}\label{supp:conditionsQ}
+ \begin{gathered}
+    \min\{L(x,v),L(y,v)\}>D_NN,\qquad N\|vt_a\|\le1-\delta,\\
+    l=\lfloor vt_a+1/2\rfloor,\qquad v=a_C\bigl(v/\gcd(v,l)\bigr),
+    \qquad m/x,\ n'/y,\ l/v\text{ distinct in }\T .
+ \end{gathered}
+\end{equation}
+\end{enumerate}
+For \(E\subseteq C\) define
+\begin{equation}\label{supp:xi}
+ \Xi(E)=\sum_a w_a\,
+       \ind_{\{E\cap R_a=\varnothing\}}
+       \ind_{\{E\cap Q_a\ne\varnothing\}} .
+\end{equation}
+\end{definition}
+
+The same \(E\) is used in both tests. The row \(x\) need not belong to
+\(E\). All representatives, thresholds and probe weights are fixed
+before choosing \(E\). Several simultaneous obstructions contribute
+only once to a record. Each nonzero contribution has a witness at the
+actual endpoint \(t_a\), with the \(y\) phase guaranteed only in the
+wider window of radius \(M/N\).
+
+\begin{theorem}[Discrepancy for the full complement]\label{supp:full}
+There are fixed \(\delta,c>0\) and \(B_0<\infty\) such that for all
+sufficiently large \(N\),
+\begin{equation}\label{supp:positive}
+                   \Xi(C)\ge c,\qquad \sum_a |w_a|\le B_0 .
+\end{equation}
+The constants may depend on the sequence and the fixed cutoffs and
+are uniform over the permitted cuts.
+\end{theorem}
+
+The sign is reversed from the test in \eqref{residual:right}.
+There the unblocked exits favoured the side \(u<0\). After a
+cancellation proved below, the excess of blocked exits is on \(u>0\).
+
+\subsection{Counting labels near a moving threshold}
+
+First consider \((x,y)\in\mathcal H_N\) and all its labels \(m\)
+with \(x\nmid my\), \(|u|<M\), before imposing any other test. With
+\(g=\gcd(x,y)\), the inequality
+\[
+                    |my-xn'+y/N|\le Mx/N
+\]
+allows at most \(2Mx/N+g\) labels. Indeed the integer \(my-xn'\) lies
+in \(g\Z\), with at most \(g\) lifts \(m\) for each value. Here
+\(g\ll x/(D_NN)\), since \(x,y\asymp T\). Thus there are \(O(x/N)\)
+labels per pair and \(O(NT)\) overall. As
+\(1/(Ny)\asymp1/(Nx)\asymp e\), this already bounds the absolute
+weight in \eqref{supp:positive}.
+
+We give details on moving thresholds since their number may grow.
+For the label
+\(\lambda=(\gcd(m,x),\gcd(n',y))\), write \(\pi_{xy}\) for the law of
+these gcds from two independent uniform residues modulo \(x,y\).
+For each label let \(I_\lambda\subset[-M,M]\) be a union of a bounded
+number of intervals, possibly different for every pair. Put
+\[
+ \nu_{xy,I}(\lambda)=\frac1x
+  \#\{0\le m<x:x\nmid my,\ u\in I_\lambda,\ \text{label } \lambda\}.
+\]
+Corollary~\ref{foldres:endpoint}, with displacement \(1\) and with
+the ratio \(y/x\) bounded above and away from zero, gives
+\begin{equation}\label{supp:labelestimate}
+ \sum_{(x,y)\in\mathcal H_N}
+  \sum_\lambda\left|\nu_{xy,I}(\lambda)
+                    -\frac{|I_\lambda|}{N}\pi_{xy}(\lambda)\right|=o(N).
+\end{equation}
+When the total length for each label is at most \(\xi\), the total
+weight \(1/(Ny)\) of the corresponding occurrences is therefore
+\begin{equation}\label{supp:edges}
+                         O(\xi)+o_\xi(1).
+\end{equation}
+Indeed the weight conversion costs \(x/(Ny)=O(1/N)\), and
+\(\sum_\lambda\pi_{xy}(\lambda)=1\). Isolated endpoints cost \(o(1)\)
+by letting \(\xi\downarrow0\) after \(N\to\infty\).
+In particular, the estimate applies along
+\(|u|=\theta_d\) because a pair and label determine \(d\).
+
+For a bounded array \(k_{x,m}\) define the linear functional
+\begin{equation}\label{supp:functional}
+ \mathcal L(k)=
+ \sum_{(x,y)\in\mathcal H_N}\frac1{Ny}
+ \sum_{\substack{0\le m<x,\ x\nmid my\\
+                  b_y(n')=1,\ \theta_d<|u|<M}}
+                 P_{r_y,M}(u)k_{x,m}.
+\end{equation}
+As a consequence of \eqref{supp:labelestimate},
+\begin{equation}\label{supp:Vzero}
+ \mathcal L\left(\ind_{\{x\in V\}}\,
+                 \ind_{\{x=a_C(x/\gcd(x,m))\}}\right)=o(1).
+\end{equation}
+Indeed all tests except the one in \(u\) are functions of the pair
+and label. Approximate the odd function by opposite constants on pairs
+of reflected cells of mesh at most \(\xi\), intersected with
+\(\theta_d<|u|<M\). For each label the main terms on reflected
+cells cancel. At fixed mesh, \eqref{supp:labelestimate} absorbs the
+errors after weight conversion, and the uniform approximation costs
+\(O(\xi)\) by the label count. Take \(N\to\infty\) and then
+\(\xi\downarrow0\).
+
+\subsection{Cancellation on the structured part}
+
+For \(x\in B\) the preliminary test will be whether \(x\) owns its
+endpoint in \(B\) alone. This test depends on the entire configuration
+of arcs in \(B\), so the preceding label argument does not apply to
+each \(x\) separately. We will sum over \(x\) before estimating the
+contribution of this test.
+
+\begin{lemma}[Denominators detected by subsets]\label{supp:denom}
+For \(A\subseteq R_*\) set
+\(D_A(d)=\ind_{\{a_A(d)<\infty\}}\).
+Take a fixed number of subsets \(A_i\subseteq R_*\) with all
+their rows at most \(R_1T\), where \(R_1\) is fixed. Let \(\Psi\)
+be a fixed real function on their Boolean cube satisfying \(\Psi(0)=0\).
+For fixed \(h\ge0\) put
+\[
+ Z_{\Psi,h}(t)=\sum_{d\ge1}\Psi\big((D_{A_i}(d))_i\big)
+   \sum_{\substack{l\in\Z\\(l,d)=1}}
+               \ind_{\{|t-l/d|\le he\}} .
+\]
+Then
+\begin{equation}\label{supp:factor}
+ \int F_B Z_{\Psi,h}
+     =\int F_B\int Z_{\Psi,h}+o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand \(\Psi\) as a multilinear polynomial without constant term.
+For each nonempty set of indices \(K\) one has
+\[
+ \prod_{i\in K}D_{A_i}(d)
+  =\sum_{\varnothing\ne I\subseteq K}(-1)^{|I|+1}
+                  D_{\bigcup_{i\in I}A_i}(d)
+\]
+by inclusion and exclusion at that denominator. It suffices to
+consider one \(D_A\). The resulting count is the retained count in
+\(A\) with radii \(r_v=hv/T\le hR_1\), since every selected centre
+has the same time half-width \(he\) regardless of its representative.
+Use Lemma~\ref{residual:jointext} and \eqref{residual:joint} at this
+fixed width bound, with
+\(F_B=1-J_B(\mathbf 1)\). Each union of sets uses its own choice
+of representatives. No arbitrary assignment of weights to the
+denominators is required.
+\end{proof}
+
+\begin{proposition}\label{supp:Bzero}
+In the notation of \eqref{supp:functional},
+\[
+             \mathcal L(\ind_{\{x\in B\}}j^B_{x,m})=o(1),
+\]
+where the argument of \(\mathcal L\) is zero off \(B\).
+\end{proposition}
+
+\begin{proof}
+Fix \(0<\xi<1\) and put \(g_\xi(w)=\min(1,\max(0,w/\xi))\).
+By \eqref{supp:edges} replacing
+\(\ind_{\{|u|>\theta_d\}}\) by \(g_\xi(|u|-\theta_d)\)
+costs \(O(\xi)+o_\xi(1)\) in the claimed estimate.
+For each \(d\) with \(y=a_Y(d)\in Y'\) define
+\[
+ f_d(s)=\frac{T}{y}P_{r_y,M}((y/T)s)\,
+                  g_\xi((y/T)|s|-\theta_d),
+\]
+and set \(f_d=0\) otherwise. These functions are odd, continuous and
+piecewise polynomial. They vanish outside \([-M/a',M/a']\) and
+have uniformly bounded derivatives away from breakpoints for fixed
+\(\xi\). The function
+\[
+       Q(t)= e\sum_{d\ge1}\sum_{\substack{l\in\Z\\(l,d)=1}}
+                       f_d((t-l/d)/e)
+\]
+is odd, one-periodic and absolutely continuous. We claim that
+\begin{equation}\label{supp:derivative}
+                  \int F_B Q'=o_\xi(1).
+\end{equation}
+
+To estimate this integral, temporarily replace \(a_C(d)\) by
+\(a_V(d)\) in the threshold. Only centres common to \(B\) and
+\(Y'\) can be affected. By \eqref{residual:shared} there are
+\(o(NT)\) such centres, since both tables have speeds bounded by
+\(\max(R,b')T\). Restoring the ignored probes of \(Y\cap[a'T,b'T]\)
+while still taking representatives in all of \(Y\) also affects only
+\(o(NT)\) centres. Each contributes \(O_\xi(e)\) to the \(L^1\)
+norm of the derivative, including its periodic copies, so the two
+changes cost \(o_\xi(1)\).
+
+We explain why the remaining sum of derivatives can be tested by
+Lemma~\ref{supp:denom}. The parameters of \(f'_d\) are now
+\[
+     y/T\in[a',b'],\qquad r_y\in\{1,1-s_0\},\qquad
+     a_V(d)/T\in(0,R]\cup\{\infty\},
+\]
+where \(s_0\) denotes the fixed shortening parameter \(s\) of
+Theorem~\ref{residual:main}(a). If \(a_V(d)/T<a'/M\), the function
+vanishes. Separate the infinite value and the two possibilities
+for \(r_y\), and partition the remaining compact ranges into
+sufficiently short intervals. Membership in any resulting cell
+is a Boolean condition as in Lemma~\ref{supp:denom}. Indeed
+\[
+ \ind_{\{a_A(d)\le qT\}}=D_{A\cap(0,qT]}(d)
+\]
+and the strict version uses \((0,qT)\). We only need prefixes of
+\(Y\) up to \(b'T\), including the slower rows. The choice of
+\(r_y\) uses the fixed inner band \([aT,bT]\), and every cell
+requires a \(Y\) representative.
+
+For every \(\epsilon>0\), within each cell a single even step function
+approximates every \(f'_d\) in \(L^1(ds)\) to error at most \(\epsilon\).
+In fact, the breakpoints are among the rescaled points
+\[
+     \frac T y\{0,\ \pm r_y,\ \pm M,\ \pm\theta_d,\
+                                      \pm(\theta_d+\xi)\}
+\]
+with the temporary threshold. Their locations are continuous on
+each compact parameter range. Outside arbitrarily short neighbourhoods
+of these points the derivative formulas vary uniformly continuously,
+and the derivatives are bounded throughout their smooth pieces.
+Coincidences and changes of order of breakpoints are therefore harmless.
+Each derivative is even, so the approximant can be taken to be a
+linear combination of indicators of \([-h,h]\), up to endpoints.
+The number of centres involved per period is at most \(b'NT\).
+Summing the \(L^1\) errors thus costs at most \(b'\epsilon\).
+
+Now \eqref{supp:factor} permits replacing \(F_B\) by its mean against
+the approximants. The integral of \(Q'\) over a period is zero.
+Letting \(N\to\infty\) and then \(\epsilon\downarrow0\) proves
+\eqref{supp:derivative} for the original \(Q\).
+
+Integrate on each open complementary interval of the closed hit
+union of \(B\). Reflection negates \(Q\) and interchanges left and
+right boundaries of these intervals. The left boundary is an exposed
+right endpoint of a hit and has exactly one owner. Thus
+\begin{equation}\label{supp:boundary}
+ -\tfrac12\int F_B Q'=\sum_{x\in B}\sum_{0\le m<x}
+                   j^B_{x,m}Q(t_{xm}).
+\end{equation}
+The identity holds also with no gaps or with \(B\) empty. Expanding
+the right side gives the smoothed summands with weight \(1/(Ny)\),
+since \(eT/y=1/(Ny)\) and for \(l/d=n'/y\) one has
+\((y/T)(t_{xm}-l/d)/e=u\). The support forces the unique nearest
+integer for large \(N\). The threshold here again uses \(C\).
+
+To restrict this sum to \(\mathcal H_N\) and \(x\nmid my\), put
+\(g=(x,y)\) and \(j=my-xn'\). On the support,
+\[
+      |j+y/N|\le Mx/N,\qquad
+      \#\{m:|u|\le M\}\le 2Mx/N+g .
+\]
+If \(j=0\), the centre \(n'/y=m/x\) has \(d\mid x\), so
+\(\theta_d\ge y/x=u\) and the summand vanishes. Otherwise
+\(g\le(y+Mx)/N\), so the cost per pair is \(O(N^{-2})\)
+because \(x/y\le R/a'\). All pairs with \(L(x,y)\le D_NN\)
+therefore cost \(o(1)\), even for \(x\in Z\). For the remaining
+pairs with \(x\in Z\) the cost per pair is at most
+\[
+                    N^{-2}(2Mx/y+D_N^{-1})=o(N^{-2})
+\]
+as \(x/y=o(1)\) uniformly. This uses the actual integer \(j\).
+On a slow row \(x\mid my\) need not imply \(j=0\).
+For \(x\in X'\), however, \(y/(Nx)<1/2\) eventually, and
+\(x\mid my\) does imply \(j=0\). This leaves exactly the smoothed
+sum in the proposition. Apply \eqref{supp:derivative} and then
+let \(\xi\downarrow0\).
+\end{proof}
+
+\subsection{Subtracting the exposed endpoints}
+
+Set
+\[
+ h_{xm}=\begin{cases}
+ j^B_{x,m},&x\in B,\\
+ \ind_{\{x=a_C(x/\gcd(x,m))\}},&x\in V,
+ \end{cases}
+ \qquad A_{xm}=h_{xm}-j^C_{x,m}.
+\]
+An endpoint owned in \(C\) remains owned in every subtable containing
+that row and its row is the slowest at its centre. Thus \(A_{xm}\)
+takes values in \(\{0,1\}\). If \(b_y(n')=1\) and \(|u|<\theta_d\),
+the arc on \(a_C(d)\) at \(n'/y\) covers the time in its interior.
+This forces \(j^C_{x,m}=0\). Equality at \(\theta_d\) costs \(o(1)\)
+by \eqref{supp:edges}. Consequently \eqref{residual:right} divided
+by \(N\), \eqref{supp:Vzero} and Proposition~\ref{supp:Bzero} give,
+for a fixed \(c_1>0\),
+\begin{equation}\label{supp:before}
+       \mathcal L(A)=\mathcal L(h)-\mathcal L(j^C)\ge c_1 .
+\end{equation}
+This subtraction counts the event that some row prevents ownership.
+To obtain precisely \(\Xi(C)\) we still need to bound the total cost
+of endpoints without a qualifying interior obstruction.
+
+
+\section{A moment bound for different rational centres}
+\label{supp:tail}
+
+We need to convert estimates for small sets of times into estimates
+for all records lying over those times. This requires more than a
+bound for the second moment. We give the argument for arbitrary
+tables here, independently of the preceding near-cover hypotheses.
+
+For a table \(U\) of at most \(N\) distinct positive integers and
+\(0<J<N/2\) let
+\[
+ \mathcal C_{U,J}(t)=
+ \{c\in\Q/\Z:\ \exists v\in U,\ vc=0\bmod1,\
+                             \|t-c\|\le J/(Nv)\},\qquad
+ Z_{U,J}(t)=|\mathcal C_{U,J}(t)|.
+\]
+For \(c\) of reduced denominator \(d(c)\) the representative is
+\(a_U(d(c))\). This row always witnesses the inclusion of \(c\).
+A row cannot represent two centres at the same time.
+
+\begin{theorem}[Moment bound]\label{supp:moment}
+For every \(\eta>0\) and \(H\ge1\),
+\begin{equation}\label{supp:tailbound}
+         \int_{\{Z_{U,1}\ge H\}} Z_{U,1}^2
+                    \ll_\eta H^{-1+\eta}\qquad(N\ge3).
+\end{equation}
+For fixed \(J>0\) and \(0<q<3\), uniformly for \(N>2J\),
+\[
+                  \int Z_{U,J}^q\ll_{J,q}1 .
+\]
+The speeds and their common divisor are unrestricted.
+\end{theorem}
+
+\begin{proof}
+Write \(Z_J=Z_{U,J}\) temporarily. Use the variance estimate of
+Koukoulopoulos, Maynard and Yang \cite[Theorem~2 and the remark
+on p.~3]{supp:kmy}. For nonempty \(U\), up to \(Q=\max(2,\max U)\)
+put
+\(\psi(d)=Jd/(N a_U(d))\), interpreted as zero in the absence of a
+representative. This is less than \(1/2\). The primitive fractions
+of denominator \(d\) are counted there with radius
+\(\psi(d)/d\), so the count agrees almost everywhere with \(Z_J\),
+including the centre of denominator one. Extend \(\psi\) by \(1/2\)
+beyond \(Q\) to meet the divergence hypothesis, since even the
+prime denominators suffice. For fixed \(Q\) one may first replace
+the initial values by \(\max(\psi(d),\tau)\) and then let
+\(\tau\downarrow0\). Dominated convergence applies since the
+count is at most \(Q\) almost everywhere. The variance constant
+is uniform in the finite initial data. For \(1\le J<N/2\),
+\begin{equation}\label{supp:variance}
+ \mu_J=\int Z_J\le 2J,\qquad
+     \int (Z_J-\mu_J)^2\ll_\epsilon J^{1+\epsilon}.
+\end{equation}
+The first bound sums the original arc lengths. Empty tables cause
+no difficulty. Also \(\int Z_1^2\le6\) by
+\eqref{residual:pairbound}.
+
+\emph{Many multipliers.}
+It remains to treat large \(H\le N\). Set \(D=H/100\) and
+\(\mathcal P=\{p\text{ prime}:D<p\le2D\}\).
+We record the elementary bound \(|\mathcal P|\gg D/\log D\).
+Indeed, with \(\vartheta(t)=\sum_{p\le t}\log p\),
+\(\vartheta(2l)-\vartheta(l)\le\log\binom{2l}{l}\le2l\log2\).
+Taking \(l=\lfloor t/2\rfloor\) and summing over successive halvings
+gives \(\vartheta(t)\le2t\log2+O(\log^2(2t))\), allowing one
+extra integer at each step. For \(l=\lfloor D\rfloor\),
+\[
+ 2l\log2-\log(2l+1)
+ \le\log\binom{2l}{l}
+ \le \sqrt{2l}\log(2l)+\vartheta(2l/3)
+                          +\vartheta(2l)-\vartheta(l).
+\]
+In the factorial expansion each prime power up to \(2l\) contributes
+at most one copy of the prime, and primes in \((2l/3,l]\) contribute
+none for large \(l\). The claimed lower bound follows.
+
+All multipliers will feed into the same set
+\[
+        \mathcal E=\{t: Z_{2D}(t)\ge H/4\},\qquad
+        \int_{\mathcal E}Z_{2D}^2\ll_\epsilon D^{1+\epsilon},
+\]
+since \(\mu_{2D}\le4D\) in \eqref{supp:variance}. For each
+\(p\in\mathcal P\) and \(s\) with \(m=Z_1(s)\ge H\), group the
+centres \(c\in\mathcal C_{U,1}(s)\) by
+\(\nu_p(d(c))\). We choose ordered pairs of different centres
+\(c_1,c_2\) with \(a=\nu_p(d(c_1))\le\nu_p(d(c_2))\).
+For integers \(0\le b<p^a\), each given weight \(p^{-a}\), use
+\begin{equation}\label{supp:map}
+       t=ps+b/p^a,\qquad c'=pc+b/p^a\pmod1 .
+\end{equation}
+Whenever \(\nu_p(d(c))\ge a\), the row representing \(c\) can
+represent \(c'\), because \(p^a\) divides that row. Its signed
+time offset from the centre is multiplied by \(p\) and stays in
+\((-1/2,1/2)\), so the images of these centres are distinct and in
+\(\mathcal C_{U,2D}(t)\). The prime-to-\(p\) part of the denominator
+does not change.
+
+\emph{Two centres of the same valuation.}
+If one class contains at least \(m/4\) centres, fix one such class
+and take all ordered distinct pairs in it. Use \(b=0\) if \(a=0\)
+and \(p\nmid b\) otherwise. Both denominators, hence both
+representatives \(i,j\), are unchanged. The total weight of the
+chosen pairs over the allowed translations is \(\gg m^2\) and all
+resulting \(t\) belong to \(\mathcal E\). Write
+\[
+      J_{ij}(t)=\frac{j m_i(t)-i m_j(t)}{\gcd(i,j)}
+\]
+for the difference in \eqref{residual:pairbound}, where \(m_i(t)\)
+is the nearest integer to \(it\). Then
+\(J_{ij}(t)=p J_{ij}(s)\ne0\), since the new nearest integers are
+\(p m_i(s)+ib/p^a\) and \(p m_j(s)+jb/p^a\) on compatible lifts.
+
+\emph{Two centres of different valuations.}
+Otherwise order the centres by increasing valuation and take \(c_1\)
+among the first \(\lfloor m/4\rfloor\). At least \(m/2\) centres
+have strictly higher valuation. Keep the same restriction on \(b\)
+for the first centre. From the higher centres we want
+\begin{equation}\label{supp:lowerden}
+                         d(c')=d(c)/p .
+\end{equation}
+This holds automatically for valuation at least \(a+2\). At valuation
+\(a+1\) it holds automatically if \(a=0\), and otherwise excludes
+one residue class of \(b\bmod p\). For \(a>0\) the expected number
+of failures over uniform \(b\) is at most \(m/p\).
+For large \(p\) at least half the translations therefore preserve the
+first denominator and give at least \(m/4\) successes. Take all such
+\(b\) and all successful \(c_2\). Again the total weight is
+\(\gg m^2\), with \(t\in\mathcal E\). In addition set
+\[
+         U_p=\{j/p:j\in U,\ p\mid j\},\qquad B_p=Z_{U_p,1}
+\]
+at the same denominator \(N\). If \(j\) represents a successful
+higher centre then \(j/p\) can represent its image with time
+half-width \(p/(Nj)\). Thus \(B_p(t)\ge H/4\), and the second
+image is counted by \(B_p(t)\). We make no requirement that \(j\)
+be its representative in \(U\).
+
+\emph{Multiplicity of preimages.}
+Fix \(p,t\) and an ordered pair of image centres. Treat the two
+cases separately. The first image determines \(a\) and its original
+denominator. The second original denominator is determined by the
+case. If \(a=0\), then \(b=0\) and multiplication by \(p\) is
+invertible at the first denominator, so \(c_1\) is unique. Dividing
+the signed offset of \(t\) from \(c'_1\) by \(p\) determines \(s\)
+modulo one. If \(a>0\), write \(c'_1=A/(p^a d)\) in lowest terms
+with \(p\nmid d\). Then \(bd\equiv A\bmod p\), leaving at most
+\(p^{a-1}\) choices of \(b\). Each has at most \(p\) preimages \(s\).
+Given \(s,b\) the two original centres are recovered by their signed
+offsets. In both cases the total preimage weight is at most one.
+
+The change of time variable in \eqref{supp:map} has slope \(p\).
+One can partition the time circle by the finitely many arc and
+centre choices, breaking any ordering ties deterministically, and
+apply this change on each piece. Write
+\[
+ F_U^{\rm tail}(H)=\int_{\{Z_1\ge H\}} Z_1^2,\qquad
+ A(j)=\sum_{p\in\mathcal P}\ind_{\{p\mid j\}} .
+\]
+Let \(\mathcal D(t)\) be the ordered pairs of different
+representatives in \(\mathcal C_{U,2D}(t)\). Combining the preceding
+counts and summing over \(p\), the slope lower bound gives
+\begin{equation}\label{supp:push}
+\begin{split}
+ D|\mathcal P| F_U^{\rm tail}(H)
+  \ll{}& \int_{\mathcal E}\sum_{(i,j)\in\mathcal D(t)}
+                            A(J_{ij}(t))\,dt\\
+       &+\sum_{p\in\mathcal P}\int_{\mathcal E}
+                Z_{2D} B_p\,\ind_{\{B_p\ge H/4\}}\,dt .
+\end{split}
+\end{equation}
+
+\emph{The tail recursion.}
+For each fixed integer \(k\ge2\),
+\[
+   \int\sum_{(i,j)\in\mathcal D(t)} A(J_{ij}(t))^k\,dt\ll_k D^2 .
+\]
+In the expansion use \eqref{residual:pairbound} at width \(2D\)
+with \(l\) the product of the distinct primes of a term. The sum of
+their reciprocal products is bounded in terms of \(k\), by grouping
+the equal primes and using \(\sum_{p\in\mathcal P}1/p\le2\).
+H\"older's inequality on time and the counting measure of the
+representative pairs bounds the first line of \eqref{supp:push} by
+\[
+          O_{k,\epsilon}\bigl(D^{2/k+(1+\epsilon)(1-1/k)}\bigr).
+\]
+For the second line use Cauchy--Schwarz separately for each prime.
+With \(F(H)=\sup_{N,U} F_U^{\rm tail}(H)\), we obtain
+\[
+ F(H)\ll_{k,\epsilon}
+   (\log H)H^{-1+\epsilon+1/k}
+             + H^{-1/2+\epsilon/2} F(H/4)^{1/2}.
+\]
+For \(0<\eta<1\) choose \(\epsilon,1/k<\eta/4\).
+Starting from \(F\le6\), induct on intervals whose endpoints
+increase by a factor of four. Under the inductive bound
+\(F(H/4)\le C_\eta(H/4)^{-1+\eta}\), the second term is
+\(O_\eta(\sqrt{C_\eta}\,H^{-1+(\epsilon+\eta)/2})\).
+A sufficiently large \(C_\eta\) absorbs both terms and the initial
+bounded range. This proves \eqref{supp:tailbound}.
+
+Dyadic summation yields the moment assertion at \(J=1\) by taking
+\(\eta<3-q\). For general fixed \(J\) use
+\(N'=\lfloor N/\lceil J\rceil\rfloor\) and divide \(U\) into
+\(O_J(1)\) tables of size at most \(N'\). Since \(J/N\le1/N'\),
+the sum of their counts at width \(1/N'\) dominates \(Z_{U,J}\).
+The bounded range \(N'<3\) follows directly from \(Z_{U,J}\le N\).
+\end{proof}
+
+
+\section{Interior obstructions and the influence of a row set}
+\label{supp:interior}
+
+Return to the data in Section~\ref{supp:section}. Fix once and for all
+\(J>M+R+b'+3\). To any label triple \((x,y,m)\) under consideration
+attach the time interval
+\[
+                       I_{xm}=[t_{xm}-e,t_{xm}+e]\pmod1 .
+\]
+Whenever \(|u|<M\), the indicated centres of \(x\) and \(y\) remain
+within their respective phase radii \(J/N\) throughout this interval.
+The same holds for any row in \(C\) hitting at \(t_{xm}\) with its
+original radius. These statements use only the upper bounds on the
+speeds. All estimates on intervals below use \(N>2J\).
+
+Suppose \(x\) and \(y\) are the representatives of their centres in
+\(U\subseteq C\) and \(Y\), respectively. At any time, the multiplicity
+of these intervals is at most \(Z_{U,J} Z_{Y,J}\), counting each
+triple once. Indeed the two centres recover their representatives
+and \(m\bmod x\), hence the triple. In particular, even when several
+\(y\)'s use the same endpoint of \(x\), we have, for any measurable
+\(\mathcal D\subseteq\T\) and \(2<q<3\),
+\begin{equation}\label{supp:overlap}
+ \sum_{(x,y,m)}\meas(I_{xm}\cap\mathcal D)
+       \le \int_{\mathcal D} Z_{U,J} Z_{Y,J}
+       \ll_{J,q} \meas(\mathcal D)^{1-2/q}.
+\end{equation}
+This is H\"older's inequality and Theorem~\ref{supp:moment}.
+If \(I_{xm}\subseteq\mathcal D\), its contribution on the left
+is \(2e\), comparable with both \(1/(Nx)\) and \(1/(Ny)\).
+
+\begin{proof}[Completion of the proof of Theorem~\ref{supp:full}]
+Start from \eqref{supp:before}, retaining only \(A_{xm}=1\).
+We estimate the absolute cost of all triples failing to contribute
+to \(\Xi(C)\). We may impose the two margins on \(|u|\) in
+\eqref{supp:conditions} at cost \(O(\delta)+o_\delta(1)\) by
+\eqref{supp:edges}. These margins apply on both sides of zero.
+
+If \(x\in B\), we know at first only that \(h_{xm}=j^B_{x,m}=1\),
+so \(x\) is a representative in \(B\). By
+\eqref{residual:shared}, \(B\) and \(V\) have just \(o(NT)\)
+common centres. For each such centre there is at most one
+representative in \(B\) and one corresponding \(m\), so the union
+of their intervals \(I_{xm}\) has measure \(o(1)\). By
+\eqref{supp:overlap} with \(U=B\) they cost \(o(1)\), including
+all uses by different \(y\)'s. Discard these triples. In either
+case \(x\in B\) or \(x\in V\), the remaining \(x\) is now a
+representative in \(C\). Henceforth take \(U=C\) in
+\eqref{supp:overlap}.
+
+As \(j^C_{x,m}=0\), some other row individually prevents ownership
+by \eqref{residual:mark}. Replace it by the representative \(v\)
+of its centre in \(C\). A strictly slower replacement contains
+the original arc in its interior, so it still prevents ownership.
+A faster row at the centre of \(x\) could not have reached this
+endpoint, and \(x\) is already the representative there. Thus
+\(v\ne x\) and their centres are distinct. If \(x\in B\), then
+\(v\in V\) since \(j^B_{x,m}=1\). The centre of \(y\) differs from
+that of \(x\) by \(x\nmid my\). If \(v\) hit at the centre \(n'/y\)
+of \(y\), then \(d\mid v\) and \(|u|\le y/v\le\theta_d\).
+The lifts may be compared on the real line since the sum of the
+two time radii is less than one. This proves distinctness of all
+three centres.
+
+For each such triple choose one of these \(v\)'s. Every pair of
+its three rows has at least one member in \(R_*\), since
+\(y\in R_*\) and \(x\) or \(v\) belongs to \(V\).
+The union of all times when two rows in such a pair of height
+at most \(D_NN\) hit at different centres with width \(J/N\)
+has measure \(o(1)\). In fact there are \(o(N^2)\) pairs by the
+choice of \(D_N\), and \eqref{residual:pairbound} gives measure
+at most \(4J^2/N^2\) per pair. Whenever any one of the three pairs
+has this small height, the whole interval \(I_{xm}\) lies in that
+union. Equation~\eqref{supp:overlap} bounds the cost by \(o(1)\).
+
+It remains to bound the cost of a \(v\) hit near either endpoint.
+For each remaining pair \(x,v\) put \(g=\gcd(x,v)\), so
+\(g\le RT/(D_NN)\). As \(m\) runs over the row, \(v t_{xm}\)
+visits a translated grid of \(x/g\) points modulo one, each \(g\)
+times. The two intervals of radius \(\delta/N\) about \(\pm1/N\)
+capture at most \(4\delta x/N+2g\) labels. The corresponding
+\(I_{xm}\), unioned over all \(x,v\), thus have measure
+\[
+            \le 2e\sum_{x,v}(4\delta x/N+2g)
+                   \ll_R \delta+D_N^{-1}.
+\]
+There is no additional factor for the number of probes. They are
+all included in \eqref{supp:overlap}, which at \(q=5/2\) gives cost
+\(O((\delta+D_N^{-1})^{1/5})\). All other chosen blockers satisfy
+the margin in \eqref{supp:conditionsQ}.
+
+For \(x\in B\) the condition \(R_a=\varnothing\) is exactly
+\(j^B_{x,m}=1\). For \(x\in V\) the representative condition
+already gives \(h_{xm}=1\). A nonempty \(Q_a\) forces \(j^C_{x,m}=0\).
+It follows that \(\Xi(C)\) uses only summands of
+\eqref{supp:before}, and every missing summand of nonzero weight
+is among the exceptions just bounded. If another blocker qualifies
+when the chosen \(v\) fails, the record still contributes.
+First choose \(\delta>0\) sufficiently small, then take \(N\)
+sufficiently large, to keep at least \(c_1/2\) of the signed total.
+The absolute bound was proved in Section~\ref{supp:section}.
+\end{proof}
+
+\begin{corollary}[Completions of fixed pairs]\label{supp:capacity}
+From the positive records contributing to \(\Xi(C)\), one can select
+\(\gg N^2\) different \((x,y)\), each with \(\gg x/N\) distinct
+labels \(m\), and one \(v\in Q_a\) per selected record, so that
+\[
+ \sum_{\text{selected}}\frac1{Nx}\gg1,\qquad
+ \sum_{\substack{\text{selected}\\\text{two prescribed slots fixed}}}
+                          \frac1{Nx}\ll N^{-2}.
+\]
+The second estimate holds for any two of the three slots \(x,y,v\).
+Every pair in a selected triple has height greater than \(D_NN\).
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{supp:full} and \(|w_a|\ll1/(Nx)\) give a positive lower
+bound for the first sum before selection. Choose one \(v\in Q_a\)
+per positive contributing record. Take \(K\) sufficiently large and
+discard intervals spending more than half their length where
+\(Z_{C,J}+Z_{Y,J}>K\). This set has measure \(O_J(1/K)\) by the
+first moments. By \eqref{supp:overlap} the discarded weight can be
+made arbitrarily small. The surviving intervals each have at least
+length \(e\) on the good set. Their multiplicity there is at most
+\(K^2\). For any two fixed slots their good portions lie in the
+event of distinct-centre hits of those two rows at width \(J/N\).
+Its measure is at most \(4J^2/N^2\) by \eqref{residual:pairbound},
+which gives the second estimate. Discarding pairs \(x,y\) with
+fewer than \(\epsilon x/N\) remaining labels costs at most
+\(\epsilon\) in the first sum. A sufficiently small fixed \(\epsilon\)
+leaves the asserted mass and hence the asserted number of pairs.
+\end{proof}
+
+Each selected record persists as a simultaneous observation on
+\([t_a-\delta'e,t_a]\), where
+\(\delta'=\delta/(2(R+b'+1))\). Indeed the signed scaled phase
+of \(x\) decreases from \(1\) by at most \(\delta'R\), and those
+of \(v,y\) change by at most \(\delta'R,\delta'b'\), respectively.
+Thus \(x,v\) hit at the original radius while the guarantee on \(y\)
+is at radius \(M/N\). The corollary concerns a selection of positive
+witnesses. The signed sum continues to use all of its original records.
+
+\begin{lemma}[Influence of a set of rows]\label{supp:influence}
+Write \(T_a=R_a\cup Q_a\). For every \(D\subseteq C\) and
+\(2<q<3\),
+\begin{equation}\label{supp:influencebound}
+ \sum_{a:T_a\cap D\ne\varnothing}|w_a|
+                  \ll_q (|D|/N)^{1-2/q}.
+\end{equation}
+The implicit constant also depends on the fixed cutoffs.
+In particular for any \(E,E'\subseteq C\),
+\[
+       |\Xi(E)-\Xi(E')|
+       \ll (|E\mathbin{\triangle} E'|/N)^{1/5},\qquad |C|\gg N .
+\]
+\end{lemma}
+
+\begin{proof}
+If \(v\in T_a\) then \(N\|v t_a\|\le1\), including all endpoint
+ties in \(R_a\). Since \(v\le RT\), the whole interval \(I_{xm}\)
+lies in \(\{t:N\|vt\|\le1+R\}\). For \(v\in D\) the union of
+these sets has measure at most \(2(1+R)|D|/N\).
+Both representative tests in \eqref{supp:conditions} hold for
+every record, whether or not it contributes to \(\Xi(C)\).
+Use \eqref{supp:overlap} with \(U=C\) and \(|w_a|\ll e\).
+This proves the estimate directly for the entire set \(D\).
+
+The product of indicators for a record can change only when \(T_a\)
+meets the symmetric difference, and then changes by at most one.
+Take \(q=5/2\). The final assertion follows by comparing \(C\)
+with \(\varnothing\) and using \eqref{supp:positive}.
+\end{proof}
+
+
+\section{Reading a small subset of the blocking rows}
+\label{supp:sampling}
+
+Fix the records, row sets and constants of Theorem~\ref{supp:full}.
+All probabilities in this section refer to sampling rows, conditional
+on these fixed data. We first give the finite polynomial that controls
+the sampling. This will explain why a small perturbation of a prescribed
+sample size is useful.
+
+\begin{proposition}[Mean and variance]\label{supp:polynomial}
+With \(0^0=1\), put
+\begin{equation}\label{supp:poly}
+      f(z)=\sum_a w_a\big(z^{|R_a|}-z^{|R_a|+|Q_a|}\big).
+\end{equation}
+Then \(f(0)=\Xi(C)\ge c\) and \(\sup_{|z|\le1}|f(z)|\le2B_0\).
+If each row of \(C\) is selected independently with probability \(p\)
+to form \(E\), then for every fixed \(2<q<3\), uniformly in
+\(0\le p\le1\),
+\begin{equation}\label{supp:bernoulli}
+       \E\Xi(E)=f(1-p),\qquad
+       \operatorname{Var}\Xi(E)\ll_q N^{-1+2/q}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \(D\subseteq C\) put \(U_D=\ind_{\{D\cap E=\varnothing\}}\).
+The record indicator in \eqref{supp:xi} is \(U_{R_a}-U_{T_a}\).
+Since \(R_a,Q_a\) are disjoint, \(|T_a|=|R_a|+|Q_a|\). With \(z=1-p\)
+one has \(\E U_D=z^{|D|}\), proving the mean identity and its value at
+\(p=1\). The bound on the disk follows from \eqref{supp:positive}.
+
+Take \(H_a=R_a\) for every \(a\), or \(H_a=T_a\) for every \(a\).
+Writing \(h_a=|H_a|\), we have
+\[
+ 0\le\operatorname{Cov}(U_{H_a},U_{H_b})
+ =z^{|H_a\cup H_b|}(1-z^{|H_a\cap H_b|})
+ \le p z^{h_a}|H_a\cap H_b|.
+\]
+For \(d_*=\max_{v\in C}\sum_{a:v\in T_a}|w_a|\),
+Lemma~\ref{supp:influence} gives \(d_*\ll_q N^{-1+2/q}\).
+Taking absolute weights and summing first over the shared rows yields
+\[
+ \operatorname{Var}\left(\sum_a w_a U_{H_a}\right)
+ \le\sum_a |w_a|p z^{h_a}\sum_{v\in H_a}\sum_{b:v\in H_b}|w_b|
+ \le d_*\sum_a |w_a|h_a p z^{h_a}\le B_0 d_*,
+\]
+since \(hp(1-p)^h\le1\). The variance of the difference is at
+most twice the sum of the variances. This calculation uses independence
+of the row selections alone. Simultaneous arithmetic hits are kept
+exactly as they occur.
+\end{proof}
+
+\begin{lemma}[Interpolation inside the unit disk]\label{supp:interp}
+Let \(z_1,\ldots,z_m\) be distinct points in \((0,1)\) with
+\(\beta=\prod_i z_i\le c/(4B_0)\). Put
+\[
+             \Lambda=\sum_{i=1}^m\prod_{k\ne i}
+                          \frac{1-z_k z_i}{|z_i-z_k|}.
+\]
+Then \(\max_i|f(z_i)|\ge c/(4\Lambda)\).
+\end{lemma}
+
+\begin{proof}
+Define
+\[
+  B(z)=\prod_{i=1}^m\frac{z-z_i}{1-z_i z},\qquad
+  P(z)=\sum_{i=1}^m f(z_i)\prod_{k\ne i}
+           \frac{z-z_k}{1-z_k z}\frac{1-z_k z_i}{z_i-z_k}.
+\]
+Then \(P(z_i)=f(z_i)\). Each factor \((z-z_i)/(1-z_i z)\) has
+modulus one on the unit circle and at most one on the closed disk.
+Consequently \(\sup_{|z|\le1}|P(z)|\le\Lambda\max_i|f(z_i)|\).
+The function \((f-P)/B\) is a polynomial. Multiplying the numerator
+by \(\prod_i(1-z_i z)\) clears the denominators and leaves a
+polynomial vanishing at all \(z_i\). Bound its quotient by
+\(\prod_i(z-z_i)\) at zero by its mean absolute value on the circle.
+As \(|B(0)|=\beta\), this gives
+\[
+       c\le |f(0)|\le 2B_0\beta+
+                      (1+\beta)\Lambda\max_i |f(z_i)|.
+\]
+The two bounds \(\beta\le c/(4B_0)\) and \(\beta\le1\) suffice.
+\end{proof}
+
+\subsection{A rule independent of the unknown discrepancy}
+
+All logarithms are natural. For sufficiently large \(N\) put
+\begin{equation}\label{supp:rule}
+ r=2\left\lfloor\frac{\log N}{2(\log\log N)^2}\right\rfloor,
+ \qquad s\ \text{uniform on}\ \{-r^4,-r^4+1,\ldots,r^4\},
+ \qquad p_\pm=\frac1r\pm\frac{s}{r^6}.
+\end{equation}
+Here \(s\) is a new random integer. The earlier shortening parameter
+has already been incorporated into the fixed weights.
+Independently take a uniform permutation of \(C\). With
+\(p_k=p_+\) for odd \(k\) and \(p_k=p_-\) for even \(k\), set
+\[
+ a_0=0,\qquad a_\ell=\left\lfloor |C|\sum_{k=1}^\ell p_k\right\rfloor,
+ \qquad E_\ell=\{\text{rows at positions }a_{\ell-1}+1,\ldots,a_\ell\}.
+\]
+Since \(r\) is even, \(a_r=|C|\) and the blocks partition \(C\).
+For the first block alone, conditional on \(s\), the rule is uniform
+sampling without replacement of \(\lfloor |C|p_+\rfloor\) rows.
+
+\begin{theorem}[Simultaneous discrepancy in random blocks]\label{supp:random}
+In the setting of Theorem~\ref{supp:full}, there is a fixed
+\(A<\infty\) such that, with probability \(1-O(r^{-3})\),
+simultaneously for \(1\le\ell\le r\),
+\begin{equation}\label{supp:random-bound}
+ \begin{gathered}
+ |E_\ell|=|C|/r+O(N/r^2+1)=(1+o(1))|C|/r,\\
+ |\Xi(E_\ell)|\ge \exp(-A r\log r)=N^{-o(1)} .
+ \end{gathered}
+\end{equation}
+In the direction of the sign of each block's discrepancy, at least
+\(N^{2-o(1)}\) ordered pairs \((x,y)\) each have at least
+\((x/N)N^{-o(1)}\) distinct \(m\)'s passing both tests
+in \eqref{supp:xi}. Each such record has an actual
+\(v\in E_\ell\cap Q_a\) with the three heights greater than \(D_NN\).
+No common choice of pairs or common sign across all blocks is claimed.
+The conclusion holds for any prescribed even integers \(r\to\infty\)
+with \(r\log r=o(\log N)\), retaining the perturbation and permutation
+rule in \eqref{supp:rule}.
+\end{theorem}
+
+The probability bound is uniform for each choice of permitted cut.
+It concerns one cut fixed before the sampling. Only the membership
+tests for blocking rows are restricted to a block. In particular,
+the block is not asserted to be a near cover.
+
+\begin{proof}
+The sizes are deterministic given \(s\), since the difference of the
+two floors is within one of \(|C|p_\ell\),
+\(|p_\ell-1/r|\le1/r^2\), and \(|C|\gg N\) by
+Lemma~\ref{supp:influence}.
+
+\emph{Excluding exceptional perturbations.}
+There are \(2r^4+1\) nodes \(z=1-p_+\) with spacing \(r^{-6}\)
+and \(1-z\ge1/(2r)\) for large \(r\). Set
+\[
+ m_*=\left\lceil 2r\log(4B_0/c)\right\rceil,\qquad
+ \Lambda_*=m_*(2r^6)^{m_*-1},\qquad b=\frac{c}{4\Lambda_*}.
+\]
+Any \(m_*\) distinct nodes have product at most
+\(\exp(-m_*/(2r))\le c/(4B_0)\). Their \(\Lambda\) in
+Lemma~\ref{supp:interp} is at most \(\Lambda_*\) by the spacing.
+Thus fewer than \(m_*=O(r)\) nodes have \(|f(z)|<b\).
+Replacing \(s\) by \(-s\) interchanges the two probabilities.
+Except for an event of probability at most
+\(2(m_*-1)/(2r^4+1)=O(r^{-3})\), both values satisfy
+\[
+                         |f(1-p_\pm)|\ge b .
+\]
+This probability bound applies just once to the common \(s\). Also
+\(\log(2/b)=O_{c,B_0}(r\log r)=o(\log N)\).
+
+\emph{Coupling one block to independent sampling.}
+Fix a good \(s\) and one \(\ell\), and write \(k=|E_\ell|\),
+\(p=p_\ell\). The marginal law of the block is that of the first
+\(k\) rows of a uniform permutation. For this marginal, take a
+permutation and an independent \(K\sim\operatorname{Bin}(|C|,p)\).
+Let \(E'\) and \(E\) be its initial segments of lengths \(k\)
+and \(K\), respectively. The latter selects rows independently
+with probability \(p\), since a specified subset of size \(h\)
+has probability \(\Pr(K=h)/\binom{|C|}{h}=p^h(1-p)^{|C|-h}\).
+Proposition~\ref{supp:polynomial} with \(q=5/2\) and Chebyshev's
+inequality give
+\[
+ \Pr\bigl(|\Xi(E)-f(1-p)|>b/4\bigr)\ll N^{-1/5}b^{-2},
+ \qquad \Pr(|K-k|>2N^{2/3})\ll N^{-1/3}.
+\]
+The second estimate uses \(k-1<p|C|<k+1\) and
+\(\operatorname{Var}K\le N\).
+Outside the latter event the symmetric difference has size
+\(|K-k|\le2N^{2/3}\). By Lemma~\ref{supp:influence},
+\[
+                  |\Xi(E')-\Xi(E)|\ll N^{-1/15}=o(b).
+\]
+Consequently the probability for this block to differ from
+\(f(1-p)\) by more than \(b/2\) is
+\(O(N^{-1/5}b^{-2}+N^{-1/3})\).
+One coupling per marginal suffices. A union bound over the \(r\)
+blocks costs \(o(r^{-3})\) since \(r^4 b^{-2}=N^{o(1)}\).
+On the resulting good event, blocks with the same \(p_\ell\) have
+the same sign. Including the exceptional perturbations gives the claimed
+probability and lower bound, taking \(A\) large enough that
+\(b/2\ge\exp(-A r\log r)\).
+
+\emph{Participating pairs.}
+In any given block, the absolute weight of contributing records
+of the same sign as \(\Xi(E_\ell)\) is at least \(b/2\).
+Discard pairs with fewer than \(\epsilon b x/N\) such labels.
+As each weight is \(O(1/(Nx))\), the total cost over at most
+\(N^2\) pairs is \(O(\epsilon b)\). Take a small fixed \(\epsilon\).
+Each pair has at most \(O(x/N)\) possible labels, hence total
+absolute weight \(O(N^{-2})\). There remain \(\gg bN^2\)
+pairs with the required numbers of labels. Every contributing record
+passes the second test, supplying the indicated \(v\) at \(t_a\).
+\end{proof}
+
+
+\subsection{Allowing the number of groups to depend on the table}
+
+If the number of groups can be chosen from the data, the sample size
+can be reduced further at the cost of a weaker lower bound.
+
+\begin{corollary}\label{supp:colours}
+Fix \(0<\kappa<1/6\). For all sufficiently large \(N\) one can
+choose a deterministic integer \(j\asymp\log N\), depending on the
+table and cut, such that the following holds. Colour the rows of \(C\)
+independently and uniformly with \(j\) colours. With probability
+\(1-o(1)\) all colour classes \(E_\ell\) satisfy
+\[
+ |E_\ell|=|C|/j+O(N^{2/3}),\qquad
+ |\Xi(E_\ell)|\ge(c/8)N^{-\kappa}
+\]
+and their discrepancies have the same sign.
+\end{corollary}
+
+\begin{proof}
+Put \(J_*=\lfloor\kappa\log N/4\rfloor\),
+\(L_*=\lfloor cJ_* /(4B_0)\rfloor+1\).
+Take nodes \(z_i=1-1/i\) for \(L_*\le i\le J_*\).
+Their product is \((L_*-1)/J_*\le c/(4B_0)\).
+As \((1-z_i z_k)/|z_i-z_k|=(i+k-1)/|i-k|\), with
+\(d=J_*-L_*\) the coefficient sum in Lemma~\ref{supp:interp} satisfies
+\[
+       \Lambda\le(2J_*)^d\sum_{i=0}^d\frac1{i!(d-i)!}
+                 =\frac{(4J_*)^d}{d!}\le\exp(4J_*).
+\]
+Choose a maximizing \(j\). Then \(|f(1-1/j)|\ge(c/4)N^{-\kappa}\).
+For a fixed colour each row is selected independently with probability
+\(1/j\). Choose \(2/(1-2\kappa)<q<3\) in
+\eqref{supp:bernoulli}. The probability that some discrepancy deviates
+from this common mean by at least \((c/8)N^{-\kappa}\) is
+\(O_q(jN^{2\kappa-1+2/q})=o(1)\). The size bound fails with
+probability \(O(N^{-1/3})\) by summing the Chebyshev bounds using
+variance at most \(N/j\) per class.
+\end{proof}
+
+\subsection{What the sampling conclusions leave open}
+
+\begin{example}[A change of sign on four speeds]\label{supp:reversal}
+The sign of \(f(0)\) alone need not predict the sign after thinning,
+even for records from actual integer speeds. Use just the finite
+definition of the records with
+\[
+ N=8,\quad B=\{11,25\},\quad V=\{13\},\quad X'=C=B\sqcup V,
+ \quad Y=Y'=\{41\},
+\]
+and take \(D_N=1,\ M=5/2,\ r_y=1,\ \delta=1/32\).
+Here \(N\) is a test denominator. The example imposes no minimal
+near-cover or cut-size assumption. To verify the calculation,
+exclude \(m=0\) and for \(1\le m<x\) take
+\(n'=\lfloor41(8m+1)/(8x)+1/2\rfloor\).
+All four speeds are pairwise coprime. Thus \(\theta_d=41/11\)
+if \(41\mid n'\), and zero otherwise. A row of \(C\) represents
+all its nonzero centres, and only \(11\) represents zero.
+For each other row \(v\in C\) the signed phase to test is
+\[
+ \frac{v(8m+1)}{x}
+            -8\left\lfloor\frac{v(8m+1)}{8x}+\frac12\right\rfloor .
+\]
+Testing \eqref{supp:conditions} and the two blocking sets gives
+the following complete list with \(Q_a\ne\varnothing\).
+\begin{center}
+\begin{tabular}{rrrrccr}
+\toprule
+\(x\)&\(m\)&\(n'\)&\(u\)&\(R_a\)&\(Q_a\)&\(w_a\)\\
+\midrule
+11&5 &19&\(9/11\)&\(\varnothing\)&\(\{13\}\)&\(27/18040\)\\
+11&10&38&\(-23/11\)&\(\{25\}\)&\(\{13\}\)&\(-9/18040\)\\
+25&17&28&\(17/25\)&\(\varnothing\)&\(\{13\}\)&\(51/41000\)\\
+25&23&38&\(-3/5\)&\(\varnothing\)&\(\{13\}\)&\(-9/8200\)\\
+13&2 &7 &\(-31/13\)&\(\varnothing\)&\(\{25\}\)&\(-3/21320\)\\
+13&3 &10&\(-15/13\)&\(\varnothing\)&\(\{25\}\)&\(-7/4264\)\\
+13&4 &13&\(1/13\)&\(\varnothing\)&\(\{25\}\)&\(3/21320\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second record contributes exactly when row \(13\) is selected
+and row \(25\) is omitted. The sum is
+\[
+ f(1-p)=p\left(\frac1{732875}-\frac9{18040}(1-p)\right).
+\]
+It is positive at \(p=1\) and negative at \(p=1/10\).
+The same table also shows a sign change for uniform sampling without
+replacement. Averaging over the three singletons and over the three
+two-element subsets gives respective means
+\(-2917/17589000\) and \(-2909/17589000\). Both are negative, whereas selecting all three rows gives \(1/732875\).
+All four speeds are odd, so \(t=1/2\) gives distance \(1/2\) on
+every row. The example bears only on the sign inference.
+\end{example}
+
+\begin{example}[The role of the perturbation]\label{supp:node}
+The boundedness and influence estimates alone do not force a large
+value at \(z_0=1-1/r\). In an abstract system of
+\(h=\lfloor N/3\rfloor\) disjoint triples of rows
+\((a_i,b_i,c_i)\), make two records per triple, with
+\((R,Q,w)\) equal to
+\[
+     (\varnothing,\{a_i\},1/h),\qquad
+     (\{b_i\},\{c_i\},-1/(h z_0)).
+\]
+The absolute weight is at most \(3\) in total, and a set \(D\) of
+rows has influence \(O(|D|/N)\). Yet
+\(f(z)=(1-z)(1-z/z_0)\) gives \(f(0)=1\) and \(f(z_0)=0\).
+At \(s=0\) the marginal coupling used above then gives
+\(\Pr(|\Xi(E_1)|\ge N^{-1/20})=o(1)\) by
+\eqref{supp:bernoulli} and the same bound for a change of sample
+size. This abstract system makes no claim of realization by speeds.
+\end{example}
+
+\begin{question}\label{supp:question}
+For every putative failure sequence of H, can one choose a permitted
+cut along the extracted sequence and a fixed \(\alpha>0\) such that
+the first block in \eqref{supp:rule} satisfies
+\[
+           \limsup_{N\to\infty}
+             \Pr\{|\Xi(E_1)|\le N^{-\alpha}\}>0
+\]
+under both the random perturbation and the random permutation?
+\end{question}
+
+An affirmative answer would contradict Theorem~\ref{supp:random}
+and hence establish H. It would suffice, for example, to bound
+\(\E|\Xi(E_1)|\ll N^{-\alpha}\) for some fixed \(\alpha>0\),
+by Markov's inequality with threshold \(N^{-\alpha/2}\).
+A bound tending to zero without a rate cannot give this
+contradiction. In fact Lemma~\ref{supp:influence} already gives
+\(|\Xi(E)|\ll r^{-1/5}\) for every \(E\) of size \(O(N/r)\).
+The question remains open. The large pair heights here are lower
+bounds for particular blocking witnesses and do not improve the
+upper bound for many pairs in the companion paper. These arguments
+settle neither H nor the general Lonely Runner Conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{res:companion}
+J.~Ren, \RepoFile{papers/main-paper.pdf}{Arithmetic Structure and Height Bounds in the Lonely Runner Conjecture},
+research edition 2.0, December 2026.
+
+\bibitem{supp:kmy}
+D.~Koukoulopoulos, J.~Maynard and D.~Yang,
+\href{https://dms.umontreal.ca/~koukoulo/documents/publications/DS-quantitative.pdf}
+{\emph{An almost sharp quantitative version of the Duffin--Schaeffer
+conjecture}}, manuscript dated 21 August 2024, pp.~2--3.
+\end{thebibliography}
+\end{document}

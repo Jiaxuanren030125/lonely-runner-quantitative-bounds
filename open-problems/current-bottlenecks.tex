@@ -1,0 +1,1816 @@
+\documentclass[11pt]{article}
+\input{../typesetting/lrc-style.tex}
+\renewcommand{\ShortTitle}{Current bottlenecks}
+\begin{document}
+\ResearchTitle{Current Bottlenecks in the\\Lonely Runner Conjecture}{Research survey}
+\begin{abstract}
+The problem is to find one time at which every relative speed meets the conjectured distance. A necessary condition obtained from small strict avoidance measure concerns many pairs of reduced height below \(N^{2.856}\). A proposed intermediate assertion, H, asks for height \(O(N)\) inside \emph{every} prescribed half of the table. We separate the change of exponent from the change of quantifier. We then compare two consequences of a hypothetical failure of H. One samples rows blocking actual interval endpoints. The other selects a subset of a sample from the whole table and tests simultaneous hits against almost every residual row. The available lower bounds require cancellation at a power scale to yield a contradiction. We give examples identifying what fails when the hypotheses are weakened, and specify the additional concentration and equality arguments that would still be needed after H.
+\end{abstract}
+\ResearchNote
+
+\medskip\ResearchLinks\clearpage\tableofcontents
+
+\section{What would have to improve}\label{obs:scope}
+
+Let \(V\) consist of \(n\) distinct positive integer speeds relative to a
+stationary runner. All start together. On \(\T=\R/\Z\) with Haar
+probability, write \(\|a\|\) for distance to the nearest integer. For
+an integer \(N\ge2\) with \(n\le N\), set
+\[
+ B_v(t)=\ind_{\{\|vt\|\le1/N\}},\qquad
+ F_A(t)=\prod_{v\in A}(1-B_v(t)),\qquad
+ G_N(A)=\int_{\T} F_A(t)\,dt .
+\]
+We call a speed a row when keeping track of its labels. Hits are closed, avoidance is strict, and
+\(N\) stays fixed when a row is deleted. The exact Lonely Runner
+Conjecture takes \(N=n+1\) and asks for
+\[
+       M(V)=\max_{t\in\T}\min_{v\in V}\|vt\|\ \ge\ 1/N .
+\]
+The endpoint matters. By continuity, \(G_N(V)=0\) is equivalent
+to \(M(V)\le1/N\). For \(V=[N-1]\), where \([a]\) denotes the positive
+integers up to \(a\), two of \(0,t,\ldots,(N-1)t\) have circular gap
+at most \(1/N\), counting repetitions. At \(t=1/N\) the bound is
+attained. Thus \(G_N=0\) includes exact solutions.
+
+Three scales will recur. Define
+\[
+ \begin{gathered}
+ U(V)=\max V/\gcd V,\qquad L(v,w)=\max(v,w)/\gcd(v,w),\\
+ P_b(A)=\#\{(v,w)\in A^2:v\ne w,\ L(v,w)<N^b\}.
+ \end{gathered}
+\]
+The third scale, introduced in Section~\ref{obs:frequency}, is the
+Fourier multiplier of a single row. We count \emph{ordered} pairs.
+Write \(P_{\le h}(A,B)\) for the number of ordered distinct pairs
+in \(A\times B\) with \(L\le h\). Common integer dilation preserves
+\(U,L,M,G_N\), by surjectivity and preservation of Haar probability
+for the time map. There is no bound on the original heights.
+
+\subsection{Two different changes in the conclusion}
+
+The whole-table bound studied in \cite{obs-main} is that some absolute
+\(c>0\) and \(N_0\) satisfy
+\begin{equation}\label{obs:whole}
+   N\ge N_0,\quad G_N(V)<c
+          \quad\Longrightarrow\quad P_{2.856}(V)\ge cN^2 .
+\end{equation}
+We use the statements of the companion papers with the proof status
+recorded in \cite{obs-register}. Historical results identified by
+record number below describe the scope of those arguments. We give
+proofs of the comparisons and elementary counterexamples used here.
+In particular, the narrower whole-table proof should be assessed
+separately from any extension to specified subsets.
+
+\begin{conjecture}[Half-table assertion H]\label{obs:H}
+There are absolute \(K,\rho,c>0\) and \(N_0\) such that if \(N\ge N_0\)
+and \(G_N(V)<c\), then for \emph{every} \(A\subseteq V\) with
+\(|A|=\lceil N/2\rceil\),
+\begin{equation}\label{obs:half}
+                     P_{\le KN}(A,A)\ge\rho N^2 .
+\end{equation}
+\end{conjecture}
+
+The ratio of the two cutoffs is \(N^{1.856}/K\). Even an exponent
+\(1+\varepsilon\) for every fixed \(\varepsilon>0\) would leave
+open distances such as \(N\log N\). Separately, a positive density
+of short pairs can all lie outside a prescribed half. One cannot
+apply \eqref{obs:whole} directly to that half since the hypothesis
+on \(G_N\) can be lost on deletion. These are logically different
+obstacles for an argument using only pair statistics.
+
+\begin{example}[Almost linear heights with few linear pairs]\label{obs:translate}
+Take \(A_0=\lceil N\log N\rceil\) and
+\(S=\{A_0+1,\ldots,A_0+m\}\) with \(N/2\le m<N\). All pairs have
+height below \(N^{1+\varepsilon}\) eventually for every fixed
+\(\varepsilon>0\). For fixed \(K\), a pair of height at most \(KN\)
+must share a divisor \(d\ge A_0/(KN)\), necessarily \(d<N\) since
+it divides a nonzero difference. Therefore
+\[
+ P_{\le KN}(S,S)
+ \le \sum_{A_0/(KN)\le d<N}(N/d+1)^2
+ \ll_K N^2/\log N.
+\]
+The additive energy, counting ordered solutions of \(a+b=c+d\)
+in \(S\), is at least \(m^4/(2m-1)\) by Cauchy--Schwarz.
+
+To see that \(G_N(S)\gg1\), use the translated progression argument
+of \cite[Section~9]{obs-shift}. For each reduced fraction \(p/q\)
+in \((0,1)\) with \(N/16\le q\le N/8\), use
+\[
+    t=p/q+z/(qN),\quad 0<z<1/16,\quad
+    \|(A_0/N)z\|\ge1/4 .
+\]
+The allowed \(z\)'s have measure bounded below since \(A_0/N\to\infty\).
+For \(v\in S\) we have
+\(\|qvt\|\ge 1/4-1/16>q/N\), so \(\|vt\|>1/N\).
+Distinct reduced fractions are separated by at least \(1/(qq')\),
+hence these intervals are disjoint. To sum their measures, expand
+\(q/\varphi(q)=\prod_{p\mid q}(1+1/(p-1))\) over squarefree divisors.
+This gives
+\(\sum_{q\le X}q/\varphi(q)\le
+ X\prod_p(1+1/(p(p-1)))\le eX\).
+Cauchy--Schwarz now yields
+\(\sum_{N/16\le q\le N/8}\varphi(q)/q\gg N\), as required.
+
+For a separate example of the subset issue, let \(k=\lfloor N/3\rfloor\),
+\(m=N-1-k\), and adjoin \(D[k]\) to \(S\) with \(D=N^7\).
+The added rows supply \(k(k-1)\) pairs of height at most \(N\).
+A prescribed half inside \(S\) still has only \(o(N^2)\) such pairs.
+The enlarged table again has positive avoidance bounded away from zero.
+Indeed \(F_{D[k]}\) has period \(1/D\) and mean at least \(1-2k/N\).
+Integrating over the \(O(NA_0)\) components of the avoidance set of
+\(S\) costs \(O(NA_0/D)\) in total error from incomplete periods.
+Both examples concern implications between statistics with the
+near-cover assumption removed.
+\end{example}
+
+\subsection{Where the arithmetic argument spends the exponent}
+
+A near cover is a sequence with \(N\to\infty\) and \(G_N\to0\).
+Negating \eqref{obs:whole} produces one with \(P_{2.856}=o(N^2)\).
+The whole-table reduction in \cite{obs-main} takes a minimal subtable
+of polynomial height after common division, then restricts to weighted
+triples. For an ordered triple \(v=(v_1,v_2,v_3)\) it retains a primitive
+integer relation \(h\) with all coordinates nonzero. At a time of
+positive weight the three nearest integers \(m\) satisfy
+\[
+       h\cdot v=h\cdot m=0,\qquad
+       |v_i t-m_i|\le 1/N,\qquad m_i/v_i\ \text{pairwise distinct}.
+\]
+For each fixed pair of slots and rows the sum of the weights of
+completions is bounded \emph{at each time}. This allows estimates on
+actual centre differences before summing over triples. The passage
+to a dense incidence problem subsequently uses integrals of those
+weights. Different edges with positive integrals need not be present
+at the same \(t\).
+
+For example, write \(a=v_i/g,\ b=v_j/g,\ g=\gcd(v_i,v_j)\).
+The nonzero integer \(J=a m_j-b m_i\) satisfies
+\[
+      |J|\le (a+b)/N\le 2L(v_i,v_j)/N .
+\]
+A fixed \(J\) gives one simultaneous congruence class of labels up
+to translation by \((a,b)\), hence \(g\) lifts over one time period.
+Their total length is at most \(2/(N L(v_i,v_j))\). Summing both
+signs costs at most \(8/N^2\) per pair whatever its height. This
+last bound has lost the dependence on \(L\). At height \(O(N)\)
+the original list of differences is bounded. At height \(N^{2.856}\)
+the a priori length of the list is of order \(N^{1.856}\).
+
+The subsequent four- and five-coordinate arguments keep divisibility
+and count actual rational solutions. In the parametrization
+\(b=3-\xi\) used in record L-452, \(\xi=.144\), and an early
+selection already uses \(1-\xi>3/4\). Substituting \(b=1\) would
+give \(\xi=2\). That substitution fails before optimizing a final
+numerical inequality. This is a limitation of that proof, with no
+claim of an intrinsic barrier for other methods.
+
+\begin{figure}[htbp]\centering
+\input{../figures/remaining-obstructions/status.tex}
+\caption{Statements with different inputs. The two necessary conditions do not resolve the half-table assertion.}
+\end{figure}
+
+\section{The minimal table and the dispersed remainder}\label{obs:minimal}
+
+A near cover \(W=W_N\) is \emph{minimal} if for each fixed
+\(\delta>0\) there is \(c_\delta>0\) such that eventually
+\[
+    A\subseteq W,\quad |W\setminus A|\ge\delta N
+           \quad\Longrightarrow\quad G_N(A)\ge c_\delta .
+\]
+The constant may depend on the sequence. This is a stability property
+under deletions at the old radius. Choosing a counterexample with
+the smallest number of runners is a different operation.
+
+Here and below \(D[KN]=\{Dj:1\le j\le KN,\ j\in\Z\}\) for a
+positive integer \(D\). A sequence has \emph{single-window tightness}
+on a subsequence if on that subsequence
+\begin{equation}\label{obs:tight}
+ \forall\delta>0\quad\exists K_\delta<\infty\quad
+ \text{eventually}\quad
+ \min_{D\ge1}|W\setminus D[K_\delta N]|\le\delta N .
+\end{equation}
+The step may vary with both \(N\) and \(\delta\).
+
+\subsection{Inputs and implications}
+
+We use the following extraction results from \cite{obs-main,obs-res},
+in the sections on an actual subfamily of polynomial height,
+separation of additive structure and obtaining the input from failure
+of H. These are the non-elementary inputs to the comparison below.
+\begin{enumerate}[label=\arabic*.]
+\item A near cover contains, along a subsequence, a minimal near
+cover \(W\), whose maximum after division by its own common divisor
+is at most \(N^{C_0}\) for an absolute \(C_0\).
+A minimal table loses only \(o(N)\) rows in such a passage.
+After extraction \(\lim |W|/N>1/2\).
+\item If H fails there is such a minimal table with a remainder
+\(R_*\subseteq W\) satisfying
+\begin{equation}\label{obs:R}
+ \begin{gathered}
+ \lim |R_*|/N>1/2,\qquad E_+(R_*)=o(N^3),\\
+ P_{\le KN}(R_*,W)=o_K(N^2)\quad\text{for every fixed }K>0 ,
+ \end{gathered}
+\end{equation}
+where \(E_+(A)=\#\{(a,b,c,d)\in A^4:a+b=c+d\}\).
+It is obtained by successive removal of additive structure.
+The complementary part \(S=W\setminus R_*\) has subsets \(S_j\)
+with \(\lim_{j\to\infty}\limsup_N|S\setminus S_j|/N=0\).
+Each fixed \(S_j\) is covered by a bounded number of integer
+progressions of bounded rank and volume \(O_j(N)\).
+\end{enumerate}
+The proof of the second input first produces a minimal sequence
+with
+\begin{equation}\label{obs:no-majority}
+     \sup_D |W\cap D[KN]|\le N/2+o_K(N)
+       \quad\text{for each fixed }K .
+\end{equation}
+Indeed, negate H successively at \(K=j,\ \rho=c=1/j\) and
+increasing \(N\). A violating half \(A_j\) meets any fixed-width
+window in \(o_K(N)\) rows, since \(l\) such rows would give
+\(l(l-1)\) short pairs. Any window in a divided subtable lifts
+to a window in the original table by multiplying its step by the
+common divisor. This proves \eqref{obs:no-majority} without assuming
+that \(A_j\cap W\) is still a half. In the other direction,
+\eqref{obs:R} by itself contradicts H by taking a half inside \(R_*\).
+
+\begin{proposition}[Scope of the tightness criterion]\label{obs:criterion}
+With the decomposition results just cited, H is equivalent to the
+assertion that every minimal near cover has a subsequence with
+\eqref{obs:tight}.
+\end{proposition}
+\begin{proof}
+If H fails, apply the proposed tightness assertion to
+\eqref{obs:no-majority}, choosing \(\delta\) smaller than the excess
+of \(\lim|W|/N\) over \(1/2\). This is impossible.
+
+Conversely, suppose that some minimal sequence has no such
+subsequence. Passing to an actual subtable as in the first input
+and rescaling preserves this failure, by the \(o(N)\) deletion bound.
+Take a further subsequence on which the minimum omitted fraction
+converges for each positive integer width \(K\). These limits are
+nonincreasing. Their infimum must be positive, as infimum zero
+would give \eqref{obs:tight}. Hence for some fixed \(\delta>0\)
+every fixed width eventually omits at least \(\delta N\) rows.
+
+For clarity, the only use of \eqref{obs:no-majority} in the
+strict-majority extraction of \cite{obs-res} is to ensure just
+this last omission property. In detail, the decomposition gives
+the energy and prefix properties above. If \(|R_*|=o(N)\), its
+direction estimate for each large fixed \(j\) gives
+\[
+ G_N(S_j)\ \ge\ c_*\min_i G_N(S_{j,i})-o_j(1).
+\]
+Here \(c_*>0\) is absolute and each direction \(S_{j,i}\) lies in a
+window of fixed width depending on \(j\). By minimality the right
+side is at least \(c_*c_\delta-o_j(1)\), whereas
+\(G_N(S_j)\le G_N(W)+2|W\setminus S_j|/N\). Taking the limits in
+\(N\) and then \(j\) gives a contradiction. For positive limiting
+residual mass the remaining first-moment and shortening arguments in
+\cite{obs-res} give \eqref{obs:R} independently of the numerical
+omission bound. A half inside this remainder violates H.
+\end{proof}
+
+\subsection{Why large additive energy and small rank have limited reach}
+
+A rank-\(d\) progression is a set
+\(a+\sum_{i=1}^d D_i\{0,\ldots,\ell_i-1\}\), of volume
+\(\prod_i\ell_i\). Collisions are allowed. Doubling the coordinate
+ranges gives a sumset of size at most \(2^d\prod_i\ell_i\).
+A single high-energy subset can therefore identify one structured
+part while leaving the rest unexamined. The extraction uses
+successive removal, first passing to the large-\(N\) limit for
+each fixed prefix and then increasing the prefix. On the remainder,
+every set \(P\) with \(|P+P|\le C N\) satisfies
+\begin{equation}\label{obs:box}
+   |P\cap R_*|^4\le |P+P|E_+(R_*)=o_C(N^4).
+\end{equation}
+This follows by squaring the sum of the representation counts of
+\((P\cap R_*)+(P\cap R_*)\). It excludes a fixed positive proportion in any one
+such set. It gives no power saving in \(E_+(R_*)\). For example,
+\(N^3/\log N\) is compatible with the order of the energy estimate.
+
+There is a further step in going from \eqref{obs:box} to the
+\emph{cross} count in \eqref{obs:R}. Within \(W\), assign each rational
+centre to its slowest row. Its arc then contains the arcs of all
+faster rows with that centre. Let \(x_v\) be the fraction of the
+\(v\) centres assigned to \(v\). Deleting all rows with \(x_v<\epsilon\)
+can increase avoidance by at most \(2\epsilon\), by summing the
+lengths of their assigned arcs. Minimality implies that their
+upper limiting fraction tends to zero as \(\epsilon\downarrow0\).
+Consequently a positive proportion of short cross pairs would
+retain total \(x_vx_w\)-weight \(\gg N^2\). The weighted pair
+concentration proposition in \cite{obs-res} places positive weight
+of these pairs in one \(D[K' N]\) for a fixed \(K'\).
+Since \(x_v\le1\), this would force \(\gg N\) rows of \(R_*\) there,
+contradicting \eqref{obs:box}. This argument uses the same centre
+allocation on both sides. Sparsity internal to one arbitrary subset
+alone would not justify the cross estimate.
+
+For the strict majority, let \(Z_*\) count the distinct active
+centres of \(R_*\). Once \(|R_*|\gg N\), minimality gives \(G_N(S)\gg1\).
+The first-moment comparison of \cite{obs-res} gives
+\[
+ G_N(S)-G_N(W)\le\int F_S Z_*=
+ G_N(S)\int Z_*+o(1),\qquad \int Z_*\le 2|R_*|/N.
+\]
+This stops at \(1/2\). At equality, shortening a positive mass of
+assigned arcs in a fixed speed band by a factor \(1-s\) decreases
+the mean by at least \(u_0s\) for some \(u_0>0\). The endpoint
+estimate in that paper bounds the measure newly uncovered by
+\(\eta(s)+o_N(1)\) with \(\eta(s)=o(s)\). Applying the comparison
+again yields \(u_0sG_N(S)\le\eta(s)+o_N(1)\). First let \(N\)
+increase at fixed \(s\), then take \(s\) small. This excludes equality.
+The argument uses a comparison between a retained count and the
+structured background. It supplies no independence between arbitrary
+groups of low-energy rows.
+
+\subsection{How much structure in a complement suffices}
+
+Record L-452 also treats a specified \(A\) when \(V=A\sqcup B\),
+\(|B|\le N/2\), and all but \(\eta N\) rows of \(B\) lie in a
+union of at most \(k\) progressions of rank at most \(k\) and
+volume at most \(kN\). For fixed \(k\) its statement is
+\(G_N(V)<\eta\Rightarrow P_{2.856}(A)\ge\eta N^2\) for large \(N\),
+with a suitable \(\eta=\eta(k)>0\). Its sequence version on the
+extracted dispersed remainder gives
+\(\liminf P_{2.856}(R_*)/N^2>0\).
+The extra statements rely on the corresponding historical
+extraction arguments \cite{obs-register}. A whole-table conclusion
+alone supplies neither. In a contradiction sequence with the
+structured complement and \(\eta\to0\), \eqref{obs:box} forces
+\(|B\cap R_*|=o(N)\) after lifting back, which costs only \(o(N^2)\)
+pairs. For an arbitrary \(B\) of linear size this cost may be of
+order \(N^2\).
+
+Two more restrictive estimates illustrate the distinction. In the
+second supplement to the fixed-rank arguments of records L-427--445,
+write \(U_1,U_2\) for unions with the same complexity bound \(k\).
+\begin{itemize}
+\item Adding \(|V\setminus U_1|\le .501016N\) to
+\(|B|\le N/2,\ |B\setminus U_2|\le\eta N\) allows some
+\(b_k<5/2\) in the specified-set bound. The gain below \(5/2\)
+is unquantified.
+\item With \(|V\setminus U_1|\le .5000006N\) alone, the historical
+argument gives, for any fixed \(\tau>0\), some \(D[CN]\) meeting
+\(V\) in \(>.508N\) rows with avoidance \(<\tau\) on those rows.
+Here \(C,\eta,N_0\) may depend on \(k,\tau\) and one still assumes
+\(N\ge N_0,\ G_N(V)<\eta\). Every half intersects that window in
+more than \(.008N\) rows. This does give linear-height pairs under
+the stated concentration assumption.
+\end{itemize}
+The two hypotheses are distinct. In particular an arbitrary
+linear-size complement need not fit into any prescribed number of
+such progressions.
+
+\section{The fourth row must use the same time}\label{obs:fourth}
+
+An arbitrary complement poses a second question. Given that three
+rows hit at the same time, how many candidates for a fourth row must
+one inspect to see the actual joint event? An estimate for a prescribed
+short list and a proof that such a list exists are different results.
+
+\subsection{Projection and the length of a list}
+
+Fix \(N\ge4\), three rows \(v=(v_1,v_2,v_3)\), and a primitive,
+full-support \(h\in\Z^3\) with \(h\cdot v=0\). In this section let
+\(H=\|h\|_2,\ R=\|v\|_2\), and \(\pi\) be orthogonal projection
+onto \(h^\perp\). For a fourth speed \(u>0\) integral, put
+\[
+ M_h(u)=
+   \min_{\substack{q\in\Z_{>0},\ a\in\Z^3\\ a\cdot v=qu}}
+              \max(q,\|\pi a\|_2).
+\]
+This is a cost for a linear combination of \emph{three} rows.
+For a fixed closed convex \(K\subset h^\perp\cap[-1,1]^3\), let
+\(E_K\) be the times with nearest integers \(m\) for which
+\(N(tv-m)\in K\) and the centres \(m_i/v_i\) are distinct modulo one.
+In particular \(h\cdot m=0\). Let \(E\) denote the full section
+\(K=h^\perp\cap[-1,1]^3\).
+
+The projection estimate of record L-465 is
+\begin{equation}\label{obs:projection}
+ \left|N^2H\int_{E_K}\left(\ind_{\{\|ut\|\le r/N\}}-\frac{2r}{N}\right)dt\right|
+ \le \frac{500}{M_h(u)},\qquad N^2H\,|E_K|\le12
+                     \quad(0\le r\le1).
+\end{equation}
+There is no restriction on the relative size of \(u\). The phase of
+the fourth row is zero. Projection removes the direction of common
+time. On each transverse layer it counts all lifts of the nearest
+integers, including the possibly many fourth-row labels for one
+triple label. If \(g=\gcd(v_1,v_2,v_3)\), the kernel on the joint
+integer labels is generated by \((v,u)/\gcd(g,u)\). Taking the
+quotient by one full time period, generated by \((v,u)\), leaves
+\(\gcd(g,u)\) lifts per projected point. Dropping this factor
+changes the estimate.
+
+Take nonnegative time weights \(p_v\) supported on \(E\), uniformly
+bounded by \(N^{o(1)}\). Suppose a family has uniform scales
+\[
+ N^2\int p_v=N^{-w+o(1)},\qquad H=N^{\alpha+o(1)},
+                     \qquad 0\le\alpha\le w\le1 .
+\]
+For any list \(U_v\) chosen before reading \(t\), the union bound
+and \eqref{obs:projection} yield
+\begin{equation}\label{obs:list}
+ \frac{\int p_v\,\ind_{\{\exists u\in U_v:\ B_u=1\}}}{\int p_v}
+ \ll N^{w-\alpha+o(1)}
+        \left(\frac{|U_v|}{N}+\sum_{u\in U_v}\frac1{M_h(u)}\right).
+\end{equation}
+This argument uses the supremum of the density \(p_v\). A main
+term with its exact factor \(2\) is justified in
+\eqref{obs:projection} for constant weight on a convex section.
+It need not persist under selection by the fourth-row hits.
+
+For \(|U_v|\le N^\beta\) and \(0<\delta<1+\alpha-w-\beta\),
+the sublist with \(M_h(u)>N^{\beta+w-\alpha+\delta}\) has relative
+mass \(O(N^{-\delta+o(1)})\). On the remaining list \(M_h(u)=o(N)\).
+For a joint hit with fourth label \(m_u\), any minimizing \(a,q\)
+satisfy
+\[
+   |a\cdot m-qm_u|
+   \le \|\pi a\|_2\|m-tv\|_2+q\|ut\|
+   \le (1+\sqrt3)M_h(u)/N .
+\]
+The integer on the left must vanish once the right side is \(<1\).
+At \(M_h(u)\le KN\) the conclusion weakens to a bounded integer
+error.
+
+The cost also gives a limited energy estimate. Fix \(T_0\ge1\).
+For rows of cost at most \(T_0\), group them by one minimizing
+denominator \(q\), using at most \(\lfloor T_0\rfloor\) groups.
+For a single group \(S\), every element of \(q(S+S)\) is
+\(v\cdot\ell\) for some \(\ell\in\pi\Z^3\) of length at most \(2T_0\).
+This planar lattice has covolume \(1/H\), being dual to
+\(h^\perp\cap\Z^3\). Indeed, a basis of the latter extends to a
+unimodular basis by primitivity, so every integral linear functional
+on the plane lattice extends to one on \(\Z^3\). The projections
+of the coordinate vectors include two independent vectors of length
+at most one, giving covering radius at most one by rounding in their
+span. Counting disjoint nearest-point cells inside a disk enlarged
+by one gives
+\[
+               |S+S|\ll HT_0^2,\qquad
+               E_+(S)\gg |S|^4/(HT_0^2) .
+\]
+When \(H=O(N)\), \eqref{obs:box} therefore bounds the number of
+rows from \(R_*\) of any \emph{fixed} bounded cost by \(o(N)\)
+per triple. For costs growing toward \(N\), the number of groups
+and the volume per group both grow. Even \(H=N^{1+o(1)}\)
+need not be \(O(N)\).
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}
+  >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Balanced case \(w=\alpha=1\) & Term to be controlled & Consequence for a prescribed list\\
+\midrule
+Earlier label truncation &
+\(|U_v|(N^{-1}+N^\epsilon NH/R)\), after a separate deletion estimate &
+At polynomial height with \(R\ge N^{2.85-o(1)}\), any fixed
+\(\beta<.85\) leaves room to choose \(\epsilon>0\).\\
+Two-dimensional projection &
+\(|U_v|/N\), in addition to the sum of reciprocal costs &
+Any fixed \(\beta<1\) is possible. The former lower bound on \(R\)
+is unnecessary.\\
+Linear list &
+\(2|U_v|/N\) already in the unweighted main term &
+At \(|U_v|=N/2\) this is one. Even a negligible reciprocal-cost
+error leaves room for complete coverage.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The first line concerns a family of distinct ordered triples from a
+single table of polynomial height, with one chosen \(h\) per triple.
+For each of the three pairs of slots, each prescribed pair of rows
+and each time, the total completion weight must be at most
+\(N^{o(1)}\). The deletion truncating \(\gcd(m_1,m_2,m_3)\) is
+paid once in the total integral over the family, after taking the
+union of the fourth-row events on each list. Charging the cost
+anew to each fourth row would invalidate the estimate. The last two
+lines explain why removing that truncation resolves the exponent
+loss for prescribed sublinear powers but leaves the linear question
+open. Even \(\beta\) tending to \(1\) with \(N\) would require
+uniform control of the \(o(1)\) exponents.
+
+\subsection{A local obstruction with actual integer speeds}
+
+Here is a deterministic specialization of the layer construction
+behind record L-467. We give only the local obstruction, which needs
+fewer rows and fewer distributional properties than the full example.
+
+\begin{proposition}\label{obs:one-edge}
+There are tables of at most \(N\) speeds with \(G_N\) bounded below
+and a triple with \(H\asymp N,\ R\asymp N^3,\ |E|\asymp N^{-3}\)
+such that at every time in \(E\) exactly one of the other rows hits.
+A list of \(l\) of the other rows covers at most \(O(l/N)\) of \(E\)
+in relative measure.
+\end{proposition}
+\begin{proof}
+Take \(N=4s^2\) with \(s\) a large integer. Set
+\[
+ b_1=(s,1,s+1),\quad b_2=(0,s,s+1),\quad
+ b=\lfloor s^5/1000\rfloor,\quad
+ v=(b+1)b_1+b b_2,\quad m^*=b_1+b_2 .
+\]
+The three coordinates of \(v\) are distinct and positive. The cross
+product \(h=b_1\times b_2=(1-s^2,-s(s+1),s^2)\) is primitive and
+has \(\|h\|_1<N\), so a triple hit automatically has \(h\cdot m=0\).
+Since \(v\times m^*=h\), the pairs \(b_1,b_2\) and \(v,m^*\) are
+bases of \(\Lambda=h^\perp\cap\Z^3\). Indeed one can complete either
+pair by an integer vector of scalar product one with \(h\).
+Put \(A=R/(NH)\). Then \(A/N\to\sqrt2/16000\).
+Write \(e=v/R,\ f=(h\times v)/(HR)\), an orthonormal basis of
+the plane. Every label has \(m=k m^*+jv\), with \(j\) accounting
+for the time period, and
+\[
+ N(tv-m)=x e-(k/A)f,\qquad
+ x=NR\bigl(t-m\cdot e/R\bigr).
+\]
+Here \(m^*\cdot f=H/R\). Distinct centres require \(k\ne0\),
+and conversely each pairwise determinant is a signed coordinate
+of \(kh\), nonzero for \(k\ne0\). The nearby centres cannot differ
+by a nonzero integer. Thus \(0<|k|\le\sqrt3 A\) on \(E\). Each
+\(k\) gives length at most \(2\sqrt3/(NR)\). For
+\(1\le k\le A/2\), the interval \(|x|\le1/2\) is included.
+The labels are unique modulo time periods. Hence \(|E|\asymp A/(NR)\).
+
+For each \(1\le d\le\lfloor\sqrt3 A\rfloor\) choose \(w\in h^\perp\)
+so that
+\[
+ w\cdot v\in\Z,\quad d\,w\cdot m^*\equiv1\pmod d,\qquad
+ \frac1{160}\le w\cdot e\le\frac1{80},\qquad
+ \frac{2A}{3}\le d\,w\cdot f\le\frac{3A}{4}.
+\]
+To see existence, the restrictions on \(dw\) specify a translate
+of \(d\Lambda^*\) with inner products \(0,1\) modulo \(d\) against
+\(v,m^*\). The basis dual to \(b_1,b_2\) has lengths \(O(1/s)\),
+since the primal lengths are \(O(s)\) and the area is \(H\asymp s^2\).
+A fundamental parallelogram of the translated lattice thus has
+diameter \(O(d/s)\), smaller than half of either side of the prescribed
+rectangle of widths \(d/160,A/12\).
+
+Adjoin \(u_d=w\cdot v\) for each \(d\). If two choices give the
+same speed, their difference is parallel to \(f\). For their
+denominators \(d,d'\),
+\[
+ \big|dd'(w-w')\cdot m^*\big|
+      \le \frac{3(d+d')}{4N}<1 .
+\]
+The left side is integral, so \(w=w'\). The reduced denominator of
+\(w\cdot m^*\) is \(d\), forcing \(d=d'\). Also \(u_d\le R/80\)
+and each base speed exceeds \(R/4\) for large \(s\).
+
+Suppose \(u_d\) hits at a time in \(E\). Since
+\(\|dw\|_2<A\) and \(|k|\le\sqrt3 A\), the integer
+\(d(w\cdot m-m_{u_d})\) has modulus at most
+\((\sqrt3 A+d)/N<1\). Thus \(d\mid k\). For \(|k|\ge2d\),
+\[
+    N|u_dt-w\cdot m|
+       \ge 2|k|/(3d)-\sqrt3/80>1 ,
+\]
+which is impossible. Conversely if \(|k|=d\), then \(w\cdot m\)
+is integral and the same expression is at most
+\(3/4+\sqrt3/80<1\). Each row therefore covers just the two
+possible layers \(k=\pm d\), with total length \(O(1/(NR))\).
+The claimed fraction follows since \(A\asymp N\). Finally,
+\(n=3+\lfloor\sqrt3 A\rfloor\) and \(G_N\ge1-2n/N\) stays positive.
+\end{proof}
+
+The triple in Proposition~\ref{obs:one-edge} has vanishing total
+weight. Its behaviour rules out a conclusion based only on the
+geometry of one triple. It does not provide a near cover.
+Record L-467 gives a stronger variant with \(n=N-1\) and
+\(G_N\to e^{-2}\) using additional choices of the rows.
+
+\subsection{What a family of full sections can give}
+
+Record L-466 takes a common complement \(Y\), with
+\(|Y|\le N/2\) and \(Y\subset[aT,bT]\) for fixed \(0<a<b\).
+The triples are outside \(Y\) and have maximum speed at most \(bT\).
+With their full sections \(E_e\), use nonnegative constants \(c_e\)
+fixed before observing the time, and put \(W_0=\sum_e c_e\ind_{E_e}\).
+The assumptions include
+\begin{equation}\label{obs:ui}
+ \sum_e\frac{c_e}{N^2 H_e}=O(1),\quad
+ \liminf_N\int W_0>0,\quad
+ \lim_{K\to\infty}\limsup_N\int_{\{W_0>K\}}W_0=0 .
+\end{equation}
+The conclusion is that for some fixed \(K,\gamma>0\) eventually
+\[
+ \sum_e c_e\left(
+  \int_{E_e} F_Y+
+  \int_{E_e}\ind_{\{\exists u\in Y:\ B_u=1,\ M_{h_e}(u)\le KN\}}
+               \right)\ge\gamma .
+\]
+In fact, if both terms vanish along a diagonal with \(K\to\infty\),
+the first-moment estimate \eqref{obs:projection} forces almost
+exactly one large-cost hit on the weighted events. Indeed the
+expected count is at most \(\int W_0+o(1)\), while the weighted
+mass of zero counts tends to zero. For an integer count \(Z\),
+\(|Z-1|=Z-1+2\ind_{\{Z=0\}}\).
+The rest of the argument uses inner convex sections and the scarcity
+of near contacts of arc endpoints. The last condition in
+\eqref{obs:ui} is what permits throwing away a set of small ordinary
+time measure in that argument.
+
+Three gaps remain. Time-dependent triple weights need not give
+constant weights on full sections satisfying \eqref{obs:ui}.
+Near coverage puts no demand on \(Y\) to cover times already
+covered by a triple. Finally, even a fourth row of cost one can have
+large reduced height with \emph{each} row in the triple. Take
+\[
+ v=(a,a+1,3a+1),\quad h=(2,1,-1),\quad u=2a+1,\qquad a\ge4N.
+\]
+At \(t=1/a\) the four labels are \(1,1,3,2\) and the centres are
+distinct. All four hits are interior and \(h\cdot m=0\). The vector
+\((1,1,0)\) projects to length \(1/\sqrt2\), so \(M_h(u)=1\).
+Yet \(u\) is coprime to every \(v_i\). The example concerns one
+coincidence. It leaves open the effect of many such relations
+on the same table.
+
+\section{From a linear frequency band to actual endpoints}\label{obs:frequency}
+
+Assume throughout the next two sections that H fails and work on
+the minimal sequence produced in \cite{obs-res}, including its
+first-moment comparison and control of shared centres. We describe
+necessary consequences, then identify tests that would contradict
+them. The sequence is hypothetical.
+
+\subsection{One cut, with two kinds of exclusions}
+
+At a scale \(T\) one can write \(W=Z\sqcup W_f\), with
+\(\max(Z\cup\{0\})/T\to0\), \(\lim |W_f|/N>1/2\), and
+\[
+ \lim_{R\to\infty}\limsup_N
+       |W_f\setminus[T/R,RT]|/N=0 .
+\]
+After passage to a subsequence let \(z=\lim|Z|/N\).
+A permitted cut takes
+\[
+ Y\subseteq R_*\cap W_f,\quad
+ |Y|=\lceil N/2\rceil-|Z|,\qquad X=W_f\setminus Y .
+\]
+Both \(Y\) and \(X\) have order \(N\) and \(|X|\le N/2\).
+There is slack to choose \(Y\), since
+\(|R_*\cap W_f|-|Y|\ge |R_*|-\lceil N/2\rceil\).
+Use fixed bands
+\[
+  P_0=Y\cap[aT,bT],\qquad
+  X'=X\cap[T/R,RT],\qquad Y'\subseteq Y\cap[a'T,b'T],
+\]
+where the inner band contains a positive proportion of probes and
+the outer bands are sufficiently wide. In forming \(Y'\) we may
+ignore \(o(N)\) additional probes. They stay in \(Y\).
+Two restrictions operate at different scales.
+\begin{enumerate}[label=\arabic*.]
+\item A choice of cut followed by this last deletion can ensure
+\(\min_{y\in Y',\,x\in W\setminus Y} L(x,y)\to\infty\).
+It removes fixed rational ratios across the cut.
+\item By \eqref{obs:R} choose \(D_N\to\infty\) slowly enough that
+\(P_{\le D_NN}(R_*,W)=o(N^2)\). In pair sums keep
+\[
+              \mathcal H_N=\{(x,y)\in X'\times Y':L(x,y)>D_NN\}.
+\]
+This removes pairs from a sum. Rows on the other side of the cut
+can still affect a nonlinear function of that side.
+\end{enumerate}
+The minimum in the first condition need not grow faster than \(N\).
+
+\subsection{What the linear Fourier band controls}
+
+For the band argument one may first restrict the probes to a fixed
+real band containing enough rows to make the cut. Write \(F=F_X\)
+and let \(K_H\) average time over shifts of modulus at most
+\(H/(NT)\). A second function of \(X\) is
+\(A=F K_H(1/\max(\epsilon,K_H F))\), with fixed
+\(\epsilon>0\) and \(H>0\). Write
+\(\widehat F(h)=\int F(t)e^{-2\pi iht}\,dt\), and likewise for \(A\).
+In record L-461 the necessary signed correlation takes the form
+\begin{equation}\label{obs:freq}
+ \sum_{y\in Y}\ \sum_{dN\le k\le C_1N}
+ w(ky)\left(\alpha_{k,N}\Re\widehat A(ky)
+             -\beta_{k,N}\Re\widehat F(ky)\right)\ge\gamma N .
+\end{equation}
+Here \(d,C_1,\gamma>0\) are fixed, \(w(h)=1-\sin u/u\) at
+\(u=2\pi h L_0/(NT)\) with fixed \(L_0>0\), and the real filter
+coefficients have modulus at most \(4\). These weights come from
+smoothing, cutting off the very low multipliers and subtracting
+two widths. They are chosen before reading the signed sum.
+With polynomial height, after repeated frequencies are combined
+there are \(N^{2-o(1)}\) distinct frequencies with positive net
+contribution. Indeed a frequency \(h\) has at most
+\(\tau(h)=N^{o(1)}\) representations \(ky\) here, where \(\tau\)
+counts positive divisors. On any set of \(m\) such frequencies,
+Cauchy--Schwarz and Parseval bound the sum by
+\(O_\epsilon(N^{o(1)}\sqrt m)\). This yields the stated necessary
+scale for \(m\).
+
+If \(ky=jx\) for a single comparable speed \(x\), then the reduced
+ratio has numerator and denominator at most \(\max(k,|j|)=O(N)\).
+The missing premise is the identity with one such \(x\).
+In a product \(\prod_{x\in X}(1-B_x)\) the Fourier modes can instead
+arise by adding several multiples. Already two harmonics of frequencies
+\(a\) and \(a+1\) have a product with a component at frequency one,
+however large \(a\) is. This observation about convolution makes no
+prediction about the sign after all contributions are added. The
+size and sign in \eqref{obs:freq} remain substantial constraints.
+
+\subsection{The endpoint test with integer labels}
+
+For \(x\in C\) let
+\(t_{xm}=(m+1/N)/x\), \(0\le m<x\), and let \(j^C_{x,m}\)
+indicate that an open gap of \(C\) starts there and \(x\) is the
+slowest row ending a hit there. A contact without a gap contributes
+zero. For each \(v\in C\) take the signed least residue \(s_v\)
+of \(v(Nm+1)\) modulo \(Nx\). The label is zero exactly when
+at least one row has \(|s_v|<x\), or \(s_v=-x\), or \(s_v=x\)
+with \(v<x\). These are the interior, the start of a hit, and the
+tie that takes precedence, respectively.
+
+For the fast complement alone, set
+\[
+ \ell_{x,m}=j^{X'}_{x,m}
+       \prod_{h\in\mathcal A}F_{X'}(t_{xm}+h/(NT)),\qquad
+ \bar\ell_x=x^{-1}\sum_{m=0}^{x-1}\ell_{x,m}.
+\]
+The finite set \(\mathcal A\subset\Q\) may be empty. The
+right-endpoint theorem in \cite{obs-res} gives a fixed finite
+family of choices of \(\mathcal A\) and bounded half-open intervals
+\(I_1,I_2,J\). For every permitted cut, some choice satisfies
+\begin{equation}\label{obs:binary}
+ \left|\sum_{\substack{(x,y)\in\mathcal H_N\\
+                       x/T\in I_1,\ y/T\in I_2}}\frac1x
+   \sum_{\substack{0\le m<x\\ x\nmid my}}
+      (\ell_{x,m}-\bar\ell_x)
+      \ind_{\{N\langle my/x\rangle\in J\}}\right|\ge cN ,
+\end{equation}
+where \(\langle\cdot\rangle\in[-1/2,1/2)\) denotes signed reduction.
+The average is over \emph{all} labels before excluding a common
+centre. The label is determined by \(X'\), independently of the probe
+\(y\). Each pair contributes \(O(1/N)\), so a positive proportion
+of the pairs must contribute with the same sign at scale \(1/N\).
+To contradict the theorem it would suffice to choose a sequence
+of permitted cuts giving \(o(N)\) for every entry in that finite
+family.
+
+The lifts matter even for a fixed pair. Write \(q=x/\gcd(x,y)\),
+\(p=y/\gcd(x,y)\), \(n'=\lfloor yt_{xm}+1/2\rfloor\).
+A prescribed difference \(j=pm-qn'\) gives
+\[
+  m\equiv p^{-1}j\pmod q,\qquad
+  N(yt_{xm}-n')=Nj/q+y/x .
+\]
+For any admissible \(j\) there are \(x/q\) lifts. For example at
+\(N=8,\ x=15,\ y=21,\ j=1\) the pairs \((m,n')\) are
+\((3,4),(8,11),(13,18)\). The corresponding denominators of
+\(n'/y\) are \(21,21,7\). A single residue can represent different
+tests of divisibility and ownership.
+
+A third row can also decide the label. Suppose \(2y\in X'\),
+\(x\in X'\), \(x\ge4y\), and \(J=[-1/8,1/8)\). On the indicated
+window,
+\[
+              N\|2yt_{xm}\|\le 1/4+2y/x\le3/4 .
+\]
+Thus the mark is always zero there, even when \(L(x,y)\) is huge.
+Record L-464 amplifies this mechanism across many rows in tables
+with \(\liminf G_N\ge .036\). The fixed-ratio cut above removes
+this particular explanation for the probe bias. It leaves open
+the combined effect of many other blocking rows.
+
+\section{Sampling rows that can block an exit}\label{obs:xi}
+
+The next version of the test uses one reading per endpoint. Its
+advantage is that every blocker is evaluated at the time that fixed
+the initial label. We spell out the statistic because changing what
+is held fixed changes the question.
+
+\subsection{From exposed endpoints to a signed union}
+
+For a table \(U\) put \(a_U(d)=\min\{v\in U:d\mid v\}\) with
+\(\min\varnothing=\infty\). At a centre of reduced denominator
+\(d\), this selects the slowest row. Set \(C=X'\cup Z\) when
+\(z>0\), and \(C=X'\) when \(z=0\). Thus \(C\) may exceed a half
+even though the exiting rows are in \(X'\). Put
+\[
+ \begin{gathered}
+ u=N(yt_{xm}-n'),\quad d=y/\gcd(y,n'),\quad
+ b_y(n')=\ind_{\{y=a_Y(d)\}},\qquad
+ \theta_d=y/a_C(d),\\
+ P_{r,M}(u)=\operatorname{sgn}(u)
+        \left(\min(|u|,r)-\frac rM\min(|u|,M)\right).
+ \end{gathered}
+\]
+We use \(1/\infty=0\). Here \(M>2\) is a fixed width parameter.
+Take \(r_y=1\), except that when \(z=0\) the probes of the inner
+band \(P_0\) use \(1-s\), with \(0<s<1/4\) fixed.
+All masks use the full \(Y\), before ignoring any probes.
+
+The signed endpoint conclusion in \cite{obs-res} is
+\begin{equation}\label{obs:exposed}
+ \sum_{(x,y)\in\mathcal H_N}\frac1y
+   \sum_{\substack{0\le m<x\\ x\nmid my}}
+      j^C_{x,m}b_y(n')[-P_{r_y,M}(u)]\ge cN .
+\end{equation}
+The sign follows from integrating the derivative of
+\(P_{r,M}\), which is the short interval indicator minus \(r/M\)
+times the wide interval indicator almost everywhere. The right
+endpoint of a hit begins a gap, so evaluation there enters with
+a minus. Reflection gives the same contribution from the other end.
+Exposed exits favour \(u<0\), with the probe approaching its centre.
+
+For the \emph{blocked} version write
+\(C=B\sqcup V_0\), \(B=C\cap S,\ V_0=C\cap R_*\).
+A record \(a=(x,y,m)\) uses \((x,y)\in\mathcal H_N\),
+\(0\le m<x\), and satisfies
+\begin{equation}\label{obs:record}
+ \begin{gathered}
+ x\nmid my,\quad x=a_C(x/\gcd(x,m)),\quad b_y(n')=1,\\
+ \delta\le |u|\le M-\delta,\qquad |u|\ge\theta_d+\delta ,
+ \end{gathered}
+\end{equation}
+with \(\delta>0\) sufficiently small and fixed. Its weight is
+\(w_a=P_{r_y,M}(u)/(Ny)\). Associate two disjoint subsets of
+\(C\setminus\{x\}\) to each record.
+\begin{itemize}
+\item For \(x\in V_0\), set \(R_a=\varnothing\). For \(x\in B\),
+include in \(R_a\) every other row of \(B\) individually defeating
+\(x\)'s ownership by the interior, start or tie test.
+\item Include \(v\) in \(Q_a\) only if
+\(\min(L(x,v),L(y,v))>D_NN\) and \(N\|vt_{xm}\|\le1-\delta\).
+Require the centres \(m/x,n'/y,l/v\) to be distinct on the circle
+and \(v=a_C(v/\gcd(v,l))\), where \(l=\lfloor vt_{xm}+1/2\rfloor\).
+If \(x\in B\) require \(v\in V_0\). Take all such rows.
+\end{itemize}
+For \(E\subseteq C\) the signed statistic is
+\begin{equation}\label{obs:X}
+ \Xi(E)=\sum_a w_a\,
+    \ind_{\{E\cap R_a=\varnothing\}}\ind_{\{E\cap Q_a\ne\varnothing\}} .
+\end{equation}
+The same \(E\) is used in both tests. Each record is counted at most
+once even if there are multiple blockers. The exit \(x\) need not
+belong to \(E\). In particular \(E\) does not determine new
+representatives. The probe phase is guaranteed only at radius
+\(M/N\). These records generally lack the complete common-time
+triple sections of Section~\ref{obs:fourth}.
+
+The full-complement result of \cite{obs-res} gives
+\(\Xi(C)\ge c_*>0,\ \sum_a|w_a|\le B_0\) uniformly over the
+permitted cuts for appropriately fixed parameters. Passing from
+\eqref{obs:exposed} to this positive sign requires a separate
+cancellation estimate for the reference marks. For \(x\in B\)
+the reference is \(j^B_{x,m}\), and for \(x\in V_0\) it is the
+representative test in \eqref{obs:record}. Subtracting the actual
+exposure from that reference gives a blocked exit. The positive
+blocked excess favours \(u>0\). Merely negating an individual
+exposure indicator would not justify this change of sign.
+
+\subsection{The randomized endpoint question}
+
+Let all logarithms be natural. For large \(N\) take
+\[
+ r=2\left\lfloor\frac{\log N}{2(\log\log N)^2}\right\rfloor,\qquad
+ s_0\ \text{uniform on }\{-r^4,\ldots,r^4\},\qquad
+ p_\pm=1/r\pm s_0/r^6 .
+\]
+Independently draw a uniform permutation of \(C\).
+Put \(p_l=p_+\) for odd \(l\) and \(p_l=p_-\) for even \(l\).
+Its \(l\)-th block \(E_l\) runs from position \(a_{l-1}+1\) through
+\(a_l\), where \(a_l=\lfloor |C|\sum_{j=1}^l p_j\rfloor\) and
+\(a_0=0\). These blocks partition \(C\). The random block
+theorem in \cite{obs-res} gives, for some fixed \(0<A<\infty\),
+\begin{equation}\label{obs:rnd}
+ \Pr\left\{\min_{1\le l\le r}|\Xi(E_l)|
+             \ge \exp(-A r\log r)\right\}=1-O(r^{-3}).
+\end{equation}
+The right-hand threshold is \(N^{-o(1)}\), since
+\(r\log r=o(\log N)\). There are at least \(N^{2-o(1)}\)
+participating pairs in the direction of each block's discrepancy.
+The sign and individual pairs can vary between blocks.
+
+\begin{question}[Endpoint cancellation]\label{obs:oldquestion}
+For each hypothetical sequence from failure of H, can one choose
+a permitted cut along a subsequence and some fixed \(\alpha>0\)
+so that
+\[
+              \limsup_N\Pr\{|\Xi(E_1)|\le N^{-\alpha}\}>0\,?
+\]
+\end{question}
+An affirmative proof from the hypotheses would contradict
+\eqref{obs:rnd}. Convergence to zero at an unspecified rate is
+already compatible with that lower bound. Only the set queried for
+obstruction has been reduced to size \(O(N/r)\).
+
+\subsection{What fixed-size concentration controls}
+
+For independent inclusion with probability \(p\), let
+\(T_a=R_a\cup Q_a\). Then
+\[
+    \E\Xi(E)=f(1-p),\qquad
+    f(z)=\sum_a w_a\bigl(z^{|R_a|}-z^{|T_a|}\bigr),
+    \qquad f(0)=\Xi(C)
+\]
+with \(0^0=1\). At fixed sample size \(k\) the exact mean is instead
+\begin{equation}\label{obs:hyp}
+ \mu_k=\sum_a w_a\,
+       \frac{\binom{|C|-|R_a|}{k}-\binom{|C|-|T_a|}{k}}{\binom{|C|}{k}} ,
+\end{equation}
+where an impossible choice has count zero. Each expression subtracts
+the probability of missing \(T_a\) from that of missing \(R_a\).
+Interpolating a bounded function with \(f(0)\ge c_*\) on the perturbed
+grid is what prevents too many very small values in the proof
+of \eqref{obs:rnd}. It gives no reason to set \(s_0=0\).
+
+The subsequent estimates in record L-475 give, for every fixed
+\(0<\theta<1/2\),
+\begin{equation}\label{obs:fixed}
+ \begin{aligned}
+ I(D)&=\sum_{a:T_a\cap D\ne\varnothing}|w_a|
+                   \ll_\theta (|D|/N)^\theta\qquad(D\subseteq C),\\
+ \operatorname{Var}_k\Xi(E)&\ll_\theta N^{-2\theta}.
+ \end{aligned}
+\end{equation}
+The first bound uses the fact that a blocking centre differs from
+both the exit centre and the probe centre. The former follows from
+the representative condition on \(x\), the latter from
+\(|u|\ge\theta_d+\delta\). These statements include the vetoes
+in \(R_a\). After thickening a record by \(1/(NT)\), the available
+moment bounds are for counts of \emph{distinct} centres. Substituting
+the full multiplicities of all original rows in those bounds is
+unjustified.
+
+Here is the elementary passage from influence to variance.
+Write \(\Xi\) as a signed sum of four nonnegative coverage
+functions by using \(T_a,R_a\) and the two signs of \(w_a\).
+For one such sum \(H(E)\), assign each covered record to a single
+witness in \(E\) by a fixed rule. Its row scores \(c_i(E)\) obey
+\[
+ H(E)-H(E')\le\sum_{i\in E\setminus E'}c_i(E),\qquad
+ c_{(j)}(E)\ll_\theta N^{-\theta}j^{\theta-1}
+\]
+in nonincreasing order, by applying \(I\) to the top \(j\) rows.
+The squares sum to \(O_\theta(N^{-2\theta})\). Reveal the first
+\(k\) entries of a random permutation in order. For \(k>0\) the
+conditional variance contribution at one step is the expected
+square of the positive part of the difference between two independent
+choices of the next row, evaluated by conditional means. Couple
+their completions by transposing those two labels. Jensen bounds
+the contribution, averaged over that step's past, by
+\(k^{-1}\E\sum_i c_i(E)^2\), since conditional on \(E\) the row at
+that position is uniform in \(E\). Sum over the \(k\) steps and
+then apply the triangle inequality in \(L^2\) to the four centred
+sums. This proves the variance estimate, including the trivial
+case \(k=0\).
+
+Consequently the fixed-size variance is
+\(O_\varepsilon(N^{-1+\varepsilon})\) for every fixed
+\(\varepsilon>0\). With \(k=\lfloor |C|p_+\rfloor\) random, however,
+\[
+ \operatorname{Var}\Xi(E_1)
+     =\E_{s_0}\operatorname{Var}_{k}\Xi(E)
+          +\operatorname{Var}_{s_0}\mu_k .
+\]
+The second term is uncontrolled by the first. To settle
+Question~\ref{obs:oldquestion} it would suffice to bound
+\(|\mu_k|\le N^{-\alpha}\) on a positive fraction of the perturbation
+grid for some fixed \(\alpha>0\) along a subsequence. Indeed one may
+decrease \(\alpha\) and apply Chebyshev to \eqref{obs:fixed}.
+The deterministic estimate \(|\Xi(E)|\le I(E)\ll_\theta r^{-\theta}\)
+for these sizes does not reach such a power.
+
+Record L-476 further fixes a set \(Y_+\) of \(\gg N\) probes before
+sampling. With probability \(1-O(r^{-2})\), all but at most \(N/r\)
+of those probes satisfy
+\[
+   \min_l|\Xi_y(E_l)|\ge N^{-1}\exp(-A' r\log r)
+\]
+for some constant \(A'>0\). The subscript restricts the original
+records to probe \(y\). There is no claim of a common sign or of
+a single fixed set of large pairs surviving in every block.
+
+\subsection{What would be enough at an unperturbed sample size}
+
+There is a precise replacement for varying the sample size. It
+requires varying the number of allowed vetoes. We give the argument
+from record L-475 using just the elementary variance estimate.
+
+\begin{proposition}\label{obs:equiv}
+Assume \(|C|\gg N,\ \sum|w_a|\le B_0\), and the first bound of
+\eqref{obs:fixed} for some \(0<\theta<1/2\). Take \(r\) and the
+random first block as in \eqref{obs:rnd}. Write
+\[
+ z_0=1-1/r,\quad D=\lfloor\log N/\log r\rfloor,\quad
+ k_0=\lfloor |C|/r\rfloor,\qquad
+ \Upsilon_j(E)=\sum_a w_a
+      \ind_{\{|R_a\cap E|\le j<|T_a\cap E|\}} .
+\]
+In particular \(\Upsilon_0=\Xi\). On a fixed subsequence the
+following assertions are equivalent. The fixed positive exponents
+may decrease between assertions.
+\begin{enumerate}[label=(\roman*)]
+\item With probability bounded below by a positive constant,
+\(|\Xi(E_1)|\le N^{-\alpha}\) for some fixed \(\alpha>0\).
+\item On the closed complex disk \(|z-z_0|\le r^{-2}\) we have
+\(|f(z)|\le N^{-\alpha}\) for some fixed \(\alpha>0\).
+\item On one uniform \(k_0\)-set \(E\), with probability bounded
+below by a positive constant, all \(0\le j\le\gamma D\) satisfy
+\(|\Upsilon_j(E)|\le N^{-\gamma}\) for some fixed \(\gamma>0\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We first compare the probabilities for one fixed \(t\)-element set
+to have exactly \(j\) selected elements under sampling of size
+\(k=\lfloor |C|p\rfloor\) and independent inclusion at rate \(p\).
+For \(p=1/r+O(r^{-2})\), \(0\le j\le(\log N)^2\), their difference
+is \(O(N^{-1+o(1)})\), uniformly in \(t\). Indeed for
+\(t\le(\log N)^5\), replacing distinct positions in a permutation
+by independent positions costs at most \(t(t-1)/(2|C|)\), and
+replacing \(k/|C|\) by \(p\) costs at most \(t/|C|\).
+For larger \(t\), the probability of at most \(j\) successes in
+either model is at most
+\(\binom tj\exp(-(t-j)/(2\log N))\), by requiring \(t-j\)
+specified positions to be unselected and taking a union bound.
+This is smaller than any fixed negative power of \(N\).
+
+With \(j=0\) this proves \(\mu_k=f(1-p)+O(N^{-1+o(1)})\).
+By \eqref{obs:fixed} and Chebyshev, (i) implies a power bound on
+\(|f(1-p_+)|\) on a positive fraction of the perturbation grid,
+after decreasing the exponent below \(\theta\).
+Conversely such a bound implies (i) after another decrease.
+Write
+\[
+ \begin{gathered}
+ b_j=\sum_a w_a\bigl(
+   \Pr\{\operatorname{Bin}(|R_a|,1/r)=j\}-
+   \Pr\{\operatorname{Bin}(|T_a|,1/r)=j\}\bigr),\\
+ f(z_0+t/r^2)=\sum_{j\ge0} b_j(t/r)^j,\qquad \sum_j|b_j|\le 2B_0 .
+ \end{gathered}
+\]
+These are finite binomial expansions. Truncate at \(D\) on
+\(|t|\le1\) with error at most \(2B_0/N\). From a positive fraction
+of good grid points \(t=-s_0/r^4\), select \(D+1\) points separated
+by at least \(\eta/D\) for some fixed \(\eta>0\), taking evenly
+spaced indices in their sorted order. This is possible since
+\(D=o(r^4)\). The sum of the absolute values of the Lagrange basis
+polynomials on the disk is bounded by
+\[
+        2^D(D/\eta)^D\sum_{i=0}^D\frac1{i!(D-i)!}
+                      \le(4e/\eta)^D=N^{o(1)} .
+\]
+Thus a power bound persists on the entire disk. The grid is in the
+disk, proving equivalence with (ii).
+
+By the coefficient estimate on the unit circle in \(t\), (ii)
+implies \(|b_j|\le N^{-\gamma}\) for \(j\le\gamma D\) when
+\(0<\gamma<\alpha/3\). Conversely such a bound suffices for (ii)
+since the tail on the disk is at most
+\(2B_0r^{-\lfloor\gamma D\rfloor-1}\le N^{-\gamma+o(1)}\).
+Put \(\Upsilon_{-1}=0\). The successive difference of the two
+threshold counts is
+\[
+ \Upsilon_j(E)-\Upsilon_{j-1}(E)=
+ \sum_a w_a\bigl(\ind_{\{|R_a\cap E|=j\}}-\ind_{\{|T_a\cap E|=j\}}\bigr).
+\]
+Its expectation at size \(k_0\) is \(b_j+O(N^{-1+o(1)})\) by
+the position comparison above. The variance argument for
+\eqref{obs:fixed} works for \(\Upsilon_j\) by assigning \(j+1\)
+witnesses to each successful threshold event in each nonnegative
+sum. The square bound then costs a factor \((j+1)^2\). Hence
+with probability tending to one, simultaneously for all
+\(0\le j\le(\log N)^2\),
+\(\Upsilon_j(E)=\sum_{i\le j}b_i+O(N^{-\theta/2})\).
+Taking differences or summing and decreasing the exponents proves
+the equivalence with (iii).
+\end{proof}
+
+This comparison does not use \(f(0)\ge c_*\). Under that additional
+assumption one can choose a single \(j=O(r)\) before sampling with
+\(|\Upsilon_j(E)|\ge\exp(-O(r))\) with probability tending to one
+at size \(k_0\) (record L-475). If \(j>0\), a counted record can
+have a veto present. This result therefore leaves the unperturbed
+size question for \(\Xi\) open.
+
+\subsection{Two obstructions with different quantifiers}
+
+\begin{example}[The signed mean can reverse]\label{obs:sign}
+In the finite statistic take \(N=8,\ B=\{11,25\}\),
+\(V_0=\{13\}\), \(X'=C=B\sqcup V_0\), \(Y'=Y=\{41\}\),
+\(D_N=1,\ r_y=1,\ M=5/2,\ \delta=1/32\).
+The following table lists all records with \(Q_a\ne\varnothing\).
+It can be verified by substituting \(t=(8m+1)/(8x)\),
+\(n'=\lfloor41t+1/2\rfloor\) in \eqref{obs:record}. The other
+labels use the same rounding rule.
+\begin{center}
+\small
+\begin{tabular}{rrrrccr}
+\toprule
+\(x\)& \(m\)& \(n'\)& \(u\)& \(R_a\)& \(Q_a\)& \(w_a\)\\
+\midrule
+11& 5&19& \(9/11\)& \(\varnothing\)& \(\{13\}\)& \(27/18040\)\\
+11&10&38& \(-23/11\)& \(\{25\}\)& \(\{13\}\)& \(-9/18040\)\\
+25&17&28& \(17/25\)& \(\varnothing\)& \(\{13\}\)& \(51/41000\)\\
+25&23&38& \(-3/5\)& \(\varnothing\)& \(\{13\}\)& \(-9/8200\)\\
+13& 2& 7& \(-31/13\)& \(\varnothing\)& \(\{25\}\)& \(-3/21320\)\\
+13& 3&10& \(-15/13\)& \(\varnothing\)& \(\{25\}\)& \(-7/4264\)\\
+13& 4&13& \(1/13\)& \(\varnothing\)& \(\{25\}\)& \(3/21320\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the second record requires selecting \(13\) and missing \(25\).
+With independent inclusion probability \(p\) we get
+\[
+       f(1-p)=p\left(\frac1{732875}-\frac9{18040}(1-p)\right).
+\]
+This is positive at \(p=1\) and negative at \(p=1/10\).
+These four odd speeds all attain distance \(1/2\) at \(t=1/2\).
+This example refutes sign preservation for the finite expression.
+It does not meet the asymptotic assumptions of \eqref{obs:rnd}.
+\end{example}
+
+For a different obstruction, record L-477 considers any integers
+\(T=T_N\) with \(T/N\to\infty\), along sufficiently large even \(N\).
+Put \(J=\log\min(T/N,r)\). There exist primitive sets \(W\) of
+\(N-1\) speeds in \(T+[\lceil N\sqrt J\rceil]\) with
+\[
+    E_+(W)\ll N^3/\sqrt J,\qquad G_N(W)\ge e^{-8}/4 .
+\]
+They have \(o(N^2)\) distinct ordered pairs of height \(\le D_NN\)
+for slowly growing \(D_N\to\infty\) with \(D_N\le e^{\sqrt J/2}\).
+Take any \(Y\) of size \(N/2\), \(X=W\setminus Y\), \(Z=\varnothing\),
+and retain all but \(o(N)\) rows on either side as \(Y'\) and \(C=X'\).
+For any \(B\subset C\) of size \(o(N)\), fixed \(M>2\), sufficiently
+small fixed \(\delta>0\) and \(3/4\le r_y\le1\), choose the cut
+\emph{before} sampling. With probability tending to one all blocks
+satisfy \(\Xi(E_l)\gg_M\sqrt J/r\). This is a statement for each
+sequence of cuts, with no simultaneous probability assertion over
+all cuts. The construction rules out reliance on low energy, a
+narrow relative speed range and few linear pairs alone. Its positive
+avoidance leaves the near-cover question open.
+
+\section{One marked subset of a whole-table sample}\label{obs:marked}
+
+The most recent sampling results \cite{obs-sparse} use minimality
+directly. They give another way of testing the same hypothetical
+failure of H. The sampling space and the statistic both change.
+
+\subsection{A small set of candidates}
+
+For a minimal near cover \(W\) with no initial height bound, take
+any \(r\to\infty\) with \(r=o(\log N)\). Sample
+\(\lfloor |W|/r\rfloor\) rows \(E\) uniformly without replacement
+from \(W\). Independent inclusion at rate \(1/r\) also works.
+With probability tending to one there exists a marked subset
+\(S_0\subseteq E\) with
+\begin{equation}\label{obs:size}
+             |W|/(40r)\le |S_0|\le |W|/(2r).
+\end{equation}
+For any small fixed \(\delta>0\), some fixed \(K\) depending on
+\(\delta\) and the minimality bound gives, for a suitable choice of
+\(S_0\), a candidate set
+\begin{equation}\label{obs:pool}
+ \begin{aligned}
+ \mathcal D(S_0)={}&\{v\in\N:\exists x\in S_0,\ L(v,x)\le e^{Kr}\}\\
+ &{}\cup\left\{v\in\N:N\left|\int F_{S_0}(B_v-2/N)\right|
+                     \ge e^{-Kr}\right\},\\
+ |W\setminus\mathcal D(S_0)|&\le2\delta N,\qquad
+ |\mathcal D(S_0)|\le N\exp\bigl(O_{\delta,W}
+        (r+\sqrt{\log N\log\log N})\bigr).
+ \end{aligned}
+\end{equation}
+Here \(\N\) starts at one and the first set allows \(v=x\).
+The choice of the marked rows may use all of \(W\). Only the
+generation of \(\mathcal D(S_0)\) then discards the other rows.
+A slow diagonal in \(\delta\) gives \(o(N)\) omissions and
+\(N^{1+o(1)}\) candidates. The constants are not uniform effective
+decoding parameters for all sequences.
+
+The counting argument for the first part is immediate from the
+\(O(e^{2Kr})\) possible reduced ratios per marked row. The second
+part uses correlations of a single nonlinear function with many
+rows. The even trace of the matrix with entries
+\(\gcd(v,w)/\sqrt{vw}\) controls the number of such rows. A bound
+on that number places no bound of the same order on their maximum
+value. For example, even a list of exactly \(N\) integers can
+consist of distinct primes larger than any chosen cutoff. The
+arithmetic form of the second part of \eqref{obs:pool} would have
+to be used to get a spacing or divisibility conclusion.
+
+\subsection{Two correlations after excluding nearby rows}
+
+Return to \(R_*\) in \eqref{obs:R} and fix a sufficiently slow
+\(D_N\to\infty\) as in Section~\ref{obs:frequency}.
+For \(i\in R_*\) and a marked subset \(S_0\) define
+\[
+ \begin{gathered}
+ S_i=\{v\in S_0:L(i,v)>D_NN\},\qquad Z_{S_i}=\sum_{v\in S_i} B_v,\\
+ X_i=N\int(B_i-2/N)F_{S_i},\qquad
+ Y_i=N\int(B_i-2/N)(Z_{S_i}-1)_+ .
+ \end{gathered}
+\]
+All original row hits are counted, including coincident centres.
+Only \(i\) is required to be far from the rows in \(S_i\).
+There is no such requirement between two members of \(S_i\).
+
+The far-row conclusion of \cite{obs-sparse}, recorded as L-483,
+has the following quantifier order. For each fixed sufficiently
+small \(\delta>0\) there is a constant \(K\) such that
+\begin{equation}\label{obs:far}
+ \Pr_E\left\{\exists S_0\subseteq E\ \text{satisfying \eqref{obs:size}}
+       \ \text{with }\
+       \#\{i\in R_*:\min(|X_i|,|Y_i|)<e^{-Kr}\}\le2\delta N\right\}
+         \ \longrightarrow\ 1 .
+\end{equation}
+The same \(S_0\) works across the rows and for both correlations.
+Equations~\eqref{obs:pool} and \eqref{obs:far} are separate existence
+statements. Neither identifies \(S_0\) with a block of the endpoint
+test. No common sign is imposed. A slow diagonal yields
+\(N^{-o(1)}\) lower bounds with \(o(N)\) exceptions.
+
+There is a tempting but invalid shortcut from \(X_i\) to \(Y_i\).
+Pointwise, \((Z-1)_+=Z-1+\ind_{\{Z=0\}}\) for an integer count \(Z\).
+Consequently
+\begin{equation}\label{obs:cov}
+   Y_i-X_i=N\sum_{v\in S_i}\operatorname{Cov}_t(B_i,B_v),
+   \qquad |Y_i-X_i|\le \frac{4|S_i|}{D_NN}\le\frac{2}{rD_N}.
+\end{equation}
+Indeed, condition on the phase of the larger of \(i,v\). The smaller
+phase is uniform on a translated grid of \(L(i,v)\) points. Counting
+an interval costs at most two points of error. Integrating over a hit
+of the larger row gives \(|\operatorname{Cov}_t|\le4/(N L(i,v))\).
+The last error in \eqref{obs:cov} tends to zero, but may be much
+larger than \(e^{-Kr}\). Subtracting it after establishing just one
+correlation need not preserve even a nonzero lower bound.
+
+The proof interpolates the \emph{product} of two generating
+polynomials before choosing the sparse sampling probabilities.
+Minimality first provides large values for individual batches.
+Analytic compactness then gives a common real interior point on
+which the product has modulus at least some \(u>0\) for almost all
+the rows under consideration. The size \(u\) may be smaller than
+the original batch bound. In the corrected interpolation one takes
+\[
+   m=\lceil 8r\log(80/u)\rceil,\qquad
+   l=\lceil 8m/\delta\rceil .
+\]
+At \(m\) nodes \(t_j=1-p_j\) with \(p_j\ge1/(8r)\) the remainder
+is bounded by \(20\prod_j t_j\le u/4\). This is the point where
+the common lower bound must be used. A degree chosen using only
+the earlier, separate lower bounds does not guarantee this estimate.
+
+\begin{question}[Uniform test on the marked subsets]\label{obs:next}
+For every hypothetical failure sequence, can one pass to a
+subsequence and choose fixed \(\alpha,\delta_0>0\) such that with
+probability bounded away from zero over \(E\), every \(S_0\subseteq E\)
+in \eqref{obs:size} has at least \(\delta_0 N\) rows \(i\in R_*\)
+with
+\[
+                   \min(|X_i|,|Y_i|)\le N^{-\alpha}\,?
+\]
+\end{question}
+
+It would suffice to prove this using \(|Y_i|\) alone. Choose
+\(2\delta<\delta_0\) in \eqref{obs:far}. Since \(Kr=o(\log N)\),
+the events would be disjoint for all large \(N\). This proves the
+sufficiency of the proposed test. A fixed-subset bound faces up to
+\(2^{|E|}\) possible markings if one attempts a union bound.
+The first issue to check is the part of \(Z_{S_i}\) due to several
+rows hitting at one centre. Removing those repetitions alters
+\(Y_i\) and destroys the exact identity \eqref{obs:cov}.
+There is no proved equivalence between Questions~\ref{obs:oldquestion}
+and~\ref{obs:next}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth}
+ >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Choice & Endpoint experiment & Whole-table experiment\\
+\midrule
+Population & Truncated complement \(C\) & Entire minimal table \(W\)\\
+Sample & First block of a permutation with perturbed size &
+Uniform \(\lfloor |W|/r\rfloor\)-set or independent sample\\
+Freedom after sampling & Evaluate the specified block &
+Choose one marked \(S_0\) using the full table\\
+What stays fixed & Original exits, probes, thresholds and centre assignments &
+All probe rows in \(R_*\), and the rule deleting neighbours separately for each probe\\
+What is counted & One contribution per signed record with a blocker and no veto &
+Every hit in \(Z_{S_i}\), even when centres coincide\\
+Sufficient contradiction & Power saving with positive probability for one permitted cut &
+Power saving on a fixed proportion of rows for every allowed marking with positive probability\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Why the cube-root sample is a different result}
+
+A third experiment, records L-479--480, samples only \(R_*\).
+Let \(Z\) count its distinct hit centres with the original slowest
+representatives. Set \(D=1-F_{W\setminus R_*}\),
+\(\mu_N=\int Z,\ b_N=\int D\). Along the extracted sequence there
+are fixed \(c,\eta>0\) such that a uniform sample of
+\(N^{1/3}\ll m=o(N)\) rows of \(R_*\), at rate \(p=m/|R_*|\),
+satisfies with probability tending to one
+\[
+  6p^{-3}\Pr_t(Z_E^*\ge3)+2cp^{-2}\Pr_t(Z_E^*\ge2,D=1)
+       \ \ge\ \mu_N^3+c b_N\mu_N^2+\eta/2 .
+\]
+Only those original representatives sampled in \(E\) count in
+\(Z_E^*\). The entire background still determines \(D\). This
+estimate does not reduce the number of blockers in \(\Xi\).
+
+If there is no fixed \(0<\sigma<1/3\) for which the same conclusion
+holds for every deterministic size sequence
+\(N^{1/3-\sigma}\le m=o(N)\), a further subsequence has a positive
+total weight of simultaneous triples whose three pair heights
+are all \(\le N^{2+o(1)}\) and satisfy \(L/N\to\infty\) uniformly.
+In a single \(d[N^{2+o(1)}]\) one then obtains \(N^{1-o(1)}\) rows
+and energy at least \(N^{3-o(1)}\). The guarantee on the weight in this one window is only
+\(N^{-o(1)}\).
+Thus the quadratic scale here is conditional on a failed extension
+of the sampling range. The energy bound is consistent with
+\(E_+(R_*)=o(N^3)\).
+
+\section{What several primes can detect}\label{obs:prime}
+
+Prime powers occur in three different places. A power may divide
+many speeds, divide an actual difference of labels, or specify the
+grid on which the time variable is varied. The relevant exceptional
+sets differ between these uses.
+
+\subsection{Almost universal divisibility}
+
+For a finite table \(V\) at \(N>2\), write \(V=C\sqcup E\).
+Assign to each \(i\in E\) a prime power \(Q_i\) dividing every row
+of \(C\) but failing to divide \(i\). Put
+\[
+ e=|E|/N,\qquad
+ b=\max_{i\in E}|\{v\in V:Q_i\nmid v\}|/N,\qquad u=G_N(C)
+\]
+with empty maximum zero. The simultaneous deletion estimate in
+record L-471 gives
+\begin{equation}\label{obs:jointprime}
+                    G_N(V)\ge u\exp(-4e/u)-12eb
+\end{equation}
+with the first term zero at \(u=0\). The method adapts the unit
+translation calculation in \cite[Section~4, equation (8)]{obs-unit}
+to this radius, and uses a generating function to control the
+cost of all deletions together. At one prime, translation by a unit
+divided by \(Q_i\) fixes every row it divides. The error term pays
+for exceptional rows that can change. Multiplying independent
+survival probabilities over the primes would miss these changes.
+
+For \(b_N\to0\) take all prime powers dividing every row except
+at most \(b_N N\), and let \(C\) be the rows divisible by their
+least common multiple. In a near cover \(n>b_N N\) eventually,
+so the collection is finite. Assign any failed power to a deleted
+row. If \(u\ge\epsilon>0\), the right side of \eqref{obs:jointprime}
+is at least \(\epsilon\exp(-4/\epsilon)-12 b_N\). Thus \(C\) is
+again a near cover, and in a minimal near cover the number of
+deleted rows is \(o(N)\). The common divisor could be one.
+Even when large, division by it preserves all \(L(v,w)\).
+
+A different test, record L-470, requires control of the primes
+where two valuations differ by one or two. Here is the whole-table
+specialization. Cover \(V\) by sets \(A_j\) with nonnegative
+weights \(a_j\), with \(\sum_{j:v\in A_j}a_j\ge1\) for every row
+and \(\sum_j a_j\le K N^\alpha\). In each set fix at each anchor
+\(y\) a set \(S_{j,y}\) of at most \(K(\log N)^{3/2}\) primes,
+common to all partners of that anchor. Put
+\[
+   Q_j(x\mid y)=
+    \prod_{\substack{p\notin S_{j,y}\\
+        \nu_p(x)-\nu_p(y)\in\{1,2\}}}p .
+\]
+Assume \(Q_j(x\mid y)Q_j(y\mid x)\le K N^\delta\) for every
+distinct \(x,y\in A_j\), with \(K\ge1,\ \alpha,\delta\ge0\)
+fixed. The recorded sufficient condition for a uniform positive
+avoidance lower bound at large \(N\) is \(2\alpha+\delta<.144\).
+This uses the \(2.856\) pair result. It is a restriction on the
+whole weighted cover. One anchor cannot choose a new exceptional
+prime set for each partner.
+
+\subsection{Repeated factors of the actual labels}
+
+At a fixed time take any subset \(A\) of at least two active rows
+with pairwise distinct centres. Use the actual integer labels \(m_i\)
+and set
+\[
+ J_{ij}=\frac{v_i m_j-v_j m_i}{\gcd(v_i,v_j)},\qquad
+ T_A=\gcd_{i<j\in A}|J_{ij}|,\qquad
+ B_A^*=\prod_{p:\nu_p(T_A)\ge2}p^{\nu_p(T_A)} .
+\]
+The quantity \(T_A\) specifies a simultaneous congruence. For
+\(x_i=v_i/\gcd_{j\in A}v_j\) and any \(d\ge1\),
+\begin{equation}\label{obs:smith}
+       d\mid T_A\quad\Longleftrightarrow\quad
+       m_i\equiv b x_i\pmod d\quad(i\in A)
+          \quad\text{for some } b\bmod d .
+\end{equation}
+Indeed \(d\mid T_A\) kills every raw minor in the \(x_i,m_i\).
+Take integers \(u_i\) with \(\sum u_ix_i=1\) to obtain
+\(b=\sum u_i m_i\bmod d\). Conversely substitute \(m_i=bx_i+dz_i\)
+and observe that \(\gcd(x_i,x_j)\) divides \(x_i z_j-x_j z_i\).
+Although \(b\) is unique for this subset, changing the subset
+can change the modulus and the common division.
+
+\begin{proposition}[Repeated prime factors, record L-454]\label{obs:repeat}
+Uniformly in the table and its original height,
+\[
+          \int_{\T}\log\lcm_A B_A^*(t)\,dt=O(1)
+\]
+with the least common multiple of an empty collection equal to one.
+The same assertion for \(T_A\) in place of \(B_A^*\) is false.
+\end{proposition}
+\begin{proof}
+At each pair the signed difference count of
+Section~\ref{obs:scope} gives
+\[
+ \Pr_t\{B_{v_i}=B_{v_j}=1,\quad J_{ij}\ne0,\quad d\mid J_{ij}\}
+           \le 8/(N^2d).
+\]
+For \(a\ge2\), \(a\le2(a-1)\), so to count a full repeated
+power it suffices to charge twice each level \(p^h\), \(2\le h\le a\).
+If a subset attains such a level, some pair does. Summing over
+unordered pairs and levels bounds the integral by
+\(8\sum_p(\log p)/(p(p-1))<\infty\).
+
+For the failure with all first powers, use \(v_i=N^4+i\),
+\(1\le i<N\). Consider the intervals
+\[
+ \frac ad+\left[\frac1{16Nd},\frac1{8Nd}\right],
+ \qquad 2N/3\le d\le3N/4,\quad 1\le a\le N/2,\quad \gcd(a,d)=1 .
+\]
+They are disjoint and there are \(\gg N^2\) of them. To count the
+coprime choices, discard all pairs divisible by a common \(k\ge2\).
+The lost fraction is at most \(\sum_{k\ge2}k^{-2}+o(1)<1\), by
+summing the \(O(N/k+1)\) rounding errors. On each interval keep
+the pieces where \(\|v_i t\|\le1/(8N)\) for some \(1\le i\le N/8\).
+For each \(i\) these occupy a fraction \(\gg1/N\) by periodicity.
+They are disjoint for different \(i\), since
+\(\|(i-i')t\|\ge1/d-|i-i'|/(8Nd)>1/(4N)\).
+Thus the retained measure is bounded below. On it the row \(i+d\)
+also hits, with \(m_{i+d}=m_i+a\). Consequently
+\[
+  |J_{i,i+d}|=
+  \frac{d\,|v_i(t-a/d)+m_i-v_i t|}{\gcd(v_i,d)}
+        \gg N^2 .
+\]
+For the two-row subset this is \(T_A\), so the new integral is
+\(\gg\log N\). At \(t=1/(2N^4)\) all distances are
+\(1/2-O(N^{-3})\).
+\end{proof}
+
+This obstruction concerns arbitrary first powers chosen after seeing
+the labels. It leaves intact estimates with preassigned prime supports.
+It also explains why control of repeated factors cannot be applied
+unchanged to a full product of primes in a proposed compression.
+
+\subsection{One time grid for each divisor}
+
+For this subsection specialize to \(N=n+1\), \(\gcd V=1\), and set
+\[
+    h(D)=\#\{v\in V:D\nmid v\},\qquad
+    \lambda(D)=\sum_{p\mid D}\nu_p(D)(p-1).
+\]
+For \(D>1\) consider the following grid property. For each divisor
+\(d>1\) of \(D\) there exists \(t_d\) at which all multiples of \(d\)
+in \(V\) have distance \(>1/N\), and at every \(t_d+k/d\) some
+nonmultiple has distance \(<1/N\). A strict counterexample of
+minimum population would give this property. Its proper subtable
+of multiples has a time at the conjectured distance for its smaller
+population, which is strictly above the old threshold. Empty
+subtables impose no restriction, and all these multiples are
+unchanged on lifting.
+
+The obstruction is to deducing \(h(D)\ge1+\lambda(D)\) from
+the grid property. Under \(h(D)\le n/2\) the following restricted
+bounds appear in records L-273, L-274, L-284 and L-285 for
+sufficiently large \(N\). All the listed prime factors may occur
+to arbitrary positive exponents.
+\begin{itemize}
+\item For \(D=p^a\) the inequality holds when \(N\ge2p^2\),
+uniformly over \(a\ge1\).
+\item For two primes \(p<q\), the sufficient condition is
+\(N/2\ge\max(q^2,p^2q)\).
+\item For three primes \(p<q<r\), it is
+\(N/2\ge\max(r^2,q^2r,\min(p^2qr,qr^2))\).
+\item For \(D\) with \(m\ge4\) distinct prime divisors
+\(p_1<\cdots<p_m=P\), a sufficient condition is
+\[
+        N/2\ge C\max\left(m\rad(D),\
+                         P^2\prod_{j=3}^{m-1}p_j\right)
+\]
+for an absolute \(C\), where \(\rad(D)=\prod_{p\mid D}p\).
+\end{itemize}
+The last bound pays for the joint space of residue classes.
+Simply adding the sharp single-prime inequalities would charge a
+row failing several prime tests several times.
+
+\begin{example}[A grid obstruction at the preceding integer]\label{obs:grid}
+The following construction uses the two-factor example underlying
+L-273. Let \(p,q\) be odd primes, possibly equal, \(D=pq\),
+\(N=2D-1\), \(L_0=4D^2+1\), \(h=p+q-2\). Require a row of
+target phase \(\theta\) to satisfy
+\(v\equiv\operatorname{round}(L_0\theta)\pmod{L_0}\), as well
+as the conditions below.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Type & Number & \(v\bmod D\)& \(\theta\)\\
+\midrule
+Core & \(N-1-h\)& \(0\)& \(1/2\)\\
+\(2\le j\le p-1\)& \(p-2\)& \(q\)& \(-j/p\)\\
+\(0\le a<q\)& \(q\)& \(1\)& \(-(ap+1/2)/D\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Chinese remainder theorem allows distinct positive odd speeds
+because \(2,D,L_0\) are pairwise coprime. Choose the first two core
+speeds with difference \(2DL_0\). They have gcd \(D\), since the
+chosen core residue is coprime to \(L_0\). The last group makes the
+whole table primitive. At \(t_0=1/L_0\) all phase errors are at
+most \(1/(2L_0)\). In the lift \(t_0+k/D\), the middle rows block
+precisely \(k\equiv j\pmod p\), and the last row of index \(a\)
+blocks \(ap\) and \(ap+1\) modulo \(D\). Indeed
+\[
+          1/(2D)+1/(2L_0)<1/(2D-1)<3/(2D)-1/(2L_0).
+\]
+Thus every lift is strictly blocked by exactly one row, and the
+unique blocker at \(t_0\) is coprime to \(D\). For every nontrivial
+divisor use the same base time and its subgrid. The multiples of
+that divisor are safe throughout this subgrid. Yet \(h(D)=\lambda(D)\).
+For \(p=q\) this occurs at \(N=2p^2-1\). All rows attain \(1/2\)
+at \(t=1/2\). To go below the threshold one must use more information
+than the existence of one blocked grid per divisor, for instance
+what happens at other times protecting those same multiples.
+\end{example}
+
+In fact the same historical argument for a prime power obtains
+\[
+       N\ge 2p^2-p\max\left(1,\frac{p}{400(\log(2p))^{5/2}}\right)
+\]
+as a sufficient threshold with a stronger premise. Require
+\(M(V)\le1/N\) and that \emph{every} table of at most \(n-1\)
+distinct positive integer speeds have a time strictly above \(1/N\),
+including auxiliary tables formed with new speeds. Keep
+\(h(p^a)\le n/2\) and \(N\) sufficiently large. A strict
+counterexample of minimum population would supply this stronger
+premise. The odd-speed example fails it.
+
+\section{What would remain after H}\label{obs:after}
+
+In this section \(N=n+1\). A sequence of strict counterexamples
+would give \(G_N(V)=0\). Suppose for the sake of argument that H
+holds. By Proposition~\ref{obs:criterion} we could extract a minimal
+near cover satisfying \eqref{obs:tight}. Three issues would remain
+even for this sequence.
+\begin{enumerate}[label=\arabic*.]
+\item The tightness conclusion allows \(K_\delta\) to increase as
+\(\delta\) decreases. An argument using a specific fixed width must
+justify that width at the desired accuracy.
+\item The mass captured by a window is relative to \(W\).
+The extraction gives \(\lim|W|/N>1/2\). To treat almost the entire
+original table one needs to justify \(|W|=N-o(N)\), or to work
+directly with the omitted rows.
+\item Deleting \(o(N)\) rows costs \(o(1)\) in avoidance measure.
+A possible time attaining the critical distance can be lost in
+a much smaller set. An exact argument must account for all original
+rows at such times.
+\end{enumerate}
+
+\subsection{What a narrow window would buy}
+
+For comparison, Theorem~1.1 of Study H in \cite{obs-one} gives
+\(M(V)\ge1/N\) for \emph{every} \(N\ge2\) with
+\(20000U(V)\le40001N\). In particular the coefficient there is
+\(2.00005\). The hypothesis bounds the largest row of the entire
+primitive table. At the other extreme, Theorem~1.1 of Study G3
+in that release gives strict avoidance measure \(>10^{-18}\)
+at radius \(.508/n\) for \(n\ge\exp(\exp(1000))\), without a
+height bound. The gap from that radius to \(1/(n+1)\) remains
+of order \(1/n\).
+
+A different input, historical record L-293, uses the specific
+constant \(C_*=2.00051\). We state the two parts relevant here.
+\begin{enumerate}[label=\arabic*.]
+\item If a sequence \(A\) of distinct positive speeds satisfies
+\(|A|\le N+o(N),\ \max A\le(C_*+o(1))N\) and \(G_N(A)\to0\),
+then
+\begin{equation}\label{obs:stability}
+       |A|=N+o(N),\qquad
+       \min_{j\in\{1,2\}}|A\mathbin{\triangle}j[N]|=o(N).
+\end{equation}
+The maximum is taken on the representatives to which the statement
+is applied.
+\item There exist \(\eta>0,\ n_0\) such that if \(n\ge n_0\) and
+\(|V\setminus D[C_*N]|\le\eta n\) for some positive integer \(D\),
+then \(M(V)\ge1/N\). The exceptions can have arbitrary heights
+and need not be divisible by \(D\).
+\end{enumerate}
+These two assertions have additional dependencies recorded in
+\cite{obs-register}. The critical-distance conclusion uses an
+arithmetic argument beyond \eqref{obs:stability}. In particular,
+the qualitative input in Study L6, Section~8 of \cite{obs-one},
+does not justify substituting this numerical \(C_*\).
+
+There is a useful interaction between the width and the mass
+requirements. Suppose a minimal \(W\) were captured up to \(o(N)\)
+rows by \(D[(C_*+o(1))N]\). Drop the omitted rows and divide by \(D\).
+The remaining table is a near cover, so \eqref{obs:stability} gives
+\(|W|=N-o(N)\) automatically. At most \(o(N)\) further rows are
+lost by reducing the width to \(C_*N\). On lifting, the second
+part then applies to the original table. In this particular route
+one sufficiently strong width estimate would settle both issues.
+
+Allowing translation of this short progression presents less of
+an obstacle. For a fixed \(C\ge1\), let \(r\) count rows outside
+\(h+g\{0,\ldots,\lfloor CN\rfloor\}\), with integer \(h\ge0,\ g>0\).
+The translated progression argument of \cite[Section~9]{obs-shift},
+in the quantitative form of record L-472, gives
+\[
+ \Delta\le\frac{384T}{N}
+       +36864e\,T^2\bigl(G_N(V)+2r/N\bigr),\qquad
+ T=100(C+1)+C ,
+\]
+where \(\Delta=1\) if \(g\nmid h\), and otherwise
+\(\Delta=\min(1,h/(gN))\). Thus for \(r=o(N)\) in a near cover,
+eventually \(g\mid h\) and \(h/g=o(N)\). Trimming at most \(h/g\)
+further rows puts the progression into \(g[CN]\). With \(C=C_*\),
+this proves the same large-\(n\) critical-distance conclusion for
+translated progressions with sufficiently few exceptions. Indeed,
+failure at every fixed positive exceptional fraction would give a
+sequence of strict counterexamples with \(r=o(N)\).
+
+\subsection{A small exceptional set can block every short denominator}
+
+If no speed is divisible by a positive integer \(q\le N\), then
+\(t=1/q\) gives all distances at least \(1/q\ge1/N\).
+One might try to guarantee such a free denominator by proving
+very strong concentration of a minimal near cover. The following
+example, a special case of record L-473, shows why one must
+account for even very sparse exceptional sets.
+
+\begin{proposition}\label{obs:den}
+There exist primitive minimal near covers \(V\) of \(N-1\) rows
+with \(\max V=N^{1+o(1)}\), \(\max V/N\to\infty\),
+\(|[N-1]\setminus V|=o(N)\), and \(M(V)>1/N\), for which
+a single set of \(o(N)\) rows contains a multiple of every integer
+\(q\le A_NN\) for some \(A_N\to\infty\).
+\end{proposition}
+\begin{proof}
+Let \(K=\lfloor\sqrt{\log N}\rfloor\), \(H=\prod_{p\le K}p\) over
+primes, \(L=\lfloor\sqrt{\log K}\rfloor\),
+\(A_N=\lfloor(\log K)^{1/4}\rfloor\), \(X=A_NN\). Then
+\(H\le K!=N^{o(1)}\). Use the rows \(dH\) for \(1\le d\le X/L\)
+and all \(q\le X\) with no prime factor in \([L,K]\).
+Every other \(q\) divides \((q/p)H\) for such a prime factor \(p\).
+Counting by periods of length \(H\), the number of rows is at most
+\[
+ X/L+X\prod_{L\le p\le K}(1-1/p)+H
+          \le X/L+XL/\log K+H=o(N).
+\]
+Indeed \(\prod_{p\le K}(1-1/p)^{-1}\ge\sum_{j\le K}1/j\),
+and the part with \(p<L\) is at most \(L\) by including all
+integers from \(2\) to \(L-1\) in the product. In particular
+\(H\ge\log K\), so all the rows are at most \(NH\) for large \(N\).
+
+Adjoin \(NH\). Set \(J=2H,\ Q=(N-1)J+1,\ t=J/Q\). For every
+chosen \(s\) we have \(\|st\|\ge1/Q\) since \(s<Q\) and
+\(\gcd(J,Q)=1\). Whenever \(\|st\|\le1/N\), replace \(s\)
+by \(Js\). This keeps every required divisor and gives
+\(\|Jst\|=J\|st\|\ge J/Q>1/N\) since \(J/N<1/2\) eventually.
+Discard duplicates. The maximum lies between \(NH\) and \(2NH^2\).
+Fill to \(N-1\) rows using the smallest unused elements of \([N-2]\).
+There is room since at least one chosen row exceeds \(N\).
+Every added \(v\) has \(vt\ge J/Q,\ 1-vt\ge(J+1)/Q\).
+Thus \(t\) works strictly, the table contains \([N-o(N)]\), and
+\(G_N(V)=o(1)\) by comparison with \([N-1]\).
+
+For minimality we give the missing-row argument of record L-474.
+Suppose \(U\subseteq[N]\) omits at least \(\delta N\) elements of
+\([N-1]\) for fixed \(0<\delta<1\). For each missing \(q\) use all
+reduced fractions \(a/q\in[0,1)\), including \(0/1\). On their
+right take \(t=a/q+z/(qN)\) with
+\[
+ \begin{cases}
+  1/2<z<1-q/N,& 2q<N,\\
+  0<z<1-q/N,& 2q>N .
+ \end{cases}
+\]
+Skip \(2q=N\). For \(v\in U\) not divisible by \(q\) the distance
+is at least \((1-vz/N)/q>1/N\). A multiple \(v=jq\) must have
+\(j\ge2\), so occurs only in the first case and satisfies
+\(1/N<jz/N\le z/q<1/q-1/N\).
+The intervals are disjoint by the spacing of reduced fractions.
+After ignoring \(q\) within \(\delta N/16\) of \(N/2\) or \(N\),
+there remain \(\gg_\delta N\) denominators with \(z\)-intervals
+of length \(\gg_\delta1\). As in Example~\ref{obs:translate},
+the sum of \(\varphi(q)/q\) over them is \(\gg_\delta N\).
+This proves \(G_N(U)\gg_\delta1\). After any positive proportional
+deletion from the constructed \(V\), its remaining part in \([N]\)
+misses a positive proportion of \([N-1]\). Reintroducing the
+\(o(N)\) remaining rows outside \([N]\) costs only \(o(1)\).
+\end{proof}
+
+Record L-473 gives the sharp existence range \(X=o(N\log N)\)
+when one prescribes \(X\ge N\) in place of \(A_N N\) and keeps
+the height \(N^{1+o(1)}\). The obstruction concerns finding an
+unblocked denominator in the original table. It is consistent
+with exact solutions and even strict solutions.
+
+\subsection{The endpoint and finite populations}
+
+For a specified finite table the exact test is elementary. The
+intersection \(\bigcap_{v\in V}\{t:\|vt\|\ge1/N\}\) is a closed
+proper subset of the circle. If nonempty, it contains a boundary
+point, where at least one distance is exactly \(1/N\). Thus it
+suffices to test
+\[
+         t=\frac{Nm\pm1}{Nv},\qquad v\in V,\quad 0\le m<v.
+\]
+For each \(w\in V\) take the residue of \(w(Nm\pm1)\) in
+\([0,Nv)\) modulo \(Nv\). Accept the point exactly when all
+these residues lie in \([v,Nv-v]\). This also works at \(N=2\).
+The cost depends on the speeds. A finite set of possible populations
+still permits infinitely many primitive tables. An asymptotic
+proof, even with an explicit population threshold, would need a
+separate uniform argument or a justified finite reduction below
+that threshold.
+
+Two concrete tests are therefore worth keeping separate.
+Question~\ref{obs:oldquestion} asks for cancellation in a signed
+sum of unions at actual endpoints. Question~\ref{obs:next} asks
+for a uniform estimate over permitted markings of a whole-table
+sample. Either would address the half-table assertion. The argument
+of this section would still require control at a specific narrow
+width, or a different way to produce an exact common time.
+Neither H nor the general conjecture is resolved here.
+
+
+\begin{figure}[htbp]\centering
+\input{../figures/remaining-obstructions/roadmap.tex}
+\caption{The solid arrow indicates a sufficient implication under the hypotheses of the reductions. Dashed arrows identify tasks for a possible continuation. They do not assert implications.}
+\end{figure}
+
+\begin{thebibliography}{99}
+
+\bibitem{obs-main}
+J.~Ren.
+\RepoFile{papers/main-paper.pdf}{Companion paper on the whole-table
+height bound}.
+Research edition 2.0, 2026. See the extraction of an actual
+subfamily of polynomial height and the reduction to weighted triples.
+
+\bibitem{obs-res}
+J.~Ren.
+\RepoFile{open-problems/residual-discrepancy.pdf}{Companion paper on
+residual discrepancy}, including the supplement on signed unions.
+Research edition 2.0, 2026. See the extraction from failure of H,
+the endpoint tests and the theorem on random blocks.
+
+\bibitem{obs-sparse}
+J.~Ren.
+\RepoFile{papers/sparse-sampling.pdf}{Companion paper on sparse sampling}.
+Research edition 2.0, 2026. See the candidate set and simultaneous
+correlation estimates after removing nearby rows.
+
+\bibitem{obs-register}
+J.~Ren.
+\RepoFile{THEOREM_INDEX.md}{Index of statements and historical records},
+\RepoFile{PROOF_DEPENDENCIES.md}{proof dependencies} and
+\RepoFile{VERIFICATION_STATUS.md}{verification status}.
+Research edition 2.0, 2026. Record numbers in the text identify
+the original scopes. An entry in the index alone does not certify
+a proof.
+
+\bibitem{obs-one}
+J.~Ren.
+\href{\RepoHome/releases/tag/v1.1}{Research release v1.1}, 2026.
+See \href{\RepoHome/blob/1e0dd558a77ad718ff046ba786ff756b3c0e71a8/papers/height.tex}{Study H},
+Theorem~1.1,
+\href{\RepoHome/blob/1e0dd558a77ad718ff046ba786ff756b3c0e71a8/papers/large.tex}{Study G3},
+Theorem~1.1, and
+\href{\RepoHome/blob/1e0dd558a77ad718ff046ba786ff756b3c0e71a8/papers/local-spectrum.tex}{Study L6},
+Section~8.
+
+\bibitem{obs-shift}
+Lonely Runner project.
+\href{https://github.com/manthedan/lonely-runner/blob/304b5502a94bcf77cbea8108e0e52abbca323701/bounded-height/replacement.md}{\emph{Lonely runners near arbitrary dilates of consecutive speeds}}.
+Preprint, 16 December 2026, Section~9. Its population \(n\) is
+\(N\) in our critical-distance application.
+
+\bibitem{obs-unit}
+Lonely Runner project.
+\href{https://github.com/manthedan/lonely-runner/blob/304b5502a94bcf77cbea8108e0e52abbca323701/gain55-preprint/gain55.md}{\emph{A 5.5 percent gain in the Lonely Runner problem}}.
+Computational preprint, 16 December 2026, Section~4, equation (8).
+We refer to the prime-power translation calculation only.
+
+\end{thebibliography}
+\end{document}
