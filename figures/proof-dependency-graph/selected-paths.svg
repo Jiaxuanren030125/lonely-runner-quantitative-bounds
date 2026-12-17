@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1178" height="1000" viewBox="0 0 1178 1000" role="img" aria-labelledby="title desc">
+<title id="title">Two paths through the historical record</title>
+<desc id="desc">In the first example, arithmetic estimates contribute to the pair-height bound in L-452. In the second, the right-endpoint and label estimates lead through the union of blockers to a random partition, then to the probe estimate in L-476. Arrows show selected direct uses only.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#526575" d="M0 0 L10 5 L0 10 Z"/></marker>
+</defs>
+<rect width="1178" height="1000" fill="#fbfcfc"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="44" y="51" fill="#214F7A" font-size="27" font-weight="700">01  ·  The pair-height bound</text>
+<text x="44" y="86" fill="#3d515e" font-size="20">An arrow points from an ingredient to an argument that uses it.</text>
+<path d="M44 475 H1134" stroke="#bccbd2" stroke-width="1.7"/>
+<text x="44" y="521" fill="#165248" font-size="27" font-weight="700">02  ·  A necessary condition for failure of H</text>
+<text x="44" y="965" fill="#3d515e" font-size="20">Selected direct uses only. The complete graph includes other prerequisites and separate hypotheses.</text>
+<path data-from="L-446" data-to="L-451" d="M356 163 C397 163 389 209 428 209" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="L-450" data-to="L-451" d="M356 281 C397 281 389 237 428 237" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="L-448" data-to="L-447" d="M356 399 H428" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="L-451" data-to="L-452" d="M745 222 C786 222 778 338 817 338" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="L-447" data-to="L-452" d="M745 399 C786 399 778 371 817 371" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="L-449" data-to="L-452" d="M978 204 V308" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="R018.right" data-to="R018.background" d="M356 596 C397 596 389 643 428 643" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="R018.labels" data-to="R018.background" d="M356 716 C397 716 389 671 428 671" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="R018.background" data-to="R018.union" d="M745 656 H817" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="R018.union" data-to="R018.small" d="M978 697 V820" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="R018.small" data-to="R018.random" d="M822 866 H750" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path data-from="R018.random" data-to="L-476" d="M433 866 H361" stroke="#526575" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<g data-record="L-446" transform="translate(44 122)">
+<title>L-446 · Integral binomial bases on bounded homogeneous sections</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#214F7A" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#214F7A" font-weight="700">L-446</text>
+<text x="18" y="61" font-size="21" fill="#214F7A">Integral binomial bases</text>
+</g>
+<g data-record="L-450" transform="translate(44 240)">
+<title>L-450 · An integral derivative at a genuine rational root</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#214F7A" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#214F7A" font-weight="700">L-450</text>
+<text x="18" y="61" font-size="21" fill="#214F7A">An integral derivative</text>
+</g>
+<g data-record="L-448" transform="translate(44 358)">
+<title>L-448 · Three projections of a pair of biquadratic curves</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#214F7A" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#214F7A" font-weight="700">L-448</text>
+<text x="18" y="61" font-size="21" fill="#214F7A">Three curve projections</text>
+</g>
+<g data-record="L-451" transform="translate(433 181)">
+<title>L-451 · Forcing a relation on four of five coordinates</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#214F7A" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#214F7A" font-weight="700">L-451</text>
+<text x="18" y="61" font-size="21" fill="#214F7A">Four of five coordinates</text>
+</g>
+<g data-record="L-447" transform="translate(433 358)">
+<title>L-447 · Sharp limit for one auxiliary ratio in four variables</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#214F7A" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#214F7A" font-weight="700">L-447</text>
+<text x="18" y="61" font-size="21" fill="#214F7A">A four-variable ratio</text>
+</g>
+<g data-record="L-449" transform="translate(822 122)">
+<title>L-449 · Removing quadratic obstructions before selecting common rows</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#214F7A" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#214F7A" font-weight="700">L-449</text>
+<text x="18" y="61" font-size="21" fill="#214F7A">Quadratic obstructions</text>
+</g>
+<g data-record="L-452" transform="translate(822 313)">
+<title>L-452 · The pair-height exponent 2.856 for near-covers</title>
+<rect width="312" height="82" rx="9" fill="#214F7A" stroke="#214F7A" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#ffffff" font-weight="700">L-452</text>
+<text x="18" y="61" font-size="21" fill="#ffffff">Pairs below N^2.856</text>
+</g>
+<g data-record="R018.right" transform="translate(44 555)">
+<title>R018.right · A single observation at each exposed right endpoint</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#165248" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#165248" font-weight="700">R018.right</text>
+<text x="18" y="61" font-size="21" fill="#165248">Exposed right endpoints</text>
+</g>
+<g data-record="R018.labels" transform="translate(44 675)">
+<title>R018.labels · Joint distribution of two denominator and residue labels</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#165248" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#165248" font-weight="700">R018.labels</text>
+<text x="18" y="61" font-size="21" fill="#165248">Two residue labels</text>
+</g>
+<g data-record="R018.background" transform="translate(433 615)">
+<title>R018.background · Cancellation after summing over structured exits</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#165248" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#165248" font-weight="700">R018.background</text>
+<text x="18" y="61" font-size="21" fill="#165248">Structured exits</text>
+</g>
+<g data-record="R018.union" transform="translate(822 615)">
+<title>R018.union · A positive discrepancy for the union of actual blockers</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#165248" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#165248" font-weight="700">R018.union</text>
+<text x="18" y="61" font-size="21" fill="#165248">Actual blockers</text>
+</g>
+<g data-record="R018.small" transform="translate(822 825)">
+<title>R018.small · Two tests on a logarithmically smaller blocker set</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#165248" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#165248" font-weight="700">R018.small</text>
+<text x="18" y="61" font-size="21" fill="#165248">Two sampling tests</text>
+</g>
+<g data-record="R018.random" transform="translate(433 825)">
+<title>R018.random · A single random partition for every admissible cut</title>
+<rect width="312" height="82" rx="9" fill="#ffffff" stroke="#165248" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#165248" font-weight="700">R018.random</text>
+<text x="18" y="61" font-size="21" fill="#165248">A random partition</text>
+</g>
+<g data-record="L-476" transform="translate(44 825)">
+<title>L-476 · A sparse lower bound for individual probe rows</title>
+<rect width="312" height="82" rx="9" fill="#165248" stroke="#165248" stroke-width="2"/>
+<text x="18" y="31" font-size="19" fill="#ffffff" font-weight="700">L-476</text>
+<text x="18" y="61" font-size="21" fill="#ffffff">Individual probes</text>
+</g>
+</g>
+</svg>

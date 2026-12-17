@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small, node distance=5mm,
+ box/.style={text width=60mm,minimum height=14mm,align=center,inner sep=4pt,fill=Fog,draw=Slate!45,rounded corners=1.4pt},
+ narrow/.style={box,minimum height=10mm},
+ joinnode/.style={box,text width=134mm,fill=Mist,draw=Lagoon!65},
+ arr/.style={-{Stealth[length=2mm]},semithick,draw=Night!75}]
+\node[box] (a) at (-3.7,0) {Homogeneous strips\\\(\Pr(\text{avoid})\gg\min_D p_D\)};
+\node[box] (b) at (3.7,0) {Hu--Jing measure input\\and denominator cuts};
+\node[joinnode] (m) at (0,-2) {A near cover \(W\) minimal under proportional deletions\\
+\(\max W\le N^C\) after common scaling \quad and \quad \(P_{2.856}(W)=o(N^2)\)};
+\node[box] (x) at (-3.7,-4) {Additive decomposition\\and joint strip estimates};
+\node[box] (z) at (3.7,-4) {Interval survival and\\subpower coefficient estimates};
+\node[joinnode] (c) at (0,-6) {Actual triple hits \(\cdot\) bounded mass per pair at each time\\
+\(h\cdot v=h\cdot m=0\), \(\quad N^\kappa\le\|h\|_\infty\le10^5N\)};
+\node[box] (u) at (-3.7,-8) {Equations forced by\\common projective residues};
+\node[box] (v) at (3.7,-8) {Quotient determinants and\\a derivative at a rational zero};
+\node[joinnode,fill=Night,draw=Night,text=white] (f) at (0,-10) {Four rows restrict the coefficients. Five rows give a contradiction.\\
+The hypothesized sequence cannot exist.};
+\foreach \p/\q in {a/m,b/m,x/c,z/c,u/f,v/f}
+  \draw[arr] (\p.south) -- (\p.south|-\q.north);
+\foreach \p/\q in {m/x,m/z,c/u,c/v}
+  \draw[arr] (\q.north|-\p.south) -- (\q.north);
+\end{tikzpicture}
