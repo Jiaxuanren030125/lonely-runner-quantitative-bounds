@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[Slate!40] (4,0) -- (4,5.45);
+\foreach \i/\t/\v/\labeltext in {0/2.856/{2.856}/{Five positions},1/2.85894542/{2.85894542}/{Four positions},2/2.90718/{2.90718}/{Resultant estimate},3/2.93832/{2.93832}/{Weighted counting},4/2.9452/{2.9452}/{Earlier bound},5/2.9999/{2.9999}/{Below cubic}}{
+ \pgfmathsetmacro{\x}{4+58*(3-\t)}
+ \node[anchor=east,font=\small\sffamily,text=Night] at (3.81,\i+.2){\labeltext};
+ \draw[line width=3pt,color=Lagoon!55] (4,\i+.2) -- (\x,\i+.2);
+ \fill[Lagoon] (\x,\i+.2) circle (2.2pt);
+ \node[anchor=west,fill=white,text=Night,inner sep=2.5pt] at (\x+.10,\i+.2) {\(\v\)};
+}
+\draw[Slate,-{Stealth}] (4,-.4)--(13.2,-.4);
+\foreach \i/\v in {4/0,6.9/.05,9.8/.10,12.7/.15}{
+ \draw[Slate] (\i,-.4)--(\i,-.5);
+ \node[font=\scriptsize,anchor=north,text=Slate] at (\i,-.51) {\(\v\)};}
+\node[anchor=north,font=\footnotesize\sffamily,text=Slate] at (8.6,-.95) {Saving \(3-b\) in the exponent};
+\end{tikzpicture}
