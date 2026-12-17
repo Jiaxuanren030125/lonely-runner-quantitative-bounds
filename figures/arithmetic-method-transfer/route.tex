@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small,
+ card/.style={text width=61mm,inner sep=4.6pt,minimum height=12.8mm,align=center,draw=Link!52,fill=Fog,rounded corners=1.4pt},
+ own/.style={card,fill=Mist,draw=Lagoon!65},
+ result/.style={own,text width=135mm,minimum height=10.8mm},
+ link/.style={-{Stealth[length=2.05mm]},line width=.7pt,draw=Lagoon},
+ idea/.style={-{Stealth[length=2.05mm]},line width=.85pt,dashed,draw=Link}]
+\node[card] (src) at (-3.7,0) {{\sffamily\bfseries\color{Link}OpenAI \(\cdot\) Family 385}\\First-order information in arithmetic comparison};
+\node[card,draw=Slate!60] (classic) at (3.7,0) {{\sffamily\bfseries\color{Night}Classical methods}\\Determinants, local content\\and polynomial division};
+\node[own] (root) at (-3.7,-2.04) {{\sffamily\bfseries\color{Lagoon}At the actual rational root}\\Remove \(B_iX-A_iY\).\\Evaluate the integral quotient.};
+\node[own] (quotient) at (3.7,-2.04) {{\sffamily\bfseries\color{Lagoon}On the evaluation lattice}\\Count lost rank and track the local content of the equation.};
+\draw[idea] (src.south) -- (root.north);
+\draw[link] (classic.south) -- (quotient.north);
+\draw[link] (classic.south west) -- (root.north east);
+\node[result] (join) at (0,-4.02) {{\sffamily\bfseries\color{Lagoon}Joint height estimate on a common set of columns}\\
+The two bounds on divisibility must hold for the same equation.};
+\foreach \a in {root,quotient}\draw[link] (\a.south)--(\a.south|-join.north);
+\node[result] (select) at (0,-5.69) {Weighted triple counts and four-row exclusion restrict the coefficients.\\A new selection of five rows forces incompatible bounds.};
+\draw[link] (join.south) -- (select.north);
+\node[result,fill=Night,text=white,draw=Night,minimum height=9mm] (result) at (0,-7.16) {\bfseries Near covers force many pairs of reduced height below \(N^{2.856}\).};
+\draw[link] (select.south) -- (result.north);
+\draw[idea] (-6.8,-8.12)--(-5.71,-8.12);
+\node[anchor=west,font=\footnotesize\sffamily,text=Slate] at (-5.58,-8.12) {Conceptual inspiration};
+\draw[link] (0.53,-8.12)--(1.62,-8.12);
+\node[anchor=west,font=\footnotesize\sffamily,text=Slate] at (1.75,-8.12) {Step in the argument};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small,
+ unit/.style={text width=59mm,minimum height=15mm,align=center,draw=Slate!55,fill=Fog,inner sep=4pt,rounded corners=2pt},
+ full/.style={unit,text width=132mm,fill=Mist,draw=Lagoon!60},
+ arr/.style={-{Stealth[length=2mm]},semithick,draw=Night!80}]
+\node[full] (z) at (0,0) {A primitive equation \(F\) vanishes at the actual column \(t_i=A_i/B_i\).\\
+The equation and its multiples remove evaluation directions.};
+\node[unit] (a) at (-3.65,-2) {Local test\\
+expand \(F(U+qZ)\) at every \(p\mid q\)\\
+and take the common content};
+\node[unit] (b) at (3.65,-2) {Rational test\\
+\(P_i=(B_iX-A_iY)K_i\)\\
+after clearing the other entries};
+\node[full] (c) at (0,-4.05) {The same nonzero integer \(K_i(A_i,B_i)=\partial_X P_i(A_i,B_i)/B_i\)\\
+has a lower bound from divisibility and an upper bound from its coefficients.};
+\node[full,fill=Night,text=white,draw=Night,minimum height=9mm] (d) at (0,-5.85) {At a nonsingular coordinate, \(J_F-\gamma\le Q'+M-2\).};
+\foreach \p in {a,b}{
+ \draw[arr] (\p.north|-z.south) -- (\p.north);
+ \draw[arr] (\p.south) -- (\p.south|-c.north);}
+\draw[arr] (c.south)--(d.north);
+\end{tikzpicture}
