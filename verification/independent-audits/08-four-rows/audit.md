@@ -239,7 +239,7 @@ For levels before the last, $`k=\lceil N^{A_s+2\eta}p_0^{-j}\rceil`$ grows by a 
 
 ## 5. Low-degree exceptions and the numerical comparison
 
-The actual rational root gives more than a congruence. At a retained zero with $`\partial_i F(t)\ne0`$, clear the other coordinates and homogenize the $i$th variable to degree $`m_i`$. The primitive factor $`B_iX-A_iY`$ divides the resulting binary form over the integers. Differentiate in $X$ and divide by $`B_i`$ at $`(A_i,B_i)`$ to obtain the nonzero integer
+The actual rational root gives more than a congruence. At a retained zero with $`\partial_i F(t)\ne0`$, clear the other coordinates and homogenize variable $i$ to degree $`m_i`$. The primitive factor $`B_iX-A_iY`$ divides the resulting binary form over the integers. Differentiate in $X$ and divide by $`B_i`$ at $`(A_i,B_i)`$ to obtain the nonzero integer
 
 ```math
  E_i=B_i^{m_i-2}\prod_{j\ne i}B_j^{m_j}\,\partial_i F(t).
