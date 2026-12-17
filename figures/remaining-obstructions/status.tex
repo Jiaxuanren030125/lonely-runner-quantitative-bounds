@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small,
+ bar/.style={minimum height=11mm,rounded corners=1.6pt,text width=132mm,align=left,inner sep=6pt,draw=Lagoon!45,fill=Mist},
+ open/.style={bar,draw=Amber!60,fill=Sun}]
+\node[bar] at (0,0) {\textsf{\bfseries\color{Lagoon}Whole table}\hfill{\small Reduced height below \(N^{2.856}\)}\\
+The pair count is a positive fraction of \(N^2\) in every near cover.};
+\node[bar] at (0,-1.65) {\textsf{\bfseries\color{Lagoon}Minimal near cover}\hfill{\small Candidate count \(N^{1+o(1)}\)}\\
+A marked sparse sample confines all but \(o(N)\) speeds to a short list.};
+\node[bar,fill=Fog,draw=Link!50] at (0,-3.3) {\textsf{\bfseries\color{Link}Assuming failure of H}\hfill{\small Necessary condition}\\
+An admissible cut exhibits a residue discrepancy of order \(N\).};
+\node[open] at (0,-4.95) {\textsf{\bfseries\color{Amber}Open}\hfill{\small A sufficient contradiction}\\
+Find one admissible cut with all required discrepancies \(o(N)\).};
+\end{tikzpicture}

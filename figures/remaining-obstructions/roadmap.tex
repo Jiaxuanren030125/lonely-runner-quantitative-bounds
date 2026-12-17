@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small,
+ cell/.style={text width=60mm,align=center,inner sep=5pt,minimum height=15mm,fill=Sun,draw=Amber!60,rounded corners=1.5pt},
+ full/.style={cell,text width=134mm,minimum height=12mm},
+ arrow/.style={-{Stealth[length=2.1mm]},draw=Night!85,semithick},
+ possible/.style={-{Stealth[length=2.1mm]},draw=Amber,dashed,semithick}]
+\node[full] (dis) at (0,0) {At every hypothetical failure, find one suitable cut with small discrepancy,\\or rule out the simultaneous sparse-sample biases.};
+\node[full] (h) at (0,-2.0) {Half-table assertion H\\Every prescribed half contains many pairs with \(L\le KN\).};
+\draw[arrow] (dis.south)--(h.north);
+\node[cell] (w) at (-3.7,-4.2) {Control the width and mass of a progression in the original table.};
+\node[cell] (rep) at (3.7,-4.2) {Handle the remaining speeds and the critical equality case.};
+\draw[possible] (w.north|-h.south)--(w.north);
+\draw[possible] (rep.north|-h.south)--(rep.north);
+\node[full] (end) at (0,-6.4) {Prove the exact bound at \(N=n+1\) for every speed set,\\including those below any asymptotic cutoff.};
+\foreach \p in {w,rep} \draw[possible] (\p.south)--(\p.south|-end.north);
+\end{tikzpicture}

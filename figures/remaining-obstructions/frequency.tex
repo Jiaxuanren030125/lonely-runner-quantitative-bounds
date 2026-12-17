@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small,
+ card/.style={text width=62mm,minimum height=15mm,inner sep=4pt,fill=Fog,draw=Slate!55,align=center,rounded corners=1.5pt},
+ known/.style={card,fill=Mist,draw=Lagoon!60},
+ target/.style={card,text width=135mm,fill=Sun,draw=Amber!55,minimum height=12mm}]
+\node[known] (a) at (-3.7,0) {{\bfseries\sffamily\color{Lagoon}Multiplier}\\\(dN\le k\le C_{\rm f}N\)\\Fourier frequency \(ky\)};
+\node[card] (b) at (3.7,0) {{\bfseries\sffamily\color{Night}Reduced ratio}\\\(q=x/(x,y),\ p=y/(x,y)\)\\Height \(L(x,y)=\max(p,q)\)};
+\node[font=\Large\bfseries,text=Amber] at (0,0) {\(\not\Rightarrow\)};
+\node[target] (c) at (0,-2.21) {{\sffamily\bfseries\color{Amber}The missing estimate}\\
+Control how actual exposed endpoints bias the residue \(pm\bmod q\),\\keeping all \(x/q\) lifts of each residue.};
+\draw[Slate,thin] (a.south)--(a.south|-c.north);
+\draw[Slate,thin] (b.south)--(b.south|-c.north);
+\end{tikzpicture}
