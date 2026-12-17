@@ -1,0 +1,174 @@
+{
+  "edition": "2.0",
+  "conventions": "NOTATION.md",
+  "dependency_guide": "PROOF_DEPENDENCIES.md",
+  "scope": "Selected interfaces. Dependencies refer to uses in the proof, including a companion restatement of a lemma. Consult the proof for all intermediate steps. No formal verification or external peer review.",
+  "records": [
+    {
+      "id": "M11",
+      "name": "An actual subtable of polynomial height",
+      "inputs": "Any sequence of at most N distinct positive integers with G_N tending to zero.",
+      "statement": "Absolute C,eta>0 allow actual subsets U with G_N(U) tending to zero, max(U)/gcd(U)<=N^C and size at least (1/2+eta)N eventually. On a subsequence one can impose the deletion bound for each fixed positive fraction of N, with constants allowed to depend on the sequence.",
+      "output": "A minimal near cover after common division, with all inherited pair heights unchanged.",
+      "depends": [],
+      "proof": "papers/main-paper.pdf",
+      "location": "Theorem 11.1 and Corollary 11.2, sections 2-11, appendices A-B",
+      "external": [
+        "Hu-Jing, section 8 of their preprint, strict measure used in main-paper section 11",
+        "See references/external-inputs.md and the appendices for direction and structural inputs."
+      ],
+      "limitations": "No effective constants or linear bound on the largest retained speed.",
+      "next": "Determine how much of the original set must be retained at a prescribed height.",
+      "status": "written proof, internally reviewed"
+    },
+    {
+      "id": "M30",
+      "name": "Simultaneous weighted triples",
+      "inputs": "A minimal near cover of maximum speed at most N^C for fixed C with P_2.856=o(N^2).",
+      "statement": "Along a subsequence there exists a fixed kappa>0 such that one can select ordered triples with all pair heights >=N^2.856 and one primitive full-support relation per triple of sup norm between N^kappa and 100000N. There are measurable weights in [0,1] with integrated total >=1/8000 and pointwise completion load <=9 for each fixed pair of positions and speeds. On their support the three rows hit simultaneously at distinct centres and the vector annihilates both speeds and actual nearest integers.",
+      "output": "Hypotheses of M37 with positive integrated mass.",
+      "depends": [],
+      "proof": "papers/main-paper.pdf",
+      "location": "Proposition 30.1 and sections 12-29",
+      "external": [
+        "Common-time, dynamical and additive inputs in references/external-inputs.md",
+        "Direction and bounded-height results as cited in the paper."
+      ],
+      "limitations": "Used inside a contradiction. The mass is weighted and the completion bound is pointwise.",
+      "next": "Find analogous information for a prescribed subset without controlling its complement.",
+      "status": "written proof, internally reviewed"
+    },
+    {
+      "id": "A9",
+      "name": "Divisibility at an actual rational root",
+      "inputs": "Notation and local content J of arithmetic paper section 9. An integral homogeneous F with separate degrees m_i has a rational zero t_i=A_i/B_i in lowest terms, B_i>0 and every A_i B_i a unit mod q. At every p dividing q require t=u_p U + q W_p in the specified projective class with u_p a p-adic unit.",
+      "statement": "For m_i>=1 the quantity B_i^(m_i-2) times the product over j!=i of B_j^m_j times the ith partial derivative at t is an integer divisible by J/gcd(J,q).",
+      "output": "An upper bound for the same content that enters the quotient determinant, if the chosen derivative does not vanish.",
+      "depends": [],
+      "proof": "papers/arithmetic-methods.pdf",
+      "location": "Lemma 9.1, Proposition 10.1 and corresponding main-paper section 34",
+      "external": [
+        "Elementary polynomial division and local divisibility."
+      ],
+      "limitations": "A congruence does not replace an actual zero. An unrelated projective class can invalidate the divisibility.",
+      "next": "Compare higher orders only when the same labels and lattice survive.",
+      "status": "written proof, internally reviewed"
+    },
+    {
+      "id": "M37",
+      "name": "Exclusion of large relation coefficients",
+      "inputs": "At most N speeds bounded by N^C. Weighted triples as in M30, with the relaxed bounds in Theorem 37.1.",
+      "statement": "Fix C,kappa>0. Fix C,kappa>0. Assign at most one full-support primitive integer relation to each ordered triple of distinct speeds. On each assigned triple require the relation to annihilate the speed vector, coefficient norm in [N^kappa,N^(1+o(1))] and at least one pair at height >=N^(2.856-o(1)). Its nonnegative measurable weight is supported on times with simultaneous hits at distinct centres where the same relation annihilates the nearest-integer vector. Require all two-position completion loads <=N^o(1) pointwise. All exponent errors are uniform within each table. No subsequence then has integrated total mass >=N^(-o(1)).",
+      "output": "Contradiction to M30.",
+      "depends": [
+        "A9"
+      ],
+      "proof": "papers/main-paper.pdf",
+      "location": "Theorem 37.1, sections 31-37",
+      "external": [
+        "Elimination and the point count specified in references/external-inputs.md."
+      ],
+      "limitations": "No change of labels between the two sides of a determinant comparison. Four and five positions are selected separately.",
+      "next": "Understand the losses in passing from triples to repeated column labels.",
+      "status": "written proof, internally reviewed"
+    },
+    {
+      "id": "M1",
+      "name": "Reduced pair height of a near cover",
+      "inputs": "Every integer N>=N0 and every set V of at most N distinct positive integer relative speeds, all starting together.",
+      "statement": "There are absolute c>0 and N0 such that G_N(V)<c implies at least c N^2 ordered distinct pairs (u,v) of V have L(u,v)<N^(357/125).",
+      "output": "An inverse restriction on any sufficiently large counterexample at N=n+1.",
+      "depends": [
+        "M11",
+        "M30",
+        "M37"
+      ],
+      "proof": "papers/main-paper.pdf",
+      "location": "Theorem 1.2, section 38",
+      "external": [
+        "see references/external-inputs.md"
+      ],
+      "limitations": "No upper bound on original speeds, no gcd condition, no effective c or N0. No direct distance improvement.",
+      "next": "Seek linear height on each prescribed half.",
+      "status": "written proof, internally reviewed"
+    },
+    {
+      "id": "H",
+      "name": "Half-table assertion",
+      "inputs": "The domain of M1 and every subset A of V of size ceil(N/2).",
+      "statement": "Do there exist absolute K,rho,c0>0 such that for all sufficiently large N, G_N(V)<c0 forces at least rho N^2 ordered distinct pairs with L<=KN inside each A?",
+      "output": "Target of the endpoint and sampling contradictions.",
+      "depends": [],
+      "proof": "open-problems/residual-discrepancy.pdf",
+      "location": "Conjecture 1.1",
+      "external": [],
+      "limitations": "Even an affirmative answer would leave concentration, residual rows, equality and finite cases.",
+      "next": "Test R1 or S2 on a failure sequence.",
+      "status": "open"
+    },
+    {
+      "id": "R1",
+      "name": "A finite family of signed endpoint tests",
+      "inputs": "Failure of H for the extraction. For the signed estimate take any sequence satisfying Definition 1.2 and the prescribed bands, slow cutoff and allowed probe omissions.",
+      "statement": "Failure of H yields a subsequence and actual subtables, divided by their common divisors, satisfying Definition 1.2 at polynomial height. For such data some fixed finite family of tests has liminf_N min_Y max_D |S_D(Y)|/N>0. Here S_D and the permitted cuts are as in OPEN_PROBLEMS.md, Theorem 1.3(b).",
+      "output": "A necessary condition for failure, and a sufficient cancellation target.",
+      "depends": [
+        "M11"
+      ],
+      "proof": "open-problems/residual-discrepancy.pdf",
+      "location": "Definition 1.2, Theorem 1.3, sections 2-8 and 11",
+      "external": [
+        "Earlier structural and first-moment inputs specified in sections 3 and 4."
+      ],
+      "limitations": "The multiplier band [dN,CN] does not give L<=KN. Extra upstream references are in the proof.",
+      "next": "Show o(N) for all tests at one cut at each index along a subsequence.",
+      "status": "written proof, internally reviewed"
+    },
+    {
+      "id": "D15",
+      "name": "Sparse sampling of blocking rows",
+      "inputs": "Full signed endpoint records and margins of Definition 12.1 with the hypotheses of the full-complement theorem. Use the random size perturbation and permutation in section 15.",
+      "statement": "For fixed A sufficiently large, with probability 1-O(r^-3) all r blocks simultaneously have |Xi(E_l)| >= exp(-A r log r)=N^(-o(1)), for r=2 floor(log N/(2(log log N)^2)).",
+      "output": "A contradiction target for one randomly perturbed block.",
+      "depends": [
+        "R1"
+      ],
+      "proof": "open-problems/residual-discrepancy.pdf",
+      "location": "Sections 12-15, Theorem 15.3",
+      "external": [
+        "Inputs to R1, plus the moment estimates proved or specified in the report."
+      ],
+      "limitations": "Ordinary convergence to zero is too weak.",
+      "next": "Obtain fixed power saving with positive limsup probability for the first block on suitable cuts.",
+      "status": "written proof, internally reviewed"
+    },
+    {
+      "id": "S1",
+      "name": "Short list without a height cap",
+      "inputs": "Fixed b,delta in (0,1), |W|<=N, G_N(W)<=b exp(-2)/2 and G_N(A)>=b after every deletion of >=delta N. Let r tend to infinity with r=o(log N). Sample uniformly floor(|W|/r) rows or independently with probability 1/r.",
+      "statement": "There is fixed K=K(b,delta) such that with probability tending to one a marking S of the sample of size between |W|/(40r) and |W|/(2r) leaves at most 2 delta N members of W outside D_K(S). The list consists of v with L(v,x)<=exp(Kr) for some x in S or |C_v(F_S)|>=exp(-Kr). Its size is at most N exp(O_(b,delta)(r+sqrt(log N log log N))).",
+      "output": "On minimal near covers a diagonal choice gives a list of N^(1+o(1)) candidates for all but o(N) rows.",
+      "depends": [],
+      "proof": "papers/sparse-sampling.pdf",
+      "location": "Theorem 1.1 and sections 2-5",
+      "external": [],
+      "limitations": "The marking can depend on W. This is a cardinality bound.",
+      "next": "Control the number of possible adaptive markings.",
+      "status": "written proof, internally reviewed"
+    },
+    {
+      "id": "S2",
+      "name": "Simultaneous correlations after deleting neighbours",
+      "inputs": "The sampling and deletion assumptions of S1. R subset W has size >>N, D_N tends to infinity and the number of ordered pairs in R times W with L<=D_N N is o(N^2).",
+      "statement": "With probability tending to one there exists a marking S of the indicated size such that, putting S_i={v in S:L(i,v)>D_N N}, all but at most 2 delta N probes i in R satisfy min(|C_i(F_{S_i})|,|C_i(M_{S_i})|)>=exp(-Kr) for fixed K=K(b,delta).",
+      "output": "Necessary biases on a common sample. The two theorems can use different markings.",
+      "depends": [],
+      "proof": "papers/sparse-sampling.pdf",
+      "location": "Theorem 1.2 and sections 2-4. Application in section 6.",
+      "external": [],
+      "limitations": "Rows are deleted separately for each probe. The theorem assumes no independence of simultaneous hits.",
+      "next": "Rule out all adaptive markings with positive probability on a possible H failure sequence.",
+      "status": "written proof, internally reviewed"
+    }
+  ]
+}
