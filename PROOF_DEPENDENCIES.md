@@ -26,9 +26,9 @@ The diagram shows the flow of the proof by contradiction. For instance, the excl
 
 ### 1. Obtain an actual bounded-height subtable
 
-Negation gives increasingly large $N$ with $G_N(V)\to0$ and $P_{2.856}(V)=o(N^2)$. Each of these two errors can be made smaller than the same prescribed number after normalizing the second by $N^2$. This is how one absolute constant can be used twice.
+Negation gives increasingly large $N$ with $`G_N(V)\to0`$ and $`P_{2.856}(V)=o(N^2)`$. Each of these two errors can be made smaller than the same prescribed number after normalizing the second by $`N^2`$. This is how one absolute constant can be used twice.
 
-[Theorem 11.1 and Corollary 11.2](proofs/main-theorem/10-representative.tex), p. 93, supply actual subsets, on a subsequence, that are still near covers, have height at most $N^C$ after common division, and are minimal under proportional deletion. The proof starts with the direction comparison in §§2–7, then uses weighted integer relations, sparse avoidance and transfer in §§8–10. The map on time associated to common division preserves Haar measure. Every pair still comes from the original table and has its original reduced height. The small pair count survives. There is no upper bound on the input speeds.
+[Theorem 11.1 and Corollary 11.2](proofs/main-theorem/10-representative.tex), p. 93, supply actual subsets, on a subsequence, that are still near covers, have height at most $`N^C`$ after common division, and are minimal under proportional deletion. The proof starts with the direction comparison in §§2–7, then uses weighted integer relations, sparse avoidance and transfer in §§8–10. The map on time associated to common division preserves Haar measure. Every pair still comes from the original table and has its original reduced height. The small pair count survives. There is no upper bound on the input speeds.
 
 [Reviews of supporting studies](verification/independent-audits/00-supporting-studies/audit.md) · [Direction](verification/independent-audits/01-direction/audit.md) · [Extraction](verification/independent-audits/02-height-extraction/audit.md)
 
@@ -36,11 +36,11 @@ Negation gives increasingly large $N$ with $G_N(V)\to0$ and $P_{2.856}(V)=o(N^2)
 
 [Proposition 30.1](proofs/main-theorem/29-common-time-triples.tex), p. 248, uses the polynomial height, minimality, near coverage and sparse pair count together. Sections 12–24 transfer a retained first moment against a structured background. At each common rational centre one retains the least speed **before** changing radii. This operation is specific to that estimate. A first moment against an event does not give independence of all hit indicators. Sections 25–29 control the contribution of subpower coefficients.
 
-After taking a subsequence, there is one full-support primitive relation $h$ per selected ordered triple of distinct speeds. All three pair heights are at least $N^{2.856}$ and $N^\kappa\le\lVert h\rVert_\infty\le10^5N$ for fixed $\kappa>0$. Nonnegative weights have integrated total at least $1/8000$. At each time, fixing any two positions and speeds leaves completion weight at most $9$. On the support there are three distinct rational centres, three simultaneous hits, and both exact relations
+After taking a subsequence, there is one full-support primitive relation $h$ per selected ordered triple of distinct speeds. All three pair heights are at least $`N^{2.856}`$ and $`N^\kappa\le\lVert h\rVert_\infty\le10^5N`$ for fixed $`\kappa\gt 0`$. Nonnegative weights have integrated total at least $1/8000$. At each time, fixing any two positions and speeds leaves completion weight at most $9$. On the support there are three distinct rational centres, three simultaneous hits, and both exact relations
 
-$$
+```math
 h\cdot(v_1,v_2,v_3)=0,\qquad h\cdot(m_1,m_2,m_3)=0
-$$
+```
 
 for the nearest integers at that time. A relation on the speeds alone would be insufficient.
 
@@ -48,16 +48,16 @@ for the nearest integers at that time. A relation on the speeds alone would be i
 
 ### 3. Exclude the resulting mass
 
-[Theorem 37.1](proofs/main-theorem/36-forcing-equations.tex), p. 293, only needs **one** pair per triple of height at least $N^{2.856-o(1)}$, coefficient norm at most $N^{1+o(1)}$, and pointwise completion bound $N^{o(1)}$, along with the lower norm bound, polynomial height and simultaneous conditions. The conclusion excludes even integrated mass $N^{-o(1)}$. These requirements follow from the previous step.
+[Theorem 37.1](proofs/main-theorem/36-forcing-equations.tex), p. 293, only needs **one** pair per triple of height at least $`N^{2.856-o(1)}`$, coefficient norm at most $`N^{1+o(1)}`$, and pointwise completion bound $`N^{o(1)}`$, along with the lower norm bound, polynomial height and simultaneous conditions. The conclusion excludes even integrated mass $`N^{-o(1)}`$. These requirements follow from the previous step.
 
 Sections 31–32 recover original column labels and control exceptional choices. Sections 33–36 bound projections, account for the rank lost on a hypersurface and exclude the relevant equations on at most four coordinates. Section 37 uses two separate selections.
 
 | Selection | Separate degree caps | Homogeneous degree | Monomial count | Role |
 | --- | --- | ---: | ---: | --- |
-| Four rows | $(1000,1000,600,600)$ | 1600 | 289,201,801 | Forces $\lambda<3/1000$ for the remaining exponent class. |
+| Four rows | $(1000,1000,600,600)$ | 1600 | 289,201,801 | Forces $`\lambda\lt 3/1000`$ for the remaining exponent class. |
 | Five rows, chosen afresh | $(16,16,8,8,8)$ | 28 | 9,753 | Forces an equation whose lower divisibility bound exceeds the derivative bound. |
 
-Here $\lVert h\rVert_\infty=N^{1-\lambda+o(1)}$ in the selected class. On the second selection, with the notation of §37, the lower bound for $(J_F-\gamma)/M$ is $614632/510000$ and the upper bound is $6/5$. Their difference is $329/63750>0$. The upper bound uses the actual rational root, a nonzero derivative in a selected coordinate, and columns in the specified common projective classes. The lower bound uses the complete allowed section after accounting for multiples of the equation. The same equation and the same labels are needed on both sides.
+Here $`\lVert h\rVert_\infty=N^{1-\lambda+o(1)}`$ in the selected class. On the second selection, with the notation of §37, the lower bound for $`(J_F-\gamma)/M`$ is $614632/510000$ and the upper bound is $6/5$. Their difference is $`329/63750\gt 0`$. The upper bound uses the actual rational root, a nonzero derivative in a selected coordinate, and columns in the specified common projective classes. The lower bound uses the complete allowed section after accounting for multiples of the equation. The same equation and the same labels are needed on both sides.
 
 [Weighted graph](verification/independent-audits/07-weighted-graph/audit.md) · [Four rows](verification/independent-audits/08-four-rows/audit.md) · [Five rows](verification/independent-audits/09-five-rows/audit.md) · [Arithmetic audit](verification/independent-audits/13-arithmetic/audit.md) · [Exact calculations](verification/computational-certificates/determinants/)
 

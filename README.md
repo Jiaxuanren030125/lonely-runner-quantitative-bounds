@@ -8,25 +8,25 @@
 
 ## What must a near cover look like?
 
-Take $n$ distinct positive integer speeds $V$ relative to a stationary observer. Starting from the same point of the unit circle, can they all be at distance at least $1/(n+1)$ from the observer at a common time? Write $\lVert x\rVert$ for distance to the nearest integer.
+Take $n$ distinct positive integer speeds $V$ relative to a stationary observer. Starting from the same point of the unit circle, can they all be at distance at least $1/(n+1)$ from the observer at a common time? Write $`\lVert x\rVert`$ for distance to the nearest integer.
 
-For a separate integer parameter $N\ge n$, define
+For a separate integer parameter $`N\ge n`$, define
 
-$$
-G_N(V)=\operatorname{meas}\{t\in[0,1)\mid \lVert vt\rVert>1/N\text{ for every }v\in V\},
+```math
+G_N(V)=\mathrm{meas}\{t\in[0,1)\mid \lVert vt\rVert\gt 1/N\text{ for every }v\in V\},
 \qquad L(u,v)=\frac{\max(u,v)}{\gcd(u,v)}.
-$$
+```
 
-**Theorem 1.2 in the manuscript.** There exist absolute constants $c>0$ and $N_0$ such that for every integer $N\ge N_0$ and every such $V$ with $n\le N$,
+**Theorem 1.2 in the manuscript.** There exist absolute constants $`c\gt 0`$ and $`N_0`$ such that for every integer $`N\ge N_0`$ and every such $V$ with $`n\le N`$,
 
-$$
-G_N(V)<c\quad\Longrightarrow\quad
-\#\{(u,v)\in V^2\mid u\ne v,\ L(u,v)<N^{2.856}\}\ge cN^2.
-$$
+```math
+G_N(V)\lt c\quad\Longrightarrow\quad
+\#\{(u,v)\in V^2\mid u\ne v,\ L(u,v)\lt N^{2.856}\}\ge cN^2.
+```
 
-Pairs are ordered. The original speeds may be arbitrarily large and may have a common divisor. The proof gives no effective value for $c$ or $N_0$. A counterexample at sufficiently large $n$ would have to obey this restriction with $N=n+1$.
+Pairs are ordered. The original speeds may be arbitrarily large and may have a common divisor. The proof gives no effective value for $c$ or $`N_0`$. A counterexample at sufficiently large $n$ would have to obey this restriction with $N=n+1$.
 
-The gain from $2.93832$ to $2.856$ reduces the pair-height cutoff by a factor $N^{0.08232}$ for the whole table. It gives no direct improvement to the universal lower bound on the distance. For example, $V=\{1,\ldots,N-1\}$ has $G_N(V)=0$ and still meets the conjectured bound at $t=1/N$.
+The gain from $2.93832$ to $2.856$ reduces the pair-height cutoff by a factor $`N^{0.08232}`$ for the whole table. It gives no direct improvement to the universal lower bound on the distance. For example, $`V=\{1,\ldots,N-1\}`$ has $`G_N(V)=0`$ and still meets the conjectured bound at $`t=1/N`$.
 
 ## Read the research
 
@@ -55,7 +55,7 @@ The dashed arrow records inspiration. The proof uses no Family 385 theorem, ABC 
 
 **Actual endpoints.** Can the same positive density of pairs be forced inside every prescribed half at height $KN$? Failure would force a signed bias of order $N$ on a finite list of tests at actual endpoints of time intervals. One suitable cut with simultaneous $o(N)$ bounds on this list, along a subsequence of each candidate sequence, would contradict that conclusion. The relevant Fourier multipliers are already between $dN$ and $CN$. Controlling those multipliers leaves the speed ratios undetermined. [Exact question](OPEN_PROBLEMS.md) · [Reduction](open-problems/residual-discrepancy.pdf)
 
-**Sparse sampling.** In a minimal near cover, a suitably marked part of a random sample of vanishing density limits all but $o(N)$ speeds to a list of size $N^{1+o(1)}$. The marking may depend on the whole table. Under an additional cross-pair sparsity hypothesis, a second statement forces simultaneous correlations after removing nearby partners separately for each probe. The adaptive choice of the marking is a central issue in any proposed cancellation estimate. [Short proof](papers/sparse-sampling.pdf)
+**Sparse sampling.** In a minimal near cover, a suitably marked part of a random sample of vanishing density limits all but $o(N)$ speeds to a list of size $`N^{1+o(1)}`$. The marking may depend on the whole table. Under an additional cross-pair sparsity hypothesis, a second statement forces simultaneous correlations after removing nearby partners separately for each probe. The adaptive choice of the marking is a central issue in any proposed cancellation estimate. [Short proof](papers/sparse-sampling.pdf)
 
 ## Check or continue the work
 
