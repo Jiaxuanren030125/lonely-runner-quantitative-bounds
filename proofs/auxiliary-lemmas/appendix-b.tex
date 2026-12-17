@@ -1,0 +1,615 @@
+\clearpage
+\begingroup
+\renewcommand{\thesection}{B\arabic{section}}
+\renewcommand{\theHsection}{supplementB.\arabic{section}}
+\setcounter{section}{0}
+\providecommand{\Prob}{\mathbb P}
+\providecommand{\one}{\mathbf 1}
+\renewcommand{\dist}[1]{\left\Vert #1\right\Vert}
+\providecommand{\SL}{\operatorname{SL}}
+\newcommand{\w}{\mathsf w}
+\newcommand{\wt}{\mathcal W}
+\renewcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Ene}{\mathcal E}
+\newcommand{\prim}{\operatorname{prim}}
+\renewcommand{\ord}{\operatorname{ord}}
+\newcommand{\poly}{\operatorname{poly}}
+\part[Appendix B. Central triples of integer characters]{Appendix B. Large coefficients in central triples of integer characters}
+\noindent\emph{Adapted from Jiaxuan Ren, \RepoFile{papers/central-triples.tex}{Large coefficients in central triples of integer characters},
+first edition, Study S5. The original text is available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Layout, references and section numbering have been adjusted.
+This appendix uses the original local notation.}
+\section{The estimate and its consequences}
+Let $a_1,\ldots,a_n$ be distinct nonzero integer rows of length $d$, $n\ge5$.
+Write $z$ for a Haar point of $\T^d=\R^d/\Z^d$, and $\dist{t}$ for the distance of a real number to $\Z$. A row hits at $z$ if $\dist{a_i z}\le1/n$. Write
+$a_i z=m_i+u_i$ for a real lift, with $m_i\in\Z$ and $-1/2\le u_i<1/2$.
+A direction is an unoriented line through the origin.
+
+Let $e$ run through unordered triples of rows of rank two in three different directions.
+Fix either sign of their primitive relation
+\[
+ \sum_{i\in e} h_{e,i} a_i=0,\qquad
+ \gcd_{i\in e}|h_{e,i}|=1,\qquad
+ H_e=\max_{i\in e}|h_{e,i}|.
+\]
+All three coefficients are nonzero. We usually suppress the subscript $e$.
+The triple is \emph{central} at $z$ if its rows hit and $\sum_{i\in e}h_i m_i=0$.
+This is independent of the lift. Give each triple a nonnegative measurable weight
+$w_e(z)$ supported on its central event, subject only to
+\begin{equation}\label{appendixB:eq:cap}
+             \sum_{e\supset\{i,j\}}w_e(z)\le1
+             \quad(i\ne j)\quad\text{almost everywhere}.
+\end{equation}
+The weights may depend on all the rows.
+
+\begin{theorem}\label{appendixB:th:main}
+There are absolute constants $C,\eps>0$ such that, for $H\ge e^e$,
+\[
+                 \E\sum_{H_e>H}w_e(z)
+                     \le C(\log\log H)^{-\eps}.
+\]
+\end{theorem}
+
+Write $\Ene(A)=\#\{(a,b,c,d')\in A^4:a+b=c+d'\}$, with order and repetitions, for the additive energy of a set $A$. Denote the row set by $V$.
+\begin{corollary}\label{appendixB:cor:energy}
+For $U\subset V$ the expected total weight of triples meeting $U$ is at most
+\[
+ C'\left((\log\log H)^{-\eps}
+       +H^2\left(\frac{\Ene(U)\Ene(V)}{n^6}\right)^{1/4}\right).
+\]
+In particular it tends to zero if $\Ene(U)=o(n^3)$.
+\end{corollary}
+
+\begin{theorem}\label{appendixB:th:inverse}
+There is an absolute $c>0$ with the following property. Suppose each direction contains at most $10^{-5}n$ rows and
+\[
+             \Prob(\dist{a_i z}>1/n\ \text{for all }i)\le10^{-5}.
+\]
+After deletion of any at most $10^{-4}n$ rows the remaining set $V'$ satisfies $\Ene(V')\ge c n^3$.
+\end{theorem}
+This is an inverse statement about the original, unscaled rows. In dimension one the assumption about directions fails. The estimates do not supply a solution of the scalar lonely runner problem.
+
+\subsection{The arithmetic of a pair}
+Set $\w_e=(n^2/4)\E w_e$. For a family $\mathcal F$ of triples write $\wt(\mathcal F)=\sum_{e\in\mathcal F}\w_e$. Fix two indices $j,k$ in distinct directions.
+Their two phases are independent and uniform. Given the centred phases $u_j,u_k$, the pair $(m_j,m_k)$ is uniform modulo
+\[
+     \Gamma_{jk}=\{(a_j v,a_k v):v\in\Z^d\}.
+\]
+Indeed the homomorphism of tori has full image. Its kernel maps onto $\Z^2/\Gamma_{jk}$ by taking the two integer values on a lift. The map is onto since the two real linear forms are independent. Haar disintegration on the fibres proves the assertion, also for $d>2$.
+
+If all triples in a family through $j,k$ require a common condition on this finite group, their total $\w$ is at most the uniform probability of that condition. This follows from \eqref{appendixB:eq:cap} and the two-hit probability $4/n^2$. In particular
+\begin{equation}\label{appendixB:eq:pair}
+         \sum_{e\supset\{j,k\}}\w_e\le 1,
+         \qquad \w_e\le 1/H_e .
+\end{equation}
+For the second bound place the largest coefficient at $i$. The condition $h_jm_j+h_km_k=0\bmod |h_i|$ defines the kernel of a surjective homomorphism. The row relation gives well-definedness and primitivity gives surjectivity.
+
+We will also use the following simultaneous form. Fix a direction for the third row $a_i$. For every $f\ge1$,
+\begin{equation}\label{appendixB:eq:dir}
+            \sum_{i\text{ in this direction},\ f\mid h_i}
+                 \w_{\{i,j,k\}}\le 1/f .
+\end{equation}
+Here and below nonexistent edges contribute zero. The ratio $h_j:h_k$ is fixed, since the rows $a_j,a_k$ are independent. Write the ratio in coprime integers as $s:t$. The common multiplier of $s,t$ is coprime to $h_i$. Thus the required congruence is always $s m_j+t m_k=0\bmod f$, giving \eqref{appendixB:eq:dir}. This reasoning uses one character for the whole family.
+
+\begin{proof}[Proof of Corollary~\ref{appendixB:cor:energy} assuming Theorem~\ref{appendixB:th:main}]
+For fixed nonzero coefficients the number of ordered solutions with one specified slot in $U$ is at most
+$n^{1/2}\Ene(U)^{1/4}\Ene(V)^{1/4}$. Integrate the product of three exponential sums on $\T^d$ and apply H\"older with exponents $2,4,4$, assigning one fourth power to the restricted slot. Integer dilation preserves Haar measure. There are $O(j^2)$ coefficient triples with maximum absolute value $j$. Sum \eqref{appendixB:eq:pair} with the bound $1/j$ for $j\le H$ and use Theorem~\ref{appendixB:th:main} above $H$. For the last assertion use $\Ene(V)\le n^3$ and send $H$ to infinity after taking the upper limit in $n$.
+\end{proof}
+
+\subsection{How the proof deals with many parallel rows}
+The task is to bound $\wt$ on
+\begin{equation}\label{appendixB:eq:band}
+                   \sqrt S<\log H_e\le S .
+\end{equation}
+Each vertex $i$ will receive a positive integer $d_i$, common to every surviving triple through $i$. At scale $X$ the invariant is
+\begin{equation}\label{appendixB:eq:inv}
+           h_i=d_i l_i,\qquad 1\le |l_i|\le e^X,\qquad l_i\in\Z .
+\end{equation}
+We start at $X=S$ with all $d_i=1$. The critical point is to reduce $X$ while keeping almost all the weight, even when many products $d_i a_i$ agree.
+
+\begin{proposition}\label{appendixB:pr:step}
+For all sufficiently large $X$, under \eqref{appendixB:eq:inv}, one can delete edges of total $\w$ at most $O(n^2 X^{-\eps})$ and multiply each $d_i$ by a positive integer so that \eqref{appendixB:eq:inv} holds at $\sqrt X$. All constants are absolute.
+\end{proposition}
+We first prove this proposition. Section~\ref{appendixB:sec:box} replaces the rows by rational vectors of controlled total volume. Section~\ref{appendixB:sec:peel} absorbs most primes into vertex factors. Section~\ref{appendixB:sec:rotate} counts the rest by varying the choice of the unknown vertex. In Section~\ref{appendixB:sec:end} the final vertex factors are treated as divisors of a single random integer. The inverse theorem follows in Section~\ref{appendixB:sec:inverse}.
+
+\section{Compressing all but a small weight of relations}\label{appendixB:sec:box}
+Throughout, $\poly(X)$ denotes an upper bound $X^{O(1)}$ with an absolute exponent for $X$ large. Its value can increase a bounded number of times in a single step.
+
+\begin{lemma}\label{appendixB:le:box}
+Assume \eqref{appendixB:eq:inv}. After deleting $O(n^2/X)$ weight we have at most $X$ disjoint vertex blocks. Each remaining edge lies in a block. In each block $B$, let $D=\max_{i\in B}d_i$, $N=n/D$. There are rational vectors
+\begin{equation}\label{appendixB:eq:box}\begin{gathered}
+ v_i=w_i/f_i,\qquad w_i\in\Z^r,\quad 1\le f_i\le R,\quad
+ |w_{it}|\le B_t,\\
+ \prod_t(2B_t+1)\le NR,\quad r+\log R\le\poly(X)\end{gathered}
+\end{equation}
+in lowest terms, with each $B_t$ a positive integer. They satisfy
+$\sum_{i\in e} l_i v_i=0$ on every surviving edge. A single real linear functional recovers an injective rational-linear image of $d_i a_i$ from $v_i$.
+Consequently a rational vector occurs at most $D$ times and the vectors belonging to any two vertices of an edge are linearly independent.
+\end{lemma}
+
+\subsection{Blocks with large cuts}
+Choose a rational-linear injection from $\Q^d$ to $\R$, by choosing $d$ real numbers linearly independent over $\Q$. Let $x_i$ be the image of $d_i a_i$, and let $m(x)$ count occurrences of $x$ in the full list.
+Delete edges with $\min d_i<e^{-10X}\max d_i$.
+To see the cost, fix the two other vertices and the three signed coefficients $l_i$. The value at the small end is determined. Each integer multiplier there gives at most one actual row, so there are fewer than $e^{-10X}D'$ possibilities with $D'$ the larger of the two fixed multipliers. Each has weight at most $1/D'$ by \eqref{appendixB:eq:pair}. Next delete edges having an end with $m(x_i)<e^{-10X}d_i$. With the same fixed data there are at most $m(x_i)$ choices, each of weight below $e^{-10X}/m(x_i)$. The two charges are $O(n^2 e^{-7X})$ in total.
+
+Start with one block of size $n$, and put $\phi=X^{-3}$. Discard a block of size below $n/X$. Otherwise split it if some nonempty set $A$ of at most half its size has weight of crossing edges less than $\phi n |A|$, removing these edges. A vertex is on the smaller side at most $1+\log_2 X$ times, since its block then at least halves in size. The discarded small blocks cost at most $\sum_B |B|^2/6\le n^2/(6X)$ by \eqref{appendixB:eq:pair}. In every remaining block
+\begin{equation}\label{appendixB:eq:cut}
+  \wt(\text{edges meeting both sides})\ge
+                  \phi n\min(|A|,|B\setminus A|).
+\end{equation}
+Empty edge families may always be omitted. Each vertex has incident weight at least $\phi n$ and at least $\phi n$ neighbours in the ordinary graph obtained by joining vertices in a common edge. Here a nonempty block with edges has size at least three. This graph is connected and has diameter $O(\phi^{-1})$, since the open neighbourhoods of every third vertex along a shortest path are disjoint. The initial deletions give
+\[
+             D\exp(-O(X/\phi))\le d_i\le D .
+\]
+Every value still present had at least $D\exp(-O(X/\phi))$ occurrences in the original list. Thus the number of different values in the block is at most $N\exp(\poly(X))$, even if $N<1$. A value has at most $D$ occurrences in the block.
+
+\subsection{A large starting set}
+There are at least $\epsilon n^2$ ordered adjacent pairs for $\epsilon=X^{-5}$. For each choose a relation in the form
+\[
+          r_{ij}x_i+x_j\in U,\qquad |U|\le N\exp(\poly(X)).
+\]
+Indeed the right side is a possible third value times a ratio of two coefficients of absolute value at most $e^X$. Such ratios are nonzero and number at most $4e^{2X}$. For each ordered pair $i,i'$ group common neighbours $j$ by $(r_{ij},r_{i'j})$. Mark the triples in any group of size below $\tau n/(16e^{4X})$, with $\tau=10^{-6}\epsilon^4$. At most $\tau n^3$ triples are marked.
+At least $\epsilon n/2$ vertices have at least $\epsilon n/2$ neighbours. Hence one such $j_0$, with neighbourhood $S_0$, sees at most $2\tau n^2/\epsilon\le |S_0|^2/100$ marked pairs.
+
+Put $\lambda_i=r_{ij_0}$ on $S_0$. Each unmarked pair gives a difference $\lambda_i x_i-\lambda_{i'}x_{i'}$ having at least $\tau n/(16e^{4X}D)$ representations in $U-U$, by varying the common neighbour of the same type. Equal values at a neighbour cost at most the multiplicity $D$. The set $U_1$ of these differences therefore has size at most $N\exp(\poly(X))$. Delete from $S_0$ the vertices having more than $|S_0|/5$ marked partners. The marking is symmetric. The rest form a set $S$ of at least $19|S_0|/20$ vertices, every two of which have at least $3|S_0|/5$ common unmarked partners in $S_0$. Each scaled value has multiplicity at most $4D e^{2X}$. Counting representations in $U_1-U_1$ through these partners gives, for $A=\{\lambda_i x_i:i\in S\}$,
+\begin{equation}\label{appendixB:eq:set}
+    N\exp(-\poly(X))\le |A|\le N\exp(\poly(X)),\qquad
+                    |A-A|\le N\exp(\poly(X)).
+\end{equation}
+
+We give the needed additive progression lemma in Section~\ref{appendixB:ap:prog}. It gives a symmetric proper progression $P$ in $2A-2A$ of rank $\poly(X)$ and size at least $N\exp(-\poly(X))$. By the growth bound there, $|A+P|\le N\exp(\poly(X))$. A maximal disjoint family of translates $a+P$ with $a\in A$ yields a cover by at most $\exp(\poly(X))$ translates of $P-P$. Use one such representation for each $\lambda_i x_i$ on $S$.
+
+\subsection{Propagation through the block}
+Call the vertices of $S$ known. Let $J$ be the current known set and $U'=B\setminus J$. When $|U'|\ge\phi n/2$, the crossing weight in \eqref{appendixB:eq:cut} is at least $\phi n\min(|S|,\phi n/2)\ge n^2/X^{C_1}$ for an absolute $C_1$. In each crossing edge designate one known, one unknown and one auxiliary vertex. Some fixed auxiliary vertex accounts for weight at least $n/X^{C_1}$. By the pair cap this gives at least that many different unknown vertices. Adjoin the auxiliary value as a new parameter, even if already known. Each selected unknown is obtained from one old representation and this new parameter, using ratios of coefficients bounded in numerator and denominator by $e^X$. Mark these vertices known. The number of steps is at most $X^{C_1}$. Once $|U'|<\phi n/2$, each remaining vertex has an edge to two known vertices, since its incident weight is at least $\phi n$ and at most $|U'|$ of it can meet another unknown vertex.
+
+Along each path of substitutions the denominator and the sizes of the coefficients grow by at most $2e^X$ per step, after dividing the progression coordinates by their half-lengths. The last step combines only two paths. At most two original translation centres occur in each resulting expression. Collect all possible combinations of those two centres into a new list of at most $\exp(\poly(X))$ real numbers $c_\nu$, including zero if needed. Adjoin the auxiliary parameters to the progression steps with half-length one. We have obtained
+\begin{equation}\label{appendixB:eq:centres}\begin{gathered}
+ x_i=c_{\nu(i)}+\sum_{j=1}^b\frac{u_{ij}}{m_i'}p_j,\qquad
+ |u_{ij}|\le L_j W,\quad 1\le m_i'\le W,\\
+ b+\log W\le\poly(X),\quad \prod_j L_j\le N\exp(\poly(X)).\end{gathered}
+\end{equation}
+Here the numerators, denominators and lengths are integers, $L_j\ge1$. The product bound uses properness and $|P|\le|2A-2A|$. The primes on $m_i'$ distinguish these denominators from the nearest integers.
+
+\subsection{Reducing the number of centres}
+Substitute \eqref{appendixB:eq:centres} in every retained edge and clear denominators. Enlarge $W\ge2$, keeping $\log W\le\poly(X)$, so each centre coefficient is a nonzero integer of absolute value at most $W$, and each step coefficient has absolute value at most $W L_j$. Use three copies of the centre list, placing the vertices of an edge in them in all six orders with weight $\w_e/6$ each. The number of names is $m\le\exp(\poly(X))$. Let $\mu_\nu$ be the number of vertices assigned to a name divided by $n$, omitting empty classes. Thus $M_0=\sum_\nu\mu_\nu\le3$.
+
+Put $\delta=\phi/3$ and $P_0=\lceil(2W)^{C_2\log(2m/\delta)}\rceil$ for a sufficiently large absolute $C_2$. Choose a maximal list of centre names with values $t_1,\ldots,t_q$ such that
+\[
+ \sum_i u_i t_i+\sum_j s_j p_j=0,\quad
+ |u_i|\le P_0,\quad |s_j|\le P_0 L_j,\quad u_i,s_j\in\Z
+       \ \Longrightarrow\ u_i=0\quad\text{for every }i .
+\]
+We claim $q\ll\delta^{-1}\log(2m)$.
+
+For each target $t_i$ select a vertex in its copy and use its incident edges in that role to form a graph of colour $i$ on the two other copies of centre names. Divide all weights by $n$. The total weight of that colour is between $\delta$ and 1, and the degree in that colour at each input name $\nu$ is at most $\mu_\nu$ by the pair cap. Combine edges of one colour with the same two input names, adding weights and keeping one of the relations.
+
+Drop edges below $\delta/(2m^2)$ in each colour. Total weight at least $\delta q/2$ remains. In the union graph take a ball about any nonisolated point. At radius one its internal weight is at least $\delta/(2m^2)$. While the cut weight exceeds the internal weight, increasing the radius by one at least doubles the internal weight. As the total is at most $q\le m$, a radius $O(\log(2m/\delta))$ suffices to make the cut weight no larger than the internal weight. Keep the inside edges, remove the ball and repeat on the graph left over. We keep at least $\delta q/4$ weight in components with spanning trees of that depth.
+
+In each component regard the input names as unknowns, the targets as separate parameters, and the steps as further parameters. This distinction is made even for coincident names. Express the unknowns along the tree in terms of its root and the parameters. At depth $j$ the common denominator and the absolute numerators, normalised by $L_\nu$ in step columns, are at most $(2W)^j$. Substitute in every edge. Each constraint uses two paths and one edge. After clearing denominators, eliminate the root with one constraint having nonzero root coefficient if there is one. This uses a difference of two products of coefficients. Hence the resulting root-free constraints have normalised coefficients at most $P_0$, by the choice of $C_2$. They hold for the actual numbers, so all their target coefficients vanish. We can now assign the unit vectors of $\Q^q$ to the targets, zero to the steps, and solve for the roots, taking a free root to be zero. Every retained edge thus expresses the unit vector of its colour as a linear combination of its two input vectors.
+
+Quotient successively by these unit vectors. At each stage group nonzero input vectors into proportionality classes. Give name $\nu$ in a class of mass $a$ the score $\log_2(a/\mu_\nu)$, and a zero vector the score $1+\log_2(M_0/\mu_\nu)$. Scores never decrease. Just before quotienting colour $i$, its unit vector is nonzero. After taking the quotient the two ends of every edge of that colour are proportional or both zero, since both input coefficients are nonzero. If the ends were already proportional or one was zero, a nonzero end becomes zero. If two classes merge, the smaller class at least doubles in mass. Thus at least one end gains at least one on every such edge. By the degree bounds and the entropy bound for $m$ names,
+\[
+    \delta q/4\le \sum_\nu\mu_\nu\big(1+\log_2(M_0/\mu_\nu)\big)
+                         \le M_0(1+\log_2 m).
+\]
+This proves the claim. By maximality, every unselected centre can be expressed using the targets and the steps with a common denominator at most $P_0$ and the corresponding numerator bounds. Use the first copy for every actual vertex. We arrive at
+\begin{equation}\label{appendixB:eq:coords}
+ x_i=\sum_{j=1}^s \frac{A_{ij}}{f_i'}\xi_j,\qquad
+ |A_{ij}|\le D_j,\quad 1\le f_i'\le R_0,\quad
+       \prod D_j\le N R_0,\quad s+\log R_0\le\poly(X),
+\end{equation}
+where $D_j\ge1$ and the displayed bounds on the integer data absorb the cost in each of the polynomially many columns.
+
+\subsection{Restoring every vector relation}
+A relation of real values need not yet hold on the vectors of coefficients in \eqref{appendixB:eq:coords}.
+Let $S_j=\lceil 3e^X R_0^2 D_j\rceil$, $\Gamma=\prod_j S_j^{-1}\Z$ and $u_i'=(A_{ij}/S_j)_j$. Each relation on $u_i'/f_i'$ multiplied by the three denominators gives a vector of $\Gamma$ of length at most $\sqrt s$. Their real span $F$ is in the kernel of the functional with entries $S_j\xi_j$. Orthogonal projection $\pi$ onto $F^\perp$ gives a lattice $\Lambda=\pi\Gamma$ with
+\[
+       \det\Lambda=\det\Gamma/\det(\Gamma\cap F)
+                    \ge (s^{s/2}\prod_j S_j)^{-1}.
+\]
+Indeed $\Gamma\cap F$ is saturated, so a basis extends to one of $\Gamma$. Its covolume is at most that of any independent spanning selection of the short relations. We use volume one in dimension zero.
+
+For any lattice of rank $r$ there are $r$ independent vectors whose length product is at most $\exp(O(r^2))$ times its covolume. Take a shortest nonzero vector, project off its line, and use induction. Each lift reduced along the shortest vector gains a factor at most $2/\sqrt3$ in length since the projection is at least $\sqrt3/2$ times the shortest length. Covolumes multiply at this step by primitivity. Apply this observation to $\Lambda^*$, obtaining independent vectors $z_t$ with product of lengths at most $\exp(O(s^2))/\det\Lambda$. Their lengths are at least one since $\Lambda$ is generated by vectors of length at most one.
+Use numerators $(\langle z_t,\pi u_i'\rangle)_t$ and denominator $f_i'$ and reduce to lowest terms. The half-lengths can be taken as $B_t=\lceil\sqrt s\,|z_t|\rceil$. Their enlarged product in \eqref{appendixB:eq:box} is at most $\exp(\poly(X))\prod S_j\le N\exp(\poly(X))$. All the chosen relations now hold in every coordinate and the recovering functional factors through $\pi$. A fixed value $x_i$ permits at most one original row per $d_i$. This proves Lemma~\ref{appendixB:le:box}.
+
+\section{Removing prime powers common to a vertex}\label{appendixB:sec:peel}
+Use the blocks in Lemma~\ref{appendixB:le:box}, increasing $R$ uniformly to $e^S$ with $S=X^{C_3}$ for a sufficiently large absolute $C_3\ge10$. The symbol $S$ in this section is local. Put $P_0=S^{20}$. We use $\nu_p(0)=+\infty$.
+
+\begin{lemma}\label{appendixB:le:peel}
+By deleting a further $O(n^2 X^{-1/8})$ weight we can multiply $d_i$ by a fixed positive integer $D_i$ at each vertex, divide every surviving $l_i$ there by $D_i$ and replace $v_i$ by $D_i v_i$. In the new notation all edge relations are preserved and
+\begin{equation}\label{appendixB:eq:peel}
+ \begin{split}
+ |l_i|&=F_i U_i,\quad 1\le U_i\le e^{X^{1/4}},\\
+ F_i&=\prod_{p\in\PP}p^{(\min(t_j(p),t_k(p))-t_i(p))_+},
+ \qquad t_i(p)=\min_\nu\nu_p(v_{i\nu}).
+ \end{split}
+\end{equation}
+Here $U_i$ is integral and the same set $\PP$ of at most $X^A$ primes works in all the blocks, for an absolute $A\ge1$. Both $F_i$ and $U_i$ can depend on the edge.
+\end{lemma}
+
+\subsection{A common congruence on the old fibre}
+For now use the old vectors and denote their minimum valuations by $t_i^0$. Let
+\[
+ Q_i=\prod_p p^{(\min(t_j^0(p),t_k^0(p))-t_i^0(p))_+},
+                     \qquad U_i=|l_i|/Q_i .
+\]
+The relation implies that $U_i$ is integral. For fixed $j,k$, all edges with $p^a\mid U_i$ have total $\w$ at most $p^{-a}$. To see this, set $t=\min(t_j^0(p),t_k^0(p))$. We have
+\[
+        l_jp^{-t}v_j+l_kp^{-t}v_k=0\bmod p^a
+\]
+over the rationals integral at $p$. Choose a unit coordinate, say of $p^{-t}v_j$. As $p\mid l_i$ and the $l$ are primitive, $l_k$ is a unit. The displayed congruence prescribes a fixed $l_j/l_k$ modulo $p^a$. Now centrality requires
+\[
+             d_j(l_j/l_k)m_j+d_k m_k=0\bmod p^a .
+\]
+This character on the original pair fibre is well defined by the actual row relation. It has full order since at least one of $h_j,h_k$ is a unit. The assertion follows from \eqref{appendixB:eq:cap}. In particular the contribution of primes up to $P_0$ to
+$\sum_e\w_e\sum_{i\in e}\log U_i$ is at most
+\begin{equation}\label{appendixB:eq:small}
+       n^2\sum_{p\le P_0}\frac{\log p}{p-1}\ll n^2\log^2 P_0 .
+\end{equation}
+
+\subsection{Averaging large primes dividing minors}
+For $p>P_0$ dividing $f_j f_k$ the sum of $\log p/(p-1)$ is $O(S/P_0)$ per pair. For all other primes $p>P_0$ with $p\mid U_i$ we have $t\ge0$, and the congruence above implies dependence of $w_j,w_k$ modulo $p$. In particular $p$ divides every nonzero two-row minor. For $a\ne0$ define
+\[
+             G(a)=\sum_{p>P_0,\ p\mid a}\frac{\log p}{p-1}.
+\]
+We show that in each block the relevant pairs have a choice of nonzero minor $a_{jk}$ with $\sum_{j,k}G(a_{jk})\ll n|B|$, apart from $O(n|B|/R^2)$ exceptional pairs. On those pairs use $\log U_i\le X$ and \eqref{appendixB:eq:pair}. We only need pairs on edges, whose two vectors are independent.
+
+Order $B_1\ge B_2\ge\cdots$. For a prescribed value of coordinate $w_{j\nu}$, the choice of the other entries and denominator, including multiplicities, gives at most
+\begin{equation}\label{appendixB:eq:dens}
+                     n R^2/(2B_\nu+1)
+\end{equation}
+positions, by \eqref{appendixB:eq:box}. If $B_1\le R^4$, any nonzero minor has logarithm of absolute value at most $9S$ and suffices. Suppose $B_1>R^4$.
+If $B_2>R^4$ take $\nu=2$, discarding the exceptional $j$ with $u_j=w_{j2}=0$. Otherwise orient each pair so that $w_j$ has a nonzero coordinate $u_j=w_{j\nu}$ with $\nu\ge2$, using a fixed such coordinate for each possible $j$. The orientation is possible by independence. Set
+\[
+               a_{jk}=u_j w_{k1}-w_{j1}w_{k\nu}.
+\]
+For fixed $j$ the vanishing of this minor specifies $w_{k1}$ given the other data. The counting argument of \eqref{appendixB:eq:dens} discards at most $n/R^2$ further $k$ for that $j$.
+
+We use the elementary bound, for nonnegative $g_p$ of finite support and $v$ uniform in $[1,L]\cap\Z$,
+\begin{equation}\label{appendixB:eq:exp}
+   \E\exp\bigg(\sum_{p\mid v}g_p\bigg)
+            \le\prod_p\left(1+\frac{e^{g_p}-1}{p}\right).
+\end{equation}
+Expand the product and use the reciprocal bound on divisibility by a squarefree number. The same bound holds for uniform residues modulo the product of these primes. For $g_p=S\log p/(p-1)$ at $p>P_0$ the right hand side is bounded uniformly in the support, since $g_p\le1$ and $\sum_{p>P_0}g_p/p\ll S\log(P_0)/P_0$.
+
+The part of $G(a_{jk})$ with $p\mid u_j$ is at most $G(u_j)$. For $B_2\le R^4$ this is $O(1)$. Otherwise \eqref{appendixB:eq:dens} and \eqref{appendixB:eq:exp} give
+\[
+      \#\{j:G(u_j)>x\}\le n\min(1,C R^2e^{-Sx})
+\]
+on the retained set. Integrating gives $O(n)$ for the sum, to be multiplied by $|B|$.
+
+For $p\nmid u_j$ and $p>(\log B_1)/4$ the cost per pair is $O(1)$ since $\log |a_{jk}|\ll\log B_1$. For the remaining primes the product $Q$ is at most $B_1$, using $\vartheta(t)=\sum_{p\le t}\log p\le4t$ (or enlarging 4 throughout). This last elementary estimate follows by bounding the product in $(m,2m]$ by $\binom{2m}m$ and summing over powers of two. Given $j$ and the other data at $k$, each residue of the minor modulo $Q$ specifies $w_{k1}$ modulo $Q$. Each such residue occurs at most $2nR^2/Q$ times. The same tail integration using \eqref{appendixB:eq:exp} on residues gives $O(n)$ for each $j$. This establishes the asserted bound.
+
+Summing the large-prime contributions over blocks gives $O(n^2)$, including exceptional pairs. Along with \eqref{appendixB:eq:small} it permits deletion of the edges with any $\log U_i>X^{1/4}$ at cost $O(n^2 X^{-1/8})$.
+
+\subsection{Selecting the primes to keep}
+For each block select one nonzero numerator coordinate $u_i$ per vertex. If $B_1>R^4$ always take the first coordinate, deleting edges at the at most $n/R^2$ vertices where it is zero. When $B_1\le R^4$ use any nonzero coordinate. Let $\alpha_p$ be the number of retained vertices with $p\mid u_i$, divided by $n$. Define
+\[
+        g_p=\min(1,S^2\alpha_p),\qquad
+                      J=\sum_{p>P_0}\alpha_p g_p .
+\]
+In the small-box case $J\ll S$ by size. Otherwise apply Jensen over the $n$ positions, assigning zero to the exponent outside the selected vertices in the block. By \eqref{appendixB:eq:dens} and \eqref{appendixB:eq:exp},
+\[
+ J\le\log\left(1+R^2\prod_{p>P_0}
+                     \left(1+\frac{e^{g_p}-1}{p}\right)\right)
+    \ll S+\sum_{p>P_0}g_p/p
+    \ll S+S\sqrt{J/P_0}.
+\]
+Here $g_p^2\le S^2\alpha_p g_p$. Thus $J\ll S$. At most $O(S^3)$ primes have $\alpha_p>S^{-2}$, and the rest satisfy $\sum\alpha_p^2\ll1/S$. The same assertions for $p\mid f_i$ follow directly from $\log f_i\le S$.
+
+Take $\PP$ to contain all primes up to $P_0$ and all the frequent primes in either list in any block. Then $|\PP|\le X^A$ for an absolute $A$. Using \eqref{appendixB:eq:pair}, delete all edges where some $p\notin\PP$ divides two denominators or divides all numerator entries at two vertices. This costs $O(n^2/S)$ per block. Now let
+\[
+                        D_i=\prod_{p\notin\PP}p^{\nu_p(f_i)} .
+\]
+If $p\notin\PP$ divides $f_i$, the other two minimum valuations are nonnegative and at least one is zero. Since the vector is in lowest terms, $t_i^0(p)=-\nu_p(f_i)$. If $p\notin\PP$ does not divide $f_i$, it cannot divide $Q_i$ as that would force two numerator vectors to vanish modulo $p$. Thus $D_i$ is exactly the part of $Q_i$ outside $\PP$ on every surviving edge. Multiplication of $v_i$ by $D_i$ leaves its valuations in $\PP$ unchanged. The substitutions in Lemma~\ref{appendixB:le:peel} give \eqref{appendixB:eq:peel}, proving the lemma.
+
+\section{Choosing which large coefficient to count}\label{appendixB:sec:rotate}
+We continue with the notation after Lemma~\ref{appendixB:le:peel}. The relation $\sum l_i v_i=0$ still holds and $h_i=d_i l_i$ throughout. Discard primes exceeding $e^X$ from $\PP$ since they cannot contribute to \eqref{appendixB:eq:peel}.
+Fix
+\[
+ \gamma=\frac1{100A},\quad \rho=\gamma/8,\quad \lambda=\gamma/100,\quad
+ \sigma=\tfrac12-\gamma,\quad \tau=1-2\gamma,\qquad \eps=\rho/1000 .
+\]
+We prove that the weight with $\log\max |l_i|>\sqrt X$ is at most $n^2X^{-\eps}$. Otherwise one of the $O(\log X)$ bands
+\[
+               Y<\log\max |l_i|\le2Y,\qquad \sqrt X\le Y\le X
+\]
+and one number $m\in\{1,2,3\}$ of \emph{large} positions, those with $\log|l_i|\ge\lambda Y$, give total weight at least $n^2/K$, where $K=X^{2\eps}$. The positions are classified afresh on each edge. Call the other positions small.
+
+\subsection{Two estimates with fixed vertices}
+Fix the other two vertices $j,k$. With three specified signed $l$ the candidates for $i$ all satisfy
+$d_i a_i=-(h_j a_j+h_k a_k)/l_i$. They therefore have one direction, and $|l_i|\mid h_i$. Equation~\eqref{appendixB:eq:dir} gives the total bound
+\begin{equation}\label{appendixB:eq:known}
+                      \sum_i\w_{\{i,j,k\}}\le |l_i|^{-1}.
+\end{equation}
+If only the direction of $i$ is fixed and $i$ is large, then $F_i\ge \exp(\lambda Y/2)$ for large $X$ by \eqref{appendixB:eq:peel}. Summing \eqref{appendixB:eq:dir} over possible $F_i$ gives
+\begin{equation}\label{appendixB:eq:rare}
+ \sum_{\substack{i\text{ large}\\ a_i\text{ in a fixed direction}}}
+        \w_{\{i,j,k\}}
+ \le e^{-\gamma\lambda Y}\prod_{p\in\PP}(1-p^{-\tau})^{-1}
+ \le e^{-cY}.
+\end{equation}
+Indeed $\sum_{p\in\PP}p^{-\tau}\ll_\gamma X^{2A\gamma}=o(Y)$, by ordering the primes and comparing with the first $X^A$ integers. Take $c=\gamma\lambda/2$. These estimates concern the \emph{original} pair, with no constraint on the sizes of its multipliers.
+
+\subsection{Collision of two possible completions}
+For $m=1$ use only the enumeration in Section~\ref{appendixB:sec:enum}. Suppose $m=2$ or 3.
+Form a weighted hypergraph using only the $m$ large ends of each edge. Keep the full record of the small end, if any, for subsequent sampling. Each pair still has total weight at most one. Split blocks as in Section~\ref{appendixB:sec:box}, discarding blocks below $n/(4K)$ and using $\phi=1/(100K^2)$ in \eqref{appendixB:eq:cut}. The discarded blocks cost at most $n^2/(8K)$. Cuts cost at most $\phi n^2(1+\log_2(4K))\le n^2/(4K)$. Some block $B$ of the large ends has weight
+$Z\ge n^2/(8K^2)$ and satisfies \eqref{appendixB:eq:cut}. The block lies within one of the old compression blocks because its large-end graph is connected. A small end outside $B$ still belongs to that same old block.
+
+Choose a full edge with probability $\w_e/Z$ and order the large roles uniformly. The probability of any specified ordered pair in two different roles, including the possible small role, is at most $1/Z$. For two different large roles $i,j$, let $k$ denote the remaining role and set $b_p=\Prob(t_i(p)<t_j(p))$. We claim
+\begin{equation}\label{appendixB:eq:collision}
+                        \sum_{p\in\PP}b_p^2\log p\ll Y.
+\end{equation}
+Given $(i,k)$ resample $j,j'$ independently from their conditional distribution. By \eqref{appendixB:eq:rare} the probability that the two rows are parallel is at most $8K^2 e^{-cY}$. Indeed the sum of squared conditional direction probabilities is at most the largest one, and multiplying by the probability of $(i,k)$ bounds this by $e^{-cY}/Z$ for each pair. This event costs at most $8K^2e^{-cY}X^{A+1}=o(1)$ in the claimed sum.
+
+Otherwise $\Delta=l_i l_k'-l_i' l_k\ne0$. Equality would force the combinations of $d_i a_i,d_k a_k$ to be proportional and hence $a_j,a_{j'}$ parallel. Whenever $t_j,t_{j'}>t_i$, scale both vector equations by $p^{-\min(t_i,t_k)}$ and reduce modulo $p$. The resampled terms disappear and some coordinate of one fixed vector is a unit. It follows that $p\mid\Delta$. The sum of their logarithms is at most $\log(2e^{4Y})$. Averaging and using the square of the conditional probability of $t_j>t_i$ proves \eqref{appendixB:eq:collision} by Jensen. The resampled end is always large.
+
+\subsection{Modal valuations}
+Write $s_p$ for a most frequent valuation among the vertices of $B$, counted by positions. Let $u_p$ be the number of vertices there with valuation different from $s_p$, divided by $n$. Sum the cut bounds for all valuation classes against their complements. The sum of the smaller side sizes is at least $nu_p$. A nonconstant edge is counted at most three times and has probability at least $1/3$ under the random ordering to give $t_i<t_j$. Thus
+\[
+          \phi n^2u_p\le9 Z b_p,\qquad
+          \sum_{p\in\PP}u_p^2\log p\ll K^4Y ,
+\]
+using $Z\le n^2$. The probability of two specified large roles both departing from the mode is at most $8K^2u_p^2$. All sums below involve only $\PP$.
+
+For three large roles this gives
+\begin{align}
+ \E\sum_{t_i<s_p}\log p+\E\sum_{t_i,t_j>s_p}\log p &\ll K^6Y, \label{appendixB:eq:m3}\\
+ \E\sum_{t_i<t_j}p^{-\sigma} &\ll_\gamma \sqrt Y\,X^{A\gamma}=o(Y).\label{appendixB:eq:cs}
+\end{align}
+In the first sum of \eqref{appendixB:eq:m3} the case of two other modal ends costs at most $2Y$ since then $p\mid F_i$. The rest use two departures. Equation~\eqref{appendixB:eq:cs} follows by Cauchy--Schwarz from \eqref{appendixB:eq:collision} and $\sum_{p\in\PP} p^{-2\sigma}/\log p\ll_\gamma X^{2A\gamma}$.
+
+For two large roles $i,j$ and the small role $k$ we have
+\begin{equation}\label{appendixB:eq:m2}
+    \E\sum_{t_i<s_p,\ t_k>t_i}\log p+
+    \E\sum_{t_j>s_p,\ t_k>s_p}\log p\ll K^6Y .
+\end{equation}
+In the first sum $t_j\ge s_p$ implies $p\mid F_i$. Otherwise both large roles depart. In the second sum $t_i\le s_p$ implies $p\mid F_i$, and again the remaining case has both large roles departing. No concentration of the valuation of the small role is needed.
+By Markov's inequality and the bounded number of orderings we retain weight at least $Z/2$ for which each displayed random sum is bounded by a fixed large multiple of its stated upper bound, simultaneously in every ordering. Keep the old modes.
+
+\subsection{Enumerating the factors}\label{appendixB:sec:enum}
+On a large end write $F_i=F_i^- F_i^+$, assigning prime powers with $t_i<s_p$ to $F_i^-$ and the rest to $F_i^+$. Choose one large end as unknown and hold the other two vertices fixed. The table gives allowed prime sets and exponents for the enumeration. In the rows for $m=2$, $k$ is the known small role. In all cases the allowed sets use only known vertices and the modes.
+\begin{center}
+\small
+\begin{tabular}{@{}c l l c@{}}
+\toprule
+$m$ & Factor & Allowed primes in $\PP$ & Exponent $s$\\
+\midrule
+3 & known $F_i^-$ & $t_i<s_p$ & $\rho$\\
+3 & known $F_i^+$ & $t_i<t_j$, $j$ the other known end & $\sigma$\\
+3 & unknown $F_i^-$ & all & $\tau$\\
+3 & unknown $F_i^+$ & both known valuations $>s_p$ & $\rho$\\[2pt]
+2 & known large $F_i^-$ & $t_i<s_p,\ t_k>t_i$ & $\rho$\\
+2 & known large $F_i^+$ & all & $\tau$\\
+2 & unknown $F_i^-$ & all & $\tau$\\
+2 & unknown $F_i^+$ & both known valuations $>s_p$ & $\rho$\\[2pt]
+1 & unknown $F_i$ & all & $\tau$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These inclusions follow from \eqref{appendixB:eq:peel}. For each row with prime set $\mathcal S$ we have
+\begin{equation}\label{appendixB:eq:rankin}
+       \sum_{q:\ p\mid q\Rightarrow p\in\mathcal S} q^{-s}
+           =\prod_{p\in\mathcal S}(1-p^{-s})^{-1}=\exp(o(Y)).
+\end{equation}
+For $\tau$ use \eqref{appendixB:eq:rare}, for $\sigma$ use \eqref{appendixB:eq:cs}. The sets for $\rho$ have cardinality $O(K^6Y)$ by \eqref{appendixB:eq:m3} or \eqref{appendixB:eq:m2}. The logarithm of the product is $O_\rho((K^6Y)^{1-\rho})=o(Y)$ since $K=X^{2\eps}$, $\eps=\rho/1000$, $Y\ge\sqrt X$. If a fixed known pair violates any required bound on the sets used, there is no surviving completion. All estimates are uniform over the bands.
+
+Let $C_j$ be the sum of $s\log q$ over the factors in this table for the arrangement in which the large vertex $j$ is unknown. For $m=3$ each minus factor has total exponent $2\rho+\tau$ over the three choices, and each plus factor $2\sigma+\rho$. For $m=2$ each has total $\rho+\tau$. For $m=1$ the exponent is $\tau$. Hence
+\[
+      \sum_{j\ {\rm large}}C_j
+      \le (1-7\gamma/4)\sum_{j\ {\rm large}}\log |l_j| .
+\]
+The sum of logarithms exceeds $Y$. Choose a large $j$ on this edge for which
+\[
+                          C_j-\log|l_j|\le-\gamma Y/2 .
+\]
+For fixed known vertices and roles, once the factors, signs, three $U$'s and small coefficients are given, \eqref{appendixB:eq:known} bounds the total weight by $e^{-\gamma Y/2}e^{-C_j}$. Summation by \eqref{appendixB:eq:rankin} costs $\exp(o(Y))$. The three $U$'s cost at most $\exp(3X^{1/4})$, the small coefficients at most $\exp(2\lambda Y)$ apart from signs, and the number of role and sign assignments is absolute. Thus the weight is $O(n^2e^{-\gamma Y/3})$, contradicting $Z/2$ for $m\ge2$, or $n^2/K$ for $m=1$. This proves Proposition~\ref{appendixB:pr:step}.
+
+\section{One random integer for many candidate divisors}\label{appendixB:sec:end}
+We require a weak form of a divisor-in-an-interval estimate. We include the proof to specify the probability space and the uniformity in the set of divisors.
+
+\begin{lemma}\label{appendixB:le:ford}
+For large $D$ and a nonempty set $\mathcal D$ of positive integers in $[D,2D]$, the probability that a uniform integer modulo $\lcm(\mathcal D)$ is divisible by a member of $\mathcal D$ is $O((\log D)^{-1/200})$.
+\end{lemma}
+\begin{proof}
+Let $L=2D$ and $A=\sum_{p\le L}1/p=\log\log L+O(1)$. For the lower bound compare the finite Euler product with the harmonic sum. For the upper bound use $s=1+1/\log L$, $\sum n^{-s}\le 1+\log L$ and
+$\sum_{p\le L}(1/p-p^{-s})\le(s-1)\sum_{p\le L}(\log p)/p\ll1$ by $\vartheta(y)\ll y$.
+
+Let $\omega(d)$ count distinct prime factors and $f(d)=2^{-\omega(d)}$. We have
+\[\begin{aligned}
+  \sum_{d\le L}\frac{f(d)}d
+   &\le\prod_{p\le L}\left(1+\frac1{2(p-1)}\right)\ll e^{A/2},
+   \\
+  \sum_{d\le L} f(d)\log d
+    &\le\sum_{u\le L}f(u)\sum_{p^a\le L/u}a\log p\ll L e^{A/2}.\end{aligned}
+\]
+Expand $\log d$ over exact prime powers for the second inequality. The inner sum at $y=L/u$ is $O(y)$ by the bound for $\vartheta$ and $O(\sqrt y\log^2(2y))$ for powers of exponent at least two. Hence the reciprocal sum in $[D,2D]$ for $\omega(d)<A/2$ is
+$\ll(\log D)^{-1}\exp((1+\log 2)A/2)\ll e^{-A/10}$. The union bound suffices here.
+
+Enlarge the modulus by taking its least common multiple with all primes up to $L$. For a uniform integer $m$ in this model let $Z$ count the primes up to $L$ dividing it. The indicators are independent and their means sum to $A$. An exponential moment with parameter $1/10$ gives
+\[
+             \Prob(Z>9A/8)\le
+             \exp((e^{1/10}-1-9/80)A)\le e^{-A/200}.
+\]
+For each remaining $d$, conditional on $d\mid m$, the indicators at its prime divisors are one and the others remain independent with their old means. The new sum of means is at least $A+\omega(d)/2\ge5A/4$. Thus
+\[
+    \Prob(Z\le9A/8\mid d\mid m)
+         \le \exp((9/80-(5/4)(1-e^{-1/10}))A)\le e^{-A/200}.
+\]
+Multiply by $1/d$ and sum, using the bounded reciprocal sum on the full interval.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{appendixB:th:main}]
+On \eqref{appendixB:eq:band} start with $X=S$. While $X>\delta\log S$ for $\delta=10^{-4}$ apply Proposition~\ref{appendixB:pr:step} and replace $X$ by $\sqrt X$. The deleted weight is
+\[
+       \ll n^2\sum_{j\ge0}(\delta\log S)^{-\eps 2^j}
+                   \ll n^2(\log S)^{-\eps},
+\]
+as seen by reading the scales backwards. Each step uses the same weights and the original number of rows. In particular neither constants nor losses in the dimension of a box are carried from one step to the next.
+
+The final $|l_i|$ are at most $S^\delta$. Apply just the first deletion of Section~\ref{appendixB:sec:box} at $X=\delta\log S$. This costs $O(n^2 S^{-7\delta})$ and leaves all three multipliers within a factor $S^{10\delta}$ of each other on every edge.
+Choose $k$ with $|h_k|=H_e$ as the unknown position. Fix $i,j$ and the three signed residual coefficients $l_i,l_j,l_k$. The set $\mathcal D$ of possible $d_k$ satisfies
+\[
+    \mathcal D\subset[d_i S^{-10\delta},d_i S^{10\delta}],\qquad
+          \min\mathcal D>e^{\sqrt S}S^{-\delta}
+\]
+when nonempty. With $L=\lcm(\mathcal D)$ we have
+\[
+         h_i a_i+h_j a_j=0\bmod L,\qquad \gcd(h_i,h_j,L)=1 .
+\]
+Indeed each $d_k$ divides its original $h_k$ and that relation is primitive. Consequently $h_i m_i+h_j m_j$ is one uniform integer modulo $L$ on the original pair fibre. Each central event forces the corresponding $d_k$ to divide this integer. Cover $\mathcal D$ by $O(1+\log S)$ dyadic intervals, each having lower endpoint of logarithm at least $\sqrt S/2$. The pair cap and Lemma~\ref{appendixB:le:ford} bound the weight of all these completions by $O((1+\log S) S^{-1/400})$.
+Summing over vertices and residual choices gives
+\[
+  \wt(\text{band})\ll n^2\big((\log S)^{-\eps}
+            +S^{-7\delta}+(1+\log S) S^{3\delta-1/400}\big)
+          \ll n^2(\log S)^{-\eps}.
+\]
+For large $H$, use $S_j=(\log H)^{2^j}$ for $j=1,2,\ldots$. Their bands partition the required tail and the bounds sum geometrically. Multiply by $4/n^2$. The bounded range of $H$ follows from \eqref{appendixB:eq:pair}.
+\end{proof}
+
+\section{An inverse theorem for nearly covering strips}\label{appendixB:sec:inverse}
+We give the details of the passage from weights to energy, including the integer-valued estimate. For each direction let $E_D$ denote its union of bad sets in the circle of the primitive character in that direction. Write
+\[
+    p=\Prob(\text{no hit}),\quad \lambda_D=|E_D|,\quad
+    \lambda=\sum_D\lambda_D,\quad
+    \kappa=\sum_D(m_D/n)^2 ,
+\]
+where $m_D$ is the number of rows in direction $D$. Then $\lambda_D\le2m_D/n$.
+
+\begin{lemma}\label{appendixB:le:area}
+If $\max_D\lambda_D\le \lambda/2$ and $\lambda\le2$, then
+$p\ge(1-\lambda/2)^2$.
+\end{lemma}
+\begin{proof}
+It suffices to work in two dimensions. Restrict to translates of a two-dimensional integer map preserving every independent pair. Such a map exists by avoiding the finitely many nonzero determinant polynomials on the integer lattice, and averaging the translates recovers the original measure. For a single direction the hypotheses force zero total width. On the plane split the sets into disjoint intervals up to endpoints, one row $a_i$ per interval with centre $\theta_i$ and width $q_i$. Here each direction set is a finite union of intervals, a property preserved by translation.
+
+We recall the weighted nearest-point argument for strips, following the method of Alon, Buci\'c and Davies~\cite{appB-abd}. Suppose first $\lambda=2\rho$ with $0<\rho<1$. Put $p_i=q_i/\rho$. These numbers sum to two and sum to at most one in any direction. There exist weights $w_i>0$ for which, with $M=A^{\mathsf T}\operatorname{diag}(w_i)A$ and $A$ the matrix of rows,
+\[
+                  w_i a_i M^{-1} a_i^{\mathsf T}\ge p_i-\epsilon
+\]
+simultaneously. To see this, minimise $\log\det M-\sum p_i s_i+\eta\sum s_i^2$ on $s_i\ge0$ with $w_i=e^{s_i}$. The largest $s_i$ and the largest outside that direction sum to at least $\sum p_i s_i$. Their squared minor is at least one, so Cauchy--Binet bounds the first two terms together below by zero. A minimiser exists, with $\eta\sum s_i^2\le\log\det(A^{\mathsf T}A)$. Taking one-sided derivatives and then $\eta$ sufficiently small gives the assertion.
+
+Let $b_i=\theta_i+1/2$. For $y\in[0,1)^2$ minimise, over $x\in\R^2$ and $k\in\Z^m$ with $m$ the number of intervals,
+\[
+ (Ax-b-k)^{\mathsf T}\operatorname{diag}(w_i)(Ax-b-k)
+       +\frac{1-\rho}{\rho}(x-y)^{\mathsf T}M(x-y).
+\]
+Comparison with $x=y$ and rounding shows only finitely many $k$ are needed. For fixed $k$ the minimiser is
+$x=(1-\rho)y+\rho M^{-1}A^{\mathsf T}\operatorname{diag}(w_i)(b+k)$.
+Varying $k_i$ by either sign of one and reoptimising $x$ shows
+\[
+       2|(Ax-b-k)_i|\le 1-\rho w_i a_i M^{-1}a_i^{\mathsf T}<1 .
+\]
+Thus $\dist{a_i x-\theta_i}\ge(q_i-\rho\epsilon)/2$. If two outputs differ by an integer vector $u$, their two choices of $k$ must differ by $Au$ by strict rounding. The affine formula forces the two inputs to differ by $u$ as well. With measurable tie breaking the map is therefore injective modulo one, piecewise affine of Jacobian $(1-\rho)^2$. Let $\epsilon$ decrease to zero, ignoring null endpoints. This gives the bound. At $\lambda=2$ or 0 it is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{appendixB:th:inverse}]
+Let $X$ be the number of directions that hit. Select a single hitting row in each such direction, breaking ties in any fixed measurable way. Count the central triples of selected rows by $Z$ and all other selected triples by $Y$, including those of rank three. Put $W=Z/(X-2)$ for $X\ge3$ and zero otherwise. This uses admissible weights in \eqref{appendixB:eq:cap}. Write $(X)_2=X(X-1)$. Then
+\begin{equation}\label{appendixB:eq:int}
+  6Y-6(X)_2+16X-16+36W
+   \ \ge\ 2\one_{\{X\notin\{1,4\}\}}-18\one_{\{X=0\}} .
+\end{equation}
+With $Y$ replaced by $\binom X3$ and the $W$ term omitted the left side is $(X-1)(X-4)^2$. The change per central triple is nonnegative for $3\le X\le8$. For $X>8$ the worst case has all triples central and the left side is $16(X-1)$.
+
+For any fixed triple in distinct directions the probability that all hit and it is counted in $Y$ is at most $8/n^3$. At rank three this is independence. At rank two ignore the selection rule. Let $f$ be the real density of $\sum h_i U_i$ for three independent uniforms on $[-1/n,1/n]$. Integrating two phases first, the third phase is uniform on the $|h_3|$ solutions of the relation modulo one, by the fibre argument. Thus the probability of a simultaneous noncentral hit is
+\[
+                (2/n)^3\sum_{m\in\Z\setminus\{0\}}f(m)\le (2/n)^3 .
+\]
+In fact a representative of the third phase is $(m-h_1u_1-h_2u_2)/h_3$, with the term $m=0$ precisely central. The convolution of the three interval densities is even and nonincreasing on the positive half-line, by decomposing even unimodal functions into positive mixtures of centred intervals. The upper bound follows by integrating between integers. Hence $6\E Y\le 8$.
+
+Independence of any two directions gives
+$\E X=\lambda$ and $\E(X)_2=\lambda^2-\sum\lambda_D^2\ge\lambda^2-4\kappa$.
+For a translation $s$ of the torus let $J$ count the directions that change hit status between $z$ and $z+s$. Its mean is continuous in $s$, is zero at zero and has average $2\sum_D\lambda_D(1-\lambda_D)\ge2\lambda-8\kappa$.
+Since $\lambda\ge1-p$ and $\kappa\le10^{-5}$ we may choose $s$ with $\E J=1/2$. The change indicators are pairwise independent. Thus
+$\Prob(J=1)\ge\E J-\E(J)_2\ge1/4$.
+At these points $X$ changes by one, so $\Prob(X\notin\{1,4\})\ge1/8$.
+
+Set $r=2-\lambda$. Lemma~\ref{appendixB:le:area} applies since $\max\lambda_D\le2\cdot10^{-5}$, giving $0\le r\le2\sqrt p$. In \eqref{appendixB:eq:int} we obtain
+\[
+         \tfrac14\le 18p+8r-6r^2+24\kappa+36\E W ,
+                    \qquad \E W>1/200 .
+\]
+The latter uses $18\cdot10^{-5}+16\sqrt{10^{-5}}+24\cdot10^{-5}<0.07$. Each deleted row removes at most $(n-1)/2$ of the normalised weight by \eqref{appendixB:eq:pair}. Hence after the stated deletions more than $1/200-2\cdot10^{-4}$ of the expected weight is still present. Keep the original weights. Choose $H$ absolutely large so that the tail in Theorem~\ref{appendixB:th:main} costs less than $1/1000$. The low-coefficient count in Corollary~\ref{appendixB:cor:energy}, applied only to surviving triples, now gives a positive absolute lower bound for $\Ene(V')/n^3$.
+\end{proof}
+
+% concluding supplementary section
+\section{The additive input}\label{appendixB:ap:prog}
+We include a proof to make the dependence of the dimension on the logarithm explicit. This version of the Bogolyubov--Ruzsa argument uses the reversible sampling idea of Fei~\cite{appB-fei}, especially Lemma 2.10. A logarithmic power of any fixed order in the following bounds would work equally well in Lemma~\ref{appendixB:le:box}. See also Sanders~\cite{appB-sanders}, Theorem 11.3.
+
+\begin{lemma}\label{appendixB:le:prog}
+Let $U$ be a finite nonempty subset of a rational vector space, $K=|U-U|/|U|$ and $L=\log(2K)$. For integers $s,t\ge0$,
+\[
+                    |sU-tU|\le K^{s+t}|U| .
+\]
+Here $sU$ denotes a sumset, with $0U=\{0\}$. There is a symmetric progression in $2U-2U$ of rank $O(L^3)$, size at least $|U|\exp(-O(L^4))$, on which the integer parameter box maps injectively.
+\end{lemma}
+\begin{proof}
+Choose nonempty $W\subseteq U$ minimising $\kappa=|W-U|/|W|$. For any finite $S$,
+$|W-U+S|\le \kappa |W+S|$. Indeed adjoin the translates indexed by $S$ one at a time. If a subset $W'$ of $W$ is already covered in the new translate, its translate of $W'-U$ was covered in the enlarged sumset. Thus the increase there is at most $\kappa(|W|-|W'|)$. Induction gives $|W-sU|\le K^s|W|$. Choosing one representation of each difference in $sU-tU$ and inserting a member of $W$ between its two terms gives $|sU-tU||W|\le |sU-W||W-tU|$.
+
+\paragraph{A dense cyclic model.}
+On the finite span needed here we can clear denominators and choose an integer linear form preserving and reflecting equalities of eight-term sums of elements of $U$. It need only avoid the finitely many nonzero differences as kernels. The integer image has the same size and its difference set of eight sums has size at most $K^{16}|U|$. Work with this image for the moment and take $q=4|8U-8U|$. Choose an odd prime $p$ larger than $q$ and the absolute values in $8U-8U$. For a uniform nonzero $\theta\bmod p$, each nonzero difference in that set, multiplied by $\theta$ and represented in $(-p/2,p/2)$, is divisible by $q$ with probability at most $1/q$. Fix a $\theta$ for which none is. Keep the $u$ whose representatives $\theta u\bmod p$ lie in the most populated of sixteen equal subintervals of $[0,p)$. Mapping these representatives modulo $q$ preserves and reflects the eight-term equalities since differences of eight such representatives have absolute value below $p/2$. The image $A$ has density $\alpha\ge 1/(64K^{16})$ in $G=\Z/q\Z$.
+
+\paragraph{Reversible sampling.}
+Let $\ell=\log(2/\alpha)$, $f=\one_{A+A}$ and $g(x)=\E_{a\in A} f(x+a)$. Thus $0\le g\le1$, $g=1$ on $A$ and $g(x+t)=0$ for every $x\in A$ if $t\notin2A-2A$.
+Choose $Y$ uniformly on $A^m$, then $Y'$ uniformly among its common translates in $A^m$. Write $Y-Y'=(s,\ldots,s)$, with law $D$ for $s$. This is symmetric and
+\[
+                 \max_s D(s)\le q^{m-1}/|A|^m=\alpha^{-m}/q .
+\]
+Indeed a translation class is described by $m-1$ differences, and each class contributes at most $1/|A|^m$ to any prescribed $s$.
+
+Starting at a uniform $x_0\in G$, independently repeat the sampling $k$ times and put
+\[
+        x_j=x_{j-1}+s_j,\qquad
+        Z_{j,i}=x_{j-1}+Y_{j,i}=x_j+Y'_{j,i}.
+\]
+Reversing the steps and exchanging the two samples preserves the joint law, since $x_k$ is uniform even given the samples. Revealing the entries of $Y_j$ successively, then choosing $Y_j'$, makes the differences $f(Z_{j,i})-g(x_{j-1})$ martingale differences bounded by one. The reverse exposure does the same for $f(Z_{j,i})-g(x_j)$. The difference of the sums is $m(g(x_k)-g(x_0))$. A mean-zero random variable in $[-1,1]$ has exponential moment at $u$ at most $\cosh(u)\le e^{u^2/2}$, also conditionally. Optimising the resulting two tail estimates gives
+\[
+              \Prob(|g(x_k)-g(x_0)|>\epsilon)
+                       \le4\exp(-m\epsilon^2/(8k)).
+\]
+Take $\epsilon=1/32$, $k=\lceil C_1\ell\rceil$ so that $2^{-k}\alpha^{-1/2}\le1/32$, and $m=\lceil C_2 k\ell\rceil$ with $C_2$ large enough to make the last probability below $\epsilon\alpha/4$. Thus $|P_D^k g(x)-g(x)|\le2\epsilon$ off a set of density less than $\alpha/4$, where $P_Dg(x)=\E_{s\sim D}g(x+s)$.
+
+\paragraph{A small set of frequencies.}
+By the convolution expression for $g$ and Parseval with normalised Fourier coefficients, $\sum_\chi|\widehat g(\chi)|\le\alpha^{-1/2}$. The contribution to $P_D^k g$ of characters with $|\E_D\chi|<1/2$ has supremum norm at most $1/32$. Among the others take a maximal set $\Lambda$ admitting no nontrivial product with exponents $0,\pm1$ equal to the identity. Its signed products give every character retained. For each $\chi\in\Lambda$ choose $|c_\chi|=1$ with $\Re(c_\chi\E_D\chi)\ge1/2$. The product
+\[
+             R(x)=\prod_{\chi\in\Lambda}
+                     \left(1+\tfrac14\Re(c_\chi\chi(x))\right)
+\]
+has uniform mean one by expansion. Since $\log(1+u)\ge u-u^2$ for $|u|\le1/4$,
+\[
+             |\Lambda|/16\le\E_D\log R
+              \le\log \E_D R\le m\log(1/\alpha)=O(\ell^3).
+\]
+Adjoin the frequency one to the list of generators, writing $d$ for the resulting size. If $|\chi(t)-1|\le \rho=\sqrt{\alpha}/(32d)$ for each generator, then every retained character changes by at most $d\rho$ under translation by $t$. Hence the change of $P_D^k g$ is at most $3/32$ everywhere. A point $x\in A$ avoiding the exceptional set both at $x$ and $x+t$ exists. Thus $g(x+t)>0$, so $t\in 2A-2A$.
+
+\paragraph{A box and its inverse.}
+Write the list of frequencies as a column $a\in\Z^d$ containing an entry 1. In the lattice $a\Z+q\Z^d$ of covolume $q^{d-1}$ choose $v_j$ successively shortest outside the previous real span, writing $\lambda_j=|v_j|_\infty$. Then
+\[
+                          \prod_j\lambda_j\le2^d q^{d-1}.
+\]
+Indeed the nested spans admit an adapted lattice basis, by extending a primitive vector at each successive quotient. For large $M$ reduce the basis coordinates modulo the least powers of two strictly above $2M/\lambda_j$, respectively. This is injective on the lattice points of $[-M,M]^d$. If two points agree, divide their difference by the modulus at its last nonzero basis coordinate. The earlier moduli are multiples of it, giving a shorter vector outside the preceding span. Comparing the resulting upper bound $(4M)^d/\prod\lambda_j$ with the asymptotic count $(2M)^d/q^{d-1}$ gives the claim.
+
+Take the integer box $|k_j|\le\lfloor\rho q/(20d\lambda_j)\rfloor$. The lattice vectors $\sum k_jv_j$ have sup norm at most $\rho q/20$. Their images in $G$, by reading the coordinate corresponding to frequency one modulo $q$, are distinct. In fact the residues of every coordinate are determined by that coordinate, and each coordinate difference is less than $q$ in absolute value. All these images satisfy the preceding character tests since $2\pi/20<1$. Their number is at least
+$q(\rho/(40d))^d\ge q\exp(-O(\ell^4))$.
+Finally the inverse map to the original subset of $U$ extends to $2A-2A$ by taking differences of sums. This is well-defined and injective by the four-term equalities, and respects $x+y=z$ on that domain by the six-term equalities. Shorter equalities are padded to eight terms. Starting at zero and walking within the box proves that its inverse is a proper progression in $2U-2U$. Since $q\ge |U|$ and $\ell\ll L$, this proves the lemma.
+\end{proof}
+
+
+\clearpage
+
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{appB-abd} N. Alon, M. Buci\'c and J. Davies,
+\emph{Hadwiger--Nelson Problem for Typical Norms},
+\href{https://arxiv.org/abs/2609.36220v1}{arXiv:2609.36220v1}, Section 2.3.
+\bibitem{appB-fei} Y. Fei, \emph{Improved Almost-Periodicity Bounds and the Bogolyubov--Ruzsa Lemma},
+\href{https://arxiv.org/abs/2611.38354v1}{arXiv:2611.38354v1}, Sections 2.3--2.6.
+\bibitem{appB-sanders} T. Sanders, \emph{On the Bogolyubov--Ruzsa lemma},
+\href{https://arxiv.org/abs/1011.0107v2}{arXiv:1011.0107v2}.
+\end{thebibliography}
+\endgroup
+\endgroup
