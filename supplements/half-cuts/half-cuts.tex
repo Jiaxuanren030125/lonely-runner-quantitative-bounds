@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\input{../../typesetting/lrc-style.tex}
+\renewcommand{\Edition}{Research edition 2.0 \enspace / \enspace Supplement 1}
+\renewcommand{\StudyDate}{26 December 2026}
+\renewcommand{\ShortTitle}{Random halves and simultaneous returns}
+\newcommand{\BaseRev}{8d789ee11fa8f16db5ca26dd60f407477e5c295a}
+\newcommand{\BaseFile}[2]{\href{\RepoHome/blob/\BaseRev/#1}{#2}}
+\newcommand{\SupFile}[2]{\RepoFile{supplements/half-cuts/#1}{#2}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\ex}{\mathrm e}
+\newcommand{\sB}{\mathcal B}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\begin{document}
+\ResearchTitle{Random Halves and Simultaneous Returns\\in the Lonely Runner Problem}{Supplement 1 \enspace / \enspace A necessary condition and an open estimate}
+\begin{abstract}
+We measure how many rows of a speed table hit their forbidden intervals
+when the complementary rows all miss. On the sequences extracted in
+earlier work from a hypothetical failure of the half-table assertion,
+this excess is bounded below by a positive constant for all near-half
+prefixes of one random ordering, with exponentially small exceptional
+probability. We identify a deterministic signed average over actual
+integer returns and isolate a sufficient upper estimate involving at
+least two further hits at the same time. That estimate remains open.
+We prove comparison results for random samples from progressions and
+for structured complements. An integer family defeats a Fourier
+multiplicity bound. A separate interval model shows the limits of
+pair information when the spacing of returns is relaxed.
+\end{abstract}
+\ResearchNote
+
+\section{Which question is being reduced?}\label{sec:question}
+Write \(\|x\|=\dist(x,\Z)\). For \(n\) distinct positive integer
+speeds with common start the Lonely Runner Conjecture asks for a
+time with every distance \emph{at least} \(1/(n+1)\).
+Throughout, \(N\ge3\) is an integer, \(n\le N\), and \(\E\) denotes
+integration against Haar probability on \(\T=\R/\Z\). Put
+\[
+ B_i(t)=\ind_{\{\|it\|\le1/N\}},\quad Z_A=\sum_{i\in A}B_i,\quad
+ F_A=\ind_{\{Z_A=0\}},\quad G_N(A)=\E F_A,\enspace
+ L(i,j)=\frac{\max(i,j)}{\gcd(i,j)} .
+\]
+We retain \(N\) on passing to a subset. The original speeds may have
+any common divisor. Strict avoidance can have measure zero even
+when equality is attained, as for \(1,\dots,N-1\) at time \(1/N\).
+
+\begin{question}[Half-table assertion H]\label{q:H}
+Do absolute \(K,\rho_0,c_0>0\) exist such that, for all sufficiently
+large \(N\), if \(|V|\le N\) and \(G_N(V)<c_0\), every prescribed
+\(\lceil N/2\rceil\)-subset contains at least \(\rho_0N^2\) ordered
+distinct pairs of reduced height at most \(KN\)?
+\end{question}
+
+The whole-table theorem in \cite[Theorem 1.2]{main} uses
+\(L<N^{2.856}\). This supplement changes neither its exponent nor
+a distance bound. H and the general conjecture remain open.
+
+\input{sections/halves}
+\input{sections/returns}
+\input{sections/progressions}
+\input{sections/models}
+\input{sections/auxiliary}
+\input{sections/spectrum}
+\input{sections/sampling}
+\input{sections/closing}
+\end{document}
