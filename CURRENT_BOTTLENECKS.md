@@ -1,6 +1,8 @@
 # Where the argument stops
 
-[Full analysis with examples](open-problems/current-bottlenecks.pdf) · [Two exact cancellation questions](OPEN_PROBLEMS.md) · [Failed approaches](FAILED_APPROACHES.md) · [Historical scope checks](verification/independent-audits/12-scopes/audit.md)
+[Full analysis with examples](open-problems/current-bottlenecks.pdf) · [Cancellation questions](OPEN_PROBLEMS.md) · [Failed approaches](FAILED_APPROACHES.md) · [Historical scope checks](verification/independent-audits/12-scopes/audit.md)
+
+**Supplement 1.** [Question 4.3](supplements/half-cuts/README.md#the-missing-estimate) asks for a signed estimate at actual returns of one row when at least two other rows hit. All use one time. The two extra centres may coincide. Bounds for separate pairs leave that joint term and its negative baseline uncontrolled. Appendix C localizes effective multipliers on the polynomial representative. It does not force the reduced heights of speed pairs to be linear.
 
 ## What would most change the proof?
 

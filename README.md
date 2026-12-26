@@ -6,6 +6,8 @@
 
 [**Four-page research summary**](research-summary/Jiaxuan_Ren_LRC_Research_Summary.pdf) · [**Full paper and proofs**](papers/main-paper.pdf) · [Proof guide](PROOF_DEPENDENCIES.md) · [Open problem](OPEN_PROBLEMS.md) · [Verification](VERIFICATION_STATUS.md)
 
+**26 December 2026 · [Supplement 1](supplements/half-cuts/README.md)** — [Random Halves and Simultaneous Returns (PDF)](supplements/half-cuts/half-cuts.pdf). On a sequence extracted from a hypothetical failure of the half-table assertion H, one random ordering forces positive excess hits for every near-half prefix with exponentially small exceptional probability. The reverse estimate is open. [What the counterexamples refute](supplements/half-cuts/REVIEW.md#counterexamples-and-exclusions) · [Reproduce the checks](supplements/half-cuts/README.md#reproduce)
+
 ## What must a near cover look like?
 
 Take $n$ distinct positive integer speeds $V$ relative to a stationary observer. Starting from the same point of the unit circle, can they all be at distance at least $1/(n+1)$ from the observer at a common time? Write $`\lVert x\rVert`$ for distance to the nearest integer.
@@ -36,6 +38,7 @@ The gain from $2.93832$ to $2.856$ reduces the pair-height cutoff by a factor $`
 | Where is the full proof? | [Arithmetic structure and height bounds](papers/main-paper.pdf) | 342 | [TeX](papers/main-paper.tex) · [Sections](proofs/main-theorem/) |
 | What came from arithmetic tensor geometry? | [First-order information and joint estimates](papers/arithmetic-methods.pdf) | 30 | [TeX](papers/arithmetic-methods.tex) |
 | What can one sparse sample tell us? | [Sparse sampling of minimal near covers](papers/sparse-sampling.pdf) | 8 | [TeX](papers/sparse-sampling.tex) |
+| What happens on the holes of the complementary rows? | [Random halves and simultaneous returns](supplements/half-cuts/half-cuts.pdf) | 34 | [TeX](supplements/half-cuts/half-cuts.tex) · [Review](supplements/half-cuts/REVIEW.md) |
 | Which tools work independently? | [Auxiliary arithmetic and analytic tools](papers/auxiliary-tools.pdf) | 27 | [TeX](papers/auxiliary-tools.tex) |
 | Which signed estimate would suffice? | [A residual discrepancy problem](open-problems/residual-discrepancy.pdf) | 58 | [TeX](open-problems/residual-discrepancy.tex) |
 | Where do the known approaches lose information? | [Current bottlenecks](open-problems/current-bottlenecks.pdf) | 27 | [TeX](open-problems/current-bottlenecks.tex) |
@@ -51,7 +54,9 @@ OpenAI's [Family 385 manuscripts](https://github.com/openai/math/tree/d8a83e95f2
 
 The dashed arrow records inspiration. The proof uses no Family 385 theorem, ABC inequality or conjectural Vojta estimate. It does use substantial results on sets of integers, homogeneous dynamics and uniformity. See the [technical comparison](papers/arithmetic-methods.pdf), [version and page checks](references/arithmetic-sources.md), [external inputs](EXTERNAL_DEPENDENCIES.md) and [TikZ source](figures/arithmetic-method-transfer/route.tex).
 
-## Two ways to approach the remaining question
+## Three ways to approach the remaining question
+
+**Random halves.** At half size, the expected excess over the cuts is determined up to $O(1/N)$ by a signed average over actual integer returns. After removing nearby ratios separately for each probe, an upper estimate for the remaining simultaneous hits would suffice to rule out failure of H. Its sign is unknown. The integer example refutes a raw Fourier multiplicity bound. The positive excess for every half in the interval example uses fast returns with unrestricted spacing. Neither refutes H or the conjecture. [Open estimate](supplements/half-cuts/README.md#the-missing-estimate) · [Proof and scopes](supplements/half-cuts/REVIEW.md)
 
 **Actual endpoints.** Can the same positive density of pairs be forced inside every prescribed half at height $KN$? Failure would force a signed bias of order $N$ on a finite list of tests at actual endpoints of time intervals. One suitable cut with simultaneous $o(N)$ bounds on this list, along a subsequence of each candidate sequence, would contradict that conclusion. The relevant Fourier multipliers are already between $dN$ and $CN$. Controlling those multipliers leaves the speed ratios undetermined. [Exact question](OPEN_PROBLEMS.md) · [Reduction](open-problems/residual-discrepancy.pdf)
 
@@ -70,6 +75,7 @@ To reproduce the current finite checks and the catalogue consistency tests, use 
 ~~~sh
 python -I -B -X utf8 verification/replay.py current
 python -I -B -X utf8 data/check_catalogue.py
+python -I -B -X utf8 supplements/half-cuts/verify.py
 ~~~
 
 ## Previous edition, citation and acknowledgements

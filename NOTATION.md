@@ -2,6 +2,10 @@
 
 [Research handoff](RESEARCH_HANDOFF.md) · [Proof guide](PROOF_DEPENDENCIES.md) · [Historical index](THEOREM_INDEX.md)
 
+## Supplement 1
+
+In [Random Halves and Simultaneous Returns](supplements/half-cuts/README.md) write $W=R\sqcup S$ for the extracted table, $M=|R|$ and $Y\subseteq R$ for a prefix of a uniform permutation of $R$. Its complement is $A=W\setminus Y$. The half size is $`\lceil N/2\rceil`$, with $N$ fixed on taking a subset. $Z_Y$ counts every hitting row and $C_Y$ counts distinct active rational centres. Both discrepancies subtract $2|Y|/N$, even for the centre count. The Bernoulli experiment in Appendix D samples the whole table. The cut and the probability space in the earlier endpoint paper have their own conventions.
+
 ## Two questions about the circle
 
 All starts coincide. The relative velocities are the **distinct positive integers** in a set $V$. A row consists of the intervals belonging to one speed. In this edition $`n=\#V`$ counts speeds relative to an observer, so the usual runner count is $n+1$. Fix $`N\ge n`$ separately. Deletions leave $N$ unchanged.

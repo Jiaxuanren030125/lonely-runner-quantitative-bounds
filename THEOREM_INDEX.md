@@ -6,6 +6,18 @@ This historical index covers **L-01 through L-483** and **54 selected companion 
 
 **The general Lonely Runner Conjecture is open.** The distinction between a result about the whole table, a result inside a prescribed subset and a statement about a particular extracted sequence matters throughout.
 
+## Supplement 1 · Beyond the historical catalogue
+
+The [supplement index](supplements/half-cuts/README.md) is separate from the 537 records through R019. References here use the numbering of the [new paper](supplements/half-cuts/half-cuts.pdf).
+
+| Item | Status and scope |
+| --- | --- |
+| Theorem 1.2 and Lemma 3.2 | Positive excess for near-half prefixes under the extraction inputs. Fixed-size variance bound for arbitrary tables with a sampling margin |
+| Theorem 4.1 and Proposition 4.2 | Equivalence before deletion, then a one-sided finite bound. [Question 4.3](supplements/half-cuts/README.md) remains open |
+| Theorems 6.1, 7.1 and A.3 | Simultaneous approximation for random progression samples and separate bounds for specified arithmetic structures |
+| Examples 7.3, 8.1 and 8.2 | [An integer multiplicity counterexample and two relaxed models](supplements/half-cuts/REVIEW.md) |
+| Propositions B.1, C.3 and Theorems C.1, D.1 | Period estimates, a bound involving the actual prefix weights, a necessary spectral condition and a separate unmarked sampling test |
+
 ## Six starting points
 
 | Question | Entry and scope |

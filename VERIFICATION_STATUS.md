@@ -7,7 +7,15 @@ The principal claim is a **written research proof with internal AI-assisted revi
 
 [Proof guide](PROOF_DEPENDENCIES.md) · [17 internal reports](verification/independent-audits/README.md) · [Reproduction](REPRODUCIBILITY.md) · [Evidence register](data/evidence-register.md)
 
-## Findings by claim
+## Supplement 1 · 26 December 2026 UTC
+
+[Review by argument](supplements/half-cuts/REVIEW.md) · [Counterexample scopes](supplements/half-cuts/REVIEW.md#counterexamples-and-exclusions) · [Supplement reproduction](REPRODUCIBILITY.md#supplement-1)
+
+The [new paper](supplements/half-cuts/half-cuts.pdf) gives a necessary condition on the sequences extracted from a putative failure of H. The derivations underwent separate internal checks under the stated inputs. The sign in Question 4.3 remains unproved. Example 7.3 refutes a squared-tail inference for genuine integer speeds. Example 8.2 removes the equal-spacing requirement on fast returns. Neither provides a counterexample to H or LRC.
+
+All five finite replays passed. The 34 supplement pages were rendered and visually examined. A separate build reproduced the text on every page. The issued PDF has 145 resolved internal link annotations with all fonts embedded. The [supplement manifest](supplements/half-cuts/SHA256SUMS.txt) is separate from the eight-document inventory below.
+
+## Findings by claim in the base edition
 
 | Claim | Status in this edition | Review boundary |
 | --- | --- | --- |

@@ -1,5 +1,9 @@
 # Research edition 2.0 file inventory
 
+**Supplement 1, 26 December 2026.** The [supplement directory](supplements/half-cuts/README.md) contains 22 files named in its [own manifest](supplements/half-cuts/SHA256SUMS.txt) and that manifest itself. It is additional to the original file list below. The base manifest reflects updated documentation. The [initial 2.0 inventory and checksums](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/tree/8d789ee11fa8f16db5ca26dd60f407477e5c295a) remain available.
+
+## Base edition of 17 December 2026
+
 This list covers **222 files** in the update. Of these, 219 are additions. The updated files are the landing page and the two citation records. All other files of the [previous revision](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/tree/1e0dd558a77ad718ff046ba786ff756b3c0e71a8) are preserved.
 
 See the [SHA-256 manifest](SHA256SUMS-v2.txt) and [reproduction guide](REPRODUCIBILITY.md). The manifest covers this inventory and every listed file except itself. Each published PDF includes its own mathematical scope.

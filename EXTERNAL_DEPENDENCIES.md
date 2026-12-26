@@ -4,6 +4,10 @@
 
 [Source statements, page numbers and checks of the hypotheses](references/external-inputs.md) · [Bibliography](references/bibliography.bib) · [Proof guide](PROOF_DEPENDENCIES.md)
 
+## Supplement 1
+
+The [new proof chain](supplements/half-cuts/REVIEW.md#main-proof-chain) imports the extraction, retained first moment and shortening estimates of the endpoint paper. Appendix C also uses its selected-pair factorisation and Theorem 13.1, including the variance estimate of Koukoulopoulos, Maynard and Yang. The obstruction in Appendix B uses three earlier project statements as explicit inputs. The independent results on progression samples do not assume a failure of H. The supplement uses no new AI manuscript as a theorem.
+
 ## Where another result is needed
 
 | Part of the argument | Input | What needs to be checked |

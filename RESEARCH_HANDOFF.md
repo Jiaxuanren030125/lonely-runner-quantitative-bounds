@@ -1,14 +1,15 @@
 # Research handoff
 
-**Edition 2.0 · 17 December 2026 UTC · Jiaxuan Ren**
+**Edition 2.0 with Supplement 1 · 26 December 2026 UTC · Jiaxuan Ren**
 
-The general Lonely Runner Conjecture is unresolved in this project. The latest investigations concern what a small sample reveals about the whole table, and what an actual endpoint remembers about the other hit intervals.
+The general Lonely Runner Conjecture is unresolved in this project. The latest work asks how the actual simultaneous returns of several rows affect the excess on holes of the complementary table. [Read the new result and open estimate](supplements/half-cuts/README.md).
 
 ## Choose an entry point
 
 | Goal | First reading | Independent check |
 | --- | --- | --- |
 | Understand the question quickly | [Four-page summary](research-summary/Jiaxuan_Ren_LRC_Research_Summary.pdf) | [Scope check](verification/independent-audits/16-summary/audit.md) |
+| Check the new necessary condition | [Supplement 1](supplements/half-cuts/half-cuts.pdf), pp. 1–8 | [Review and exclusions](supplements/half-cuts/REVIEW.md) and [five exact checks](supplements/half-cuts/verify.py) |
 | Check the central structural result | [Monograph](papers/main-paper.pdf), pp. 5–8 and 299–300, then [three proof inputs](PROOF_DEPENDENCIES.md) | [Review directory](verification/independent-audits/README.md) and [external hypotheses](references/external-inputs.md) |
 | Review a short independent result | [Sparse sampling](papers/sparse-sampling.pdf), Theorems 1.1 and 1.2 | [Interpolation and sampling audit](verification/independent-audits/11-sampling/audit.md) |
 | Work on the main remaining problem | [Endpoint tests](OPEN_PROBLEMS.md) and [full paper](open-problems/residual-discrepancy.pdf), §§1, 11, 12, 15 | [Endpoint audit](verification/independent-audits/10-discrepancy/audit.md) |
@@ -16,6 +17,10 @@ The general Lonely Runner Conjecture is unresolved in this project. The latest i
 | Find a prior construction | [History](THEOREM_INDEX.md), [evidence register](data/evidence-register.md) and [counterexamples](FAILED_APPROACHES.md) | [Literature comparisons](references/literature-review.md) |
 
 ## What a successor should test first
+
+The most direct new target is [Question 4.3](supplements/half-cuts/README.md#the-missing-estimate). Start with the fixed sampling fraction determined by the extracted residual group. Compute the joint hits using the same actual return label and displacement for every row, retain their full multiplicities and subtract the time mean. Control the sign after deleting the nearby ratios separately for each probe. The two additional hits need not be at different centres. An estimate for raw frequency multiplicities alone cannot be assumed, as [Example 7.3](supplements/half-cuts/REVIEW.md#integer-speeds-and-large-raw-multiplicity) shows.
+
+### Other approaches in the base edition
 
 An economical first project is to rederive the sampling argument from its deletion hypothesis. The same interpolation parameter must work for an entire batch. Then ask whether the necessary simultaneous bias can be ruled out **for all markings of a single random sample** with positive probability. A saving for a predetermined marking, or for most markings, does not suffice.
 

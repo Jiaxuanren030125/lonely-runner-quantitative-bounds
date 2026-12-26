@@ -2,6 +2,17 @@
 
 A failed inference can leave the underlying conjecture entirely open. This register separates explicit counterexamples from estimates that lose information and questions requiring stronger hypotheses. Section numbers refer to [Current Bottlenecks](open-problems/current-bottlenecks.pdf). Historical record numbers are searchable in the [theorem index](THEOREM_INDEX.md). See also the [verification status](VERIFICATION_STATUS.md) for the scope of the internal checks.
 
+## Supplement 1 · What the new examples rule out
+
+| Example | Inference that fails | Limitation |
+| --- | --- | --- |
+| [7.3 · Integer speeds](supplements/half-cuts/sections/progressions.tex) | Low probe energy and few low-height cross-pairs do not imply a vanishing squared tail of raw Fourier multiplicities. At $K=1/4$ the normalized tail has lower limit at least $21/320$ at every fixed cutoff | The signed discrepancy tends to zero and there is an explicit qualifying time |
+| [8.1–8.2 · Events and intervals](supplements/half-cuts/sections/models.tex) | The stated pair laws and local coverage conditions cannot force small excess on a half. Example 8.2 gives a limit of $0.12713879\ldots$ uniformly over half cuts | The fast schedules in the interval model need not be equally spaced. The event model has no integer-speed representation requirement |
+| [§C.5 · Arbitrary weights](supplements/half-cuts/sections/weights.tex) | Replacing actual prefix coefficients by arbitrary nonnegative weights of norm at most one can saturate the upper bound even for a small mixed term | Near coverage is omitted. No lower bound for the actual coefficients follows |
+| [§D.1 · Sparse error scale](supplements/half-cuts/sections/stress.tex) | Small fixed-density means and low energy with all pairs far do not guarantee the proposed sparse-grid error threshold | The avoidance measure is bounded away from zero |
+
+These examples have different hypotheses. They furnish no counterexample to H, the signed estimate of Question 4.3 or the general conjecture. The [review record](supplements/half-cuts/REVIEW.md#counterexamples-and-exclusions) also describes the separate obstruction to the two common-denominator assumptions in (B.4).
+
 ## Conventions
 
 There are $`n\le N`$ distinct positive integer speeds, starting together. Write $`G_N`$ for the proportion of times when all distances to the nearest integer strictly exceed $`1/N`$, and $M$ for the largest attainable minimum distance. A near cover is a sequence with $`N\to\infty`$ and $`G_N\to0`$. It is minimal if deleting any fixed positive proportion of $N$ rows forces $`G_N`$ to stay bounded below by a positive constant, with the old $N$ unchanged.

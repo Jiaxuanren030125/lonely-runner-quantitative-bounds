@@ -2,6 +2,10 @@
 
 [Main paper](papers/main-paper.pdf) · [Full source](papers/main-paper.tex) · [Internal reviews](verification/independent-audits/README.md) · [Inputs from the literature](EXTERNAL_DEPENDENCIES.md) · [Notation](NOTATION.md)
 
+## Where Supplement 1 enters
+
+The [new argument](supplements/half-cuts/REVIEW.md#main-proof-chain) starts from the extraction in Proposition 4.3 of the endpoint paper. The first-moment and shortening inputs give a positive surplus, then sampling and concentration give Theorem 1.2 of the supplement. Theorem 4.1 and Proposition 4.2 convert this to a necessary sign constraint. The opposite estimate in Question 4.3 is open. No step of the original pair-height theorem below uses the supplement.
+
 ## A short route through 342 pages
 
 The main statement is **Theorem 1.2**, p. 5. Read **§38**, pp. 299–300, for the final assembly. It uses exactly three interfaces described below. Numbered proof components are included in the TeX driver. Statements, proofs and bibliographies are present in the PDF. Historical research notes are unnecessary for this argument.

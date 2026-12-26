@@ -6,7 +6,13 @@
 
 The half-table assertion **H** asks for absolute $`K,\rho_0,c_0\gt 0`$ such that, for all sufficiently large integers $N$, for every set $V$ of at most $N$ distinct positive integer speeds with $`G_N(V)\lt c_0`$, **each** $`A\subseteq V`$ of size $`\lceil N/2\rceil`$ contains at least $`\rho_0 N^2`$ ordered distinct pairs with $`L\le KN`$. This assertion is open. Theorem 1.2 of the main paper counts pairs at height below $`N^{2.856}`$ on the whole table.
 
-## One estimate that would suffice
+## A signed return problem from Supplement 1
+
+[Question 4.3, page 7](supplements/half-cuts/half-cuts.pdf) concerns a half chosen inside the residual group after extraction. Keep all original return labels and the same displacement for the other rows. The statistic averages a conditional excess minus its time mean. Can its lower limit be made nonpositive after deleting each probe's nearby ratios with a sufficiently slow cutoff? The [formula and quantifiers](supplements/half-cuts/README.md#the-missing-estimate) specify the weight and the order of choices.
+
+Theorem 1.2 of the supplement gives a positive lower bound outside an exponentially small exceptional event. A subexponential fraction of unshortened halves with a vanishing upper bound along a subsequence would suffice for a contradiction. One isolated half could be much rarer. Theorem 4.1 identifies an equivalent test **before** deletion. Proposition 4.2 supplies only one direction afterwards. This experiment uses a different cut from the endpoint problem below. [Dependency and review notes](supplements/half-cuts/REVIEW.md#main-proof-chain)
+
+## An endpoint estimate that would suffice
 
 Failure of H gives an extracted sequence with the following data. The [endpoint paper, Definition 1.2 and Theorem 1.3](open-problems/residual-discrepancy.pdf), specifies the allowed cutoffs and exceptions. Take a minimal near cover $`W=Z\sqcup W_f`$ of polynomial common height after dividing by its gcd. Keep the original $N$. For a speed scale $`T\gg N`$,
 

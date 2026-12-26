@@ -1,5 +1,11 @@
 # Edition history
 
+## 2.0 · Supplement 1 · 26 December 2026 UTC
+
+[Random Halves and Simultaneous Returns](supplements/half-cuts/README.md) adds a 34-page paper, its LaTeX sources, [internal review and scope notes](supplements/half-cuts/REVIEW.md), five finite checks and a separate [manifest](supplements/half-cuts/SHA256SUMS.txt). Theorem 1.2 is conditional on the extraction in §2. The sign in Question 4.3, H and the general conjecture are open.
+
+The eight earlier PDFs, source proofs and 537 historical entries are unchanged. Only the changed navigation and scope documents have updated hashes in the base manifest. The [previous manifest at 8d789ee](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/8d789ee11fa8f16db5ca26dd60f407477e5c295a/SHA256SUMS-v2.txt) remains available. There is no change to the exponent, the distance bounds or the licensing terms.
+
 ## 2.0 · 17 December 2026 UTC
 
 A new [monograph](papers/main-paper.pdf) gives a written argument for a whole-table restriction at reduced height $`N^{2.856}`$. It combines the applicable results in one proof, including two earlier studies in appendices. The [arithmetic report](papers/arithmetic-methods.pdf) distinguishes the role of first-order information at actual rational points from the external theorems that motivated the investigation.

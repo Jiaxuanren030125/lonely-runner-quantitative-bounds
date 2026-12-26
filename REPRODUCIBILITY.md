@@ -14,7 +14,18 @@ python -I -B -X utf8 data/check_catalogue.py
 
 Record the commit hash for any report. For a historical replay, check out the exact revision that was cited. The [edition manifest](SHA256SUMS-v2.txt) covers each file listed for edition 2.0 other than the manifest itself. The checker compares bytes and validates the PDF inventory. It ignores extra local and first-edition files. The catalogue check validates identifiers, edge endpoints, ordering, reversals, rendered records and graph data. It does not verify mathematical implications.
 
-## Finite calculations
+## Supplement 1
+
+The [separate manifest](supplements/half-cuts/SHA256SUMS.txt) covers 22 files under `supplements/half-cuts/`, excluding itself. Run one of the following commands. The second also builds a fresh PDF and log under `build/half-cuts/` using Tectonic. The eight base PDFs and their builder are unchanged.
+
+~~~sh
+python -I -B -X utf8 supplements/half-cuts/verify.py
+python -I -B -X utf8 supplements/half-cuts/verify.py --build
+~~~
+
+The checks use only the Python standard library. See [coverage and reference counts](supplements/half-cuts/REVIEW.md#exact-finite-checks). The published and rebuilt PDFs may differ in metadata and file identifiers. Compare the mathematical text and page images when checking a fresh build.
+
+## Finite calculations for the base edition
 
 Use CPython 3.11 or later. The reference run used CPython 3.12.5 with assertions enabled. These commands use the standard library and need no network connection.
 
