@@ -1,0 +1,63 @@
+\subsection{Why arbitrary square-summable weights can mislead}
+
+Here we deliberately omit near coverage. Take \(8\mid N\),
+\(S=\{1,\ldots,N/8\}\), \(J=\lceil\log N\rceil^2,\ T_0=NJ\).
+Sample \(3N/4\) rows without replacement from \([T_0,2T_0)\cap\Z\)
+as \(R\). We can fix tables satisfying \eqref{eq:sparse} even with
+\(K=\sqrt J\), with \(G_N(W)\gg1\), and with
+\(\E_Y|\mathcal B_{\rm mix}|\to0\) for \(m=N/2\). Nevertheless
+for \(B_0\ge8,\ \alpha\le1/2,\ \beta\ge7,\ D_N=\sqrt J\),
+using \(g_1=1,L_1=N/8\),
+\begin{equation}\label{eq:relaxed}
+ \sup_{c\ge0,\ \|c\|_2\le1}\mathcal L_N(c)\ge9/16-o(1).
+\end{equation}
+
+Indeed the expected additive energy is \(O(N^4/T_0+N^2)\), by
+fixing three rows when indices are distinct and counting repetitions
+separately. A low pair must share a divisor at least \(\sqrt J\).
+Counting multiples in both intervals and summing \(O(N^2/d^2)\)
+gives \(O(N^2/\sqrt J)\) such pairs in expectation.
+Write \(p(t)\) for the pool's hit fraction. Since \(\E p=2/N\),
+at least half the circle has \(F_S=1,\ p\le8/N\). There the chance
+of no sample hit is at least \((1-16/N)^{3N/4}\) eventually.
+Thus positive avoidance can be imposed together with events whose
+probability tends to one.
+
+For two independent pool draws \(v,w\) the expected gcd is
+\(O(\log(2T_0))\) by summing \(d(2/d)^2\).
+Conditioning on the faster phase gives
+\(|\Cov(B_v,B_w)|\le4/(NL(v,w))\), also valid on the diagonal.
+Thus \(\|Np-2\|_2^2\ll\log(2T_0)/J=o(1)\).
+For \(f=D_S-\E D_S\), \(\E[fp^2]=o(N^{-2})\).
+The mean equal-centre length \(2/(NL(v,w))\) is also \(o(N^{-2})\).
+If \(I^\ne_{vw}\) indicates distinct-centre joint hits,
+\(a_{vw}=\E[fI^\ne_{vw}]\) has mean \(o(N^{-2})\) even without
+replacement, since \(a_{vv}=0\), and \(|a_{vw}|\le4/N^2\).
+Drawing \(R,Y\) amounts to choosing \(Y,X\) successively.
+The sum over \(Y\times X\) has mean \(o(1)\) and variance \(O(1/N)\)
+by the exchange martingale, since an exchange changes \(O(N)\)
+terms by \(O(N^{-2})\). Hence with high probability over \(R\)
+its conditional mean absolute value tends to zero, by Markov
+with a slowly decreasing threshold.
+
+On the same tables we can require the summed equal-centre length
+over distinct rows of \(R\) to be \(o(1)\) by the gcd estimate.
+Uniformly for these cuts \(\E U=2|Y|/N+o(1)\) and
+\(\E C_X=2|X|/N+o(1)\). The raw sum of \(I^\ne_{vw}\) over
+\(Y\times X\) dominates \(UC_X\). Its integral is at most
+\(4|Y||X|/N^2\), and that of \(UC_X\) equals this up to \(o(1)\)
+by the selected-pair estimate. Thus the absolute mean conclusion
+transfers to \(\mathcal B_{\rm mix}\).
+
+Finally \(\Omega_0\) contains \(0<|k|\le N^2\). For every high pair
+take \(d=e=1,\ 2N\le u\le3N\) and
+\(u'=-\operatorname{round}(uv/w)-h\) with
+\(1\le h\le\lfloor N^2/(4T_0)\rfloor\). Both multipliers qualify and
+\(0<|uv+u'w|\le N^2\). Distinct choices give distinct frequencies,
+since a nonzero homogeneous difference has maximum coordinate
+at least \(L(v,w)>\sqrt J\,N\), whereas the coordinate ranges
+are \(O(N)\). There are \(\gg N^2/J\) choices. Weighting
+\(0<|k|\le N^2\) by \(1/(\sqrt2 N)\) and all other frequencies by
+zero saturates the minimum on these pairs. This proves
+\eqref{eq:relaxed} and says nothing against the actual coefficients
+in \eqref{eq:mixbound} or against a bound assuming near coverage.

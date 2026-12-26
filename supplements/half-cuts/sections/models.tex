@@ -1,0 +1,282 @@
+\section{What pair laws cannot exclude}\label{sec:models}
+
+We now change the class of objects. In the first model a row is a
+marked event. In the second it is a union of equal-length intervals
+or a genuine slow integer row. In neither construction are all rows
+integer speeds. The conclusion being tested is whether the indicated
+local moment and coverage properties alone force a small half-cut
+excess. They do not.
+
+\subsection{A bound and an exact event model}
+
+Let \(K=Z_R\), \(\PP(F_S=1)\to\beta>0\),
+\(m=\lceil N/2\rceil\), \(m/M\to x<1\). Suppose, conditionally on
+\(F_S=1\), that \(\PP(K=0)=o(1)\), \(\E K\to\mu>1\) and
+\(\limsup\E(K)_2\le\nu<\infty\). Write \(\ell_x\) for the linear
+interpolant through \((k,x^k)\), \(k=2,3,\ldots\).
+Then
+\begin{equation}\label{eq:jensen}
+ \liminf\E_Y\Delta(Y)\ge
+   \beta(\mu-1)\ell_x\!\left(\frac{\nu}{\mu-1}\right).
+\end{equation}
+Indeed the conditional weights \((k-1)\PP(K=k\mid F_S=1)\)
+at \(k\ge2\) have total mass tending to \(\mu-1\), and their
+first moment is the conditional second factorial moment.
+Apply Jensen's inequality to the decreasing convex interpolant.
+In \eqref{eq:averages} one may replace \(h_k\) by \(x^k\) in the
+limit, first using bounded \(k\), then the tail
+\(\sup_{k>J}(k+2)q^k\to0\) for \(x<q<1\).
+This calculation needs a bound on the \emph{raw} second moment.
+Lemma~\ref{lem:diff} alone would not give that bound.
+
+\begin{example}[Pairwise independent marked events]\label{ex:events}
+Suppose \(4\mid N,\ M=3N/4,\ |S|=N/4\) and \(N\) is large.
+Choose \(L=Z_S\) on \(\{0,1,2\}\) with mean \(1/2\) and
+\(\E(L)_2=1/4-1/N\). Then \(\beta_N=\PP(L=0)=5/8-1/(2N)\).
+In each branch below the conditional mean and second factorial
+moment of \(K\) are \(\mu=3/2\) and \(\nu_N=9/4-3/N\).
+With \(p_j=\PP(K=j\mid L)\), prescribe the following laws.
+\begin{itemize}
+\item For \(L=0\), fix \(0<e<1/24\). Set
+\(p_2=e,\ p_4=1/12-e+1/N,\ p_5=1/16+e/2-3/(4N)\),
+and put all remaining mass at \(1\).
+\item For \(L>0\), set \(p_3=(\nu_N-\mu)/3,\ p_2=(2\mu-\nu_N)/2\),
+and put all remaining mass at \(0\).
+\end{itemize}
+Select hit labels uniformly without replacement within each group
+and independently between groups given the counts. Substitution
+verifies the two moments. The single and ordered distinct-pair
+probabilities are \(2/N\) and \(4/N^2\) by division by the respective
+numbers of labels or ordered pairs. For the \(R\) labels this holds
+given the labelled \(S\) configuration. Coverage is exact, \(K+L\le5\),
+and both single-hit types have probabilities bounded away from zero.
+Uniform labels on those events imply positive avoidance after deleting
+any fixed fraction of \(N\) labels.
+\end{example}
+
+Give each active row a mark in \([-1,1]\). A width \(v\in[0,1]\)
+retains marks in \([-v,v]\). Give the \(S\) marks and, for \(L>0\),
+the \(R\) marks independent uniform distributions. On \(L=0\) put
+\(r=e/4\) and let \(J\) count the marks in \(|z|>1-r\). Define
+\(a_2=(3\mu-\nu_N)r/2,\ a_4=(\nu_N-\mu)r/2\).
+The nonzero-\(J\) conditional masses at \((K,J)=(2,2),(2,1),(4,1)\)
+are, respectively,
+\[
+ \nu_N r^2/2,\qquad a_2-\nu_N r^2,\qquad a_4 .
+\]
+Put the remaining mass in each \(K\) at \(J=0\). These choices
+fit for large \(N\), since \(\nu_N r^2<a_2<e\) and \(a_4<p_4\).
+Choose the edge labels uniformly and the marks independently within
+their assigned regions. The identities
+\[
+ \E[J\mid L=0]=\mu r,\qquad
+ \E[(K-1)J\mid L=0]=\nu_Nr,\qquad
+ \E[(J)_2\mid L=0]=\nu_N r^2
+\]
+give all four ordered edge and interior masses of the product law.
+Thus the fast-label pair laws persist for every choice of widths,
+also given the marked background. Shortening any subset of fast rows
+by \(0<s\le r\) cannot remove a sole hit on a background hole.
+The pair law bounds the uncovered measure by \(\beta_N\nu_N s^2/2\).
+
+At \(m=N/2\), \(x=2/3\). Every cut has the same value by symmetry,
+and its limit is
+\[
+ \frac58\left[e x^2+3(1/12-e)x^4+4(1/16+e/2)x^5\right]
+     =\frac{25}{486}+\frac{35e}{486}.
+\]
+The bound in \eqref{eq:jensen} is \(25/486\) here. Sending
+\(e\downarrow0\) after taking the limit proves sharpness as an
+infimum for these moments. The allowed shortening range shrinks with
+\(e\). This is an event model with no required arithmetic structure.
+
+\subsection{An interval model on the actual circle}\label{sec:interval}
+
+\begin{example}[Genuine slow rows, free fast schedules]\label{ex:interval}
+For \(56\mid N\), let \(S=\{1,\ldots,N/56\}\) be genuine speeds.
+There is a construction with \(M=55N/56\) further labels, each a
+union of the same number of equal-length intervals of total measure
+\(2/N\). It covers the circle and satisfies proportional deletion
+minimality, the pair comparisons and the shortening estimate specified
+below. Uniformly over \emph{all} \(N/2\)-subsets \(Y\) of those labels,
+\begin{equation}\label{eq:interval}
+ \Delta(Y)\ \longrightarrow\
+ \left(1-\frac3{14\pi^2}\right)
+     \frac{158285094563439}{1217948187500000}
+      =0.12713879\ldots .
+\end{equation}
+No equal-spacing rule is imposed on returns of a given fast label.
+\end{example}
+
+\paragraph{Local laws.}
+In local units each fast interval lasts one unit. Use a period of
+length \(7/5\) divided into seven cells of length \(1/5\).
+For law \(P_0\), given the string \(a_0\cdots a_6\), place \(a_j\)
+starts independently uniformly within cell \(j\) and repeat the
+period, observing at a uniform phase. The table gives numerator
+weights, numbers of starts and ordered products
+\(D_0=\sum_j(a_j)_2,\ D_d=\sum_j a_ja_{j+d}\) for \(d>0\) modulo seven.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Counts & Weight & Starts & \(D_0\) & \(D_1\) & \(D_2\) & \(D_3\)\\
+\midrule
+\texttt{0001222}&175&7&6&10&6&2\\
+\texttt{0001001}&3416&2&0&0&0&1\\
+\texttt{0010402}&105&7&14&0&12&2\\
+\texttt{0001231}&278&7&8&11&5&1\\
+\texttt{0010101}&490&3&0&0&2&1\\
+\texttt{0120202}&16&7&6&2&10&6\\
+\midrule
+Weighted totals&4480&12320&4840&4840&4840&4840\\
+\bottomrule
+\end{tabular}
+\end{center}
+Gaps in occupied cell indices are at most four, so actual gaps
+between starts are at most one. The intervals always cover.
+Averaging over cyclic position gives cell mean \(11/28\) and
+ordered cell factorial products \(121/784\), including distinct
+points within one cell. Thus the intensity is \(u=55/28\), and the
+ordered distinct-point second density is \(u^2\) on the period circle.
+A window of length one projects injectively there, so the same
+densities apply to subintervals of the two ages. The two-start
+pattern has a single active interval for a fraction \(4/7\) of its
+period, since its coverage is complete and its mean count is \(10/7\).
+
+In law \(P_1\) choose \(0,3,4\) starts with probabilities
+\(49/192,44/192,99/192\), respectively, uniform independently on
+the period circle. The mean number of starts is \(11/4\) and its
+second factorial moment is \((11/4)^2\), so both local densities
+agree with \(P_0\). Law \(P_1\) includes empty periods.
+
+\paragraph{A deterministic schedule.}
+Replace the continuous laws by rational mixtures on \(N\) equally
+spaced midpoints per cell. Sample without replacement within each
+cell of \(P_0\) and on all \(7N\) midpoints for \(P_1\). Rounding
+independent positions and conditioning away coincidences changes
+any bounded count test or fixed interval-age test by \(O(1/N)\)
+in period average. Indeed the collision probability is \(O(1/N)\),
+and moving at most seven endpoints by \(O(1/N)\) has that cost in
+uniform time. Rotate each \(P_0\) pattern to begin in an occupied
+cell. Period averages are unchanged.
+
+Let \(b=\lfloor M/21\rfloor\) and call \(b\) repetitions of a single
+pattern a run. Assign an ordered tuple of \(7b\) distinct labels to
+a run, seven slots per period, using the first slots in that group
+for its ordered starts. The directed graph on all such tuples with
+edges between disjoint tuples in both directions is regular and
+strongly connected, since any two tuples admit a third disjoint from
+both. An Euler tour, taking the tail of each edge as a run, uses every
+tuple equally often and ensures disjoint adjacent tuples, including
+wraparound. Use the same tour with the same starting edge for each
+pattern. Concatenate tours to realize the two rational mixtures,
+clearing denominators with equal total lengths for the two block
+types. Both blocks have the same number of starts per label by tuple
+symmetry and the matching mean \(11/4\). A label occurs at most once
+in a run and is absent in the adjacent runs, hence has no self-overlap.
+Observation windows crossing run boundaries occupy \(O(1/N)\) time.
+There are at most fourteen active fast intervals there and at most
+seven elsewhere.
+
+Scale the two block types to one duration \(h_N\le N^{-6}\) dividing
+every positive gap between successive slow endpoints. This is possible
+since these endpoints are rational. Allow at least three blocks per gap.
+Place \(P_0\) blocks on slow holes and in the block immediately
+preceding each such hole, using \(P_1\) elsewhere. The extra blocks cost
+\(O(N^2h_N)\) in time. Consecutive \(P_0\) runs have start gaps at
+most one even across a join, by the occupied first cell and at most
+three trailing empty cells. A common positive irrational translation
+smaller than \(1/100\) of one fast interval length preserves coverage
+by the preceding block and prevents coincidence with slow centres.
+Fast midpoints were distinct and rational before translation.
+Each fast label has measure exactly \(u/M=2/N\).
+
+\paragraph{Scope of the pair comparisons.}
+Take any deterministic widths \(r_i\in[0,1]\), using the middle
+fraction \(r_i\) of each fast interval. The sum over labels of the
+absolute leakage errors in an entire block is \(O(1/N)\) in block
+averages, as only the bounded number of starts near its ends matters.
+Thus fast first moments agree with their means up to total \(o(1)\)
+against any uniformly bounded test constant on the slow endpoint
+partition. For the ideal continuation of a run each ordered pair of
+distinct slots carries a uniform ordered pair of distinct labels,
+also when a window meets successive periods. For \(i\ne j\) in the
+fast group the ideal average in either block is
+\[
+ \frac{u^2r_ir_j+O(1/N)}{M(M-1)}.
+\]
+Here the error follows by the rounding estimate on the two age
+windows before assigning labels. The sum of absolute errors from
+\(4r_ir_j/N^2\) is \(o(1)\), also restricted to the slow holes with
+the corresponding factor \(G_N(S)\). Actual joins have the stated
+bounded count and exceptional measure, so preserve this aggregate
+estimate. For one slow row of speed \(v\), an arbitrary width gives
+\(O(v)\) partially used blocks. Summing first-moment errors on
+complete blocks and boundary costs over slow rows gives
+\(O(1/N+N^2 h_N)\). There is no claim of independence inside \(S\)
+or pointwise conditional independence at every slow age.
+At a lag of \(7/5\) fast lengths the count repeats away from joins,
+but the labels are disjoint. The distinct-label mixed count moment
+there tends to \(u^2+u\), which illustrates the restricted time range.
+
+\paragraph{Shortening and deletion.}
+For \(0<s<1/5\) a gap exceeding \(1-s\) in \(P_0\) needs two
+occupied cells four indices apart and starts within \(s\) of the
+respective outer ends. Each such pair has probability
+\(O((s+1/N)^2)\). There are at most 49 ordered pairs, and an
+uncovered gap after shortening has length at most \(s\).
+Including joins, the loss is \(O(s^3)+o_N(1)\) at fixed \(s\),
+also for shortening any subset of fast rows.
+
+Removing \(d_R\) fast labels exposes at least
+\(G_N(S)(3416/4480)(4/7)d_R/M-O(1/N)\) by the two-start pattern
+and label symmetry. For \(D\subseteq S\), the outer half in total
+length of each primitive-centre arc of \(v\in D\) is exclusive
+to that slow row. Different slow centres are disjoint because
+\(v+w<N\), and a faster multiple has at most half the radius.
+With \(H=N/56\) the exclusive length is at least
+\[
+ \sum_{v\in D}\frac{\varphi(v)}{Nv}\ge\frac{|D|^2}{\ex HN}.
+\]
+Indeed \(\sum_{v\le H}v/\varphi(v)\le H\prod_p(1+1/(p(p-1)))\le\ex H\)
+by expanding over squarefree divisors, then use Cauchy--Schwarz.
+The empty part of \(P_1\) exposes a fraction \(49/192\) of that
+length up to \(O(N^2h_N+1/N)\), by discarding boundary blocks
+and joins. One of the two groups loses at least half the removed
+labels, which proves proportional deletion minimality.
+
+\paragraph{Exact excess.}
+In a \(P_0\) cell \(j\) at relative phase \(z\) put \(a=a_j\),
+\(b'=a_{j-5}\), \(c=\sum_{\ell=1}^4a_{j-\ell}\). The count is
+\(c+\operatorname{Bin}(a,z)+\operatorname{Bin}(b',1-z)\) with
+conditionally independent binomials. For each pattern of weight
+\(w\) and each \(j\), the contribution to \(p_{c+l+q}\) from
+\(0\le l\le a,\ 0\le q\le b'\), after integrating in \(z\), is
+\[
+ \frac{w}{4480\cdot7}\binom al\binom{b'}q
+ \frac{(l+b'-q)!\,(a-l+q)!}{(a+b'+1)!}.
+\]
+Consequently \(1881600(p_0,\ldots,p_7)\) equals
+\[
+ (0,832274,787299,78373,34073,38043,53264,58274).
+\]
+For any deterministic half cut the probability that all \(k\)
+labels belong to the cut in the ideal run average is
+\((N/2)_k/(M)_k=(28/55)^k+O(1/N)\), uniformly for \(k\le7\).
+Rounding and joins cost \(o(1)\) uniformly. With \(x=28/55\),
+\[
+ \Delta(Y)=G_N(S)\sum_k(k-1)p_k x^k+o(1).
+\]
+The sum is the rational number in \eqref{eq:interval}.
+Each distinct slow centre has its reduced denominator as representative,
+so \(G_N(S)=1-(2/N)\sum_{v\le H}\varphi(v)/v\).
+Expanding the totient quotient by M\"obius inversion gives the sum
+\(H/\zeta(2)+O(\log H)\), hence \eqref{eq:interval}.
+
+\paragraph{What fails.}
+The interval construction allows free schedules of fast returns.
+It does not impose a grid \(a/v\), simultaneous residue constraints
+on a shared integer \(a\), additive energy or reduced heights of
+fast speeds. It defeats an inference from the stated local statistics
+alone. It is not an example in the class of Question~\ref{q:sign}.

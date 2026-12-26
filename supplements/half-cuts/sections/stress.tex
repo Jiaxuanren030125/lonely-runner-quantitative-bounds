@@ -1,0 +1,82 @@
+\subsection{A test of the error scale without near coverage}
+
+There exist \(N-1\) distinct rows \(W=R\) of common divisor one
+with \(E_+(W)=o(N^3)\), all distinct heights \(\gg N^7\), and
+\(G_N(W)\ge e^{-2}-o(1)\), for which the conditional mean of
+\(T_N\) is \(O(1/\log N)\) uniformly in \(p\), yet on the grid
+of Theorem~\ref{th:bernoulli} we have
+\(T_N\gg(\log N)^{-4}\) with probability tending to one.
+In particular the upper test of obtaining \(|T_N|\le r^{-r}\)
+with positive limiting probability cannot follow from just low
+energy and high ratios. These tables lack near coverage.
+
+\begin{proof}
+Set \(m=\lfloor N/\log N\rfloor,\ T=N^{12},\ Q=N^5\).
+Use \(P=T+\{1,\ldots,m\}\), filling the remaining \(k=N-1-m\)
+positions by independent uniform draws from
+\(T+m+\{1,\ldots,Q\}\) with replacement. The probability of a
+duplicate is \(O(N^2/Q)\). For distinct rows the gcd is at most
+\(m+Q\), so one can use \(D_N=\log N,\ H_i=\{i\}\).
+At most \(4mN^2\) additive equalities involve \(P\) on a distinct
+table. Among the other equalities, aside from \(O(N^2)\) formal
+identities, at least one variable has nonzero coefficient and
+the probability is at most \(1/Q\). Thus low energy holds with
+probability tending to one.
+
+First use only \(P\) for both sampling and probing, with the same
+\(N\). For \(i=T+s,\ m/3\le s\le2m/3\), consider the arcs of radii
+\(1/(4Nj)\) about reduced fractions of denominators
+\(j\le J=\lfloor m/4\rfloor\). They are disjoint by the spacing
+\(1/(jj')\) and have total measure
+\((2N)^{-1}\sum_{j\le J}\varphi(j)/j\gg m/N\).
+Indeed at most \(J^2\sum_{d\ge2}d^{-2}\le3J^2/4\) ordered
+pairs in the square have a common factor. Intersecting with
+\(\|it\|\le1/(2N)\) retains at least \(1/N\) of the measure
+minus \(O(J^2/i)\), by counting complete periods. On each such
+intersection \(i,i-j,i+j\) hit together. If the latter two rows
+are sampled, the excess is at least one. This gives a positive
+contribution \(\gg p^2m^2/N^2\). The negative term costs
+\(O(p^2m^3/N^3)\) by \((Z-1)_+\le\binom Z2\) and the pair bound.
+Hence \(\E_I T_P\gg p^2(m/N)^2\).
+
+Write \(z=1-p,\ \beta=2/N,\ f_E(z)=\E z^{Z_E}\) and
+\(A_E(z)=(1-\beta p)f'_E(z)-\beta|E| f_E(z)\).
+Summing the individual probe terms gives
+\[
+ \E_I T_E=A_E(z)+p\sum_{\substack{i,v\in E\\i\ne v}}\Cov(B_i,B_v)
+\]
+on a distinct table with self-deletion. For \(q(t)\) the fill
+pool's hit fraction, the diagonal and covariance estimates give
+\[
+ \|q-\beta\|_2^2\ll 1/(NQ)+Q/(NT)=O(N^{-6}).
+\]
+Use labelled draws before conditioning on distinctness. Their
+mean generating function is \(\E[z^{Z_P}(1-pq)^k]\).
+Replacing \(q\) by \(\beta\) costs \(O(N\|q-\beta\|_1)\) in the
+function and \(O(N^2\|q-\beta\|_1)\) in its derivative uniformly
+on \([0,1]\), by telescoping the products. The derivative of the
+fill factor cancels the term in \(-\beta k\). Thus
+\[
+ \E_{\rm fill} A_W(z)=(1-\beta p)^k A_P(z)+O(N^{-1}).
+\]
+A change of a fill row affects a set of measure at most \(4/N\),
+and \(|(j+1)z^j-jz^{j-1}|\le2\) for \(j\ge1\), since
+\(jp(1-p)^{j-1}\le1\). The case \(j=0\) costs one.
+The reveal martingale gives variance \(O(1/N)\) for \(A_W(z)\)
+and also for \(f_W(0)\).
+
+Adjoin to the sparse grid the points \(p=j/h,\ 0\le j\le h\),
+\(h=\lceil N^{1/4}\rceil\). Chebyshev and the union bound give
+simultaneous errors at most \(N^{-1/4}\) with probability tending
+to one. Fix a distinct low-energy table on this event. Then
+\[
+ G_N(W)\ge(1-\beta)^k(1-2m/N)-o(1)=e^{-2}-o(1).
+\]
+The summed absolute off-diagonal covariance is \(O(N^{-6})\).
+Since \(|A_P|\le4m/N\) and
+\(\sup_{[0,1]}|f_W''|\le\E[Z_W(Z_W-1)]\le4+O(N^{-6})\),
+interpolation gives \(\sup|A_W|=O(1/\log N)\).
+On the sparse grid \(\E_I T_N\gg p^2(m/N)^2\gg(\log N)^{-4}\).
+The conditional variance bound proves the two assertions on
+the same fixed tables, and \((\log N)^{-4}/r^{-r}\to\infty\).
+\end{proof}

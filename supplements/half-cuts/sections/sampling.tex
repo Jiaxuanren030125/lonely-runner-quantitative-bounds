@@ -1,0 +1,153 @@
+\section{A separate experiment with one Bernoulli sample}\label{sec:bernoulli}
+
+Here the sample is taken from \emph{all} of \(W=R\sqcup S\).
+Use \(H_i\) as in Section~\ref{sec:returns}. Assume
+\begin{align}
+ G_N(W)&=o(1),\quad \liminf G_N(S)>0,\quad
+ D_N\to\infty,\quad\sum_{i\in R}|H_i|=o(N^2),\label{eq:bern1}\\
+ \E[F_SC_R]&=G_N(S)\E C_R+o(1).\label{eq:bern2}
+\end{align}
+The second line comes from the retained first moment in the extraction.
+For a chosen \(p\), include each row independently with probability
+\(p\), obtaining one set \(I\). Define
+\[
+ T_N(I)=\sum_{i\in R}\E[(B_i-2/N)(Z_{I\setminus H_i}-1)_+].
+\]
+There is no further marking. The absolute value is taken only
+after summation. This is a different observable from the marked set
+in \cite{sparse}, the endpoint statistic in \cite{endpoints} and
+the fixed-size permutation in Theorem~\ref{th:prefix}.
+
+\begin{theorem}\label{th:bernoulli}
+Under \eqref{eq:bern1}--\eqref{eq:bern2}, if \(p\) is uniform on
+a fixed nondegenerate closed interval in \((0,1)\), then
+\(\PP_{p,I}(|T_N|\le e_N)\to0\) for every \(e_N\to0\).
+Also, for
+\(r=\lfloor\log N/(\log\log N)^2\rfloor\), let \(p\) be uniform
+on the \(r^2+1\) equally spaced points of \([1/(8r),1/(4r)]\)
+including the endpoints. Then
+\begin{equation}\label{eq:berngrid}
+ \PP_{p,I}(|T_N|\le r^{-r})\to0 .
+\end{equation}
+Neither assertion selects a prescribed density.
+\end{theorem}
+
+\begin{proof}
+Put \(k_i=Z_{W\setminus H_i}\), \(\beta=2/N\) and
+\(A_i(g)=\E[(B_i-\beta)g]\). With \(0^0=1\) define
+\[
+ U(z)=\sum_{i\in R}A_i(z^{k_i}),\qquad
+ V(z)=\sum_{i\in R}A_i(z^{k_i}-1+(1-z)k_i).
+\]
+Using \((Z-1)_+=Z-1+\ind_{\{Z=0\}}\) gives
+\(\E_I[T_N\mid p]=V(1-p)\). On \(|z|\le1\), \(|U|\le4\)
+and \(|V-U|\le8/D_N\) by the covariance bound
+\(4/(NL(i,v))\) on distinct rows. Thus eventually \(|V|\le5\).
+
+\emph{Two test points.}
+Put \(q=\PP_t(F_S=1,C_R=1)\), \(\mu=\E C_R\).
+Splitting at counts zero, one and at least two in
+\eqref{eq:bern2} gives
+\[
+ q\ge(2-\mu)G_N(S)-2G_N(W)-o(1).
+\]
+On this singleton-centre event, unless a pair outside one another's
+neighbourhood shares that centre, some hit \(i\) has \(k_i=0\).
+The summed exceptional length is at most \(2/D_N\).
+Since \(G_N(W\setminus H_i)\le G_N(W)+2|H_i|/N\),
+\[
+ U(0)\ge q-2/D_N-2G_N(W)-4N^{-2}\sum_i|H_i|=q-o(1).
+\]
+If \(U(0)\to0\) along a subsequence, then \(q\to0\) and
+\(\mu\to2\), whence \(|S|=o(N)\) and \(G_N(S)\to1\).
+Now \(\PP_t(C_R\le1)=o(1)\), and
+\(\E(C_R-2)_+=\mu-2+2\PP_t(C_R=0)+\PP_t(C_R=1)=o(1)\).
+Since \(\E(Z_W-C_R)\le2-\mu\), with probability tending to one
+there are exactly two raw hits, both in \(R\) at different centres.
+Each hit then has \(k_i\le1\). Hence
+\[
+ \sum_{i\in R}\E[B_i2^{-k_i}]\ge1-o(1),\qquad
+ \beta\sum_{i\in R}\E 2^{-k_i}
+   \le\beta|R|\E 2^{-Z_W}+4N^{-2}\sum_i|H_i|\le1/2+o(1).
+\]
+It follows by contradiction that \(\max(V(0),V(1/2))\ge c>0\)
+eventually for some sequence-dependent \(c\).
+
+Changing the inclusion of one row \(v\) costs at most
+\(\sum_{i:v\notin H_i}\E[|B_i-\beta|B_v]\le12/N\)
+by the pair bound. Revealing the independent bits and summing
+orthogonal martingale differences gives
+\(\Var_I(T_N\mid p)\le144p(1-p)/N\).
+From every subsequence one can extract a further one on which
+\(V\) converges locally uniformly in the open disc by diagonal
+selection of coefficients and the geometric tail bound.
+The limit is analytic and nonzero as a function, so has finitely
+many zeros on the fixed real interval of \(1-p\).
+Remove arbitrarily small neighbourhoods of these zeros and apply
+the variance bound. This proves the first assertion.
+
+\emph{The small grid.}
+Choose \(x\in\{0,1/2\}\) with \(V(x)\ge c\) and set
+\(g(t)=V(x+(1-x)t)\). On the unit disc \(|g|\le5\).
+If a fixed proportion \(\eta>0\) of grid points had
+\(|V(1-p_j)|\le2r^{-r}\), take \(m=\lceil8r\log(20/c)\rceil\)
+of them, equally spaced in rank up to rounding.
+For \(t_j=1-p_j/(1-x)\) this ensures, after ordering,
+\[
+ 1/(8r)\le1-t_j\le1/(2r),\qquad
+ |t_j-t_k|\ge\eta |j-k|/(16rm).
+\]
+Indeed use every \(\lfloor M'/m\rfloor\)-th point among \(M'\)
+bad points. Integrate \(g(t)/(tB(t))\) on the unit circle for
+\(B(t)=\prod_j(t-t_j)/(1-t_jt)\) as in \cite[Lemma 3.2]{sparse}.
+Since \(|B|=1\) there, residues at zero and the \(t_j\) give
+\begin{align*}
+ c &\le5\prod_j t_j+\sum_j |g(t_j)|(1-t_j^2)
+       \prod_{k\ne j}t_k\frac{1-t_jt_k}{|t_j-t_k|}\\
+   &\le c/4+2r^{-r}(32m/\eta)^{m-1}/(m-1)!=c/4+o(1),
+\end{align*}
+using \(1-t_jt_k\le1/r\) and summing the reciprocals of
+\((j-1)!(m-j)!\). This is impossible.
+Apply the variance bound on the remaining grid points, using
+\(r^{2r}/N=o(1)\). The interpolation was on \(V\) itself.
+There is no assumption that \(1/D_N=o(r^{-r})\).
+\end{proof}
+
+\paragraph{What the probes see.}
+At each active centre \(c\) let \(m_c,r_c\) denote its raw
+multiplicities in \(W,R\), respectively. Uniformly for \(|z|\le1\),
+\[
+ V(z)=\E\sum_c r_c z^{Z_W-m_c}
+      -(2|R|/N)\E z^{Z_W}+o(1).
+\]
+Indeed when \(i\) hits, \(k_i\ne Z_W-m_{c_i}\) requires a near
+pair at distinct centres or a far pair at the same centre.
+Counting with probe multiplicity costs
+\(4N^{-2}\sum_i|H_i|+2/D_N\) in integral by Lemma~\ref{lem:diff}.
+For the negative term use the deletion estimate in the proof.
+This identity has no error rate at the scale of \eqref{eq:berngrid}.
+
+\paragraph{Two rates.}
+With only \eqref{eq:bern1} the fixed-interval conclusion holds
+for two independent uniform rates on fixed nondegenerate closed
+subintervals of \((0,1)\), one for \(S\) and one for \(R\).
+Use \(y^{Z_{S\setminus H_i}}z^{Z_{R\setminus H_i}}\)
+in \(U(y,z)\), adding the corresponding linear corrections
+with \(1-y,1-z\) in \(V\). The same bounds hold in the bidisc.
+For \(f(z)=\E[F_S z^{Z_R}]\), \(\lambda_R=2|R|/N\),
+the positive terms of \(U(0,z)\) dominate \(f'(z)\)
+for real \(0\le z\le1\). Restoring all deleted labels in the
+negative terms costs at most \(4N^{-2}\sum_i|H_i|\).
+Integrating gives
+\[
+ \int_0^1 e^{-\lambda_R z}U(0,z)\dd z
+     \ge e^{-\lambda_R}G_N(S)-G_N(W)-o(1).
+\]
+Discarding a small interval near one still leaves a positive
+lower bound. No subsequential limit of \(V\) is identically zero.
+A zero set of positive area in a real rectangle would force this
+by Fubini and the one-variable identity theorem twice.
+The variance is at most \(36/N\) as before. This reasoning does
+not restrict the two rates to the diagonal.
+
+\input{sections/stress}

@@ -1,0 +1,256 @@
+\subsection{Two kinds of multiplicity}
+
+Fix \(W=R\sqcup S\), \(|W|\le N\), and \(M=|R|\). A row is an
+integer speed. A hit of row \(v\) has centre \(a/v\bmod1\), where
+\(a\) is the actual nearest integer to \(vt\). Let \(C_A\) count
+distinct active centres of \(A\). For each rational centre of reduced
+denominator \(d\), the slowest row of \(A\) divisible by \(d\) has the
+widest arc there. Keeping just this representative gives \(C_A\).
+In particular \(F_A=\ind_{\{C_A=0\}}\), while \(Z_A\) counts
+every active row, including rows with equal centres.
+
+Given \(Y\subseteq R\), write \(m=|Y|,\ A=W\setminus Y\),
+\(\lambda=2m/N\) and
+\begin{equation}\label{eq:delta}
+ \Delta(Y)=\E[F_A(Z_Y-\lambda)],\qquad
+ \Delta_c(Y)=\E[F_A(C_Y-\lambda)] .
+\end{equation}
+This compares the total number of hits on the holes of \(A\) with
+what the unconditional mean would predict there. Exactly,
+\begin{equation}\label{eq:excess}
+ \Delta(Y)=\E[F_A(Z_Y-1)_+]-G_N(W)+(1-\lambda)G_N(A).
+\end{equation}
+Indeed \(Z_Y=1-F_Y+(Z_Y-1)_+\) and \(F_AF_Y=F_W\).
+At half size the last term costs at most \(1/N\), even for odd \(N\).
+Thus the role of repeated hits cannot be settled by the union bound.
+
+\begin{theorem}[One permutation]\label{th:prefix}
+On a sequence satisfying the inputs in Section~\ref{sec:input},
+let \(Y_m\) consist of the first \(m\) rows in one uniform permutation
+of \(R\). There are \(a,c,\eps_0>0\), possibly depending on that
+sequence, with \(1/2+\eps_0<\lim M/N\), such that for all sufficiently
+large \(N\), with probability at least \(1-\exp(-cN)\),
+\begin{equation}\label{eq:prefix}
+ \Delta(Y_m)\ge\Delta_c(Y_m)\ge a,\qquad
+ \Cov(C_{Y_m},F_{W\setminus Y_m})\ge a
+\end{equation}
+simultaneously for every integer
+\(\lceil N/2\rceil\le m\le(1/2+\eps_0)N\).
+\end{theorem}
+The covariance is in time, with the permutation fixed. The probability
+is only over the permutation. The choice of \(Y_m\) has no subsequent
+marking step and need not satisfy the fast-row cut convention in
+\cite{endpoints}. Theorem~\ref{th:prefix} gives a necessary condition
+under that paper's extraction. It does not exhibit a sequence violating H.
+
+\paragraph{What would suffice.}
+On a subsequence of each putative failure sequence it would suffice,
+at \(m_0=\lceil N/2\rceil\), to prove
+\begin{equation}\label{eq:target}
+ \PP_Y\{\Delta(Y)\le e_N\}\ge\exp(-r_N),\quad
+ e_N\to0,\quad r_N\ge0,\quad r_N=o(N).
+\end{equation}
+Indeed eventually \(e_N<a\) and \(r_N<cN\).
+A single exceptional unshortened half may have exponentially small
+probability. Theorem~\ref{th:score} gives an equivalent deterministic
+test before any rows are discarded. Question~\ref{q:sign} gives a
+sufficient test after a one-sided deletion.
+
+\section{Inputs and positive excess}\label{sec:input}
+
+Here are the precise inputs from the earlier work. We separate them
+from the probability argument so that one can check the latter without
+assuming the entire project. In \cite[Definition 1.2, Proposition 4.3]{endpoints},
+negating H and passing to subsequences gives the following data.
+
+\begin{enumerate}[label=(\roman*)]
+\item \(G_N(W)\to0\). For each fixed \(\delta>0\), deleting at least
+\(\delta N\) rows leaves \(G_N\ge b_\delta>0\) eventually, uniformly
+in the deletions. This is minimality under proportional deletions.
+\item There is a scale \(T\gg N\) and a decomposition \(W=Z\sqcup W_f\)
+with \(\max(Z\cup\{0\})/T\to0\), \(\lim |W_f|/N>1/2\) and
+\[
+ \lim_{B\to\infty}\limsup_N |W_f\setminus [T/B,BT]|/N=0 .
+\]
+The same upper-tail bound above \(BT\) holds for \(W\).
+\item \(R=R_*\subseteq W\) has \(M/N\to\rho>1/2\). Write
+\(E_+(R)=\#\{(v,w,u,z)\in R^4:v+w=u+z\}\). We have
+\begin{equation}\label{eq:sparse}
+ E_+(R)=o(N^3),\qquad
+ \#\{(v,w)\in R\times W:v\ne w,\ L(v,w)\le KN\}=o_K(N^2)
+\end{equation}
+for each fixed \(K>0\). There are increasing \(S_j\subseteq S=W\setminus R\)
+with \(\lim_{j\to\infty}\limsup_N |S\setminus S_j|/N=0\).
+For fixed \(j\), \(S_j\) is covered by a bounded number, depending
+on \(j\), of sets \(B\) with \(|B+B|=O_j(N)\).
+\end{enumerate}
+
+The frequency lists in Appendix~\ref{sec:spectrum} use the polynomial
+speed bound of the extracted representative after division by the
+common divisor. No such bound is imposed on the initial \(V\). In particular
+\(R\) need not equal the half that originally violated H.
+
+\paragraph{Two analytic inputs.}
+For \(U\subseteq R\) fix the slowest representatives in \(U\) at
+full width, then give those of row \(v\) phase radius \(r_v/N\)
+for deterministic \(0\le r_v\le1\). Let \(C_U^{\mathbf r}\) be the
+resulting count. We use the first-moment comparison
+\cite[eq.~(4.2), Lemma 4.1]{endpoints}, taking the complement of
+the hit indicator,
+\begin{equation}\label{eq:compare}
+ \E[F_SC_U^{\mathbf r}]=G_N(S)\E C_U^{\mathbf r}+o(1).
+\end{equation}
+This uses the structural assumptions on \(R,S\). It is stronger than
+an estimate for separate pairs of rows.
+
+For fixed \(0<d<b\) choose \(P\subseteq R\cap[dT,bT]\). Start with
+any subcollection of the original arcs of \(W\) with avoidance measure
+\(g_0\). Shorten just its arcs on \(P\) to phase radius \((1-s)/N\).
+For \(0<s<\min(1/4,d/(6b))\), \cite[Lemma 3.3]{endpoints} gives
+\begin{equation}\label{eq:short}
+ g_s\le3g_0+\eta(s)+o_N(1),\qquad \eta(s)=o(s)\quad(s\downarrow0).
+\end{equation}
+The dispersion hypothesis there holds for \(P\times W\) by
+\eqref{eq:sparse}. Here \(N\to\infty\) first for a fixed \(s\).
+We will also use these statements for deterministic choices varying
+with \(N\). Uniformity follows by selecting a violating sequence of
+choices if the supremum error were too large.
+
+\begin{lemma}[Different centres]\label{lem:diff}
+For two distinct rows \(v,w\), the probability of a simultaneous hit
+at different centres is at most \(4/N^2\). Thus \(\E C_U^2\le6\)
+for any \(U\subseteq W\).
+\end{lemma}
+\begin{proof}
+Set \(g=\gcd(v,w)\). Each signed difference of centres, lifted to
+the real line, lies in the grid of spacing \(g/(vw)\) and occurs
+with multiplicity \(g\) per period. The overlap length of intervals
+of radii \(1/(Nv)\), \(1/(Nw)\) as a function of separation is even
+and decreasing on the positive axis in the weak sense. After omitting
+zero, the two right endpoint sums are bounded by the integral divided
+by the spacing. The integral is the product of the lengths. Multiplying
+by \(g\) proves the assertion. Use \(\E C_U\le2\) for the diagonal
+and sum over ordered distinct pairs for the remainder.
+\end{proof}
+
+\begin{lemma}[A bounded range of multiplicities]\label{lem:surplus}
+There exist \(\gamma>0\) and a fixed integer \(J\ge2\) such that
+eventually
+\begin{equation}\label{eq:surplus}
+ \E[F_S(C_R-1)]\ge\gamma,\qquad
+ \E[\ind_{\{2\le Z_R\le J\}}F_S(C_R-1)]\ge\gamma/2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By tightness, \emph{some} fixed band \([dT,bT]\) contains more
+than \((1/2+\delta)N\) fast rows for a fixed \(\delta>0\).
+It meets \(R\) in at least \(\delta N\) rows since \(|W|\le N\).
+Use these rows for \(P\). Put \(\beta=G_N(S)\ge b_0>0\),
+\(\mu=\E C_R\). The representatives in \(R\) assigned to \(P\)
+have total mean
+\[
+ u\ge G_N(W\setminus P)-G_N(W)\ge u_0>0 .
+\]
+Indeed any point exposed by deleting \(P\) must have had a covering
+representative in \(P\), since any such representative outside it
+would still cover the point. Both lower bounds follow from minimality.
+
+Use all \(S\)-arcs and exactly the representatives of \(R\), without
+reassigning them. Their initial avoidance is \(G_N(W)\). On shortening
+the representatives assigned to \(P\), the new mean is \(\mu-su\).
+On the holes of \(S\) the new count is at least one except on the
+new avoidance set. By \eqref{eq:compare} and \eqref{eq:short},
+\[
+ \beta(\mu-su)\ge\beta-3G_N(W)-\eta(s)-o_N(1).
+\]
+Fix sufficiently small \(s\) so that \(\eta(s)<sb_0u_0/4\), then
+take \(N\) large. Applying \eqref{eq:compare} at full widths gives
+the first conclusion with \(\gamma=sb_0u_0/2\).
+By Lemma~\ref{lem:diff}, Markov and Cauchy--Schwarz,
+\[
+ \E[C_R\ind_{\{Z_R>J\}}]\le\sqrt{6\cdot2/J}.
+\]
+Choose \(J\) to make this at most \(\gamma/2\). The discarded part
+at \(Z_R\le1\) is nonpositive. This proves the second conclusion.
+\end{proof}
+
+\section{One permutation and all its near-half prefixes}\label{sec:perm}
+
+Fix \(t\), let \(K(t)=\{v\in R:B_v(t)=1\}\) and set \(k=|K(t)|\).
+On \(F_S=1\), the condition \(F_A=1\) says exactly \(K(t)\subseteq Y\).
+For a uniform \(m\)-subset of \(R\) this has probability
+\[
+ h_k=\binom{M-k}{m-k}\bigg/\binom{M}{m}=\frac{(m)_k}{(M)_k},
+\]
+where the factorials are falling and \(h_k=0\) for \(k>m\).
+When the condition holds, \(Z_Y=Z_R\) and \(C_Y=C_R\). Hence
+\begin{equation}\label{eq:averages}
+ \E_Y\Delta=\E[F_Sh_{Z_R}(Z_R-\lambda)],\qquad
+ \E_Y\Delta_c=\E[F_Sh_{Z_R}(C_R-\lambda)] .
+\end{equation}
+The subscript of \(h\) is the \emph{raw} number of hitting rows in both
+formulas. Sampling only one representative per centre would change the law.
+
+\begin{lemma}[Sampling without replacement]\label{lem:mart}
+If swapping one selected element with one unselected element changes
+a function \(T\) of a uniform \(m\)-subset by at most \(D>0\), then
+\[
+ \PP\{T\le\E_Y T-u\}\le\exp\{-u^2/(2mD^2)\}\qquad (u>0,\ m\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Reveal the first \(m\) elements of a random permutation in order.
+For two possible next elements, transposing them pairs completions
+that differ in at most one exchange in the final subset. The increments
+of the conditional expectation martingale thus have conditional mean
+zero and absolute value at most \(D\). By convexity the conditional
+exponential moment at \(-v\) is at most \(\cosh(vD)\le\exp(v^2D^2/2)\).
+Iterate, apply Markov's inequality and take \(v=u/(mD^2)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:prefix}]
+Let \(J,\gamma\) be from Lemma~\ref{lem:surplus}, \(m_0=\lceil N/2\rceil\).
+Use the nonnegative increasing set function
+\[
+ T(Y)=\E\big[\ind_{\{2\le Z_R\le J\}}F_S(C_R-1)
+                  \ind_{\{K(t)\subseteq Y\}}\big].
+\]
+At \(m_0\) each factor of \(h_k\) for \(k\le J\) is at least \(1/3\)
+eventually. Put \(a=3^{-J}\gamma/8\). Then \(\E_Y T(Y_{m_0})\ge4a\).
+An exchange has gain and loss each at most \(2(J-1)/N\), since each
+requires the corresponding row to hit. Their difference has the same
+absolute bound. Lemma~\ref{lem:mart} gives
+\[
+ \PP\{T(Y_{m_0})<3a\}\le
+ \exp\!\left(-\frac{a^2 N}{8(J-1)^2}\right).
+\]
+For every larger prefix, simultaneously,
+\[
+ \Delta_c(Y_m)\ge T(Y_{m_0})-G_N(W)-(2m/N-1).
+\]
+The first loss is the only negative contribution to \(F_A(C_Y-1)\).
+Choose \(2\eps_0<a\) and \(1/2+\eps_0<\rho\), then use
+\(G_N(W)\le a\) eventually. Finally \(C_Y\le Z_Y\) and
+\(\E C_Y\le\lambda\), giving both inequalities in \eqref{eq:prefix}.
+\end{proof}
+
+\begin{lemma}[Fixed-size variance]\label{lem:variance}
+For any table with \(m/M\le q<1\), each of the two statistics in
+\eqref{eq:delta} has variance over cuts at most \(16B_q/N\), where
+\(B_q=\sup_{j\ge1}(j+2)^2q^j\).
+\end{lemma}
+\begin{proof}
+Write either statistic as \(\sum_{I\subset R} d_I\ind_{\{I\subseteq Y\}}\),
+where the sum includes \(I=R\), by collecting the times with
+\(F_S=1,\ K(t)=I\). If their measure is \(w_I\) then
+\(|d_I|\le(|I|+2)w_I\), even when \(C_R\) varies within such a set.
+Discard the constant term and separate signs. Disjoint nonempty
+sets give nonpositive inclusion covariance by sampling without
+replacement. For intersecting sets the covariance is at most
+\(h_{|I\cup I'|}\le q^{\max(|I|,|I'|)}\). Thus each sign costs at most
+\[
+ B_q\sum_{i\in R}\Big(\sum_{I\ni i}w_I\Big)^2\le4B_q/N
+\]
+in variance, since each inner sum is at most \(2/N\).
+For the difference take twice the sum of the two variance bounds.
+\end{proof}

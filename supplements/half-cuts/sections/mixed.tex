@@ -1,0 +1,203 @@
+\subsection{Two frequency bands for the mixed term}
+
+Return to \(U=C_R-C_X\), and put \(D_S=1-F_S\),
+\(H_{YX}=C_Y+C_X-C_R\). Define
+\[
+ \mathcal P(Y)=\E[F_S(U-\E U)(C_X-1)_+],\qquad
+ \mathcal B_{\rm mix}(Y)=\Cov(D_S,UC_X).
+\]
+The shared count \(H_{YX}\) includes centres also in \(S\).
+Uniformly in the cut,
+\begin{equation}\label{eq:twoparts}
+ \Cov(C_Y,F_A)+G_N(A)\E H_{YX}
+          =\mathcal P(Y)+\mathcal B_{\rm mix}(Y)+o(1).
+\end{equation}
+Indeed \(F_AH_{YX}=0\). Expand
+\(F_A=F_S(1-C_X+(C_X-1)_+)\), using \(\Cov(U,C_X)=o(1)\)
+from Proposition~\ref{prop:centres} and \eqref{eq:compare}
+for \(R,X\). Explicitly, the linear part is
+\[
+ -\E[F_S(U-\E U)C_X]
+  =\mathcal B_{\rm mix}+(\E U)\Cov(F_S,C_X)-(\E F_S)\Cov(U,C_X).
+\]
+A positive integrand in \(\mathcal P\) requires at least three
+distinct centres, including two in \(X\), while \(S\) misses.
+The subtraction of the mean remains essential.
+
+For a uniform \(m\)-subset, let \(r_i\) count active rows at the
+\(i\)-th active centre of \(R\), and \(h_k=(m)_k/(M)_k\)
+using falling factorials. Then, even without the extraction,
+\[
+ \E_Y\mathcal B_{\rm mix}
+   =\E\left[(D_S-\E D_S)\sum_{i\ne j}
+         (h_{r_i}-h_{r_i+r_j})\right],\qquad
+ \Var_Y(\mathcal B_{\rm mix})\le64/N .
+\]
+For the first identity all rows at \(i\) must be in \(Y\) and at
+least one at \(j\) must be outside. A change of one row \(v\)
+in \(X\) changes \((C_R-C_X)C_X\) by at most \(C_R-1\) on its hits,
+and zero elsewhere. Its absolute integral costs at most
+\(\E[B_v(C_R-1)]\le4/N\) by Lemma~\ref{lem:diff}.
+An exchange costs \(8/N\), so the reveal martingale in
+Lemma~\ref{lem:mart} gives the variance bound.
+
+In the polynomial representative, use the bounded-rank progressions
+covering each fixed \(S_j\) from the
+\BaseFile{proofs/main-theorem/23-energy-decomposition.tex}{energy decomposition}
+in \cite{main}. Including translations as generators gives
+\(s=\sum_{\ell=1}^r n_{s\ell}g_\ell\), \(|n_{s\ell}|\le L_\ell\),
+\(L_\ell\ge1\), with \(r\) bounded for fixed \(j\). Choose one
+representation per row. Set
+\[
+ \Omega_0=\left\{\sum_\ell h_\ell g_\ell:
+                 h_\ell\in\Z,\ |h_\ell|\le B_0NL_\ell\right\}
+                   \setminus\{0\},\qquad
+ B_N=2+\max_{v\in W}\tau(v)^2,\quad V_N=B_N^4\log(2N).
+\]
+For ordered distinct pairs in \(\mathcal G=\{(v,w)\in R^2:
+L(v,w)>D_NN\}\), with \(D_N\) as in Corollary~\ref{cor:high},
+let \(\Lambda_{vw}\) consist of the different frequencies in
+\(\Omega_0\) of the form
+\[
+ \frac{uv}{d}+\frac{u'w}{e},\quad
+ d\mid v,\ e\mid w,\ d,e\le V_N,\quad u,u'\in\Z,\quad
+ |u|/d,\ |u'|/e\in[\alpha N,\beta N].
+\]
+Here both effective multipliers lie in the band, and \(V_N=N^{o(1)}\)
+may grow.
+
+\begin{proposition}[An upper bound with a shared weight]\label{prop:mixed}
+Given \(\eps>0\), choose fixed \(j,B_0,0<\alpha<\beta\) and
+\(K_\eps<\infty\) as below. There is one nonnegative vector \(c\)
+from the prefix, with \(\sum_{\Omega_0}c_k^2\le1\), such that
+\begin{equation}\label{eq:mixbound}
+ \sup_{Y\subseteq R}|\mathcal B_{\rm mix}(Y)|
+ \le \eps+K_\eps\mathcal L_N(c)+o(1),\qquad
+ \mathcal L_N(c)=\frac1{N^2}\sum_{\mathcal G}
+       \min\left(1,\sum_{k\in\Lambda_{vw}}c_k\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Approximate the prefix.}
+The moment bound of \cite[Theorem 13.1]{endpoints},
+using \cite{kmy}, gives
+\(\E[C_R^2\ind_{\{C_R>J\}}]\ll_\eta J^{-1+\eta}\) for
+\(0<\eta<1\). Replacing \(D_S\) by \(0\le P\le1\) costs at most
+this tail plus \((J^2+6)\|D_S-P\|_1\), since \(UC_X\le C_R^2\).
+Fix \(J\) large, then \(j\) large using
+\(\|D_S-D_{S_j}\|_1\le2|S\setminus S_j|/N\).
+
+On \(\T^r\) take the indicator that some
+\(\|\sum_\ell n_{s\ell}z_\ell\|\le1/N\) for \(s\in S_j\).
+Convolve with normalised Fejér kernels of degrees
+\(\lfloor B_0NL_\ell\rfloor\), then restrict to \(z_\ell=g_\ell t\)
+to obtain \(P\). Take zero for the empty prefix. Shifts smaller than
+\(\delta/(rNL_\ell)\) in every coordinate change any row's phase by
+at most \(\delta/N\). Along the actual orbit the union of boundary
+strips has measure at most \(4\delta\), as each speed is nonzero.
+The remaining kernel mass is \(O(r^2/(B_0\delta))\) by the bound
+\(O(1/(m\|z\|^2))\) for degree \(m\). Take \(\delta\) small and
+\(B_0\) large. With \(f=P-\E P\) we obtain \(|f|\le1\) and
+\(c_k=|\widehat P(k)|\) on \(\Omega_0\), combining equal frequencies
+before taking absolute values. Parseval gives the asserted norm.
+Also \(\E[fC_E]\) is arbitrarily small up to \(o(1)\) uniformly
+for \(E\subseteq R\), by \eqref{eq:compare} and Cauchy--Schwarz
+with \(\|P-D_S\|_2^2\le\|P-D_S\|_1\).
+
+\emph{Remove the low frequencies in both positions.}
+Let \(C_E^p\) denote \(C_E\) with the same representative masks and
+profile \(p\) in place of \(\phi=\ind_{[-1,1]}\).
+Write \(P_{E,F}^{p,q}\) for the product with terms of identical
+real centre omitted, using all integer lifts. For the original
+windows \(UC_X=P_{R,X}^{\phi,\phi}-P_{X,X}^{\phi,\phi}\).
+For labels restricted to \(d\mid m,e\mid l\) at speeds \(v,w\),
+the distinct-centre integral for phase bounds \(A,A'\) in the
+scaled variables is at most \(4AA'/(N^2de)\). Use the proof of
+Lemma~\ref{lem:diff} for grids \(v/d,w/e\) with the original widths.
+The same argument works on real lifts for large bounds and equal
+rows. Dyadic shells give \(O_{p,q}(1/(N^2de))\) for absolute
+Schwartz profiles. For a single profile, unfolding and
+\eqref{eq:profile} give
+\[
+ \E C_E^p=\tfrac12(\textstyle\int_\R p)\E C_E,\qquad
+ \Var(C_E^p)=\tfrac12(\textstyle\int_\R p^2)\E C_E+o(1).
+\]
+These identities extend to piecewise continuous profiles with
+rapid decay by the same approximation.
+
+Take a real even Schwartz \(\kappa\) with transform one on
+\([-1,1]\) and zero outside \([-2,2]\). With
+\(\kappa_s(t)=s^{-1}\kappa(t/s)\), put
+\(g=\phi*\kappa_\lambda,\ l=\phi*\kappa_L,\ \psi=g-l\)
+using local parameters \(0<\lambda<1<L\).
+The transform of \(\psi\) lies in
+\(a_0=1/L\le|\xi|\le b_0=2/\lambda\).
+First take \(\lambda\) small. The \(L^1,L^2\) errors of \(g-\phi\)
+are small, so \(\|C_E^{|g-\phi|}\|_2\) is small up to \(o(1)\).
+Cauchy--Schwarz controls the replacement in both positions, even
+with the diagonal omitted. Next take \(L\) large. In full products
+a factor \(C_E^l\) may be replaced by \(\E C_E\) at cost
+\(O(L^{-1/2})+o(1)\) by the variance formula. The remaining terms
+against \(f\) are small by the first moments just proved and
+\(\E f=0\). Equal centres in terms containing \(l\) cost \(O(1/L)\),
+since each label matches at most one representative and
+\(\|l\|_\infty\ll1/L\). Thus we may use \(\psi,\psi\) in each
+different-centre product. The \(o(N^2)\) excluded row pairs and
+identical rows cost \(o(1)\).
+
+\emph{Cancel equal centres before truncating divisors.}
+Put \(r=w/\max(v,w),\ s=v/\max(v,w)\),
+\(\xi=N(vt-m),\ \eta=N(wt-l')\).
+Then \(r\xi-s\eta=N(vl'-wm)/\max(v,w)\).
+Take a real even Schwartz \(\theta\) with \(\theta(0)=1\)
+and transform supported in \(1\le|\nu|\le2\), obtained by
+normalising a smooth bump there. Use the kernel
+\[
+ K_{vw}(\xi,\eta)=\psi(\xi)\psi(\eta)
+                 [1-\theta(Q_{vw}(r\xi-s\eta))].
+\]
+It vanishes at equal centres for every choice of masks. Fix large
+\(Q>4b_0\), then \(Q'>8b_0Q/a_0\).
+Use \(Q_{vw}=Q\) if \(Q\min(r,s)<a_0/4\), and \(Q'\) otherwise.
+In the first case one frequency shift is at most \(a_0/2\)
+and the other exceeds \(4b_0\) in modulus. In the second both
+exceed \(2b_0\). Both Fourier coordinates therefore have modulus
+in \([\alpha,\beta]=[a_0/2,b_0+2Q']\).
+With \(L_*=L(v,w)\), each nonzero difference
+\(j=(vl'-wm)/\gcd(v,w)\) has \(\gcd(v,w)\) translation classes.
+Using the faster slot's integral and the slower slot's supremum,
+the change per pair is bounded by
+\[
+ \frac{O_{\psi,\theta}(1)}{NL_*}
+      \sum_{j\ne0}(1+QN|j|/L_*)^{-2}\ll_{\psi,\theta}(QN^2)^{-1}.
+\]
+This can be summed and made small by the choice of \(Q\).
+
+Möbius inversion gives the mask on a row \(v\) as
+\(\sum_{d\mid v}\alpha_v(d)\ind_{\{d\mid m\}}\).
+We have \(\sum|\alpha_v(d)|\le\tau(v)^2\). The absolute integral cost
+of omitting \(d>V_N\) or \(e>V_N\) is
+\(O_{\psi,\theta}(B_N^2/(N^2V_N))=o(N^{-2})\) per pair
+by the grid bound. The equal-centre cancellation is needed here.
+Periodising in the two coordinates with periods \(Nd,Ne\) gives
+\[
+ \frac1{N^2de}\sum_{u,u'\in\Z}
+  \widehat K_{vw}\!\left(\frac u{Nd},\frac{u'}{Ne}\right)
+           e\big((uv/d+u'w/e)t\big).
+\]
+Only \(\Lambda_{vw}\) remains when paired with \(f\).
+After summing divisor terms the pair function has \(L^1\) norm
+\(O_{\psi,\theta}(N^{-2})\) by the original masks and truncation
+error. This also bounds each combined Fourier coefficient.
+Take the smaller of the estimate from \(\|f\|_\infty\le1\)
+and the sum against \(c_k\). Summing both products and choosing
+the preceding errors within \(\eps\) proves \eqref{eq:mixbound}.
+\end{proof}
+
+If \(\eps=a/8\) and \(K_\eps\mathcal L_N(c)\le a/8\) on a
+subsequence, then \eqref{eq:twoparts} and Theorem~\ref{th:prefix}
+force \(\mathcal P(Y)\ge a/2+G_N(A)\E H_{YX}\) with probability
+tending to one at \(m_0\). Neither a general smallness bound for
+the mixed term nor an exclusion of this three-centre excess follows.
+
+\input{sections/weights}

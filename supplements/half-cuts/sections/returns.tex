@@ -1,0 +1,198 @@
+\section{A signed test over actual integer returns}\label{sec:returns}
+
+For this section take \(m=\lceil N/2\rceil\le M\), \(x=m/M\),
+\(\lambda=2m/N\). For limits we require \(M/N\to\rho>1/2\)
+so \(x\le q<1\) eventually. We first dispense with the hypotheses of
+Section~\ref{sec:input}. For \(i\in R\) define
+\[
+ P_i g=\frac{1}{2i}\sum_{a=0}^{i-1}\int_{-1}^1
+        g\left(\frac{a+u/N}{i}\right)\dd u,\qquad
+ w_i=F_Sx^{Z_{R\setminus\{i\}}},\qquad
+ \sB=\frac1M\sum_{i\in R}(P_i-\E)w_i.
+\]
+Here \(i\) is the speed. The sum runs over all \(i\) returns in the
+unit circle. The operator \(P_i g=(N/2)\E[B_i g]\) is the conditional
+mean given a hit of \(i\). In particular every other row \(v\) reads
+\(\|v(a+u/N)/i\|\) with the \emph{same} \(a,u\).
+
+\begin{theorem}[A fixed density]\label{th:score}
+Writing \(\bar\Delta=\E_Y\Delta(Y)\), we have
+\begin{equation}\label{eq:score}
+ \bar\Delta=\lambda\sB+O_q(N^{-1}),\qquad
+ \bar\Delta\le\lambda\sB+\frac{2\lambda(1-x)}{N}.
+\end{equation}
+Along any sequence with the size margin above,
+\(\liminf_N\sB\le0\) if and only if \eqref{eq:target} holds along
+some subsequence for some \(e_N\to0,\ r_N=o(N)\), \(r_N\ge0\).
+\end{theorem}
+\begin{proof}
+Put \(f(z)=\E[F_Sz^{Z_R}]\). The falling factorial ratio from
+\eqref{eq:averages} differs from \(x^k\) by
+\[
+ 0\le x^k-h_k\le x^{k-1}\frac{k(k-1)}{2M}\qquad (1\le k\le M).
+\]
+Indeed \(a_j=(m-j)_+/(M-j)\) satisfies \(0\le x-a_j\le j/M\)
+for \(0\le j<k\). Telescope the product. Equality \(h_k=x^k\)
+holds at \(k=0,1\). For \(k\ge2\) the coefficient \(k-\lambda\)
+is nonnegative, and \(\sup_{k\ge2} k^3 q^{k-1}<\infty\). Thus replacing
+\(h_k\) by \(x^k\) in the raw mean increases it by at most \(O_q(1/N)\),
+yielding \(xf'(x)-\lambda f(x)\). The exact relations
+\[
+ \sum_{i\in R} P_i w_i=(N/2)f'(x),\qquad
+ \sum_{i\in R}\E w_i=M f(x)+(1-x)f'(x)
+\]
+and \(0\le f'(x)\le2M/N\) give \eqref{eq:score}.
+
+If the lower limit is nonpositive, pass to a subsequence with
+\((\bar\Delta)_+\to0\) and use \(e_N=(\bar\Delta)_++N^{-1/4}\).
+Lemma~\ref{lem:variance} gives probability at least \(1-O_q(N^{-1/2})\).
+
+Conversely, if the lower limit is positive, fix \(\delta>0\) with
+\(\bar\Delta\ge4\delta\) eventually. In the expression for \(\Delta\)
+the contribution from \(k=0\) is \(-\lambda G_N(W)\), that from
+\(k=1\) lies in \([-1/N,0]\), and that from \(k>J\) is nonnegative
+with mean at most \(\sup_{k>J}kq^k\le\delta\) for fixed large \(J\).
+Retain
+\[
+ T_J(Y)=\E[\ind_{\{2\le k\le J\}}F_S(k-\lambda)\ind_{\{K(t)\subseteq Y\}}].
+\]
+Then \(\E_Y T_J-\lambda G_N(W)\ge3\delta\), and
+\(\Delta\ge T_J-\lambda G_N(W)-1/N\).
+An exchange costs at most \(2J/N\). For large \(N\) the event
+\(\Delta\le e_N\) requires a downward deviation of at least \(\delta\).
+By Lemma~\ref{lem:mart} this has probability at most
+\(\exp(-\delta^2N/(8J^2))\), which excludes \eqref{eq:target}.
+\end{proof}
+
+The earlier sparse sampling argument \cite[Section 2]{sparse} uses
+the same generating function through an integral over a variable
+parameter. Here the fraction \(x=m/M\) is fixed by the table.
+The derivative calculation alone supplies no sign.
+
+\subsection{Deleting nearby ratios}
+
+Take a positive number \(D_N\) with \(D_NN\ge1\) and set
+\[
+ H_i=\{v\in W:L(i,v)\le D_NN\},\qquad
+ s_i=Z_{S\setminus H_i},\quad z_i=Z_{R\setminus H_i}.
+\]
+In particular \(i\in H_i\). Put
+\begin{equation}\label{eq:Q}
+ Q_i=\ind_{\{s_i=0\}}x^{z_i}-1+s_i+(1-x)z_i,\qquad
+ \cQ=\frac1M\sum_{i\in R}(P_i Q_i-\E Q_i).
+\end{equation}
+One has \(Q_i\ge0\), by \(x^z\ge1-z(1-x)\) when \(s_i=0\)
+and by \(s_i\ge1\) otherwise. Also \(Q_i=0\) if \(s_i+z_i\le1\).
+
+\begin{proposition}[One-sided deletion]\label{prop:deletion}
+For these finite tables,
+\begin{equation}\label{eq:deletion}
+ \sB\le\cQ+\frac{2}{MN}\sum_{i\in R}|H_i|+\frac{2}{D_N}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+First replace \(w_i\) by \(w_i^*=\ind_{\{s_i=0\}}x^{z_i}\).
+This increases it pointwise. Hence
+\[
+ (P_i-\E)w_i\le(P_i-\E)w_i^*+\E(w_i^*-w_i)
+ \le(P_i-\E)w_i^*+2|H_i|/N .
+\]
+For \(v\notin H_i\) condition on the phase of the larger speed in its
+hit interval. The phase of the other row is uniform on a translate of
+a grid of \(L(i,v)\) points. The two conditional hit probabilities
+agree by symmetry since each row has measure \(2/N\). Counting grid
+points gives \(|P_i B_v-2/N|\le2/L(i,v)\).
+The constant term of \(Q_i-w_i^*\) has zero discrepancy, and its
+linear terms together cost at most \(2/D_N\) per probe.
+\end{proof}
+
+\begin{question}[Open signed estimate]\label{q:sign}
+For every sequence extracted from a putative failure of H as in
+Section~\ref{sec:input}, can one choose \(D_N\to\infty\) slowly
+enough that \(\sum_{i\in R}|H_i|=o(N^2)\) and
+\begin{equation}\label{eq:open}
+ \boxed{\displaystyle\liminf_{N\to\infty}\cQ\le0\ ?}
+\end{equation}
+\end{question}
+
+The size condition on the neighbourhoods follows by diagonal selection
+from \eqref{eq:sparse}, including at most \(N\) diagonal pairs.
+The sign in \eqref{eq:open} is the missing assertion. A positive answer
+would contradict Theorem~\ref{th:prefix} by
+\eqref{eq:deletion} and Theorem~\ref{th:score}. No reverse implication
+after deletion is claimed. In \(P_iQ_i\), a nonzero contribution needs
+the probe and at least two other rows to hit together. Both other
+rows have high reduced height against the probe. They may have low
+height against one another and their centres may coincide.
+The subtraction of \(\E Q_i\) matters.
+
+\section{Keeping distinct centres}\label{sec:centres}
+
+For the data of Section~\ref{sec:input}, a related calculation locates
+the terms left by pair factorisation. For any set \(B\) put
+\(M_B^\circ=(C_B-1)_+\). With \(X=R\setminus Y,\ A=X\sqcup S\), let
+\(J_Y\) count active centres shared by \(Y,A\) but absent in \(S\).
+Define
+\[
+ U=C_R-C_X,\qquad
+ D=C_X+F_A-F_S=(C_X-1)_++(1-F_S)\ind_{\{C_X>0\}}.
+\]
+Here \(D\) is a count and is unrelated to the cutoffs \(D_N\).
+
+\begin{proposition}\label{prop:centres}
+Uniformly over these cuts,
+\begin{align}
+ \Cov(C_Y,F_A)&=\Cov(C_Y,M_A^\circ-M_S^\circ)-\E J_Y+o(1),
+      \label{eq:centres1}\\
+ \Cov(U,D)&=\Delta_c(Y)+(\lambda-\E U)G_N(A)+o(1).
+      \label{eq:centres2}
+\end{align}
+\end{proposition}
+\begin{proof}
+We use \cite[Proposition 2.6]{endpoints} at scale \(N\). For ordered
+distinct pairs in \(R\times W\), the sum of the absolute errors
+when factoring different-centre contributions into products of
+row means is \(o(1)\) by \eqref{eq:sparse}. This holds under the
+row masks used here, since a centre \(a/v\) is assigned according
+to \(v/\gcd(a,v)\), and each phase window is a single interval.
+
+Write \(F_A=F_S-(C_A-C_S)+M_A^\circ-M_S^\circ\).
+Equation \eqref{eq:compare} gives \(\Cov(C_Y,F_S)=o(1)\).
+Apply the factorisation separately to \(Y\times A\) and \(Y\times S\).
+The remaining common-centre terms differ by exactly \(\E J_Y\),
+giving the minus sign in \eqref{eq:centres1}.
+
+Next \(\Cov(U,F_S)=o(1)\) by the comparisons for \(R,X\).
+Subtract the expansions for \(C_RC_X\) and \(C_X^2\). In each,
+the common-centre contribution at every time is exactly \(C_X\).
+Identical rows contribute no different-centre term, and in each
+expansion their omitted products of means sum to at most \(4/N\).
+The remaining errors are summable as above. Thus
+\(\Cov(U,C_X)=o(1)\). Since \(F_AU=F_AC_Y\), the definition of
+\(D\) now gives \eqref{eq:centres2}.
+\end{proof}
+
+In \eqref{eq:centres2} the count \(D\) can be positive only from two
+distinct active centres in \(X\), or from a simultaneous hit of \(X\)
+and \(S\). In \eqref{eq:centres1} the common-centre correction cannot
+just be counted as an additional positive term. Neither calculation
+proves the desired cancellation.
+
+\paragraph{The size of the cut matters.}
+For \(m=\lfloor\theta N\rfloor,\ 0<\theta<1/2\) fixed, \eqref{eq:excess}
+and minimality give a uniform positive lower bound on \(\Delta\).
+The margin disappears at half size. A different way to recover it is to
+shorten only the rows of \(P=Y\cap[dT,bT]\) at \(m=m_0\), with the
+band in Lemma~\ref{lem:surplus}. Then \(|P|\ge\delta N\) uniformly.
+Let \(Z'_Y\) use these shortened radii \((1-s)/N\), and put
+\(\lambda'=\E Z'_Y\). Use all the original arcs in \eqref{eq:short}.
+Pointwise covering of the holes of \(A\), except on the new avoidance
+set, yields
+\begin{equation}\label{eq:shortcut}
+ \E[F_A(Z'_Y-\lambda')]\ge(2s\delta-1/N)G_N(A)
+                  -3G_N(W)-\eta(s)-o_N(1).
+\end{equation}
+Minimality and a sufficiently small fixed \(s\) give a uniform positive
+margin. Thus one cut with a vanishing upper bound for the
+\emph{shortened} discrepancy would suffice. This is distinct from the
+exceptional probability in \eqref{eq:target}.

@@ -1,0 +1,368 @@
+\section{A simultaneous bound for a random sample}\label{sec:ap}
+
+This section makes no near-cover assumption. To avoid ambiguity about
+the complement, for disjoint sets write
+\(\Delta(Y,A)=\E[(Z_Y-2|Y|/N)F_A]\). Here the background and probes
+can both be chosen after sampling.
+
+\begin{theorem}[Progression pool]\label{th:pool}
+Let \(\mathcal P\) be any progression of \(U\) distinct positive
+integers, \(L_0=U/N\to\infty\), and draw \(n\le N\) rows uniformly
+without replacement to form \(W\). As \(N\to\infty\), with probability
+tending to one simultaneously
+\begin{align}
+ \sup_{Y,A\subseteq W,\ Y\cap A=\varnothing}|\Delta(Y,A)|
+   &\ll1/\log L_0, \label{eq:pool1}\\
+ \sup_{A\subseteq W}d_{\TV}\big(\mathcal L_t(Z_A),
+                  \operatorname{Pois}(2|A|/N)\big)
+   &\ll1/\log L_0+1/N. \label{eq:pool2}
+\end{align}
+Here \(d_{\TV}\) is the supremum of differences of event probabilities
+in absolute value and \(\mathcal L_t\) is the distribution in time
+after fixing \(W\). In particular \(G_N(W)=\exp(-2n/N)+o(1)\)
+on this event.
+\end{theorem}
+
+\begin{lemma}[A deterministic estimate on the entire pool]\label{lem:pool}
+Put \(\beta=2/N,\ c_i(f)=N\E[(B_i-\beta)f]\). For \(L_0\ge2\),
+\begin{align}
+ \sup_{C\subseteq\mathcal P}\|Z_C-\beta|C|\|_1
+     &\ll\sqrt{L_0\log(\ex L_0)},\label{eq:poolnorm}\\
+ \sup_{0\le f\le1}\frac1U\sum_{i\in\mathcal P}|c_i(f)|
+     &\ll\sqrt{\log(\ex L_0)/L_0}.\label{eq:poolscore}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:poolnorm} divide the whole progression by its common
+divisor. This preserves the time law. The first term and difference
+are now coprime. For each \(q\), the \(k_q\) rows of \(C\) divisible
+by \(q\) lie in at most one index class modulo \(q\), so
+\(k_q\le\lceil U/q\rceil\). In increasing order \(v_{q,j}\ge jq\).
+
+Remove individual arcs with centre of reduced denominator at most
+\(N\), including zero. Write \(Z'\) for the resulting count and
+\(\mu=\beta|C|\). Each applicable row has \(\varphi(q)\) centres
+of denominator \(q\), where \(\varphi\) is Euler's totient. With
+\(H_k=\sum_{j=1}^k 1/j\), \(H_0=0\), the lost mean is
+\[
+ D=\mu-\E Z'=\beta\sum_{q\le N}\varphi(q)
+             \sum_{j=1}^{k_q}v_{q,j}^{-1}
+ \le\beta\sum_{q\le N}H_{\lceil U/q\rceil}\ll\log(\ex L_0).
+\]
+Here \(\sum_{q\le N}\log(N/q)\le N\). At retained centres the ordered
+cross contribution with equal centres is
+\[
+ 2\beta\sum_{q>N}\varphi(q)\sum_{j=2}^{k_q}\frac{j-1}{v_{q,j}}
+ \le2\beta U\sum_{N<q\le U}q^{-1}\ll L_0\log(\ex L_0).
+\]
+Indeed the inner cost after multiplying by \(\varphi(q)\) is at most
+\((k_q-1)_+\le U/q\), zero for \(q>U\). Different centres contribute
+at most \(\mu^2\) by Lemma~\ref{lem:diff}. Consequently
+\(\E(Z'-\mu)^2\le\mu+O(L_0\log(\ex L_0))+2\mu D\).
+Add \(D\) in \(L^1\) to obtain \eqref{eq:poolnorm}. Split the
+\emph{original} pool by the sign of \(c_i(f)\) and apply that
+estimate twice to get \eqref{eq:poolscore}. The denominator is
+the size of the whole pool, even if only a subset is summed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:pool}]
+We detail the exposure argument because the choices after sampling
+matter. Suppose the left side of \eqref{eq:poolscore} is at most
+\(\eta=o(1)\), \(\eta>0\), and \(U\ge2N\). One may add a fixed
+background \(D_0\) disjoint from the pool, with \(|D_0|+n\le N\).
+Take a fixed integer \(d\ge1\) and assign the draw positions and
+background rows to \(d\) groups or leave them unused. All such
+assignments will be tested. The sample is ordered by its draws.
+
+At any exposure step, the next row \(i\) is uniform on at least
+\(U/2\) remaining rows. For a vector \(X_*\) of counts on disjoint
+groups of already exposed or fixed rows, set
+\[
+ D_a=c_i(\ind_{\{X_*=a\}}),\qquad H_i'=\sum_{a\in\Z_{\ge0}^d}|D_a|
+       \le N\E|B_i-\beta|\le4 .
+\]
+Given the past, the expected sum for \(\|a\|_1\le K\) is at most
+\(2\eta(K+1)^d\). The rest costs at most
+\(|c_i(\ind_E)|+2N\beta\PP_t(E)\), with \(E=\{\|X_*\|_1>K\}\).
+Since \(\E\|X_*\|_1\le2\), its conditional expectation is at most
+\(2\eta+8/K\). Choose \(K=\lceil\eta^{-1/(d+1)}\rceil\).
+Then \(\E[H_i'\mid\mathrm{past}]\ll_d\eta^{1/(d+1)}\).
+
+For \(\theta=\log(1/\eta)/(8(d+1))\), convexity on \([0,4]\)
+bounds the conditional exponential moment by
+\(1+(\exp(4\theta)-1)\E[H_i'\mid\mathrm{past}]/4=1+o(1)\).
+Iteration over at most \(N\) steps and exponential Markov give
+\[
+ \PP\Big\{\sum_i H_i'>(\log(d+1)+2)N/\theta\Big\}
+ \le\exp(-(\log(d+1)+1)N)
+\]
+eventually. There are at most \((d+1)^N\) assignments for each of
+the two orders below. Both conclusions therefore hold together
+with probability at least \(1-2\exp(-N)\).
+
+First reveal all assigned positions and use their final vector \(X\)
+for \(X_*\) when exposing unused positions. For every subset \(Y\)
+of the unused sample and \(|\phi|\le1\),
+\[
+ |\E[(Z_Y-\beta|Y|)\phi(X)]|\le N^{-1}\sum_i H_i'\ll_d1/\log(1/\eta).
+\]
+Second, start with just the background counts and reveal assigned
+positions in a fixed order with \(X_*\) the running vector.
+Adding row \(i\) to group \(j\) convolves the old time law with
+\((1-\beta)\delta_0+\beta\delta_{e_j}\), up to a signed correction
+\((\mathrm{shift}_{e_j}-I)(D_a)_a/N\). This follows by partitioning
+time by \(X_*\). Its total variation distance cost is at most \(H_i'/N\).
+Convolution contracts the distance. Replacing each Bernoulli variable
+by an independent Poisson of the same mean costs \(O(\beta^2)\)
+by comparing the masses at zero, one and above one. Thus the resulting
+time law is within \(O_d(1/\log(1/\eta)+1/N)\) of the background law
+convolved with the independent Poisson coordinates.
+
+Apply Lemma~\ref{lem:pool} and take \(d=1,\ D_0=\varnothing\),
+\(\phi(k)=\ind_{\{k=0\}}\). In particular
+\(\log(1/\eta)\gg\log L_0\) for the upper bound in \eqref{eq:poolscore}.
+\end{proof}
+
+\paragraph{Primitive directions.}
+A second example of the exposure estimate starts on \(\T^2\).
+Keep one representative modulo sign of each primitive lattice vector
+of length between \(R_0=r\sqrt N\) and \(2R_0\). The pool size
+\(p\asymp R_0^2\), since the square \([R_0,1.3R_0]^2\) loses at
+most \(\sum_{2\le d\le1.3R_0}(0.3R_0/d+1)^2\) candidates to
+nonprimitivity and \(\sum_{d\ge2}d^{-2}<1\).
+The indicators \(B_v(u)=\ind_{\{\|v\cdot u\|\le1/N\}}\) are pairwise
+independent by surjectivity of each two-row map. For fixed
+\(0\le f\le1\), Bessel's inequality gives
+\(\sum_v|\E[(B_v-\beta)f]|^2\le\beta/4\).
+Thus the pool bound is \(O(1/r)\) and, for a fixed disjoint disk
+background \(A\) of vectors of length at most \(C\sqrt N\), a
+uniform \(m\)-sample \(Y\), \(m\le N\), has
+\(\E_Y|\Delta(Y,A)|\le m\sqrt{\beta/(4p)}\ll1/r\).
+
+For coprime \(u>v>N^{10}\), map \((a,b)\) to \(|au+bv|\).
+Take \(r>C\), \(R_0\le\sqrt u\), and assume the disk lacks zero and
+has distinct directions up to sign as vectors. The integer kernel
+is generated by \((v,-u)\), so the map is injective modulo sign
+on this pool for large \(N\). Given \(ut\bmod1\), round an independent
+uniform second coordinate to the translated grid for \(vt\bmod1\).
+A row changes only on boundary strips of measure at most \(2|b|/u\).
+Changing all probe hits costs \(O(mR_0/u)\) in \(L^1\).
+Changing the background indicator costs \(O_C(\beta m|A|\sqrt N/u)\)
+when weighted by \(Z_Y+\beta m\), since the unrounded probe and each
+disk boundary strip are independent. Indeed a primitive vector
+longer than the disk radius cannot be parallel to a disk vector.
+This proves the transfer with error \(O_C(NR_0/u)\). Here one can
+take \(N\to\infty\) at fixed \(r\) and then \(r\to\infty\).
+These typical examples give no upper bound for arbitrary minimal
+near covers.
+
+\section{Translated progressions and large Fourier multiplicities}\label{sec:translated}
+
+\begin{theorem}[A structured complement]\label{th:translated}
+Let \(P,D,T\) be positive integers with \(\gcd(T,D)=1\), and
+\[
+ A=\{P(T+jD):1\le j\le J\},\qquad
+ Y=\{P(T+iD)/b:(i,b)\in\mathcal I\}.
+\]
+The labels are integral, \(b\ge1\), \(b\mid P\), \(\gcd(T+iD,b)=1\),
+and all speeds together are positive, distinct and at most \(N\)
+in number. If all \(b\ge H,\ 2\le H\le N\), then
+\begin{equation}\label{eq:trans}
+ |\Delta(Y,A)|\ll H^{-1/4}+N/D .
+\end{equation}
+Without the lower bound on \(b\), if \(D/N\to\infty\) and
+\(E_+(Y)=o(N^3)\), then \(\Delta(Y,A)=o(1)\).
+\end{theorem}
+
+\begin{proof}
+Write \(Pt=m+s\) with \(m\) uniform on \(0,\ldots,P-1\) and \(s\)
+independently uniform on \([0,1)\). Put \(U=Ts,\ V=Ds\bmod1\),
+both viewed on the circle. The background indicator equals
+\[
+ F(U,V)=\prod_{j=1}^J\ind_{\{\|U+jV\|>1/N\}},
+\]
+and the conditional mean of \(Z_Y\) given \(s\) equals
+\[
+ g(U,V)=\sum_{(i,b)\in\mathcal I}p_b(U+iV),\qquad
+ p_b(x)=\frac1b\sum_{\ell\in\Z}\ind_{\{|x-\ell|\le b/N\}} .
+\]
+The same integer \(m\) is used throughout. Uniformity of
+\((T+iD)m\bmod b\) suffices by linearity. The interval has length
+\(2b/N<b\), so it selects distinct residue classes even when \(b>N/2\).
+
+Given \(V\), \(U\) is uniform on a translated \(D\)-grid.
+The \(U\)-variation of \(g\) is at most \(\sum 2/b\).
+To bound that of \(F(g-2|Y|/N)\), also count the jumps at
+\(U=-jV\pm1/N\). On averaging over \(V\), each \(i\ne j\) contributes
+\(2/N\) there because \((i-j)V\) is uniform. A matching \(i=j\)
+costs at most \(2/N+1/b\), at most twice per label.
+The total averaged variation is \(O(N)\).
+Compare each grid point to the average over an adjacent grid cell.
+Thus with independent Haar coordinates on the right,
+\begin{equation}\label{eq:transfer}
+ \Delta(Y,A)=\int_{\T^2}F(g-2|Y|/N)+O(N/D).
+\end{equation}
+Values at endpoints are immaterial as all actual speeds are positive.
+
+For any nonzero transverse frequency \(k\), write
+\(\widehat F_k(V)=\int F(U,V)\exp(-2\pi\mathrm i kU)\dd U\).
+We claim
+\begin{equation}\label{eq:transverse}
+ \int|\widehat F_k(V)|^2\dd V\ll 1/N .
+\end{equation}
+For irrational \(w=-V\) and \(J\ge3\), let \(p,q\) minimize
+\(\alpha=\{pw\}\), \(\beta'=\{-qw\}\) respectively over
+\(1\le p,q<J\), with braces denoting fractional parts.
+Then \(p\ne q,\ \alpha+\beta'<1\) and \(p+q\ge J\), since
+otherwise \((p+q)w\) improves one minimum.
+The forward gaps from \(jw\) are \(\alpha\) for \(j\le J-p\)
+and \(\beta'\) for \(j>q\). Indeed a competing backward step
+\(-h\) in the first range has \(p+h<J\) and improving the gap
+would contradict minimality of \(\alpha\). Reverse signs for the
+last range. In between, \(j+p-q\) is available and gives
+\(\alpha+\beta'\). Any available positive step \(h<p\) has
+\(\{hw\}-\alpha=\{-(p-h)w\}\ge\beta'\), and negative steps obey
+the reverse bound. For \(J\le2\) there are at most two gaps.
+
+From each left endpoint take the interval ending at the earlier of
+its own right endpoint and the next left endpoint. These pieces
+give the union up to endpoints. On each of at most three consecutive
+index ranges the length is constant and at most \(2/N\).
+The geometric sum in \(kV\) gives
+\(|\widehat F_k(V)|\ll\min(1,1/(N\|kV\|))\), proving
+\eqref{eq:transverse} by integration.
+
+Let \(B(i)\) be the set of denominators for label \(i\).
+The centred terms from distinct labels \(i\) are orthogonal on
+\(\T^2\). For \(b,b'\le N/2\),
+\(\int p_bp_{b'}=2/(N\max(b,b'))\). Charging the larger denominator
+gives at most \(4|B(i)|/N\) for this part of the second moment.
+For \(b>N/2\) the essential deviation from the mean is at most
+\(1/b\), so the squared norm of this part after centring is at most
+\(4|B(i)|^2/N^2\). Consequently
+\[
+ \|g-\E g\|_2^2\ll1,\qquad
+ \sum_{|k|>K}\int|\widehat g_k(V)|^2\dd V\ll N/(HK)
+ \quad(b\ge H).
+\]
+For the second inequality use \(|\widehat p_b(k)|\le1/(\pi b|k|)\),
+orthogonality in \(V\), and
+\((\sum_{b\in B(i)}1/b)^2\le |B(i)|\sum_{b\ge H}b^{-2}\).
+The zero transverse mode of \(g\) is constant. Split at
+\(K=\lfloor N/\sqrt H\rfloor\). Cauchy--Schwarz and
+\eqref{eq:transverse} cost \(O(\sqrt{K/N})\) below this cutoff
+and \(O(\sqrt{N/(HK)})\) above it. This proves \eqref{eq:trans}.
+
+For fixed \(H\), consider the residual \(b<H\).
+At fixed \(R_0\), those with \(|i|\le R_0N\) give \(o(N)\) probes,
+since for each \(b\) the sumset has size \(O_{R_0}(N)\), and the
+fourth power of the cardinality is at most the sumset size times
+\(E_+(Y)\). Discarding them costs \(o(1)\) by first moments. Of
+the rest, modes \(0<|k|\le\delta N\) have total squared norm at
+most \(O(\delta H)\) by summing \((2|B(i)|/N)^2\) at each mode.
+Higher modes have second coordinate \(|ki|>\delta R_0 N^2\).
+The squared translation difference for \(F\) in \(V\) by \(h\)
+is at most \(2|h|\sum_{j=1}^J j\). Average over
+\(0\le h\le1/(\delta R_0 N^2)\). Parseval bounds the squared mass
+of \(F\) on these coordinates by \(O(1/(\delta R_0))\), as the
+averaged squared exponential difference is bounded below there.
+Take \(N\to\infty,\ R_0\to\infty,\ \delta\downarrow0\) in that
+order and finally \(H\to\infty\), using \eqref{eq:trans} on the rest.
+\end{proof}
+
+\begin{corollary}[Several intervals of indices]\label{cor:multi}
+Allow \(j\) to range over at most \(q\) integer intervals inside
+\([-CN,CN]\). For \(1\le q\le H\le N,\ b\ge H\),
+\[
+ |\Delta(Y,A)|\ll_C (q/H)^{1/5}+N/D .
+\]
+For bounded \(q\) the low-energy conclusion also holds. In both
+this result and Theorem~\ref{th:translated}, the transfer error
+\(O(N/D)\) can instead be taken to be
+\(O_C((N^2+\sum_{(i,b)\in\mathcal I}|i|/b)/T)\).
+\end{corollary}
+\begin{proof}
+Let \(R(V)\) count nonzero integers \(|d|\le2CN\) with
+\(\|dV\|\le2/N\). Its mean is \(O_C(1)\). For \(R(V)\le R_0\)
+the retained length at \(j\), set to zero at missing indices, is
+determined by membership at \(j\) and at each of the \(j+d\) in
+this list. Each translated index set changes at most \(2q\) times.
+The earlier geometric sum now bounds the squared integral of each
+nonzero mode over good \(V\) by \(O(q(1+R_0)/N)\). The exceptional
+set costs \(O_C(1/R_0)\) since \(g\ge0\) and its \(U\)-mean is fixed.
+The two frequency ranges cost
+\(O(\sqrt{q(1+R_0)K/N}+\sqrt{N/(HK)})\). Take
+\(R_0=(H/q)^{1/5}\) and \(K=\lfloor N/\sqrt{HR_0q}\rfloor\ge1\).
+The small denominators use the same translation argument with
+\(\sum|j|\). Finally, conditioning on \(U\) gives a translated
+\(T\)-grid in \(V\). The variation of \(g\) costs at most
+\(2\sum |i|/b\). For \(j\ne0\) integration over \(U\) of the
+jump contributions at \(U+jV=\pm1/N\) multiplies the earlier
+average by \(|j|\le CN\) by change of variables. For \(j=0\)
+there is no \(V\)-jump. This proves the alternate error estimate.
+\end{proof}
+
+\subsection{A counterexample to a Fourier implication}\label{sec:counter}
+
+For a set \(Y\), a fixed \(K>0\) and an integer \(\xi\), set
+\(m_\xi=\#\{(k,y):1\le k\le KN,\ k\in\N,\ y\in Y,\ ky=\xi\}\).
+The implication being tested is that low additive energy and sparse
+linear-height pairs should give
+\begin{equation}\label{eq:false}
+ \lim_{B\to\infty}\limsup_N N^{-2}\sum_{\xi:m_\xi>B}m_\xi^2=0 .
+\end{equation}
+We impose no near-cover hypothesis in this proposed implication.
+
+\begin{example}[Integer speeds]\label{ex:integer}
+For integers \(h\ge2\) set
+\[
+ N=40h^2,\qquad P=D=N^8(2h)!,\qquad T=DN^{10}+1 .
+\]
+Use Theorem~\ref{th:translated} with \(J=19h^2\),
+\(1\le i\le21h\), \(h\le b<2h\), taking all such pairs. Then
+\(|Y|=21h^2,\ |W|=N,\ W=Y\sqcup A\). We have
+\(E_+(Y)=o(N^3)\) and the analogue of \eqref{eq:sparse}
+for \(Y\times W\). But for \(K=1/4\) the left side of
+\eqref{eq:false} is at least \(21/320\). Nevertheless
+\(\Delta(Y,A)\to0\) and every table here has a common time with
+all distances strictly greater than \(1/N\).
+\end{example}
+\begin{proof}
+Put \(a_i=T+iD\). Each \(b\mid P\) and \(a_i\equiv1\bmod b\).
+For \(i\ne j\) and denominators \(b,c\) (one for a background row)
+we have
+\(\gcd(ca_i,ba_j)\le bc\gcd(a_i,a_j)\le bc|i-j|\), using
+\(\gcd(T,D)=1\). Thus different indices have height much larger
+than \(N\), while the same index has distinct speeds and yields
+only \(O(h^3)\) ordered pairs in \(Y\times W\).
+
+In an equality of two probe sums, the reciprocal sums
+\(1/b+1/c\) must agree. A nonzero difference is at least
+\((2h)^{-4}\), too large to be offset by the index terms after
+division by \(T\). For reduced value \(u/v\), other denominators
+\(d,e\) solve \((ud-v)(ue-v)=v^2\) with positive factors.
+Since \(v\le4h^2\), there are \(h^{o(1)}\) possibilities by the
+elementary divisor bound. For completeness, for each \(\eta>0\),
+\(a+1\le p^{\eta a}\) for all \(a\ge1\) when \(p\) is sufficiently
+large, while the finitely many smaller primes each cost a bounded
+factor. Three indices determine the fourth. This gives
+\(E_+(Y)\le h^{5+o(1)}\).
+
+The \(105h^2\) frequencies \(\ell Pa_i\), \(1\le\ell\le5h\),
+\(1\le i\le21h\), are distinct since \(T/D>N^{10}\).
+Each has the \(h\) representations \(k=\ell b,\ y=Pa_i/b\)
+with \(k\le N/4\). For every fixed \(B\), once \(h>B\) their
+contribution alone is at least \(105h^4/N^2=21/320\).
+Theorem~\ref{th:translated} with \(H=h\) bounds the discrepancy by
+\(O(h^{-1/4}+N/D)\).
+
+Finally take \(t=1/(2PT)\). The background phases are
+\((1+jD/T)/2\), at distance greater than \(1/4\) from the integers.
+The probe phases \((1+iD/T)/(2b)\) lie between \(1/(4h)\) and
+\(1/2\). Both bounds exceed \(1/N\). The single witness gives
+no uniform positive lower bound on the avoidance measure.
+\end{proof}
+
+This example refutes the proposed implication \eqref{eq:false}
+under just those two hypotheses. It does not refute a signed estimate on the extracted
+sequences, H, or the Lonely Runner Conjecture.

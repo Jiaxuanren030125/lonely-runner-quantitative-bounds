@@ -1,0 +1,231 @@
+\section{Which frequencies can carry the excess?}\label{sec:spectrum}
+
+Continue with the inputs of Section~\ref{sec:input}.
+Write \(e(x)=\exp(2\pi i x)\) and use \(\widehat f(h)=\int f(t)e(-ht)\dd t\)
+on the circle or the line as appropriate. Two reductions follow.
+The first gives a lower bound on a list of frequencies fixed before
+the cut. The second gives an upper bound for one part of the
+discrepancy, with a possibly large sum still on the right.
+
+\subsection{Remove the local mean of each mark}
+
+Let \(\mathcal C_E(t)\) be the set counted by \(C_E\). Put
+\[
+ U^*=C_W-C_A,\qquad \mu=\E U^*,\qquad
+ D^*=M_A^\circ-M_S^\circ=C_A-C_S+F_A-F_S .
+\]
+Unlike \(U\) in Section~\ref{sec:centres}, \(U^*\) also excludes
+centres in \(S\). Assign a centre \(c=m/y\) to the slowest row \(y\)
+in \(Y\) having that centre. If \(x_A(c)\) is the corresponding
+minimum in \(A\) or \(+\infty\) if absent, its contribution is
+\[
+ \ind_{\{r(c)<|N(yt-m)|\le1\}},\qquad
+ r(c)=\min(1,y/x_A(c)),
+\]
+up to null sets. Both the assignment and radius depend only on
+\(\gcd(m,y)\) for fixed \(y\). Such a hit has no active matching
+centre in \(A\), so the selected-pair comparison used in
+Proposition~\ref{prop:centres} gives
+\(\Cov(U^*,C_A)=\Cov(U^*,C_S)+o(1)=o(1)\).
+Also \(0\le U-U^*\le|\mathcal C_R\cap\mathcal C_S|\), of mean
+\(o(1)\) by the shared-centre estimate in \cite[eq.~(4.3)]{endpoints}.
+Consequently \(\Cov(U^*,F_S)=o(1)\) by \eqref{eq:compare} for \(R,X\).
+
+Give each active centre \(c=m/x\) of \(X\), assigned to its slowest
+row, the mark
+\[
+ d_c=\ind_{\{c\notin\mathcal C_S\}}
+              (1-F_S/C_X).
+\]
+The quotient is read only on a hit. These marks sum to \(D^*\).
+A positive \(U^*D^*\) needs three distinct centres at one time.
+Fix a finite interval partition of \([-1,1]\). The cell of the hit
+records \(x,\gcd(m,x)\) and the bin of \(N(xt-m)\).
+Write \(p_c\) for the mean mark among occurrences of this cell,
+using their actual time measure. Define
+\[
+ B=\sum_{c\in\mathcal C_X}(d_c-p_c).
+\]
+Thus \(\E B=0,\ |B|\le C_X,\ \|B\|_2^2\le6\) by
+Lemma~\ref{lem:diff}. The removed means are weighted gcd tests
+on disjoint centres from \(U^*\), so their summed covariance with
+\(U^*\) is \(o(1)\). As \(F_AU^*=F_AC_Y\), we obtain
+\begin{equation}\label{eq:marked}
+ \E[U^*B]=\Cov(U^*,D^*)+o(1)
+       =\Delta_c(Y)+(\lambda-\mu)G_N(A)+o(1).
+\end{equation}
+Here \(\mu\le\lambda\). The partition is fixed as \(N\) grows.
+
+\subsection{One frequency list for all cuts}
+
+First choose the representative with common divisor removed and
+\(\max W\le N^{C_0}\) for fixed \(C_0\), as in the extraction of
+\cite[Proposition 4.3]{endpoints}. Make all assignments and cells
+on this representative. Let \(\tau\) count positive divisors and put
+\[
+ D_*=\max_{1\le n\le N^{C_0+3}}\tau(n),\qquad
+ \Lambda=((2+D_*)\log(2N))^{12}=N^{o(1)} .
+\]
+Indeed \(\tau(n)\ll_\eps n^\eps\) follows by comparing \(j+1\)
+with \(p^{\eps j}\) and taking a constant for each small prime.
+For \(d\in\N\) positive and \(L=1,2,4,\ldots\) set
+\(n(d,L)=\#\{q\in[L,2L)\cap\Z:dq\in R\}\).
+For constants \(0<b<K\) define
+\begin{equation}\label{eq:list}
+ \Omega=\bigcup_{n(d,L)\ge L/\Lambda}
+     \{dk:k\in\Z,\ bNL\le |k|\le 2KNL\}.
+\end{equation}
+Since \(\sum n(d,L)\le ND_*\), we have
+\(|\Omega|\ll_K N^2\Lambda D_*\).
+
+\begin{theorem}[A necessary spectral condition]\label{th:list}
+Given fixed \(0<a\le1\), one can choose \(b,K\) independently of
+the cut so that eventually every cut with \(\Delta_c(Y)\ge a\)
+satisfies
+\begin{equation}\label{eq:spectral}
+ \operatorname{Re}\sum_{h\in\Omega} b_Y(h)\overline{\widehat B(h)}
+       \ge a/2,\qquad \sum_{h\in\Omega}|\widehat B(h)|^2\ge a^2/36 .
+\end{equation}
+The coefficients \(b_Y\) defined below come from fixed profiles.
+At least \(N^{2-o(1)}\) terms have positive real part and both
+moduli \(N^{-1+o(1)}\). Their locations may depend on the cut.
+\end{theorem}
+
+\begin{proof}
+For each assigned label choose a real even Schwartz profile
+\(\phi_{y,\gcd(m,y)}\) from a finite family with smooth transforms
+supported on \(b\le|\xi|\le K\). Give unassigned labels and empty
+annuli profile zero. We can arrange
+\[
+ Q_Y=\sum_{y\in Y}\sum_{m\in\Z}
+     \phi_{y,\gcd(m,y)}(N(yt-m)),\qquad
+ \|Q_Y-(U^*-\mu)\|_2\le a/(8\sqrt6),\qquad \|Q_Y\|_2\le3.
+\]
+To see this, round \(r(c)\) to a fixed mesh, costing at most twice
+the mesh in squared profile norm. Approximate the resulting finitely
+many annuli in \(L^2(\R)\) by Plancherel, cutting off smoothly near
+zero and at infinity in frequency. For the sum \(L_f\) formed like
+\(Q_Y\) from assigned profiles \(f\), we use
+\begin{equation}\label{eq:profile}
+ \Var(L_f)=\frac1N\sum_{y\in Y}\frac1y
+      \sum_{m\bmod y}\|f_{y,\gcd(m,y)}\|_2^2+o(1).
+\end{equation}
+For bounded step profiles of fixed support and complexity this
+follows by the selected-pair estimate. Different assigned rows
+have disjoint centre sets even on enlarged supports. On one row
+the lifts are disjoint eventually and the squared means sum over
+rows to \(O(N^{-1})\). For a fixed finite Schwartz family,
+approximate uniformly by steps on compact intervals. The assigned
+count of phase radius \(j/N\) has norm at most
+\(\sqrt{2j+4j^2}\) for \(2j<N\) by the different-centre bound,
+and is at most \(N+2j\le4j\) otherwise by counting lifts.
+The profile tails on shells \(j-1<|s|\le j\) are \(O((1+j)^{-4})\).
+Thus the errors are summable, also for differences from the
+original annuli. The weights in \eqref{eq:profile} sum to at most one,
+and the approximants have zero mean. This proves the approximation
+with room to spare, using \(\|U^*\|_2\le\sqrt6\).
+
+Unfolding gives, for \(h\ne0\),
+\begin{align}
+ b_Y(h)=\widehat Q_Y(h)
+ &=\frac1N\sum_{y\in Y}\frac1y\sum_{m\bmod y}
+   e(-hm/y)\widehat\phi_{y,\gcd(m,y)}(h/(Ny))\notag\\
+ &=\frac1N\sum_{d\mid |h|}\ \sum_{q:\,dq\in Y}
+     \frac{a_{dq,q}(h/(Ndq))}{q},\label{eq:mob}
+\end{align}
+where \(a_{y,q}=\sum_{g\mid q}\mu_{\rm Mob}(q/g)\widehat\phi_{y,g}\)
+and \(\mu_{\rm Mob}\) is the Möbius function. The character average
+on \(q\mid m\) contributes \(q^{-1}\ind_{\{y/q\mid h\}}\).
+In particular \(h/y\) need not be integral.
+By \eqref{eq:marked} and Parseval the full real pairing is at least
+\(3a/4\) eventually.
+
+Each \(y,q\mid y\) contributes \(O(D_* /(Nq))\) on \(O_K(Nq)\)
+frequencies. Thus \(\|b_Y\|_1\ll ND_*^2\).
+At each contributing \(h\), \(|h|\le KN^{C_0+1}\). There are
+at most \(D_*\) divisors and \(O_{C_0}(\log(2N))\) scales.
+Each block costs \(O(D_*/N)\), smaller by a factor \(\Lambda\)
+outside \(\Omega\) by the count \(n(d,L)\). Hence
+\[
+ \|b_Y\|_\infty\ll D_*^2\log(2N)/N,\qquad
+ \sum_{h\notin\Omega}|b_Y(h)|^2\ll D_*^4\log(2N)/\Lambda=o(1).
+\]
+Cauchy--Schwarz against \(B\), then against \(Q_Y\), proves
+\eqref{eq:spectral}. Discard terms where
+\(|\widehat B|<1/(N\Lambda^2)\) by the \(\ell^1\) bound, and those
+above \(\Lambda^2/N\) by the supremum bound and Parseval for \(B\).
+Discard \(|b_Y|<1/(N\Lambda^2)\) by Cauchy--Schwarz and the list size.
+Each cost is \(o(1)\). The positive real terms left are individually
+at most \(N^{-2+o(1)}\), which proves the count.
+\end{proof}
+
+For two fixed half-interval bins, a sufficient \emph{open} test at
+\(m_0\) is to show for every fixed \(0<b<K\), on a subsequence,
+\[
+ \PP_Y\left\{\sum_{h\in\Omega}|\widehat B(h)|^2\le e_N\right\}
+     \ge \exp(-o(N)),\qquad e_N\to0 .
+\]
+This would contradict Theorems~\ref{th:prefix} and~\ref{th:list}.
+The list can be large relative to the ambient bandwidth.
+In particular, \eqref{eq:sparse} does not allow us to drop every
+block with \(L\to\infty\).
+
+\subsection{Restricting the signed sum to high pairs}
+
+Choose the profiles first, then bins of sufficiently small fixed mesh
+\(\delta\). Write \(B^{[x]}\) for the summands of \(B\) assigned
+to \(x\). Choose \(D_N\to\infty\) slowly enough that
+\eqref{eq:sparse} still holds at \(K=D_N\).
+For \(y\in Y,x\in X\) put
+\[
+ J_{yx}=\operatorname{Re}\frac1N
+ \sum_{\substack{q\mid y\\q\le\Lambda}}\frac1q
+ \sum_{bNq\le |k|\le KNq}a_{y,q}(k/(Nq))\,
+             \overline{\widehat B^{[x]}(ky/q)} .
+\]
+\begin{corollary}\label{cor:high}
+For the cuts of Theorem~\ref{th:list}, eventually
+\(\sum_{y,x:\,L(y,x)>D_NN}J_{yx}\ge a/2\).
+At least \(\gg_a N^2\) such pairs have \(J_{yx}\ge a/(4N^2)\),
+allowing dependence on the fixed profiles.
+\end{corollary}
+\begin{proof}
+Start from the full pairing \( \E[Q_YB]\ge3a/4\).
+Per pair, distinct real centres cost \(O(N^{-2})\) in absolute
+integral. Majorise each profile by \(C(1+|s|)^{-4}\) and the other
+slot by its full arc. The convolution is even decreasing on the
+positive half-line by the interval layer representation. Centre
+differences have spacing \(1/\lcm(x,y)\) and multiplicity
+\(\gcd(x,y)\). The nonzero sums on both sides are bounded by the
+integral times \(xy\), giving the claim as in Lemma~\ref{lem:diff}.
+
+At equal real centres, a nonempty annulus requires \(y<x\).
+On each \(x\)-cell the only possible matching row is the slowest
+\(Y\) multiple of \(d=x/\gcd(m,x)\). Its profile at phase
+\(s=N(xt-m)\) is \(\phi_{y,y/d}((y/x)s)\). Replace this by a
+constant per bin, whose integral against the mark difference vanishes.
+Summed in absolute value after integration over the pairs, the cost
+is at most \(2\delta\max\|\phi'\|_\infty\), since \(\E C_X\le2\).
+Choose it below \(a/16\). Low pairs can now be removed at cost
+at most \(a/16+o(1)\).
+
+Inverting \eqref{eq:mob} in time replaces a row by profiles
+\(\sum_{g\mid q}\mu_{\rm Mob}(q/g)\phi_{y,g}\) on \(q\mid m\),
+each bounded by \(D_*\) times the majorant. Removing \(q>\Lambda\)
+costs \(O(D_* /(qN^2))\) per \(y,q,x\) at nonzero differences,
+using the grid of \(y/q\) with width still \(1/(Ny)\).
+At zero difference sum over \(x\) first. A centre has only one
+\(X\) representative, so the cost is \(O(D_* /(Nq))\) per \(y,q\)
+over all \(x\). The total is \(O(D_*^2/\Lambda)=o(1)\).
+This proves the lower bound. Terms below the stated threshold
+contribute at most \(a/4\) altogether. The other pairs still have a
+positive total after subtracting the same two errors, and each
+distinct-centre integral costs \(O(N^{-2})\).
+\end{proof}
+
+The multiplier \(k/q\) has linear size. The mark on row \(x\)
+depends on the full complement at the same time. Its frequency need
+not be a multiple of \(x\). This is precisely why the calculation
+does not force \(L(y,x)=O(N)\).
+
+\input{sections/mixed}

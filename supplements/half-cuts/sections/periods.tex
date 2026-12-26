@@ -1,0 +1,282 @@
+\section{Row-dependent periods and their limitation}\label{sec:periods}
+
+We start with finite estimates for the signed average and derive
+asymptotic criteria. The final obstruction uses earlier project
+results, stated explicitly below.
+
+\subsection{A projected derivative}
+
+Let \(W=U\sqcup A\). Give each \(i\in U\) a positive integer \(b_i\).
+Write
+\begin{align*}
+ d_i&=\frac{b_i}{\gcd(b_i,i)},\quad q_i=id_i,\qquad
+ D_i=\{j\in W:b_i\nmid j\}\cup\{i\},\\
+ \psi_i(t)&=\frac1{b_i}\sum_{h=0}^{b_i-1} B_i(t+h/b_i),\qquad
+ \Phi=\sum_{i\in U}\psi_i .
+\end{align*}
+The subgroup \(\Gamma_q=q^{-1}\Z/\Z\) describes the centres.
+Then \(\psi_i\) is a sum over \(\Gamma_{q_i}\) of pulses of radius
+\(1/(Ni)\), each of weight \(1/d_i\), with overlaps counted.
+Let \(z_c,w_c,\phi_c\) denote the raw \(U\), raw \(A\) and projected
+\(U\) contributions at site \(c\), with zero for an absent site.
+Set \(\mu=2|U|/N,\ \delta=\sum_{i\in U}2/(Nd_i)\) and
+\[
+ \ell=\E(Z_U-C_U),\quad
+ \eta=\E\sum_c z_c\ind_{\{w_c>0\}},\quad
+ \mathcal H=\E\sum_c\phi_c\min(\phi_c,2\mu).
+\]
+Put \(f(x)=\E[F_A x^{Z_U}]\) with \(0^0=1\) and
+\(L_x=4N^{-2}\sum_{i\in U}(|D_i\cap A|+(1-x)|D_i\cap U|)\).
+
+\begin{proposition}\label{prop:derivative}
+For \(0\le x\le1\), \(\mathcal H\le(2\mu+2)\ell+\delta\), and
+\begin{align*}
+ f'(x)-\mu f(x)&\le L_x+(1-x)\delta+\sqrt{(1-f(x))\mathcal H},\\
+ f'(x)-\mu f(x)&\ge-L_x-2\ell-\eta-\sqrt{f(x)\mathcal H}.
+\end{align*}
+At \(x=1\) the term \(2\ell\) in the second line may be omitted.
+\end{proposition}
+
+\begin{proof}
+For any two raw or projected rows, even a row paired with itself,
+the contribution at different sites is at most \(4/N^2\) by the
+grid proof of Lemma~\ref{lem:diff}, with grid sizes multiplied by the
+inverse pulse weights. At one site and fixed displacement, replacing
+a projected \(i\)-pulse by a raw one increases its integrated product
+against any nonnegative increasing function of the site occupancies.
+Indeed \(c'\mapsto d_i c'\) maps \(\Gamma_{q_i}\) onto \(\Gamma_i\)
+with constant multiplicity \(d_i\) and preserves every existing
+grid membership. This argument applies to one site only.
+With \(h=2\mu\), it gives
+\[
+ \mathcal H\le\E\sum_c z_c\min(\phi_c,h)
+ \le h\ell+\E\sum_c\phi_c\ind_{\{z_c>0\}}
+ \le h\ell+2\ell+\delta .
+\]
+For the last step charge a coincident raw row other than \(i\)
+by the same transfer, costing at most
+\(\E\sum_c z_c\ind_{\{z_c\ge2\}}\le2\ell\).
+The raw row \(i\) itself costs \(2/(Nd_i)\).
+
+Let \(V=\sum_c\min(\phi_c,h)\), \(T=\Phi-V\), \(a=\E T\).
+Using \(u\min(u,h)=\min(u,h)^2+h(u-h)_+\) and the different-site
+bound gives \(\E V^2\le\mu^2+\mathcal H-2\mu a\), whence
+\(\Var(V)\le\mathcal H-a^2\). For \(0\le G\le1,\ p=\E G\),
+\begin{equation}\label{eq:clip}
+ \Cov(G,\Phi)\le
+ \sqrt{p(1-p)}\sqrt{\mathcal H-a^2}+(1-p)a
+ \le\sqrt{(1-p)\mathcal H}.
+\end{equation}
+Apply this also to \(1-G\).
+
+We explain the simultaneous preservation needed for the full product.
+In \(\E B_i H\), integrate \(t=c+y\) over \(c\in\Gamma_i\) and
+\(|y|\le1/(Ni)\), with \(H\) a product of decreasing factors in
+raw or projected pulses, taking values in \([0,1]\).
+For \(\E\psi_i H\) use instead \(c'\in\Gamma_{q_i}\) with weight
+\(1/d_i\). Map \(c'\) to \(c\) by multiplying its \(p\)-primary
+component by \(p^{(\nu_p(b_i)-\nu_p(i))_+}\) for each prime.
+This is a surjective homomorphism with fibres of size \(d_i\).
+The order of \(c\) divides that of \(c'\), and
+\(c-c'\in\Gamma_{b_i}\). Invariant factors therefore agree and
+a pulse centred at \(c'\) persists at \(c\) with the same offset.
+For each other factor the positive loss in the comparison with
+the projected side can be charged to pulses at sites different from
+\(c'\), times its Lipschitz constant. This follows by deleting those
+pulses at \(c'\), comparing the remaining factors term by term and
+then restoring the deleted pulses. Each row costs at most \(4/N^2\)
+times this constant by the different-site estimate.
+
+Take \(G=F_A x^{Z_U}\) and \(G_i=F_A x^{Z_U-B_i}\).
+Rows outside \(D_i\) are invariant. For \(H=G_i\) the remaining
+factors have Lipschitz constants \(1\) in \(A\) and \(1-x\) in
+\(U\setminus\{i\}\). Thus \(\sum_i\E B_iG_i=f'(x)\) is bounded
+above by \(\sum_i\E\psi_iG_i\) plus the indicated charges.
+Changing \(G_i\) to \(G\) under \(\psi_i\) costs
+\((1-x)\E\psi_i B_i\le(1-x)(4/N^2+2/(Nd_i))\).
+Together these costs give \(L_x+(1-x)\delta\).
+Use \eqref{eq:clip} to obtain the upper bound.
+
+For the reverse inequality drop every factor of \(D_i\) in \(G_i\).
+Under this invariant product the raw and projected integrals agree,
+and the projected one dominates \(\E\psi_iG\).
+Restore the deleted factors on the raw side. Different sites cost
+at most \(L_x\) in total. At the same site charge each affected
+probe only once, at cost at most \(\eta+2\ell\), or just \(\eta\)
+if \(x=1\). Apply \eqref{eq:clip} to \(1-G\).
+\end{proof}
+
+When \(\sum_i|D_i|=o(N^2)\) and \(\ell+\eta+\delta=o(1)\), integration
+of \((e^{-\mu x}f(x))'\) gives
+\(\sup_{0\le x\le1}|f(x)-G_N(A)e^{\mu(x-1)}|=o(1)\).
+If \(G_N(A)\) is bounded below, the conditional law of \(Z_U\)
+on these holes is within \(o(1)\) in total variation of
+\(\operatorname{Pois}(\mu)\). Its conditional mean is bounded by
+\(\mu/G_N(A)\), so it is tight. Along a subsequence with convergent
+means and point probabilities the generating function identifies
+the limit, and tightness controls total variation. For the signed
+score of Section~\ref{sec:returns} use \(U=R,\ A=S\) and \(x=m/M\).
+That application has no known supply of the required periods.
+
+\subsection{A damped variant}
+
+Let \(\xi_i\) be nonnegative increasing differentiable functions
+vanishing at zero. Put \(E_i=\{j\in U:b_i\nmid q_j\}\),
+\(g(x)=\E[F_Ax^{Z_U}\exp(-\sum_j\xi_j(x)\psi_j)]\) and
+\[
+ T_i(x)=|D_i\cap A|+(1-x)|D_i\cap U|+\sum_{j\in E_i}\xi_j(x).
+\]
+For \(0<x<1\),
+\begin{equation}\label{eq:damped}
+ g'(x)\le \frac4{N^2}\sum_i\xi_i'(x)T_i(x)
+  +\frac2N\sum_i[1-\xi_i'(x)(1-(1-x)/d_i)]_+ .
+\end{equation}
+To see this, consider the positive derivative term for \(i\) with
+its own raw factor removed. Keep invariant factors intact and only
+same-site hits in the others. This increases the positive term.
+At fixed offset, let \(a\) be the resulting sum over \(\Gamma_i\)
+and \(b\) the same sum over \(\Gamma_{q_i}\) with weight \(1/d_i\).
+The primary-component map above gives \(a\le b\).
+For the negative term, restoring the raw \(i\)-factor at the same
+site gives exactly \(b-(1-x)a/d_i\) before multiplication by
+\(\xi_i'\). Restoring other sites costs at most \(4T_i(x)/N^2\)
+before that multiplier, since the exponential factors have Lipschitz
+constants at most \(\xi_j(x)\). Integrate using \(\int a\dd y\le2/N\).
+
+If all \(d_i>1\), take \(\xi_i(x)=d_i\log((d_i-1+x)/(d_i-1))\),
+\(\gamma_i=d_i/(d_i-1)\). The positive part vanishes,
+\(\xi_i'\le\gamma_i,\ \xi_i(x)\le\gamma_i x\).
+Integration and conditional Jensen on the holes of \(A\) give,
+for \(\beta=G_N(A)>0\),
+\begin{equation}\label{eq:peel}
+ G_N(W)\ge\beta\exp\!\left(\frac{-2\sum_i\xi_i(1)}{N\beta}\right)
+ -\frac2{N^2}\sum_i\gamma_i
+  \left(2|D_i\cap A|+|D_i\cap U|+\sum_{j\in E_i}\gamma_j\right).
+\end{equation}
+In particular, in a minimal near cover, the union of the exceptional
+sets \(\{v:b\nmid v\}\) over moduli each missing at most
+\(\epsilon_N N\) rows is \(o(N)\) if \(\epsilon_N\to0\).
+Otherwise take this union for \(U\), assigning to each member a
+modulus it fails. Then \(d_i>1,\ D_i\subseteq U,\ |D_i|\le\epsilon_N N\)
+and \(\gamma_i\le2,\ E_i\subseteq D_i\). Minimality bounds
+\(\beta\) below on the offending subsequence. This contradicts
+\eqref{eq:peel}. The qualitative observation already occurs in the
+\href{\RepoHome/blob/\BaseRev/data/catalogue/r018.md\#l-471}{earlier divisibility estimate}.
+The derivative bound does not give a small absolute derivative.
+
+\subsection{A common denominator and an obstruction}
+
+For any \(D\in\N\) write \(v/D=b_v/d_v\) in lowest terms, so
+\(d_v=D/\gcd(D,v)\). Here \(b_v\) denotes the numerator.
+Fix \(W=Y\sqcup A\) with the pair sparsity in \eqref{eq:sparse}
+for \(Y\times W\). A sufficient condition for \(\limsup\Delta(Y,A)\le0\)
+is the existence of \(D=D_N'\) for which
+\begin{equation}\label{eq:crt}
+ \begin{aligned}
+ \lim_{c\downarrow0}\limsup_N\frac{\#\{y\in Y:d_y<cN\}}N&=0,\\
+ \lim_{K\to\infty}\limsup_N
+ \frac{\#\{(y,a)\in Y\times A:\gcd(d_y,d_a)>K\}}{N^2}&=0 .
+ \end{aligned}
+\end{equation}
+Indeed, given \(Dt=J+u\) with \(0\le u<1\), \(J\) is independent
+uniform modulo \(D\). Put \(p_v(u)=\E[B_v\mid u]\). Then
+\[
+ p_v(u)=d_v^{-1}\sum_{j\in\Z}\ind_{\{|b_vu-j|\le d_v/N\}},
+ \quad
+ |\E p_vp_w-4/N^2|\le\frac{2}{NL(v,w)\gcd(d_v,d_w)}.
+\]
+For the inequality use the overlap of intervals of radii
+\(d_v/(Nb_v),d_w/(Nb_w)\) at spacing \(1/\lcm(b_v,b_w)\).
+The sum differs from the corresponding integral times the grid
+size by at most the overlap at zero, by upper and lower Riemann sums.
+Multiply by \(\gcd(b_v,b_w)/(d_vd_w)\) and use
+\(\gcd(b_vd_w,b_wd_v)=\gcd(b_v,b_w)\gcd(d_v,d_w)\).
+
+For \(Y_0\subseteq Y\) let \(\mathcal D\) be the pairs from
+\(Y_0\times A\) with \(\gcd(d_y,d_a)>1\).
+Delete the neighbours of each \(y\) in \(A\) separately.
+Conditional on \(u\), the remaining avoidance event is independent
+of \(B_y\) by coprimality and the Chinese remainder theorem.
+First enlarge the avoidance event against the nonnegative hit, then
+restore the deleted terms against \(p_y\), paying \(\E p_y p_a\)
+per pair. Cauchy--Schwarz on the sum of centred \(p_y\) gives
+\begin{align*}
+ \Delta(Y,A)\le{}&\frac{2|Y\setminus Y_0|}{N}
+ +\left(\frac2N\sum_{y,w\in Y_0}
+       \frac1{L(y,w)\gcd(d_y,d_w)}\right)^{1/2}\\
+ &+\frac{4|\mathcal D|}{N^2}
+ +\frac2N\sum_{(y,a)\in\mathcal D}\frac1{L(y,a)\gcd(d_y,d_a)} .
+\end{align*}
+Choose \(Y_0=\{y:d_y\ge cN\}\) and then replace \(D\) in this
+inequality by \(D/\gcd(D,l)\), \(l=\lcm(1,\ldots,K)\).
+The new denominators are \(d'_v=d_v/\gcd(d_v,l)\).
+A new bad pair had original gcd greater than \(K\).
+Also \(L(y,v)\gcd(d'_y,d'_v)\ge d'_y\ge cN/l\).
+At fixed \(c,K\) the weighted sums including their \(2/N\) factors
+are \(o(1)\), by splitting at height \(HN\), using sparsity
+including an \(O(N)\) diagonal below it and \(2/H\) above it,
+then letting \(H\to\infty\). This proves the sufficiency of
+\eqref{eq:crt}.
+
+\paragraph{Why the criterion cannot be used on the desired cuts.}
+We give the dependence on earlier work explicitly. For a minimal
+near cover take as historical inputs the following project statements
+from the \BaseFile{data/catalogue/r006.md}{denominator catalogue}
+(records 239--241). Their underlying proofs are not repeated here.
+\begin{enumerate}
+\item Eventually \(|W|/N>\alpha=.5000003\) with a fixed margin.
+This follows from the earlier avoidance bound at radius \(.5000005/n\)
+by monotonicity, with \(n=|W|\to\infty\).
+\item If \(|W|/N\to t\) and for a varying \(b\) the limiting fraction
+\(h\) of bounded \(q_b(w)=b/\gcd(b,w)\) satisfies \(0<h<t\), then
+\(h<t-1/2\). The fraction is normalized by \(N\) and the threshold
+tends to infinity after taking the inner limits.
+\item For a split into a block of multiples of one varying integer
+and another block with only \(o_K(N)\) denominators at most \(K\)
+relative to that integer for each fixed \(K\), if each block has size
+at most \(.5000003343N\), avoidance has positive lower limit.
+\end{enumerate}
+Under these inputs, \(q_b(w)\) is tight uniformly in \(b\) dividing
+all but at most \(\alpha N\) rows. Otherwise take a subsequence with
+a positive escaping tail and with all fixed-threshold fractions
+convergent. Then \(0<t-\alpha\le h<t\), so \(h<1/2\) and
+\(t-h\le\alpha\). Take \(k\to\infty\) sufficiently slowly that the
+fractions at both \(k\) and \(k\cdot k!\) tend to \(h\), by diagonal
+selection. Rows of denominator at most \(k\) are multiples of
+\(b/\gcd(b,k!)\), and the others apart from \(o(N)\) rows have
+denominator larger than \(k\) relative to this new integer.
+The third input contradicts near coverage.
+
+Let \(B\) be the lcm of all qualifying \(b\), a finite collection as
+each divides a row. Then \(q_B\) is also tight. Each maximal prime
+power dividing \(B\) qualifies. For fixed primes use the single-modulus
+tightness. For primes \(p>P\) the largest exceptional fraction of
+any such power is bounded by the single-modulus tail at \(P\),
+because any failure has denominator at least \(p\).
+If the union of these failures had a positive limiting tail as
+\(P\to\infty\), a diagonal choice \(P=P_N\to\infty\) would contradict
+the union conclusion of \eqref{eq:peel}. Thus the large primes cost
+arbitrarily little and a fixed finite product of the remaining tight
+denominators is tight.
+
+Suppose \(|Y|\le(\alpha-c)N\) with fixed \(c>0\). Even if \(D\)
+is chosen separately for each \(y\), use that row's \(D\) for both
+members of its pairs. Put \(e_y=\gcd(d_y,D/\gcd(D,B))\).
+Prime exponents show \(d_y/e_y\mid q_B(y)\).
+For every \(p^k\mid e_y,\ k\ge1\), the power
+\(p^{\nu_p(D)-k+1}\) exceeds the corresponding \(p\)-part of \(B\)
+and so fails on more than \(\alpha N\) rows. More than \(cN\)
+of them are in \(A\), each with \(p^k\mid d_a\).
+Summing the layers with weight \(\log p\) gives
+\[
+ \sum_{a\in A}\log\gcd(e_y,d_a)\ge cN\log e_y .
+\]
+For \(e_y>1\) at least \(cN/2\) terms have gcd at least \(e_y^{c/2}\).
+If \(H_N\to\infty\), outside \(o(N)\) rows \(q_B(y)\le\sqrt{H_N}\).
+Thus every remaining \(y\) with \(d_y\ge H_N\) has at least
+\(cN/2\) partners with \(\gcd(d_y,d_a)\ge d_y^{c/4}\).
+For positive-density near-half cuts, including \(\lceil N/2\rceil\)
+with \(c=10^{-7}\), this contradicts the second part of
+\eqref{eq:crt} if the first holds. This obstruction concerns the
+two proposed hypotheses together. It gives no converse to
+Proposition~\ref{prop:deletion}.

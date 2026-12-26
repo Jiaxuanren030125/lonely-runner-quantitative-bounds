@@ -1,0 +1,238 @@
+\appendix
+\section{Cancellation from separated coordinates}\label{sec:free}
+
+We give two circumstances in which the first-order estimate really
+does hold. A key assumption is that different integer combinations
+in a specified box cannot map to the same frequency. No reduction
+of a general half-table to such coordinates is known.
+
+\begin{lemma}[Two sequences]\label{lem:l2}
+Let at most \(N\) distinct ordered pairs \((u_i,v_i)\) of nonzero
+integers satisfy, for each fixed \(C>0\),
+\[
+ \max_{m,n\ne0}\#\{i:(ku_i,kv_i)=(m,n)
+        \text{ for some integer }1\le k\le CN\}=o_C(N).
+\]
+For every fixed \(C>0\), uniformly over two sequences \(x,z\)
+with \(\ell^2(\Z)\)-norms at most one,
+\begin{equation}\label{eq:seq}
+ \sum_i\sum_{1\le k\le CN}|x_{ku_i}z_{kv_i}|=o_C(N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take absolute values, split signs and reflect coordinates to reduce
+to positive indices. Suppose the sum is at least \(\delta N\) on a
+subsequence. Draw one edge from \(m=ku_i\) to \(n=kv_i\) per
+\((i,k)\). Degrees including multiplicities are at most \(N\), as
+either endpoint and the label determine \(k\).
+Edges with \(x_m>Rz_n\) cost at most \(N/R\) altogether, using
+\(x_m^2/R\), and likewise for the other imbalance. Fix \(R\) large
+enough to retain at least \(\delta N/2\) on comparable positive weights.
+Let \(M_j,T_j\) be the sets with
+\(2^{-j-1}<x_m\le2^{-j}\) and \(2^{-j-1}/R<z_n\le R2^{-j}\),
+respectively. Since
+\(\sum_{j\ge0}4^{-j}(|M_j|+|T_j|)\ll_R1\) and each retained
+edge in a class costs at most \(R4^{-j}\), some class \(M',T'\)
+of total size \(H\) contains \(\gg NH\) edges. If \(H\) is bounded
+the hypothesis fails, so pass to \(H\to\infty\).
+
+Delete left vertices of degree less than a sufficiently small
+constant times \(N\), retaining \(\gg NH\) edges. If \(M_i\)
+is the remaining set of left vertices of label \(i\), then
+\(\sum_i |M_i|^2\gg NH^2\). A pair \(m,m'\) shares at most
+\(\min(N,CNH/L(m,m'))\) labels. Indeed the multipliers are
+common multiples of a reduced ratio in at most \(CN/L(m,m')\)
+ways, and after fixing them the right endpoint of the first edge
+determines the label in at most \(H\) ways. Thus \(\gg H^2\)
+pairs have \(L(m,m')\ll H\), by cutting at a sufficiently large
+constant times \(H\). Some \(m_0\) has \(\gg H\) such neighbours.
+Restrict to them, retaining \(\gg NH\) edges by the degree cutoff.
+Repeat from the right. The resulting sets \(U,V\) still span
+\(\gg NH\) edges. Dividing each set by its own base point gives
+positive rationals of numerator and denominator \(O(H)\).
+
+For any set \(B\) of at most \(H\) such rationals its multiplicative
+energy \(E_\times(B)=\#\{ab=cd:a,b,c,d\in B\}\) is at most
+\(H^{2+o(1)}\). To see this, colour the primes independently red
+or blue with equal probabilities. Retain a reduced rational \(a/b\)
+only when all numerator primes are red and denominator primes blue.
+Give a survivor weight \(w_{a/b}=2^{\omega(ab)}\), where \(\omega\)
+counts distinct prime factors, and a nonsurvivor weight zero.
+The expected weight is one, and every weight is \(H^{o(1)}\) by
+the divisor bound used in Example~\ref{ex:integer}. For each colouring
+products of survivors have no cancellation, hence at most \(H^{o(1)}\)
+representations by the same divisor bound. Write
+\(\chi_r(\theta)=\exp(2\pi\mathrm i\sum_p\nu_p(r)\theta_p)\)
+on the torus with one coordinate per occurring prime. Orthogonality
+and Jensen give
+\[
+ E_\times(B)=\int\left|\E_{\rm colour}\sum_r w_r\chi_r\right|^4
+   \le \E_{\rm colour}\int\left|\sum_r w_r\chi_r\right|^4
+   \le H^{2+o(1)} .
+\]
+Scaling preserves this energy, so the bound applies to \(U,V\).
+
+There are \(\gg N\) labels carrying at least \(cH\) edges each,
+since a label has at most \(H\). If \(r(s)\) counts pairs in
+\(U\times V\) with quotient \(s=n/m\), Cauchy--Schwarz on the
+two quotient counts gives
+\(\sum_s r(s)^2\le\sqrt{E_\times(U)E_\times(V)}\le H^{2+o(1)}\).
+Thus only \(H^{o(1)}\) slopes occur among these labels. On a fixed
+slope every such label contains \(\gg H^2\) ordered pairs of left
+vertices with \(L(m,m')\ge c'\sqrt H\), because at most
+\((c')^2H\) reduced ratios per vertex are smaller, with \(c'\)
+sufficiently small. A fixed such pair allows at most \(CN/(c'\sqrt H)\)
+labels on that slope, since the multiplier and slope determine the
+label. Hence the total number of these labels is
+\(O(NH^{-1/2+o(1)})=o(N)\), a contradiction.
+\end{proof}
+
+\paragraph{Smoothing convention.}
+Write \(e(t)=\exp(2\pi\mathrm i t)\) and let \(J_n\) be the
+nonnegative polynomial proportional to
+\(|\sum_{h=0}^{n-1}e(ht)|^4\) with integral one.
+The degree is less than \(2n\) and
+\(\int\|t\|J_n(t)\dd t\ll1/n\).
+Indeed the unnormalised integral is comparable to \(n^3\) by
+the geometric sum bound \(\min(n,1/(2\|t\|))\) and the matching
+lower bound for \(\|t\|\le1/(4n)\). Splitting the first moment at
+\(1/n\) proves the assertion. Convolving an interval indicator
+therefore incurs \(L^1\) error \(O(1/n)\) by translation.
+
+\begin{corollary}[Free coordinates and two generators]\label{cor:axis}
+Under Lemma~\ref{lem:l2}, for \(|f|,|g|\le1\) on the circle,
+\[
+ \int_{\T^2} f(x)g(z)
+ \sum_i\big(\ind_{\{\|u_ix+v_i z\|\le1/N\}}-2/N\big)\dd x\dd z=o(1).
+\]
+For actual distinct positive integer speeds \(W=Y\sqcup A\), suppose
+\(A=P A_1\cup Q A_2\), with positive integer generators and positive
+integer coefficient sets. Write \(Y=\{y_i=Pu_i+Qv_i\}_i\) with
+\(u_i v_i\ne0\) and assume that \(Y\) has \(o_K(N^2)\) ordered
+distinct pairs of height at most \(KN\) for every fixed \(K\).
+Define
+\[
+ T_0=1+\sum_{a\in A_1}a+\sum_{a\in A_2}a+
+                 N\max_i\max(|u_i|,|v_i|).
+\]
+If \(L(P,Q)/T_0\to\infty\), then \(\Delta(Y,A)=o(1)\).
+\end{corollary}
+\begin{proof}
+Smooth each probe by \(J_{\lceil CN\rceil}\). The total \(L^1\)
+error is \(O(1/C)\) and nonzero coefficients are at most \(2/N\)
+in modulus. Parseval and \eqref{eq:seq} give \(o_C(1)\) for the
+smoothed expression, using both signs of the multiplier. Let \(C\)
+increase. For the second statement a common endpoint pair in the
+lemma gives common \(ky_i\), so all contributing rows have mutual
+height at most \(CN\). This verifies the multiplicity hypothesis.
+
+Let \(Z^*\) be the nonnegative smoothed probe sum of mean \(\lambda\)
+and use \(f=F_{A_1},g=F_{A_2}\). Choose \(n\) with
+\(T_0=o(n)\), \(n=o(L(P,Q))\), and \(h\) with \(1/n=o(h)\),
+\(h=o(1/T_0)\). For \(f_0=J_n*f\), let \(U_f\) be the \(2h\)
+neighbourhood of its original interval boundaries and put
+\(\delta=\int_{\|t\|>h}J_n(t)\dd t=o(1)\). Then
+\[
+ |f-f_0|\le E_f=\delta+(1-\delta)^{-1}J_n*\ind_{U_f},\qquad
+ \E E_f=o(1).
+\]
+Outside the \(h\)-strips the error costs at most \(\delta\). Inside
+them the convolution is at least \(1-\delta\). The same applies
+to \(g\). In \(f_0g_0(Z^*-\lambda)\) and
+\((E_f+E_g)(Z^*+\lambda)\) each degree is \(O(n+CT_0)=o(L(P,Q))\)
+at fixed \(C\). No nonzero relation \(rP+sQ=0\) occurs there,
+so the actual integrals at \((Pt,Qt)\) equal the free ones.
+The latter error integral is \(2\lambda\E(E_f+E_g)=o(1)\)
+because every mixed probe has constant mean on each marginal.
+Use the free estimate and let \(C\to\infty\).
+\end{proof}
+
+\begin{theorem}[No assigned coordinates for the probes]\label{th:block}
+Let \(W=Y\sqcup A\) satisfy the internal pair sparsity of
+Corollary~\ref{cor:axis}. Partition a fixed number of coordinates
+into nonempty blocks. Let \(w_j\) be positive integers. For each
+\(v\in A\) give an integer representation \(v=\sum_j c_{vj}w_j\)
+supported on a single block. Set \(T_j=1+\sum_{v\in A}|c_{vj}|\).
+For every fixed \(C>0\) require both of the following conditions.
+Eventually
+\begin{equation}\label{eq:separate}
+ r\in\Z^d,\quad |r_j|\le CNT_j,\quad r\cdot w=0
+ \quad\Longrightarrow\quad r=0 .
+\end{equation}
+Suppose also that only \(o_C(N)\) probes \(y\in Y\) admit
+\begin{equation}\label{eq:pure}
+ ky=a\cdot w,\qquad k\in\Z,\quad1\le k\le CN,\qquad
+ a\in\Z^d,\quad |a_j|\le CT_j,\quad
+ \supp a\ \text{in a single block}.
+\end{equation}
+Then for arbitrary deterministic \(0\le r_y\le1\),
+\[
+ \E F_A\sum_{y\in Y}
+  \left(\ind_{\{\|yt\|\le r_y/N\}}-\frac{2r_y}N\right)=o(1).
+\]
+\end{theorem}
+\begin{proof}
+Fix \(K>2\) large. Smooth the probes as before at
+\(\lceil KN\rceil\), obtaining \(Z^*\) of mean
+\(\lambda'=\sum_y 2r_y/N\). On each free block smooth its avoidance
+indicator \(f_b\) by the product of kernels at
+\(n_j=\lceil KT_j\rceil\), giving \(f_b^0\).
+Except for kernel mass \(\delta=O_d(K^{-1/2})<1/2\), all coordinate
+shifts have size at most \(K^{-1/2}/T_j\). Row \(v\) then moves
+in phase by at most
+\(h_v=K^{-1/2}\sum_j|c_{vj}|/T_j\). Let \(E_b\) be the union of
+strips of width \(2h_v\) about either boundary phase in its block.
+Their total measure is \(O_d(K^{-1/2})\) by uniformity of each
+nonzero integer form. As in the preceding proof,
+\[
+ |f_b-f_b^0|\le R_b=\delta+(1-\delta)^{-1}J_{\rm block}*\ind_{E_b}.
+\]
+Here \(J_{\rm block}\) denotes the product kernel. Each \(R_b\)
+is nonnegative, uniformly bounded, and has mean \(O_d(K^{-1/2})\).
+
+We show that for any product \(P_0\) of uniformly bounded block
+polynomials of coordinate degrees at most \(3KT_j\),
+\begin{equation}\label{eq:product}
+ \E[(Z^*-\lambda')P_0((w_jt)_j)]=o_K(1).
+\end{equation}
+Discard the exceptional rows from \eqref{eq:pure} at \(C=3K\),
+costing \(o(1)\) by their \(L^1\) norms. Every other resonant probe
+has a unique rational vector \(u_y=a/k\) among the frequencies
+\(ky=a\cdot w,\ 1\le k\le3KN,\ |a_j|\le3KT_j\).
+Two representations give a relation \(ka'-k'a\) bounded by
+\(18K^2NT_j\), so \eqref{eq:separate} applies. Reflect negative
+frequencies. Every \(u_y\) meets at least two blocks and different
+rows have distinct vectors since \(u_y\cdot w=y\).
+
+Group rows according to one nonzero block versus the remaining
+blocks. The two arrays of Fourier coefficients of the product have
+bounded \(\ell^2\) norms. Clear denominators of all \(u_y\) with
+one common integer, scaling the Fourier indices by it as well.
+On each side encode vectors by an integer linear functional injective
+on zero, the relevant signed scaled Fourier indices and the scaled
+multiples of the vectors up to \(\max(N^2,3KN)\). Successive powers
+of a sufficiently large base suffice for a finite list. Fill other
+indices with zeros. This preserves the norms and all needed equalities,
+including divisibility of the original rational vectors.
+The enlarged range includes \(k\le CN\) eventually for \emph{every}
+fixed \(C\). Labels meeting at a fixed encoded endpoint pair must
+share \(ky\) and have mutual heights at most \(CN\). Pair sparsity
+therefore gives the \(o_C(N)\) multiplicity of Lemma~\ref{lem:l2}.
+That lemma and the coefficient bound \(2/N\) prove \eqref{eq:product}.
+
+On the actual line \(\E R_b\) equals its constant term by
+\eqref{eq:separate}. Use \eqref{eq:product} on each \(R_b\) with
+the other block factors equal to one. Then
+\(\E[(Z^*+\lambda')\sum_b R_b]=O_d(K^{-1/2})+o_K(1)\).
+This bounds the entire product replacement error, without a second
+moment assumption on raw hits. Apply \eqref{eq:product} to
+\(\prod_b f_b^0\), take \(N\to\infty\), then \(K\to\infty\).
+\end{proof}
+
+By \eqref{eq:shortcut}, on the extracted sequence a half cut with
+\eqref{eq:separate} cannot have \(o_C(N)\) exceptions for all fixed
+\(C\), even on a subsequence. Equivalently, for some fixed \(C\)
+the fraction satisfying \eqref{eq:pure} has positive lower limit,
+by diagonal selection. The generators need not be actual rows and
+\(T_j\) can exceed \(N\). This does not prove linear pair height.
+\input{sections/periods}
