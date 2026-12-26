@@ -1,0 +1,375 @@
+\section{A bilinear estimate for the inverse phase}\label{op:section}
+
+We estimate the nonzero Fourier modes of the shift in
+\eqref{eq:gridinterval}.  We fix the coprime parts \(U,B\) of the two
+projections and sum over the remaining integer coordinates.  A fourth
+moment at each prime power gives a bound in terms of an effective
+modulus.  Summing over \(U,B\), the nonzero layer \(D\) and the
+frequency gives Lemma~\ref{lem:box}.
+
+\subsection{The matrix and its parameters}
+
+Let \(r,P,g\) be positive integers and \(d\) an integer with
+\(\gcd(P,dg)=1\).  Let \(U,B\) be nonzero coprime integers of either
+sign.  In the setting of Lemma~\ref{lem:grid}, the condition on \(P\)
+follows from \(\gcd(P,g)=1\) in \eqref{gr:primitive} and
+\(cP+dQ=1\).  Write \(b_\ast\) for the local coefficient \(b\)
+in that lemma, so that \(Ub_\ast-Ba_\ast=1\).  For the coordinates
+\(\lambda=b_x,\ \mu=b_y\), write
+\begin{gather*}
+ x=P\lambda-dgU,\qquad y=P\mu-dgB,\qquad \Delta=U\mu-B\lambda,\\
+ T=b_\ast x-a_\ast y=P(b_\ast\lambda-a_\ast\mu)-dg.
+\end{gather*}
+Let \(D,\ell\) be nonzero integers and \(D_0\) a positive divisor of
+\(\gcd(r,D)\).  Put
+\begin{equation}\label{op:parameters}
+ q=\frac{r}{D_0},\qquad \kappa=\frac{\ell D}{D_0},\qquad
+ E=PD_0,\qquad q_\ast=\frac{q}{\gcd(q,\kappa\gcd(E,UB))}.
+\end{equation}
+We use \(e_s(v)=\exp(2\pi\mathrm{i}v/s)\).  Fractions in
+characters of residue rings use modular division.  We set \(e_1=1\).
+
+Define a matrix with rows and columns indexed by residues modulo \(r\)
+by setting
+\begin{equation}\label{op:matrix}
+ M_{\lambda,\mu}=
+ \begin{cases}
+ e_q\!\left(\kappa T\,\overline{\Delta/D_0}\right)
+   &\text{if }\gcd(r,\Delta)=D_0\ \text{and }\gcd(r,x,y)=1,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\end{equation}
+The bar denotes inversion modulo \(q\), with the convention that
+the inverse in the trivial ring is zero.  The first condition is
+equivalent to \(D_0\mid\Delta\) and \(\gcd(\Delta/D_0,q)=1\).
+Changing either lift by a multiple of \(r\) leaves the inverse and the
+entry unchanged.  On the support of \eqref{op:matrix}, we have
+\(q=h_0\), so \eqref{gr:image} and \eqref{gr:phase} give
+\[
+ \exp(2\pi\mathrm{i}\ell\theta)=
+ \exp\!\left(2\pi\mathrm{i}\frac{\ell P b_\ast D}{Bq}\right)
+ M_{\lambda,\mu}.
+\]
+The prefactor is constant on the two lists.  Its exponent uses
+ordinary rational division, so \(B\) and \(q\) may have a common
+factor.  For the actual rows, \(0<x,y<Pr\) puts each of
+\(\lambda,\mu\) in an interval of length \(r\).
+
+Use counting measure for all \(\ell^2\) norms.  Write \(\tau(s)\)
+for the number of positive divisors of \(s\).
+
+\subsection{A fourth moment at a prime power}
+
+\begin{lemma}\label{op:local}
+Let \(s=p^\nu\), where \(p\) is prime and \(\nu\ge1\).  For integers
+\(\alpha,\beta,\gamma\) define
+\[
+ L_{u,z}=
+ \begin{cases}
+ e_s\!\left(\dfrac{\alpha u+\gamma}{z-\beta u}\right)
+       &\text{if }p\nmid (z-\beta u),\\
+ 0     &\text{otherwise},
+ \end{cases}
+ \qquad u,z\in\mathbb Z/s\mathbb Z.
+\]
+With \(F=\gcd(s,\alpha,\beta\gamma)\), we have
+\begin{equation}\label{op:fourth}
+ \|L\|_{2\to2}^4
+ \le \operatorname{tr}\bigl((LL^\ast)^2\bigr)
+ \le \bigl(1+2\nu(\nu+1)\bigr)s^3 F.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The trace is the sum of the fourth powers of the singular values.
+It is also the sum of \(|R(u,\delta)|^2\) over \(u,\delta\bmod s\),
+where \(R(u,\delta)=(LL^\ast)_{u,u+\delta}\).
+Substituting \(w=z-\beta u\) gives
+\begin{equation}\label{op:correlation}
+ R(u,\delta)=
+ \sum_{\substack{w\bmod s\\p\nmid w(w-\beta\delta)}}
+ e_s\!\left(-\delta\,
+   \frac{\alpha w+\alpha\beta u+\beta\gamma}{w(w-\beta\delta)}
+       \right).
+\end{equation}
+Set \(F'=\gcd(s,\alpha\beta,\beta\gamma)\), so \(F\mid F'\).
+
+\smallskip
+\noindent\emph{Case \(F'=F\).}
+The terms with \(\delta=0\) contribute at most \(s^3\).
+Let \(S_h\) denote the contribution of all pairs \(u,\delta\)
+with \(\gcd(\delta,s)=h\), for a proper divisor \(h\) of \(s\).
+As \(\rho\) runs through the units modulo \(s\), each such difference
+occurs exactly \(h\) times as \(h\rho\).  Indeed, every unit modulo
+\(s/h\) has \(h\) lifts, all units modulo \(s\).
+In \eqref{op:correlation} set
+\[
+ \delta=h\rho,\qquad u=\rho I,\qquad w=\rho Z,\qquad v=\rho^{-1}.
+\]
+The summation condition becomes \(p\nmid Z(Z-\beta h)\), independent
+of \(I\) and \(v\).  Extending the sum over \(v\) to all residues
+after taking the squared modulus gives
+\begin{equation}\label{op:scaling}
+ S_h \le \frac1h\sum_{I,v\bmod s}
+ \left|\sum_{\substack{Z\bmod s\\p\nmid Z(Z-\beta h)}}
+ e_s\!\left(-h\,
+ \frac{\alpha Z+\alpha\beta I+\beta\gamma v}{Z(Z-\beta h)}
+ \right)\right|^2.
+\end{equation}
+
+Write \(D_Z=Z(Z-\beta h)\).  After expansion, orthogonality in \(I,v\)
+requires
+\[
+ h\alpha\beta(D_Z^{-1}-D_{Z'}^{-1})
+ \equiv h\beta\gamma(D_Z^{-1}-D_{Z'}^{-1})
+ \equiv0\pmod s.
+\]
+Both denominators are units and
+\(\gcd(s,h\alpha\beta,h\beta\gamma)=\gcd(s,hF)\).
+Thus, with \(s_h=s/\gcd(s,hF)\), the condition is
+\[
+              s_h\mid (Z-Z')(Z+Z'-\beta h).
+\]
+Each surviving pair contributes at most \(s^2/h\) in absolute value
+to the right side of \eqref{op:scaling}.
+
+We may now count all such pairs modulo \(s\), dropping the unit
+conditions.  The map
+\((Z,Z')\mapsto (Z-Z',Z+Z'-\beta h)\)
+has fibres of size at most two, since its linear part has kernel
+\(\{(t,t):2t=0\bmod s\}\).  This also covers \(p=2\).
+For residues \(z_1,z_2\bmod s\) with \(s_h\mid z_1z_2\), fix
+\(f=\gcd(z_1,s_h)\).  There are at most \(s/f\) choices for \(z_1\)
+and at most \(sf/s_h\) choices for \(z_2\), since \(s_h/f\mid z_2\).
+Since \(s/s_h=\gcd(s,hF)\le hF\), we obtain
+\[
+           S_h\le \frac{2s^4\tau(s_h)}{h s_h}\le 2s^3(\nu+1)F.
+\]
+There are \(\nu\) proper divisors \(h\) of \(s\).
+Adding the diagonal proves \eqref{op:fourth} in this case.
+
+\smallskip
+\noindent\emph{Case \(F'>F\).}
+Here \(p\mid\beta\), \(F<s\), and
+\(\nu_p(\alpha)=\nu_p(F)<\nu_p(\beta\gamma)\),
+with \(\nu_p(0)=+\infty\).
+Put \(\alpha'=\alpha/F\) and
+\(b_u=(\alpha\beta u+\beta\gamma)/F\).  Then \(p\nmid\alpha'\)
+and \(p\mid b_u\).  For each \(u,\delta\), the function
+\[
+        w\longmapsto \frac{\alpha'w+b_u}{w(w-\beta\delta)}
+\]
+permutes the units modulo \(s\).  Indeed, its values are units, and
+the numerator of the difference at \(w,w'\) over the product of the
+denominators is
+\[
+       (w'-w)\bigl(\alpha'ww'+b_u(w+w'-\beta\delta)\bigr).
+\]
+The second factor is a unit, proving injectivity.  Hence
+\eqref{op:correlation} equals \(\sum_{t\bmod s}^{\times} e_s(-\delta Ft)\),
+where the superscript restricts the sum to units.  This expression
+is independent of \(u\).  Orthogonality in \(\delta\) gives
+\[
+ \sum_{u,\delta\bmod s}|R(u,\delta)|^2
+ =s^2\#\{t,t'\in(\mathbb Z/s\mathbb Z)^\times:s\mid F(t-t')\}
+ \le s^3F.
+\]
+This proves the lemma.
+\end{proof}
+
+\subsection{Reduction of the inverse phase}
+
+\begin{proposition}\label{op:matrixbound}
+For the matrix \eqref{op:matrix},
+\begin{equation}\label{op:norm}
+ \|M\|_{2\to2}\le
+ \sqrt{\gcd(D_0,UB)}\,\tau(q)^{3/4}q\,q_\ast^{-1/4}.
+\end{equation}
+Let \(C\ge1\), and let \(\mathcal L_1,\mathcal L_2\) be sets of
+integers, each contained in an interval of length at most \(Cr\).
+For arbitrary complex weights \(|\omega_\lambda|,|\omega'_\mu|\le1\),
+define
+\[
+ \mathcal S=
+ \left|\sum_{\lambda\in\mathcal L_1}
+              \sum_{\mu\in\mathcal L_2}
+           \omega_\lambda\omega'_\mu M_{\lambda,\mu}\right|,
+\]
+where the entries are read modulo \(r\).  Then
+\begin{equation}\label{op:listbound}
+        \mathcal S\le (C+1)^2\frac{r^2}{D_0}\,
+                          \tau(q)^{3/4}q_\ast^{-1/4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Split the rows and columns according to their residues
+\(\lambda_0,\mu_0\) modulo \(D_0\).  A block can contribute only if
+\(U\mu_0-B\lambda_0\equiv0\bmod D_0\).
+There are exactly \(D_0\) such pairs of residues, since the map to
+\(U\mu_0-B\lambda_0\bmod D_0\) is onto by coprimality.
+Within one such block choose integer representatives and put
+\[
+ \lambda=\lambda_0+D_0 u,\qquad
+ \mu=\mu_0+D_0 v,\qquad
+ W=\frac{\Delta}{D_0}=W_0+Uv-Bu,\qquad
+ W_0=\frac{U\mu_0-B\lambda_0}{D_0}.
+\]
+Here \(u,v\) run modulo \(q\).  We need \(\gcd(q,W)=1\).
+
+Primitivity can be checked on whole blocks.  For a prime \(p\mid D_0\), the
+condition \(p\nmid\gcd(x,y)\) depends only on
+\(\lambda_0,\mu_0\), and we discard the entire block if it fails.
+If \(p\mid r\) and \(p\nmid D_0\), then \(p\nmid\Delta\) on the
+support of the unit condition.  When \(p\nmid P\), the identity
+\(Uy-Bx=P\Delta\) excludes \(p\mid\gcd(x,y)\).  When \(p\mid P\),
+the reductions of \(x,y\) are \(-dgU,-dgB\), at least one of which
+is nonzero modulo \(p\).
+
+We claim that every remaining block \(M_0\) satisfies
+\begin{equation}\label{op:block}
+             \|M_0\|_{2\to2}\le\tau(q)^{3/4}q\,q_\ast^{-1/4}.
+\end{equation}
+For \(q=1\) this follows from the entry bound.  Otherwise use the
+Chinese remainder theorem on \(u,v\) and the additive character.
+For each exact prime power divisor \(s=p^\nu\parallel q\), take
+\(c_s\) inverse to \(q/s\) modulo \(s\).  Since
+\(e_q(t)=\prod_{s=p^\nu\parallel q}e_s(c_st)\) and the unit
+condition factors, the block is a tensor product of local matrices
+up to row and column permutations.  Its norm is the product of
+their norms, as follows from the singular value decomposition.
+
+Fix \(s=p^\nu\parallel q\).  We put its matrix in the form of
+Lemma~\ref{op:local} using the identities
+\[
+             UT=x-Pa_\ast\Delta,\qquad
+             BT=y-Pb_\ast\Delta.
+\]
+If \(p\nmid U\), permute the columns by \(z=W_0+Uv\).
+Then \(W=z-Bu\).  The first identity and \(\Delta=D_0W\) give,
+up to a constant phase,
+\[
+        \beta=B,\qquad
+        (\alpha,\gamma)\equiv c_s\kappa\overline U\,
+                         (E,P\lambda_0-dgU)\pmod s .
+\]
+If \(p\mid U\), then \(p\nmid B\).  Transpose this local factor,
+which preserves its norm, and permute its new columns by
+\(z=Bu-W_0\).  Now \(W=-(z-Uv)\).  The second identity gives, again
+up to a constant phase,
+\[
+        \beta=U,\qquad
+        (\alpha,\gamma)\equiv-c_s\kappa\overline B\,
+                            (E,P\mu_0-dgB)\pmod s .
+\]
+In both displays the inverses are taken modulo \(s\).
+
+In either orientation the factor in \eqref{op:fourth} is
+\begin{equation}\label{op:content}
+           \gcd(s,\alpha,\beta\gamma)
+             =\gcd(s,\kappa\gcd(E,UB)).
+\end{equation}
+If \(p\nmid E\), the coefficient \(\alpha\) alone gives the
+equality.  Suppose \(p\mid E\) and \(p\nmid U\).  We show that
+\(P\lambda_0-dgU\) is a unit.  For \(p\mid P\) this follows from
+\(\gcd(P,dg)=1\).  For \(p\mid D_0\) we have \(Uy\equiv Bx\bmod p\),
+so \(p\mid x\) would force \(p\mid y\), contrary to the block
+condition.  Since \(x\equiv P\lambda_0-dgU\bmod p\) in this last
+case, the unit assertion holds.  It gives \eqref{op:content} because
+\(U\) is a unit.  In the transposed orientation \(B\) is a unit and
+the same argument with \(y\) gives \(p\nmid(P\mu_0-dgB)\).
+
+The product of \eqref{op:content} over the exact prime power divisors
+of \(q\) is \(q/q_\ast\).  Using
+\(1+2\nu(\nu+1)\le(\nu+1)^3\), Lemma~\ref{op:local} yields
+\[
+             \|M_0\|_{2\to2}^4
+              \le \tau(q)^3 q^3(q/q_\ast).
+\]
+This proves \eqref{op:block}.
+
+Each row of blocks has at most \(\gcd(U,D_0)\) nonzero blocks, and
+each column of blocks has at most \(\gcd(B,D_0)\).  Indeed, these
+are the multiplicity bounds for solving the block congruence in
+\(\mu_0\) and \(\lambda_0\), respectively.  For two vectors, let
+\(a_{\lambda_0}\) and \(b_{\mu_0}\) denote the norms of their
+restrictions to the indicated residue classes.  Summing the block
+bounds costs the factor
+\[
+ \sum_{\substack{\lambda_0,\mu_0\bmod D_0\\
+              U\mu_0\equiv B\lambda_0\bmod D_0}}
+        a_{\lambda_0}b_{\mu_0}
+ \le \sqrt{\gcd(U,D_0)\gcd(B,D_0)}\,\|a\|_2\|b\|_2
+\]
+by Cauchy--Schwarz.  Since \(U,B\) are coprime, this gives
+\eqref{op:norm}.
+
+For \eqref{op:listbound} combine the weights in each list modulo
+\(r\).  Each residue occurs at most \(C+1\) times, so each vector
+restricted to one block has norm at most \((C+1)\sqrt q\).
+Summing \eqref{op:block} over at most \(D_0\) blocks and using
+\(D_0q^2=r^2/D_0\) proves the claim.
+\end{proof}
+
+\subsection{Summation over a box}
+
+\begin{lemma}\label{lem:box}
+Fix \(r,P,g,d\) as above and \(C\ge1\).  Let
+\(M_1,M_2,J,R\ge1\), where \(J\) here bounds \(|D|\).
+For each tuple \((U,B,D_0,D,\ell)\) choose the two lists and their
+weights as in Proposition~\ref{op:matrixbound}.  These choices may
+vary arbitrarily with the tuple.  Each summand in the bilinear form
+has a product of two weights, one for each list.
+Write \(\mathcal S=\mathcal S(U,B,D_0,D,\ell)\) for the absolute
+value of the form.  For every \(\varepsilon>0\),
+\begin{equation}\label{op:boxsum}
+ \sum_{\substack{0<|U|\le M_1,\ 0<|B|\le M_2\\\gcd(U,B)=1}}
+ \ \sum_{D_0\mid r}
+ \ \sum_{\substack{0<|D|\le J\\D_0\mid D}}
+ \ \sum_{1\le\ell\le R}\frac{\mathcal S}{\ell}
+ \ll_{C,\varepsilon}
+          r^{7/4+\varepsilon} M_1M_2J\log(2R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(D=D_0 j\), so that \(\kappa=\ell j\).
+Using \(q\mid r\) in \eqref{op:parameters} gives
+\[
+  q_\ast^{-1}
+  \le \frac{D_0}{r}\,
+       \gcd(r,\ell)\gcd(r,j)\gcd(r,U)\gcd(r,B).
+\]
+Indeed, \(\gcd(E,UB)\) divides \(UB\), and the greatest common
+divisor with a product divides the product of the separate greatest
+common divisors.  Insert this bound into \eqref{op:listbound}.
+The resulting majorant is nonnegative and separates the four
+variables, so we may drop the coprimality restriction on \(U,B\)
+in summing it.
+
+For \(T\ge1\), summing over divisors gives
+\begin{align*}
+ \sum_{1\le t\le T}\gcd(r,t)^{1/4}
+ &\le \sum_{f\mid r} f^{1/4}\lfloor T/f\rfloor
+ \le T\tau(r),\\
+ \sum_{1\le t\le T}\frac{\gcd(r,t)^{1/4}}{t}
+ &\le \sum_{f\mid r}f^{-3/4}
+                 \sum_{1\le t\le T/f}\frac1t
+ \le \tau(r)(1+\log T).
+\end{align*}
+Use the first inequality for \(|U|,|B|,|j|\), with upper bounds
+\(M_1,M_2,J/D_0\), and the second for \(\ell\).  Divisors
+\(D_0>J\) contribute nothing.  Allowing for the signs and using
+\(\tau(q)\le\tau(r)\), we obtain
+\[
+ \text{left side of \eqref{op:boxsum}}
+ \ll_C r^{7/4}\tau(r)^{19/4} M_1M_2J\log(2R)
+                    \sum_{D_0\mid r}D_0^{-7/4}.
+\]
+The last sum is bounded by \(\sum_{t\ge1}t^{-7/4}\).
+For any \(\delta>0\) we have \(\tau(r)\ll_\delta r^\delta\).
+Indeed \(a+1\le 2^a\le p^{a\delta}\) for all sufficiently large
+primes \(p\), and for each remaining prime
+\(\sup_{a\ge0}(a+1)p^{-a\delta}\) is finite.
+Taking \(\delta=4\varepsilon/19\) proves \eqref{op:boxsum}.
+\end{proof}

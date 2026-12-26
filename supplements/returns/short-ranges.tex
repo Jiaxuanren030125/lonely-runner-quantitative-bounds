@@ -1,0 +1,1810 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Triple intersections for speeds in a short range}
+\setcounter{tocdepth}{1}
+\begin{document}
+\TitleNote{SUPPLEMENTARY RESEARCH NOTE}
+  {Triple intersections for speeds in a short range}
+  {Triple intersections for speeds in a short range}
+\begin{abstract}
+Let \(V\subset[1,M]\) consist of at most \(N\) distinct positive
+integers, and put \(T=M/N\to\infty\). Under the Dirichlet
+zero-free hypothesis specified below, we obtain an asymptotic for
+the full third factorial count at distinct rational centres, provided
+\(M\ge T^{4+\varepsilon}\) and the additive energy of \(V\) is
+\(O(N^3T^{-\delta})\), with \(\varepsilon,\delta>0\) fixed.
+The result is uniform under a common shortening of the time intervals.
+In particular the limiting lower bound for strict avoidance at radius
+\(1/N\) exceeds \(0.00870317\). The proof combines estimates for
+dilations on unit groups with a count of paths that retain their
+integer translations. Two endpoints of certain four-step paths have
+simultaneous rational approximations with a common denominator.
+Returning to the original exponential sum for just that denominator
+controls their multiplicity. The range includes \(M=N^{1+\beta}\)
+for every fixed \(0<\beta<1/3\). The general Lonely Runner Conjecture
+remains open in this project.
+\end{abstract}
+
+\tableofcontents
+
+\section{Statement and scope}
+
+All runners start together. The speeds in \(V\) are relative to a
+runner at rest. For \(n=|V|\le N\) there are \(n+1\) runners.
+Write \(\mathbb T=\mathbb R/\mathbb Z\) with probability measure,
+let \(\|x\|\) denote distance to the nearest integer, and set
+\[
+ G_N(V)=\Pr_{t\in\mathbb T}(\|vt\|>1/N\text{ for all }v\in V),
+ \qquad L(v,w)=\frac{\max(v,w)}{\gcd(v,w)} .
+\]
+The conjecture takes \(N=n+1\) and permits equality in the distance.
+A common positive integer factor can be removed before testing our
+hypotheses. This preserves the avoidance probability by invariance
+of uniform measure under integer multiplication. For \(S\subset V\)
+write
+\[
+ E_+(S)=\#\{(a,b,c,d)\in S^4:a+b=c+d\},\qquad E(S)=E_+(S)/N^3 .
+\]
+The quadruples are ordered, repetitions are allowed, and the
+denominator remains \(N^3\) for every subset.
+
+\paragraph{Analytic input (G).}
+We use nonvanishing for \(\Re s>1/2\) of the Riemann zeta function
+away from its pole and of all primitive nonprincipal Dirichlet
+\(L\)-functions. We isolate this input to specify the logical
+dependence on the external mathematical work in \cite{grh,mit}.
+We do not claim an independent verification of the external proof.
+All results requiring (G) below are stated with that hypothesis explicit.
+
+\begin{theorem}\label{sr:main}
+Assume (G). Fix \(\varepsilon>0\) and \(0<\delta\le1\). Let
+\(N\to\infty\), and suppose the distinct positive integer speeds satisfy
+\begin{equation}\label{sr:hyp}
+ V\subset [1,M],\qquad n\le N,\qquad
+ T=M/N\to\infty,\qquad M\ge T^{4+\varepsilon},\qquad
+ E(V)\ll T^{-\delta}.
+\end{equation}
+For every fixed \(K>0\) we have dispersion in the sense
+\begin{equation}\label{sr:disp}
+  \#\{(v,w)\in V^2:v\ne w,\ L(v,w)\le KN\}=o(N^2).
+\end{equation}
+For any \(\lambda\ge0\), put \(s_v=(1-\lambda v/M)_+\) and
+\(m=2\sum_{v\in V}s_v/N\). Let \(k_v\) be the actual nearest integer
+to \(vt\), with ties resolved arbitrarily. Uniformly in \(\lambda\),
+\begin{equation}\label{sr:triple}
+ \sum_{(v_1,v_2,v_3)\in V^3}
+ \Pr\left(
+ \begin{array}{c}
+  |v_i t-k_{v_i}|\le s_{v_i}/N\quad(1\le i\le 3),\\
+  k_{v_i}/v_i\bmod 1\ \text{pairwise distinct}
+ \end{array}\right)=m^3+o(1).
+\end{equation}
+All three events in each summand are tested at one time. No multiplicity
+is truncated. Moreover,
+\begin{equation}\label{sr:avoid}
+ \liminf G_N(V)\ \ge\ \frac{1662098019}{190976000000}>0.00870317 .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{sr:poly}
+Under (G), for fixed \(\eta,\sigma>0\), the conclusion
+\eqref{sr:avoid} holds if \(n\le N\),
+\(\max V\le N^{4/3-\eta}\) and \(E_+(V)\ll N^{3-\sigma}\).
+\end{corollary}
+\begin{proof}
+If \(n<N/4\), the union bound gives \(G_N>1/2\). Otherwise put
+\(M=\max V\). Cauchy--Schwarz gives \(E_+(V)\ge n^4/(2M)\), so
+\(T\gg N^\sigma\). Since \(T\le N^{1/3-\eta}\), we have
+\(N\ge T^{3+\varepsilon}\) and \(E(V)\ll T^{-\delta}\) for some
+fixed positive \(\varepsilon,\delta\). Apply Theorem~\ref{sr:main}.
+\end{proof}
+
+The energy criterion in \cite{sparse} imposed a fixed lower speed
+cutoff \(cM\) and \(M\ge T^{10^6/\delta}\). We use the same
+integer cross product and the same separation of unit characters
+from real dilations. The principal change is an estimate away from
+the shortest rational arcs. We first split the residual operators
+according to the common divisor of the label and the modulus.
+We then follow paths in a graph of approximate dilations. A path
+carries an integer translation, which enters both the common-divisor
+test and the endpoint count. When several original cells coalesce,
+we keep enough of them to test the original signed polynomial again.
+The latter test uses one denominator at a time.
+
+The argument for \eqref{sr:triple} is given below in full, including
+the changes needed at small speed ratios. For \eqref{sr:avoid} we use
+the filtered pair estimate of \cite{dispersed}. The restriction
+\(M\ge T^{4+\varepsilon}\) is an upper bound on the growth of
+\(T\) relative to \(N\). No claim is made at \(M=N^{4/3}\), or for
+\(E(V)=o(1)\) without a power saving.
+
+\section{Preliminaries and the relation to be counted}
+
+We use \(e(x)=\exp(2\pi i x)\) and
+\(\widehat w(\xi)=\int_{\mathbb R}w(y)e(y\xi)\,dy\).
+We write \([a,b]\) for a least common multiple, \(\tau(a)\) for the
+number of positive divisors and \(\mu(a)\) for the M\"obius function.
+All divisibility tests in sums are on integers. Bounds on indices
+can be rounded down. A factor \(T^{o(1)}\) in an upper bound can be
+replaced by \(O_\nu(T^\nu)\) for any fixed \(\nu>0\).
+Implicit constants may depend on fixed test functions, the exponents
+in \eqref{sr:hyp}, and the constant in the energy bound.
+
+\subsection{Short divisors}
+For \(V_j=\{v\in V:j\mid v\}\) and \(\alpha_j=|V_j|/N\),
+\begin{equation}\label{sr:row}
+ \alpha_j\le\min(1,T/j),\qquad \alpha_j^4\le 2T E(V)/j .
+\end{equation}
+The latter bound follows by counting the at most \(2M/j\) possible
+sums in \(V_j+V_j\). For fixed \(C_1,C_2>0\),
+\begin{equation}\label{sr:short}
+ \sum_{j\le T^{C_1}}\tau(j)^{C_2}
+          (\alpha_j+T^\delta E(V_j))\ll T^{o(1)} .
+\end{equation}
+Indeed, for \(Z=T^{O(1)}\) let \(D_Z(v)\) count divisors of \(v\)
+at most \(Z\). For every fixed integer \(k\ge1\), grouping \(k\)
+divisors by their least common multiple gives
+\[
+ \frac1N\sum_{v\le M}D_Z(v)^k
+   \le T\sum_{d\le Z^k}\frac{\tau(d)^k}{d}
+   \ll T^{1+o(1)}.
+\]
+Here \(\tau(d)\ll_\nu d^\nu\) suffices. Taking \(k\) large, the
+normalized sum of \(D_Z(v)\) over \(D_Z(v)>T^\nu\) is \(O(T^{-B})\)
+for any fixed \(\nu,B>0\). Count the divisors of the first entry
+of an additive quadruple, for which the other entries have at most
+\(N^2\) choices, to get \eqref{sr:short}. This argument also applies
+with any fixed power of \(D_Z\) on the exceptional set. In particular
+it does not require \(M\le T^{O(1)}\).
+
+For later use, for fixed \(K>0\),
+\begin{equation}\label{sr:gcd}
+     \sum_{j\ge T/K}\alpha_j^2
+        \ll_K T^{-\delta/4+o(1)}+T^{-1}.
+\end{equation}
+Up to \(T^3\) use \eqref{sr:short} and the second bound of
+\eqref{sr:row}. On the tail sum \((T/j)^2\).
+
+\subsection{A local estimate with one fast speed}
+
+In the next several sections the assumptions are \eqref{sr:hyp}
+and (G). The parameters \(M,T\) may later refer to a dyadic block.
+Write \(x_v=v/M\). We shall establish the following estimate with
+a power saving for each fixed product test.
+
+\begin{proposition}\label{sr:count}
+Let \(W_i\) be arbitrary functions on the speed ratios with
+\(|W_i|\le1\), where \(W_1\) vanishes on \([0,1/2]\).
+Fix \(w_i\in C_c^\infty((-3,3))\). Set \(M'=M/g\), \(U=T/g\)
+in each summand. For some \(c>0\), uniformly in the \(W_i\),
+\begin{equation}\label{sr:relation}
+\begin{aligned}
+ &\sum_{g\le3T}\frac{M'}{U^2N^3}
+  \sum_{\substack{\mathbf v\in V_g^3\\ \gcd(\mathbf v/g)=1}}
+  \prod_{i=1}^3 W_i(x_{v_i})
+  \sum_{\substack{\mathbf h\in(\mathbb Z\setminus\{0\})^3\\
+                    \mathbf h\cdot\mathbf v=0}}
+  \prod_{i=1}^3 w_i(h_i/U)\\
+ &\hspace{8mm}=
+  \frac1{N^3}\sum_{\mathbf v\in V^3}
+    \int_{\mathbb R}\prod_{i=1}^3
+       W_i(x_{v_i})\widehat w_i(x_{v_i}z)\,dz+O(T^{-c}).
+\end{aligned}
+\end{equation}
+The gcd of a vector means the positive gcd of all its entries.
+\end{proposition}
+
+Insert the truncated sum \(\sum_{l\le T^8,\ l\mid\gcd(\mathbf v/g)}\mu(l)\)
+in place of the primitive condition. For \(s=\gcd(\mathbf v/g)>T^8\)
+the error multiplier is at most \(\tau(s)\). Since all three
+labels are nonzero, fixing \(\mathbf h\) and \(s\) leaves at most
+\((M'/s)^2\) choices of \(\mathbf v\). There are \(O(U^3)\) labels,
+using \(U\ge1/3\). The error is therefore
+\begin{equation}\label{sr:mob}
+      \ll\sum_{g\le3T} U^4\sum_{s>T^8}\frac{\tau(s)}{s^2}
+      \ll T^{-4+o(1)} .
+\end{equation}
+For a fixed \(g,l\) and one position, abbreviate
+\[
+ \alpha=\alpha_{gl},\quad E=E(V_{gl}),\quad
+ A=\alpha+T^\delta E+T^{-40}.
+\]
+Then \(A\ll1\) and \(\sum_{g,l}A\ll T^{o(1)}\) by \eqref{sr:short}.
+Use the polynomials
+\begin{equation}\label{sr:polys}
+ F(y)=\frac1N\sum_{v\in V_{gl}} W(x_v)e((v/g)y),\qquad
+ D(\theta)=\sum_{h\ne0}w(h/U)F(h\theta).
+\end{equation}
+Orthogonality now writes the truncated left side of
+\eqref{sr:relation} as
+\begin{equation}\label{sr:orth}
+ \sum_{g\le3T}\sum_{l\le T^8}\mu(l)\frac{M'}{U^2}
+                 \int_{\mathbb T}D_1D_2D_3 .
+\end{equation}
+We record
+\begin{align}
+ M'\int |F|^2&\le U\alpha,\qquad M'\int |F|^4\le UE,\qquad
+ M'\int |F|^3\le U\sqrt{\alpha E},\label{sr:norms}\\
+ \frac{M'}{U^2}\int |D|^2&\ll T^{o(1)} A .                         \label{sr:two}
+\end{align}
+The first line follows from Parseval and interpolation. In the
+second, each frequency \(hv/g\) has at most
+\(\tau(|h|)D_{3T}(v)\) representations, since any other absolute
+label is a divisor of \(|h|v\) at most \(3T\) and its sign is fixed.
+Use Cauchy--Schwarz at each frequency, the exceptional-set estimate
+above and \(M'/U=N\). This gives \eqref{sr:two}.
+
+\section{Estimates near rational points}\label{sr:arcsec}
+
+For \(X\ge M'\), \(1/3\le H\le3T\) and \(1\le Q\le T^6\), set
+\[
+ \mathfrak M(Q;H,X)=
+ \bigcup_{\substack{1\le q\le Q\\ b\bmod q,\ (b,q)=1}}
+ \left\{\frac bq+\frac{z}{HX}\pmod 1: |z|\le Q/q\right\}.
+\]
+The arcs are disjoint if \(2Q^2<HX\), by the separation of reduced
+fractions. We often sum integrals in \(z\) over these parameters
+without requiring disjointness. A star on the sum over residues
+means a sum over units. For \(q=1\) the group has one element.
+
+\subsection{Unit groups and a continuous parameter}
+
+We give details of the analytic input, following the argument for
+continuous dilations in \cite{sparse}. For fixed \(0<\sigma<1/4\),
+(G) implies, for any Dirichlet character \(\chi\) modulo \(d\),
+\begin{equation}\label{sr:lind}
+ |L(1/2+\sigma+it,\chi)|\ll_{\sigma,\nu}(d(3+|t|))^\nu
+ \qquad(\nu>0).
+\end{equation}
+Indeed, for \(\iota=1\) in the principal case and zero otherwise,
+\(B(s)=((s-1)/(s+1))^\iota L(s,\chi)\) has a holomorphic logarithm
+in the specified half-plane. The removed pole has nonzero residue
+\(\varphi(d)/d\), and the extra Euler factors for induced characters
+have no zeros there. On \(\Re s\ge3/2\) the logarithm is uniformly
+bounded with the branch given by the Euler product and the indicated
+correction. In \(1/2<\Re s\le4\), partial summation after removing
+the mean of the periodic character gives
+\(|B(s)|\ll d(2+|\Im s|)\), since the centered partial sums are
+\(O(d)\). Around \(2+it\) take radii
+\[
+   1/2,\quad 3/2-\sigma,\quad 3/2-\sigma/2,\quad 3/2-\sigma/4.
+\]
+Borel--Carath\'eodory on the largest disk bounds the modulus of
+\(\log B\) on the third by \(O_\sigma(\log(d(3+|t|)))\).
+Hadamard's three-circles theorem using the first and third radii
+bounds it on the second by a constant times a power strictly less
+than one of that logarithm. Exponentiating and restoring the pole
+factor proves \eqref{sr:lind}.
+
+For \(0<Y\le3T\) and \(1\le d\le T^6\) define
+\begin{equation}\label{sr:unitop}
+\begin{aligned}
+ (\mathcal R_{d,Y}f)(b,z)
+  & =\sum_{\substack{k\ne0\\(k,d)=1}}w(k/Y)f(kb,kz/Y)\\
+  &\quad-\frac{\varphi(d)}dY\int_{\mathbb R}
+                    w(u)\mathbb E_{a\bmod d}^{*} f(a,uz)\,du .
+\end{aligned}
+\end{equation}
+The expectation is an average over units. Norms use counting measure
+on those units and Lebesgue measure in \(z\). Fix a smooth probability
+density \(\psi\) supported in \([-1,1]\), put \(\omega=T^{-500}\) and
+\[
+ (\mathcal S f)(b,z)=\int\psi(t)f(b,e^{\omega t}z)\,dt .
+\]
+
+\begin{lemma}\label{sr:unit}
+For \(p=2,3\) and fixed \(w\in C_c^\infty((-3,3))\) we have
+\(\|\mathcal R_{d,Y}\mathcal S\|_{p\to p}
+ \ll T^{o(1)}Y^{1-1/p}\).
+\end{lemma}
+\begin{proof}
+Separate the signs of \(k\) and of the integration variable \(u\)
+in the same way. Simultaneous reflection of the two input
+coordinates reduces negative dilations to positive ones. Restrict
+first to \(z>0\), the negative half-axis being identical. Expand in
+characters on the unit group, and use the isometry
+\(f(z)\mapsto e^{y/2} f(e^y)\) followed by Fourier transformation
+in \(y\) with kernel \(\exp(-ity)\). Before smoothing, the multiplier
+for the positive part is
+\[
+ \sum_{k\ge1}\chi(k)w(k/Y)(k/Y)^{-1/2+it}
+    -\iota\frac{\varphi(d)}dY\int_0^\infty w(u)u^{-1/2+it}\,du .
+\]
+The sum equals
+\[
+ \frac{1}{2\pi i}\int_{\Re s=2}
+ L(s,\chi)Y^s\mathcal M w(s-1/2+it)\,ds,\qquad
+ \mathcal M w(s)=\int_0^\infty w(u)u^{s-1}\,du .
+\]
+On moving to \(\Re s=1/2+\sigma\) the principal residue is exactly
+the term subtracted, including for \(d=1\). On the strip of Mellin
+arguments the real part is at least \(\sigma\), so integration by
+parts gives rapid decay even when \(w(0)\ne0\). The preceding
+polynomial bound suffices for the horizontal sides. By
+\eqref{sr:lind} the remaining multiplier is
+\(O_{\sigma,\nu}(Y^{1/2+\sigma}(d(3+|t|))^\nu)\).
+The multiplier of \(\mathcal S\) is
+\(\int\psi(r)e^{-\omega r/2}e^{it\omega r}\,dr\), which is
+\(O_j((1+\omega|t|)^{-j})\) for every \(j\).
+Taking \(\sigma,\nu\) sufficiently small proves the \(L^2\) estimate
+by Plancherel. The \(L^\infty\) bound is \(O(Y)\) by counting nonzero
+labels and integrating the principal term. These estimates apply
+also to \(Y<1\). Interpolation proves the assertion for \(p=3\).
+\end{proof}
+
+\subsection{The residual operators}
+
+Let \(G\) on \(\mathbb T\) satisfy
+\(\|G\|_\infty\le T^{o(1)}\) and
+\(\operatorname{Lip}(G)\le XT^{o(1)}\). Define
+\begin{align*}
+ D_G(\theta)&=\sum_{h\ne0}w(h/H)G(h\theta),\\
+ P_G(q,z)&=\frac Hq\sum_{a\bmod q}\int_{\mathbb R}
+                   w(u)G(a/q+uz/X)\,du,\\
+ R_G(b,q,z)&= D_G(b/q+z/(HX))-P_G(q,z).
+\end{align*}
+The principal term uses all residues. To split the remainder,
+put \(a=(h,q)\), \(d=q/a\), \(Y=H/a\) and
+\[
+ f_{q,d}(b,y)=G(b/d+y/X)\mathbf1_{\{|y|\le10Q/q\}}.
+\]
+For \(|z|\le Q/q\), the exact decomposition is
+\begin{equation}\label{sr:ressplit}
+ R_G(b,q,z)=\sum_{ad=q}(\mathcal R_{d,H/a}f_{q,d})(b\bmod d,z).
+\end{equation}
+The sampling points have \(|y|\le3|z|\). The subtracted part in
+\eqref{sr:unitop} has coefficient \(H/q\) per unit residue modulo
+\(d\), and reducing all fractions of denominator \(q\) proves the
+identity.
+
+For a subset \(\mathcal A\) of the positive integers write
+\(R_{G,\mathcal A}\) for the sum restricted to \(a\in\mathcal A\).
+In particular each summand has already had its own principal term
+removed. For \(p=2,3\),
+\begin{equation}\label{sr:allq}
+\begin{aligned}
+ &\sum_{q\le Q}\sum_{b\bmod q}^{*}\int_{|z|\le Q/q}
+          |R_{G,\mathcal A}(b,q,z)|^p\,dz\\
+ &\quad\ll
+  T^{o(1)}H^{p-1} X\!\int_{\mathbb T}|G|^p
+       \sum_{\substack{a\le Q\\a\in\mathcal A}} a^{2-p}
+               \left(1+\frac{Q^2}{a^2 X}\right)+O(T^{-100}).
+\end{aligned}
+\end{equation}
+To prove this, first insert \(\mathcal S\) in each input. On the
+sampled region the multiplicative smoothing stays inside the cutoff.
+The error per evaluation is \(O(T^{o(1)}Q\omega)\) by the Lipschitz
+bound, with no factor \(X\). Even after multiplication by \(O(T)\)
+labels, summing over fewer than \(O(T^{12})\) arcs of length
+\(O(T^6)\) in \(z\), and paying divisor factors, this costs less than
+the displayed error. Use H\"older on the divisors of each \(q\).
+The lift from modulus \(d\) to modulus \(q\) has multiplicity at most
+\(a\). Lemma~\ref{sr:unit} therefore costs
+\(T^{o(1)}a(H/a)^{p-1}\) in the \(p\)-th power. For fixed \(a\)
+and \(d\asymp D_0\), the input arcs have radius
+\(O(Q/(aD_0X))\) and their centres are separated by
+\(\gg D_0^{-2}\). Their overlap is \(O(1+QD_0/(aX))\).
+Sum over dyadic \(D_0\le Q/a\), using \(dy=X\,d\theta\) for each
+input. This gives \eqref{sr:allq}.
+
+For a \emph{single} \(q\le Q=o(X)\), the input arcs for any one
+\(d\mid q\) are disjoint. We may simply sum the divisor costs, giving
+\begin{equation}\label{sr:oneq}
+ \sum_{b\bmod q}^*\int_{|z|\le Q/q}|R_G(b,q,z)|^2\,dz
+      \ll T^{o(1)} H X\int |G|^2+O(T^{-100}).
+\end{equation}
+No bound on \(Q^2/X\) is needed in \eqref{sr:oneq}.
+
+If \(G\) is supported on \(B\) grid cells of length
+\(1/\lceil X\rceil\), or on their \(T^{o(1)}/X\) neighbourhoods,
+then for \(q\le Q\), \(q|z|\le Q\), and \(Q\le T^{-c}X\)
+with fixed \(c>0\),
+\begin{equation}\label{sr:support}
+ |P_G(q,z)|\ll T^{o(1)}\frac{H B}{q(1+|z|)}.
+\end{equation}
+Indeed, for fixed \(u\) in the integral each enlarged cell meets
+at most a bounded number of samples spaced \(1/q\) apart.
+For \(|z|\ge1\), integrate in \(u\) first. The arcs of radius
+\(3|z|/X\) about the different \(a/q\) are disjoint, and the change
+of variable costs \(X/|z|\). Together these arguments prove
+\eqref{sr:support}.
+
+For the original \(F\) take \(H=U\) and \(X=M'\).
+By summing over the numerator,
+\begin{equation}\label{sr:principal}
+ P_F(q,z)=\frac U N\sum_{v\in V_{g[l,q]}}W(x_v)\widehat w(x_vz),
+ \qquad |P_F(q,z)|\ll\frac{U^2}{q(1+|z|)} .
+\end{equation}
+For the bound first count the multiples of \(gq\). For \(z\ne0\)
+use rapid decay and majorize the sum by
+\(\sum_{j\ge1}(1+jgq|z|/M)^{-2}\le M/(gq|z|)\).
+Strict positivity of the speeds is useful here.
+
+\section{Extraction of a graph of approximate dilations}
+
+Decrease \(\varepsilon\) to at most \(1/10\) if necessary. Set
+\[
+ \kappa=\varepsilon/20,\qquad
+ u_T=\log_T\max(1,U),\qquad Q_0=T^{2u_T+\kappa}.
+\]
+Uniformly in \(g\) we have
+\begin{equation}\label{sr:scale}
+ M'\gg T^{3+\varepsilon+u_T}\ge T^{4u_T+\varepsilon},\quad
+ Q_0^2/M'\ll T^{2\kappa-\varepsilon},\qquad U^2/Q_0\le T^{-\kappa}.
+\end{equation}
+In particular \(Q_0\) does not depend on \(l\) or on the position in
+the triple.
+
+\begin{proposition}\label{sr:minor}
+For some fixed \(c>0\) and the polynomials \eqref{sr:polys},
+\begin{equation}\label{sr:small}
+ \frac{M'}{U^2}\int_{\mathfrak M(Q_0;U,M')^c}|D|^3
+       \ll A T^{-c}.
+\end{equation}
+The bound is uniform in \(g,l,W\) for fixed \(w\).
+\end{proposition}
+
+We prove Proposition~\ref{sr:minor} by contradiction over this and
+the next two sections. Otherwise choose a sequence with \(T\to\infty\)
+on which the left side is at least \(A T^{-o(1)}\). Pass to
+subsequences whenever needed so the bounded logarithmic exponents
+used below converge, starting with \(u_T\to u\in[0,1]\).
+A quantity has exponent \(a\) if it equals \(T^{a+o(1)}\).
+We only use a lower bound on \(M'\), which may grow faster than every
+fixed power of \(T\).
+
+\subsection{A larger family of arcs depending on the value of the sum}
+
+By \eqref{sr:two} we may discard \(|D|<T^{-\nu_T}\) for some
+\(\nu_T\downarrow0\) tending to zero sufficiently slowly. Indeed, bound
+the discarded cubic by \(T^{-\nu_T}\) times the square, and take
+\(\nu_T\) larger than the sum of the two vanishing exponent losses
+by a quantity whose product with \(\log T\) tends to infinity.
+Since \(|D|\ll U\), a dyadic range \(|D|=T^{s+o(1)}\),
+\(0\le s\le u\), still contributes at least \(A T^{-o(1)}\).
+Put
+\begin{equation}\label{sr:largeQ}
+ Q=T^{(5u+\varepsilon-s)/2-\kappa},\qquad a_0=T^{u-s-\kappa}.
+\end{equation}
+We have \(Q>Q_0,\ Q^2=o(UM')\) and
+\(Q^2/M'\ll T^{u-s-2\kappa+o(1)}\).
+In the larger arcs outside the original ones the full principal
+term is \(O(T^{-\kappa})\) by \eqref{sr:principal}.
+For the remainder in \eqref{sr:ressplit} let \(R_1,R_2\) be the
+terms with \(a\le a_0\), \(a>a_0\), respectively. In the next display
+\(\sum\int\) denotes the left-hand integration and summation in
+\eqref{sr:allq}. That estimate gives
+\begin{align*}
+ \sum\int |R_1|^2
+ &\ll T^{o(1)} U^2\alpha (a_0+Q^2/M')+O(T^{-100}),\\
+ \sum\int |R_2|^3
+ &\ll T^{o(1)} U^3\sqrt{\alpha E}+O(T^{-100}).
+\end{align*}
+The first sum vanishes if \(a_0<1\). For the second use
+\(Q^2/(a^2M')\le T^{s-u+o(1)}\) and the harmonic sum in \(a\).
+At least one of \(|R_1|,|R_2|\) exceeds \(|D|/3\) on the range under
+consideration. In the first case pay \(O(T^{s+o(1)})\) times the
+square, and in the second pay the cube. The normalization in the
+\(z\) coordinate is \(U^{-3}\). Using
+\(\sqrt{\alpha E}\le AT^{-\delta/2}/2\), the resulting bound is
+\[
+          \ll A(T^{-\kappa+o(1)}+T^{-\delta/2+o(1)}).
+\]
+We may therefore restrict to the complement of
+\(\mathfrak M(Q;U,M')\). This step applies to the original, signed
+sum \(D\) before it is split into ranges of \(|F|\).
+
+\subsection{Cells and labels}
+
+For a trigonometric polynomial \(f\) of degree at most \(Z\), the
+sum of its squared suprema over the cells of the uniform partition
+into \(\lceil Z\rceil\) arcs is \(O(Z\int|f|^2)\) for \(Z\ge1\).
+In each cell compare the supremum squared with the average plus
+\(2\int |f f'|\), then use Cauchy--Schwarz and Parseval for \(f'\).
+The same argument works for a fixed multiple of \(Z\) in the degree.
+For fourth powers apply the result to \(f^2\).
+
+Split the nonzero labels of \(D\) by sign, dyadic magnitude
+\(H_0\le |h|<2H_0\), and dyadic amplitude \(|F(h\theta)|\asymp b\).
+Amplitudes below \(T^{-u-\kappa}\) have total contribution
+\(O(T^{-\kappa+o(1)})\). For each retained \(\theta\), some range
+has sum of absolute values at least \(|D(\theta)|\) divided by a
+power of \(\log T\). Choose such a range and further classify by
+the dyadic count of its labels. Keeping a class of largest cubic
+contribution leaves a set \(\Omega\) with
+\begin{equation}\label{sr:mass}
+ |\Omega|\ge A (U^2/M')T^{-3s-o(1)} .
+\end{equation}
+All its points are outside the larger arcs and still have
+\(|D|=T^{s+o(1)}\). Each has at least \(L_0\) distinct labels
+with \(bL_0\ge T^{s-o(1)}\). For negative labels reflect the target
+cells. We thus use positive labels, possibly with the target
+amplitude measured by \(|F(-y)|\). Let \(B\) be the number of cells
+of the uniform partition into \(\lceil M'\rceil\) arcs that meet the
+amplitude range. By sampling and \eqref{sr:norms},
+\(Bb^2\ll U\alpha\), \(Bb^4\ll UE\).
+Introduce limiting exponents by
+\begin{equation}\label{sr:ar}
+\begin{aligned}
+ b&=T^{-u+a+o(1)},& H_0&=T^{u-v+o(1)},&
+ L_0&=T^{u-r+o(1)},\\
+ 0&\le s\le a\le u,&
+ 0&\le v\le r\le a-s .
+\end{aligned}
+\end{equation}
+In the graph analysis \(v\) is a scalar exponent, independent of
+the earlier use as a speed. Set
+\[
+ R_0=u-a,\qquad \lambda_0=(\delta-2R_0)_+ .
+\]
+Then
+\begin{equation}\label{sr:B}
+ B\le A T^{3u-2a-\lambda_0+o(1)},\qquad R_0+\lambda_0\ge\delta/2.
+\end{equation}
+
+Use \(\lceil H_0M'\rceil\) source cells. The number meeting \(\Omega\)
+is at most \(A T^{3u-2s+o(1)}\). Indeed, choose one point per cell.
+The cells can be coloured with at most three colours to separate
+points of each colour by at least a cell width. The degree of
+\(D\) is at most \(3UM'\), and \(H_0\le3U\). Sampling on the finer
+scale \(1/(UM')\) and \eqref{sr:two} give the asserted bound.
+
+By \eqref{sr:mass}, we can retain at least half the measure in
+cells where the fraction occupied by \(\Omega\) is at least
+\(T^{-v-s-o(1)}\). Keep a dyadic range of this fraction with
+largest measure. Continue to write \(\Omega\) for the retained
+subset. The fraction is \(T^{-\omega+o(1)}\) for some
+\(0\le\omega\le v+s\), and the number \(I_0\) of selected cells satisfies
+\begin{equation}\label{sr:I}
+ A T^{3u-v-3s+\omega-o(1)}
+         \le I_0\le A T^{3u-2s+o(1)} .
+\end{equation}
+This use of \(\omega\) for an exponent is separate from the smoothing
+parameter of Lemma~\ref{sr:unit}. Select an actual point in each of
+these cells and \(L_0\) distinct labels at that point. Join it to
+the corresponding target cells, retaining the labels. In particular
+a source has at most one edge carrying any given label.
+
+\section{Reduction of labels and counting paths}\label{sr:paths}
+
+\subsection{Two reductions}
+
+At a general stage let \(I\) source points occupy distinct cells of
+the partition into \(\lceil HX\rceil\) arcs. Let \(B'\) target points
+be midpoints of distinct cells of the partition into
+\(\lceil X\rceil\) arcs. Each source has exactly \(L\) edges with
+different positive integer labels in \([H,2H)\), \(H\ge1/2\).
+With all point coordinates lifted to \([0,1)\), retain the integer
+\(j_0\) on an edge of label \(h_0\) from \(x\) to \(y\) such that
+\begin{equation}\label{sr:edge}
+                  |h_0x-y-j_0|\le C/X.
+\end{equation}
+Initially \(H=H_0,\ X=M',\ I=I_0,\ B'=B,\ L=L_0\) and \(C=1\).
+Track the ratio
+\[
+                         \mathcal P=\frac{I L^3}{H^2 B'}.
+\]
+Each source carries a list of distinct original source cells.
+The lists are disjoint and initially contain one cell each.
+
+Fix \(0<\eta\ll\zeta<1\). Write losses in a single step for fixed
+parameters, with constants allowed to depend on the number of steps.
+We stop when neither of the following reductions is possible.
+
+\paragraph{Reduction at sources.}
+Suppose at least \(I/4\) sources each have a divisor \(d\ge T^\zeta\)
+common to at least \(LT^{-\eta}\) outgoing labels. Choose one such
+divisor at each eligible source. Grouping by dyadic size and then by
+value leaves at least a constant times \(I/(d\log T)\) sources with
+one common choice \(d\). Retain their divisible labels, replace
+\(x\) by \(\{dx\}\), and divide the labels and \(H\) by \(d\).
+The new integer is \(j_0-(h_0/d)\lfloor dx\rfloor\), and the
+error bound is unchanged. A new source cell has \(d\) preimage
+intervals each of length \(O(1/(HX))\) in the old scale.
+Consequently it contains images of \(O(d)\) old points. Choose a
+dyadic range \([m_i,2m_i)\) of this multiplicity containing the
+largest number of old points. Keep one active point per selected
+new cell, with the edges of that point alone. Merge all the lists
+in the cell. Truncate the outgoing labels to a common number, rounding
+the lower bound up to an integer. With subscripts denoting the new
+parameters we have
+\begin{equation}\label{sr:src}
+ I_{\rm new}\gg\frac{I}{d m_i\log^2 T},\qquad
+ L_{\rm new}\ge LT^{-\eta},\qquad
+ \mathcal P_{\rm new}\gg \mathcal P\frac{d}{m_i}
+                         \frac{T^{-3\eta}}{\log^2 T}.
+\end{equation}
+The targets can be kept unchanged, including unused cells.
+
+\paragraph{Reduction at targets.}
+Mark a target \(y\) if there exist \(d_y\ge T^\zeta\) and
+\(0\le r_y<d_y\) for which at least a \(T^{-\eta}\) fraction of
+its incoming edges satisfy
+\begin{equation}\label{sr:cong}
+                 d_y\mid h_0,\qquad j_0\equiv r_y\pmod{d_y}.
+\end{equation}
+Only positive degrees are considered. If at least \(IL/4\) edges
+enter marked targets, fix one witness per marked target and keep
+just its certified edges. Choose a dyadic range
+\(D_0\le d_y<2D_0\) retaining \(\gg ILT^{-\eta}/\log T\) edges.
+Replace
+\[
+       y\mapsto (y+r_y)/d_y,\qquad h_0\mapsto h_0/d_y,\qquad
+       j_0\mapsto (j_0-r_y)/d_y .
+\]
+Use the new scale \(X_{\rm new}=D_0X\), replacing each new target by
+the midpoint of its new cell. The constant in \eqref{sr:edge} increases
+by at most one. Choose one of the two dyadic label ranges with lower
+end \(H/(2D_0)\) or \(H/D_0\), losing at most a factor two in edges.
+In particular \(H_{\rm new}X_{\rm new}\asymp HX\), and any nonempty
+label range has \(H_{\rm new}\ge1/2\).
+
+Each new target cell contains at most \(O(D_0)\) old targets. For
+fixed \(d_y\) the values \(y+r_y\) have separation at least
+\(1/\lceil X\rceil\), and the relevant interval has length at most
+\(2/X\). Group the new targets by this multiplicity and choose a range
+\([m',2m')\) retaining the most edges. Thus \(B'_{\rm new}\le B'/m'\).
+Only \(O(1)\) sources can occupy a new source cell. Keep one having
+maximum remaining degree, together with its original list. For that
+source and a given new label there are \(O_C(1)\) possible new targets.
+Within each, an old target determines its divisor and therefore its
+old label. Since old outgoing labels were distinct, removing duplicate
+new labels costs at most a factor \(O_C(m')\). Finally group the source
+degrees dyadically, keep a range carrying most edges and truncate to
+its lower end. This costs only \(O(\log T)\), as \(L\ll T\). We get
+\begin{align}
+ I_{\rm new}L_{\rm new}&\gg IL T^{-\eta-o(1)}/m',
+ & L_{\rm new}&\gg L T^{-\eta-o(1)}/m',\label{sr:tgt}\\
+ \mathcal P_{\rm new}&\gg
+ \mathcal P T^{-3\eta-o(1)}(D_0/m')^2 .\notag
+\end{align}
+Indeed \(I_{\rm new}\le I\) and
+\(\mathcal P=(IL)^3/(I^2H^2B')\). Both reductions use only the
+outgoing edges of a single old source for each new one, so \(L\)
+never increases.
+
+\subsection{The terminal graph}
+
+Each step decreases \(H\) by a factor at least \(T^\zeta/2\).
+There are at most \(3/\zeta\) steps for large \(T\). Let \(D_s\)
+be the product of common source divisors and \(D_t\) the product of
+the target scales \(D_0\), with empty products equal to one.
+Let \(M_s=\prod_i m_i\) from the source steps. Each terminal source
+\(x\) arises from a selected \(\theta_x\in\Omega\) with
+\(x=D_s\theta_x\bmod1\). It carries a list of at least \(M_s\)
+distinct original cells. Every point \(\theta\) of every cell on
+this list satisfies
+\begin{equation}\label{sr:lift}
+                  \|D_s\theta-x\|\ll_\zeta 1/(HX) .
+\end{equation}
+Initially this is the cell width. A source step multiplies the old
+error by \(d\), exactly the change in scale, and adds at most one
+new cell width. A target step preserves the chosen source point and
+changes \(HX\) by a bounded factor. This proves \eqref{sr:lift} by
+induction. We use other members of the lists only for measuring the
+original polynomial. They need not support the retained paths.
+
+To avoid carrying small fixed losses, take a diagonal subsequence
+with \(\zeta\downarrow0\), \(\eta=\zeta^3\). More explicitly, first
+fix \(\zeta=1/J\) for a sufficiently large integer \(J\), then take
+an arbitrarily late term of the contradictory sequence. Bounds with
+constants depending on \(J\) and all fixed powers of \(\log T\)
+in the reductions can be made smaller than \(T^{1/J}\) in total.
+Require also \(T^{-\eta/2}<1/J\) and that the divisor counts for
+products of any fixed number up to \(J\) of the labels cost less
+than \(T^{\eta/2}\) when used to exclude common divisors below.
+All these requirements hold for fixed \(J\) sufficiently far out.
+The cumulative exponent losses \(O(\eta/\zeta)\) tend to zero.
+This convention permits any fixed path length after taking limits.
+All factors depending only on the bounded number of steps for that
+\(J\), including those in \eqref{sr:lift}, then cost \(T^{o(1)}\).
+
+The following quantities denote their values on termination, before
+the further deletion of edges. Extract a subsequence and use these
+names for their exponents.
+\[
+\begin{array}{c|ccccccccc}
+ \text{quantity}&D_s&D_t&M_s&H&L&I&B'&IL/B'&\mathcal P\\ \hline
+ \text{exponent}&w&t_0&\mu_*&h&\ell&i&b'&j&R_*
+\end{array}
+\]
+Here \(w\) as an exponent is distinct from the weight \(w(\cdot)\).
+Put \(z=v+w\), \(d_*=z+t_0\) and \(B_*=b'-\ell\).
+The constraints we need are
+\begin{equation}\label{sr:terminal}
+\begin{aligned}
+ &0\le\mu_*\le w,\qquad h=u-d_*,\qquad X=M'D_t,\\
+ &u-r-t_0\le\ell\le\min(h,u-r),\qquad v\le z\le r,\\
+ &i\le3u-2s-\mu_*,\qquad
+ B_*\le2u-2a+r-\lambda_0\le u+R_0-s-\lambda_0,\\
+ &j=i+\ell-b',\qquad R_*=j+2\ell-2h,\\
+ &R_*\ge u+v+2a-3r-3s+\lambda_0+\omega+w-\mu_*\\
+ &\phantom{R_*}\ge R_0+v+\lambda_0+\omega+w-\mu_*,
+       \qquad R_*-\ell\ge-s .
+\end{aligned}
+\end{equation}
+To check these, \(HD_sD_t=H_0 T^{o(1)}\) and \(m_i\ll d\) at
+each source step. From \eqref{sr:src}--\eqref{sr:tgt},
+\(LD_t\ge L_0T^{-o(1)}\), \(B'/L\le (B/L_0)T^{o(1)}\).
+Also \(L\le L_0,\ L\ll H\) and the lists are disjoint, so
+\(I M_s\le I_0\). Use \eqref{sr:B} and \eqref{sr:I}. The initial
+ratio has exponent at least \(u+v+2a-3r-3s+\lambda_0+\omega\).
+It gains \(w-\mu_*\) from the source steps, and the target steps
+lose at most \(o(1)\) in the exponent since \(m'\ll D_0\).
+The last inequality follows by subtracting \(\ell\le u-r\) in
+the stronger bound for \(R_*\) and using \(a-r\ge s\).
+In particular \(R_*\ge\delta/2\).
+
+For every positive integer \(m_0\) each terminal source satisfies
+\begin{equation}\label{sr:out}
+ \max(m_0,HX\|m_0 x\|)\ge T^{e_*-o(1)},\qquad
+ e_*=\frac{5u+\varepsilon-s}{2}-\kappa-z .
+\end{equation}
+Indeed, \(UM'/(HX)=T^{z+o(1)}\). Multiplying the denominator by
+\(D_s\) to return to \(\theta_x\) increases its size by \(T^{w+o(1)}\)
+and the error height by \(T^{z+o(1)}\). Reduction of a fraction
+can only decrease both bounds. Use \(\theta_x\notin\mathfrak M(Q;U,M')\).
+
+\subsection{Paths with their integer translations}
+
+We may first delete any collection of at most \(I/8\) source points.
+Delete also sources eligible for the source reduction and targets
+marked for the target reduction, with eligibility tested in the
+terminal graph. These deletions cost at most \(5IL/8\) edges in total.
+Repeatedly delete sources of degree below \(L/16\), or targets whose
+degree is below \(IL/(16B')\) or below one sixteenth of their own
+original terminal degree. These three tests cost at most \(3IL/16\)
+further edges, so a nonempty graph remains. At any remaining source
+the fraction of labels divisible by any specified \(d\ge T^\zeta\)
+is \(O(T^{-\eta})\). At any remaining target the same bound holds
+for any specified pair of conditions in \eqref{sr:cong}. The second
+degree test at targets ensures this relative bound even at a target
+of large original degree.
+
+Fix a remaining source \(x\) and walk along the edges, alternately
+forward to a target and backward to a source. Correct the positions
+along a path by applying the exact affine maps
+\[
+       y=h_0x-j_0,\qquad x=(y+j_0)/b_0
+\]
+on the respective steps, using the integer of that step in
+\eqref{sr:edge} and its label \(h_0\) or \(b_0\). No additional
+choice of an integer is made. For any fixed path length the corrected
+and original positions differ by at most \(T^{o(1)}/X\) at a target
+and \(T^{o(1)}/(HX)\) at a source. This follows successively from
+\eqref{sr:edge} since ratios of successive labels are in \([1/2,2]\).
+
+The corrected coordinate is \((p x+r')/q\), starting with
+\((p,q,r')=(1,1,0)\). Without cancelling any factors, the two
+updates are
+\begin{equation}\label{sr:update}
+ (p,q,r')\longmapsto
+ \begin{cases}
+ (h_0p,q,h_0r'-j_0q)&\text{forward},\\
+ (p,b_0q,r'+j_0q)&\text{backward}.
+ \end{cases}
+\end{equation}
+We now restrict each step, losing an \(o(1)\) fraction of choices.
+To test the new common factor divide the old triple temporarily by
+its gcd. For a primitive old triple a new common factor on a forward
+step must divide \((h_0,q)\). We forbid the stronger event that
+\(h_0\) has gcd at least \(T^\zeta\) with the full product of the
+backward labels so far. On a backward step a common factor \(d\)
+divides \(p,b_0q,r'+j_0q\). It is coprime to \(q\), since a common
+prime would divide the three old entries. Thus \(d\mid b_0\) and
+\(j_0\equiv-r'q^{-1}\pmod d\). Forbid these events for all
+\(d\mid p,\ d\ge T^\zeta,\ (d,q)=1\).
+In both cases the divisor count and the relative degree bounds above
+show that the loss is \(o(1)\) at each step. Restoring the old gcd
+shows that the final triple has
+\begin{equation}\label{sr:primitive}
+                            \gcd(p,q,r')\le T^{o(1)} .
+\end{equation}
+It is important that the translation \(r'\) is included.
+
+In particular the number of permitted paths of length \(2k+1\)
+from \(x\), for fixed \(k\ge1\), is at least a constant times
+\(L(IL^2/B')^k\). For length four it is at least a constant times
+\((IL^2/B')^2\). Multiplicity for fixed endpoints and fixed
+\(p,q\) is at most \(T^{o(1)}\) in each use below. Here are the details.
+
+For odd length \(2k+1\) we will have \(H^k/X\to0\) by a fixed
+power of \(T\). For length four \(H^2/(HX)\to0\) by
+\eqref{sr:scale}. The endpoint, modulo one, is determined: for
+fixed \(p,q\) the possible corrected values have mesh \(1/q\),
+which exceeds the correction error by a power of \(T\).
+There are \(T^{o(1)}\) ordered factorizations of \(p\) and \(q\)
+as products of the prescribed numbers of labels. Fix these labels.
+Modulo one each forward step multiplies by a label and each backward
+step takes a preimage under multiplication by a label. After \(r\)
+backward steps let \(B_r\) be the product of their labels.
+Initially, after the first forward step, the image is a point
+of multiplicity one. If the current image is a coset of a subgroup
+of order \(B_{r-1}/d_{r-1}\), each element having \(d_{r-1}\)
+preimages among the choices so far, a backward step produces order
+\(B_r/d_{r-1}\) with the same multiplicity. The next forward label
+\(h_r\) changes the multiplicity to
+\[
+        d_r=d_{r-1}\gcd(h_r,B_r/d_{r-1}),\qquad d_0=1 .
+\]
+The strengthened forward exclusion gives \(d_r\le T^{r\zeta}\).
+If the path ends just after a backward step the multiplicity has
+not increased in that step. This argument counts a superset of
+the allowed paths. Each corrected position modulo one lies close
+to at most \(T^{o(1)}\) original cells at the corresponding scale.
+With a fixed source and label the outgoing edge is unique.
+This proves the stated multiplicity bound.
+
+\subsection{A determinant bound for paths of odd length}
+
+We use the following elementary counting observation. If a finite set
+of distinct integral vectors of rank \(r\) has \(n_0\) elements,
+select \(r\) vectors from it with maximal \(r\)-dimensional volume.
+All coordinates of the remaining vectors in this basis have absolute
+value at most one, by replacement of one basis vector at a time.
+In the lattice generated by the entire set, each coset of the
+sublattice generated by the selected vectors contains at most
+\(3^r\) elements of the set. Thus the index \(D_1\) is at least
+\(n_0/3^r\). It divides every maximal minor of the selected vectors,
+by writing them in an integral basis of the full lattice they span
+together with the remaining vectors.
+
+Suppose our starting source lies outside
+\(\mathfrak M(Q';H,X)\), with \((Q')^2/(HX)\le T^{-c}\) for a
+fixed \(c>0\). Suppose \(1\le S\ll_k H^k\) and
+\(H^{k+1}S/Q'\le T^{-c'}\) for fixed \(c'>0\). Then
+\begin{equation}\label{sr:odd}
+           \mathcal P^k\ll T^{o(1)}
+                   (L/H)^{k-1}\frac{B'}{HS}.
+\end{equation}
+Indeed, for each possible terminal target \(y\), the vectors
+in \eqref{sr:update} satisfy
+\[
+   p\asymp_k H^{k+1},\quad q\asymp_k H^k,\quad
+              |p x-qy+r'|\le T^{o(1)}H^k/X .
+\]
+In particular \(H^k/X\) tends to zero by a power, as required
+above, since \(H^{k+1}\ll Q'\) and \((Q')^2\ll HX T^{-c}\).
+We bound their number by \(T^{o(1)}H^k/S\).
+For rank one use \eqref{sr:primitive} and positivity of \(p,q\).
+For rank three the determinant of any three rows is at most
+\(T^{o(1)}H^{3k+1}/X\), by replacing the last column by the
+residuals. This is \(o(H^k/S)\) since
+\(H^{2k+1}S\ll (Q')^2/H\). Apply the index observation.
+
+For rank two, if the count exceeds \(H^k/S\), let the two
+selected vectors have subscripts \(1,2\). The integers
+\[
+    m_1=(p_1q_2-p_2q_1)/D_1,\qquad
+    m_2=(r'_1q_2-r'_2q_1)/D_1
+\]
+satisfy
+\[
+ |m_1|\ll_k H^{k+1}S,\qquad
+               |m_1 x+m_2|\le T^{o(1)}H^k S/X .
+\]
+A nonzero \(m_1\) would put \(x\) inside the excluded arc, by
+reducing the fraction if necessary. If \(m_1=0\), the bound also
+gives \(m_2=0\), contradicting independence since \(q_i>0\).
+Multiplying the vector bound by the multiplicity bound and summing
+over \(B'\) terminal targets gives
+\[
+ L(IL^2/B')^k\ll T^{o(1)}B'H^k/S .
+\]
+Rearrangement proves \eqref{sr:odd}.
+
+\section{Excluding the terminal graph}
+
+\subsection{Short labels}
+
+First suppose \(h\le u/2\). We show that at most \(I/8\) sources
+lie in the arcs for
+\[
+ q_*=\frac{4u+\varepsilon+t_0+\min(h,R_*)}{2}-\kappa,\qquad
+                         Q'=T^{q_*}.
+\]
+Here \((Q')^2/(HX)\le T^{-2\kappa+o(1)}\) and \(2Q'\le T^6\).
+Take a smooth nonnegative \(G\) covering the \(B'\) terminal
+target cells. More precisely use smooth bumps of scale \(1/X\),
+with a plateau on the \((C+3)/X\) neighbourhood of each cell,
+adding the bumps. The bounded overlap up to \(T^{o(1)}\) follows
+from spacing of the centres and the bound on \(C\). Thus
+\[
+   X\int |G|^3\le T^{o(1)}B',\qquad
+   \|G\|_\infty+X^{-1}\operatorname{Lip}(G)\le T^{o(1)} .
+\]
+For this test choose a new smooth nonnegative label weight supported
+in \((1/2,3)\), at least one on \([1,2]\).
+On the \(1/(10HX)\) neighbourhood of each original terminal source
+we have \(D_G\ge L\) by \eqref{sr:edge}.
+If that source lies in \(\mathfrak M(Q';H,X)\), the entire
+neighbourhood lies in the corresponding doubled arc, with
+\(q(1+|z'|)\ge T^{e_*-o(1)}\) by \eqref{sr:out}.
+Indeed the new real parameter \(z'\) varies by at most \(1/10\).
+By \eqref{sr:terminal}, \(R_0\le u-z-s=h+t_0-s\), so
+\begin{align*}
+ e_*-h-B_* &\ge u/2+\varepsilon/2-\kappa+s/2+t_0-R_0\\
+            &\ge u/2-h+\varepsilon/2-\kappa+3s/2>0 .
+\end{align*}
+Hence \eqref{sr:support} gives \(|P_G|=o(L)\) there.
+The neighbourhoods have bounded overlap and constant length in
+\(z'\). If at least \(I/8\) sources were in those arcs, then
+\eqref{sr:allq} with \(p=3\) would imply
+\[
+ I L^3 \ll T^{o(1)}H^2 B'(1+(Q')^2/X)+O(T^{-100}).
+\]
+This would give
+\(R_*\le\max(0,2q_*-(4u+\varepsilon+t_0))< R_*\), since
+\(R_*\ge\delta/2\). Thus we may delete these sources and then
+perform the deletions of Section~\ref{sr:paths}.
+
+To contradict \eqref{sr:odd}, we need an integer \(k\ge1\) and
+\(S=T^\xi\), \(0\le\xi\le kh\), with
+\[
+     k(R_*+h-\ell)+\xi>B_*,\qquad (k+1)h+\xi<q_* .
+\]
+An endpoint choice \(\xi=kh>0\) can be slightly reduced. If \(h=0\)
+take \(S=1\). It suffices that
+\begin{equation}\label{sr:kchoice}
+ \begin{aligned}
+  k(R_*+2h-\ell)&>B_*,\qquad (k+1)h<q_*,\\
+           h+B_*+k(\ell-R_*)&<q_* .
+ \end{aligned}
+\end{equation}
+These are exactly the strict comparisons of the two lower and the
+two upper constraints on \(\xi\), with the trivial comparison
+\(0\le kh\) understood.
+
+If \(R_*>h\), choose the least positive integer \(k\) with
+\(k(R_*+h)>B_*\). Using \(B_*\le u+R_*\) and \(\ell\le h\), we get
+\[
+ (k+1)h\le 2h+\frac{h(u+R_*)}{R_*+h}
+            \le 2h+\frac{u+h}{2}\le7u/4,
+ \qquad
+ h+B_*+k(\ell-R_*)\le u+2h\le2u .
+\]
+Both are strictly below \(q_*\).
+
+Now suppose \(R_*\le h\), so \(h>0\). Set \(c_0=(\ell-R_*)_+\).
+Then \(c_0\le s,\ R_0\le R_*\le h-c_0\) and
+\(B_*\le u+h-2c_0\). For \(h>u/3\) take \(k=2\). We have
+\(2(2h-c_0)>u+h-2c_0\), \(3h\le3u/2\), and
+\(h+B_*+2c_0\le u+2h\le2u\).
+For \(h\le u/3\) take the least positive \(k\) satisfying
+\(k(2h-c_0)>u+R_0-s\). This gives
+\begin{align*}
+ (k+1)h
+     &\le 2h+\frac{h(u+R_0-s)}{2h-c_0}\le u+3h\le 2u,\\
+ h+B_*+kc_0
+     &\le h+c_0+\frac{2h(u+R_0-s)}{2h-c_0}
+          \le 2u+R_0/2<q_* .
+\end{align*}
+In the penultimate inequality the difference between the middle
+expression and \(2u+R_0/2\) increases in \(R_0\) and decreases in
+\(s\). Substitute \(R_0=h-c_0,\ s=c_0\), multiply the slack by
+\(2h-c_0\), and obtain \((h-c_0)(2u-3h-3c_0/2)\ge0\).
+This proves \eqref{sr:kchoice} in all cases. We have excluded
+\(h\le u/2\).
+
+\subsection{Long labels and four steps}
+
+Let \(h>u/2\). Apply the degree deletions without first deleting
+any additional sources. From a fixed remaining source \(x\) take the
+permitted paths of length four to sources \(x'\).
+Set \(\Gamma=\lambda_0+\omega+w-\mu_*\ge0\).
+The number of paths is at least \(T^{P-o(1)}\), where
+\begin{equation}\label{sr:pathsbelow}
+\begin{aligned}
+ P&=2(\ell+j)=2(R_*+h+h-\ell)\\
+  &\ge 4u+2v-2d_*+4a-6r-6s+2(r-d_*)_++2\Gamma\\
+  &\ge 4u+2v-2d_*-2a+2(a-s-d_*)_++2\Gamma\\
+  &\ge 4u+2v-4z-4t_0-2s+2\Gamma .
+\end{aligned}
+\end{equation}
+Indeed \(h-\ell\ge(r-d_*)_+\). The bound in the second line
+decreases in \(r\), so we may insert \(r=a-s\).
+
+For each terminal source, classify the integral vectors of its
+permitted paths by the rank of the set of all those vectors.
+Every vector satisfies
+\begin{equation}\label{sr:four}
+ p,q\asymp H^2,\qquad |px-qx'+r'|\le T^{o(1)}H/X,\qquad
+                \gcd(p,q,r')\le T^{o(1)} .
+\end{equation}
+The residual is the error at a source, \(T^{o(1)}/(HX)\), multiplied
+by \(q\). By the path multiplicity argument it suffices to count
+vectors up to factors \(T^{o(1)}\).
+
+At rank one each endpoint accounts for at most \(T^{o(1)}\) paths,
+and
+\[
+             P-i=R_*+2h-B_*\ge 2h-u+v+s>0.
+\]
+At rank three the maximal determinant of three vectors is at most
+\(T^{o(1)}H^5/X\), by \eqref{sr:four}. The index observation in
+Section~\ref{sr:paths} gives this same bound up to a constant for
+their number. Summing over at most \(I\) endpoints, the exponent
+is at most
+\[
+        i+5h-(4u+\varepsilon+t_0)
+                 \le4u-2s-\mu_*-5z-6t_0-\varepsilon<P
+\]
+by \eqref{sr:pathsbelow}.
+
+\subsection{One denominator for both endpoints}
+
+It remains to treat rank two. If these paths give the requisite
+lower bound, group their endpoints by dyadic numbers of distinct
+vectors and retain a largest contributing group. There are only
+\(O(\log T)\) groups by the polynomial bounds on \(p,q,r'\).
+Let the number of vectors per endpoint be \(T^{p_0+o(1)}\).
+Select two of maximal area. Their three maximal minors have the
+common divisor \(D_1\ge T^{p_0-o(1)}/9\) from the index observation.
+Their \(p,q\) minor cannot vanish, since then \eqref{sr:four}
+bounds each of the other two integral minors by
+\(T^{o(1)}H^3/X=o(1)\), contradicting independence.
+Take
+\[
+                  m_0=|p_1q_2-p_2q_1|/D_1,\qquad K_*=4h-p_0.
+\]
+Eliminating \(x\) and \(x'\) separately in \eqref{sr:four}, with
+the same divisor \(D_1\), yields
+\begin{equation}\label{sr:shared}
+  m_0,\quad HX\|m_0 x\|,\quad HX\|m_0x'\|
+               \ \le T^{K_*+o(1)} .
+\end{equation}
+In both eliminations the undivided residual is
+\(O(T^{o(1)}H^3/X)\). We have \(K_*\ge e_*\) by \eqref{sr:out}.
+The integer \(m_0\) can vary from one endpoint to another. Its
+two associated fractions need not remain of equal denominator
+after reduction.
+
+\paragraph{Number of denominators at the fixed start.}
+Count integral pairs \((m_0,j')\) satisfying
+\(1\le m_0\le T^{K_*+o(1)}\),
+\(|m_0x-j'|\le T^{K_*+o(1)}/(HX)\).
+At rank one each pair is a positive multiple of one primitive
+pair, so \eqref{sr:out} bounds the number by
+\(T^{K_*-e_*+o(1)}\). At rank two use a maximal determinant
+and the same index observation. The determinant is at most
+\(T^{2K_*+o(1)}/(HX)\). Thus the number of possible denominators has
+exponent at most
+\begin{equation}\label{sr:denoms}
+         \max(K_*-e_*,\ 2K_*-5u+z-\varepsilon).
+\end{equation}
+
+\paragraph{Number of endpoints for a given denominator.}
+Return to \emph{every} original cell on the list at \(x'\).
+For all \(\theta\) in these cells, \eqref{sr:lift} and
+\eqref{sr:shared} imply
+\[
+         UM'\|m_0D_s\theta\|\le T^{K_*+z+o(1)} .
+\]
+The reduced denominators \(q\) divide \(m_0D_s\), so there are
+\(T^{o(1)}\) choices. Their size is at most \(T^{K_*+w+o(1)}\).
+Take arcs with parameter \(Q^\dagger\) slightly larger than
+\(T^{K_*+z+o(1)}\), large enough for all these cells but still
+\(o(M')\), since \(K_*+z\le4h+z\le4u\).
+On the \(\Omega\) part of every such cell the complete principal
+term for the fraction being used satisfies
+\[
+       |P_F|\ll U^2/Q=o(1)
+\]
+by \eqref{sr:principal} and exclusion of \eqref{sr:largeQ}.
+The complete \(|D|\) is \(T^{s+o(1)}\).
+In the real coordinate \(z'=UM'(\theta-b/q)\) the width of the
+original cell is \(T^{v+o(1)}\), and its occupied fraction is
+\(T^{-\omega+o(1)}\). The lists are disjoint and each has at least
+\(T^{\mu_*-o(1)}\) members. Thus each such endpoint accounts for
+at least \(T^{2s+v-\omega+\mu_*-o(1)}\) of the squared residual
+integral. If needed, assign each point to just one admissible arc.
+For a fixed numerator and denominator the assigned subsets remain
+disjoint in the real coordinate.
+Sum \eqref{sr:oneq} for \(G=F\), \(H=U\), \(X=M'\) and the
+divisors of \(m_0D_s\), using \eqref{sr:norms}. We obtain an
+upper bound for the endpoint count with exponent
+\begin{equation}\label{sr:endpoint}
+                E_*=2u-2s-v+\omega-\mu_* .
+\end{equation}
+This bound involves no assertion about a new exponential sum at the
+terminal scale.
+
+\paragraph{Comparison of exponents.}
+Write \(\Delta=\varepsilon/2-\kappa>0\), so
+\(e_*\ge2u-z+\Delta\). Add \(E_*+p_0\) to
+\eqref{sr:denoms}. An independent upper bound is \(i+p_0\).
+For the second term of the maximum use its average with this last
+bound, eliminating \(p_0\). The resulting exponent is at most
+\begin{align*}
+ &\max\left(E_*+4h-e_*,
+            \frac{E_*+i+8h-5u+z-\varepsilon}{2}\right)\\
+ &\quad\le\max\big(
+    4u-2s-v+\omega-\mu_*-3z-4t_0-\Delta,\\
+ &\hspace{39mm}
+    4u-2s-v/2+\omega/2-\mu_*-7z/2-4t_0-\varepsilon/2\big).
+\end{align*}
+Subtracting these two terms separately from the last lower bound
+in \eqref{sr:pathsbelow} gives respective margins at least
+\[
+    2v+w+2\lambda_0+\omega-\mu_*+\Delta,\qquad
+    2v+3w/2+2\lambda_0+3\omega/2-\mu_*+\varepsilon/2.
+\]
+Both are positive since \(\mu_*\le w\).
+All three ranks contradict the lower bound. This completes the
+proof of Proposition~\ref{sr:minor}. \hfill\(\square\)
+
+\section{Completion of the relation count}
+
+We prove Proposition~\ref{sr:count}. The part of \eqref{sr:orth}
+outside \(\mathfrak M(Q_0;U,M')\) is \(O(T^{-c})\) for some \(c>0\)
+by Proposition~\ref{sr:minor}, H\"older, and
+\(\sum_{g,l} A\ll T^{o(1)}\). Inside these arcs write
+\(\theta=b/q+z/(UM')\), \(q\le Q_0,\ |z|\le Q_0/q\).
+The normalized integration measure is \(U^{-3}\,dz\). Write
+\(P_i=P_{F_i}\) and \(R_i=R_{F_i}\).
+By \eqref{sr:allq} and \eqref{sr:scale},
+\[
+  U^{-3}\sum_{q\le Q_0}\sum_b^*\int_{|z|\le Q_0/q}|R_i|^3\,dz
+      \ll T^{o(1)}\sqrt{\alpha E}+O(T^{-100}).
+\]
+This pays for \(R_1R_2R_3\) with a power saving after summation.
+The terms containing principal factors need different estimates.
+
+\subsection{One principal factor}
+
+For each of the two residual positions, and \(Z\ge1\), put
+\[
+ B_d(Z)=\sum_{a\bmod d}^{*}
+       \int_{|y|\le10\min(Z,Q_0/d)}
+                      |F(a/d+y/M')|^2\,dy.
+\]
+By \eqref{sr:scale} these input arcs are disjoint even over different
+denominators \(d\le Q_0\), since \(20Q_0^2/M'\to0\).
+With \(E_V=E(V)\), \eqref{sr:norms} and Cauchy--Schwarz give
+\begin{equation}\label{sr:Bd}
+ \sum_{d\le Q_0} B_d(Z)\ll U\alpha,\qquad
+                    B_d(Z)\ll \sqrt{d Z U E_V}.
+\end{equation}
+For the second bound the total input length for a fixed \(d\) is
+\(O(dZ)\) in the \(y\) variable. As in \eqref{sr:oneq}, for a
+single \(q\le Q_0\),
+\begin{equation}\label{sr:localtwo}
+ \sum_b^* \int_{|z|\le\min(Z,Q_0/q)} |R_i|^2\,dz
+       \ll U T^{o(1)}\sum_{d\mid q} B_d(Z)+O(T^{-100}).
+\end{equation}
+For \(q=ad\) the inputs are sampled only at
+\(|y|\le3\min(Z,Q_0/d)\), staying within the indicated cutoff
+after smoothing. The squared operator bound and the lift give
+\(a(U/a)=U\) before divisor losses.
+
+Split the principal position into dyadic ranges
+\(1/(2L)<x_v\le1/L\), stopping with a last range \(x_v\le1/L\)
+for the largest power of two \(L\le T^5\). Write
+\(\alpha_{j,L}=N^{-1}\#\{v\in V:v\le M/L,\ j\mid v\}\).
+On \(Z\le1+|z|<2Z\), the part of \(P_i\) from such a range is
+\[
+              O\big(U\alpha_{g[l,q],L}(1+Z/L)^{-3}\big).
+\]
+The last range obeys the same bound because \(Z\ll Q_0\ll T^{2.01}\).
+Use \eqref{sr:localtwo} and \(2|R_i R_j|\le |R_i|^2+|R_j|^2\).
+For each residual position, after summing \(q\) the resulting
+contribution for fixed \(L,Z\) is at most
+\begin{equation}\label{sr:mixed}
+ T^{o(1)}(1+Z/L)^{-3}
+   \sum_{g,l}\frac1U\sum_{d\le Q_0}
+                \alpha_{g[l,d],L}\,B_d(2Z)+O(T^{-20}).
+\end{equation}
+Here for every fixed \(\nu,B>0\) we used
+\[
+ \sum_{\substack{q\le Q_0\\d\mid q}}\alpha_{g[l,q],L}
+       \ll_\nu T^\nu\alpha_{g[l,d],L}+O_{\nu,B}(T^{-B}),
+\]
+since each eligible row is read at most \(D_{Q_0}(v)\) times.
+The large-divisor-count tail in \eqref{sr:short}'s proof permits
+arbitrary \(B\).
+
+If \(dL\le UT^{\delta/2}\), then
+\(B_d(2Z)/U\ll T^{-\delta/4}\sqrt{Z/L}\).
+The sum of the \(\alpha_{g[l,d],L}\) over \(g,l,d\) is \(T^{o(1)}\):
+all three indices divide \(g[l,d]\), which is polynomially bounded
+in \(T\), so \eqref{sr:short} applies. If \(dL>UT^{\delta/2}\),
+then \(\alpha_{g[l,d],L}\le U/(dL)<T^{-\delta/2}\).
+Use the first bound of \eqref{sr:Bd} and sum \(\alpha=\alpha_{gl}\).
+Both ranges save a fixed power even after the dyadic sums in
+\eqref{sr:mixed}.
+
+\subsection{Restoring primitivity}
+
+For terms with two or three principal factors, first expand every
+position by individual speeds and restore
+\(\gcd(\mathbf v/g)=1\) in the sum over \(l\).
+This is legitimate because \(Q_0\) and the integration domain
+are independent of \(l\). To bound the error, keep two principal
+positions. For \(s=\gcd(\mathbf v/g)>T^8\), each such speed is
+divisible by \(g[s,q]\), and the remaining speed by \(gs\).
+Each single-speed factor before division by \(N\) is \(O(U)\).
+Using the coarse length bound \(2Q_0\), and at most \(q\)
+numerators, bounds the error by a constant times
+\begin{align*}
+ &\sum_{g\le3T} Q_0 U^3
+  \sum_{s>T^8}\frac{\tau(s)}s\sum_{q\le Q_0}\frac{q}{[s,q]^2}\\
+ &\qquad\ll \sum_{g\le3T}Q_0\log(2Q_0)U^3
+           \sum_{s>T^8}\frac{\tau(s)^2}{s^2}
+       \ll T^{-2.99+o(1)} .
+\end{align*}
+Indeed, grouping by \((s,q)\) gives
+\(\sum_{q\le Q_0}q/[s,q]^2\ll\tau(s)\log(2Q_0)/s\).
+This bound applies even when neither of the two principal speeds
+is fast.
+
+With three principal factors, primitivity forces \(q=1\).
+The \(U^3\) cancels the normalizing factor \(U^{-3}\).
+The first speed has \(x_{v_1}>1/2\) wherever the weight is nonzero,
+so the integral can be extended to all real \(z\) with an arbitrarily
+small power error. Each triple now occurs for just its true gcd \(g\).
+The triples missed because \(g>3T\) have normalized count bounded by
+\eqref{sr:gcd}, by counting the first pair and then allowing \(N\)
+choices of the third. Their real integrals are uniformly bounded
+by the decay for the first speed. This gives the main term.
+
+\subsection{Two principal factors}
+
+Relabel just for this part so the speed ratios are \(x,y,z_0\)
+with \(x\) at the residual position. At least one of the three
+exceeds \(1/2\). The two principal speeds after division by \(g\)
+are multiples of \(q\), so the remaining speed after division by
+\(g\) is coprime to \(q\). For a fixed triple write
+\[
+ \begin{aligned}
+  L&=\min(T^5,1/\max(y,z_0)),\qquad B=Q_0/q,\\
+  K(t)&=\widehat w_2(yt)\widehat w_3(z_0t),\qquad
+  k(v)=w_1(v)\int_{-B}^{B}K(t)e(xvt)\,dt .
+ \end{aligned}
+\]
+After averaging over the reduced numerators and integrating in the
+real coordinate \(t\), the residual factor times \(K\) contributes,
+apart from the bounded row weights,
+\begin{equation}\label{sr:Ram}
+ \sum_{h\ne0} k(h/U)\frac{c_q(h)}{\varphi(q)}
+           -\mathbf1_{\{q=1\}} U\int k,\qquad
+     c_q(h)=\sum_{d\mid(q,h)}d\mu(q/d).
+\end{equation}
+The formula for the Ramanujan sum follows by M\"obius inversion.
+The indicator in the subtraction follows from coprimality. We claim
+the absolute value of \eqref{sr:Ram} is
+\begin{equation}\label{sr:Ramgain}
+                  \ll T^{o(1)}\min(L,U/q).
+\end{equation}
+
+If a principal speed is fast, \(1\le L\le2\).
+Before integrating against \(K(t)\) use the function
+\(w_1(v)e(xvt)\), whose supremum plus total variation is
+\(O(1+|t|)\). For each \(d\mid q\) replace the sum over nonzero
+multiples of \(d\) by \(U/d\) times the integral of this function,
+with error \(O(1+|t|)\), including the omitted term at zero.
+In the divisor expansion the integral cancels the subtracted term.
+The error is \(O(T^{o(1)}(1+|t|))\), using
+\(q/\varphi(q)\le\tau(q)\). Counting nonzero multiples directly
+gives the other bound \(O(T^{o(1)}U/q)\), including the subtraction
+when \(q=1\). The rapid decay of \(K(t)\) gives \eqref{sr:Ramgain}.
+
+Otherwise \(x>1/2\). On \([-B,B]\), \(K\) has integral of its
+absolute value \(O(L)\) and total variation \(O(1)\).
+The total variation and endpoint values of \(tK(t)\) are \(O(L)\).
+These follow by rescaling with \(\max(y,z_0)\) and using decay
+of the corresponding factor. If the cutoff \(T^5\) is active,
+use \(B\le Q_0\) and \(\max(y,z_0)\le T^{-5}\) directly.
+Integration by parts, using \(x>1/2\), gives
+\[
+ |k(v)|\ll\min(L,1/|v|),\qquad
+ |k'(v)|\ll L+\min(L^2,L/|v|).
+\]
+Consequently the supremum of \(k\) plus its total variation is
+\(O(L\log(2L))\). The same divisor summation now gives
+\(O(T^{o(1)}L)\). For the other bound use
+\[
+ \sum_{0<|h|\le3U}\frac{U}{|h|}\frac{|c_q(h)|}{\varphi(q)}
+   \ll \frac{U}{\varphi(q)}\sum_{d\mid q}
+                     \sum_{1\le m_1\le 3U/d}\frac1{m_1}
+   \ll T^{o(1)}U/q .
+\]
+When \(q=1\) we also have
+\(\int k=\int_{-B}^B K(t)\widehat w_1(xt)\,dt=O(1)\).
+This proves \eqref{sr:Ramgain}.
+
+Round \(L\) down to a dyadic scale and keep that name.
+Both principal speeds are at most \(M/L\).
+Multiplying by the two principal factors \(U^2\), the normalization
+\(U^{-3}\) and at most \(q\) numerators, we obtain the total bound
+\[
+ \ll T^{o(1)}\sum_L\sum_{g,q}
+       \min(1,qL/U)\alpha_{gq,L}^{\,2}\alpha_g .
+\]
+Cauchy--Schwarz on the possible sums gives
+\(\alpha_{gq,L}^4\le2UE_V/(qL)\).
+Hence one factor of \(\alpha_{gq,L}\) together with the minimum
+is \(O(T^{-\delta/4})\), and the other suffices to sum over \(g,q\)
+by \eqref{sr:short}. This completes the proof of
+Proposition~\ref{sr:count}. \hfill\(\square\)
+
+\section{Recovering the actual centres}\label{sr:geometry}
+
+\subsection{Exact lifts and the real integral}
+
+First count a product of three subsets of \(V\), the first contained
+in \((M/2,M]\). These restrictions can be included in the \(W_i\)
+in Proposition~\ref{sr:count}. Fix a triple \(\mathbf v\), write
+\(g=\gcd(\mathbf v)\), \(\mathbf u=\mathbf v/g\), and use actual
+integers \(\mathbf k\) with \(|v_i t-k_i|\le s_{v_i}/N\).
+Set
+\[
+     \mathbf h=\mathbf u\times\mathbf k,\qquad
+     \mathbf b=\mathbf h/U,\qquad
+     r_i=N(v_it-k_i),\qquad x_i=v_i/M,\quad s_i=s_{v_i}.
+\]
+Distinct real centres are equivalent to nonzero components of
+\(\mathbf h\). On this common hit the real centres are within
+\(2/N\) of each other, so for \(N>2\) this is also the condition
+modulo one. We have
+\[
+ \mathbf v\cdot\mathbf h=0,\quad |h_i|\le2U,\qquad
+ x_1r_2=x_2r_1-b_3,\qquad x_1r_3=x_3r_1+b_2 .
+\]
+Thus triples with \(g>3T\) cannot contribute.
+
+Every integral \(\mathbf h\) orthogonal to \(\mathbf u\) occurs
+as such a cross product with some integer vector, prior to imposing
+the time inequalities. Indeed choose \(\mathbf a\in\mathbb Z^3\)
+with \(\mathbf a\cdot\mathbf u=1\). Then
+\(\mathbf u\times(\mathbf h\times\mathbf a)=\mathbf h\).
+All solutions differ by an integer multiple of the primitive
+\(\mathbf u\). Common translation by an integer period adds
+\(\mathbf v=g\mathbf u\), leaving exactly \(g\) classes.
+Within one class the sum over translates of the integral on a
+period is the integral on the real line for one representative.
+The real interval length is independent of the class, since a shift
+by \(\mathbf u\) in the integers translates time by \(1/g\).
+There is no double counting at a given time because on the windows
+the nearest integers are unique.
+
+Changing variable to \(r=r_1\), the combined measure for this label
+is \(g/(NM)=M'/(U^2N^3)\) times
+\begin{equation}\label{sr:section}
+ \mathcal W(\mathbf x,\mathbf b;\lambda)
+ =\frac1{x_1}\int_{-s_1}^{s_1}
+        \mathbf1_{\{|x_2 r-b_3|\le x_1s_2\}}
+        \mathbf1_{\{|x_3 r+b_2|\le x_1s_3\}}\,dr .
+\end{equation}
+The support on \(\mathbf x\cdot\mathbf b=0\) lies in \([-2,2]^3\).
+Multiply by fixed smooth nonnegative cutoffs in the \(b_i\), equal
+to one there and supported inside \((-3,3)^3\).
+
+For a product test in Proposition~\ref{sr:count}, Fourier inversion
+in the first label gives the real functional
+\begin{equation}\label{sr:real}
+ \mathcal I_{\mathbf x}(W)=\frac1{x_1}\int_{\mathbb R^2}
+ W\!\left(\mathbf x,-\frac{x_2b_2+x_3b_3}{x_1},b_2,b_3\right)
+                      \,db_2\,db_3.
+\end{equation}
+For \eqref{sr:section}, integrating first in the two free variables
+gives \(4x_1^2s_2s_3\) inside the \(r\)-integral. Thus the value in
+\eqref{sr:real} is precisely \(8s_1s_2s_3\).
+
+\subsection{Uniformity down to zero speed ratio}
+
+For \(\lambda\ge2\) the first window has zero length. For
+\(0\le\lambda\le2\) we use a product partition of unity of mesh
+at most \(\xi>0\) in \(\mathbf x,\mathbf b,\lambda\) on a fixed
+compact box with \(x_1\ge1/2\), \(0\le x_2,x_3\le1\).
+Choose it smooth in the label coordinates and with room outside
+the cutoffs so the nonzero upper tests have support in
+\((-3,3)^3\). Multiply each element by the supremum or infimum of
+the cut-off function \eqref{sr:section} on its support. This yields
+finite sums of admissible product tests above and below the desired
+function. Scalar bounded coefficients can be factored out.
+The discrete functional before M\"obius insertion is positive.
+
+When \(x_2,x_3\) approach zero we do not need pointwise uniform
+continuity. For fixed \(\mathbf x,\lambda\) the gap of the two
+tests under \eqref{sr:real} is \(O(\xi)\) uniformly. In fact
+the prefactor, cutoffs and \(s_i\) have uniformly bounded Lipschitz
+constants. The endpoints of the \(r\)-interval move by \(O(\xi)\).
+Elsewhere changes in the indicators are confined to
+\[
+  \big||x_2r-b_3|-x_1s_2\big|\le C\xi
+  \quad\text{or}\quad
+  \big||x_3r+b_2|-x_1s_3\big|\le C\xi .
+\]
+These strips control the full local oscillation. For each \(r\)
+their area in the bounded \(b_2,b_3\) domain is \(O(\xi)\).
+Integrate next over \(|r|\le1\). This proves the gap bound with
+no division by the slower speed ratios.
+
+\subsection{Summing over the largest speed}
+
+Write \(M_*,T_*\) for the original global parameters and set
+\(\gamma=\delta/5\). Use the dyadic intervals \((D/2,D]\),
+\(D=M_*/2^j\) for integers \(j\ge0\) with \(D\ge NT_*^\gamma\).
+Classify a triple by the interval containing its largest speed and
+then by the first position in that interval. After permuting the
+positions, the first speed is in \((D/2,D]\) and each other speed
+is restricted either to \([1,D]\) or to \([1,D/2]\). These are
+product restrictions. Use local parameters
+\[
+       M=D,\quad T=D/N\ge T_*^\gamma,\qquad
+                 \lambda_{\rm loc}=\lambda D/M_*.
+\]
+The local energy is \(O(T^{-\delta})\) and \(N\ge T^{3+\varepsilon}\).
+For fixed \(\xi\) the finite product tests in every block are the
+same, apart from the bounded row weights and coefficients.
+Their errors \(O_\xi(T^{-c_\xi})\) sum to \(o(1)\) over the
+\(O(\log T_*)\) blocks. Since the triples in the blocks are disjoint,
+the accumulated real approximation gap is
+\(O(\xi |V|^3/N^3)=O(\xi)\).
+
+Every remaining triple lies in \(S=V\cap[1,NT_*^\gamma]\).
+By the energy hypothesis and the number of possible sums,
+\[
+          |S|/N\ll T_*^{(\gamma-\delta)/4}.
+\]
+To bound the actual contribution, we give two elementary counts.
+For speeds \(v,w\), the time intervals about real centres of two
+hits have radii at most \(1/(Nv),1/(Nw)\).
+Their centre differences have mesh \(\gcd(v,w)/(vw)\), with
+\(\gcd(v,w)\) classes modulo common integer translation per
+difference. This follows by solving \(aw-bv=k\gcd(v,w)\)
+in the two centre numerators. The overlap of the two full intervals
+as a function of this difference is even and nonincreasing on the
+positive half-line. Omitting zero, the sum on the mesh is at most
+its integral divided by the mesh. The integral is the product of
+the two lengths. Multiplying by the class count gives a bound
+\(4/N^2\) for a pair at distinct centres, also after shortening.
+
+At any time with two distinct centres in \(S\), the vectors
+\((v,k_v)\) of all active rows of \(S\) have rank two. The largest
+absolute determinant is at most \(2T_*^\gamma\), by subtracting
+the common linear term \(vt\) in each second coordinate.
+The integer index observation of Section~\ref{sr:paths} bounds their
+number by \(18T_*^\gamma\). Hence the contribution of the remaining
+triples is
+\[
+       \ll T_*^\gamma (|S|/N)^2
+           \ll T_*^{(3\gamma-\delta)/2}=T_*^{-\delta/5}.
+\]
+Their independent main term is also negligible.
+Let \(T_*\to\infty\) and then \(\xi\downarrow0\) to obtain
+\eqref{sr:triple}, uniformly for all \(\lambda\ge0\).
+
+For \eqref{sr:disp}, classify pairs by their largest speed in
+the same blocks. A pair with \(L(v,w)\le KN\) in a block has
+\(\gcd(v,w)\ge T/(2K)\), where \(T=D/N\) is local.
+Use \eqref{sr:gcd} on the local table, then sum the power savings
+over the blocks. The remaining pairs lie in \(S^2\) and contribute
+\(o(N^2)\). This proves \eqref{sr:disp}.
+
+\section{From the third moment to strict avoidance}
+
+We now use \eqref{sr:disp} and the upper bound in \eqref{sr:triple}.
+We include the argument for the numerical constant because it involves
+a change of time that is not used in the triple count.
+
+\subsection{Filtered pairs and a common displacement}
+
+We use the following previous result, the filtered pair estimate
+in Section 2 of \cite{dispersed}, proved in its appendix.
+Assume \eqref{sr:disp}. Fix \(B\ge1\). For every row \(v\) take a
+weight \(f_v(k)\in[0,1]\) depending only on \(\gcd(k,v)\), and
+let \(I_v\) be a union of at most \(B\) intervals in \([-B,B]\).
+Define
+\[
+       Y_v(t)=\sum_{k\in\mathbb Z}
+           f_v(k)\mathbf1_{I_v}\big(N(vt-k)\big).
+\]
+If \(Y'_v\) is another such family and the subscript \(\ne\)
+omits equal real centres in a product, then, uniformly in these choices,
+\begin{equation}\label{sr:filter}
+ \sum_{v\ne w}\left|\mathbb E(Y_vY'_w)_{\ne}
+                         -\mathbb E Y_v\,\mathbb E Y'_w\right|=o(1).
+\end{equation}
+The restriction on the weights is essential to this invocation.
+
+Take a common shortening time \(H\ge0\). Each original interval
+about \(k/v\), of length \(l_v=2/(Nv)\), is shortened by \(H/2\)
+at each end, with nonpositive lengths discarded. Intervals at the
+same real centre are nested both before and after shortening. Keep
+as representative at that centre the slowest row containing the
+centre in its grid. The rows available there are precisely those
+divisible by the reduced denominator of \(k/v\). This rule, as
+well as its complement, is therefore an allowable filter.
+Let \(C\) count active representatives and \(U_1\) the remaining
+active rows after shortening, and put
+\[
+ \ell=\mathbb E C,\quad \tau_1=\mathbb E U_1,\quad
+ m=\ell+\tau_1,\quad P_0=\Pr(C=0).
+\]
+Every active extra row has exactly one representative at its centre.
+Since the sums of products of row means on the diagonal are
+\(O(1/N)\), \eqref{sr:filter} gives
+\begin{equation}\label{sr:extra}
+               \mathbb E[U_1(C-1)]=\tau_1\ell+o(1).
+\end{equation}
+
+We need a two-time upper bound for representatives.
+Take as \(A(t)\) and \(B(t)\) the counts of any two choices of
+subintervals of the representative intervals, one fixed pattern
+per row inside the original interval. Write the products as sums
+over real intervals, with integer numerators on the full real line.
+For \(H'>0\), possibly depending on \(N\), and fixed \(0<\rho<1\),
+let \(d\) be uniform on \([(1-\rho)H',H']\), independent of \(t\).
+Then
+\begin{equation}\label{sr:shift}
+ \mathbb E_{t,d}\big(A(t)B(t+d)\big)_{\ne}
+                     \le \mathbb E A\,\mathbb E B+o_\rho(1).
+\end{equation}
+Here and in this display the omitted terms are those for the same
+real representative interval.
+
+To prove \eqref{sr:shift}, fix \(b>1\), \(D_0>1\) and call a row
+slow if \(NH'v\le D_0\). When both factors are slow, for each \(d\)
+the translated phases remain in the fixed interval
+\([-D_0-1,D_0+1]\). Apply \eqref{sr:filter}, using uniqueness of the
+representative at a centre. Two different integers of the same slow
+row cannot occur, since \(D_0+2<N\) eventually.
+For the terms with fast second row, let \(p_v\) be the ratio of
+the length used by \(B\) to \(l_v\). Enlarge the \emph{original}
+representative intervals in these rows by factor \(b\) at their
+centres and give them weights \(p_v/b\). Write \(Z_b\) for the
+resulting sum. By \eqref{sr:filter},
+\[
+  \mathbb E Z_b=\mathbb E B_{\rm fast},\qquad
+  \operatorname{Var}(Z_b)\le 2/b+o_b(1),\qquad \mathbb E A^2\le6+o(1).
+\]
+In fact for fixed \(b\) a row has disjoint enlarged intervals for
+large \(N\), so the diagonal contribution to the second moment of
+\(Z_b\) is at most its mean divided by \(b\).
+Every fast subinterval meeting \(t+[(1-\rho)H',H']\)
+has its enlarged interval contained in the same window extended
+at both ends by \((1+b)H'/D_0\). Their masses agree. Integrate
+first in \(d\), enlarge this window, then use Cauchy--Schwarz on
+the covariance with \(A(t)\) for each shift. The upper bound for
+this part is
+\[
+ \left(1+\frac{2(1+b)}{\rho D_0}\right)
+ \big(\mathbb E A\,\mathbb E B_{\rm fast}
+                         +O(b^{-1/2})+o_b(1)\big).
+\]
+Keeping equal intervals in this upper bound does no harm.
+For the remaining fast--slow terms exchange the two times and use
+the reflected window. Let \(N\to\infty\), then \(D_0\to\infty\),
+then \(b\to\infty\), with \(\rho\) fixed. This proves \eqref{sr:shift}.
+
+\subsection{A lower bound for the empty probability after shortening}
+
+Set \(q=61/400,\ p=173/500\).
+If \(2n/N\le q\), the union bound suffices for \eqref{sr:avoid}.
+Otherwise choose \(H\) by continuity so that
+\[
+              \Delta(H)=q,\qquad
+              \Delta(y)=\sum_v v\min(y,l_v).
+\]
+Now \(m=2n/N-q\), and the shortening corresponds to
+\(\lambda=NMH/2\) in \eqref{sr:triple}.
+Let \(d_2(x)=x(x-1)\), \(A_7(x)=d_2(x)\min(7,(x-2)_+)\).
+The following expression counts a subset of the allowed triples
+with weights at most one, and hence
+\begin{equation}\label{sr:upper}
+ \mathbb E\big[A_7(C)+3U_1(C-1)\min(2,(C-2)_+)\big]\le m^3+o(1).
+\end{equation}
+Indeed, for \(C\ge3\) give the three representative positions
+weight \(\min(1,7/(C-2))\). For exactly one extra row and two
+representatives at other distinct centres use
+\(\min(1,2/(C-2))\). There are three possible positions for the
+extra row. For \(C<3\) give zero weight. This step uses only the
+uncapped third moment at a single time.
+
+Pass to any subsequence on which \(\ell\) converges. If its limit
+is at most \(p\), then \(P_0\ge1-p-o(1)\), more than we will need.
+Otherwise let \(a_v\) count the representative centres per period
+on row \(v\), and choose \(H'>0\) so that
+\[
+             \sum_v a_v\min(H',(l_v-H)_+)=p .
+\]
+The left hand side increases continuously to \(\ell\). For the
+two times used in \eqref{sr:shift}, let \(X,Y\) count representative
+intervals present only at the initial, respectively final, time.
+Let \(Z\) count the same real intervals containing both times.
+Thus \(X+Z\) and \(Y+Z\) have the law of \(C\).
+With \(s_*=\ell-p\), write \(o_*(1)\) for errors tending to zero
+as \(N\to\infty\) followed by \(\rho\downarrow0\). We obtain
+\begin{equation}\label{sr:joint}
+\begin{aligned}
+ \mathbb E X=\mathbb E Y&=p+o_*(1),& \mathbb E Z&=s_*+o_*(1),\\
+ \mathbb E d_2(X)=\mathbb E d_2(Y)&=p^2+o_*(1),&
+                      \mathbb E d_2(Z)&=s_*^2+o_*(1),\\
+ \mathbb E(XZ)=\mathbb E(YZ)&=ps_*+o_*(1),&
+                      \mathbb E(XY)&\le p^2+o_*(1).
+\end{aligned}
+\end{equation}
+For fixed displacement \(d\), the exit lengths have sum between
+\((1-\rho)p\) and \(p\), by concavity. At either end the exiting
+or entering subinterval and the persisting subinterval are disjoint
+sections of the shortened interval. This gives the single-end
+moments by \eqref{sr:filter}. For the cross term \(XY\), extend
+the two subintervals to the last and first
+\(\min(H',(l_v-H)_+)\) units of length, respectively, always
+excluding the same real interval. Each family has mass \(p\).
+Now \eqref{sr:shift} applies.
+
+For nonnegative integers \(x,y,z\) there is a pointwise inequality
+\begin{equation}\label{sr:integer}
+\begin{aligned}
+ A_7(x+z)+A_7(y+z)\ \ge{}&
+ 38-14(x+y)-38z+3\big(d_2(x)+d_2(y)\big)\\
+ &-10xy+14(x+y)z+13d_2(z)\\
+ &-24\big(\mathbf1_{\{x+z=0\}}+\mathbf1_{\{y+z=0\}}\big).
+\end{aligned}
+\end{equation}
+For \(x+z\ge9\), increasing \(x\) by one increases the left minus
+right by \(8x+14+10y>0\), and similarly for \(y\).
+For \(z\ge9\) the difference at \(x=y=0\) is
+\(d_2(z)+38z-38>0\). The other cases reduce to 385 integer
+substitutions. For reproducibility the following is complete Python
+code for those substitutions.
+\begin{verbatim}
+def d(x):
+    return x*(x-1)
+def A(x):
+    return d(x)*min(7,max(0,x-2))
+def gap(x,y,z):
+    return (A(x+z)+A(y+z)-38+14*(x+y)+38*z
+            -3*(d(x)+d(y))+10*x*y-14*(x+y)*z-13*d(z)
+            +24*((x+z==0)+(y+z==0)))
+mins = [min(gap(x,y,z) for x in range(10-z)
+            for y in range(10-z)) for z in range(10)]
+assert mins == [0,0,2,0,0,12,40,102,210,376]
+\end{verbatim}
+
+Average \eqref{sr:integer} using \eqref{sr:joint}. The negative
+coefficient of \(XY\) requires only the stated upper bound.
+The two marginal laws coincide and the resulting left side is
+independent of \(\rho\), so we may take the indicated limits. We get
+\[
+ \mathbb E A_7(C)+24P_0\ge
+   19+5p-\tfrac{19}{2}p^2+(p-19)\ell+\tfrac{13}{2}\ell^2-o(1).
+\]
+Use \(3U_1(C-1)\min(2,(C-2)_+)\ge6U_1(C-2)\),
+\eqref{sr:extra}, and \eqref{sr:upper}. Substituting
+\(\ell=m-\tau_1\) gives
+\begin{align*}
+ 24P_0 &\ge F_p(m)+(13-p-7m)\tau_1+\tau_1^2/2-o(1),\\
+ F_p(m)&=19+5p-19p^2/2+(p-19)m+13m^2/2-m^3 .
+\end{align*}
+The derivative satisfies \(F_p'(m)\le p-19+169/12<0\).
+Insert \(m=2-q\) on the right and minimize the quadratic over
+\(\tau_1\ge0\). The minimizing value is \(557/2000\).
+Together with the small-\(\ell\) case, this proves
+\begin{equation}\label{sr:empty}
+                    \liminf P_0\ge 20710967/512000000 .
+\end{equation}
+
+\subsection{Undoing the shortening}
+
+We show that for every fixed \(b>0\),
+\begin{equation}\label{sr:exit}
+ P_0\le (1+1/b)G_N(V)+(1+b)q^2/2+o_b(1).
+\end{equation}
+This estimate allows entire rows to disappear.
+Translate the time origin by \(H/2\). Then \(P_0\) is the probability
+that no original real interval contains the whole segment \([t,t+H]\).
+Ignore null endpoints. If \(t\) is uncovered, pay \(G_N(V)\).
+Otherwise let \([L_i,R_i]\) be an original interval containing \(t\)
+with largest right endpoint, resolving ties by a fixed row order.
+Writing \(v\) for its speed and \(h_v=\min(H,l_v)\), set
+\[
+                      u=R_i-t,\quad 0<u<h_v,\quad t'=R_i+bu .
+\]
+The map to \(t'\) is piecewise affine with slope \(-b\) and commutes
+with translation by an integer. For each uncovered image modulo one,
+translate its preimages by integers so they have the same real image
+and pay for just the one with largest \(R_i\). This costs at most
+\(G_N(V)/b\) by change of variable. Equal \(R_i\) and equal images
+force equal preimages. All choices are measurable since there are
+finitely many pieces per period.
+
+If the image is covered, choose an interval \([L_j,R_j]\) containing
+it. For every remaining preimage of an uncovered image choose instead
+the interval from a preimage with a larger right endpoint. In both
+cases \(R_j>R_i\), so \(L_j>t\) by maximality at \(t\). Also, if its
+speed is \(w\),
+\[
+               \max(t,t'-(1+b)l_w)\le L_j\le t'.
+\]
+In the second case this follows from \(t'=R_j+bu_j\) with
+\(0<u_j<l_w\). Equal centres are impossible by nesting.
+For a fixed pair of intervals and \(\xi=L_j-R_i\), the possible
+length in \(u\) is at most
+\[
+ K_{v,w}(\xi)=
+ \left[\min\!\left(h_v,\frac{\xi+(1+b)l_w}{b}\right)
+                    -\max(0,-\xi,\xi/b)\right]_+ .
+\]
+The bracket before taking the positive part is concave, so the
+positive level sets are intervals. The maximum is
+\(O_b(\min(l_v,l_w))\). For fixed \(u\) the allowed \(\xi\) have
+length \((1+b)\min(u,l_w)\), giving
+\[
+              \int K_{v,w}=(1+b)\int_0^{h_v}\min(u,l_w)\,du .
+\]
+The arguments of this function are the nonzero real centre
+differences shifted by \(-(l_v+l_w)/2\). Use the mesh and multiplicity
+from Section~\ref{sr:geometry}. If any nonzero difference contributes,
+the mesh is \(O_b(\max(l_v,l_w))\), hence \(L(v,w)\gg_b N\).
+Bounding each level set count by its length divided by the mesh plus
+one, the total for this ordered row pair is at most
+\[
+       vw\int K_{v,w}+O_b\big(1/(N L(v,w))\big).
+\]
+When there is no contributing difference we only need the
+nonnegative main term. Thus each error is \(O_b(N^{-2})\), and
+for \(L(v,w)>KN\) it is \(O_b(1/(KN^2))\). Sum first with \(K\)
+fixed using \eqref{sr:disp}, then let \(K\to\infty\).
+Pairs in a single row also cost at most \(O_b(N^{-1})\) in total
+error. Summing the main terms gives
+\[
+                 (1+b)\int_0^H\Delta'(u)\Delta(u)\,du
+                       =(1+b)q^2/2 .
+\]
+This proves \eqref{sr:exit}. With \(b=173/200\),
+\eqref{sr:empty} now yields
+\[
+ \liminf G_N(V)\ge
+       \frac{b}{1+b}\,\frac{20710967}{512000000}
+                 -\frac{bq^2}{2}
+       =\frac{1662098019}{190976000000}.
+\]
+This completes the proof of Theorem~\ref{sr:main}. \hfill\(\square\)
+
+\section{Limitations and research status}
+
+The argument uses a power saving in additive energy both in the
+large-arc estimates and in the positive lower bound on the terminal
+ratio exponent. At the height endpoint \(M=T^4\), several strict
+inequalities disappear. For instance, if \(u=h=1\), \(z=t_0=0\)
+and the other auxiliary savings vanish, the rank-three bound
+\(i+5h-\log_T X\) can coincide with the lower exponent for four
+steps. This is a limitation of the estimates. It does not show that
+the endpoint theorem is false. Dispersion alone has not been shown
+to imply the required third moment.
+
+The paper is an independent research draft. OpenAI models materially
+assisted with the mathematical derivation, parallel exploration,
+counterexample searches, checks of the argument and preparation of
+this text. The estimates have undergone internal checks of varying
+scope. The paper has not been externally peer reviewed, and the
+arguments in it have not been verified in Lean. The external
+zero-free input is separate from these claims. No institutional
+endorsement or priority claim is intended.
+
+\begin{thebibliography}{9}
+\bibitem{dispersed}
+J.~Ren, \href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/papers/dispersed.tex}{\emph{Triple dilation and dispersed speeds in the lonely runner problem}},
+research draft, 2026. Section 2, filtered pair estimate, with proof
+in the appendix.
+
+\bibitem{sparse}
+J.~Ren, \emph{Positive avoidance for sparse sets of speeds},
+companion research draft, 2026. See the section on an additive energy
+criterion for three simultaneous hits, in particular the subsections
+on divisor estimates and continuous dilations.
+
+\bibitem{grh}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean\#L176-L208}{\emph{Extended Riemann hypothesis, formal statements}},
+2026, revision \texttt{0a7d702ba75d}, lines 176--208. We use the
+ordinary zeta and primitive Dirichlet zero-free assertions in (G).
+
+\bibitem{mit}
+A.~Sutherland, \href{https://math.mit.edu/~drew/erh/}{\emph{The
+extended Riemann hypothesis, verification status}}, MIT, 2026.
+External record of checks on the formalized statements and proofs.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1039 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Elliptic curves from three simultaneous hits}
+\setcounter{tocdepth}{1}
+\begin{document}
+\TitleNote{ELLIPTIC CURVES}{Elliptic curves from three simultaneous hits}
+{Elliptic curves from three simultaneous hits}
+\hypersetup{pdfsubject={Independent research, AI-assisted, not peer reviewed}}
+
+\begin{abstract}
+Three simultaneous hits with distinct centres \(c_i,c_j,c_k\)
+give a family of elliptic curves
+\[
+             Y^2=f(z)f(X),\qquad
+             f(X)=(X+c_i)(X+c_j)(X+c_k).
+\]
+We count isomorphism classes over the parameter field.
+Suppose a fixed pair of speeds \(i,j\) supports triple intersections
+of mass \(\gg N^{-2}\), with bounded total weight over third rows
+at each time. Every sufficiently large integer \(z\) gives
+\(\gg\max(i,j)/N\) rational classes, with no upper bound on the
+speeds or \(z\). At \(z=\sqrt2\), after a square divisibility test,
+each class over \(\mathbb Q(\sqrt2)\) determines the three centres
+up to bounded ambiguity. The proof verifies the local hypotheses of
+a uniform bound for integral points. We estimate the cost of deleting
+lists of classes from a near cover and give examples with many classes
+and positive avoidance.
+\end{abstract}
+
+\paragraph{Authorship and status.}
+Jiaxuan Ren initiated this research. OpenAI Codex provided substantial
+AI assistance with the mathematical derivations, checks and writing.
+This draft has not undergone external peer review. The formal verification
+cited below concerns the external arithmetic input. The arguments
+connecting it to runner arcs are written proofs.
+
+\tableofcontents
+\clearpage
+
+\section{The class counts}\label{ct:counts}
+
+All runners start together. Relative to one stationary runner, the speeds
+form a set \(V\) of \(n\le N\) distinct positive integers, where \(N\ge3\)
+is an integer. There are \(n+1\) runners. The speeds can have an arbitrary
+common factor. Time \(t\) has Lebesgue probability measure on \([0,1)\).
+For a row \(v\in V\), a hit means
+\[
+             |vt-m_v|\le 1/N,\qquad m_v\in\mathbb Z.
+\]
+The integer \(m_v\) is unique, and \(c_v=m_v/v\in[0,1]\) is the centre
+of the actual interval containing \(t\). We retain the real lift near
+\(t\), including the possibility \(c_v=1\). All simultaneously active
+centres lie within distance \(1/N\) of \(t\), so distinctness among
+them is the same on the line and modulo one.
+
+An ordered triple of distinct speeds \(i,j,k\) carries a nonnegative
+measurable weight \(\pi_{ijk}(t)\) supported on simultaneous hits with
+three pairwise distinct centres. We call a triple together with such a
+time a record. We count classes occurring on records of positive weight.
+Restricting the weights to shorter intervals is allowed. For a specified
+ordered pair \(i,j\) put \(V_{ij}=\max(i,j)\). Our two assumptions on
+the pair are
+\begin{equation}\label{ct:mass}
+ \sum_k\pi_{ijk}(t)\le K_0\quad\text{for a.e. }t,\qquad
+ w_{ij}:=\int_0^1\sum_k\pi_{ijk}(t)\,dt\ \ge\ \frac{\delta}{N^2},
+\end{equation}
+where \(K_0,\delta>0\) are fixed and \(k\) runs over \(V\setminus\{i,j\}\).
+We write \(X\gg_{\delta,K_0}Y\) for \(X\ge cY\) with \(c>0\) depending
+only on the indicated parameters.
+
+For each record and a positive real algebraic parameter \(z\), set
+\begin{equation}\label{ct:model}
+ \begin{aligned}
+ f(X)&=(X+c_i)(X+c_j)(X+c_k),\\
+ E_z&:\quad Y^2=f(z)f(X),\qquad P_z=(z,f(z)).
+ \end{aligned}
+\end{equation}
+The cubic has distinct roots and \(f(z)>0\). We take the smooth
+projective curve with the point at infinity as origin. For a field
+\(F\) containing \(z\), write \([E_z]_F\) for its isomorphism class
+over \(F\) as an elliptic curve. The class forgets \(P_z\), the ordering
+of the roots, the speeds and \(t\). Two twists can have the same
+\(j\)-invariant and different classes over \(F\). All counts below
+refer to the indicated ground field.
+
+\begin{theorem}[One pair over the rationals]\label{ct:rational}
+Assume \eqref{ct:mass} for one pair. For every integer
+\(z\ge 1+2048K_0/\delta\) the number of distinct classes \([E_z]_{\mathbb Q}\)
+is \(\gg_{\delta,K_0} V_{ij}/N\).
+
+Fix \(0<\theta\le1\). For a positive integer \(T\) consider the parameters
+\(T,T+1,\ldots,2T-1\). On each record retain any subset of at least
+\(\theta T\) of these parameters. For all \(T\ge T_0(\delta,K_0,\theta)\),
+the union \(\mathcal U_{ij}\) of the classes from the retained choices satisfies
+\[
+             |\mathcal U_{ij}|\gg_{\delta,K_0,\theta} T V_{ij}/N .
+\]
+There is no upper bound on \(T\) in terms of \(N\) or the speeds.
+\end{theorem}
+
+Permuting three hits preserves the curve and changes the ordered
+pair in the first two positions. Thus summing separate lower bounds
+can overcount. To count across a family \(\mathcal P\) of ordered
+pairs, we assume the first two rows are determined by their centres
+on all the records used. More precisely, there are fixed functions
+of \(c_i\) and \(c_j\) giving \(i\) and \(j\). For a single pair
+constant functions suffice. For a variable pair one may use the slowest
+row at each centre, as explained in Section~\ref{ct:many}.
+
+\newpage
+\begin{theorem}[A fixed quadratic field and two rational parameters]
+\label{ct:global}
+Suppose that every pair in \(\mathcal P\) satisfies \eqref{ct:mass}
+and \(V_{ij}\ge V_0>0\), with the fixed functions just described.
+Let \(T\ge1\) be an integer.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For \(F=\mathbb Q(\sqrt2)\) take \(z=a+\sqrt2\), where \(a\)
+runs through any \(T\) distinct nonnegative integers. The set
+\(\mathcal U_F\) of classes \([E_z]_F\) over all pairs and parameters satisfies
+\begin{equation}\label{ct:familycount}
+             |\mathcal U_F|\gg_{\delta,K_0} T|\mathcal P| V_0/N .
+\end{equation}
+In particular a single pair and \(z=\sqrt2\) give
+\(\gg_{\delta,K_0}V_{ij}/N\) classes.
+\item For \(T\) distinct positive integers \(a\), the same lower bound
+holds for the number of distinct ordered pairs
+\[
+              \big([E_a]_{\mathbb Q},[E_{a+1}]_{\mathbb Q}\big).
+\]
+Both curves in the pair use the same record.
+\end{enumerate}
+\end{theorem}
+
+For \(|\mathcal P|\ge\kappa N^2\) with \(\kappa>0\) fixed,
+\eqref{ct:familycount} is \(\gg_{\delta,K_0,\kappa}TNV_0\).
+Part~\textup{(ii)} counts ordered pairs of classes. A lower bound of
+that order for single rational classes across all these pairs would
+require an additional argument. Both theorems reuse the same
+physical times as the parameter varies. We make no assertion about
+ranks or about the number of distinct geometric \(j\)-invariants.
+
+\section{A sieve on simultaneous hits}\label{ct:sieve}
+
+For rows \(i,j\) write
+\begin{equation}\label{ct:diff}
+ g=\gcd(i,j),\qquad
+ D_{ij}=\frac{jm_i-im_j}{g},\qquad
+ c_i-c_j=\frac{gD_{ij}}{ij}.
+\end{equation}
+We will use both a lattice estimate and its elementary divisibility
+consequence.
+
+\begin{lemma}\label{ct:lattice}
+Let \(\Lambda\) be a sublattice of \(\mathbb Z^2\) of finite index
+\(r\) containing \((i,j)\). The measure of simultaneous hits with
+distinct centres and \((m_i,m_j)\in\Lambda\) is at most \(4/(rN^2)\).
+In particular, for every positive integer \(d\),
+\begin{equation}\label{ct:div}
+ \Pr\big(i,j\text{ hit},\ D_{ij}\ne0,\ d\mid D_{ij}\big)
+                         \le \frac4{dN^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \((i,j)=s e\) with \(s>0\) integral and \(e\) primitive in
+\(\Lambda\). Complete \(e\) to a basis \(e,w\) of \(\Lambda\) with
+\(\det(e,w)=r\). This is possible by applying B\'ezout's identity in
+any basis of \(\Lambda\). For \((m_i,m_j)=a e+b w\), the absolute
+centre difference is \(s|b|r/(ij)\). We must have \(b\ne0\). For each
+\(b\) there are \(s\) choices of \(a\) modulo the common time
+translation by one, which adds \((i,j)\) to the two integers.
+
+Let \(W(x)\) be the intersection length of two real intervals of
+radii \(1/(Ni),1/(Nj)\) whose centres differ by \(x\). It is even,
+nonincreasing on the positive half-line, and
+\(\int_{\mathbb R} W(x)\,dx=4/(N^2ij)\) by convolution. Within a
+translation class, summing the intersections with \([0,1)\) over
+all integer translates gives the full real intersection length.
+Thus the measure is at most
+\[
+    s\sum_{b\ne0}W\left(\frac{sbr}{ij}\right)
+       \le \frac{ij}{r}\int_{\mathbb R} W(x)\,dx
+       =\frac4{rN^2}.
+\]
+The homomorphism \((m,n)\mapsto (j/g)m-(i/g)n\bmod d\) is surjective
+since \(i/g,j/g\) are coprime. Its kernel contains \((i,j)\), so the
+first assertion gives \eqref{ct:div}.
+\end{proof}
+
+For an integer \(M\ge3\) the sieve retains a record at a pair \(i,j\) if
+\begin{equation}\label{ct:clean}
+       p^2\nmid D_{ij}\qquad\text{for every prime }p>M .
+\end{equation}
+Under the first condition of \eqref{ct:mass}, the total weight
+discarded from a fixed pair by
+imposing \eqref{ct:clean} is bounded by
+\begin{equation}\label{ct:squarecost}
+      \frac{4K_0}{N^2}\sum_{p>M}\frac1{p^2}
+                       \le \frac{4K_0}{MN^2}.
+\end{equation}
+For the two main theorems choose
+\(M=\lceil\max(3,16K_0/\delta)\rceil\).
+Every pair then retains at least \(3\delta/(4N^2)\). The test is common
+to all choices of \(k\) and \(z\).
+
+\section{Integral points and the information in one class}
+\label{ct:integral}
+
+\subsection{The external arithmetic theorem}
+
+We use a further theorem in the Lean sources of Alp\"oge, Anonymous
+and Claude, with the statement and its identification with the source
+recorded by Sutherland \cite{ct:source,ct:check}. We give the precise
+condition in additive valuations. The universal quantifier on the
+scale \(u\) is essential when we pass between models.
+
+\begin{theorem}[Uniform integral point bound, external]\label{ct:external}
+Let \(F\) be a number field of degree \(d_F\), and let \(A,B,c\in F\)
+with \(c\ne0\) and \(4A^3+27B^2\ne0\). Suppose the absolute logarithmic
+height of \(c\) is at most \(H\in\mathbb N\).
+Consider the affine \(F\)-points on
+\[
+                  y^2=x^3+Ax+B .
+\]
+At every finite place with additive valuation \(\nu\) such that
+\(\nu(6)=\nu(c)=0\), require for every \(u\in F^\times\) the implication
+\begin{equation}\label{ct:allscales}
+ \left.
+ \begin{aligned}
+ \nu(u^4A)&\ge0,\qquad \nu(u^6B)\ge0,\\
+ \nu\big(u^{12}(4A^3+27B^2)\big)&=0
+ \end{aligned}
+ \right\}
+ \quad\Longrightarrow\quad \nu(u^2x)\ge0 .
+\end{equation}
+The number of points satisfying these requirements is at most
+\(\operatorname{ack}(7,d_F+H+5)\), in the Ackermann convention
+of \cite{ct:source}.
+\end{theorem}
+
+If no scale satisfies the antecedent at a place, there is no
+requirement there. The source allows \(u=0\) in the quantifier, which
+cannot satisfy the unit condition. The source defines the height of
+\(c\) as \(\operatorname{logHeight}_1(c)/d_F\).
+Here we use only
+\[
+ c=\prod_{p\le M}p,\qquad H_M=\lceil\log c\rceil,\qquad
+ B_F(M)=\operatorname{ack}(7,d_F+H_M+5),\qquad C_F(M)=6 B_F(M).
+\]
+Indeed the absolute logarithmic height of this positive rational
+integer is \(\log c\). No coefficient height occurs in this bound.
+The constants are used only for their finiteness with \(M,F\) fixed.
+
+\subsection{Every good scale}
+
+\begin{lemma}\label{ct:local}
+Take \(F=\mathbb Q\) or \(F=\mathbb Q(\sqrt2)\), and a positive
+algebraic integer \(z\in F\) in the chosen real embedding.
+On a record satisfying \eqref{ct:clean}, the distinguished point
+of \eqref{ct:model} satisfies \eqref{ct:allscales} in the short
+model below. This uses the sieve for \(i,j\) alone.
+\end{lemma}
+
+\begin{proof}
+Write \(s=f(z)\), \(\mu=(c_i+c_j+c_k)/3\). The change of coordinates
+\(x=s(X+\mu)\), \(y=sY\) gives
+\begin{equation}\label{ct:short}
+ \begin{aligned}
+  y^2&=\prod_{r\in\{i,j,k\}}(x-e_r)=x^3+Ax+B,\qquad
+                   e_r=s(\mu-c_r),\\
+  x_0&=s(z+\mu),\qquad y_0=s^2,\qquad x_0-e_r=s(z+c_r).
+ \end{aligned}
+\end{equation}
+The three distinct roots sum to zero. The finite places in
+Theorem~\ref{ct:external} lie over primes \(p>M\). At such a place
+normalize the additive valuation \(\nu\) to have value group
+\(\mathbb Z\). Its restriction to \(\mathbb Q\) is \(\nu_p\), since
+the quadratic field has discriminant \(8\), so odd primes are unramified.
+
+Fix any \(u\) satisfying the antecedent of \eqref{ct:allscales}.
+Put \(e'_r=u^2e_r\), \(x'=u^2x_0\), \(y'=u^3y_0\). The scaled cubic
+is monic with integral coefficients, so its roots \(e'_r\) are
+integral at this place. Its discriminant
+\(-u^{12}(4A^3+27B^2)\) is a unit. Each root difference is therefore
+a unit, since the product of their squares is a unit.
+If \(\nu(x')<0\), then
+\[
+              2\nu(y')=\sum_r\nu(x'-e'_r)=3\nu(x').
+\]
+Thus \(\nu(x')=-2b\) for an integer \(b\ge1\). But
+\[
+       \frac{e'_j-e'_i}{x'-e'_i}=\frac{c_i-c_j}{z+c_i}
+\]
+has valuation \(2b\). Interchanging \(i,j\) gives
+\[
+ \nu(c_i-c_j)=2b+\nu(z+c_i)=2b+\nu(z+c_j).
+\]
+Integrality of \(z\) implies \(\nu(z+c_r)\ge-\nu_p(r)\).
+By \eqref{ct:diff},
+\[
+ \begin{aligned}
+ \nu_p(D_{ij})
+    &=\nu(c_i-c_j)+\max\{\nu_p(i),\nu_p(j)\}\\
+    &\ge 2b+|\nu_p(i)-\nu_p(j)|\ \ge 2.
+ \end{aligned}
+\]
+This contradicts \eqref{ct:clean}. The argument included every
+admissible \(u\). It introduced no exceptional primes from the
+denominator of the third centre.
+\end{proof}
+
+\begin{proposition}[Unmarked classes]\label{ct:ratios}
+Fix \(F,M\) as in Lemma~\ref{ct:local}. Within any one class
+\([E_z]_F\), all records passing \eqref{ct:clean}, taken together
+over all the allowed choices of parameter,
+give at most \(C_F(M)\) ordered pairs
+\begin{equation}\label{ct:ratios-formula}
+  (r_j,r_k)=
+ \left(\frac{z+c_j}{z+c_i},\frac{z+c_k}{z+c_i}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix one occurring short model in the class. An isomorphism of short
+models over \(F\) preserving the point at infinity has the form
+\((x,y)\mapsto(v^2x,v^3y)\), \(v\in F^\times\). To see this, on the
+affine part every regular function has the form \(P(x)+yQ(x)\) with
+\(P,Q\) polynomials. The pole orders of \(x,y\) at infinity are
+\(2,3\), respectively. Indeed in the projective chart with homogeneous
+\(Y=1\), the local equation is \(Z=X^3+AXZ^2+BZ^3\), and \(Z\) has
+order three in \(X\). The two polynomial terms above have pole orders
+of different parity when both are present. Thus the two pulled-back
+coordinates must have the form
+\(\alpha x+\beta,\gamma y+\lambda x+\rho\), with \(\alpha\gamma\ne0\).
+Comparing the \(y\) terms after substitution forces
+\(\lambda=\rho=0\). Comparing the cubic and quadratic terms gives
+\(\gamma^2=\alpha^3\) and \(\beta=0\). Take \(v=\gamma/\alpha\).
+
+A scale \(u\) on the fixed model gives the scale \(uv\) on the source
+model. Thus Lemma~\ref{ct:local} applies to the image point in the
+fixed model. Theorem~\ref{ct:external} allows at most \(B_F(M)\)
+such image points. For each one there are at most six labellings
+of the roots. The ratios
+\((x_0-e_j)/(x_0-e_i)\) and \((x_0-e_k)/(x_0-e_i)\) are unchanged
+by scaling and equal \eqref{ct:ratios-formula} by \eqref{ct:short}.
+This proves the bound with the point and root labels forgotten.
+\end{proof}
+
+\section{Recovering the centres}\label{ct:recover}
+
+The following observation turns each bound for discrete data into a
+bound for mass. Once \(i,j,m_i,m_j\) are fixed, their two hit
+intervals intersect in length at most \(2/(N V_{ij})\). By the
+first inequality in \eqref{ct:mass}, the weight of all completions
+on these data is at most
+\begin{equation}\label{ct:onepair}
+                          \frac{2K_0}{N V_{ij}} .
+\end{equation}
+This estimate sums over \(k\) before integration. The number of third
+rows that can occur need not be bounded.
+
+\subsection{One quadratic parameter or two rational parameters}
+
+\begin{proof}[Proof of Theorem~\ref{ct:global}]
+Work on records passing \eqref{ct:clean} at the value of \(M\) chosen after
+\eqref{ct:squarecost}. Write \(r_z=r_j\) in
+\eqref{ct:ratios-formula}, and put \(d=c_j-c_i\ne0\). For
+\(z=a+\sqrt2\) we have
+\begin{equation}\label{ct:two-coefficients}
+       \frac1{r_z-1}=\frac{a+c_i}{d}+\frac1d\sqrt2.
+\end{equation}
+The two coefficients in the rational basis \(1,\sqrt2\) determine
+\(d\) and \(U=a+c_i\), hence \(U+d=a+c_j\). The integer \(a\)
+belongs to
+\[
+                    [U-1,U]\cap[U+d-1,U+d].
+\]
+This interval has length \(1-|d|<1\). Thus there is a unique
+possible \(a\), even when one centre equals an endpoint of \([0,1]\).
+We recover both centres, their rows by the fixed functions, and the
+two actual integers. The second ratio in \eqref{ct:ratios-formula}
+also recovers \(c_k\) by \(c_k=r_k(z+c_i)-z\).
+
+In the rational case the ordered pair of ratios gives
+\begin{equation}\label{ct:two-rational}
+             \frac1{r_{a+1}-1}-\frac1{r_a-1}=\frac1d .
+\end{equation}
+The same interval argument now uses \(U=d/(r_a-1)\).
+For the two curves, we allow all combinations of their possible
+root labellings and point images. This includes the ones arising from
+the same ordered triple.
+
+Set \(C=C_F(M)\) in the quadratic case and \(C=C_{\mathbb Q}(M)^2\)
+in the rational case. By Proposition~\ref{ct:ratios}, each class
+or ordered class pair accounts for at most \(C\) choices of
+\((a,i,j,m_i,m_j)\). Each choice has mass at most \(2K_0/(NV_0)\)
+by \eqref{ct:onepair}. The sum over parameters of the retained mass is
+at least \(3\delta T|\mathcal P|/(4N^2)\). Division gives at least
+\[
+                 \frac{3\delta}{8K_0C}\frac{T|\mathcal P|V_0}{N}
+\]
+classes or ordered class pairs, as appropriate.
+\end{proof}
+
+\begin{example}[Reading a quadratic parameter]\label{ct:read}
+Take \(N=5\), \(t=1/8\) and \((i,j,k)=(7,8,9)\).
+All three actual integers equal one, and \(D_{ij}=1\).
+With \(z=\sqrt2\), one labelling of the point and roots gives
+\[
+           (r_z-1)^{-1}=-8-56\sqrt2 .
+\]
+The second coefficient gives \(d=-1/56\), and the first gives
+\(U=(-8)d=1/7\). Thus \(U+d=1/8\), and \(a=0\) is the only
+integer in the two intervals above. The remaining ratio gives
+\(c_k=1/9\). An unmarked class allows several such readings,
+with the bound of Proposition~\ref{ct:ratios}.
+\end{example}
+
+\subsection{Collisions for a rational parameter}
+
+For a fixed ordered pair, name the faster row \(i\), taking the
+reciprocal of \(r_z\) if we interchange the names of the two rows.
+We keep the weights of the original ordered pair throughout. For a
+positive integer \(z\), put
+\[
+ U=zi+m_i,\qquad W=zj+m_j,\qquad
+ \frac WU=\frac ji r_z=\frac ba,\qquad
+ a>0,\quad \gcd(a,b)=1 .
+\]
+A hit at two distinct centres gives
+\begin{equation}\label{ct:spacing}
+ 0<\left|\frac ba-\frac ji\right|
+   =\frac{|im_j-jm_i|}{iU}
+   \le\frac{2}{Nzi},\qquad a\ge Nz/2 .
+\end{equation}
+The last bound uses \(|ib-ja|\ge1\). In a range \(A\le a<2A\)
+any two different reduced fractions have distance at least \(1/(4A^2)\).
+For all \(z\ge Z\ge1\) together, \eqref{ct:spacing} thus allows at most
+\begin{equation}\label{ct:bin}
+                       1+\frac{16A^2}{NZi}
+\end{equation}
+fractions in this range.
+
+\begin{proof}[Proof of Theorem~\ref{ct:rational}]
+For one \(z\), first bound the weight for which \(\gcd(U,W)\ge z\).
+Here \(a\le (z+1)i/z\le2i\). Take dyadic lower endpoints \(A\)
+starting at \(Nz/2\) and ending at the last such endpoint at most
+\(2i\). Each fraction in the range gives at most \(1+i/A\le3i/A\)
+choices for \(U\), since \(U\) is a multiple of \(a\) in
+\([zi,(z+1)i]\). Each choice determines \(W\) and both integers.
+Using \eqref{ct:onepair} and \eqref{ct:bin} with \(Z=z\), the total
+weight is bounded by
+\[
+ \frac{6K_0}{N}\sum_A\left(\frac1A+\frac{16A}{Nzi}\right)
+ \le \frac{408K_0}{zN^2}\le\frac{512K_0}{zN^2}.
+\]
+Indeed \(\sum_A A^{-1}\le4/(Nz)\) and \(\sum_A A\le4i\).
+At the prescribed \(z\), this costs at most \(\delta/(4N^2)\).
+Together with \eqref{ct:squarecost} it leaves at least
+\(\delta/(2N^2)\). On what remains, \(a=U/\gcd(U,W)>i\), so at most
+one multiple of \(a\) lies in the interval for \(U\).
+By Proposition~\ref{ct:ratios} and \eqref{ct:onepair}, a single class
+has mass at most \(2K_0C_{\mathbb Q}(M)/(Ni)\). This gives the first
+claim.
+
+For the block \(T\le z<2T\), sum the weights over all parameters and
+divide by \(T\). After \eqref{ct:clean} the retained choices have average
+mass at least \(3\theta\delta/(4N^2)\). It suffices to use measurable
+choices. Indeed for each fixed triple of rows and actual integers we
+can take the union of all parameters selected at positive-weight
+times with those data. This keeps the same set of classes and can
+only increase the number of retained choices per record.
+
+Fix an integer \(L\ge2\). When \(\gcd(U,W)\ge L\), we have
+\(NT/2\le a\le 2Ti/L\). For each fraction with \(A\le a<2A\)
+there are at most \(2Ti/A\) multiples \((U,W)\) over the entire
+block. Such a multiple determines \(z\), since \(U/i\) and \(W/j\)
+are different and
+\[
+             z\in[U/i-1,U/i]\cap[W/j-1,W/j].
+\]
+The intersection has length less than one. Applying
+\eqref{ct:bin} with \(Z=T\) and \eqref{ct:onepair} gives a discarded
+average mass at most
+\[
+ \frac{4K_0}{N}\sum_A\left(\frac1A+\frac{16A}{NTi}\right)
+ \le \frac{K_0}{N^2}\left(\frac{16}{T}+\frac{256}{L}\right),
+\]
+where \(A\) doubles from \(NT/2\) up to \(2Ti/L\).
+Choose \(L\) first and then \(T_0\) so the last expression is at most
+\(\theta\delta/(4N^2)\) for every \(T\ge T_0\). In the remaining
+sum each ratio gives at most \(L\) choices of the multiple, hence
+of \((z,m_i,m_j)\). The average mass per class is therefore at most
+\(2K_0C_{\mathbb Q}(M)L/(TNi)\). Comparing with the remaining average
+mass \(\theta\delta/(2N^2)\) proves the second claim.
+\end{proof}
+
+\begin{example}[A collision at a fixed rational parameter]
+\label{ct:collision}
+For fixed integers \(N\ge3,\ z\ge1\), take \(a=8N(z+1)\) and an
+integer \(r\ge8\). Use the three speeds
+\[
+          i=ra+1,\qquad j=r(a-1)+1,\qquad k=r(a+1)+1 .
+\]
+They have common divisor one. For each integer \(d\) in
+\[
+                zi/a+1\le d\le(z+1)i/a-1
+\]
+take the interval of radius \(1/(4Ni)\) about \(t_d=da/i-z\).
+These intervals are disjoint and lie in \([0,1)\), since consecutive
+centres have distance \(a/i\) and both end gaps are at least \(a/i\).
+The integers at time \(t_d\), after adding \(z\) times the respective
+speed, are \(da,d(a-1),d(a+1)\). The three errors are \(0,d/i,-d/i\),
+and \(d/i\le(z+1)/a=1/(8N)\). Throughout each interval each error
+changes by at most \(2/(4N)\), so these are genuine simultaneous
+hits. The centres are distinct, as the second and third lie on
+opposite sides of the first.
+
+Here \(\gcd(U,W)=d\), and the three numbers \(z+c_i,z+c_j,z+c_k\)
+are proportional to \(d\). The equation
+\[
+       \left(\frac Y{f(z)}\right)^2
+             =\prod_{v\in\{i,j,k\}}\left(1+\frac{X-z}{z+c_v}\right)
+\]
+shows, by using \((X-z)/d\) as horizontal coordinate, that all
+these records give the same rational class, even with their point
+and root labels. There are \(\gg r\) intervals and their total
+length is \(\gg 1/(N^2z)\). Thus individual recovery for every
+record at a fixed integral parameter fails, even for three actual
+hits. Theorem~\ref{ct:rational} allows a loss of precisely this
+order in the collision estimate.
+\end{example}
+
+\section{Many pairs in one table}\label{ct:many}
+
+We now let \(N\to\infty\), allowing the table to vary. Write
+\[
+ L(v,w)=\frac{\max(v,w)}{\gcd(v,w)},\qquad
+ G_N=\Pr_t\big(\|vt\|>1/N\text{ for every }v\in V\big),
+\]
+where \(\|x\|\) is distance to the nearest integer. A near cover
+means \(G_N\to0\). The Lonely Runner Conjecture takes \(N=n+1\)
+and permits equality at the distance threshold. Even \(G_N=0\)
+can therefore allow a time satisfying the conjecture.
+
+We call a sequence dispersed if
+\begin{equation*}\tag{D}\label{ct:D}
+  \#\{(v,w)\in V^2:v\ne w,\ L(v,w)\le KN\}=o(N^2)
+       \quad\text{for every fixed }K>0.
+\end{equation*}
+By choosing cutoffs successively for \(K=1,2,\ldots\), we can take
+\(K_N\to\infty\) slowly enough that the same pair count with
+\(K=K_N\) is still \(o(N^2)\).
+
+\subsection{Retaining one row per centre}
+
+Give each interval of row \(v\) the same time radius
+\(0\le\rho_v\le 1/(Nv)\), nonincreasing with speed, and discard
+intervals of zero length. At each centre use the slowest row
+representing it. If the centre has reduced denominator \(d\), that
+row is the smallest member of \(V\) divisible by \(d\).
+Its interval contains every other interval at the same centre.
+Consequently the representative is a fixed function of the centre,
+and this choice leaves the union unchanged. Write \(C\) for the
+number of active representatives and \(\ell=\mathbb E C\).
+
+Under \eqref{ct:D} we use the filtered pair estimate
+of Ren \cite[Section~2, filtered pair estimate and appendix]{dispersed}.
+For clarity, the form needed concerns
+\[
+ Y_v(t)=\sum_{a\in\mathbb Z}
+          f_v(a)\mathbf 1_{I_v}\big(N(vt-a)\big),
+\]
+where \(0\le f_v(a)\le1\) depends only on \(\gcd(a,v)\) and \(I_v\)
+is an interval in \([-1,1]\), possibly empty. For two such families
+the sum over \(v\ne w\) of
+\(\big|\mathbb E(Y_vY'_w)_{\ne}-\mathbb E Y_v\,\mathbb E Y'_w\big|\)
+is \(o(1)\). The subscript removes terms with equal real centres.
+Here \(I_v=[-Nv\rho_v,Nv\rho_v]\) on the rows of positive radius
+and \(f_v\) selects the representative by the denominator
+\(v/\gcd(a,v)\). Distinct selected rows cannot have equal centres,
+and \(\sum_v(\mathbb E Y_v)^2\le4/N\). Thus
+\begin{equation}\label{ct:second}
+                      \mathbb E[C(C-1)]=\ell^2+o(1).
+\end{equation}
+This estimate is the second external input to the near-cover results.
+It is independent of the arithmetic point bound.
+
+\begin{corollary}\label{ct:dispersed}
+Suppose \eqref{ct:D} holds and \(G_N\to0\). With the original
+intervals, at least \(N^2/16\) ordered pairs of representatives
+satisfy \(L(i,j)>K_NN\) and \eqref{ct:mass} with
+\(K_0=1,\ \delta=1/4\) for the selection below, for all sufficiently
+large \(N\). For \(T\) parameters as in Theorem~\ref{ct:global}
+there are \(\gg T K_NN^2\) single classes in the fixed quadratic
+field, and the same lower bound holds for ordered rational class
+pairs.
+\end{corollary}
+
+\begin{proof}
+For each active ordered pair of representatives select the slowest
+remaining active representative when one exists. Give that completion
+weight one. With full radii, \(\Pr(C=0)=G_N\), and
+\(\Pr(C=2)\le\mathbb E(C-1)_+=\ell-1+G_N\).
+Thus the total mass over ordered pairs is
+\begin{align*}
+ \mathbb E\big[C(C-1)\mathbf1_{\{C\ge3\}}\big]
+   &=\ell^2-2\Pr(C=2)+o(1)\\
+   &\ge 1+(\ell-1)^2-2G_N+o(1)\ \ge 1-o(1).
+\end{align*}
+By \eqref{ct:div} each ordered pair accounts for at most \(4/N^2\).
+Those with \(L\le K_NN\) have total mass \(o(1)\). If fewer than
+\(N^2/16\) remaining pairs had mass at least \(1/(4N^2)\), the
+total would be at most \(4/16+1/4+o(1)\). This proves the pair
+claim. Use Theorem~\ref{ct:global} with \(V_0=K_NN\) and \(M=64\).
+\end{proof}
+
+\subsection{A translated interval of speeds}
+
+\begin{proposition}\label{ct:shift}
+Let \(A=A_N\) be positive integers with \(A/N\to\infty\) at any
+rate and put
+\[
+                       V=\{A+1,\ldots,A+N\}.
+\]
+These tables satisfy \eqref{ct:D} and \(\liminf G_N>0\).
+Nevertheless the selection in Corollary~\ref{ct:dispersed} produces
+\(\gg TNA\) classes over \(\mathbb Q(\sqrt2)\) and \(\gg TNA\) ordered
+rational class pairs.
+\end{proposition}
+
+\begin{proof}
+For distinct speeds their gcd is at most \(N\). A pair with
+\(L\le KN\) must have gcd at least \(A/(KN)\). For fixed \(K\),
+the number of such pairs is at most
+\[
+              \sum_{A/(KN)\le g\le N}(N/g+1)^2=o(N^2),
+\]
+since \(N/g\ge1\) in the sum and the lower endpoint tends to infinity.
+A centre shared by two rows has reduced denominator \(q\le N\).
+The total length lost in keeping one row per centre is therefore at most
+\[
+            \frac{2}{NA}\sum_{q\le N}q(N/q+1)=O(N/A).
+\]
+Indeed there are at most \(q\) such centres modulo one for each \(q\),
+and at most \(N/q+1\) rows per centre. Thus \(\ell=2-o(1)\).
+Since \(2\Pr(C=2)\le\ell\), \eqref{ct:second} gives total mass at
+least \(\ell^2-\ell+o(1)=2-o(1)\) in the same selection. The pair
+argument works with \(V_0=A\), giving both class counts.
+
+To see positive avoidance, put \(X=\lfloor N/10\rfloor\). Around
+each reduced \(a/q\in(0,1)\) with \(q\le X\) take the interval
+\(|t-a/q|\le1/(10Nq)\). These intervals are disjoint by the spacing
+\(1/(qq')\) of different fractions with denominators \(q,q'\).
+Their total length is bounded below by a positive constant. Indeed,
+of the integer pairs in \([1,X]^2\) at most
+\(X^2\sum_{d\ge2}d^{-2}\) fail to be coprime, and the sum is less
+than one. Symmetry gives \(\gg X^2\) fractions with \(a<q\), each
+interval having length at least \(1/(5NX)\).
+
+On each interval impose \(\|qAt\|\ge1/4\). The image interval under
+multiplication by \(qA\) has length \(A/(5N)\), so a proportion at
+least \(1/2-O(N/A)\) remains, uniformly in \(q\). For \(1\le h\le N\)
+the surviving times satisfy
+\[
+ q\|(A+h)t\|\ge\|q(A+h)t\|
+      \ge\|qAt\|-h|qt-a|
+      \ge \frac14-\frac1{10}>\frac qN .
+\]
+This proves the assertion.
+\end{proof}
+
+Proposition~\ref{ct:shift} rules out a general \(o(TNA)\) upper
+bound for these class counts on dispersed translated intervals of
+this size. The example has positive avoidance. It leaves open the
+possibility of a stronger constraint specific to near covers.
+
+\section{Shortened arcs and exceptional classes}\label{ct:shortened}
+
+For a near cover we now retain a quantitative excess of triple
+intersections after deleting short lists of classes. We first bound the
+uncovered length when all arcs lose the same amount of time, allowing
+some of them to disappear.
+
+\subsection{A bound using the last exit}
+
+Write \(\ell_v=2/(Nv)\) for the original length of one real interval
+in row \(v\). For \(H\ge0\) put
+\[
+       h_v=\min(H,\ell_v),\qquad
+       \Delta(H)=\sum_{v\in V}v h_v,\qquad q=\Delta(H).
+\]
+Remove \(H/2\) from both ends of every interval and omit intervals of
+nonpositive length. Let \(P_H\) be the uncovered proportion. By translating
+the time variable by \(H/2\), \(P_H\) is also the probability that
+no one original real interval contains the whole segment \([t,t+H]\).
+Endpoint events have measure zero.
+
+\begin{lemma}\label{ct:exit}
+Under \eqref{ct:D}, for every fixed \(b>0\), uniformly in \(H\),
+\begin{equation}\label{ct:exit-bound}
+                  P_H\le(1+1/b)G_N+(1+b)q^2/2+o_b(1).
+\end{equation}
+In particular, if \(G_N\to0\) and \(q\) is fixed, then
+\(\limsup P_H\le q^2/2\).
+\end{lemma}
+
+\begin{proof}
+Work with all integer translates of the intervals on the real line.
+Times \(t\) already uncovered cost \(G_N\). For the remaining event,
+choose among the intervals containing \(t\) one with largest right
+endpoint \(R\), breaking ties by row order. If its row is \(v\), then
+outside a null set
+\[
+                   0<u=R-t<h_v,\qquad t'=R+bu .
+\]
+The map to \(t'\) is piecewise affine of slope \(-b\) and commutes
+with translation by one. Each uncovered image modulo one can be lifted
+so all its preimages, translated by integers as needed, have precisely
+the same real image. Of these preimages charge the one with largest
+\(R\) to the uncovered set. Equal \(R\) and equal image force equal
+preimage, so the cost is at most \(G_N/b\) by change of variables.
+There are finitely many pieces per period.
+
+For every remaining preimage there is another interval
+\([L',R']\) of some row \(w\) with \(R'>R\). If \(t'\) is covered,
+use an interval containing \(t'\). Otherwise use the interval
+corresponding to a preimage of \(t'\) with later exit.
+In the second case \(t'=R'+bu'\) with \(0<u'<\ell_w\).
+In either case \(L'>t\), for otherwise this interval would have
+given a later exit at \(t\). Hence
+\[
+              \max\{t,t'-(1+b)\ell_w\}\le L'\le t'.
+\]
+The centres are distinct, since a concentric interval with later
+right endpoint would also contain \(t\).
+
+For an upper bound sum over all ordered pairs of intervals fulfilling
+these inequalities. For \(\xi=L'-R\), the allowed range of \(u\)
+has length
+\[
+ K_{vw}(\xi)=
+ \left[\min\left(h_v,\frac{\xi+(1+b)\ell_w}{b}\right)
+                   -\max(0,-\xi,\xi/b)\right]_+ .
+\]
+Its positive level sets are intervals by concavity of the expression
+inside the brackets. Its maximum is at most
+\(\min(\ell_v,(1+b)\ell_w/b)\). Conversely, at fixed \(0<u<h_v\)
+the allowed interval for \(\xi\) has length \((1+b)\min(u,\ell_w)\).
+Thus
+\begin{equation}\label{ct:kernel}
+       \int_{\mathbb R}K_{vw}(\xi)\,d\xi
+                  =(1+b)\int_0^{h_v}\min(u,\ell_w)\,du .
+\end{equation}
+
+For \(g=\gcd(v,w)\), the possible \(\xi\) have the form
+\[
+             \xi=\frac{ag}{vw}-\frac{\ell_v+\ell_w}{2},
+                       \qquad a\in\mathbb Z\setminus\{0\}.
+\]
+There are \(g\) interval pairs per difference modulo simultaneous
+integer translation, as in Lemma~\ref{ct:lattice}. Summing over
+those translates in one period gives the full real length
+\(K_{vw}(\xi)\). If any nonzero difference contributes, then
+\[
+        \frac{g}{vw}\le\frac{\ell_v+\ell_w}2+\max(1,b)h_v,
+        \qquad g\ll_b\frac{\max(v,w)}N .
+\]
+Restoring the zero term for an upper bound, the sum on a grid of
+spacing \(g/(vw)\) is at most the integral divided by this spacing
+plus the maximum of the function. This follows by counting grid
+points in each positive level set and integrating in the level.
+Including multiplicity, the cost for \(v,w\) is bounded by
+\[
+       vw\int_{\mathbb R}K_{vw}+
+                    O_b\left(\frac1{NL(v,w)}\right).
+\]
+Use only the main term if no nonzero difference contributes.
+Otherwise the error is \(O_b(N^{-2})\), and it is
+\(O_b(1/(K N^2))\) for \(L(v,w)>KN\). There are at most \(N\)
+equal-row pairs. Sum first with \(K\) fixed using \eqref{ct:D} and
+then let \(K\to\infty\). The errors total \(o_b(1)\) uniformly in \(H\).
+
+Finally \(\Delta'(u)=\sum_{\ell_v>u}v\) almost everywhere.
+By \eqref{ct:kernel} the sum of the main terms is
+\[
+       (1+b)\int_0^H\Delta'(u)\Delta(u)\,du=(1+b)q^2/2 .
+\]
+Adding both uncovered-set costs proves \eqref{ct:exit-bound}.
+Take the upper limit for fixed \(b\) before sending \(b\) to zero.
+\end{proof}
+
+\subsection{Deleting lists while preserving a triple excess}
+
+Suppose \eqref{ct:D} holds and \(G_N\to0\). Take \(q=2/5\).
+Since \(2n/N\ge 1-G_N\), for large \(N\) there is a unique \(H\)
+with \(\Delta(H)=q\) by continuity and strict increase until the
+final plateau. Put \(m=2n/N-q\), the total length of the shortened
+arcs with multiplicity. Retain the slowest row at each active centre,
+and write \(C\) for the resulting number of active rows and
+\(\lambda=\mathbb E C\). For each ordered triple of distinct active
+representatives use weight \(\min(1,7/(C-2))\) when \(C\ge3\), and
+zero weight otherwise. This gives capacity seven at any two specified
+positions and time. Its total integral is
+\[
+          \mathcal T=\mathbb E A_7(C),\qquad
+          A_7(x)=x(x-1)\min((x-2)_+,7).
+\]
+
+\begin{theorem}\label{ct:list}
+For each ordered pair \(i,j\) choose in advance a list
+\(\mathcal A_{ij}\) of isomorphism classes over
+\(F=\mathbb Q(\sqrt2)\), with
+\[
+         |\mathcal A_{ij}|\le\varepsilon_N V_{ij}/N,
+                          \qquad \varepsilon_N\longrightarrow0 .
+\]
+The lists may use the full speed table. They are fixed before reading
+the time or the third row. In each ordered triple test the three
+pairs of positions in their induced order. Discard the record if any
+one pair satisfies any of the following conditions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \(L(i,j)\le K_NN\), with \(K_N\) as in Section~\ref{ct:many}.
+\item \(p^2\mid D_{ij}\) for some prime \(p>84000\).
+\item \([E_{\sqrt2}]_F\in\mathcal A_{ij}\), for the curve of that
+actual triple.
+\end{enumerate}
+The remaining integral, with the weights unchanged, satisfies
+\begin{equation}\label{ct:rem}
+     \mathcal T_{\rm rem}
+       \ge m^3+\frac{16}{875}-\frac1{1000}-o(1)
+       =m^3+\frac{17}{1000}+\frac1{3500}-o(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For nonnegative integers \(x\),
+\[
+             A_7(x)\ge 7x(x-1)-20(x-1)_+ .
+\]
+For \(2\le x\le9\) the difference is
+\((x-1)(x-4)(x-5)\), and outside this range the inequality is
+immediate. The shortened radii are nonincreasing in the speeds, so
+\eqref{ct:second} applies. Using
+\(\mathbb E(C-1)_+=\lambda-1+P_H\) gives
+\begin{align*}
+ \mathcal T
+    &\ge 7\lambda^2-20(\lambda-1+P_H)-o(1)\\
+    &=7(\lambda-10/7)^2+40/7-20P_H-o(1)\\
+    &\ge m^3+40/7-10q^2-(2-q)^3-o(1)
+     =m^3+16/875-o(1).
+\end{align*}
+The last line uses Lemma~\ref{ct:exit} and \(m\le2-q\). It requires
+no identification of the representative mean \(\lambda\) with \(m\).
+
+At each pair of positions, \eqref{ct:div} with capacity seven
+bounds the loss from (a) by \(o(1)\). By \eqref{ct:squarecost},
+the three tests in (b) together cost at most
+\(3\cdot4\cdot7/84000=1/1000\). For (c) it suffices to work on the
+records left by (b). With \(M=84000\), each fixed pair of rows and
+each prescribed class give at most \(C_F(M)\) pairs of integers by
+Proposition~\ref{ct:ratios} and \eqref{ct:two-coefficients}.
+Each pair of integers costs at most \(14/(NV_{ij})\), by
+\eqref{ct:onepair}. Summing the lists over at most \(N^2\) ordered
+pairs and the three pairs of positions costs at most
+\(42 C_F(M)\varepsilon_N=o(1)\). This proves \eqref{ct:rem}.
+\end{proof}
+
+Consequently a bound
+\(\mathcal T_{\rm rem}\le m^3+17/1000+o(1)\) along a subsequence
+for some allowed lists on every putative dispersed near cover would
+rule out such covers. We do not obtain this upper bound. The point
+estimate limits the mass of a prescribed class and leaves open how
+the mass is distributed over the other classes.
+
+\section{A fixed cubic for a pair of rows}\label{ct:fixed}
+
+In \eqref{ct:model} all three roots vary with the centres. There is
+another use of Theorem~\ref{ct:external} in which we fix three roots
+before observing the time. It controls the possible ratios of two
+integer differences, which determine congruences on the two observed
+rows.
+
+Fix \(i,j\) and put \(P_v=(v,m_v)\),
+\(\Delta_{vw}=\det(P_v,P_w)\) on a simultaneous hit.
+Thus \(\Delta_{vw}=-\gcd(v,w)D_{vw}\) with the sign convention in
+\eqref{ct:diff}. On a three-centre record there is a unique primitive
+integer relation
+\begin{equation}\label{ct:relation}
+         aP_i+bP_j+hP_k=0,\qquad h>0.
+\end{equation}
+Indeed the three signed minors give the relation up to a common
+factor, and all three are nonzero. Define
+\[
+         x=-b/a=\Delta_{ik}/\Delta_{jk}.
+\]
+The speed relation gives \(x\ne i/j\).
+For \(s\in\mathbb Q^\times\) let \(\operatorname{sc}(s)\) denote
+its class modulo nonzero rational squares, retaining its sign.
+Assign zero a separate value.
+
+\begin{proposition}\label{ct:cubic}
+Choose any integer \(r\) with \(i/j\notin\{r,r+1\}\), and put
+\[
+           F_r(X)=(X-r)(X-r-1)(X-i/j).
+\]
+On records satisfying \eqref{ct:clean} for \(j,k\), any single
+value of
+\begin{equation}\label{ct:cubicclass}
+ \operatorname{sc}(F_r(x))=
+ \operatorname{sc}\big(-ja(ia+jb)(b+ra)(b+(r+1)a)\big)
+\end{equation}
+gives at most \(B_{\mathbb Q}(M)+2\) distinct ratios \(x\).
+There is no restriction on the size of \(r\) or the speeds.
+\end{proposition}
+
+\begin{proof}
+Substitution of \(x=-b/a\) gives \eqref{ct:cubicclass} because the
+two arguments differ by the square factor \(j^2 a^4\). The zero
+class gives at most \(r,r+1\) as values of \(x\). For a nonzero
+class choose a rational representative \(d\). Every such \(x\) is
+the horizontal coordinate of a rational point on
+\(Y^2=d F_r(X)\), since \(d F_r(x)\) is a square.
+With \(\mu=(2r+1+i/j)/3\), use short coordinates
+\(Z=d(X-\mu)\), \(W=dY\). At \(p>M\), for every scale \(u\)
+satisfying the antecedent of \eqref{ct:allscales}, the three scaled
+roots are integral and all their differences are units, just as in
+Lemma~\ref{ct:local}. The roots from \(r,r+1\) have difference
+\(u^2d\) up to sign, so \(u^2d\) is a unit. Comparing the third
+root with the first gives \(\nu_p(i/j)\ge0\), hence
+\(\nu_p(\mu)\ge0\). Write \(\nu=\nu_p\). Then
+\[
+ \nu(x)=\nu(D_{ik})-\nu(D_{jk})
+             +\min\{\nu(i),\nu(k)\}-\min\{\nu(j),\nu(k)\}
+             \ge -1,
+\]
+since \(\nu(i)\ge\nu(j)\) and \(\nu(D_{jk})\le1\).
+Thus \(\nu(u^2d(x-\mu))\ge-1\). A negative valuation here would
+have to be even by the square on the left of the scaled equation.
+This proves the required integrality. Theorem~\ref{ct:external}
+bounds the point count on this one short model by \(B_{\mathbb Q}(M)\).
+Distinct \(x\) give distinct points on it.
+\end{proof}
+
+\begin{corollary}\label{ct:fixed-list}
+Suppose now that \(\max V\le N^{C_0}\) for a fixed \(C_0\), and
+that the completion weight at every time for any prescribed pair
+of rows and positions is at most \(K_0\). Restrict to \eqref{ct:relation}
+with \(|a|,|b|\le h\). For each ordered \(i,j\) and each dyadic range
+\(P\le h<2P\), one may prescribe \(r\) as above and a list of
+at most \(P N^{-\eta}\) values of \eqref{ct:cubicclass}, for fixed
+\(\eta>0\). For fixed \(M\), the total weight of matches passing
+\eqref{ct:clean} at \(j,k\), summed over all pairs and ranges, is
+\(O_{M,K_0}(N^{-\eta+o(1)})\). The complementary records with
+\(j,k\) failing the sieve cost at most \(4K_0/M\) in total.
+\end{corollary}
+
+\begin{proof}
+For a given \(x\), write \((a,b)=s(A,B)\), with \(s>0\),
+\(\gcd(A,B)=1\), using the sign for which \(U=Ai+Bj<0\).
+This fixes \(A,B\) from \(x,i,j\). Primitivity in
+\eqref{ct:relation} implies \(\gcd(s,h)=1\). Thus \(h\mid U\) and
+\[
+               (m_i,m_j)\in
+        \Lambda_h=\{(m,n):Am+Bn\equiv0\pmod h\}.
+\]
+The lattice has index \(h\) and contains \((i,j)\). By
+Lemma~\ref{ct:lattice}, the total weight for one ratio and one \(h\)
+is at most \(4K_0/(N^2 h)\), including every possible completing row.
+
+The coefficient \(h\) divides \(|\Delta_{ij}|\le2V_{ij}/N\).
+Consequently \(|A|,|B|\le h\) and \(|U|\) are polynomially bounded
+in \(N\). There are \(N^{o(1)}\) possible positive divisors \(h\)
+of \(|U|\). Indeed for each \(\epsilon>0\), the estimate
+\(a+1\le p^{\epsilon a}\) holds for all \(a\ge0\) and sufficiently
+large primes \(p\), and for the finitely many smaller primes it holds
+up to a constant depending on \(p,\epsilon\). Multiplication gives
+the requisite divisor bound. By Proposition~\ref{ct:cubic} the charge
+per pair and range for the listed values is at most
+\[
+   \big(B_{\mathbb Q}(M)+2\big) P N^{-\eta}
+                          \frac{4K_0 N^{o(1)}}{N^2 P}.
+\]
+Sum over at most \(N^2\) pairs and \(O_{C_0}(\log N)\) ranges.
+Apply \eqref{ct:squarecost} at the positions \(j,k\) for the
+remaining assertion.
+\end{proof}
+
+The extra height hypothesis in Corollary~\ref{ct:fixed-list} enters in
+the divisor and range counts. Theorems~\ref{ct:rational}
+and~\ref{ct:global} use neither. If the lists are fixed independently
+of \(M\), the total matching weight tends to zero by taking the upper
+limit for each fixed \(M\), then sending \(M\) to infinity.
+
+\section*{Sources and verification scope}
+\addcontentsline{toc}{section}{Sources and verification scope}
+
+The arithmetic theorem is listed among the further results extracted
+from project~03 in Sutherland's edition of the Lean sources.
+The statement file gives the height convention and the quantifiers
+in \eqref{ct:allscales}. The bridge identifies the four definitions
+with those of the source by definitional equality, then applies
+the source theorem. Sutherland reports the comparison and kernel
+checks for this particular statement \cite{ct:check}.
+We have not rebuilt the external Lean project. None of the runner
+applications here is claimed to have been formally verified.
+The filtered pair estimate is used only from Section~\ref{ct:many}
+through Section~\ref{ct:shortened}. The avoidance question for
+general dispersed sequences and the Lonely Runner Conjecture
+remain open in this argument.
+
+\begin{thebibliography}{9}
+
+\bibitem{ct:source}
+L.~Alp\"oge, Anonymous and Claude,
+\emph{Lean sources, project 03}, in A.~V.~Sutherland's edition,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/d4095ece07abc1a29b3b774a14932f72dc158b13}{commit
+\texttt{d4095ece07abc1a29b3b774a14932f72dc158b13}}.
+See the further statement
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/further/statements/IntegralPointsNumberFields.lean#L16-L50}{\texttt{IntegralPointsNumberFields}, lines 16--50},
+the
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/further/bridges/IntegralPointsNumberFieldsProved.lean#L6-L20}{proof bridge, lines 6--20},
+and the source theorem
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/DiophantineApplications/CurveAndDistanceBounds/UniformBounds.lean#L38-L50}{\texttt{nfIntegralPoints\_card\_le} in \texttt{UniformBounds}, lines 38--50}.
+
+\bibitem{ct:check}
+A.~V.~Sutherland,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/further/#IntegralPointsNumberFields}{\emph{Verification of the Alp\"oge--Anonymous--Claude Lean proofs},
+further theorems, project 03, entry \texttt{IntegralPointsNumberFields}},
+MIT, December 2026.
+
+\bibitem{dispersed}
+J.~Ren,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/papers/dispersed.tex#L122-L149}{\emph{Triple dilation and dispersed speeds in the lonely runner problem}},
+December 2026, Section~2, filtered pair estimate and its proof in
+the appendix.
+
+\end{thebibliography}
+\end{document}

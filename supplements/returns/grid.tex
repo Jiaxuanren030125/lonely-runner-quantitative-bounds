@@ -1,0 +1,262 @@
+\section{The integer lattice for a fixed return}\label{gr:section}
+
+Fix an ordered triple \(e\in\mathcal U\) with fastest row \(i\) and
+remaining rows \(j,k\) in their original order.  Take the first entry \(a\) of
+\(\mathcal A_i\) for which
+\[
+  0<\|ja/i\|\le \xi,\qquad 0<\|ka/i\|\le \xi .
+\]
+We use the representative \(0\le a<i\) and write \(a_j,a_k\) for the
+nearest integers to \(ja/i,ka/i\), respectively.  We assume \(N>2\)
+and \(\xi<1/2\).  The choice of \(a\) precedes the integration in
+\(t\) and remains fixed even when the determinant below vanishes.
+The calculation uses only the two displayed tests, so it also applies
+to any successful entry when the lists of possible rows are enlarged.
+The identities allow \(a_j/j=a_k/k\) and remain valid if an
+enlargement puts the same row in both slower slots.
+
+Set \(g_0=\gcd(i,j,k)\).  In this section we cyclically permute the
+coordinates from \((i,j,k)\) to \((j,k,i)\), preserving determinants.
+Thus
+\[
+ u=(x,y,z)=(j,k,i)/g_0,\qquad z=Z,\qquad
+ A=(a_j,a_k,a),\qquad m=(m_j,m_k,m_i).
+\]
+Here \(m\) consists of the actual nearest integers at time \(t\).
+Use \(s_x,s_y,s_z\) for the half-width parameters
+\(s_j,s_k,s_i\in[0,1]\) of the original rows, respectively.
+For each \(i,a,g_0\), put
+\[
+ r=\gcd(z,a),\qquad P=z/r,\qquad Q=a/r,
+ \qquad cP+dQ=1,\quad c,d\in\mathbb Z .
+\]
+Fix one such pair \(c,d\) for each \(P,Q\).  There is no size
+restriction on \(r\).
+Write
+\begin{equation}\label{gr:coordinates}
+ \begin{aligned}
+  (P a_j-Qx,P a_k-Qy)&=g(U,B),\qquad g>0,\quad \gcd(U,B)=1,\\
+  b_x&=cx+d a_j,\qquad b_y=cy+d a_k .
+ \end{aligned}
+\end{equation}
+Both projections are nonzero by the return tests.  We retain their
+signs.  Inverting the change of coordinates gives
+\begin{equation}\label{gr:recovery}
+ \begin{gathered}
+   x=P b_x-dgU,\qquad y=P b_y-dgB,\\
+   \Delta=U b_y-B b_x,\qquad Uy-Bx=P\Delta .
+ \end{gathered}
+\end{equation}
+For fixed \(i,a,g_0,g,U\), the condition \(0<x<z\) places \(b_x\)
+in the open interval \((dgU/P,dgU/P+r)\).  Each integer there gives
+at most one row \(j\).  The corresponding statement holds for \(B,b_y,k\).
+Since \(\gcd(P,d)=1\), we have
+\(\gcd(P,x,y)=\gcd(P,gU,gB)=\gcd(P,g)\).  Thus the exact test for
+primitivity in these coordinates is
+\begin{equation}\label{gr:primitive}
+  \gcd(x,y,z)=1
+   \quad\Longleftrightarrow\quad
+  \gcd(P,g)=1\quad\text{and}\quad\gcd(r,x,y)=1 .
+\end{equation}
+In particular, if one starts with a candidate common divisor of the
+three speeds, this test recovers the true \(g_0\).
+
+Choose integers \(b,a_*\) with \(Ub-Ba_*=1\), using \(b\) locally
+for this coefficient.  Set
+\[
+  T=bx-a_*y=P(b\,b_x-a_*b_y)-dg,\qquad
+  D_0=\gcd(r,\Delta),\qquad h_0=q=r/D_0 .
+\]
+We use two integer coordinates for \(m\), given by the matrix
+\begin{equation}\label{gr:matrix}
+ \begin{pmatrix}D\\p\end{pmatrix}=
+ \begin{pmatrix}
+   -rB & rU & -\Delta\\
+    zb & -z a_* & -T
+ \end{pmatrix}
+ \begin{pmatrix}m_j\\m_k\\m_i\end{pmatrix}.
+\end{equation}
+
+\begin{lemma}[Integer coordinates and the mean over a phase]\label{lem:grid}
+We have \(\det(u,A,m)=gD\).  The matrix in \eqref{gr:matrix}
+induces a bijection from \(\mathbb Z^3/\mathbb Z u\) onto the lattice
+\begin{equation}\label{gr:image}
+  D_0\mid D,\qquad
+  p\equiv p_0\equiv T\,\frac{D}{D_0}\,
+                   \overline{\Delta/D_0}\pmod{h_0}.
+\end{equation}
+For \(h_0>1\) the bar denotes inversion modulo \(h_0\), and \(p_0\)
+is any integer representative of the displayed class.  For \(h_0=1\)
+take \(p_0=0\), with no condition on \(p\).
+
+For \(D\ne0\) with \(D_0\mid D\), define
+\begin{equation}\label{gr:phase}
+  \theta=\frac{p_0}{h_0}+\frac{P b D}{Bh_0},
+  \qquad w=\frac{NBh_0}{z}(l+\theta),\qquad l\in\mathbb Z .
+\end{equation}
+Let \(\mathcal L_D(s)\) be the measure of simultaneous hits at this
+\(D\), with \(|v't-m_{v'}|\le s_{v'}/N\) for \(v'=i,j,k\)
+and no further restriction on the centres.  In terms of the error
+\(e_z=N(it-m_i)\) of the fastest row, we have
+\begin{equation}\label{eq:gridinterval}
+ \mathcal L_D(s)=
+ \frac{1}{Nz}\int_{-s_z}^{s_z}\sum_{l\in\mathbb Z}
+ \mathbf 1\!\left\{
+ \begin{aligned}
+    |(y/z)e_z-w|&\le s_y,\\
+    |(x/z)e_z-(U/B)w+ND/(rB)|&\le s_x
+ \end{aligned}
+ \right\}\,de_z .
+\end{equation}
+For each fixed \(e_z\) the two inequalities specify a single closed
+interval for \(l+\theta\), possibly empty or a singleton.
+
+For any nonnegative parameters \(s'_x,s'_y,s'_z\), let
+\(\overline{\mathcal L}_D(s')\) denote the mean of the right-hand
+side of \eqref{eq:gridinterval} with \(s'\) in place of \(s\) and
+\(\theta\) replaced by a uniform variable modulo one.  Define
+\[
+ F(\alpha)=\int_{-s'_z}^{s'_z}\int_{\mathbb R}
+ \mathbf 1\!\left\{
+ \begin{aligned}
+   |(y/z)e_z-w|&\le s'_y,\\
+   |(x/z)e_z-(U/B)w+\alpha|&\le s'_x
+ \end{aligned}
+ \right\}\,dw\,de_z .
+\]
+The sum of these means over all nonzero layers satisfies
+\begin{equation}\label{eq:gridmean}
+ \begin{aligned}
+  \sum_{\substack{D\ne0\\ D_0\mid D}}
+       \overline{\mathcal L}_D(s')
+   &=\frac{1}{N^2|B|h_0}
+       \sum_{\nu\in\mathbb Z\setminus\{0\}}
+         F\!\left(\frac{ND_0\nu}{rB}\right)\\
+   &\le \frac{r}{N^3D_0h_0}\int_{\mathbb R} F(\alpha)\,d\alpha
+    =\frac{8s'_x s'_y s'_z}{N^3}.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{gr:coordinates} and \eqref{gr:recovery},
+\(u\times A=g(-rB,rU,-\Delta)\), which gives the determinant identity.
+The relations \(UT+Pa_*\Delta=x\) and \(BT+Pb\Delta=y\)
+follow from \(Ub-Ba_*=1\).  Hence the cross product of the two rows
+of \eqref{gr:matrix} is
+\[
+  (-rUT-za_*\Delta,\,-zb\Delta-rBT,\,rz(Ba_*-Ub))
+       =-r(x,y,z).
+\]
+The kernel over the integers is \(\mathbb Z u\), since \(u\) is
+primitive.  Complete \(u\) to an integral basis \(v_1,v_2,u\)
+of \(\mathbb Z^3\), as is possible by the Euclidean algorithm.
+The determinant of the two image columns of \(v_1,v_2\) is
+\(-r\,u\cdot(v_1\times v_2)=\pm r\).  Thus the image has index
+\(r\) in \(\mathbb Z^2\).
+
+Reduction modulo \(r\) gives
+\[
+   D\equiv-\Delta m_i,\qquad p\equiv-Tm_i\pmod r.
+\]
+It follows that \(D_0\mid D\).  Dividing the first congruence by
+\(D_0\) determines \(m_i\) modulo \(h_0\) when \(h_0>1\), and
+substitution gives \eqref{gr:image}.  The lattice described there
+has index \(D_0 h_0=r\), since its first coordinate ranges over
+\(D_0\mathbb Z\) and the fibre over zero is \(h_0\mathbb Z\)
+in the second coordinate.  The inclusion is therefore an equality.
+This also covers \(\Delta=0\), for which \(D_0=r\).
+
+To compute the time measure, use \(\tau=g_0t\bmod1\), which is
+uniform modulo one.  Changing the lift of \(\tau\) by an integer
+changes \(m\) by the same multiple of \(u\), leaving \(D,p\)
+unchanged.  For a fixed pair \((D,p)\) choose one representative
+\(m\).  The integral for \(m+n u\) over \(0\le\tau<1\) equals
+the integral for \(m\) over \([-n,1-n)\).  These intervals partition
+the real line as \(n\) runs through \(\mathbb Z\).  Each hit has a
+unique integer vector because all three half-widths are less than \(1/2\).
+Consequently there is no multiplicity factor from the change of
+time or the choice of a lift.
+
+By \eqref{gr:matrix},
+\[
+ z m_j-xm_i=Up+Pa_* D,\qquad
+ z m_k-ym_i=Bp+Pb D .
+\]
+The first right-hand side equals \(U/B\) times the second minus
+\(PD/B\).  Write \(p=p_0+h_0 l\) and put \(e_z=N(z\tau-m_i)\)
+on the unfolded line.  Then \(w=N(Bp+Pb D)/z\), as in
+\eqref{gr:phase}, and
+\[
+ \begin{aligned}
+ N(y\tau-m_k)&=(y/z)e_z-w,\\
+ N(x\tau-m_j)&=(x/z)e_z-(U/B)w+ND/(rB).
+ \end{aligned}
+\]
+The time element is \(de_z/(Nz)\).  Summing over \(l\) now gives
+\eqref{eq:gridinterval}.  Both inequalities are affine interval
+conditions on the same variable \(l+\theta\), with nonzero slopes
+since \(UB\ne0\).
+
+The phase in \eqref{gr:phase} is independent modulo one of the
+choice of \(b,a_*\).  Replacing them by
+\(b+Bn,a_*+Un\) changes \(p\) to \(p-PnD\), as follows from
+\(z m_k-ym_i=Bp+Pb D\).  The two changes in \(\theta\)
+therefore cancel modulo one.
+
+In the phase mean, the sum over \(l\) and the integral over a
+uniform shift combine into integration over \(\mathbb R\).
+Changing variables to \(w\) has inverse Jacobian \(z/(N|B|h_0)\).
+Thus the mean for layer \(D\) is \(F(ND/(rB))/(N^2|B|h_0)\).
+For the shape of \(F\), set \(f=(y/z)e_z-w\).  This change has
+absolute Jacobian one, and the last linear expression becomes
+\[
+   -\frac{\Delta}{rB}e_z+\frac{U}{B}f+\alpha .
+\]
+It follows that \(F\) is even and nonincreasing on the positive
+half-line.  Indeed, it is the convolution of the indicator of
+\([-s'_x,s'_x]\) with the images of Lebesgue measure on
+\([-s'_z,s'_z]\) and \([-s'_y,s'_y]\) under multiplication by
+\(\Delta/(rB)\) and \(-U/B\), respectively.  Each image is a
+constant multiple of Lebesgue measure on a centred interval or a
+point mass at zero.  Convolution with a centred interval preserves
+evenness and monotonicity on the positive half-line, by decomposing
+the other function into indicators of its superlevel intervals and
+using the decreasing overlap of two intervals as their centres
+separate.  Integrating in \(\alpha\) first gives
+\(\int_{\mathbb R}F=8s'_xs'_ys'_z\).
+
+Finally, the spacing of the arguments of \(F\) for \(D=D_0\nu\)
+is \(\delta_*=ND_0/(r|B|)\).  On each half-line the right-endpoint
+sum in the distance from zero gives
+\[
+      \delta_*\sum_{\nu\ne0} F(\nu\delta_*)
+          \le \int_{\mathbb R}F(\alpha)\,d\alpha .
+\]
+The omission of \(D=0\) is essential here.  Combining the spacing
+with the inverse Jacobian and \(D_0h_0=r\) proves
+\eqref{eq:gridmean}.
+\end{proof}
+
+All the means in \eqref{eq:gridmean} are nonnegative, so the same
+volume bound applies to any subset of nonzero layers for the fixed
+triple and return.  The estimate concerns the mean over shifts.
+The actual shift of each layer is prescribed by \eqref{gr:phase}.
+
+For later use, the sizes of the integer parameters on a nonzero
+layer follow directly from the two times.  At the auxiliary return
+\(|P a_j-Qx|,|P a_k-Qy|\le P\xi\).  At a simultaneous hit,
+subtract \((a/z)u\) from \(A\) and \(g_0t\,u\) from \(m\) in
+the determinant, taking the corresponding real lift of \(t\).
+The resulting vectors have sup norms at most \(\xi\) and \(1/N\).
+Consequently
+\[
+   g\max(|U|,|B|)\le z\xi/r,\qquad
+   1\le g|D|\le 6z\xi/N,\qquad z\ge N/(6\xi).
+\]
+In particular, for \(z\le N^{2+\eta}\) and sufficiently large \(N\),
+\begin{equation}\label{gr:sizes}
+  1\le g,|D|\le N^{2\eta},\qquad
+  1\le |U|,|B|\le N^{1+2\eta}/r,
+\end{equation}
+since \(\gamma_N\to0\) and \(\eta>0\) is fixed.

@@ -1,0 +1,638 @@
+\section{Vanishing determinants for lists of polynomial length}\label{pw:section}
+
+The difficulty with a long list of auxiliary returns occurs at intermediate
+values of the height of the normal vector.  We use a walk on pairs of rows
+to obtain a short list of possible coefficients.  An endpoint of the walk
+can be tested against a small set of rational times chosen in advance.
+Keeping track of a common divisor in this choice will rule out a
+degeneracy in the endpoint calculation.
+
+\begin{lemma}\label{lem:power}
+Let \(N\to\infty\), \(n\le N\), and let \(V\) consist of \(n\) distinct
+positive integer speeds, starting together, with \(\max V\le N^{C_0}\)
+for a fixed \(C_0\).  The common divisor is arbitrary.
+Take ordered triples \(e\) of distinct rows in \(V_1\times V_2\times V_3\),
+where \(V_s\subseteq V\) and two of the sets are contained in the same
+\(X\) with \(E_+(X)=o(N^3)\).
+The measurable weights \(0\le\pi_e(t)\le1\) are supported on simultaneous
+hits \(|xt-m_x|\le 1/N\) at the three rows \(x\), with the three actual
+centres \(m_x/x\) distinct modulo one.  For almost every \(t\), with the rows
+in any two positions fixed, the sum over completions is at most a fixed
+\(K_0\).
+
+Put
+\[
+  L=\log N,\qquad \rho=10^{-9},\qquad
+  \xi=N^{-1+\gamma_N},\qquad 0\le\gamma_N\to0 .
+\]
+For each possible fastest row \(i\), let \(\mathcal A_i\) be any list of
+at most \(\lfloor N^\rho\rfloor\) entries modulo \(i\).
+Set \(\mathcal A_i=\varnothing\) for every other row \(i\in V\).
+In a triple with fastest row \(i\), denote the two remaining rows by
+\(j,k\). Call \(a\in\mathcal A_i\) successful if
+\[
+  0<\|ja/i\|\le\xi,\qquad 0<\|ka/i\|\le\xi .
+\]
+With \(0\le a<i\), let \(A(a)=(a,a_j,a_k)\) be the nearest integers
+at \(a/i\), in the order \(v=(i,j,k)\), and write \(m\) for the actual
+nearest integers at \(t\) in that order.  Then uniformly in the lists,
+\begin{equation}\label{pw:target}
+ \sum_e\int_0^1\pi_e(t)\,
+ \mathbf 1\{\text{some successful }a\text{ has }\det(v,A(a),m)=0\}
+ \,dt=o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Separate the six orders of the rows and work with one throughout the
+proof.  Within this proof label the rows by size, \(i>j>k\).  Permuting
+all three vectors in the same way preserves the vanishing of their
+determinant.  Write
+\[
+ g_0=\gcd(i,j,k),\qquad (v/g_0)\times m=Jh,\qquad J>0,\qquad
+ H=\|h\|_\infty ,
+\]
+where \(h\) is a primitive integer vector.  For any ordering \(x,y,z\) of the rows put
+\[
+ d_z=\gcd(x,y)/g_0,\qquad r_z=|h_z|/d_z .
+\]
+Here and below a row name as a subscript indicates its position in the
+triple.  The distinct centres ensure \(h_xh_yh_z\ne0\).  Since
+\(d_z\) is coprime to \(z/g_0\), the identity \(h\cdot v=0\) gives
+\(d_z\mid h_z\).  We also have \(h\cdot m=0\).
+
+\paragraph{Costs for a fixed pair.}
+A record consists of the triple and the value of \(h\).  Its weight \(W\)
+is \(N^2\) times the integral of \(\pi_e\) over the times under
+consideration giving that value of \(h\).  We count the event in
+\eqref{pw:target} just once, irrespective of the number of successful
+entries.  At a fixed time the labels \(h\) split the weight of a triple,
+so the capacity \(K_0\) applies with all labels included.
+
+We use the unequal-centre bound of \cite{base},
+\BaseFile{proofs/main-theorem/24-fixed-ratios.tex}{Two phases modulo an integer}.
+For fixed rows \(x,y\), let \(X_x=N(xt-m_x)\) and \(X_y=N(yt-m_y)\).
+If \(q\ge1\), \(\gcd(A_1,A_2,q)=1\) and \(q\mid A_1x+A_2y\),
+then for any centrally symmetric compact convex set \(B=-B\) in
+\([-1,1]^2\), the time with distinct centres, \((X_x,X_y)\in B\)
+and \(q\mid A_1m_x+A_2m_y\) has measure at most \(|B|/(qN^2)\).
+Consequently
+\begin{equation}\label{pw:pair}
+   \sum_{\text{completions with }q\mid r_z} W\le 4K_0/q.
+\end{equation}
+Indeed, \((xm_y-ym_x)/\gcd(x,y)=\pm J r_z\), so we can use
+\((A_1,A_2)=(-y,x)/\gcd(x,y)\) and the full square.  In particular
+the total weight of any specified pair is at most \(4K_0\).
+
+We need a second bound.  Fix \(x,y\), the rational number
+\(h_x/h_y=\alpha/\beta\) in lowest terms, and \(q=|h_z|\).
+On the records with \(H\ge T\),
+\begin{equation}\label{pw:strip}
+   \sum W\le \frac{4K_0}{\max(q,T)},\qquad
+       q\mid F,\qquad F=|\alpha x+\beta y|>0.
+\end{equation}
+In fact \((h_x,h_y)=b(\alpha,\beta)\) with \(\gcd(b,q)=1\) by
+primitivity.  Thus \(q\) divides both \(\alpha x+\beta y\) and
+\(\alpha m_x+\beta m_y\).  The first integer is nonzero since
+\(h_z z\ne0\).  If \(q<T\), then
+\[
+ |\alpha X_x+\beta X_y|
+   \le q/|b|\le (q/T)\max(|\alpha|,|\beta|).
+\]
+The strip cuts out area at most \(4q/T\) in the square.  For \(q\ge T\)
+use the full square.  In each case the region and congruence are common
+to all completions, so the capacity is applied before integration.
+
+We use the elementary bound \(\tau(M)=N^{o(1)}\) uniformly for
+\(1\le M\le N^{O_{C_0}(1)}\), where \(\tau\) counts positive divisors.
+The primes up to \(\sqrt L\) contribute at most
+\((O_{C_0}(L))^{\sqrt L}\) choices of exponents.  The others occur
+\(O_{C_0}(L/\log L)\) times with multiplicity and contribute at most
+\(2^{O_{C_0}(L/\log L)}\) divisors.
+
+\paragraph{The two ends of the height range.}
+For \(H\le\exp(L^{1/4})\), apply Lemma~\ref{lem:scale} with
+\(b=1/4\) and \(\tau=1/2\) whenever the largest pair height
+\(L_*(e)=\max_{\{x,y\}\subset e}\max(x,y)/\gcd(x,y)\) is at least
+\(N^{3/2}\).  The two positions in \(X\) supply the energy hypothesis.
+Otherwise, for each \(i\) and successful \(a\), write \(j/i=p/q\) in lowest terms.
+Then \(q\mid i\), \(q<N^{3/2}\), and
+\[
+ 0<|pa-qa_j|\le q\xi .
+\]
+The signed difference is a multiple of \(g=\gcd(a,q)\), with at most
+\(2\lfloor q\xi/g\rfloor\) possible values.  Each value gives at most
+\(g\) choices for \(0<p<q\).  The number of possible \(j\) is therefore
+at most \(N^{1/2+o(1)}\).  Summing over \(i\) and its list and using
+\eqref{pw:pair} at \(q=1\) gives \(o(N^2)\) weight.
+
+Next take \(H>N^{0.005}\).  If both \(r_j,r_k\le N^{2\rho}\), fix
+\(j,k\).  As \(d_j\mid k\) and \(d_k\mid j\), the number of slopes
+\(h_j/h_k\) is at most \(4N^{4\rho+o(1)}\).  For each slope the
+nonzero integer \(F\) in \eqref{pw:strip} has polynomial height,
+and hence there are only \(N^{o(1)}\) possible \(q\).  Applying
+\eqref{pw:strip} with \(T=N^{0.005}\) gives \(o(1)\) weight per pair.
+
+Otherwise suppose first that \(r_k>N^{2\rho}\).  At a successful \(a\)
+with vanishing determinant, \((v/g_0)\times A(a)\) is an integer
+multiple of the primitive \(h\).  Hence
+\[
+        r_k\mid (ia_j-ja)/\gcd(i,j)\ne0 .
+\]
+The nonvanishing follows from the strict lower inequality in the test
+on \(j\).  For fixed \(i,j,a\) this leaves \(N^{o(1)}\) divisors to
+consider.  Using \eqref{pw:pair} for each divisor greater than
+\(N^{2\rho}\) and summing over \(a\) costs at most
+\(N^{-\rho+o(1)}\) per pair.  Exchange \(j,k\) for \(r_j>N^{2\rho}\).
+This proves the desired estimate at the upper end.
+
+\paragraph{A range of intermediate heights.}
+We now need only the existence of a successful entry.  Suppose that
+the weight with \(\exp(L^{1/4})<H\le N^{0.005}\) and such an entry is
+\(\gg N^2\) along a sequence.  Subdivide \(\log H\) into intervals with
+endpoints in ratio two, starting at \(L^{1/4}\), and retain a heaviest
+interval.  We have
+\begin{equation}\label{pw:range}
+ L^{1/4}\le R\le 0.005L,\qquad R\le\log H\le2R,\qquad
+ H\le N^{0.005}.
+\end{equation}
+Since there were \(O(\log L)\) choices, the total weight is at least
+\(N^2R^{-o(1)}\).
+
+For later use, at a fixed pair \(x,y\) and fixed slope as in
+\eqref{pw:strip}, impose \(D\mid |h_z|\) with \(D\ge1\).
+The weight satisfies
+\begin{equation}\label{pw:slope}
+ \begin{aligned}
+   \sum W
+   &\le 4K_0 \sum_{D\mid q\mid F}
+                \frac{1}{\max(q,\exp R)}\\
+   &\le 4K_0\exp(-0.001R)D^{-0.999}
+                 \prod_{p\mid F}(1-p^{-0.999})^{-1}\\
+   &\le \exp(-0.001R+o(R))D^{-0.999}.
+ \end{aligned}
+\end{equation}
+For the second line use \(\max(q,\exp R)\ge q^{0.999}\exp(0.001R)\)
+and sum over \(q/D\).  For the last line, \(F\le 2N^{C_0}\exp(2R)\)
+has \(O_{C_0}(L)=O_{C_0}(R^4)\) distinct prime factors.  Summing
+\(p^{-0.999}\) over these primes costs \(O_{C_0}(R^{0.004})\) by
+comparison with the initial segment of the integers.
+
+If \(k<iN^{-0.1}\), then
+\[
+      |h_i/h_j+j/i|\le H k/i\le N^{-0.095}.
+\]
+For fixed \(i,j\) there is at most one such slope, since its denominator
+is at most \(N^{0.005}\) and distinct fractions in this range are
+separated by at least \(N^{-0.01}\).  By \eqref{pw:slope} with \(D=1\),
+these records cost \(o(N^2/R)\).  From now on, both slower rows are
+at least \(iN^{-0.1}\).
+
+\paragraph{Two restrictions on prime factors.}
+Call a prime small if \(p\le\exp(\sqrt R)\).
+The logarithm of the part of \(r_z\) supported on small primes, summed with
+weight \(W\), is at most
+\[
+  4K_0N^2\sum_{p\le\exp(\sqrt R)}\frac{\log p}{p-1}
+        \ll K_0N^2\sqrt R.
+\]
+Indeed apply \eqref{pw:pair} to the powers of each prime.
+The estimate on the prime sum follows by bounding the product of the
+primes in \((b,2b]\) by \(\binom{2b}{b}\le 4^b\) for dyadic integers
+\(b\).  Discard \(O(K_0N^2R^{-1/5})\) weight to ensure that each
+of the three small-prime parts is at most \(\exp(R^{0.7})\).
+
+Let \(\mathcal S\) consist of the primes \(p\le\exp(2R)\) dividing at
+least \(NR^{-10}\) rows of \(V\).  Then
+\begin{equation}\label{pw:support}
+     \sum_{p\in\mathcal S}\log p\ll_{C_0} R^{14},
+\end{equation}
+by summing the logarithms of the speeds and using \(L\le R^4\).
+Among the other primes up to \(\exp(2R)\), discard the records in
+which any one of them divides at least two rows.  Writing \(n_p\)
+for the number of rows divisible by \(p\), their cost is
+\[
+  \ll K_0\sum_{p\notin\mathcal S,\ p\le\exp(2R)} n_p^2
+        \ll_{C_0} K_0 N^2R^{-6}
+\]
+by \eqref{pw:pair} and \(\sum_p n_p\ll_{C_0}NL\).
+Now each \(d_z\) is supported on \(\mathcal S\), since \(d_z\mid h_z\)
+and every prime dividing \(d_z\) divides the other two rows.
+
+\paragraph{Reference times for the endpoints.}
+For either slower position and any row \(w\) in that position, group
+the fastest rows \(i\) occurring with \(w\) according to \(d=\gcd(i,w)\).
+There are at most \(B_N=\max_{v'\in V}\tau(v')=N^{o(1)}\) groups for
+each \(w\).  Discard records belonging to a group of fewer than
+\(N/(B_NR)\) distinct fastest rows.  By \eqref{pw:pair} at \((i,w)\)
+this costs \(O(K_0N^2/R)\) in all.  The groups for both positions
+are formed before either deletion.
+
+Sample \(\lceil10 B_NR\log N\rceil\) rows uniformly from \(V\) with
+replacement.  A group above the cutoff is missed with probability at
+most \(N^{-10}\).  There are at most \(2NB_N\) groups, so we can fix
+a sample meeting all such groups.  For each sampled row \(I\) include
+every \(b/I\) with \(b\in\mathcal A_I\), \(0\le b<I\), in a list
+\(\mathcal T\) of reference times, keeping the original denominator.
+This list has length at most \(N^{\rho+o(1)}\).
+For every remaining record with fastest row \(i\), and for either
+slower row \(w\), there is a reference time \(\theta=b/I\) and an
+integer \(a_w\) such that
+\begin{equation}\label{pw:reference}
+ \gcd(I,w)=\gcd(i,w),\qquad
+ w\ge I N^{-0.1},\qquad 0<|\theta w-a_w|\le \xi.
+\end{equation}
+In fact \(I\) occurs with \(w\) in a record of that group, and we
+can use its successful entry.  This record need not survive later
+deletions.
+
+Repeatedly discard all completions of a pair in specified positions
+whose current total weight is positive and less than \(1/R\).
+The cost is at most \(3N^2/R\), as each pair is charged at most once.
+The remaining weight is still at least \(N^2R^{-o(1)}\).  All walks
+below use these same weights.
+
+\paragraph{The denominator of a walk.}
+Fix an anchor position, and for each row \(x\) in it form a bipartite
+graph on copies of the rows in the other two positions.  Every record
+with anchor \(x\) gives an edge of weight \(W\), allowing parallel
+edges.  Choose one of these two positions, different from the fastest
+position, as the starting side.  Consider paths of even length
+\[
+    \ell=2\left\lfloor\frac{L}{40R}\right\rfloor,\qquad
+    \frac{L}{40R}\le\ell\le\frac{L}{20R}.
+\]
+The initial row \(y\) and final row \(w\) are both on this side.
+Throughout the path \(x\) is fixed.  A step from \(s\) to \(s'\)
+uses the relation \(h_{s'}s'=-h_s s-h_x x\) on its edge.
+Substituting successively, without reducing fractions, gives integers
+\(P,S,Q\) satisfying
+\begin{equation}\label{pw:path}
+ \begin{gathered}
+  Qw=Py+Sx,\qquad |P|=\prod |h_s|,\qquad Q=\prod |h_{s'}|,\\
+  1\le |P|,Q\le\exp(2\ell R)\le N^{0.1},\qquad
+  |S|\le \ell\exp(2\ell R)\le N^{0.11}.
+ \end{gathered}
+\end{equation}
+Each product uses the coefficients of its successive edges.
+The expression for \(S\) is a sum of at most \(\ell\) signed products
+of \(\ell\) such coefficients.
+
+At the last edge choose a reference time \(\theta=b/I\) as in
+\eqref{pw:reference}.  It satisfies
+\begin{equation}\label{pw:approx}
+   |\theta(Py+Sx)-Q a_w|\le Q\xi\le N^{-0.9+o(1)} .
+\end{equation}
+Fix the starting pair \(x,y\) and one entry \(\theta\) of
+\(\mathcal T\).  Consider all paths from this pair for which the
+entry is a witness at the last edge.  If there is any such path,
+there exist integers \(A_1,A_2,M\), fixed for the whole family, with
+\begin{equation}\label{pw:plane}
+     MQ a_w=A_1P+A_2S,\qquad
+     1\le M\le N^{0.23},\qquad |A_1|,|A_2|\le N^{O_{C_0}(1)}.
+\end{equation}
+Indeed the rows \((P,S,Qa_w)\) have rank at most two.  In each
+three-row determinant subtract the indicated linear combination of
+the first two columns from the last column.  By \eqref{pw:path}
+and \eqref{pw:approx} the determinant has absolute value less than
+one and is an integer.  If the first two columns have rank two, use
+the absolute value of a nonzero minor on these columns for \(M\) and
+apply Cramer's rule.  If they have rank one, the second is a multiple
+of the first, since \(P\ne0\).  The analogous subtraction in two rows shows
+that every minor on the first and third columns vanishes.  Thus
+\(Q a_w/P\) is fixed and we can take \(A_2=0\).  The size bounds
+follow from \eqref{pw:path} and \(|a_w|\le w+1\).
+
+We claim that \(\Delta=xA_1-yA_2\ne0\).  Otherwise set
+\(c=A_1/(My)=A_2/(Mx)\).  Equations \eqref{pw:path} and
+\eqref{pw:plane} give \(c=a_w/w\), and its reduced denominator
+divides \(M\gcd(x,y)\).  Also,
+\[
+ \gcd(x,y)\mid Q\gcd(x,w),\qquad
+ \gcd(x,w)\mid |h_i|\gcd(i,w).
+\]
+The first follows from \(Qw=Py+Sx\).  In the second, \(i\) is the
+fastest row of the last edge.  If \(x=i\) the assertion is immediate.
+Otherwise \(\gcd(x,w)\mid h_i i\) by the last edge relation, which
+gives the assertion since \(\gcd(x,w)\mid w\).  By
+\eqref{pw:reference}, \(\gcd(i,w)\mid I\).  Thus the reduced
+denominator of \(Ic\) is at most \(MQ|h_i|\le N^{0.335}\).
+This contradicts
+\[
+          0<|b-Ic|\le I\xi/w\le N^{-0.9+o(1)} .
+\]
+This is why the reference times were chosen separately for the
+different values of \(\gcd(i,w)\).
+
+Eliminating \(S\) from \eqref{pw:path} and \eqref{pw:plane} gives
+\(Q\mid P\Delta\).  For step \(a\) from \(s\) to \(s'\) put
+\(\alpha_a=r_s,\ \beta_a=r_{s'}\).  Write
+\[
+   P_a=\prod_{b'=1}^a\alpha_{b'},\qquad
+   Q_a=\prod_{b'=1}^a\beta_{b'},\qquad P_0=Q_0=1 .
+\]
+On each step \(d_{s'}/d_s=\gcd(x,s)/\gcd(x,s')\), so the factors
+telescope and give
+\begin{equation}\label{pw:denominator}
+    \frac{P_\ell}{Q_\ell}
+      =\frac{|P|}{Q}\frac{\gcd(x,y)}{\gcd(x,w)},\qquad
+    q_*=\frac{Q_\ell}{\gcd(P_\ell,Q_\ell)}\ \bigm|\ x\lvert\Delta\rvert .
+\end{equation}
+For a given starting pair, \(q_*\) must therefore divide one of at
+most \(N^{\rho+o(1)}\) prescribed nonzero integers of polynomial height.
+There is no need to prescribe the final row.
+
+\paragraph{A random walk with the integrated weights.}
+Take the disjoint union of the graphs for this anchor position.
+Every vertex specifies the anchor row and the row at that vertex.
+Choose the initial vertex on the starting side with probability
+proportional to weighted degree.  At each step, choose the next edge
+with probability equal to its weight divided by the current degree.
+The vertex law alternates between the degree laws on the two sides.
+The edge law at every step is \(W/\sum W\), and the law of an even
+path is invariant under reversal.  These statements follow by summing
+the transition probabilities against the degree law, or by writing the
+path probability as the product of the edge weights divided by the
+total weight and all interior vertex degrees.  The walk uses integrated
+weights.  The times contributing to distinct steps may differ.
+
+Let \(\mathcal F_{a-1}\) denote the history up to the start of step
+\(a\).  By \eqref{pw:pair} and the lower bound on positive degrees,
+for every positive integer \(b'\),
+\begin{equation}\label{pw:conditional}
+  \Pr\bigl(\{b'\mid\beta_a\}\mid\mathcal F_{a-1}\bigr)
+       \le 4K_0R/b'.
+\end{equation}
+Given the initial vertex, the part \(D\) of \(q_*\) supported on
+primes greater than \(\exp(\sqrt R)\) has at most \(N^{\rho+o(1)}\)
+possible values by \eqref{pw:denominator} and the divisor bound.
+Each has at most \(2\ell\sqrt R\) prime factors with multiplicity.
+For a fixed candidate \(D'\), if \(D'\mid Q_\ell\), we can assign
+these prime factors to steps so that at each step their assigned
+product divides \(\beta_a\).  For each assignment, iterate
+\eqref{pw:conditional}.  Summing over assignments gives
+\[
+   \Pr\bigl(\{D'\mid Q_\ell\}\mid x,y\bigr)
+       \le \ell^{2\ell\sqrt R}(4K_0 R)^\ell/D'.
+\]
+The numerator is \(\exp(o(L))\), since \(\ell\le L/(20R)\)
+and \(R\ge L^{1/4}\).  The union bound over the candidates gives
+\[
+       \Pr(\log D>t)\le\min(1,\exp(\rho L+o(L)-t)).
+\]
+We used only the starting vertex when prescribing candidates.
+In particular we did not condition the transition probabilities on
+the chosen reference time.  The small-prime part of \(q_*\) has
+logarithm at most \(\ell R^{0.7}=o(L)\).  Integrating the tail and
+then reversing the even path under its original starting law gives
+\begin{equation}\label{pw:expect}
+ \mathbb E\log q_*\le\rho L+o(L),\qquad
+ \mathbb E\log\frac{P_\ell}{\gcd(P_\ell,Q_\ell)}\le\rho L+o(L).
+\end{equation}
+
+\paragraph{Lists for the coefficients at two given rows.}
+We give the cancellation argument for the history of the walk,
+following the method in \cite{base},
+\BaseFile{proofs/main-theorem/26-alternating-walks.tex}{Alternating walks for growing coefficients}.
+Conditionally on \(\mathcal F_{a-1}\), each of
+\[
+          \gcd(P_{a-1},\beta_a),\qquad \gcd(\alpha_a,\beta_a)
+\]
+divides both \(\beta_a\) and a specified positive integer of polynomial
+height.  For the first use \(P_{a-1}\le\exp(2\ell R)\).  For the
+second use \(x\), since \(\gcd(h_s,h_{s'})\mid x\) by primitivity
+and the relation on the step.
+The small-prime part of each of these gcds is at most \(\exp(R^{0.7})\).
+Its other prime factors can be chosen with repetition at most
+\(2\sqrt R\) times from \(O_{C_0}(L)=O_{C_0}(R^4)\) primes.  This
+gives only
+\[
+       \exp\bigl(R^{0.7}+O_{C_0}(\sqrt R\log R)\bigr)=\exp(o(R))
+\]
+possible values.  For either gcd the conditional probability that
+its logarithm exceeds \(t\) is at most
+\(\min(1,4K_0R\exp(o(R)-t))\) by \eqref{pw:conditional}.
+Its expected logarithm is \(o(R)\), uniformly in the step.
+
+Set \(F_a=\alpha_a/\gcd(\alpha_a,Q_{a-1})\).  We have
+\begin{equation}\label{pw:cancel}
+ \prod_{a=1}^{\ell} F_a
+ \le \frac{P_\ell}{\gcd(P_\ell,Q_\ell)}
+     \prod_{a=1}^{\ell}
+          \gcd(P_{a-1},\beta_a)\gcd(\alpha_a,\beta_a).
+\end{equation}
+Indeed, if \(p/q\) is \(P_{a-1}/Q_{a-1}\) in lowest terms, then
+\[
+  \gcd(p\alpha_a,q\beta_a)\le
+      \gcd(p,\beta_a)\gcd(q,\alpha_a)\gcd(\alpha_a,\beta_a),
+\]
+as follows prime by prime from \(\gcd(p,q)=1\).
+Use \(p\mid P_{a-1}\) and \(q\mid Q_{a-1}\) and multiply the resulting
+lower bounds for the ratios of successive reduced numerators.
+
+Dropping the first two steps can only increase the value of \(F\) at
+any later step, since the preceding denominator product is replaced
+by a divisor.  After those two steps the starting law is restored.
+Thus \(\mathbb E\log F_a\) is nonincreasing within each parity of \(a\).
+By \eqref{pw:expect} and \eqref{pw:cancel}, for both \(a=\ell\)
+and \(a=\ell-1\),
+\begin{equation}\label{pw:history}
+    \mathbb E\log F_a
+       \le \frac{2\rho L}{\ell}+o(R)\le 80\rho R+o(R).
+\end{equation}
+
+Take \(\lambda=10^{-4}\).  For either of these two step indices,
+condition on the departure vertex, which specifies the anchor \(x\)
+and the departing row \(s\).  Given that vertex, the history before
+the step and the next transition are independent.  We can therefore
+first sample a conditional history for each possible departure vertex,
+then draw a single edge independently with probability proportional
+to its weight.  The chosen step has a prescribed direction between the
+two sides.  Use the sampled history at the departure vertex of the edge,
+with \(Q_{a-1}\) read in forward order.
+
+By \eqref{pw:history} and Markov's inequality, the expected fraction
+of edge weight violating \(F_a\le\exp(\lambda R)\) is at most
+\(80\rho/\lambda+o(1)\).  Once the histories have been fixed,
+\(\gcd(\alpha_a,Q_{a-1})\) has at most \(\exp(o(R))\) possible values
+at each vertex.  The same prime count used before \eqref{pw:cancel}
+applies, now with the fixed integer \(Q_{a-1}\le N^{0.1}\).
+It follows that the successful edges at that vertex have
+at most \(\exp((\lambda+o(1))R)\) choices for \(r_s=\alpha_a\).
+
+For each anchor position choose a starting side that is neither the anchor
+nor the fastest position.  The two non-anchor positions are the departure
+sides at the two chosen step indices, one at each index.
+Use separate histories for the six choices, all on the same weighted
+records.  Fix a realization with total failed fraction at most
+\(480\rho/\lambda+o(1)=0.0048+o(1)\), and discard the failures.
+The remaining total weight \(W_*\) is at least \(N^2R^{-o(1)}\).
+For every specified pair of positions and rows \(x,y\) we have obtained
+\begin{equation}\label{pw:prediction}
+  \#\{(r_x,r_y)\text{ on the remaining completions}\}
+      \le \exp((2\lambda+o(1))R).
+\end{equation}
+To get both factors we used \(x\) as anchor to restrict \(r_y\)
+and \(y\) as anchor to restrict \(r_x\).
+
+\paragraph{Prime valuations at a specified pair.}
+We still have to count the factors \(d_x,d_y\) in the slope.
+Normalize the remaining weights to probabilities \(W/W_*\).
+For each \(p\in\mathcal S\) write \(s_x(p)=\nu_p(x)\) for the
+valuation of the row, with analogous notation at \(y,z\).
+In this paragraph \(s_x(p)\) is a valuation, distinct from a
+half-width parameter.  Let \(R_p\) be the probability that the
+three valuations are not all equal.  We claim
+\begin{equation}\label{pw:second}
+   \sum_{p\in\mathcal S}R_p^2\log p\ll R,\qquad
+   \sum_{p\in\mathcal S}R_p p^{-\sigma}\ll R^{3/4},
+   \qquad \sigma=\tfrac12-\tfrac1{800}.
+\end{equation}
+For a unique minimum use the identity
+\[
+      \nu_p(d_x)=
+        \bigl(\min(s_y(p),s_z(p))-s_x(p)\bigr)_+ .
+\]
+The sum of \(\log p\) over such primes is bounded on each record by
+\(\log(d_xd_yd_z)\le6R\).
+
+For the other possibilities fix the position \(z\), and consider
+\(s_x(p)=s_y(p)<s_z(p)\).  Draw the pair \(x,y\) with its marginal
+law, then draw two independent completions from its conditional law.
+The probability that the two slopes agree is at most
+\[
+     \frac{N^2}{W_*}\exp(-0.001R+o(R)).
+\]
+Indeed for a given pair the sum of squared conditional slope
+probabilities is bounded by the largest such probability.
+After multiplying by the pair probability, \eqref{pw:slope} with
+\(D=1\) gives the bound per pair.  The contribution of equal slopes
+remains negligible even after multiplication by
+\(\sum_{p\in\mathcal S}\log p\), by \eqref{pw:support}.
+For different slopes, every prime with the displayed valuation
+pattern in both records divides the nonzero integer
+\(h_xh'_y-h_yh'_x\).  To see this, divide both relations on the
+speeds by \(p^{s_x(p)}\) and reduce modulo \(p\).  The known pair
+has two unit coordinates, and the term at the missing position
+vanishes in both relations.  The logarithm of the absolute determinant
+is at most \(4R+\log 2\).
+For each prime the probability of the pattern in both records is at
+least the square of its marginal probability, by conditional
+independence and Jensen's inequality.  Combining the three possible
+positions with the unique minimum case proves the first bound in
+\eqref{pw:second}.
+
+For \(p\le R^{30}\) use Cauchy--Schwarz.  This gives
+\[
+   \sum_{p\le R^{30},\,p\in\mathcal S}R_p p^{-\sigma}
+   \ll R^{1/2}\left(\sum_{2\le n'\le R^{30}}(n')^{-2\sigma}\right)^{1/2}
+   \ll R^{1/2+15(1-2\sigma)} .
+\]
+The rest is \(O_{C_0}(R^{14-30\sigma})\) by \eqref{pw:support},
+proving the second bound.
+
+\paragraph{A partition by the most frequent valuations.}
+Each specified pair of vertices has probability at most
+\(4K_0/W_*\le N^{-2}R^{o(1)}\).
+Apply \cite{base},
+\BaseFile{proofs/main-theorem/27-large-logarithmic-part.tex}{Modes on weighted blocks},
+with scale \(R\) and disjoint copies of the three positions as vertex
+sets.  For clarity we give the partition argument.  Begin with all
+vertices in one block, and put \(\kappa=(\log R)^{-3}\).  Discard
+blocks with fewer than \(N/R\) vertices.  In any other block, if a
+split into nonempty parts \(S_1,S_2\) has crossing mass below
+\(\kappa\min(|S_1|,|S_2|)/N\), remove the crossing records and
+continue separately on both sides.  Here crossing records are those
+currently inside the block that use both sides of the split.
+Use the original probabilities without renormalizing.
+
+Charging a split equally to the vertices of its smaller side costs
+at most \(\kappa/N\) per vertex.  Each vertex incurs this charge
+\(O(\log R)\) times, since its block then at least halves in size.
+The internal masses of the discarded blocks of sizes \(b\) sum
+to at most \(N^{-2}R^{o(1)}\sum b^2\le 3R^{-1+o(1)}\) by the pair
+bound.  Hence the retained records, each contained in one final
+block, have probability \(1-o(1)\).
+
+For each prime \(p\in\mathcal S\), let \(m_p\) be a most frequent
+valuation in a block, chosen once for the entire block.  Each class
+with a different valuation has at most half the vertices of its
+block.  Splitting off such a class crosses mass at least \(\kappa/N\)
+times its size.  Summing over classes and blocks counts each record
+with nonconstant valuations at most three times.  Thus at most
+\(3N R_p/\kappa\) retained vertices differ from their block's \(m_p\).
+The pair bound shows that the probability of a retained record
+having at least two such vertices is at most \(R^{o(1)}R_p^2\).
+By \eqref{pw:second} and Markov's inequality, after discarding
+\(o(1)\) further probability every record satisfies
+\begin{equation}\label{pw:modes}
+   \sum_{\substack{p\in\mathcal S\\
+          \text{at least two valuations differ from }m_p}}
+             \log p\le R^{1+o(1)} .
+\end{equation}
+For example one may take the expectation bound \(R^{1+o(1)}\)
+times \(\log R\) as the threshold.  By the second part of
+\eqref{pw:second}, after another loss of \(o(1)\) probability we
+also have, for every ordered pair on a remaining record,
+\begin{equation}\label{pw:sum}
+     \sum_{p\in\mathcal S:\,s_x(p)<s_y(p)} p^{-\sigma}\le R^{7/8}.
+\end{equation}
+Indeed the expectation of each sum is \(O(R^{3/4})\).
+
+\paragraph{Choosing which pair to specify.}
+For each of the three positions write \(d_x=d_x^+d_x^-\), putting the
+full power of \(p\) in \(d_x^+\) if \(s_x(p)\ge m_p\), and in \(d_x^-\)
+otherwise.  On each record choose a position \(z\) for which
+\(D=d_z^+\) is largest, breaking ties in a fixed order.  Fix the
+other two positions and their rows \(x,y\).  They determine the
+block and all its \(m_p\).
+
+The primes of \(D\) are in the set
+\[
+   \{p\in\mathcal S:s_x(p)>m_p,\ s_y(p)>m_p\}.
+\]
+This set is known from the pair and has logarithmic sum at most
+\(R^{1+o(1)}\) by \eqref{pw:modes}.  The primes of \(d_x^-\)
+belong to another known set,
+\[
+   \{p\in\mathcal S:s_x(p)<m_p,\ s_y(p)>s_x(p)\}.
+\]
+On a completion of this pair, every prime in the latter set either
+has its unique minimum at \(x\), hence divides \(d_x\), or satisfies
+\(s_z(p)\le s_x(p)<m_p\).  Its logarithmic sum is therefore at most
+\(2R+R^{1+o(1)}\).  The same argument holds for \(d_y^-\).
+
+Each of \(D,d_x^-,d_y^-\) now has at most \(\exp(o(R))\) possible
+values.  In fact, for a set \(\mathcal P\) with
+\(\sum_{p\in\mathcal P}\log p\le R^{1+o(1)}\), the number of
+positive integers up to \(\exp(2R)\) supported on \(\mathcal P\)
+is bounded for every fixed \(0<b<1\) by
+\[
+   \exp(2bR)\prod_{p\in\mathcal P}(1-p^{-b})^{-1}
+                 \le \exp(2bR+o_b(R)).
+\]
+The logarithm of the product is
+\(O_b(|\mathcal P|^{1-b})=o_b(R)\).  Let \(b\) decrease to zero.
+
+Given \(D\), we have \(d_x^+\le D\), and every prime in it satisfies
+\(s_x(p)<s_y(p)\).  By \eqref{pw:sum} the same product estimate at
+exponent \(\sigma\) gives at most \(D^\sigma\exp(O(R^{7/8}))\)
+possibilities.  The bound for \(d_y^+\) is identical.  Combining these
+counts with \eqref{pw:prediction}, and allowing both signs, gives at
+most
+\[
+       D^{2\sigma}\exp((2\lambda+o(1))R)
+\]
+slopes \(h_x/h_y\) for this \(D\).  Each slope costs at most
+\eqref{pw:slope}, because \(D\mid d_z\mid h_z\).
+Since \(2\sigma=0.9975<0.999\) and \(2\lambda=0.0002\), the total
+weight per pair, including all \(\exp(o(R))\) choices for \(D\), is
+at most
+\[
+             \exp((-0.0008+o(1))R).
+\]
+Summing over three choices of the missing position and at most
+\(N^2\) pairs contradicts the remaining weight
+\((1-o(1))W_*\ge N^2R^{-o(1)}\).  This rules out the intermediate
+range and proves \eqref{pw:target}.
+\end{proof}

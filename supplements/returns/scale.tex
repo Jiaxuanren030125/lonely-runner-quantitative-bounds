@@ -1,0 +1,1301 @@
+\section{Small relations at large pair heights}\label{sc:section}
+
+The estimate in this section is independent of the return lists.
+Its use in a union over many entries is that the small relations
+can be removed once, before making any choice of entry.
+
+\begin{lemma}\label{lem:scale}
+Let \(V\) have at most \(N\) distinct positive integer speeds.
+Allow arbitrary sizes and a common divisor. For ordered triples \(e\)
+of distinct speeds take nonnegative measurable weights \(\pi_e(t)\)
+on the circle. Require that at every point of positive weight all
+three rows \(v\) satisfy \(|vt-m_v|\le 1/N\) with nearest integers
+\(m_v\), and that the three centres \(m_v/v\) are distinct modulo one.
+For any two specified positions and rows, suppose the sum of weights
+of all completions is at most a fixed \(K_0\) almost everywhere.
+Use
+\[
+ L(x,y)=\frac{\max(x,y)}{\gcd(x,y)},\qquad
+ L_*(e)=\max_{\{x,y\}\subset e} L(x,y).
+\]
+Let \(H=H(e,t)\) be the maximum absolute coordinate of the primitive
+integer normal to the speed vector and the vector of nearest integers.
+Fix \(0<b<1/2\) and \(\tau>0\), and set \(L=\log N\).
+On the support of the weights define
+\[
+ \mathcal D=\{(e,t):L_*(e)\ge N^{1+\tau},\quad H(e,t)\le \exp(L^b)\}.
+\]
+Then
+\begin{equation}\label{sc:tight}
+ \lim_{M\to\infty}\limsup_{N\to\infty}
+ \sum_e\int_{\{t:(e,t)\in\mathcal D,\ H(e,t)\ge M\}}\pi_e(t)\,dt=0 .
+\end{equation}
+If two rows of every contributing triple belong to a common set
+\(X\subseteq V\) with \(E_+(X)=o(N^3)\), where additive energy
+counts ordered equal-sum quadruples, then
+\begin{equation}\label{sc:small}
+             \sum_e\int_{\{t:(e,t)\in\mathcal D\}}\pi_e(t)\,dt=o(1).
+\end{equation}
+The application in Lemma~\ref{lem:power} takes \(\tau=1/2\) and
+\(b=1/4\). The small-relation estimate is used once for the entire
+union, independently of the number of list entries.
+\end{lemma}
+
+We give the proof in several steps. The fractional power \(b<1/2\)
+enters in a comparison of volumes in a quotient lattice. To obtain
+that comparison we first cover many rows with short linear expressions
+and a list of translations. Where short linear dependencies exist,
+we can dispense with the list. On the remaining triples, the number of
+translations controls the number of coefficients obtainable at the
+end of a walk. This permits a separate treatment of parallel vectors
+in a less restrictive representation.
+
+\subsection{Bounds at the original time}\label{sc:time}
+
+In this proof \(x,y,z\) denote the three rows in any specified order.
+We use a row as a subscript within a triple, writing the actual
+normal as \(h\). All three entries are nonzero by distinctness of
+centres. We have
+\[
+              \sum_{v\in e}h_v v=\sum_{v\in e}h_v m_v=0 .
+\]
+For this argument only, replace \(h\) by \(-h\) when needed to
+make its first entry positive. This leaves \(H\) and both relations
+unchanged. Restrict the weights to \(\mathcal D\), or to
+any further measurable subset of it. Each ordered triple now has at
+most one such normal. Indeed, the cross product of two independent
+normals would be a nonzero integer multiple of the primitive speed
+vector, giving \(L_*(e)\le 2\exp(2L^b)\), a contradiction for large
+\(N\). Hence \(H=H_e\) is fixed on each remaining triple.
+Moreover, writing \(x/y=a/d\) in lowest terms gives
+\[
+             \frac{z}{y}=-\frac{h_x a+h_y d}{h_z d}.
+\]
+Using also the formula for \(z/x\), every used pair satisfies
+\begin{equation}\label{sc:height}
+                L(x,y)\ge L_*(e)/(2H_e)\ge N^{1+\tau/2}.
+\end{equation}
+
+Let \(W_e\) be \(N^2\) times the integral of the restricted weight.
+Fix \(x,y\) in specified positions. For integers
+\(\alpha,\beta,q\) with \(q\ge1\), \(\gcd(\alpha,\beta,q)=1\)
+and \(q\mid\alpha x+\beta y\), the simultaneous hits with distinct
+centres and \(q\mid\alpha m_x+\beta m_y\) have measure at most
+\(4/(qN^2)\).
+This is the off-centre estimate in
+\BaseFile{proofs/main-theorem/24-fixed-ratios.tex}{Two phases modulo an integer}
+of \cite{base}, with the closed square \([-1,1]^2\).
+The case \(q=1\) bounds a pair's total weight. Taking the missing
+coefficient of magnitude \(H_e\) for the modulus and using primitivity
+bounds the weight of one triple. Thus
+\begin{equation}\label{sc:mass}
+       \sum_{e:\,x,y\ \mathrm{fixed}}W_e\le 4K_0,\qquad
+                          W_e\le 4K_0/H_e .
+\end{equation}
+In particular an unordered pair has total weight at most
+\(C=24\max(1,K_0)\), a row has weighted degree at most \(CN\),
+and the total weight is \(O_C(N^2)\).
+
+At each stage choose positive integers \(D_v\), common to every
+position occupied by row \(v\) within the current family. Write
+\begin{equation}\label{sc:factor}
+ \begin{gathered}
+       z_v=D_v\,v,\qquad h_v=D_v f_v,\qquad
+       f_v\in\mathbb Z,\quad 1\le |f_v|\le e^S,\qquad
+       \sum_{v\in e} f_v z_v=0,\\
+                      S\longrightarrow\infty,\qquad S\le L^b .
+ \end{gathered}
+\end{equation}
+The entries of \(f\) can depend on the triple. For fixed \(x,y\),
+completions satisfying \(q\mid f_z\) and having a single class of
+\((f_x,f_y)\) modulo \(q\) up to a common unit have
+\begin{equation}\label{sc:class}
+                            \sum W_e\le 4K_0/q .
+\end{equation}
+Indeed, the pairs \((h_x,h_y)\) remain in one such class on
+multiplication of the coordinates by \(D_x,D_y\). Each resulting
+pair is primitive modulo \(q\), since \(q\mid h_z\). The two
+relations on \(h\) give the speed and nearest-integer congruences
+for a representative of that class. Apply the pointwise capacity
+on this common event before integrating. The same estimate holds
+for a fixed rational slope \(f_x/f_y\), because \(f\) is primitive
+and \(\gcd(f_x,f_y)\) is then coprime to \(q\).
+
+\subsection{Reduction of the coefficient bound}\label{sc:reduction}
+
+Choose constants satisfying
+\[
+ 0<\theta<10^{-3},\qquad b(2+6\theta)<1,\qquad
+ \zeta=\theta/20,\qquad \epsilon=(\log S)^{-8},\qquad Y=S^{1-\zeta}.
+\]
+The implied constants below may depend on \(K_0,b,\tau,\theta\).
+Terms \(S^{a+o(1)}\) in upper bounds allow fixed powers of \(\log S\).
+In particular, by \eqref{sc:height},
+\begin{equation}\label{sc:margin}
+                \log(L(x,y)/N)>S^{2+6\theta}
+\end{equation}
+for every used pair and all sufficiently large \(N\).
+
+\begin{proposition}\label{sc:step}
+Under \eqref{sc:factor}, discard weight \(O(\epsilon N^2)\) and
+partition the remaining triples into at most three families.
+In each family there are positive integers \(E_v\), one per row,
+such that
+\begin{equation}\label{sc:gain}
+             E_v\mid f_v,\qquad \log|f_v/E_v|\le Y
+\end{equation}
+on every incident triple. If \(S\le L^{3/10}\), one family suffices.
+
+More generally, retain the hit, centre and capacity hypotheses
+and \eqref{sc:factor} with \(S\to\infty\) but no upper bound on
+\(S\) or \(H_e\). Assume that each ordered triple has one fixed
+primitive normal up to sign on the support of its weight, and
+impose \eqref{sc:margin} directly. Then the conclusion with up
+to three families holds for any fixed \(0<\theta<10^{-3}\).
+In this version one family suffices whenever
+\begin{equation}\label{sc:large-margin}
+       S^3(\log S)^{34}=o\left(\min_{x,y}\log(L(x,y)/N)\right),
+\end{equation}
+where the minimum runs over used pairs.
+\end{proposition}
+
+We prove Proposition~\ref{sc:step} next. Some of the ingredients in
+\BaseFile{proofs/main-theorem/25-rational-vectors.tex}{Common rational vectors for short relations}
+and \BaseFile{proofs/main-theorem/28-subpower-coefficients.tex}{Tightness of the subpower coefficients}
+of \cite{base} are used below with different ranges of parameters.
+We give the construction and the estimates in these ranges, invoking
+only the individual lemmas specified in the proof.
+
+\subsection{Initial generators and translations}\label{sc:translations}
+
+\paragraph{Partition into expanding parts.}
+Set \(\ell=10S/\epsilon\). Discard a triple if some
+\(D_v<e^{-10S}\max_{u\in e}D_u\). For fixed other rows \(x,y\)
+put \(B'=\max(D_x,D_y)\). Each of at most \(8e^{3S}\) choices of
+the signed \(f\)'s fixes \(z_v\). Each \(D_v\) then fixes the
+original row \(v\). There are at most \(B'e^{-10S}\) choices of
+\(D_v\), each with weight \(O_C(1/B')\) by \eqref{sc:mass}.
+The total cost is \(O_C(N^2 e^{-7S})\).
+
+Partition the \(\log D_v\) axis into half-open intervals of length
+\(\ell\). A uniform random offset modulo \(\ell\) separates the
+rows of a surviving triple with probability at most \(\epsilon\).
+Fix an offset for which discarding all such triples costs
+\(O_C(\epsilon N^2)\). In each interval take \(B\) to be its maximum
+multiplier and put \(M_0=N/B\). Thus \(Be^{-\ell}\le D_v\le B\),
+and a value \(z_v\) has at most \(B\) preimages. Remove values with
+fewer than \(B e^{-2\ell}\) preimages in the interval. For fixed other
+rows there are at most \(8e^{3S}\) possible values as before. Each
+preimage has weight \(O_C(e^\ell/B)\) in that completion, so the
+cost is \(O_C(N^2 e^{3S-\ell})\). At most \(M_0e^{2\ell}\)
+different values now occur in the interval.
+
+Repeatedly remove any row of weighted degree less than \(\epsilon N\)
+or split a current part across a cut \(S_1,S_2\) with crossing weight
+less than \(\epsilon |S_1||S_2|\), discarding all crossing triples.
+Start with one part per interval. Each row is removed at most once
+and each pair is separated at most once, so these operations cost at
+most \(2\epsilon N^2\). Each nonempty final part \(P\) satisfies
+\begin{equation}\label{sc:expansion}
+ \begin{gathered}
+   |P|\ge \epsilon N/C,\qquad W(P)\ge\epsilon N |P|/3,\\
+   W(U,P\setminus U)\ge\epsilon |U|\,|P\setminus U|
+                         \qquad(U\subseteq P).
+ \end{gathered}
+\end{equation}
+Here the weights count each internal or crossing triple once.
+The first inequality uses the bound \(C|P|\) on internal degrees.
+
+\paragraph{A common set of generators on many rows.}
+Fix \(P\), keeping \(B,M_0\) from its interval. For this paragraph
+only, omit rows whose value occurs fewer than \(Be^{-4\ell}\)
+times in \(P\). There are at most \(Ne^{-2\ell}\) omitted rows
+by the preceding bound on distinct values. Their incident weight
+is \(O_C(N^2e^{-2\ell})\), leaving \(\gg_C\epsilon^2N^2\)
+weight. By \eqref{sc:mass} the first two positions yield
+\(\gg_C\epsilon^2N^2\) distinct ordered pairs of rows. Take one
+triple for each such pair, keep a most frequent signed coefficient
+tuple, and pass to pairs of values at a cost of at most \(B^2\)
+in multiplicity. The resulting simple bipartite graph has
+\(\gg_C\epsilon^2e^{-3S}M_0^2\) edges. Its two vertex sets and its
+set of labels
+\[
+           z_x+(f_y/f_x)z_y=-(f_z/f_x)z_z
+\]
+each have size at most \(m_0=\lceil M_0e^{2\ell}\rceil\).
+Writing the number of edges as \(\rho m_0^2\), we have
+\(\log(1/\rho)=O_C(\ell)\). Indeed the nonempty part gives
+\(M_0e^{2\ell}\ge1\) by the bound on distinct values, so
+\(m_0\le 2M_0e^{2\ell}\) even for large \(B\).
+
+By \BaseFile{proofs/main-theorem/23-energy-decomposition.tex}{Four-step walks}
+in \cite{base}, there is a set \(A_0\) of left values with
+\[
+ |A_0|\ge 3\rho m_0/8,\qquad
+ |A_0-A_0|\le 2^{18}\rho^{-7}m_0 .
+\]
+The hypotheses hold since \(f_y/f_x\) is fixed, rational and nonzero.
+Now \(\log(3|A_0-A_0|/|A_0|)=O_C(\ell)\).
+Apply \BaseFile{proofs/main-theorem/25-rational-vectors.tex}{Extraction in the integers}
+in \cite{base} with its parameter \(T=1\).
+A single translated integer progression of rank \(O_C(\ell)\)
+and volume at most \(M_0\exp(O_C(\ell\log(2\ell)))\) contains
+at least \(M_0\exp(-O_C(\ell\log(2\ell)))\) of these values.
+Use its translation as one more generator of half-width one.
+With the lower multiplicity bound in \(P\), we obtain an integer
+vector of generators \(\omega\) and integer half-widths \(L_j\ge1\)
+such that
+\begin{equation}\label{sc:start}
+ \begin{gathered}
+ d=\dim\omega=O_C(\ell),\qquad
+ \prod_j L_j\le M_0\exp(O_C(\ell\log(2\ell))),\\
+ z_v=a_v\cdot\omega,\qquad a_v\in\mathbb Z^d,\quad |a_{v,j}|\le L_j
+   \quad\text{on an initial set of rows }U,\\
+             |U|\ge N\exp(-O_C(\ell\log(2\ell))).
+ \end{gathered}
+\end{equation}
+Restore the full part and the triples of \eqref{sc:expansion}.
+
+\paragraph{Extension using several translations.}
+Whenever we need the construction with up to three families,
+we first keep this same set of generators.
+Call the rows already expressed \(U\), and let \(T=P\setminus U\).
+While \(|T|>\epsilon|P|\), assign each crossing triple to one
+\(x\in U\) and one \(y\in T\). Write \(z\) for its third row.
+Each \(y\) receives weight at most \(C|U|\), so at least
+\(\epsilon|T|/(2C)\) rows \(y\) receive at least
+\(\epsilon |U|/2\) each. For each of these \(y\) there are at
+least \(\epsilon |U|/(2C)\) possible \(z\)'s, by the pair bound.
+Sample
+\[
+                   m=\left\lceil\frac{4C|P|}{\epsilon|U|}\right\rceil
+\]
+rows independently and uniformly from \(P\). The probability of
+missing all candidates for such a \(y\) is at most \(e^{-2}\).
+Fix a sample covering at least \(\epsilon |T|/(4C)\) rows \(y\),
+and for each choose one of the assigned triples. Use
+\[
+                    z_y=-\frac{f_x z_x+f_z z_z}{f_y}
+\]
+to give \(y\) an expression. In doing so put the term involving
+the sampled value \(z_z\) wholly into the translation. Thus if
+\(z_x=\beta_x+a_x\cdot\omega/n_x\), the new translation is
+\(-(f_x\beta_x+f_z z_z)/f_y\) and the new denominator is
+\(|f_y|n_x\).
+
+Starting with zero translations, each step multiplies the number
+of possible translations by at most \(1+8e^{3S}m\).
+Denominator and numerator bounds grow by at most \(e^S\) per step.
+By \eqref{sc:start}, \(\log m=O_C(\ell\log(2\ell))\) throughout.
+The complement decreases geometrically, so
+\(O_C(\epsilon^{-1}\log(2/\epsilon))\) steps suffice.
+Omit the remaining rows in each part at total cost \(O_C(\epsilon N^2)\).
+We have fixed representations
+\begin{equation}\label{sc:list}
+ \begin{gathered}
+   z_v=\beta_v+\frac{a_v\cdot\omega}{n_v},
+   \qquad a_v\in\mathbb Z^d,\quad n_v\in\mathbb Z_{>0},\\
+   n_v,\quad \max_j |a_{v,j}|/L_j,\quad
+          \#\{\beta_v:v\in P\text{ retained}\}
+               \ \le\ \exp(S^{1+o(1)}).
+ \end{gathered}
+\end{equation}
+The bound is per part and places no restriction on the sizes of the
+rational translations.
+
+\subsection{Two constructions of rational vectors}\label{sc:vectors}
+
+\paragraph{Rows with a short dependency.}
+In this construction, for a pair \(x,y\) in the same
+part call a relation short if
+\begin{equation}\label{sc:short}
+ \begin{gathered}
+   \alpha z_x+\beta z_y=a\cdot\omega,\qquad
+   \alpha,\beta\in\mathbb Z,\quad a\in\mathbb Z^d,\\
+   0<\max(|\alpha|,|\beta|)\le U_0,\quad |a_j|\le U_0 L_j,
+                       \qquad U_0=\exp(S^{1+2\theta}).
+ \end{gathered}
+\end{equation}
+One coefficient may vanish. Take as the first family all triples
+containing a pair with such a relation. In the same definition with
+bound \(3e^S U_0\), call a row determined if it has a one-row
+expression, and link two rows if there is a relation with both
+coefficients nonzero. In every triple of the first family each
+undetermined row is linked to another row of that triple. Indeed
+we may take \(\alpha\ne0\), and elimination gives
+\[
+  (\alpha f_y-\beta f_x)z_y+\alpha f_z z_z=-f_x a\cdot\omega .
+\]
+If \(\beta\ne0\), the original pair is linked and this last relation
+either determines \(z\) or links \(y,z\). For \(\beta=0\), \(x\)
+is determined and \(y,z\) are linked.
+
+Within the first family iteratively discard triples incident to
+any undetermined row of current degree less than \(\epsilon N\).
+This costs at most \(\epsilon N^2\).
+Use the links within the remaining triples as a simple graph.
+Each used undetermined row has at least \(\epsilon N/C\) neighbours.
+For each connected component containing an undetermined row, add
+the value of one row as a generator of half-width one. There are
+at most \(C/\epsilon\) such components in each part. A shortest
+path to a determined row or to one of the added rows has length
+\(O_C(1/\epsilon)\). All its internal vertices are undetermined,
+and taking every third vertex before the endpoint gives disjoint
+neighbourhoods. Solve along such a path, starting with the expression
+at the endpoint. Each step increases the bounds on denominators and
+on numerators relative to the half-widths by a factor at most
+\(6e^S U_0\). In the enlarged generator vector \(y_0\) we therefore
+have expressions
+\begin{equation}\label{sc:rational}
+  z_v=a_v\cdot y_0/n_v,\qquad
+  n_v,\quad \max_j |a_{v,j}|/L_j \ \le U_1 ,
+\end{equation}
+with integer numerators, positive integer denominators,
+\(U_1=\exp(S^{1+3\theta})\), and \(\dim y_0\le S^{1+o(1)}\).
+The original bound on the product of half-widths is unchanged.
+
+\paragraph{A second construction.}
+For triples outside the first family retain \eqref{sc:list} and
+the absence of \eqref{sc:short} as additional information.
+Apply the construction up to and including \eqref{sc:start}
+afresh to these triples, with the same \(D_v\) and \(S\).
+The new parts may differ. Under \eqref{sc:large-margin} use this
+second construction alone on the full family, starting with
+\eqref{sc:start} and without forming \eqref{sc:list}.
+
+To extend the expressions, assign the crossing triples as before.
+Some single row \(z\) is the third row of assignments of weight
+at least \(\epsilon|U||T|/|P|\), where \(U,T\) are the expressed
+and unexpressed sets. This gives at least
+\(\epsilon\min(|U|,|T|)/(2C)\) new rows \(y\).
+Add \(z_z\) as one generator of half-width one, and use the same
+formula for \(z_y\), now without translations. Keep the first
+expression chosen for each row. Until \(|U|\ge |P|/2\) the set
+\(U\) grows by a factor at least \(1+\epsilon/(2C)\).
+Thereafter its complement shrinks by a factor at most
+\(1-\epsilon/(2C)\). Stop at \(|T|\le\epsilon|P|\), and discard
+the unexpressed rows. There are
+\[
+ O_C\big(\epsilon^{-1}(\ell\log(2\ell)+\log(2/\epsilon))\big)
+                     =O_C(S(\log S)^{17})
+\]
+steps, each increasing the bounds in \eqref{sc:rational} by at
+most \(2e^S\). We again have \eqref{sc:rational}, this time with
+\(\log U_1=O_C(S^2(\log S)^{17})\) and dimension
+\(O_C(S(\log S)^{17})\). The cost of all deletions in either
+construction is \(O_C(\epsilon N^2)\).
+
+\paragraph{The quotient lattice.}
+Write \(d=\dim y_0\) in either construction and put \(U_2=3e^S U_1^3\).
+In each part impose all remaining triples simultaneously as the
+integer constraints
+\[
+        r_e=\sum_{v\in e} f_v a_v
+                      \prod_{u\in e\setminus\{v\}} n_u .
+\]
+They satisfy \(r_e\cdot y_0=0\) and \(|r_{e,j}|\le U_2L_j\).
+The vector \(y_0\) is nonzero since the values \(z_v\) are positive.
+Use the \BaseFile{proofs/main-theorem/25-rational-vectors.tex}{quotient lattice lemma}
+of \cite{base}, in the subsection on integer coordinates in a
+quotient lattice, with half-widths \(L_j\) and bound \(U_2\).
+It gives an integer homomorphism \(\Pi\) killing the constraints,
+and a linear functional \(\varphi\) with
+\(\varphi(\Pi a)=a\cdot y_0\).
+Set
+\[
+  w_v'=\Pi a_v,\qquad X_v=w_v'/n_v,\qquad
+  \varphi(X_v)=z_v,\qquad \sum_{v\in e} f_v X_v=0 .
+\]
+Here \(w_v'\) is an integer vector. All these numerators lie in a
+box \(\mathcal B\) of dimension \(q\le d\) and integer half-widths
+\(M_j\ge1\), with
+\[
+ |\mathcal B|\le (5\sqrt d\,U_2)^q 4^{q(q-1)/2}
+                       (\sqrt d\,U_2)^d\prod_j L_j .
+\]
+Each \((w_v',n_v)\) fixes \(z_v\), which has at most \(B\) preimages.
+Hence the maximum multiplicity \(F\) of an integer vector is at
+most \(B U_2\). By \eqref{sc:start},
+\begin{equation}\label{sc:box}
+ \log\frac{B U_2|\mathcal B|}{N}
+ \ll_C
+ \begin{cases}
+ S^{2+4\theta} &\text{in the first construction},\\
+ S^3(\log S)^{34} &\text{in the second}.
+ \end{cases}
+\end{equation}
+Indeed the logarithmic cost beyond \(\log M_0\) for the box,
+including the factor \(U_2\), is
+\(O_C(d\log(2dU_2)+d^2+\ell\log(2\ell))\).
+
+For parallel \(X_v,X_u\), use a common nonzero coordinate \(j\).
+Applying the functional gives
+\[
+       \frac{v}{u}=\frac{w'_{v,j} n_uD_u}{w'_{u,j} n_vD_v},
+              \qquad L(v,u)\le M_j U_2 B .
+\]
+This contradicts \eqref{sc:margin} in the first construction.
+In the second it contradicts \eqref{sc:large-margin} whenever
+that additional hypothesis is available. For \(S\le L^{3/10}\)
+in the original setting, \eqref{sc:height} gives
+\eqref{sc:large-margin} since \(S^3(\log S)^{34}=o(L)\).
+As the three coefficients are nonzero, any parallel pair within
+a triple forces all three vectors to be parallel.
+In the second construction take the triples with no parallel pair
+as the second family and the parallel triples as the third.
+The third family can occur only when we use both constructions.
+All triples in it retain the original representations
+\eqref{sc:list} and the absence of \eqref{sc:short} in the original
+parts. Within each construction, the spaces for different parts
+can be combined by direct sum.
+
+\subsection{Prime divisors of the represented values}\label{sc:sieve}
+
+Write \(X_v=g_vY_v\), with \(g_v>0\) rational and \(Y_v\) a
+primitive integer vector. Use \(\sigma_v(p)=\nu_p(g_v)\) and
+\(G_{xy}=\gcd(z_x,z_y)\). After deletions of total weight
+\(o(N^2 S^{-10})\) we can impose
+\begin{align}
+ \sum_{\substack{p\le e^S\\ \sigma_v(p)\ne0}}\log p
+      &\le S^{20}, \label{sc:rowsupport}\\
+ \sum_{\substack{p\le e^S\\p\mid Y_x\wedge Y_y}}\log p
+      &\le S^{20} \quad\text{on nonparallel pairs}.
+                                                \label{sc:wedge}
+\end{align}
+The wedge condition means divisibility of all two-by-two minors.
+On parallel pairs \(Y_x=Y_y\), since both are primitive and
+\(\varphi(X_x),\varphi(X_y)>0\). Thus \(z_x/z_y=g_x/g_y\), and
+\begin{equation}\label{sc:parallel}
+          \sum_{\substack{p\le e^S\\p\mid z_x/G_{xy}}}\log p
+                                    \le 2 S^{20}.
+\end{equation}
+We also impose, for all nonzero integers \(a,d\) of absolute value
+at most \(e^S\) with \(a z_x+d z_y\ne0\), the bound
+\begin{equation}\label{sc:linear}
+    \sum_{\substack{p\le e^S\\p\mid (a z_x+d z_y)/G_{xy}}}\log p
+                                    \le S^{20}
+                  \qquad\text{on parallel pairs}.
+\end{equation}
+
+Here are details of the deletions. For a nonzero integer \(m\) put
+\(\omega_S(m)=\sum_{p\le e^{2S},\ p\mid m}\log p\).
+For the squarefree integers \(Q\) supported on primes \(p\le e^{2S}\)
+in the interval \((\exp(S^{12}),\exp(S^{12}+2S)]\),
+\begin{equation}\label{sc:recip}
+   \sum_Q \frac1Q
+       \le e^{-S^{11}}\prod_{p\le e^{2S}}(1+p^{-1+1/S})
+       \le \exp(-S^{11}+O(S)).
+\end{equation}
+The last bound follows from \(p^{1/S}\le e^2\) and the harmonic
+sum. Whenever \(\omega_S(m)>S^{12}\), a first partial product
+of the distinct primes gives such a divisor \(Q\).
+
+For a uniform box point the probability that any specified coordinate
+is nonzero and divisible by \(Q\) is at most \(1/Q\).
+Remove points with a nonzero coordinate of \(\omega_S>S^{12}\).
+As \(g_v=\gcd(w'_{v,1},\ldots,w'_{v,q})/n_v\), the remaining
+points satisfy \eqref{sc:rowsupport} by
+\(S^{12}+\log U_2\le S^{20}\).
+
+For two independent uniform box points consider a nonzero minor.
+If the longer half-width of its two coordinates is at most
+\(\exp(S^{12}+2S)\), the logarithm of the absolute minor is
+less than \(3S^{12}\). Otherwise take an entry in the longer
+coordinate as variable, choosing it so that its coefficient in the
+minor is nonzero. There are only two choices. The coefficient is
+a signed shorter entry, with \(\omega_S\le S^{12}\) on the
+remaining points. If the minor has \(\omega_S>3S^{12}\), it has
+a divisor \(Q\) as above coprime to the coefficient. Given the
+other entries, the variable must lie in one residue class modulo
+\(Q\), costing at most \(2/Q\) in the full coordinate interval.
+A nonparallel pair has some nonzero minor, which suffices for
+\eqref{sc:wedge} since passing to the primitive vectors only removes
+factors.
+
+For \eqref{sc:linear}, parallelism gives at a common nonzero
+coordinate \(j\)
+\[
+ (n_y w'_{x,j},n_x w'_{y,j})
+     =m'(z_x/G_{xy},z_y/G_{xy}),\qquad m'\in\mathbb Z\setminus\{0\}.
+\]
+Consequently the integer under test divides the nonzero integer
+\(a n_y w'_{x,j}+d n_x w'_{y,j}\).
+Count all choices of \(a,d,n_x,n_y,j\), at most
+\(\exp(S^{2+o(1)})\) in the second construction.
+If \(M_j\le\exp(S^{12}+2S)\), the last integer has logarithmic
+absolute value less than \(3S^{12}\). Otherwise a violation of
+\eqref{sc:linear} leaves, even after excluding the primes of
+\(a n_y\), enough prime divisors to form \(Q\). With \(w'_{y,j}\)
+fixed, the coordinate \(w'_{x,j}\) again lies in one class modulo
+\(Q\).
+
+To count original rows relative to \(N\), multiply the exceptional
+fraction of box points by \(F|\mathcal B|/N\). For pairs relative
+to \(N^2\), use its square. By \eqref{sc:box} their logarithmic
+costs are \(O_C(S^3(\log S)^{34})\). The bound \eqref{sc:recip}
+absorbs these factors, all parameter choices, the choices of
+coordinates, and the \(O_C(1/\epsilon)\) parts in each construction.
+This gives \(o(NS^{-10})\) exceptional rows and \(o(N^2S^{-10})\)
+exceptional pairs. The original degree and pair bounds justify the
+claimed weight loss.
+
+\subsection{Divisor bounds after rescaling the rows}\label{sc:divisors}
+
+For each family separately, set
+\begin{equation}\label{sc:remainder}
+    b_z=\prod_{p\le e^S}
+             p^{(\min(\sigma_x(p),\sigma_y(p))-\sigma_z(p))_+},
+                     \qquad R_z=f_z/b_z
+\end{equation}
+and define the other two entries by permutation. We use \(R_z\)
+for this signed factor to distinguish it from the quotient of an
+original coefficient by a speed gcd. Suppress \(p\) in the
+valuations and put \(m=\min(\sigma_x,\sigma_y)\).
+Since the smallest coordinate valuation of \(X_z\) is \(\sigma_z\),
+the vector relation implies \(\sigma_z+\nu_p(f_z)\ge m\).
+Thus \(b_z\mid f_z\). If \(p^a\mid R_z\), \(a\ge1\), dividing
+the vector equation by \(p^m\) gives
+\[
+                f_x p^{-m}X_x+f_y p^{-m}X_y=0\pmod{p^a}.
+\]
+Here rational numbers with denominators coprime to \(p\) are
+reduced using the inverses of those denominators. At least one
+of the two vectors has a unit coordinate. If it is the first,
+\(f_y\) must be a unit at \(p\) by primitivity of \(f\), and
+this coordinate determines \(f_x/f_y\) modulo \(p^a\).
+The other case is symmetric. The Chinese remainder theorem and
+\eqref{sc:class} therefore give, on any fixed two positions and rows,
+\begin{equation}\label{sc:divisor}
+                      \sum_{e:\,q\mid R_z}W_e\le 4K_0/q .
+\end{equation}
+Only \(q\le e^S\) can occur.
+
+Call primes at most \(e^{\sqrt S}\) small. Summing
+\eqref{sc:divisor} for \(q=p^a\) with weights \(\log p\) gives
+\[
+ \sum_e W_e\sum_{v\in e}\sum_{p\le e^{\sqrt S}}
+             \nu_p(R_v)\log p
+   \ll_C N^2 \sum_{p\le e^{\sqrt S}}\frac{\log p}{p-1}
+   \ll_C N^2\sqrt S ,
+\]
+using the \BaseFile{proofs/main-theorem/24-fixed-ratios.tex}{prime sums lemma}
+in \cite{base}. Discard triples where any small-prime part
+exceeds \(\exp(S^{7/10})\), at cost \(O_C(N^2 S^{-1/5})\).
+We will repeatedly use the following count. If the larger prime
+divisors of a positive integer of size at most \(e^S\) come from a
+list of \(S^{O(1)}\) primes, its large-prime part has at most
+\(\exp(O(\sqrt S\log S))\) possibilities, since it has at most
+\(\sqrt S\) factors with multiplicity.
+
+\paragraph{Nonparallel triples.}
+If \(\sigma_x=\sigma_y\) and \(p\mid R_z\), both vectors have a
+unit coordinate after division, so both coefficients are units
+and \(p\mid Y_x\wedge Y_y\). Otherwise a valuation at \(x\) or
+\(y\) is nonzero. By \eqref{sc:rowsupport} and \eqref{sc:wedge},
+the possible prime factors of \(R_z\) for fixed \(x,y\) have total
+logarithm at most \(3S^{20}\). Use the preceding count and apply
+\eqref{sc:divisor} to each possible \(|R_z|>\exp(S^{3/4})\).
+The total cost over all pairs and positions is
+\[
+ O_C(N^2)\exp\big(S^{7/10}+O(\sqrt S\log S)-S^{3/4}\big).
+\]
+We may therefore assume \(\log|R_v|\le S^{3/4}\) for every
+coefficient in either nonparallel family.
+
+\paragraph{Parallel triples.}
+Let \(g=\gcd(z_x,z_y,z_z)\). In this family
+\begin{equation}\label{sc:ratio}
+          b_z=G_{xy}/g,\qquad
+       f_x\frac{z_x}{G_{xy}}+f_y\frac{z_y}{G_{xy}}
+                         =-R_z\frac{z_z}{g}.
+\end{equation}
+Indeed \(G_{xy}/g\) is coprime to \(z_z/g\) and divides \(f_z\)
+by the scalar relation. Its primes are at most \(e^S\), and its
+valuations agree with \eqref{sc:remainder} by \(z_x/z_y=g_x/g_y\)
+and the corresponding identities on the other pairs.
+
+We may further require
+\begin{equation}\label{sc:gcd}
+                         \log\gcd(R_x,R_y)\le S^{4/5}
+\end{equation}
+on every pair. To prove this let \(q=\gcd(R_x,R_y)\).
+Since \(q\mid f_x,f_y\), primitivity and the scalar relation
+give \(q\mid z_z/g\). Also \(q\mid h_x,h_y\), so the two original
+relations and primitivity of \(h\) give \(q\mid z\) and
+\(q\mid m_z\), where \(z\) is the original third speed. Now
+\[
+             z_z/g=\operatorname{lcm}(z_z/G_{xz},z_z/G_{yz}).
+\]
+If \eqref{sc:gcd} fails, at least one of the gcds of \(q\) with
+the two arguments of this lcm exceeds \(\exp(S^{4/5}/2)\).
+For the first argument, fix \(x,z\). By \eqref{sc:parallel} and
+the small-prime bound there are at most
+\(\exp(S^{7/10}+O(\sqrt S\log S))\) possible gcds \(d\).
+We need only those \(d\mid z\). For each, the condition
+\(d\mid m_z\) costs at most \(4K_0/d\) in weight by the same
+off-centre estimate as in \eqref{sc:mass}, with coefficients
+\((0,1)\). The other argument is handled by fixing \(y,z\).
+Summation gives \(o(\epsilon N^2)\) lost weight.
+
+Finally, whenever a specified pair of rows in specified positions
+has total weight strictly between zero and \(\epsilon\), discard
+all its completions. Repeat until every used pair has total weight
+at least \(\epsilon\). This costs at most \(3\epsilon N^2\), since
+each pair of positions and rows is charged only once.
+
+\subsection{Predicting the factors at two given rows}\label{sc:walk}
+
+In the parallel family we need a substitute for the bound on
+\(|R_v|\) obtained in the other two families. We will show that,
+after a deletion of weight \(o(\epsilon N^2)\), for any two known
+positions and rows \(x,y\) each of \(R_x,R_y\) has at most
+\begin{equation}\label{sc:choices}
+                         \exp\big(O(S^{1-\theta/3})\big)
+\end{equation}
+possible signed values. The proof uses the stationary walk method
+of \BaseFile{proofs/main-theorem/26-alternating-walks.tex}{the alternating walks argument}
+in \cite{base}. We include the estimates because the information
+at the endpoint is different here.
+
+Fix one position as anchor. For each actual anchor row \(x\), make
+a bipartite graph with one copy of \(V\) for each of the other two
+positions. Each triple gives one edge of weight \(W_e\) between
+its two other rows. Take the disjoint union over \(x\), retaining
+the anchor and the side in the name of each vertex. Let the total edge weight
+be \(W>0\), the empty case being immediate. Start at a vertex with
+probability its weighted degree divided by \(2W\). From there
+choose an incident edge with probability proportional to its
+weight and move along it. This chain is stationary and reversible,
+with probability \(W_e/(2W)\) on each orientation of an edge at
+each step. Every visited degree is at least \(\epsilon\).
+Only integrated weights enter the walk. The times of the hits on
+different edges need not agree.
+
+Put \(k=\lceil S^\theta\rceil\). For step \(a\) from \(u\) to \(v\)
+use the factors of this edge to define
+\[
+   \alpha_a=|R_u|,\qquad \gamma_a=|R_v|,\qquad
+   P_j=\prod_{a=1}^j\alpha_a,\qquad Q_j=\prod_{a=1}^j\gamma_a,
+                    \qquad P_0=Q_0=1 .
+\]
+Write \(u_0,\ldots,u_k\) for the rows on the path and \(v_0\)
+for the full starting vertex, including the anchor and the side.
+
+\paragraph{An endpoint bound.}
+Successive substitutions using \(f_x z_x+f_u z_u+f_v z_v=0\)
+give
+\[
+          z_{u_k}=A_f z_{u_0}+B_f z_x,\qquad
+          A_f=\prod_{u\to v}(-f_u/f_v).
+\]
+The product counts each step, including repeated edges.
+Both fractions have a common denominator at most \(e^{kS}\)
+and numerators of absolute value at most \(k e^{kS}\), by
+clearing the product of the incoming coefficients. The whole
+walk stays in a single original part of \eqref{sc:list}, since
+every edge contains the same actual anchor \(x\).
+Compare two paths with the same starting vertex and the same
+endpoint translation. Subtracting their equations gives
+\[
+ (A_f-A_f')z_{u_0}+(B_f-B_f')z_x
+     =\left(\frac{a_{u_k}}{n_{u_k}}
+             -\frac{a_{u'_k}}{n_{u'_k}}\right)\cdot\omega .
+\]
+After clearing the two path denominators and the two endpoint
+denominators, both left coefficients and the right coefficients
+relative to the half-widths are bounded by
+\(\exp(O(kS)+S^{1+o(1)})\le U_0\). The starting pair lies in a
+triple with no short dependency \eqref{sc:short}. Hence both
+differences on the left vanish. It follows from \eqref{sc:list}
+that each starting vertex allows at most \(\exp(S^{1+o(1)})\)
+values of \(A_f\).
+
+The correction from \(f\) to \(R\) matters here. On each step,
+\(b_u/b_v=G_{xv}/G_{xu}\) by \eqref{sc:ratio}, so
+\[
+  \frac{P_k}{Q_k}=|A_f|\,\frac{G_{x u_0}}{G_{x u_k}}
+            =|A_f|\frac{z_x/G_{x u_k}}{z_x/G_{x u_0}} .
+\]
+In particular, writing \(\operatorname{den}\) for reduced positive
+denominator, we have
+\begin{equation}\label{sc:den}
+        q=\frac{Q_k}{\gcd(P_k,Q_k)}
+          \ \bigg|\ \operatorname{den}(A_f)\,\frac{z_x}{G_{x u_0}} .
+\end{equation}
+The right side of \eqref{sc:den} uses just the candidate \(A_f\)
+and \(v_0\). Every prime in \(q\) is at most \(e^S\).
+The large-prime part uses at most \(k\sqrt S\) factors with
+multiplicity. For each \(A_f\) these factors come from a list
+of size \(O(k\sqrt S+S^{20})\), by \eqref{sc:parallel} and the
+denominator bound for \(A_f\). This leaves at most
+\(\exp(O(k\sqrt S\log S))\) candidates for that part per \(A_f\).
+
+For any fixed candidate \(d\), distribute its prime factors with
+multiplicity among the \(k\) steps. For one assignment let the
+assigned products be \(d_a\). Given the history before step \(a\),
+the anchor and the departing row are fixed. By \eqref{sc:divisor}
+and the degree bound, the probability of \(d_a\mid\gamma_a\)
+is at most \(4K_0/(\epsilon d_a)\). Applying these conditional
+bounds in sequence and summing over assignments gives
+\[
+    \Pr\big(Q_k\equiv 0\bmod d\mid v_0\big)
+        \le k^{k\sqrt S}(4K_0/\epsilon)^k/d .
+\]
+Here the only conditioning is on the starting vertex, so the bound
+applies to each candidate before the path determines \(A_f\).
+Summing over candidates, the probability that the logarithm of
+the large-prime part of \(q\) exceeds \(w\) is at most
+\(\min(1,\exp(C_2-w))\), where
+\(C_2=S^{1+o(1)}+O_C(k\sqrt S\log S)\).
+Integration and the small-prime bound show that
+\begin{equation}\label{sc:denmean}
+           \mathbb E\log q\le k S^{7/10}+C_2+1
+                                      \le k S^{1-\theta/2}.
+\end{equation}
+After averaging over starting vertices, reversibility gives the
+same estimate for the reduced numerator.
+
+\paragraph{Using the history.}
+Given the first \(a-1\) steps, the integer
+\(\gcd(\gamma_a,P_{a-1})\) has at most
+\(\exp(S^{7/10}+O(\sqrt S\log S))\) possible values.
+Indeed \(P_{a-1}\le e^{kS}\), and at most \(\sqrt S\) large prime
+factors of \(\gamma_a\) can come from it. Each candidate \(d\)
+has conditional probability at most \(4K_0/(\epsilon d)\).
+Integrating the same exponential tail gives
+\(\mathbb E\log\gcd(\gamma_a,P_{a-1})\le 2S^{4/5}\).
+The within-step gcd satisfies \eqref{sc:gcd}. Put
+\(F_a=\alpha_a/\gcd(\alpha_a,Q_{a-1})\). Then
+\begin{equation}\label{sc:cancellation}
+ \prod_{a=1}^k F_a
+   \le \frac{P_k}{\gcd(P_k,Q_k)}
+      \prod_{a=1}^k \gcd(P_{a-1},\gamma_a)\gcd(\alpha_a,\gamma_a).
+\end{equation}
+To see this, if the previous reduced fraction is \(p/q'\),
+compare valuations in
+\[
+   \gcd(p\alpha_a,q'\gamma_a)
+     \le \gcd(p,\gamma_a)\gcd(q',\alpha_a)\gcd(\alpha_a,\gamma_a)
+\]
+using \(\gcd(p,q')=1\). Use \(p\mid P_{a-1}\), \(q'\mid Q_{a-1}\)
+and multiply the resulting bounds for the growth of the numerator.
+
+By stationarity \(\mathbb E\log F_a\) is nonincreasing in \(a\).
+Deleting the first step of a segment can only increase its final
+\(F\), and the shorter segment has the law of a prefix.
+Thus \eqref{sc:denmean} and \eqref{sc:cancellation} give
+\(\mathbb E\log F_k\ll S^{1-\theta/2}\).
+Specifying the direction of the last step costs a factor of two.
+Given its departing vertex, the earlier path and the last
+transition are independent, and the earlier path can be sampled
+using the reverse chain. Sample such a history in advance for
+each possible departing vertex, computing \(Q_{k-1}\) in the
+forward order. Independently sample the final edge with probability
+\(W_e/W\) in the specified direction. This realizes the conditional
+law just described. The probability that
+\(\log F_k>S^{1-\theta/3}\) is \(O(S^{-\theta/6})\).
+
+Do this for all six choices of anchor position and direction on
+the same weighted family. Fix histories for which the sum of the
+failure weights is at most its expectation, and remove all failures.
+The cost is \(O(N^2 S^{-\theta/6})=o(\epsilon N^2)\).
+At the given departing vertex \(\gcd(\alpha_k,Q_{k-1})\) has at
+most \(\exp(S^{7/10}+O(\sqrt S\log S))\) choices by the same
+factor count. Multiplying by the possibilities for \(F_k\) and
+allowing both signs gives \eqref{sc:choices} for the factor of the
+departing row. Exchanging which of two known rows acts as anchor
+gives the assertion simultaneously for both.
+
+\subsection{Extracting a common factor on each row}\label{sc:common}
+
+Treat each of the three families separately. In every family
+\eqref{sc:choices} holds for two given rows, since in the
+nonparallel cases we even have \(\log|R_v|\le S^{3/4}\).
+For \(p\le e^S\) put
+\[
+ \lambda_p=\frac1N\#\{v\text{ used}:\sigma_v(p)\ne0\},\qquad
+ \mathcal P=\{p\le e^S:\lambda_p\ge S^{-40}\}.
+\]
+By \eqref{sc:rowsupport},
+\(\sum_p\lambda_p\log p\le S^{20}\) and
+\(\sum_{\mathcal P}\log p\le S^{60}\).
+For each \(p\le e^S\) outside \(\mathcal P\) discard triples with
+two nonzero valuations there. By \eqref{sc:mass} the total cost
+is \(O_C(N^2\sum_{p\notin\mathcal P,\ p\le e^S}\lambda_p^2)
+=O_C(N^2 S^{-20})\). Define
+\begin{equation}\label{sc:rowfactor}
+       E_v=\prod_{\substack{p\le e^S\\p\notin\mathcal P}}
+                   p^{(-\sigma_v(p))_+},\qquad
+       B_v=b_v/E_v,\qquad f_v=E_v B_v R_v .
+\end{equation}
+Indeed when at most one of three valuations is nonzero, the part
+of \(b_v\) at this prime is exactly the displayed row factor.
+The \(B_v\) are positive integers supported on \(\mathcal P\).
+Use \(E_v=1\) on unused rows.
+
+\paragraph{Small factors supported on the common primes.}
+Suppose \(\max_{v\in e}\log B_v\le Y/10\) but
+\(\log|B_z R_z|>Y\). Then \(\log|R_z|>9Y/10\), which can only
+occur in the parallel family. Fix the two other rows \(x,y\).
+Their row factors are fixed, their signed \(R_x,R_y\) have
+\(\exp(o(Y))\) choices by \eqref{sc:choices}, and \(B_x,B_y\)
+together have at most \(\exp(Y/5)\) choices. For each resulting
+\(f_x,f_y\), equation \eqref{sc:ratio} says that \(R_z\) divides
+the nonzero integer \((f_x z_x+f_y z_y)/G_{xy}\).
+By \eqref{sc:linear} and the small-prime bound, \(|R_z|\) has at
+most \(\exp(S^{7/10}+O(\sqrt S\log S))=\exp(o(Y))\) choices.
+Applying \eqref{sc:divisor} to each gives a cost of at most
+\[
+              O_C(N^2)\exp(Y/5-9Y/10+o(Y))=o(\epsilon N^2).
+\]
+This covers every choice of the failing position.
+
+\paragraph{A common range for the larger factors.}
+It remains to show that
+\(\max_{v\in e}\log B_v>Y/10\) has weight \(o(\epsilon N^2)\).
+Otherwise take a subsequence on which this weight is
+\(\gg\epsilon N^2\). Partition the maximum into intervals with
+successive endpoints in ratio \(1+1/\log S\), with lower endpoint
+denoted by \(T\). Subdivide each \(\log B_v/T\) into intervals of
+width \(1/\log S\). There are \((\log S)^{O(1)}\) classes.
+Keep a heaviest one and pass to a further subsequence, so that
+uniformly in the class
+\begin{equation}\label{sc:range}
+ \begin{gathered}
+ Y/20\le T\le S,\qquad W_*=\sum W_e\ge N^2 T^{-o(1)},\\
+ B_v=\exp((t_v+o(1))T),\qquad 0\le t_v\le1,\qquad \max_v t_v=1 .
+ \end{gathered}
+\end{equation}
+The three limiting numbers \(t_v\) are indexed by position, using
+the corresponding row to indicate that position. Call positions
+with \(t_v>0\) active. Give this class probabilities \(W_e/W_*\).
+All subsequent deletions are measured in these original probabilities.
+We have \(S\le T^{1+2\zeta}\) and
+\(\sum_{p\in\mathcal P}\log p\le T^{100}\).
+For two given rows, the two signed remainders have
+\(\exp(o(T))\) choices since \(\theta/3>\zeta\).
+
+For a prime set \(\mathcal Q\), the number of integers in
+\([1,\exp((u+o(1))T)]\) supported on it is at most
+\begin{equation}\label{sc:euler}
+     \exp\left((\lambda u+o(1))T+
+                   O_\lambda\left(\sum_{p\in\mathcal Q}p^{-\lambda}\right)
+         \right),\qquad 0<\lambda<1 .
+\end{equation}
+This follows by summing inverse \(\lambda\)-powers using the
+Euler product. For \(m\) primes the sum in the error is
+\(O_\lambda(m^{1-\lambda})\), by comparison with the positive
+integers. Fix
+\[
+       \delta=1-1/200,\qquad c=1/2-1/800,\qquad \rho=10^{-4}.
+\]
+For the full set \(\mathcal P\) we may use \(\lambda=\delta\)
+with an \(o(T)\) error. For at most \(T^{1+2\zeta+o(1)}\) primes
+we may use \(\lambda=\rho\) with the same error since
+\((1+2\zeta)(1-\rho)<1\).
+
+For fixed \(x,y\) and slope \(f_x/f_y\), enumerate the possible
+\(B_z\) on \(\mathcal P\) and use \eqref{sc:class} with
+\(q=B_z\) for each. This gives
+\begin{equation}\label{sc:slope}
+          \sum_{\text{these completions}} W_e
+             \le \exp\big((-(1-\delta)t_z+o(1))T\big).
+\end{equation}
+Neither \(E_z\) nor \(R_z\) needs to be enumerated.
+If \(z\) is the only active position, \(B_x,B_y\) and the two
+known remainders together have \(\exp(o(T))\) choices.
+Since \(E_x,E_y\) are fixed, the same holds for the slope.
+Summing \eqref{sc:slope} over the choices and at most \(N^2\)
+pairs contradicts \eqref{sc:range}.
+
+\paragraph{Two independent completions.}
+For each active \(z\), we claim
+\begin{equation}\label{sc:second}
+      \sum_{p\in\mathcal P}
+          \Pr\big(\sigma_x(p)=\sigma_y(p)<\sigma_z(p)\big)^2\log p
+                          \ll T^{1+2\zeta}.
+\end{equation}
+Draw the two rows \(x,y\) according to their marginal and then draw
+two conditionally independent completions with coefficients \(f,f'\).
+When the event in \eqref{sc:second} holds in both at \(p\), divide
+the vector equations by the common \(p\)-power of \(X_x,X_y\)
+and reduce modulo \(p\). The two coefficient pairs satisfy the same
+nontrivial linear equation, so \(p\mid f_x f'_y-f_y f'_x\).
+The fixed factors \(E_x E_y\) are units at \(p\). After removing
+them, a nonzero determinant has logarithmic absolute value at most
+\(2S+\log 2\). If the determinant vanishes, the slopes agree.
+Writing \(W_{xy,s}\) for the weight at slope \(s\) and
+\(W_{xy}=\sum_s W_{xy,s}\), the probability of agreement is
+\[
+   \frac{1}{W_*}\sum_{x,y:\,W_{xy}>0}
+              \frac{\sum_s W_{xy,s}^2}{W_{xy}}
+       \le \frac{N^2}{W_*}\exp\big((-(1-\delta)t_z+o(1))T\big)
+\]
+by \eqref{sc:slope}. Even multiplied by \(T^{100}\) this tends to
+zero. Jensen's inequality applied to the conditional probabilities
+now gives \eqref{sc:second}.
+
+At any prime in \(\mathcal P\) where one valuation is uniquely
+minimal, that prime divides \(B_v\) at the minimum. The sum of
+\(\log p\) over such primes on an edge is at most \((3+o(1))T\).
+Let \(P_p\) be the probability that the valuations at the active
+positions are not all equal. In the absence of a unique minimum,
+a difference among the active positions requires an active position
+to be the unique maximum. By \eqref{sc:second},
+\begin{equation}\label{sc:disagreement}
+                   \sum_{p\in\mathcal P} P_p^2\log p\ll T^{1+2\zeta}.
+\end{equation}
+
+\paragraph{Reading prime sets from the known vertices.}
+Apply \BaseFile{proofs/main-theorem/27-large-logarithmic-part.tex}{Modes on weighted blocks}
+in \cite{base} to the two or three active positions, using scale
+\(T\), one copy of the rows for each position, and labels
+\(\sigma_v(p)\). When only two positions are active, take their
+joint marginal. Each fixed pair has probability at most
+\(4K_0/W_*\le N^{-2}T^{o(1)}\), as required. The lemma removes
+\(o(1)\) probability and places the active vertices of each
+remaining triple in one block. For each prime \(p\) in each block
+let \(m_p\) be its modal label. This label can be read from any
+one known active vertex. The lemma with weights \(\log p\) and
+\eqref{sc:disagreement} bounds the expectation on the survivors of
+\[
+          \sum_{\substack{p\in\mathcal P\\
+              \text{at least two active labels differ from }m_p}}
+                \log p
+\]
+by \(T^{1+2\zeta+o(1)}\). By Markov's inequality with a factor
+\(\log T\), after another deletion of \(o(1)\) probability this
+sum is at most \(T^{1+2\zeta+o(1)}\) on each surviving edge.
+
+When all positions are active we need one further estimate.
+Cauchy--Schwarz up to \(T^{199}\), followed by the direct bound
+above it, yields
+\[
+     \sum_{p\in\mathcal P} P_p p^{-c}
+       \ll_c T^{1/2+\zeta}(T^{199})^{1/2-c}
+                           + T^{100-199c}
+       \ll T^{4/5}.
+\]
+Indeed \(1/2+\zeta+199/800<4/5\) and \(100-199c<4/5\).
+For each ordered pair of known rows \(x,y\), the set of primes
+in \(\mathcal P\) with \(\sigma_x<\sigma_y\) consequently has
+\(\sum p^{-c}\le T^{7/8}\) outside \(o(1)\) probability, by
+Markov's inequality. Remove the exceptional pairs in all directions.
+For such a set \eqref{sc:euler} is available with \(\lambda=c\)
+and error \(o(T)\).
+
+\paragraph{Counting complete prime powers.}
+Split \(B_v\) at each active position into two parts.
+Assign its complete power at \(p\) to the lower part if
+\(\sigma_v(p)<m_p\) and to the upper part otherwise.
+Subdivide the logarithm of each upper part divided by \(T\)
+into intervals of width \(1/\log T\). Retain a heaviest class,
+of weight still at least \(N^2 T^{-o(1)}\).
+On a subsequence the upper parts are
+\(\exp((a_v+o(1))T)\), where \(0\le a_v\le t_v\).
+
+First let all three positions be active and fix \(x,y\).
+The following sets of primes in \(\mathcal P\) depend only on this pair.
+\begin{itemize}
+ \item The lower part of \(B_x\) uses only primes with
+ \(\sigma_x<m_p\) and \(\sigma_y>\sigma_x\).
+ At any such prime either \(x\) is uniquely minimal or both \(x,z\)
+ differ from the mode. The analogous assertion holds for \(B_y\).
+ \item The upper part of the unknown \(B_z\) uses only primes with
+ \(\sigma_x>m_p\) and \(\sigma_y>m_p\).
+ Both known labels then differ from the mode.
+\end{itemize}
+These support assertions use the strict minimum in
+\eqref{sc:remainder}. Each indicated set has at most
+\(T^{1+2\zeta+o(1)}\) elements whenever there is a surviving
+completion, by the bounds for a unique minimum and for two
+deviations from the mode. We can therefore use \(\lambda=\rho\)
+for these parts in \eqref{sc:euler}. The upper part of \(B_x\)
+uses only primes with \(\sigma_x<\sigma_y\), and the upper part
+of \(B_y\) satisfies the reverse condition. Use \(\lambda=c\)
+for both and \(\lambda=\delta\) for the lower part of \(B_z\).
+The row factors \(E_x,E_y\) are fixed and their signed remainders
+have \(\exp(o(T))\) possibilities. For each resulting slope and
+value of \(B_z\), use \eqref{sc:class} with \(q=B_z\).
+Summing over at most \(N^2\) pairs and comparing the exponent of
+\(T\) with the class weight lower bound gives
+\[
+     t_z\le c(a_x+a_y)+\rho(t_x-a_x+t_y-a_y)
+                                +\delta(t_z-a_z)+\rho a_z .
+\]
+Summing over the missing position yields
+\[
+      (1-\delta-2\rho)\sum_v(t_v-a_v)
+                   +(1-2c-\rho)\sum_v a_v\le0 .
+\]
+Both coefficients are positive, contradicting \(\max_v t_v=1\).
+
+Finally suppose \(x,y\) are active and \(z\) is inactive.
+Fix \(x,z\), reading the mode from \(x\). The lower part of
+\(B_x\) uses primes with \(\sigma_x<m_p\) and
+\(\sigma_z>\sigma_x\). Unless \(x\) is uniquely minimal, both
+\(x,y\) differ from the mode. The upper part of the unknown
+\(B_y\) uses primes with \(\sigma_x>m_p\) and \(\sigma_z>m_p\).
+If \(\sigma_y=m_p\), then \(y\) is uniquely minimal. Otherwise
+both active labels differ from the mode. Thus \(\lambda=\rho\)
+again applies to these two sets. Use \(\lambda=\delta\) for
+the upper part of \(B_x\) and the lower part of \(B_y\).
+For the known inactive row \(z\), \(E_z\) is fixed and the pair
+\(B_z,R_z\) has \(\exp(o(T))\) choices. Counting slopes and
+\(B_y\) and using \eqref{sc:class} now gives
+\[
+        t_y\le\delta a_x+\rho(t_x-a_x)+\delta(t_y-a_y)+\rho a_y .
+\]
+Adding the reversed inequality gives
+\((1-\delta-\rho)(t_x+t_y)\le0\), again a contradiction.
+
+This proves the required bound for the larger factors.
+With the deletions already made, \eqref{sc:rowfactor} gives
+\eqref{sc:gain} simultaneously at all three positions.
+The assigned \(E_v\) is the same in every position of its family.
+Under \eqref{sc:large-margin} only the second family was needed.
+This completes the proof of Proposition~\ref{sc:step}.
+
+\subsection{Iteration and the energy hypothesis}\label{sc:finish}
+
+\begin{proof}[Proof of Lemma~\ref{lem:scale}]
+Suppose \eqref{sc:tight} fails. Pass to increasing \(N\) and
+restrict the weights to \(\mathcal D\) and \(H\ge H_{\min}\)
+for a sequence \(H_{\min}\to\infty\), retaining weight
+\(\gg N^2\) in the normalization \eqref{sc:mass}.
+Start with \(D_v=1\) and \(S=L^b\).
+Apply Proposition~\ref{sc:step} separately in each current family
+and update
+\[
+                     D_v\longleftarrow D_v E_v,\qquad
+                     S\longleftarrow S^{1-\zeta}.
+\]
+Equation \eqref{sc:factor} persists, including the exact scalar
+relation. Each family inherits the original capacity. Choose an
+integer \(j_0\ge0\) such that \(b(1-\zeta)^{j_0}\le 3/10\).
+Only the first \(j_0\) steps can split a family. At every step the
+number of families is therefore at most \(3^{j_0}\), a constant
+independent of \(N\).
+
+Stop at the first \(S\le S_*=\sqrt{\log\log H_{\min}}\).
+Every step used has \(S>S_*\to\infty\), so the loss bounds are
+uniform along this iteration. Otherwise a sequence of offending
+steps would itself satisfy the hypotheses of Proposition~\ref{sc:step}.
+Reading \((\log S)^{-8}\) in reverse gives a geometric series of
+ratio \((1-\zeta)^8\). Hence the total discarded weight is
+\[
+           O\left(3^{j_0}N^2
+                  \frac{(\log S_*)^{-8}}{1-(1-\zeta)^8}\right)
+                          =o(N^2).
+\]
+
+In each final family choose on each triple a position \(x\)
+with \(|h_x|=H_e\) and another position \(y\).
+We have
+\[
+ H_{\min}\le H_e\le \exp(L^b)=N^{o(1)},\qquad
+ |f_x f_y|\le\exp(2S_*)\le(\log H_e)^{0.04}
+\]
+for large \(N\). The selected pairs satisfy \eqref{sc:height}.
+Apply the corollary in
+\BaseFile{proofs/main-theorem/24-fixed-ratios.tex}{Integer factors attached to individual speeds}
+of \cite{base}, with capacity \(K_0\) and its power of
+\(\log H_e\) taken to be \(0.04\), below the admissible constant
+\(1-c_0+c_0\log c_0>0.086\), \(c_0=1/\log 2\).
+The row factors in that corollary are the final \(D_v\).
+It gives \(o(N^2)\) weight in each family, contradicting the retained
+weight. This proves \eqref{sc:tight}.
+
+For \eqref{sc:small} fix \(M\) and treat \(H<M\).
+Assign the two positions in \(X\) by a fixed rule. For a fixed
+coefficient tuple \((a,d,c')\) with all entries nonzero, let
+\[
+         r(s)=\#\{(x,y)\in X^2: ax+dy=s\}.
+\]
+Equating two such sums and applying Cauchy--Schwarz to the two
+scaled difference counts gives \(\sum_s r(s)^2\le E_+(X)\).
+The numbers \(-c'z\) are distinct for \(z\in V\), so
+\[
+                  \sum_{z\in V} r(-c'z)
+                       \le\sqrt{N E_+(X)}=o(N^2).
+\]
+There are \(O(M^3)\) coefficient tuples and three choices of
+positions. Each triple costs \(O_{K_0}(N^{-2})\) in the original
+integral by \eqref{sc:mass}. For fixed \(M\) this gives \(o(1)\).
+Take the upper limit in \(N\) and then let \(M\) tend to infinity
+in \eqref{sc:tight}.
+\end{proof}
+
+\subsection{A threshold depending on the actual height}\label{sc:threshold}
+
+The argument also gives a version in which the separation required
+of the rows is allowed to vary with the height of the normal.
+
+\begin{corollary}\label{sc:logarithmic}
+Keep the table, hit, centre and capacity conditions of
+Lemma~\ref{lem:scale}. For every fixed \(\varepsilon>0\), put
+\[
+ \mathcal D_\varepsilon
+       =\{(e,t):\log(L_*(e)/N)>(\log H(e,t))^{2+\varepsilon}\}.
+\]
+Then \eqref{sc:tight} holds with \(\mathcal D_\varepsilon\) in
+place of \(\mathcal D\). Under the same energy hypothesis,
+\eqref{sc:small} holds with this replacement as well.
+\end{corollary}
+
+\begin{proof}
+Fix \(\lambda>1\) so close to one that
+\((2+\varepsilon)/\lambda>2+\varepsilon/2\).
+Separate the heights into ranges
+\[
+             A^{1/\lambda}<\log H\le A,\qquad
+                         A=\exp(\lambda^j),\quad j\in\mathbb Z .
+\]
+We only need sufficiently large \(j\).
+For weights restricted to one such range in \(\mathcal D_\varepsilon\),
+the cross product argument gives at most one normal up to sign per
+ordered triple, since \(L_*(e)>2\exp(2A)\).
+The quotient comparison at the start of the section gives on each pair
+\[
+   \log(L(x,y)/N)>
+        A^{(2+\varepsilon)/\lambda}-A-\log 2
+              \ge A^{2+\varepsilon/2}=:\mathcal M .
+\]
+Take \(0<\theta<\min(10^{-3},\varepsilon/30)\) in
+Proposition~\ref{sc:step}. Start with \(D_v=1\), \(S=A\), and
+update by \(S\gets S^{1-\zeta}\) and \(D_v\gets D_vE_v\) as
+in the proof of Lemma~\ref{lem:scale}. The margin
+\eqref{sc:margin} holds throughout. After a bounded number of
+steps, depending only on \(\theta\), we have \(S\le A^{3/5}\).
+From then on \eqref{sc:large-margin} holds since
+\(A^{9/5}(\log A)^{34}=o(\mathcal M)\). Hence there are only
+boundedly many families. Stop on first reaching
+\(S\le S_*=\sqrt{(\log A)/\lambda}\). The geometric sum of losses
+is \(O_{K_0,\varepsilon}(N^2(\log\log A)^{-8})\).
+
+\paragraph{The final estimate for a fixed ratio.}
+For clarity we verify the extension of the
+\BaseFile{proofs/main-theorem/24-fixed-ratios.tex}{one coefficient ratio estimate}
+from \cite{base} that is needed here. Fix positions and rows \(x,y\)
+and a reduced signed ratio \(h_x/h_y=a/d\), and take
+\(T\le H_e<2T\), with \(A^{1/\lambda}<\log T\le A\).
+For this group of completions we will prove
+\begin{equation}\label{sc:terminal}
+         \sum W_e\ll K_0(\log\log T)(\log T)^{-0.086}.
+\end{equation}
+Write \((h_x,h_y)=s(a,d)\), \(q=|h_z|\),
+\(D=|ax+dy|>0\), \(M'=a m_x+d m_y\).
+Primitivity gives \(\gcd(s,q)=1\), so \(q\mid D\) and \(q\mid M'\).
+Put \(U=\max(|a|,|d|)\) and \(B_*=[-1,1]^2\). Write \(B_q=B_*\)
+for \(q\ge T\), and for \(q<T\) intersect the square with
+\(\{|aX+dY|\le qU/T\}\).
+The scaled errors \((X,Y)=(N(xt-m_x),N(yt-m_y))\) satisfy
+\(|s|\,|aX+dY|\le q\) by the two exact relations and the hit on
+the third row. Thus they lie in \(B_q\), since \(|s|U\ge T\)
+when \(q<T\). In all cases
+\(|B_q|\le 4q/T\), by slicing in the coordinate of larger coefficient.
+
+Let \(Z_0\) be independent and uniform modulo the lcm of all
+positive integers up to \(\lfloor e^{10A}\rfloor\), and put
+\(Z'=M'+DZ_0\). Use the measure
+\(\mathcal I=N^2\mathbb E_{t,Z_0}\) and let \(E_B\) denote the
+event that the scaled pair lies in \(B\). For
+\(1\le r\le e^{10A}\) put \(r_0=\gcd(r,D)\). Conditional on \(t\),
+the probability of \(r\mid Z'\) is
+\((r_0/r)\mathbf 1_{\{r_0\mid M'\}}\). The two-sided estimate
+in \BaseFile{proofs/main-theorem/24-fixed-ratios.tex}{Two phases modulo an integer}
+applies to the symmetric convex windows above, with coefficients
+\(a,d\) and modulus \(r_0\). Hence
+\begin{equation}\label{sc:random}
+ \mathcal I(\mathbf 1_{E_B}\mathbf 1_{\{r\mid Z'\}})
+      = |B|/r+O(e^{-\mathcal M}).
+\end{equation}
+Every completion lies in the union of \(E_{B_q}\cap\{q\mid Z'\}\)
+over \(1\le q\le 2T\), for every value of \(Z_0\). By capacity
+it suffices to bound the measure \(\mathcal I\) of this union.
+
+Put \(l=\log\log T\), \(k=2\lceil50l\rceil\),
+\(\mathcal A=\{p\text{ prime}:p\le T^{1/(4k)}\}\) and
+\(\mathcal A_q=\{p\in\mathcal A:p\nmid q\}\).
+For a prime set \(\mathcal B'\subseteq\mathcal A\) write
+\(\mu_{\mathcal B'}=\sum_{p\in\mathcal B'}1/p\) and
+\(\omega_{\mathcal B'}(m)=\sum_{p\in\mathcal B'}\mathbf1_{\{p\mid m\}}\).
+The prime sums in \cite{base} give
+\[
+   \mu_{\mathcal A}=l-\log l+O(1),\qquad
+   \mu_{\mathcal A_q}\ge l-2\log l-O(1).
+\]
+For the second estimate the primes of \(q\) up to \((\log T)^2\)
+cost at most \(\log l+O(1)\), and the larger ones cost \(O(1/\log T)\).
+
+Let \(c_0=1/\log 2\), \(z_0=c_0/2\), and for \(w=c_0,z_0\) take
+\(P_w(n)=\sum_{j=0}^k\binom nj(w-1)^j\). Then
+\(P_{z_0}(n)\ge z_0^n\) by the even Taylor truncation, and
+\(P_{c_0}(n)\ge c_0^{c_0 l}\) for \(n\ge c_0 l\), by monotonicity
+and exactness up to \(k\).
+For \(\mathcal B'\subseteq\mathcal A_q\), expanding and applying
+\eqref{sc:random} gives
+\[
+ \begin{aligned}
+ &\mathcal I\big(\mathbf1_{E_B}\mathbf1_{\{q\mid Z'\}}
+              P_w(\omega_{\mathcal B'}(Z'))\big)\\
+ &\quad=\frac{|B|}{q}
+       \left(\prod_{p\in\mathcal B'}(1+(w-1)/p)+O(e^{-10l})\right)
+                      + O(T^{1/4}e^{-\mathcal M}).
+ \end{aligned}
+\]
+Indeed the distinct squarefree products in the expansion are at most
+\(T^{1/4}\), and the moduli after multiplication by \(q\) are at
+most \(2T^{5/4}\). The tail of the product is bounded by
+\(\sum_{j>k}(2l)^j/j!\le e^{-10l}\). The same expansion for
+ordinary integers \(q\le 2T\) uses the divisibility proportion
+\(1/r+O(1/T)\) for a product \(r\), hence gives
+\[
+ \frac1{\lfloor2T\rfloor}\sum_{q\le 2T} z_0^{\omega_{\mathcal A}(q)}
+       \ll e^{(z_0-1)l}l^{1-z_0}.
+\]
+Here the total rounding error \(O(T^{-3/4})\) is negligible.
+
+On the part of the union with \(\omega_{\mathcal A}(Z')\ge c_0l\),
+use \(B=B_*\), \(q=1\), \(w=c_0\). Its measure is
+\(O(\exp((c_0-1-c_0\log c_0)l))\).
+Below this cutoff use the majorant
+\(z_0^{-c_0l}z_0^{\omega_{\mathcal A}(Z')}\).
+On \(q\mid Z'\) the exponent splits as
+\(\omega_{\mathcal A}(q)+\omega_{\mathcal A_q}(Z')\), even at
+\(Z'=0\). Use the expansion with \(B=B_q\), \(w=z_0\), and
+\(\mathcal B'=\mathcal A_q\), then sum over \(q\) using the last
+average and \(|B_q|/q\le4/T\). This part is at most
+\[
+ O\left(z_0^{-c_0l}
+       \left(e^{2(z_0-1)l}l^{3(1-z_0)}
+                        +T^{5/4}e^{-\mathcal M}\right)\right).
+\]
+All terms involving \(e^{-\mathcal M}\) are
+\(\exp(O(A)-\mathcal M)\). The equality
+\(2z_0-2-c_0\log z_0=c_0-1-c_0\log c_0<-0.086\)
+and \(3(1-z_0)<1\) prove \eqref{sc:terminal}.
+
+\paragraph{Summation.}
+In a final family take a known row \(x\) with \(|h_x|=H_e\)
+and any second row \(y\), separating the six choices of positions.
+There are at most \(4e^{2S_*}\) signed choices for \(f_x,f_y\)
+per pair. Each fixes the ratio and the exact value
+\(T=H_e=|D_x f_x|\), so no sum over height intervals is needed
+within the family. By \eqref{sc:terminal} the remaining weight is
+\[
+       \ll_{K_0,\varepsilon}
+         N^2 e^{2S_*}(\log A) A^{-0.086/\lambda}
+                       =o(N^2(\log\log A)^{-8}).
+\]
+Together with the losses this gives integrated weight
+\(O_{K_0,\varepsilon}((j\log\lambda)^{-8})\) on the original
+range. The estimates are uniform as \(j\to\infty\), since each
+step used has \(S>S_*\to\infty\) and the margin holds uniformly.
+For bounded \(N\), the estimate \(W_e\le 4K_0/H_e\) and uniqueness
+on the range give the same conclusion directly. The bounds are
+summable over \(j\), and \(H\ge M\) requires
+\(j\log\lambda\ge\log\log\log M\) for large \(M\).
+This proves tightness. The fixed-height energy argument at the
+end of Lemma~\ref{lem:scale} gives the last assertion.
+\end{proof}

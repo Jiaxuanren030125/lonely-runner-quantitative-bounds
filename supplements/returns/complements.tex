@@ -1,0 +1,854 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Complements of a set of speeds with spectral control}
+\begin{document}
+\TitleNote{RESEARCH NOTE}
+  {Complements of a set of speeds with spectral control}
+  {Complements of a set of speeds\\[2pt]with spectral control}
+
+\begin{abstract}
+We study strict avoidance at distance \(1/N\) for at most \(N\)
+distinct positive integer speeds. Suppose that a set \(X\) of these
+speeds lies in \([M/2,M]\) and satisfies a Fourier moment bound, a
+local residue class bound and a condition on pairs of small reduced
+height. When \(|X|\ge0.965N\), the lower limiting measure of strict
+avoidance is at least \(0.0003\), with no restriction on the size
+of the remaining speeds. When \(|X|\ge0.85N\), we obtain a lower
+bound of \(1/7000000\) if the remaining speeds avoid
+\((M,10^{14}M)\). The proof counts simultaneous hits involving
+two rows of \(X\) and one of the remaining rows. A local average
+handles unbounded speeds.
+\end{abstract}
+
+\section{Statement}
+
+Let \(V=X\sqcup Y\) consist of \(n\le N\) distinct positive integer
+speeds relative to a stationary runner. All \(n+1\) runners start
+together. Time has probability Lebesgue measure on
+\(\mathbb T=\mathbb R/\mathbb Z\). Write \(\|z\|\) for distance
+to the nearest integer and set
+\[
+ G_N(A)=\Pr\{\|vt\|>1/N\text{ for every }v\in A\},\qquad
+ L(u,v)=\frac{\max(u,v)}{\gcd(u,v)} .
+\]
+We keep \(N\) fixed for subsets of \(V\). The Lonely Runner
+Conjecture takes \(N=n+1\) and permits equality at distance
+\(1/N\). Here equality counts as a hit. Any common factor of the
+whole set may first be divided out, since integer dilation of
+time preserves Haar measure. The assumptions below apply to the
+resulting speeds.
+
+Let \(N\to\infty\) through integers, and suppose
+\[
+ X\subset[M/2,M],\qquad T=M/N\longrightarrow\infty,\qquad
+ M\ge T^8,\qquad \alpha=|X|/N\ge17/20 .
+\]
+Write \(e(z)=\exp(2\pi i z)\). Impose all three conditions below
+on \(X\), with fixed implied constants.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item With \(p=41/20\) and \(a=1/200\),
+\begin{equation}\label{co:spec}
+ f(\theta)=N^{-1}\sum_{x\in X}e(x\theta),\qquad
+                M\int_{\mathbb T}|f|^p\ll T^a .
+\end{equation}
+\item For every integer \(1\le q\le100T^2\), every class \(b\bmod q\)
+and every interval \(I\subset[0,M]\) of length at least \(M/T^4\),
+\begin{equation}\label{co:res}
+ \#\{x\in X\cap I:x\equiv b\bmod q\}
+        \ll T^{0.01}\frac{N|I|}{qM}.
+\end{equation}
+\item The number of ordered pairs \(x\ne x'\) in \(X\) with
+\(L(x,x')\le2T^{0.1}\) is \(o(N)\).
+\end{enumerate}
+
+\begin{theorem}\label{co:main}
+Under these hypotheses put \(B=10^{14}\).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If \(\alpha\ge0.965\), then
+\(\liminf G_N(V)\ge0.0003\) for arbitrary \(Y\).
+\item If \(Y\subset[1,M]\cup[BM,\infty)\), then
+\(\liminf G_N(V)\ge1/7000000\).
+\end{enumerate}
+\end{theorem}
+
+To count hits of \(Y\) at times missed by \(X\), we adapt the
+box average and divisor sieve of \cite[Lemma~2.2 and Section~2.3]{sparse}
+to two rows in \(X\) and one complementary speed up to \(BM\).
+For faster rows we bound the second moment of a local average.
+The gap in part (b) lets us control all remaining rows on the
+same window. Constants may depend on \(B\). A factor \(T^{o(1)}\)
+costs \(O_\nu(T^\nu)\) for each fixed \(\nu>0\).
+
+\section{A mixed estimate for three hits}
+
+A row of speed \(v\) with parameter \(s_v\) has a hit when
+\(|vt-m_v|\le s_v/N\) for the nearest integer \(m_v\), using a
+common real lift of time. Its centre is \(m_v/v\bmod 1\).
+All our parameters are bounded, so the integer is unique at a
+hit for large \(N\). Put \(R=T^{0.03}\). For a subset
+\(S\subset[1,BM]\) of at most \(N\) positive integers put
+\(a_{S,d}=N^{-1}\#\{v\in S:d\mid v\}\). We use
+\begin{equation}\label{co:div}
+ \sum_{d\le T^3}a_{S,d}\ll T^{o(1)},\qquad
+ \sum_{d>R}a_{X,d}a_{S,d}=o(1).
+\end{equation}
+Indeed, if \(\tau_Z(v)\) counts divisors at most \(Z=T^3\),
+then for each fixed positive integer \(k\),
+\[
+ \sum_{v\le BM}\tau_Z(v)^k
+ \le BM\sum_{d_1,\ldots,d_k\le Z}\frac1{[d_1,\ldots,d_k]}
+ \le BM\sum_{l\le Z^k}\frac{\tau(l)^k}{l}
+ \ll_{k,\nu} BM T^\nu
+\]
+for any fixed \(\nu>0\), where brackets denote lcm. We used
+\(\tau(l)\ll_\epsilon l^\epsilon\) for every fixed \(\epsilon>0\),
+by bounding \((j+1)/p^{\epsilon j}\) on prime powers and observing
+that only finitely many primes can give ratios above one.
+Apply H\"older on \(S\) and take \(k\) arbitrarily large.
+For the second sum, \eqref{co:res} gives
+\(a_{X,d}\ll T^{0.01}/d\) up to \(100T^2\), and always
+\(a_{S,d}\le BT/d\). Splitting at \(100T^2,T^3\) gives
+\(O(T^{-0.02+o(1)}+T^{-1+o(1)}+T^{-1})\).
+
+\begin{lemma}\label{co:mixed}
+Take \(0\le\lambda\le1/4\) and \(s_x=1-\lambda x/M\) on \(X\).
+Let \(S=X\) with these same widths, or let
+\(S\subset Y\cap[1,BM]\) with \(s_y=1+\lambda y/M\), where
+\(\lambda=0\) is required if \(S\) contains a speed above \(M\).
+Put \(m=2\sum_X s_x/N\), \(b=2\sum_S s_v/N\).
+For ordered triples in \(X\times X\times S\) of distinct rows
+with common gcd at most \(R\), the sum of their simultaneous
+hit probabilities with three distinct centres is at most
+\(m^2 b+o(1)\).
+\end{lemma}
+
+\subsection{A trilinear integral}
+
+Write \(S_1=S_2=X,\ S_3=S\), \(C=B+3\). Fix \(1\le g\le R\)
+integral, \(U=T/g\), and a positive integer \(j\). For fixed
+smooth compactly supported functions \(W_i,w_i\), with
+\(\operatorname{supp}w_i\subset(-C,C)\), set
+\[
+ F_i(\theta)=\frac1N\sum_{\substack{v\in S_i\\j\mid v}}
+       W_i(v/M)e(v\theta),\qquad
+ D_i(\theta)=\sum_{h\ne0} w_i(h/U) F_i(h\theta).
+\]
+Use \(\widehat w(z)=\int w(b)e(bz)\,db\). For \(x_i=v_i/M\)
+define
+\begin{align*}
+ \mathcal R(\mathbf x)
+ &=\int_{\mathbb R}\prod_i W_i(x_i)\widehat w_i(zx_i)\,dz\\
+ &=\frac{\prod_i W_i(x_i)}{x_1}
+ \int_{\mathbb R^2}
+  w_1\left(-\frac{x_2 b_2+x_3 b_3}{x_1}\right)
+           w_2(b_2)w_3(b_3)\,db_2\,db_3 .
+\end{align*}
+Fourier inversion gives the second equality since \(x_1\ge1/2\).
+Uniformly in \(j,g\) we claim
+\begin{equation}\label{co:box}
+ \int_{\mathbb T}D_1D_2D_3
+ =\frac{U^2}{M}\left(
+ \sum_{q\le T^{0.8}}\frac{\varphi(q)}{N^3}
+  \sum_{\substack{v_i\in S_i\\ [j,q]\mid v_i\ (1\le i\le3)}}
+       \mathcal R(\mathbf x)+O(T^{-0.10})\right).
+\end{equation}
+
+For \(i=1,2\), Fourier inversion for \(W_i\) and the average of
+the \(j\) shifts by multiples of \(1/j\) express \(F_i\) as an
+average of translates of \(f\) with bounded total variation.
+By \eqref{co:spec}, \(M\int|F_i|^p\ll T^a\). On any set \(\Theta\)
+of points separated by \(\gg 1/M\) one has
+\begin{equation}\label{co:sampling}
+                 \sum_{\theta\in\Theta}|F_i(\theta)|^p\ll T^a .
+\end{equation}
+Compare with the averages on disjoint intervals of length
+comparable to \(1/M\) about those points. The error is at most
+\(p\|F_i'\|_p\|F_i\|_p^{p-1}\ll M\|F_i\|_p^p\), since convolution
+with the derivative of a smooth Fourier cutoff equal to one up
+to \(M\) has operator norm \(O(M)\). This follows by periodizing
+the dilated inverse Fourier transform of a fixed cutoff.
+
+For the third factor orthogonality gives
+\begin{equation}\label{co:third}
+               \int |D_3|^2\ll U T^{1+o(1)}/M .
+\end{equation}
+For fixed \(h,v\), a solution of \(hv=h'v'\) has at most
+\(\tau(|h|)\tau_{CU}(v)\) choices for \(|h'|\), by removing
+\(\gcd(h,h')\) from \(|h'|\). Its sign and \(v'\) are determined.
+Sum using \eqref{co:div}, \(CU\le T^3\) eventually, and the
+normalization \(N^{-2}\).
+
+\subsection{Minor arcs and a fourth moment}
+
+Let \(\mathfrak M\) be the union of the arcs
+\[
+ \theta=b/q+\xi/M,\quad (b,q)=1,\quad
+           1\le q\le100U^2,\qquad |\xi|\le100CU/q .
+\]
+These are disjoint for large \(T\), by separation of reduced
+fractions and \(M\ge T^8\). Write \(\mathfrak m\) for their
+complement. We prove for \(i=1,2\) that
+\begin{equation}\label{co:four}
+                   \int_{\mathfrak m}|D_i|^4\ll T^{1.211}/M .
+\end{equation}
+
+Fix one sign of \(h\), a dyadic block \(H\le|h|<2H\)
+truncated at \(CU\), and a level
+\(\eta\le|F_i(h\theta)|<2\eta\). The set
+\(\{|F_i|\ge\eta\}\) is covered by \(P\ll T^a\eta^{-p}\)
+cells of a uniform partition of mesh between \(1/(2M)\) and
+\(1/M\). Indeed, select a point of this set in each occupied
+cell and split into a bounded number of separated families for
+\eqref{co:sampling}. Let \(L(\theta)\) count the multipliers
+of the block that send \(\theta\) into these cells. For \(L\ge1\)
+the measure of the part of \(\mathfrak m\) where
+\(L\le L(\theta)<2L\) is at most
+\begin{equation}\label{co:level}
+       \ll\min\left(\frac{HP}{ML},
+              \frac{H P^2 T^{o(1)}}{ML^4}\right).
+\end{equation}
+The first estimate follows by integrating \(L(\theta)\).
+
+To prove the second estimate, set
+\(A=8H\max_{d\le CU}\tau(d)/L\). For fixed \(h\) there are
+at most \(2H\tau(|h|)/A\) partners \(k\) in the block with
+\(\gcd(h,k)>A\), by summing over divisors of \(|h|\) exceeding
+\(A\). Thus at each such point at least \(L^2/2\) ordered pairs
+send it into cells and have \(\gcd(h,k)\le A\). Diagonal pairs
+are allowed.
+
+Fix two ordered cells. Call a pair admissible if it meets this
+gcd bound and some point of \(\mathfrak m\) maps into both
+specified cells under \(h,k\), respectively. For \(s=\gcd(h,k)\)
+the common inverse image has measure \(O(s/(MH))\). In fact
+the first cell pulls back to \(|h|\) intervals of length
+\(O(1/(MH))\). The second phases at their centres form a grid
+of mesh \(s/|h|\) with multiplicity \(s\), and the allowed
+uncertainty is \(O(1/M)\).
+
+Fix one admissible pair \(h_0,k_0\) with witness \(\theta_0\)
+if there is one. For any admissible pair put
+\(D=kh_0-hk_0\). Comparing the phases in the two cells gives
+\[
+                 \|D\theta_0\|\le2CU/M,\qquad |D|\le2C^2U^2 .
+\]
+If any \(D\ne0\), reduce the resulting rational approximation to
+obtain \(|\theta_0-b/q|\le2CU/(Mq)\) with
+\(100U^2<q\le2C^2U^2\), since \(\theta_0\in\mathfrak m\).
+Every admissible determinant is then divisible by \(q\), since
+\[
+              q\|Db/q\|\le2CU(q+2C^2U^2)/M=o(1).
+\]
+Thus only \(O_C(1)\) determinant values occur, including the
+case when all are zero. For each value the integer solutions
+form, if nonempty, an affine progression with step
+\((h_0,k_0)/\gcd(h_0,k_0)\). At most \(O(A)\) lie in the
+block. The sum of inverse image measures for our cell pair is
+therefore \(O_C(A^2/(MH))\). Multiplying by \(P^2\) and dividing
+by \(L^2/2\) proves \eqref{co:level}.
+
+The contribution of the block and level sum to the fourth
+moment on this set is bounded by \(\ll(\eta L)^4\) times its
+measure. For \(\eta\ge T^{-2}\) use the second estimate in
+\eqref{co:level}. This gives
+\[
+  \frac{H T^{2a+o(1)}}{M}\eta^{4-2p}
+                  \ll T^{1.21+o(1)}/M .
+\]
+For \(\eta<T^{-2}\) the first estimate gives
+\(O(H^4 T^a\eta^{4-p}/M)\), at most \(O(T^{0.105}/M)\)
+and geometrically decreasing as \(\eta\) decreases. Sum over
+dyadic \(L\) and use the triangle inequality in \(L^4\) over
+signs, blocks and dyadic levels. The remaining logarithms are
+absorbed in \eqref{co:four}. By H\"older with exponents \(4,4,2\)
+and \eqref{co:third}, the integral of the absolute product on
+\(\mathfrak m\) is \(O(T^{1.606+o(1)}/M)\).
+
+\subsection{Major arcs and the residue class hypothesis}
+
+For \(i=1,2\) we first show that
+\begin{equation}\label{co:maj2}
+                   \int_{\mathfrak M}|D_i|^2\ll T^{1.152}/M .
+\end{equation}
+In a signed block of size \(H\) as before, group \(h\) by
+\(b'=\gcd(h,q)\) and put \(d=q/b'\). Cauchy--Schwarz over
+the groups costs \(\tau(q)\), and within each group costs
+\(O(H/b')\). For fixed \(h\), as the reduced numerator \(b\)
+varies, \(hb/q\) ranges over reduced fractions of denominator
+\(d\) with multiplicity at most \(b'\). In the integral make
+the substitution \(\zeta=h\xi\). Its Jacobian factor is
+\(1/|h|\) and \(|\zeta|\le100C^2U^2/d\). Summing over the
+\(O(H/b')\) values of \(h\), the bound for this group, apart
+from the divisor factor, is
+\[
+ \ll\frac{H}{b'}\sum_{b_1\bmod d}^{*}
+   \int_{|\zeta|\le100C^2U^2/d}
+       |F_i(b_1/d+\zeta/M)|^2\,\frac{d\zeta}{M},
+\]
+where the star selects reduced residues. Sum over \(b'\le2H\)
+and \(d\le100U^2\), enlarging the ranges. The sum of \(1/b'\)
+is logarithmic. The arcs in the last integral are disjoint as
+\(d,b_1\) vary, because \(U^4=o(M)\), and their total length
+is \(O_C(T^4/M)\). By H\"older, after summing blocks we obtain
+\(O(T^{1+4(1-2/p)+2a/p+o(1)}/M)\), giving \eqref{co:maj2}.
+
+On \(\mathfrak M\) put \(P_i=0\) when \(q>T^{0.8}\).
+Otherwise set
+\[
+ P_i(b/q+\xi/M)=\frac{U}{N}
+     \sum_{\substack{v\in S_i\\ \lbrack j,q\rbrack\mid v}}
+          W_i(v/M)\widehat w_i(U\xi v/M).
+\]
+For \(i=1,2\), using \(x_i\ge1/2\), rapid decay and
+\eqref{co:res}, we have
+\begin{equation}\label{co:P2}
+  \int_{\mathfrak M}|P_i|^2
+  \ll\frac{U}{M}\sum_{q\le T^{0.8}}q a_{X,q}^2
+  \ll T^{1.02+o(1)}/M .
+\end{equation}
+We also claim for these two indices that
+\begin{equation}\label{co:sup}
+           \sup_{\mathfrak M}|D_i-P_i|\ll T^{0.211}.
+\end{equation}
+
+First let \(|\xi|\le1/(2q)\). For \(q\mid v\) the sum over
+\(h\) is \(U\widehat w_i(U\xi v/M)+O(1)\), by Poisson
+summation. Omitting zero costs \(O(1)\), and all other
+translates in the transform have arguments of magnitude at
+least \(U|k|/2\) for translate \(k\ne0\). If \(q>T^{0.8}\),
+these divisible rows together cost \(O(UT^{0.01}/q+1)\) after
+normalization. For the other rows, let \(r\) be a least absolute
+representative of \(bv\bmod q\). The distance of \(v\theta\)
+from an integer is at least \(|r|/(2q)\). Summation by parts
+bounds the smoothed geometric sum by \(O(q/|r|)\). Summing
+by classes using \eqref{co:res} costs \(O(T^{0.01}\log(2q))\).
+The additional filter \(j\mid v\) only removes terms in these
+upper bounds.
+
+For \(|\xi|\ge1/(2q)\), the \(P_i\) on \(q\le T^{0.8}\) decay
+faster than any fixed negative power, since \(U\ge T^{0.97}\).
+Divide \([0,M]\) into \(\lfloor T^4\rfloor\) equal intervals,
+each of length at least \(M/T^4\). In each interval the phase
+shift \(\xi v/M\) changes by \(O_C(T^{-3})\). For \(z\ge1\),
+if a given class in one interval contains a hit of the test
+\(\|v\theta\|\le z/U\), enlarge the tolerance by that amount to
+include the entire continuous interval in the same class phase.
+Then \eqref{co:res} gives
+\begin{align*}
+ \frac1N\#\{v\in X:\|v\theta\|\le z/U\}
+ &\ll\frac{T^{0.01}}q\sum_{r\bmod q}\int_0^1
+     \mathbf1_{\{\|r/q+t\xi\|\le z/U+O_C(T^{-3})\}}\,dt\\
+ &\ll T^{0.01}z/U .
+\end{align*}
+Indeed, the average of the \(q\) uniform intervals of length
+\(|\xi|\) starting on a regular grid has density on the circle
+at most \(1+1/(q|\xi|)\le3\), by counting the lifted grid points.
+Poisson summation bounds each row sum by
+\(O_A(1+U(1+U\|v\theta\|)^{-A})\). Summing over dyadic distances
+with \(A>2\) gives \(O(T^{0.01})\) after normalization, proving
+\eqref{co:sup}.
+
+Replace \(D_1,D_2\) successively by \(P_1,P_2\) on
+\(\mathfrak M\). By \eqref{co:third}, \eqref{co:maj2},
+\eqref{co:P2}, \eqref{co:sup} and Cauchy--Schwarz the total
+error is \(O(T^{1.788}/M)\). Now only \(q\le T^{0.8}\) matters.
+On \(|\xi|\le1/(2Bq)\), the same geometric sum and Poisson
+arguments give \(|D_3-P_3|\ll q\), using \(v/M\le B\) and no
+residue estimate on \(S\). On the rest, \(|D_3|+|P_3|\ll U\),
+while both \(P_1,P_2\) decay rapidly in \(U|\xi|\gg_B T^{0.17}\).
+Thus replacing the third factor costs \(O(T^{1.82+o(1)}/M)\)
+by \eqref{co:P2}. In the product of the \(P_i\), put \(z=U\xi\)
+and extend the integral to the real line. These tail errors
+are \(O_A(T^{-A}/M)\) for any fixed \(A\), since only polynomially
+many arcs occur and the first two transforms decay rapidly.
+The integrals are independent of the reduced numerator. The
+factor \(U^2/M\) results from the three factors \(U\) and the
+Jacobian \(1/(MU)\). Since \(U^2\ge T^{1.94}\), this proves
+\eqref{co:box}.
+
+\subsection{From actual integer labels to the main term}
+
+\begin{proof}[Proof of Lemma~\ref{co:mixed}]
+Fix a triple \(\mathbf v=(v_1,v_2,v_3)\) with gcd \(g\le R\)
+and set \(\mathbf u=\mathbf v/g\). Let
+\(\mathbf m=(m_1,m_2,m_3)\) be its vector of integer labels
+at a common hit and put
+\[
+ \mathbf h=\mathbf u\times\mathbf m,\qquad
+ \mathbf b=\mathbf h/U,\qquad x_i=v_i/M,\qquad s_i=s_{v_i}.
+\]
+We have \(\mathbf h\cdot\mathbf v=0\), and all components of
+\(\mathbf h\) are nonzero since the centres are distinct.
+The hit inequalities give
+\(|b_i|\le x_j s_k+x_k s_j\) for the remaining positions \(j,k\).
+For a mixed pair the two terms containing \(\lambda\) cancel,
+and for two shortened rows they can only reduce the bound.
+Thus \(|b_i|\le B+1\).
+
+For any integral \(\mathbf h\) perpendicular to \(\mathbf v\),
+there is exactly one solution class for \(\mathbf m\) modulo
+\(\mathbb Z\mathbf u\). Indeed take an integral \(\mathbf z\)
+with \(\mathbf z\cdot\mathbf u=1\). A solution is
+\(\mathbf h\times\mathbf z\), and the difference of any two
+solutions is an integral multiple of \(\mathbf u\) by primitivity.
+Hence there are \(g\) classes modulo \(\mathbb Z\mathbf v\),
+corresponding to simultaneous time shifts by \(1/g\).
+For each class the lifts unfold the integral over one period
+to the whole real line. Using \(r=N(v_1t-m_1)\) gives
+\[
+  N(v_2t-m_2)=\frac{x_2r-b_3}{x_1},\qquad
+  N(v_3t-m_3)=\frac{x_3r+b_2}{x_1}.
+\]
+Since simultaneous real centres are less than one apart, the
+distinctness test is unchanged modulo one. For this \(\mathbf h\)
+the total contribution is \(g\mathcal W(\mathbf x,\mathbf b)/(NM)\),
+where
+\[
+ \mathcal W(\mathbf x,\mathbf b)=\frac1{x_1}
+  \int_{-s_1}^{s_1}
+  \mathbf1_{\{|x_2r-b_3|\le x_1s_2,\ |x_3r+b_2|\le x_1s_3\}}\,dr .
+\]
+On the plane \(\mathbf x\cdot\mathbf b=0\) integrate with measure
+\(db_2\,db_3/x_1\), solving for \(b_1\). The integral of
+\(\mathcal W\) equals \(8s_1s_2s_3\), since the two intervals
+in \(b_2,b_3\) have lengths \(2x_1s_3,2x_1s_2\) for each \(r\).
+
+We explain the smooth approximation because \(x_3\) can approach
+zero. For fixed \(0<\epsilon<1\), replace each test in the
+integrand by a continuous upper bound equal to one where the
+test holds and decreasing linearly to zero as the violation
+increases from zero to \(\epsilon\). Insert smooth cutoffs in
+the \(b_i\), between zero and one, supported in \((-C,C)\)
+and equal to one on \([-B-1,B+1]\). The result majorizes the
+needed weight on the plane. Its plane integral increases by
+at most \(O_B(\epsilon)\), since the two interval lengths above
+increase by at most \(2\epsilon\) and \(x_1\ge1/2\).
+This continuous upper bound is uniformly continuous on the
+compact range of the variables, jointly in the allowed \(\lambda\).
+In the third coordinate use \([0,1]\) for widened rows when
+\(\lambda>0\), \([0,B]\) when \(\lambda=0\), and \([1/2,1]\)
+when \(S=X\).
+
+A sufficiently fine smooth nonnegative product partition of
+unity in the six variables gives a further majorant
+\(\mathcal W^+\) by taking the supremum on each product of
+supports as coefficient. The mesh is fixed for each \(\epsilon\)
+and can be chosen independently of the table and \(\lambda\),
+with error at most \(\epsilon\) on the indicated domain.
+The cutoffs leave room at the boundary of \((-C,C)\).
+Thus we use a finite list of products of the \(W_i(x_i)w_i(b_i)\)
+in \eqref{co:box} with bounded nonnegative coefficients. The
+plane integral \(F^+(\mathbf x)\) of the sum satisfies
+\begin{equation}\label{co:plane}
+               0\le F^+(\mathbf x)\le8s_1s_2s_3+O_B(\epsilon).
+\end{equation}
+
+For each \(g\le R\), after this passage to the plane, require
+\(g\mid v_i\) for all \(i\) and use the majorant
+\[
+ \mathbf1_{\{\gcd(\mathbf v/g)=1\}}
+ \le\left(\sum_{\substack{d\le R\\d\mid\gcd(\mathbf v/g)}}
+                                     \mu(d)\right)^2 ,
+\]
+where \(\mu\) is the M\"obius function. Nonnegativity now allows
+all triples in the product of the three sets, including repetitions.
+For the terms of the expanded square take \(j=g[d,d']\).
+Orthogonality for \(\mathbf v\cdot\mathbf h=0\) gives
+\(N^3\int D_1D_2D_3\) for each product in the majorant, with
+the \(h_i\) all nonzero. The outside normalization satisfies
+\[
+                 \frac{g}{NM}N^3\frac{U^2}{M}=\frac1g .
+\]
+Summing the errors in \eqref{co:box} costs
+\(O_{B,\epsilon}(R^2(1+\log R)T^{-0.10})=o(1)\).
+
+Group the main terms by \(D=[g[d,d'],q]\). They sum to
+\begin{equation}\label{co:coef}
+ \sum_D\frac{A_D}{N^3}
+       \sum_{\substack{v_i\in S_i\\D\mid v_i\ (1\le i\le3)}}F^+(\mathbf x),
+ \qquad
+ A_D=\sum_{\substack{g,d,d'\le R,\ q\le T^{0.8}\\ \lbrack g[d,d'],q\rbrack=D}}
+              \frac{\mu(d)\mu(d')\varphi(q)}g .
+\end{equation}
+For each positive integer \(k\le R\) there is no truncation
+in the identity
+\[
+ \sum_{D\mid k}A_D
+ =\sum_{g\mid k}\frac1g
+    \left(\sum_{d\mid k/g}\mu(d)\right)^2
+                    \sum_{q\mid k}\varphi(q)=1 .
+\]
+Therefore \(A_1=1\) and \(A_D=0\) for \(1<D\le R\).
+Every other contributing \(D\) satisfies \(D\le T^{0.8}R^3=T^{0.89}\),
+and \(|A_D|\le D T^{o(1)}\) by the divisor bound. By
+\eqref{co:res} and \eqref{co:div} the tail costs at most
+\[
+ T^{o(1)}\sum_{R<D\le T^{0.89}}D a_{X,D}^2a_{S,D}
+ \ll T^{0.02+o(1)}R^{-1}\sum_{D\le T^{0.89}}a_{S,D}=o(1).
+\]
+At \(D=1\), the term in \eqref{co:coef} is at most
+\(m^2 b+O_B(\epsilon)\) by \eqref{co:plane}.
+First take the limit superior in the difference from \(m^2 b\)
+at fixed \(\epsilon\), then let \(\epsilon\downarrow0\).
+\end{proof}
+
+\section{The uncovered times of the controlled rows}
+
+\subsection{Counting distinct centres}
+
+We record the two-row estimate used below. For speeds \(u,v\)
+and intervals of radii \(s_u/(Nu),s_v/(Nv)\) about their
+centres, let \(K(z)\) be the overlap length for real centre
+difference \(z\). The possible differences are
+\(kg/(uv)\), \(g=\gcd(u,v)\), with \(g\) classes modulo common
+integral translation for each \(k\). Indeed at fixed difference
+the integer labels vary by multiples of \((u/g,v/g)\), whereas
+translation by one adds \((u,v)\). The integral of the count
+of pairs with distinct centres is therefore
+\[
+ g\sum_{k\ne0}K(kg/(uv))\le uv\int_{\mathbb R}K(z)\,dz
+                        =4s_us_v/N^2 .
+\]
+The inequality follows from evenness and monotonicity on the
+positive half-line. The difference from this upper bound is
+at most \(2gK(0)\) by the same integral comparison.
+If \(u\in X\) and \(g\le R\), this is \(O(R/(NM))\).
+Summed over at most \(N^2\) pairs the errors are \(O(R/T)=o(1)\).
+By \eqref{co:div}, only \(o(N^2)\) pairs of \(X\times S\)
+have gcd above \(R\). Their distinct-centre costs and products
+of means sum to \(o(1)\).
+
+Use the widths from Lemma~\ref{co:mixed}. At each rational
+centre of \(X\) keep only the slowest row there. Its arc contains
+the others because its time radius is
+\(1/(Nx)-\lambda/(NM)\). Write \(Z\) for the number of active
+retained arcs. Deletion costs \(o(1)\) both in the sum of means
+and in the sum of distinct-centre pair intersections with \(S\).
+To see this, write \(d\) for the reduced denominator of a deleted
+centre of row \(x\), and \(k=x/d\). If \(k\le T^{0.1}\), another
+row \(x'\) is divisible by \(d\), giving
+\(L(x,x')\le M/d\le2T^{0.1}\). By condition (iii) only \(o(N)\)
+rows are involved. Their contributions are \(o(1)\) by the
+individual and pair bounds. If \(k>T^{0.1}\), the label is
+divisible by \(k\), so the arcs are contained in those of speed
+\(x/k\) with hit parameter \(s_x/k\), at unchanged centres.
+The distinct-centre bound with another row is \(O(1/(kN^2))\),
+even for equal speeds. The mean is at most \(2/(kN)\).
+The two total costs are thus
+\[
+ \ll \sum_{k>T^{0.1}}\frac{a_{X,k}}k
+      \ll T^{-0.09}+T^{-1}
+\]
+by \eqref{co:res} up to \(T^2\) and \(a_{X,k}\le T/k\) beyond.
+Accounting for both possible deletions in \(X\times X\), with
+the diagonal products of means \(O(1/N)\), gives
+\begin{equation}\label{co:two}
+                \mathbb E Z=m+o(1),\qquad
+                \mathbb E(Z)_2=m^2+o(1),
+\end{equation}
+where \((z)_k=z(z-1)\cdots(z-k+1)\).
+
+For \(Z\ge3\) give each ordered triple of retained hits weight
+\(\min(1,5/(Z-2))\). At fixed time and fixed first two rows,
+the sum over the third is at most five. Therefore triples of
+gcd above \(R\) cost \(o(1)\) by \eqref{co:div} and the pair
+bound for their first two rows. Apply Lemma~\ref{co:mixed} with
+\(S=X\) to the rest. This gives
+\(\mathbb E\min((Z)_3,5(Z)_2)\le m^3+o(1)\).
+For nonnegative integers \(z\),
+\[
+          \min((z)_3,5(z)_2)\ge5(z)_2-12(z-1)_+ .
+\]
+For \(z\ge2\) the cubic minus the right side is
+\((z-1)(z-3)(z-4)\ge0\), and \(z=0,1\) give equality.
+Using \eqref{co:two} and
+\(\mathbb E(Z-1)_+=\mathbb E Z-1+\Pr(Z=0)\), we obtain
+\begin{equation}\label{co:lower}
+ \Pr(Z=0)\ge 1-m+(5m^2-m^3)/12-o(1)
+            = f_0(2-m)-o(1),\qquad
+ f_0(s)=s/3-s^2/12+s^3/12 .
+\end{equation}
+
+\subsection{Conditioning on a complementary row}
+
+Now let \(S\subset Y\) be as in Lemma~\ref{co:mixed}, and let
+\(B_y\) be the hit indicator for \(y\in S\). On \(B_y=1\)
+let \(Z_y\) count retained hits in \(X\) whose centre differs
+from the current centre of \(y\) and whose speed has gcd at
+most \(R\) with \(y\). Put \(Z_y=0\) otherwise. We have
+\[
+      \sum_{y\in S}\mathbb E B_yZ_y=bm+o(1),\qquad
+      \sum_{y\in S}\mathbb E B_y(Z_y)_2\le bm^2+o(1).
+\]
+The first follows from the distinct-centre pair calculation and
+the deletion estimate above. For the second, the three centres
+are distinct and the common gcd is at most \(R\), so
+Lemma~\ref{co:mixed} applies. Set \(u(s)=1/3+s^2/6\).
+Since \((z-2)(z-3)/6\) is nonnegative at all integers and
+equals one at zero,
+\begin{equation}\label{co:cond}
+ \sum_{y\in S}\Pr(Z=0,\ B_y=1)
+ \le\sum_{y\in S}\mathbb E\!\left[
+         B_y\frac{(Z_y)_2-4Z_y+6}{6}\right]
+ \le b\,u(2-m)+o(1).
+\end{equation}
+All these estimates keep the multiplicity of the original
+complementary rows and require no pair hypothesis within \(S\).
+
+\subsection{Comparing a shortened family with an original one}
+
+Put \(\Sigma=\sum_{x\in X}x\) and fix \(0<d\le0.154\). Take
+\[
+   H=d/\Sigma,\qquad \lambda=NMH/2\le d/\alpha<1/4 .
+\]
+Every arc of \(X\) is shortened by \(H/2\) on both ends.
+If \(S\subset Y\cap[1,M]\), its arcs are widened by the same
+amount on both ends. In particular,
+\[
+ m=2\alpha-d,\qquad b\le(2|S|/N)(1+d/\alpha).
+\]
+For any fixed positive integer \(J\),
+\begin{equation}\label{co:grid}
+ \Pr(Z=0)\le (J+1)G_N(X\cup S)
+            +\frac{d^2}2(1+1/J)+b\,u(2-m)+o(1).
+\end{equation}
+We detail the exit calculation, following
+\cite[Lemma~2.3]{sparse}.
+Read \(Z,B_y\) at \(t+H/2\), and the original arcs at the
+\(J+1\) times \(t+jH/J\), \(0\le j\le J\).
+If any of these times avoids \(X\cup S\), charge the union
+bound \((J+1)G_N(X\cup S)\). If any is covered by \(S\),
+a widened arc of \(S\) is active at the midpoint, so on \(Z=0\)
+we may use \eqref{co:cond}.
+
+Otherwise all grid points are covered by \(X\). When \(Z=0\)
+no single original arc covers the whole segment. Work with
+real lifts. Take the first \(j\ge1\) when no arc initially active
+is still active. Then an initially active arc leaves between the
+preceding grid point and this one, while an arc inactive at
+the beginning covers the current point. Their centres differ
+by nesting, and their rows are distinct because centres in a
+row have spacing at least \(1/M\), whereas the segment and all
+arc lengths are \(O(1/(NM))\).
+
+For fixed exiting and entering rows \(x,x'\), the corresponding
+intervals for \(t\) relative to their respective centres have
+lengths \(H/J\) and \(jH/J\), since \(H\) is shorter than each
+original arc. Their overlap as a function of the centre difference
+is a translated trapezoid or triangle of variation \(O(1/(NM))\).
+Restoring the zero difference for an upper bound and comparing
+the mesh sum with its integral bounds the cost by
+\[
+                xx'\frac{H}{J}\frac{jH}{J}
+                      +O\left(\frac{\gcd(x,x')}{NM}\right).
+\]
+Here on each mesh interval the integration error is at most
+its length times the variation there, with the usual gcd
+multiplicity. If no nonzero difference contributes we omit
+the error. Otherwise the mesh is \(O(1/(NM))\), forcing
+\(\gcd(x,x')\ll T\). The sum of errors for gcd at most \(R\)
+is \(O(R/T)\), and above \(R\) it is \(o(1)\) by
+\eqref{co:div} and the resulting per-pair bound \(O(N^{-2})\).
+Sum the main terms first over both rows and then over \(j\),
+using \(H\Sigma=d\), to obtain \(d^2(1+1/J)/2\).
+This proves \eqref{co:grid}, including the case \(S=\varnothing\).
+
+\section{A local average for the fastest rows}
+
+Decompose \(Y=Y_s\sqcup Y_f\) at \(BM\), assigning equality
+to \(Y_f\). Put
+\[
+   m_s=2|Y_s|/N,\qquad w=2|Y_f|/N,\qquad
+   r=2-2\alpha,\qquad m_s+w\le r .
+\]
+All arcs in this section have their original widths. At each
+centre of \(Y_f\) retain its longest arc. Write \(Z_f\) for
+the number of active retained arcs. With \(0<h<1\) fixed, put
+\[
+ H'=\frac{h}{NM},\qquad
+ W(t)=\frac1{H'}\int_{-H'/2}^{H'/2}Z_f(t+s)\,ds .
+\]
+
+\begin{lemma}\label{co:fast}
+Without an upper bound on the speeds of \(Y_f\),
+\begin{equation}\label{co:fast2}
+                    \mathbb E W^2\le w^2+\frac{2w}{Bh}
+\end{equation}
+for all sufficiently large \(N\).
+\end{lemma}
+\begin{proof}
+An individual arc of speed \(v\) contributes at most
+\(2/(NvH')\le2/(Bh)\) to \(W\). Its integral is its length.
+The sum of self-products therefore costs at most \(2w/(Bh)\).
+Different retained arcs have distinct centres. For their
+ordered products we may include all ordered pairs of original
+arcs with distinct centres, even in the same row.
+
+On the line the contribution of one arc, measured relative to
+its centre, is the kernel
+\[
+ K_v=\mathbf1_{[-1/(Nv),1/(Nv)]}*
+             \left((H')^{-1}\mathbf1_{[-H'/2,H'/2]}\right).
+\]
+It is nonnegative, even and nonincreasing on the positive
+half-line. Cross-correlations of two such kernels share these
+properties, by expressing each function as an integral of
+centred interval indicators. In integrating the periodizations,
+unfold one factor onto the line and sum the integer shifts
+of the other. For speeds \(u,v\) the differences again have
+mesh \(g/(uv)\) with multiplicity \(g=\gcd(u,v)\). Distinct
+centres exclude zero. Allowing all nonzero differences gives
+an upper bound, including when \(u=v\). The monotone sum is
+at most \(uv\) times the integral of the cross-correlation,
+which gives \(uv\cdot2/(Nu)\cdot2/(Nv)=4/N^2\).
+This comparison does not require the window to be shorter
+than the spacing within a fast row. The sum over the ordered
+row pairs is at most \(w^2\).
+\end{proof}
+
+For \(A\subset V\cap[1,M]\), let \(S_A\) be the event that
+no row of \(A\) hits anywhere in this window. Each original
+arc needs widening by a total length \(H'\) to test this event
+at the window centre, and the number of arcs is at most \(NM\).
+Therefore
+\begin{equation}\label{co:window}
+                G_N(A)-h\le\Pr(S_A)\le G_N(A).
+\end{equation}
+Let \(D(t)\) be the fraction of the window on which every row
+of \(V\) misses. By translation invariance \(\mathbb E D=G_N(V)\).
+
+\section{The two bounds}
+
+\subsection{An arbitrary complement}
+
+\begin{proof}[Proof of Theorem~\ref{co:main}(a)]
+Here \(r\le0.07\). Set \(P=G_N(X)\), and let \(Z_s\) count
+all original hits of \(Y_s\). With \(\lambda=0\) and \(S=Y_s\)
+in \eqref{co:cond}, we have
+\begin{equation}\label{co:med}
+ \mathbb E\big[\mathbf1_{\{\text{all rows of }X\text{ miss}\}}
+                                      Z_s\big]\le m_s u(r)+o(1).
+\end{equation}
+On \(S_X\) each time in the window either avoids all rows or
+has a hit from \(Y_s\) or \(Y_f\). The window average of \(Z_s\)
+multiplied by \(\mathbf1_{S_X}\) has expectation at most the left
+side of \eqref{co:med}, by applying the miss condition to each
+time in the window and using translation invariance.
+For \(Y_f\) any hit leaves at least one retained arc active.
+By Lemma~\ref{co:fast}, \eqref{co:window} and Cauchy--Schwarz,
+\begin{equation}\label{co:arbitrary}
+ G_N(V)\ge P-h-m_s u(r)-\sqrt P\,\sqrt{w^2+2w/(Bh)}-o(1).
+\end{equation}
+Only \(X\) is used in the window event here.
+
+To bound \(P\), take \(S=\varnothing\), \(d=0.154\) and \(J=1\)
+in \eqref{co:grid}. By \eqref{co:lower},
+\[
+        P\ge\tfrac12\{f_0(r+d)-d^2\}-o(1).
+\]
+Subtract \(ru(r)\) from the main term. The resulting expression
+is decreasing on \([0,0.07]\), since \(f_0'(s)\le1/3\) for
+\(0\le s\le0.224\) and \((ru(r))'\ge1/3\). Substitution gives
+\[
+                 P-ru(r)\ge\frac{115619}{250000000}-o(1).
+\]
+If \(P>0.1\), the union bound gives \(G_N(V)\ge P-r>0.03\).
+Otherwise \(\sqrt P<1/3\le u(r)\). Use \(m_s+w\le r\) and
+\(\sqrt{w^2+z}\le w+\sqrt z\) in \eqref{co:arbitrary}, taking
+\(h=10^{-4}\). We obtain
+\[
+ G_N(V)\ge\frac{115619}{250000000}-10^{-4}
+               -\sqrt{0.14/10^{10}}-o(1),
+\]
+whose constant term exceeds \(0.0003\).
+\end{proof}
+
+\subsection{A complement separated by a gap}
+
+\begin{proof}[Proof of Theorem~\ref{co:main}(b)]
+Now \(Y_s\subset[1,M]\). Put \(A=X\cup Y_s\). We first prove
+\begin{equation}\label{co:reserve}
+            G_N(A)\ge w^2+1/2200000-o(1),
+                      \qquad 0\le w\le r\le0.3 .
+\end{equation}
+If \(0.04\le w\le0.3\), use \eqref{co:lower} without shortening
+and subtract \eqref{co:med} to obtain
+\[
+ G_N(A)\ge f_0(r)-(r-w)u(r)-o(1)
+       \ge w/3-r^2(1+r)/12-o(1)
+       \ge w/3-0.00975-o(1).
+\]
+The concave quadratic \(w/3-w^2-0.00975\) has value at least
+\(1/4000\) at both endpoints of this interval.
+
+For \(0\le w\le0.04\), take \(d=16/125\) and \(S=Y_s\) in
+\eqref{co:grid}. Since \(b\le(r-w)(1+d/\alpha)\) and \(u\ge1/3\),
+\eqref{co:lower} gives
+\[
+ (J+1)G_N(A)\ge F(\alpha)+w/3-d^2/(2J)-o(1),
+ \quad F(\alpha)= f_0(r+d)-d^2/2-r(1+d/\alpha)u(r+d).
+\]
+With \(z=\alpha-17/20\in[0,3/20]\), expansion gives
+\[
+ \alpha F(\alpha)=\frac{30941}{250000000}
+   +\frac{1804783}{6250000}z-\frac{44579}{93750}z^2
+   +\frac{23}{375}z^3+\frac23 z^4 .
+\]
+The linear term dominates the magnitude of the quadratic term
+throughout this interval. As \(\alpha\le1\), this gives
+\(F(\alpha)\ge30941/250000000\). For fixed \(J\), the function
+\[
+       \frac{30941/250000000+w/3-d^2/(2J)}{J+1}-w^2
+\]
+is concave. The smaller of its two endpoint values in each
+interval is displayed below.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Interval for \(w\)&\(J\)&Minimum at the endpoints\\
+\midrule
+\([0,0.002]\)&150&\(51863/113250000000\)\\
+\([0.002,0.01]\)&20&\(222623/15750000000\)\\
+\([0.01,0.04]\)&4&\(681823/3750000000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each exceeds \(1/2200000\). This proves \eqref{co:reserve}
+since only three fixed choices of \(J\) were used.
+
+On \(S_A\) we have \(W\ge1-D\), so
+\(\mathbf1_{S_A}\le W^2+2D\) everywhere.
+Taking \(h=10^{-7}\) in \eqref{co:fast2} and \eqref{co:window}
+and using \eqref{co:reserve} yields
+\[
+ 2G_N(V)\ge\frac1{2200000}-10^{-7}-\frac{0.6}{10^7}-o(1)
+            =\frac{81}{275000000}-o(1).
+\]
+The constant exceeds \(2/7000000\), as required.
+\end{proof}
+
+\section*{Scope and acknowledgements}
+
+The bounds are asymptotic along sequences satisfying all three
+conditions on \(X\). The proof gives no effective starting value
+of \(N\) independent of the implied constants and the convergence
+rates. For \(|X|\ge0.85N\) the proof uses the gap in the complement
+to control the widening cost for \(A\). It leaves the unrestricted
+case at that density and the general Lonely Runner Conjecture open.
+
+This independent research used substantial assistance from OpenAI
+models for derivations, internal checks and preparation of the
+manuscript. It has not been externally peer reviewed or formally
+verified. No institutional endorsement or priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{sparse}
+J.~Ren, \emph{Positive avoidance for sparse sets of speeds},
+research note V, December 2026.
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/main/supplements/height/sparse.tex}
+{Article source}.
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/main/supplements/height/spectral-arcs.tex}
+{Section~2, Spectral conditions and simultaneous hits},
+especially the box average, the divisor sieve and the exit estimate.
+\end{thebibliography}
+\end{document}

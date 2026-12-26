@@ -1,0 +1,972 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Two time shifts and simultaneous triple intersections}
+\begin{document}
+\TitleNote{PROBABILITY AND COVERING}
+ {Two time shifts and simultaneous triple intersections}
+ {Two time shifts and simultaneous\\[2pt]triple intersections}
+\hypersetup{pdfsubject={Independent research on the Lonely Runner Conjecture}}
+\begingroup
+\newcommand{\ctE}{\mathbb E}
+\newcommand{\ctT}{\mathbb R/\mathbb Z}
+\newcommand{\ctI}{\mathbf 1}
+\newcommand{\ctV}{\operatorname{Var}_{\mathbb R}}
+\newcommand{\ctBase}[2]{\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/#1}{#2}}
+
+\begin{abstract}
+Suppose that at most \(N\) distinct positive integer speeds almost cover the
+circle by their returns within \(1/N\) of the origin, and that few
+speed ratios have reduced height \(O(N)\). We shorten the arcs by
+a common time and retain one representative at each centre. For a
+uniform observation time, the mean weighted number of ordered triples
+of active representatives exceeds the sum of the product volumes by
+more than \(0.2922655\) in the limit inferior. At each time the total
+weight of all completions of a fixed pair in two fixed positions is
+at most eight. A second estimate requires at least two
+members of the triple to belong to a prescribed set of speeds. It
+gives positive excess when at most \(0.127N\) speeds lie outside that
+set. The proof uses two time shifts. One bounds the probability of
+exactly two active centres, a term that occurs in the estimate from
+the other shift. No bound on the largest speed is needed.
+\end{abstract}
+
+\noindent{\small\color{muted}AI systems assisted with the mathematics,
+checking and exposition. This research draft has not been peer reviewed
+or formally verified.\par}
+
+\section{The two estimates}\label{ct:results}
+
+All runners start together. Relative to a stationary runner let \(V\)
+consist of \(n\le N\) distinct positive integer speeds, with arbitrary
+common divisor. There are \(n+1\) runners in total. Time \(t\) is
+uniform on \(\ctT\), and \(\|x\|\) is distance to the nearest integer.
+Write
+\[
+ G_N(V)=\Pr_t\{\|vt\|>1/N\text{ for all }v\in V\},\qquad
+ L(v,w)=\frac{\max(v,w)}{\gcd(v,w)}.
+\]
+A hit includes equality. The lonely runner conjecture uses \(N=n+1\)
+and allows equality in the desired lower bound. In this paper \(N\)
+is a separate integer tending to infinity. The two hypotheses on the
+sequence of tables are \(G_N(V)\to0\) and
+\begin{equation*}\tag{D}\label{ct:D}
+ \#\{(v,w)\in V^2:v\ne w,\ L(v,w)\le AN\}=o(N^2)
+              \quad\text{for every fixed }A>0 .
+\end{equation*}
+We call such a sequence a dispersed near cover. Our results are
+necessary conditions. The existence of such a sequence and the
+general conjecture remain open in this work.
+
+\subsection{Shortening and the comparison volume}
+
+Each speed defines a row of arcs. The arc of row \(v\) with integer
+label \(j\) has centre \(j/v\)
+and length \(l_v=2/(Nv)\). Work with all real translates, identifying
+labels only under a common translation by one period.
+Set
+\begin{equation}\label{ct:short}
+ q=\frac{13}{40},\qquad
+ \sum_{v\in V}v\min(H,l_v)=q,\qquad
+ s_v=(1-NvH/2)_+ .
+\end{equation}
+The sum increases strictly up to its plateau \(2n/N\ge1-G_N(V)\).
+Thus \(H>0\) exists uniquely for all sufficiently large \(N\).
+Remove \(H/2\) from \emph{each} end of each arc. Discard empty arcs
+and singletons. Thus \(q\) is the total length removed per period,
+counting multiplicities. The new length is \(\ell_v=(l_v-H)_+\), and the new
+phase condition is \(|vt-j|\le s_v/N\) for \(s_v>0\).
+
+At each real centre retain only the arc of the slowest row having
+that centre. This choice can be made before shortening because
+concentric arcs stay nested. It preserves the union. The rule for
+\(j/v\) selects the smallest row divisible by \(v/\gcd(j,v)\).
+Write \(C=C(t)\) for the number of active retained arcs after
+shortening. At one time each row contributes at most one arc.
+The active centres are distinct even modulo one, since any two
+are at distance at most \(2/N<1\) on the real line.
+The total mean before suppressing repetitions and its upper bound are
+\[
+ m=\frac{2}{N}\sum_v s_v=\frac{2n}{N}-q,\qquad M=2-q=\frac{67}{40}.
+\]
+The mean \(\lambda=\ctE C\) can be smaller than \(m\).
+
+For an ordered triple \(e=(v_1,v_2,v_3)\) of distinct rows put
+\[
+        V_e=\frac{8s_{v_1}s_{v_2}s_{v_3}}{N^3}.
+\]
+This is the volume of its phase box. We charge \(V_e\) for every
+allowed triple, including those that never receive weight. Measurable weights
+\(\pi_e(t)\) belong to \([0,1]\) and require three active retained
+arcs at the \emph{same} time. A completion bound \(J\) means that
+for any two different positions, any prescribed rows in them and
+every \(t\), the sum of weights over the remaining row is at most
+\(J\). We may set all weights to zero on the null set of endpoints.
+
+\begin{theorem}[All retained triples]\label{ct:all}
+On every dispersed near cover, let
+\[
+ A_8(c)=c(c-1)\min\{(c-2)_+,8\},\qquad
+ d_*=\frac{5892073}{20160000}>0.2922655 .
+\]
+Then
+\begin{equation}\label{ct:main}
+                 \ctE A_8(C)\ge M^3+d_*-o(1).
+\end{equation}
+For each ordered triple of active retained arcs use the weight
+\(\min\{1,8/(C-2)\}\) when \(C\ge3\), and zero otherwise.
+The completion bound is eight and
+\[
+       \liminf_{N\to\infty}
+       \sum_e\left(\int_0^1\pi_e(t)\,dt-V_e\right)\ge d_*.
+\]
+\end{theorem}
+
+Indeed the total weight at time \(t\) is \(A_8(C(t))\), and including
+repeated rows in the sum of volumes gives \(m^3\le M^3\).
+
+\begin{theorem}[Two rows in a prescribed set]\label{ct:mixed}
+For each table choose any partition \(V=X\sqcup Y\) before observing
+the time. Retain the representatives chosen from all of \(V\). Write
+\[
+ r=\frac2N\sum_{v\in Y}s_v,\qquad
+ \mathcal P_X=\{e:\text{at least two of the three rows are in }X\}.
+\]
+There are weights supported on \(\mathcal P_X\), with completion
+bound twelve, whose total \(T(t)=\sum_e\pi_e(t)\) satisfies
+\begin{equation}\label{ct:mix}
+ \ctE T-\big((m-r)^3+3r(m-r)^2\big)
+       \ge d_*-(9-3M+2r)r^2-o(1).
+\end{equation}
+The bracket on the left dominates \(\sum_{e\in\mathcal P_X}V_e\).
+In particular, if \(|Y|\le127N/1000\), then
+\begin{equation}\label{ct:127}
+ \liminf_{N\to\infty}
+ \sum_{e\in\mathcal P_X}\left(\int_0^1\pi_e(t)\,dt-V_e\right)
+ \ge \frac{191538761}{63000000000}>0.0030402 .
+\end{equation}
+\end{theorem}
+
+The size bound is relative to \(N\). The partition may vary with
+the table. No additive energy condition or structure of \(Y\) is
+assumed. The conclusion puts at least two rows in \(X\), with all
+three choices of the remaining position allowed. Every allowed
+product volume enters with coefficient one.
+
+\paragraph{Why two shifts enter.}
+At a later time some arcs present initially have disappeared and
+others have arrived. Counts of departures, arrivals and persistent
+arcs have accessible second moments. A first integer inequality
+converts them into a lower bound for \(\Pr(C=2)\). A second inequality
+at a longer shift uses that very probability to improve a bound
+for the triple count. Both read the same one-time distribution of
+\(C\). We first prove the estimates on the shifts, then the integer
+inequalities and their combination. An application to small integer
+relations follows in Section~\ref{ct:relations}. The arithmetic
+estimate used for pairs is proved in the appendix.
+
+\section{Comparing counts at two times}\label{ct:times}
+
+For an interval \(I_v\subset[-1,1]\), possibly empty, and a function
+\(f_v(j)\in[0,1]\) depending only on \(\gcd(j,v)\) for that row, put
+\[
+ U_v(t)=\sum_{j\in\mathbb Z} f_v(j)\,
+       \ctI_{I_v}\big(N(vt-j)\big).
+\]
+Let \(U'_w\) be a second such family. In a product, a subscript
+\(\ne\) discards terms with \(j/v=k/w\) on the real line, where
+\(j,k\) are the actual integer labels of the two factors.
+
+\begin{lemma}[Averaged displacement]\label{ct:pair}
+Assume \eqref{ct:D}. Let \(0<\rho<1\) be fixed, and take
+\(\theta\) uniform on \([1-\rho,1]\) independently of \(t\).
+Uniformly in the intervals, filters and real \(R\),
+\begin{equation}\label{ct:pair-eq}
+ \sum_{v,w\in V}
+ \left|\ctE_{t,\theta}(U_v(t)U'_w(t+\theta R))_{\ne}
+                -\ctE U_v\,\ctE U'_w\right|=o_\rho(1).
+\end{equation}
+Different labels in the same row are included.
+\end{lemma}
+
+We prove the lemma in Appendix~\ref{ct:appendix}. The averaging
+in \(\theta\) is inside the absolute value. To see the importance
+of averaging, take \(V=N^2\{N^4+j:1\le j<N\}\), \(R=N^{-2}\),
+full intervals and constant filters one. Distinct rows have
+\(L>N^3\). If \(\theta=1\), the second label of each hit in a row
+\(v\) increases by \(v/N^2\). The real centre changes, and the
+diagonal terms alone in \eqref{ct:pair-eq} sum to
+\((N-1)(2/N-4/N^2)\).
+
+\subsection{The probability that no arc persists}
+
+Let \(a_v\) count the retained labels in one period in row \(v\),
+before shortening. Define
+\[
+ \Delta(s)=\sum_v a_v\min(s,l_v),\qquad
+ P_0(s)=\Pr_t\{\text{no retained original arc contains }[t,t+s]\}
+ \quad(s\ge0).
+\]
+In particular \(\Delta(H)\le q\) by \eqref{ct:short}. The next
+argument applies the exit grid of
+\ctBase{proofs/main-theorem/29-common-time-triples.tex\#L49-L140}
+{Ren, \emph{From a near cover to weighted triples}, opening lemma}
+to the selected centres.
+
+\begin{lemma}\label{ct:exit}
+For any deterministic \(s=s_N\ge0\) on a dispersed near cover,
+\[
+                       P_0(s)\le\tfrac12\Delta(s)^2+o(1).
+\]
+\end{lemma}
+\begin{proof}
+Write \(Q=\Delta(s)\le2\). The case \(s=0\) follows from the near
+cover assumption. For \(s>0\) and a fixed integer \(k\ge1\) choose
+\(0=s_0<\cdots<s_k=s\) with \(\Delta(s_j)=jQ/k\). The function is
+continuous and strictly increasing before its plateau. Use the same
+\(\theta\) as in Lemma~\ref{ct:pair} for all grid points
+\(t+\theta s_j\). The probability that any point is uncovered is at
+most \((k+1)G_N(V)\). Extending the last point from \(t+\theta s\)
+to \(t+s\) costs at most
+\(\Delta(s)-\Delta(\theta s)\le\rho Q\) in probability, by counting
+arcs spanning the shorter interval that fail to span the longer one.
+
+Suppose all grid points are covered but no initial arc survives
+through the last. Pick an initial arc with the latest right endpoint.
+If it first fails at step \(j\), its remaining time at \(t\) lies
+between \(\theta s_{j-1}\) and \(\theta s_j\). An arc covering
+\(t+\theta s_j\) must have started after \(t\). These are different
+real arcs. Enlarge the first test to remaining times in
+\([(1-\rho)s_{j-1},s_j]\) and the second to elapsed times in
+\([0,s_j]\), in both cases intersecting with the original arc.
+These tests now use fixed phase intervals at their respective times.
+Their means are at most \(Q/k+\rho Q\) and \(jQ/k\).
+Keep the exclusion of equal centres after enlargement. The product
+estimate \eqref{ct:pair-eq} and the union bound give
+\[
+ P_0(s)\le (k+1)G_N(V)+\rho Q+
+ \sum_{j=1}^k (Q/k+\rho Q)jQ/k+o_{k,\rho}(1).
+\]
+Take the limit superior of \(P_0(s)-Q^2/2\) first in \(N\), then
+let \(\rho\downarrow0\) and finally \(k\to\infty\).
+\end{proof}
+
+\subsection{Departures, arrivals and common arcs}
+
+Let \(P=\Pr(C=0)\). Shifting the starting time by \(H/2\) gives
+\begin{equation}\label{ct:empty}
+        P=P_0(H)\le q^2/2+o(1),\qquad
+        \lambda=\sum_v a_v\ell_v\ge1-P.
+\end{equation}
+For each of the two choices
+\[
+                     h=a=3/40,\qquad h=b=41/100
+\]
+we have \(h<\lambda\) for large \(N\). Choose \(R\ge0\) such that
+\begin{equation}\label{ct:lag}
+ h=\sum_v a_v\min(R,\ell_v)=\Delta(H+R)-\Delta(H).
+\end{equation}
+Continuity gives existence. The equality holds even for rows lost
+during shortening. The two shifts are specified by the mean number
+of departing representatives, so their durations depend on \(V\).
+
+At \(t,t+\theta R\) count the shortened retained arcs. Let \(x\)
+count those present only at the start, \(y\) those present only at
+the end, and \(z\) those present at both times with the same real
+label. Then \(c=x+z,\ d=y+z\) each have the law of \(C\), even
+conditionally on \(\theta\). Write \(o_*(1)\) for an error whose
+absolute limit superior in \(N\) tends to zero as \(\rho\downarrow0\).
+
+\begin{lemma}\label{ct:mom}
+For \(U=(x,y,z)\), \(\mu=(h,h,\lambda-h)\) we have
+\[
+ \ctE U_i=\mu_i+o_*(1),\qquad
+ \ctE(U_iU_j-\ctI_{\{i=j\}}U_i)=\mu_i\mu_j+o_*(1).
+\]
+For the shorter shift \(h=a\) we also have
+\begin{equation}\label{ct:no-common}
+                   \Pr(z=0)\le (q+a)^2/2+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Read \(x\) at the initial time in the final part of each arc of
+length \(\min(\theta R,\ell_v)\), \(y\) at the final time in the
+initial part of the same length, and \(z\) at the initial time in the
+remaining part. For each test the choices \(\theta=1-\rho,1\) for
+the lengths give fixed inner and outer intervals in the appropriate
+phase coordinate. The difference of their means is at most \(\rho h\).
+The actual times of observation remain \(t,t+\theta R\).
+
+Distinct categories have no real arc in common, and the falling
+factorial excludes that arc within a category. Apply the same
+exclusion to both bounding products, since the outer tests can
+overlap. Now use \eqref{ct:pair-eq} at displacement \(0\) or \(R\),
+interchanging the factors if necessary. The means are bounded by
+two. The two product bounds therefore differ by \(O(\rho)+o_\rho(1)\),
+which proves the moment estimates.
+
+Conditionally on \(\theta\), the event \(z=0\) means that no
+original retained arc contains
+\([t-H/2,t+\theta R+H/2]\). Its probability is at most \(P_0(H+R)\)
+by monotonicity. Lemma~\ref{ct:exit} and \eqref{ct:lag} bound this
+by \((\Delta(H)+a)^2/2+o(1)\) for the shorter shift. This proves
+\eqref{ct:no-common}. The auxiliary grid in Lemma~\ref{ct:exit}
+may use its own independent contraction.
+\end{proof}
+
+\section{A lower bound from two shifts}\label{ct:counts}
+
+For a nonnegative integer \(j\) write \((j)_2=j(j-1)\). At a
+single time let \(u,v\) denote the numbers of active retained rows
+of \(X,Y\), respectively. Give an allowed ordered triple weight
+\(w_1\) if it has one row from \(Y\), and \(w_0\) if all its rows
+lie in \(X\), where
+\begin{equation}\label{ct:weights}
+ w_1=\frac{12}{\max(12,u-1,v)},\qquad
+ w_0=\min\left(1,\frac{12-vw_1}{\max(1,u-2)}\right).
+\end{equation}
+Both weights lie in \([0,1]\). For two fixed active rows of \(X\)
+the sum over completions is \((u-2)w_0+vw_1\le12\). For one row
+of each set it is \((u-1)w_1\le12\). Two rows of \(Y\) have no
+allowed completion. Thus the total weight and a common lower bound
+for the two problems can be written as
+\begin{align}
+ T(u,v)&=(u)_2\big((u-2)w_0+3vw_1\big),\label{ct:T}\\
+ F(c)&=\min\left\{A_8(c),\
+       \min_{u+v=c}\big(T(u,v)+9(v)_2\big)\right\}.\label{ct:F}
+\end{align}
+Here and below minima over counts use nonnegative integers. The
+term \(9(v)_2\) will cost at most \(9r^2+o(1)\) in expectation.
+
+\subsection{Two integer inequalities}
+
+Put \(\phi(c)=2\ctI_{\{c=2\}}-3\ctI_{\{c=0\}}\).
+For any nonnegative integers \(x,y,z\) set \(c=x+z\), \(d=y+z\).
+
+\begin{lemma}\label{ct:integer}
+With these definitions,
+\begin{align}
+ \phi(c)+\phi(d)
+ &\ge 3(x+y)-2\big((x)_2+(y)_2\big)-2xy
+       -(x+y)z-6\ctI_{\{z=0\}},\label{ct:short-ineq}\\
+ 3\big(F(c)+F(d)&-2\ctI_{\{c=2\}}-2\ctI_{\{d=2\}}\big)
+       \notag\\
+ &\ge 128-52(x+y)-128z+15\big((x)_2+(y)_2\big)-24xy\notag\\
+ &\qquad{}+46(x+y)z+42(z)_2
+                -76\big(\ctI_{\{c=0\}}+\ctI_{\{d=0\}}\big).
+                \label{ct:long-ineq}
+\end{align}
+\end{lemma}
+
+At \((x,y,z)=(0,1,1)\) the counts are \(c=1,d=2\). Both inequalities
+are equalities. In particular the subtraction at count two in
+\eqref{ct:long-ineq} cannot be increased with all other coefficients
+held fixed.
+
+\begin{proof}
+In \eqref{ct:short-ineq} the single-variable terms on the right are
+\(x(5-2x-z)\) and \(y(5-2y-z)\). Each is at most three, and the first
+is at most \(-42\) if \(x\ge6\). This handles either of \(x,y\)
+at least six. For \(z\ge10\) the left side vanishes and the right
+side is nonpositive. This leaves \(360\) states.
+
+For \eqref{ct:long-ineq} we first prove the scalar estimate
+\begin{equation}\label{ct:scalar}
+                     F(j)\ge (36/5)j^2-19j-34.
+\end{equation}
+The values \(j<24\) are checked below. For \(j\ge24\), \(A_8(j)\)
+satisfies the estimate. If \(u+v=j\) and \(v\ge u\), then
+\(vw_1=12\) and \(w_0=0\). Subtracting \((36/5)j^2-19j\)
+from \(36(u)_2+9(v)_2\) gives
+\[
+                 45(u-j/5)^2-27(u-j/5)+(23/5)j>-34 .
+\]
+If \(u>v\), then \((u-2)w_0+vw_1=12\). Indeed \(u\ge14\)
+suffices, and if \(u=13\) then \(v\ge11\) and \(w_1=1\).
+When \(v\ge1\) we have \(w_1\ge12/(j-2)\). Hence, writing
+\(t_0=u/j\), also when \(v=0\),
+\[
+ T(u,v)+9(v)_2\ge12(u)_2(3-2t_0)+9(v)_2
+                           \ge (33/4)j^2-17j .
+\]
+The coefficient of \(j^2\) in the middle expression is
+\(12t_0^2(3-2t_0)+9(1-t_0)^2\). Its derivative
+\(18(4t_0-1)(1-t_0)\) is nonnegative on \([1/2,1]\), and the
+linear loss is \(9+27t_0-24t_0^2\le17\). This proves the tail of
+\eqref{ct:scalar}.
+
+Put \(S=x+y\). Substitution of \eqref{ct:scalar} bounds the left
+side of \eqref{ct:long-ineq} minus its right side from below by
+\[
+           \frac{33S^2-14Sz+6z^2}{5}+10S+56z-344 .
+\]
+We dropped \(54xy/5\) and the nonnegative contributions from
+\(c=0\) and \(d=0\), and charged twelve for the two subtractions
+at count two. The quadratic form is positive definite. If
+\(c+d=S+2z\ge35\), the linear terms alone exceed \(344\).
+The remaining \(4047\) states, the \(360\) states for
+\eqref{ct:short-ineq}, and the small values in \eqref{ct:scalar}
+are verified by the exact calculation in Appendix~\ref{ct:code}.
+\end{proof}
+
+\subsection{Using the probability of exactly two hits}
+
+Write \(p_2=\Pr(C=2)\). For the shorter shift, take expectations
+in \eqref{ct:short-ineq}. Lemma~\ref{ct:mom} gives
+\[
+ 4p_2-6P\ge
+     6a-4a^2-2a^2-2a(\lambda-a)-6\Pr(z=0)-o_*(1).
+\]
+Consequently
+\begin{equation}\label{ct:p2}
+   2p_2\ge 3P+(3-\lambda)a-2a^2-\tfrac32(q+a)^2-o(1).
+\end{equation}
+Here the target quantities are independent of \(\rho\), so one
+can take the limit inferior in \(N\) of the difference between
+the two sides and then send \(\rho\) to zero.
+
+For the longer shift, the mean of the left side of
+\eqref{ct:long-ineq} is \(6\ctE F(C)-12p_2\). The right side has
+mean
+\[
+ 128-104b-128(\lambda-b)+30b^2-24b^2
+       +92b(\lambda-b)+42(\lambda-b)^2-152P+o_*(1).
+\]
+Rearranging and taking the limits in the same order yields
+\begin{equation}\label{ct:Fmean}
+ \ctE F(C)\ge 2p_2+7\lambda^2-\frac{64-4b}{3}\lambda
+      +\frac{64}{3}+4b-\frac{22}{3}b^2-\frac{76}{3}P-o(1).
+\end{equation}
+The \(p_2\) here is the same one as in \eqref{ct:p2}, since the
+counts at each endpoint in both experiments have the original
+one-time distribution. We use no independence between experiments.
+
+Substituting \eqref{ct:p2} leaves coefficient \(-67/3\) on \(P\).
+Use \eqref{ct:empty} and complete the square at
+\[
+             L_0=\frac{64/3+a-4b/3}{14}=\frac{12517}{8400}.
+\]
+This gives
+\begin{align}
+ \ctE F(C)&\ge 7(\lambda-L_0)^2+\frac{64}3+(3-3q)a
+        -\frac72 a^2+4b-\frac{22}3 b^2
+        -\frac{38}3 q^2-7L_0^2-o(1)\notag\\
+          &=7(\lambda-L_0)^2+M^3+d_*-o(1).
+             \label{ct:combined}
+\end{align}
+The second line is an identity with the rational parameters already
+specified.
+
+\begin{proof}[Proof of Theorems~\ref{ct:all} and~\ref{ct:mixed}]
+By \eqref{ct:F}, \(A_8(C)\ge F(C)\). This proves \eqref{ct:main}.
+For the prescribed partition, restrict the full-table representative
+filters to rows of \(Y\) by setting the other filters to zero. With
+\(v\) the active count in \(Y\), Lemma~\ref{ct:pair} at \(R=0\)
+gives
+\[
+              \ctE(v)_2=(\ctE v)^2+o(1)\le r^2+o(1).
+\]
+Indeed distinct retained arcs at the same time have distinct centres.
+Thus \eqref{ct:F} and \eqref{ct:combined} give
+\(\ctE T\ge M^3+d_*-9r^2-o(1)\).
+Including repeated rows in the product volume for the allowed types
+gives
+\[
+       (m-r)^3+3r(m-r)^2=m^3-3mr^2+2r^3 .
+\]
+This is nondecreasing for \(m\ge r\), so we can charge it at \(M\).
+This proves \eqref{ct:mix}. If \(|Y|\le127N/1000\), then
+\(r\le127/500\). The loss \((9-3M+2r)r^2\) is nondecreasing in
+\(r\ge0\), giving \eqref{ct:127}. All estimates apply to every
+choice of the partition along the sequence.
+\end{proof}
+
+\section{Integer relations at the observed time}\label{ct:relations}
+
+There is a concrete way to locate part of the excess. On a triple
+of positive weight let \(e=(v_1,v_2,v_3)\), \(u=e/\gcd(e)\), and
+let \(m_e\) be the vector of actual nearest integers. Divide the
+coordinates of \(u\times m_e\) by their positive greatest common
+divisor to obtain a primitive vector \(h=h(e,t)\). All three
+coordinates are nonzero by distinctness of centres, and
+\[
+                 h\cdot e=h\cdot m_e=0 .
+\]
+Changing the common lift of \(t\) preserves \(h\). For a fixed
+triple the direction can depend on time.
+
+\begin{corollary}\label{ct:cor}
+Keep only the times with \(\|h\|_\infty\le KN\). Further require,
+for each pair of positions \(i,j\), that
+\[
+       D_{ij}=\frac{v_j(m_e)_i-v_i(m_e)_j}{\gcd(v_i,v_j)}
+\]
+be indivisible by \(p^2\) for every prime \(p>84000\). The limit
+inferior of the remaining total weight integrated over time is
+strictly greater than the last entry in each applicable row.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Weights & Completion bound & \(K\) & Lower bound\\
+\midrule
+Theorem~\ref{ct:all} & \(8\) & \(10^8\) & \(0.289\)\\
+Theorem~\ref{ct:mixed}, \(r\le1/4\) & \(12\) & \(10^{10}\) & \(0.0112\)\\
+Theorem~\ref{ct:mixed}, \(r\le127/500\) & \(12\) & \(10^{10}\) & \(0.00168\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{proof}
+We give the details of the slicing argument from
+\ctBase{proofs/main-theorem/29-common-time-triples.tex\#L215-L297}
+{Ren, \emph{An intersection estimate for one triple}}.
+Triples with a zero width have zero weight and can be dropped.
+Set \(Z=\|u\|_2\). If \(\|h\|_\infty>KN\) occurs, then
+\[
+   KN<\|u\times(m_e-te)\|_\infty\le\sqrt2 Z/N,
+   \qquad Z>KN^2/\sqrt2 .
+\]
+The orthogonal projection of \(\mathbb Z^3\) onto \(u^\perp\)
+has covolume \(1/Z\), by completing \(u\) to a unimodular basis.
+Its dual consists of the integer vectors perpendicular to \(u\).
+Choose a shortest nonzero dual vector \(w\) of length \(R\).
+It is primitive. Complete it to a basis of the dual and reduce the
+second vector along \(w\) to parallel component at most \(R/2\)
+in absolute value. Its perpendicular component is then at least
+\(\sqrt3 R/2\), so \(R^2\le2Z/\sqrt3\).
+
+Use \(w/R\) as first axis in \(u^\perp\). The projected lattice
+has first coordinates \(j/R\), \(j\in\mathbb Z\), since \(w\)
+is primitive. Along any one such line its spacing is \(R/Z\).
+For a point \((x,y)\) of the plane write \(F_0(x,y)\) for the length
+of the chord parallel to \(u\) through that point in the box
+\(\prod_i[-s_{v_i}/N,s_{v_i}/N]\). Missing chords have length zero.
+The contribution to the time integral at each projected lattice point
+is its chord length divided by \(Z\). Indeed one may use the uniform
+time \(\gcd(e)t\bmod1\) with velocity \(u\). Integer lifts of the
+point differ by multiples of \(u\), so the integrals join along
+one complete line. The level \(j=w\cdot m_e\) is unchanged.
+
+At fixed \(x\) the positive superlevel sets of \(F_0(x,\cdot)\) are
+intervals by convexity. Counting lattice points in these intervals
+bounds the contribution at level \(j\) by
+\[
+       \frac{A(j/R)}R+\frac{2\sqrt3}{NZ},\qquad
+                   A(x)=\int_{\mathbb R} F_0(x,y)\,dy .
+\]
+The section area \(A\) is even and nonincreasing for \(x\ge0\).
+Indeed the planar superlevel sets of the chord length are convex
+and centrally symmetric about the origin, so their parallel section
+lengths have these properties. Integrate over the levels of the
+chord length. Thus the sum of \(A(j/R)/R\) over \(j\ne0\) is at
+most the box volume \(V_e\) by right endpoint sums. At most
+\(2\sqrt3 R/N\) nonzero levels meet the box.
+
+On level zero the projected origin gives coincident centres.
+Omitting it, the contribution is at most \(A(0)/R\), again by
+right endpoint sums. Projection of the central section along a
+coordinate with \(|w_i|\ge R/\sqrt3\) gives \(A(0)\le4\sqrt3/N^2\).
+On this level \(w=\pm h\) whenever the three centres are distinct,
+so \(R>KN\) is necessary for the deletion. Combining these bounds,
+the cost for this triple is at most
+\[
+ V_e+\frac{\mathcal E(K)}{N^3},\qquad
+       \mathcal E(K)=12\sqrt{\frac{2\sqrt2}{\sqrt3 K}}+
+                              \frac{4\sqrt3}{K}.
+\]
+This pays for all directions of a given triple together. Summing
+over allowed triples costs their product volumes and at most
+\(\mathcal E(K)\) in addition.
+
+For the square condition write \(g=\gcd(v_i,v_j)\).
+A fixed signed difference \(D_{ij}\) gives \(g\) pairs of labels
+modulo common translation. Their centres have separation
+\(g|D_{ij}|/(v_iv_j)\). The overlap length as a function of the
+signed difference is even and nonincreasing on the positive axis.
+Its integral times \(g\) is \(4s_{v_i}s_{v_j}/N^2\), by integrating
+the overlap of two intervals against translation. Right endpoint
+sums over the nonzero multiples of \(p^2\) give a time bound of
+\(4s_{v_i}s_{v_j}/(p^2N^2)\). For a fixed pair at a fixed time
+all completions read the same difference. With completion bound
+\(J\), the extra cost for three pairs of positions is at most
+\[
+       3Jm^2\sum_{p>84000}p^{-2}\le\frac{3JM^2}{84000}.
+\]
+The initial excesses for the three rows of the table are at least
+\(d_*\), \(253573/20160000\), and \(191538761/63000000000\),
+respectively, up to \(o(1)\). Subtract the two costs. For an exact
+check one may use
+\(\mathcal E(K)<12(1.281)/\sqrt K+6.96/K\), since
+\(1.281^2>1.64>2\sqrt{2/3}\) and \(6.96>4\sqrt3\).
+\end{proof}
+
+The coefficients here refer to a relation satisfied by both the
+speeds and the integers observed at the same time. The surviving
+integral involves many distinct pairs. In the overlap estimate above
+sum over all nonzero differences, taking grid spacing one. A single
+ordered pair at fixed positions then contributes at most \(4J/N^2\)
+after summing over completions. Thus an arbitrary list of \(o(N^2)\)
+forbidden pairs in any of the three pairs of positions costs \(o(1)\).
+For example, in either prescribed-set case with tabulated lower
+bound \(\delta\), more than \(\delta N^2/(12J)\) ordered pairs from
+\(X\) occur with positive remaining integral for large \(N\). Each
+surviving triple contains such a pair, and there are three possible
+choices of the two positions. It remains open here whether a positive
+proportion of the speed pairs must have reduced height \(O(N)\).
+
+\appendix
+\section{Proof of the averaged pair estimate}\label{ct:appendix}
+
+The zero-displacement input is the
+\ctBase{papers/dispersed.tex\#L131-L145}{filtered pair estimate}
+in Ren, \emph{Triple dilation and dispersed speeds in the lonely
+runner problem}. We include the arithmetic argument from its
+\ctBase{papers/dispersed.tex\#L704-L884}{appendix, lines 704--884}
+and explain how the scale changes under time averaging. All links
+to earlier arguments in this paper refer to the fixed revision
+\texttt{c73bfc7e070f} of the research repository. Logarithms are
+natural.
+
+\subsection{The real grid}
+
+Write \(v=gx,\ w=gy,\ g=\gcd(v,w)\) and \(P'=gxy\).
+At actual labels \(j,k\) the signed centre difference is
+\(d/P'\), where \(d=yj-xk\). For each integer \(d\) the solutions
+form one progression of step \((x,y)\), giving \(g\) classes modulo
+common translation by \((v,w)\). Write \(\ctE_d\) for the average
+over these classes. With \(I=I_v/(Nv)\), \(I'=I'_w/(Nw)\), put
+\[
+ B(s)=\ctE_\theta |I\cap(I'-s-\theta R)|,\qquad
+ T=\max\{L(v,w)/N,\, |R|P'\}.
+\]
+Unfolding the time integral by common integer translation gives
+\begin{equation}\label{ct:unfold}
+ \ctE_{t,\theta}(U_v(t)U'_w(t+\theta R))_{\ne}
+       =g\sum_{d\ne0}B(d/P')\,\ctE_d[f_v(j)f'_w(k)].
+\end{equation}
+In fact \(t-j/v\in I\) and \(t-j/v+d/P'+\theta R\in I'\).
+Only \(|d|\le3T\) can occur. The integral of \(B\) is \(|I||I'|\),
+and its supremum and total variation satisfy
+\begin{equation}\label{ct:variation}
+          \|B\|_\infty+\ctV B\ll_\rho (gN^2T)^{-1}.
+\end{equation}
+Before averaging, both quantities are \(O(1/(N\max(v,w)))\),
+by convolution using the shorter interval in \(L^1\). Averaging
+preserves that bound. For \(R\ne0\), convolution with the uniform
+density on an interval of length \(\rho|R|\) also bounds them by
+\(O(|I||I'|/(\rho|R|))\). Taking the better bound proves
+\eqref{ct:variation}. The number of nonzero grid indices is at
+most \(6T\), even when \(T<1\). Thus \eqref{ct:unfold} and the
+product of means are both \(O_\rho(N^{-2})\). This handles the
+diagonal and, by \eqref{ct:D}, all pairs with bounded \(L(v,w)/N\).
+
+\subsection{Exceptional pairs}
+
+In a band \(NW\le L(v,w)<2NW\), \(W\) large, we claim that only
+\(O(N^2/W)\) ordered pairs can satisfy
+\begin{equation}\label{ct:exceptional}
+     \sum_{\substack{p\mid xy\\p>(\log W)^4}}
+                            \frac{\log p}{p}>1 ,
+\end{equation}
+where \(p\) denotes a prime. Suppose there are at least \(N^2/W\)
+such directed edges. Keep both orientations and choose an induced
+subgraph maximizing its directed edge count divided by the number
+of vertices to power \(3/2\). If it has \(D\) vertices, then
+\(D\ge N/W^2\), by comparison with the original graph and the
+trivial upper bound \(D^2\) for the count.
+
+Choose a uniform edge \((U,V')\) in the subgraph. Its endpoint
+laws coincide. For a subset of vertex fraction \(x_0\), let \(t_0\)
+be its endpoint probability and \(s_0\) the probability that both
+endpoints lie there. Maximality for the subset and complement gives
+\[
+       s_0\le x_0^{3/2},\qquad
+       1-2t_0+s_0\le(1-x_0)^{3/2}.
+\]
+Put \(\gamma=2^{-1/2}\). We shall use
+\begin{equation}\label{ct:cuts}
+ s_0\le\min(\gamma t_0,4t_0^{3/2})\quad(t_0\le1/2),
+       \qquad t_0\le4\sqrt{x_0}.
+\end{equation}
+Indeed \(x_0\le2t_0\), and
+\(s_0^{2/3}+(1-2t_0+s_0)^{2/3}\le1\).
+At \(s_0=\gamma t_0\) this last sum is concave in \(t_0\) on
+\([0,1/2]\) and equals one at both ends. It is increasing in \(s_0\).
+For \(0<x_0\le1/2\), enlarge the subset by an equally large uniform
+sample of the complement. Its expected internal edge fraction is
+at least \(s_0+2(t_0-s_0)x_0/(1-x_0)\ge x_0t_0\), and at most
+\((2x_0)^{3/2}\). This proves \eqref{ct:cuts}.
+
+For each prime choose an integer median \(k_p\) of \(\nu_p(U)\),
+let \(m_p=\ctE|\nu_p(U)-k_p|\), \(l_p=m_p\log p\), and denote the
+entropy of \(\nu_p(U)\) by \(H_p\), using \(-\sum_i p_i\log p_i\)
+for a law with masses \(p_i\). Use a median \(k_\infty\) and
+mean absolute deviation \(m_\infty\) for \(\log U\). Write
+\[
+       D_1=\sum_p l_p,\qquad D_2=\sum_p(l_p-H_p)_+ .
+\]
+The identity
+\[
+ 2\log L(U,V')=|\log U-\log V'|
+     +\sum_p|\nu_p(U)-\nu_p(V')|\log p
+\]
+gives, on splitting each coordinate at all thresholds on both
+sides of its median,
+\begin{equation}\label{ct:entropy-upper}
+ D_1+(1-\gamma)m_\infty
+ \le\log(2NW)+\sum_p\min(\gamma,4\sqrt{m_p})l_p.
+\end{equation}
+Each cut contributes \(t_0-s_0\) to half the expected absolute
+difference. Its smaller tail has \(t_0\le1/2\), and the integer
+tail probabilities sum to \(m_p\). Integrating the real tails
+gives \(m_\infty\).
+
+For the other direction group vertices by their valuations at
+the primes with \(l_p>H_p\). In a group of probability \(r\), divide
+each vertex by the fixed rational having the group's valuations at
+these primes and \(k_p\) at the others. Write the reduced quotient
+as \(A/B_0\). For \(c_0=1-\gamma\), at most \(O(z)\) vertices
+of the group satisfy
+\[
+              AB_0\exp(c_0|\log U-k_\infty|)\le z .
+\]
+Indeed, on a unit logarithmic band \(A/B_0\in[y_0,e y_0]\) the
+constraint \(AB_0\le Z_0\) gives \(A\le\sqrt{e y_0 Z_0}\) and
+\(B_0\le\sqrt{Z_0/y_0}\). Thus the count is \(O(Z_0)\), and
+\(Z_0\) decreases geometrically in successive bands away from the
+median. Use \(z=Dr\exp(-t)\) in each group and sum. The union of
+these exceptional subsets has vertex fraction \(O(e^{-t})\), hence
+endpoint probability \(O(e^{-t/2})\) by \eqref{ct:cuts}. Integration
+for \(t\ge0\) yields
+\[
+ \sum_{l_p\le H_p} l_p+c_0m_\infty
+        \ge \log D+\ctE\log r-O(1).
+\]
+The entropy of the joint group label is at most the sum of
+its component entropies, so \(-\ctE\log r\le\sum_{l_p>H_p}H_p\).
+Indeed the ratio of the product law to the joint law has expectation
+at most one under the joint law, so its expected logarithm is nonpositive.
+Consequently \(D_1+c_0m_\infty\ge\log D+D_2-O(1)\).
+
+For clarity, comparison with the probability mass proportional to
+\(p^{-\alpha|j-k_p|}\) on \(\mathbb Z\) gives
+\[
+ H_p\le\alpha l_p+\log\frac{1+p^{-\alpha}}{1-p^{-\alpha}}
+                       \quad(0<\alpha<1).
+\]
+This follows from Jensen's inequality applied to the logarithm of
+the ratio of the comparison mass to the actual mass. It implies
+\[
+        \sum_p\min(\gamma,4\sqrt{m_p})l_p\le0.9D_2+O(1).
+\]
+For \(m_p\le p^{-3/4}\) sum the bounds \(4p^{-9/8}\log p\).
+For \(p^{-3/4}<m_p\le10^{-3}\), take \(\alpha=3/4\).
+For sufficiently large \(p\) this gives \(H_p\le0.8l_p\), while
+\(4\sqrt{m_p}<0.18\). Above \(10^{-3}\) take \(\alpha=1/10\),
+giving \(H_p\le0.15l_p\) for large \(p\) and
+\(\gamma<0.9(1-0.15)\). For the finitely many small primes the
+same choice permits a bounded additive cost apiece.
+
+Now \eqref{ct:entropy-upper} and \(D\ge N/W^2\) give
+\(D_2\ll1+\log(2NW/D)\ll\log W\).
+A prime divides the product of the two reduced entries exactly
+when the endpoint valuations differ, an event of probability at most
+\(2m_p\). With \(P_0'=(\log W)^4\), the expected sum in
+\eqref{ct:exceptional} is therefore bounded by
+\[
+        2\sum_{j>P_0'}\frac{\log j}{j^{7/4}}+O(D_2/P_0')=o(1).
+\]
+Here the split at \(m_p=p^{-3/4}\) uses
+\(l_p\ll(l_p-H_p)_+\) in the upper range for large \(p\).
+This contradicts the definition of the edges.
+
+\subsection{The denominator labels on a longer grid}
+
+Fix a nonexceptional pair in the band and put \(P_T=(\log T)^4\).
+Then \(T\ge W\), so the sum in \eqref{ct:exceptional} with the
+threshold increased to \(P_T\) is at most one. We claim that for
+\(d\) uniform on the nonzero integers of any interval of length at
+least \(\epsilon T\) inside \([-4T,4T]\), followed by the uniform
+choice of a solution class in \eqref{ct:unfold}, the law of
+\[
+                     (\gcd(j,v),\gcd(k,w))
+\]
+is within \(o_\epsilon(1)\) in total variation of the law for
+independent uniform residues modulo \(v,w\). The error tends to
+zero uniformly as \(W\to\infty\).
+
+The map \((j,k)\mapsto yj-xk\bmod P'\) from the product of the
+residue groups is onto by coprimality. Its kernel is generated by
+\((x,y)\) and has size \(g\). A uniform residue \(d\bmod P'\)
+would thus give exactly the desired independent law. Given \(d\),
+the prime components of the fibre are independent by the Chinese
+remainder theorem. Multiplying both entries by a local unit shows
+that each local label law depends only on the valuation of \(d\)
+truncated at \(\nu_p(P')\).
+
+For \(p\le P_T\) compare the valuations with independent geometric
+variables having tails \(\Pr(\nu_p\ge j)=p^{-j}\).
+For every integer \(l\ge1\), the actual divisibility probability
+is \(1/l+O_\epsilon(1/T)\) and is also \(O_\epsilon(1/l)\), since
+zero is omitted. Thus in either model the small-prime part
+\(d_0=\prod_{p\le P_T}p^{\nu_p}\) has
+\(\ctE\log d_0\ll_\epsilon 1+(\log P_T)^2\), by summing over prime
+powers. The probability of \(d_0>T^{1/4}\) tends to zero.
+For a particular \(d_0\le T^{1/4}\), impose \(d_0\mid d\) and
+exclude all \(p\mid d/d_0\) with \(p\le P_T\). The two consecutive
+inclusion-exclusion bounds of orders \(r-1,r\), where
+\(r=\lfloor(\log T)^{1/3}\rfloor\), differ in the independent model
+by at most \((\sum_{p\le P_T}1/p)^r/(d_0r!)\).
+Each truncated bound changes by \(O_\epsilon((1+P_T)^{r+1}/T)\)
+in the actual model. Indeed every term tests divisibility by
+\(d_0\) times a product of at most \(r\) distinct primes.
+Using \(\sum_{p\le P_T}p^{-1}\le1+\log P_T\), summing both errors
+over \(d_0\le T^{1/4}\) costs at most a constant depending on
+\(\epsilon\) times
+\[
+  (1+\log T)\frac{(1+\log P_T)^r}{r!}
+          +T^{-3/4}(1+P_T)^{r+1}=o(1).
+\]
+Here \(r!\ge(r/e)^r\) and \((1+P_T)^{r+1}=T^{o(1)}\).
+This proves the small-prime comparison.
+
+For \(p>P_T\) dividing \(x\), write the class as
+\((j_0+bx,k_0+by)\), where \(b\) is uniform modulo \(g\).
+The second residue has its uniform local marginal since
+\(p\nmid y\) and \(\nu_p(w)=\nu_p(g)\), while \(p\mid j\)
+exactly when \(p\mid d\). Replacing
+the conditional labels by the independent ones costs at most
+\(1/p+\ctI_{\{p\mid d\}}\) in total variation, by coupling the
+second residue identically. A discrepancy in the first label requires
+that at least one of the two first residues be divisible by \(p\).
+The same argument applies with \(x,y\) interchanged. By averaging, the
+total cost for these primes is bounded by a constant depending on
+\(\epsilon\) times
+\[
+ \sum_{\substack{p>P_T\\p\mid xy}}p^{-1}
+ \le\frac{1}{\log P_T}
+   \sum_{\substack{p>P_T\\p\mid xy}}\frac{\log p}{p}
+ \le\frac{1}{\log P_T},
+\]
+where the last inequality uses nonexceptionality.
+If \(p\mid g\) but \(p\nmid xy\), both
+local marginals are uniform. The probability that both valuations
+are positive is \(\ctI_{\{p\mid d\}}/p\), compared to \(1/p^2\).
+For two probability tables with equal marginals, take their signed
+difference. The absolute sum on each of the zero row away from the
+origin, the zero column away from the origin and the origin itself
+is bounded by the absolute sum on the positive-positive quadrant.
+Thus the total variation distance is at most twice the sum of the
+two masses on this quadrant. This costs
+\(O_\epsilon(\sum_{j>P_T}j^{-2})\) on average. Replace the large
+prime components first, conditional on \(d\), and then use the
+small-prime comparison. This proves the claim. No restriction
+\(T\le P'\) was used.
+
+\subsection{Completing the estimate}
+
+Divide \([-4T,4T]\) into intervals of length between \(\epsilon T\)
+and \(2\epsilon T\), for fixed small \(\epsilon>0\).
+Replacing \(B(d/P')\) by a constant on each piece and then restoring
+it costs at most \(O(g(\epsilon T+1)\ctV B)\) in
+\eqref{ct:unfold}. The label comparison on each piece permits
+replacement of the conditional product by the product of the two
+uniform residue means at cost \(o_{\epsilon,\rho}(N^{-2})\) as
+\(W\to\infty\). Restoring the independent zero term and passing
+to the integral costs \(O_\rho(1/(N^2T))\) by \eqref{ct:variation}.
+Writing \(\bar f_v,\bar f'_w\) for the uniform residue means, the
+main term is exactly
+\[
+ gP' |I||I'|\bar f_v\bar f'_w
+       =(v|I|\bar f_v)(w|I'|\bar f'_w)=\ctE U_v\,\ctE U'_w.
+\]
+In particular the absolute error per nonexceptional pair, multiplied
+by \(N^2\), is
+\[
+       O_\rho(\epsilon+1/T)+o_{\epsilon,\rho}(1)
+                       \qquad(W\to\infty).
+\]
+We have used the band of \(L(v,w)/N\) to count exceptional pairs.
+The larger scale \(T\) is used only for the displacement and the
+distribution of the denominator labels.
+
+For a fixed large \(W_0\), discard the pairs below \(NW_0\) by
+\eqref{ct:D}. The exceptional pairs in the bands \(W=2^jW_0\)
+cost \(O_\rho(1/W_0)\) altogether. Take the limit in \(N\), then
+increase \(W_0\) and finally decrease \(\epsilon\) to zero.
+This proves Lemma~\ref{ct:pair}.
+
+\clearpage
+\section{Exact finite calculations}\label{ct:code}
+
+The following Python code uses rational arithmetic throughout.
+Running it with assertions enabled prints \texttt{360 4047}.
+The first loop checks \eqref{ct:short-ineq}. The second checks
+\eqref{ct:scalar} below \(24\), and the last loop checks
+\eqref{ct:long-ineq} for \(x+y+2z<35\). The proof of
+Lemma~\ref{ct:integer} handles the remaining counts.
+The final lines check the constant in \eqref{ct:combined} and the
+three bounds of Corollary~\ref{ct:cor}.
+
+\begingroup
+\fontsize{9.5}{10.5}\selectfont
+\begin{verbatim}
+from fractions import Fraction as Q
+from itertools import product
+
+def pair(j):
+    return j*(j-1)
+
+def phi(c):
+    return 2*(c == 2) - 3*(c == 0)
+
+def adjusted(u, v):
+    w1 = Q(12, max(12, u-1, v))
+    w0 = min(1, (12-v*w1)/max(1, u-2))
+    return pair(u)*((u-2)*w0 + 3*v*w1) + 9*pair(v)
+
+def reward(c):
+    pure = pair(c)*min(max(0, c-2), 8)
+    return min(pure, min(adjusted(c-v, v) for v in range(c+1)))
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+short = long = 0
+for x, y, z in product(range(6), range(6), range(10)):
+    rhs = 3*(x+y) - 2*(pair(x)+pair(y)) - 2*x*y
+    rhs -= (x+y)*z + 6*(z == 0)
+    assert phi(x+z) + phi(y+z) >= rhs
+    short += 1
+
+F = [reward(c) for c in range(35)]
+for c in range(24):
+    assert F[c] >= Q(36, 5)*c*c - 19*c - 34
+
+for x, y, z in product(range(35), range(35), range(18)):
+    c, d = x+z, y+z
+    if c+d >= 35:
+        continue
+    rhs = 128 - 52*(x+y) - 128*z + 15*(pair(x)+pair(y))
+    rhs += -24*x*y + 46*(x+y)*z + 42*pair(z)
+    rhs -= 76*((c == 0)+(d == 0))
+    assert 3*(F[c]+F[d]-2*((c == 2)+(d == 2))) >= rhs
+    long += 1
+
+q, a, b = Q(13, 40), Q(3, 40), Q(41, 100)
+M, L0 = 2-q, (Q(64, 3)+a-4*b/3)/14
+base = Q(64, 3)+(3-3*q)*a-7*a*a/2+4*b-22*b*b/3-38*q*q/3
+excess = base-7*L0*L0-M**3
+assert excess == Q(5892073, 20160000) > Q("0.2922655")
+for r, J, root, target in [(0, 8, 10**4, "0.289"),
+                            (Q(1, 4), 12, 10**5, "0.0112"),
+                            (Q(127, 500), 12, 10**5, "0.00168")]:
+    margin = excess-(9-3*M+2*r)*r*r
+    cost = 12*Q("1.281")/root+Q("6.96")/root**2+3*J*M*M/84000
+    assert margin-cost > Q(target)
+assert margin == Q(191538761, 63000000000) > Q("0.0030402")
+print(short, long)
+\end{verbatim}
+\endgroup
+
+\endgroup
+\end{document}

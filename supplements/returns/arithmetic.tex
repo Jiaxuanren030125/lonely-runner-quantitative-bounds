@@ -1,0 +1,1874 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Radicals and simultaneous runner arcs}
+\setcounter{tocdepth}{1}
+\begin{document}
+\TitleNote{ARITHMETIC}
+ {Radicals, integer labels and simultaneous runner arcs}
+ {Radicals, integer labels and\\[2pt] simultaneous runner arcs}
+\hypersetup{pdfsubject={Independent research, AI-assisted, not peer reviewed}}
+\noindent{\small\color{muted}Prepared with AI assistance in the research, checking and writing.}\par
+
+\begin{abstract}
+Three runners close to the starting point at the same time determine
+a primitive integer vector perpendicular to both their speeds and their
+actual nearest integers. We use a two-shift inequality from the Lean
+development of Alp\"oge, Anonymous and Claude to count primitive
+relations \(A+B=C\) with small radical outside a prescribed set of
+primes. If \(C\le N^E\) and the product of the prescribed primes is
+at most \(N^D\), the number with outside radical at most \(RC\) is
+at most \(R N^{o(1)}\), uniformly for \(R\ge1\). A power saving below
+\(C\) gives a bounded list. We deduce bounds for unions of congruence
+lattices, for distinct third centres over a fixed pair of integers,
+and for the total time spent on exceptional triples. We give separate
+estimates for representatives of centres and for the original rows,
+and examples showing why the distinction matters. We also apply an
+additive energy estimate to ratios of the actual integer determinants.
+The arguments give necessary arithmetic restrictions on simultaneous
+hits. They do not prove the Lonely Runner Conjecture.
+\end{abstract}
+
+\tableofcontents
+
+\section{From a time to an integer relation}\label{ar:setup}
+
+Let \(N\ge3\) be an integer. A set \(V\) of \(n\le N\) distinct
+positive integers gives the speeds relative to a stationary runner.
+All \(n+1\) runners start together. Write \(\mathbb T=\mathbb R/\mathbb Z\)
+with probability Lebesgue measure. A hit of row \(v\) at time \(t\)
+means
+\[
+                   |vt-m_v|\le 1/N,\qquad m_v\in\mathbb Z .
+\]
+Use the same real lift of \(t\) for all rows. The integer \(m_v\)
+is unique at a hit, and the centre is \(m_v/v\bmod1\).
+We use closed hit intervals. The strict avoidance measure is
+\(G_N(V)=\Pr(\|vt\|>1/N\text{ for every }v\in V)\), where
+\(\|x\|\) denotes distance to the nearest integer. At \(N=n+1\)
+the conjecture asks for one time with all distances \emph{at least}
+\(1/N\). A bound on strict avoidance is a different assertion.
+We do not assume \(G_N(V)\to0\).
+
+We allow a common divisor. One may divide the entire table by its
+greatest common divisor \(g\) and use \(gt\bmod1\), recomputing the
+integers in that time variable. A height bound below applies to the
+table on which the stated labels are computed. Except where expressly
+relaxed, we assume
+\begin{equation}\label{ar:poly}
+                     \max V\le N^{C_0}
+\end{equation}
+for a fixed \(C_0>0\). Call such quantities polynomially bounded.
+The notation \(X\ll_*Y\) means \(X\le C_\epsilon N^\epsilon Y\)
+for every fixed \(\epsilon>0\). The constants may depend on fixed
+height exponents and explicitly fixed parameters. They are uniform
+in the table and in the allowed choices of lists. We use the same
+convention for \(N^{o(1)}\) in upper bounds.
+
+\subsection{The two equations and the third centre}
+
+Let \(e=(v_1,v_2,v_3)\) be an ordered triple of distinct rows
+hitting at the same time with pairwise distinct centres. Positions
+\(i,j,k\) will be a permutation of \(1,2,3\). Put
+\[
+ g_0=\gcd(v_1,v_2,v_3),\qquad u=e/g_0,\qquad
+ \mathbf m=(m_1,m_2,m_3),\qquad u\times\mathbf m=J h,
+\]
+where \(J\) is a positive integer and \(h\) is primitive.
+All components of the cross product are nonzero. Both equations
+\begin{equation}\label{ar:ann}
+                  h\cdot e=h\cdot\mathbf m=0
+\end{equation}
+hold for the \emph{same} vector. Changing the lift adds a multiple
+of \(e\) to \(\mathbf m\) and leaves the cross product unchanged.
+We count a direction up to simultaneous reversal of sign.
+With \(H=\max_\ell |h_\ell|\) and \(Z=\max_\ell v_\ell/g_0\),
+the hit inequalities give \(JH\le2Z/N\).
+
+Define
+\begin{equation}\label{ar:label}
+ q=\gcd_{\ell=1}^3(v_\ell |h_\ell|),\qquad
+ A_\ell=\frac{v_\ell |h_\ell|}{q},\qquad C=\max_\ell A_\ell .
+\end{equation}
+The three positive integers are pairwise coprime. Indeed, after
+division by \(q\), the first equation in \eqref{ar:ann} makes one
+term the sum of the other two, and any common divisor of two terms
+divides the third. We write \(A+B=C\), retaining the positions and
+the order of the addends when needed. For fixed \(v_i,v_j\), a
+label with its positions and signs determines \(h_i/h_j\). At fixed
+\(m_i,m_j\) it therefore determines the third centre, since
+\begin{equation}\label{ar:center}
+             \frac{m_k}{v_k}
+                =\frac{h_i m_i+h_j m_j}{h_i v_i+h_j v_j}.
+\end{equation}
+The denominator is nonzero. Several rows can represent this one
+centre.
+
+\subsection{The lattice of actual integers}
+
+For a pair \(v_i,v_j\) let
+\[
+  g_{ij}=(v_i,v_j),\quad x=v_i/g_{ij},\quad y=v_j/g_{ij},\quad
+  D_{ij}=x m_j-y m_i,\quad L(v_i,v_j)=\max(x,y).
+\]
+Parentheses around two integers denote their positive greatest common
+divisor. At hits on a common lift the centres are distinct exactly
+when \(D_{ij}\ne0\), since their real distance is less than one.
+For a subgroup \(\Lambda\le\mathbb Z^2\) of finite index containing
+\((v_i,v_j)\), let \(U_{ij}(\Lambda)\) be \(N^2/4\) times the measure
+of these distinct-centre hits with \((m_i,m_j)\in\Lambda\).
+For a family of lattices we use the same definition with membership
+in their union.
+
+\begin{lemma}\label{ar:grid}
+If \(d=[\mathbb Z^2:\Lambda]\), then \(U_{ij}(\Lambda)\le d^{-1}\).
+\end{lemma}
+\begin{proof}
+The surjection \((a,b)\mapsto xb-ya\) has kernel
+\(\mathbb Z(x,y)\). Let its image on \(\Lambda\) be \(l\mathbb Z\)
+and its kernel there \(c\mathbb Z(x,y)\). Then \(cl=d\) by taking a
+basis consisting of a kernel generator and a preimage of \(l\),
+and \(c\mid g_{ij}\).
+For real \(s\) let \(F(s)\) be the overlap length of intervals of
+radii \(1/(Nx),1/(Ny)\) with centres at distance \(|s|/(xy)\).
+For an integer \(s\in l\mathbb Z\), all admissible integer pairs at
+that difference are translates by \(c(x,y)\). Their total contribution
+in a unit time interval is \(F(s)/c\). Indeed each overlap has length
+\(F(s)/g_{ij}\) and repeats with period \(c/g_{ij}\). Intervals are
+counted across the endpoints by translation. Distinct pairs of
+integers cannot be read at the same time.
+The even function \(F\) decreases weakly on the positive half-line,
+and integrating the overlap over all displacements gives
+\(\int_{\mathbb R}F(s)\,ds=4/N^2\). Thus
+\[
+ \frac1c\sum_{s\in l\mathbb Z\setminus\{0\}}F(s)
+              \le\frac1{cl}\int_{\mathbb R}F(s)\,ds=\frac4{dN^2}.
+\]
+\end{proof}
+
+The direction in \eqref{ar:ann} gives the lattice
+\begin{equation}\label{ar:lattice}
+ \Lambda_{ij}(h)=\{(a,b)\in\mathbb Z^2:
+                h_i a+h_j b\equiv0\pmod {|h_k|}\}.
+\end{equation}
+It contains the speed pair and the actual integer pair. Its index
+is \(|h_k|\) by primitivity. We allow measurable weights
+\(0\le\pi_{e,h}(t)\le1\) supported on the specified hits and direction.
+Put
+\begin{equation}\label{ar:W}
+         W(e,h)=N^2\int_{\mathbb T}\pi_{e,h}(t)\,dt,\qquad
+                        W(e,h)\le 4/H .
+\end{equation}
+The bound follows from Lemma~\ref{ar:grid} with the largest component
+as the omitted position. All uses of \(W\) concern positive weights
+after integration. If a proof discards some times, \(W\) continues
+to denote the integral \emph{before} that deletion. The mass of
+an event is the sum of the corresponding integrals of \(\pi_{e,h}\).
+No independence of the three rows or uniqueness of the direction
+for a fixed triple is assumed.
+
+The arithmetic question is how many of the lattices in
+\eqref{ar:lattice} can occur with an unusually small product of
+distinct primes in \eqref{ar:label}. We first give a counting
+theorem independent of the runners, then treat a fixed pair of
+rows, a fixed pair of integers, and finally the total mass.
+
+
+\section{The precise external input}\label{ar:lean}
+
+This section records the mathematical statement used from Project~03
+of Alp\"oge, Anonymous and Claude. The source is the readable edition
+archived by Andrew V.\ Sutherland, commit
+\begin{center}
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src}{\texttt{\small d4095ece07abc1a29b3b774a14932f72dc158b13}}.
+\end{center}
+The links below refer to that revision. The input occurs inside the
+proof of the Erd\H{o}s--Szemer\'edi result. The final sum--product
+theorem alone is not the hypothesis of our argument.
+
+\subsection{Source and scope of verification}
+
+In \href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/EffectiveVojtaInequality/SumProductEstimates/ErdosSzemeredi.lean#L18-L26}{\texttt{ErdosSzemeredi.lean},
+lines 18--26}, the proof uses
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/EffectiveVojtaInequality/SumProductEstimates/TowerGt.lean#L9-L10}{\texttt{towerGt\_3}, lines 9--10}.
+Within the latter proof we use the application of
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/EffectiveVojtaInequality/VojtaBoundAssembly/SizesFrames.lean#L305-L383}{\texttt{sizesFrames}, lines 305--383}
+to \texttt{boundedDegree\_2} and the first component of
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/VojtaSharpForm/GermDepthBounds/AdjoinRange.lean#L46}{\texttt{towerCondition}}.
+The parameter transfer is in
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/EffectiveVojtaInequality/VojtaBoundAssembly/HeightTransfer.lean#L81}{\texttt{HeightTransfer.lean}, line 81},
+and the condition it supplies is defined in
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/EffectiveVojtaInequality/VojtaBoundAssembly/HeightTransfer.lean#L11-L16}{lines 11--16} of that file.
+This is the point before the subsequent specialization in
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/EffectiveVojtaInequality/SumProductEstimates/BoundedDegreeMvPolynomial.lean#L19-L32}{\texttt{BoundedDegreeMvPolynomial.lean},
+lines 19--32}. Keeping a variable \(a\) at that point lets us
+measure two shifts at once.
+
+The
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/Statements/ErdosSzemerediProved.lean#L16-L21}{formal binding
+of the published result} corresponds to the target in entry 19 of
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/index.html}{Sutherland's
+MIT verification report}. The report records a pass for this target
+and describes the checks and dependency replays. The
+\href{https://math.mit.edu/~drew/abc-lean/bridges/index.html}{separate
+comparison of published statements} records agreement for the
+Erd\H{o}s--Szemer\'edi statement. These are upstream verification
+records. No local replay of the Lean development was performed for
+this article. The specialization, counting arguments and applications
+below are mathematical deductions on paper. No formal verification
+of these deductions is claimed.
+
+\subsection{Two shifts over the rationals}
+
+For \(z=a/b\) in lowest terms with \(b>0\) set
+\(\mathfrak h(z)=\log\max(|a|,b)\). Use additive valuations
+\(\nu_p(p)=1\). For integers \(k\ge1\), \(g\ge3k+2\), put
+\[
+  T_0(x)=x,\qquad T_{l+1}(x)=2^{T_l(x)},\qquad
+  F_g=T_5(10^8(g+1)^3).
+\]
+A tuple is \(F_g\)-exceptional if a nonzero polynomial with integer
+coefficients of total degree at most \(F_g\) and coefficient absolute
+sum at most \(2^{F_g}\) vanishes there. See the
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/EffectiveFaltingsCosets/EffectiveSpecialisation/Bounded.lean#L19-L26}{source
+definitions of boundedness and exceptionality}.
+
+\begin{proposition}[External input over \(\mathbb Q\)]\label{ar:input}
+Let \(a,t_1,\ldots,t_k\) be nonzero rationals, \(t_j\ne1\) and
+\(a t_j\ne1\) for all \(j\). Suppose \((a,t_1,\ldots,t_k)\) is
+not \(F_g\)-exceptional. For each finite set of primes \(Q\) such
+that \(a,t_1,\ldots,t_k\) are units outside \(Q\), put
+\[
+  b_{pj}=\max(0,\nu_p(t_j-1),\nu_p(a t_j-1)).
+\]
+Let \(\iota_p\) be one if \(\nu_p(a)\ne0\) or some
+\(\nu_p(t_j)\ne0\) or some \(b_{pj}\ne0\), and zero otherwise. Then
+\begin{equation}\label{ar:leanexact}
+\begin{aligned}
+ \sum_{p\in Q}\left(\sum_{j=1}^k b_{pj}-\iota_p\right)\log p
+ &\le F_g+\frac{1}{g+1}\Bigg(2\mathfrak h(a)\\
+ &\quad+\sum_{j=1}^k\big(\mathfrak h(t_j)+
+       \mathfrak h(t_j-1)+\mathfrak h(a t_j-1)\big)\Bigg).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\paragraph{Specialization of the input.}
+In the condition
+\texttt{InfinitePlaceFinitePlaceCondition\_2} take \(K=\mathbb Q\),
+\(s=a\) and \(f(X_0,X_1)=X_1-X_0\).
+Its degree is one and its coefficient absolute sum is two,
+\(f(s,a)=0\), and its partial derivative in the variable \(X_1\)
+equals one. The field degree is one and its log absolute discriminant
+is zero. The tuple tested for exceptionality consists of \(s\)
+and the \(k\) entries \(t_j\). In particular there are no two
+identical pivot coordinates in that test.
+The finite-place contribution uses the negative logarithm of the
+multiplicative valuation, in the integer exponent convention of
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/EffectiveVojtaInequality/VojtaBoundAssembly/DisjointUnion.lean#L46-L50}{\texttt{DisjointUnion.lean},
+lines 46--50}. The sum and the height term are defined in
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/03-effective-mordell-skolem-ridout/src/P/EffectiveVojtaInequality/VojtaBoundAssembly/DisjointUnion.lean#L106-L127}{lines 106--127} there.
+For the rational prime \(p\) its weight is \(\log p\).
+The rational height and valuation conventions can also be checked in
+the corresponding Mathlib definitions of
+\href{https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/NumberTheory/Height/NumberField.lean#L548-L551}{height}
+and
+\href{https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/RingTheory/DedekindDomain/AdicValuation.lean#L188-L196}{adic valuation}.
+This gives \eqref{ar:leanexact}. We only use \(\iota_p\le1\).
+There is one subtraction per prime across the whole tuple,
+whereas the maximum of the two shifts is taken separately for
+each entry.
+
+\begin{lemma}[Choosing the pivot]\label{ar:pivot}
+For fixed \(g,k\) there is a constant \(B_{g,k}\) with the following
+property. If \(U\subset\mathbb Q\setminus\{0,1\}\) has more than
+\(B_{g,k}\) elements, some \(a,u_1,\ldots,u_k\in U\) with
+\(a\ne u_j\) give a nonexceptional tuple
+\((a,u_1/a,\ldots,u_k/a)\).
+\end{lemma}
+\begin{proof}
+There are finitely many nonzero polynomials \(P\) in the exceptional
+test. In indeterminates \(a,u_1,\ldots,u_k\) form
+\(a^{F_g}P(a,u_1/a,\ldots,u_k/a)\).
+A monomial with exponents \((b,\nu)\) gives exponents
+\((F_g+b-|\nu|,\nu)\). They are nonnegative and distinguish the
+original monomial. Thus the transformed polynomials are nonzero
+and have degree at most \(2F_g\).
+Multiply them all and the factors \(a-u_j\). Take \(B_{g,k}\) to be
+the degree of the resulting nonzero polynomial. It cannot vanish
+on all of \(U^{k+1}\), by applying the one-variable root bound
+successively to the coefficients in each variable. This selection
+precedes the choice of \(Q\).
+\end{proof}
+
+
+\section{Counting primitive additive labels}\label{ar:countsec}
+
+For a nonzero integer \(z\) and a finite set \(S\) of primes write
+\[
+  r_S(z)=\prod_{\substack{p\mid z\\p\notin S}}p,\qquad
+  \operatorname{rad}(z)=r_\varnothing(z).
+\]
+Fix \(E,D>0\). We allow \(S\) to vary with \(N\) subject to
+\(\prod_{p\in S}p\le N^D\). A primitive label is an ordered positive
+integer solution of \(A+B=C\), \((A,B)=1\), \(C\le N^E\).
+It determines \(u=-A/B\), and conversely. For two distinct labels
+with rational parameters \(u,a\) define
+\[
+  \mathcal L_S(u,a)=
+   \sum_{p\in S}\big(\max(0,\nu_p(u/a-1),\nu_p(u-1))
+                         -\nu_p(C)\big)\log p .
+\]
+Each summand is nonnegative since \(u-1=-C/B\) is in lowest terms.
+
+\begin{theorem}\label{ar:count}
+For every fixed \(\eta>0\), the number of primitive labels with
+\(r_S(ABC)<C N^{-\eta}\) is \(O_{D,E,\eta}(1)\).
+For every real \(R\ge1\), uniformly in \(R\) and \(S\),
+\begin{equation}\label{ar:Rcount}
+     \#\{(A,B,C):r_S(ABC)\le R C\}\ll_* R .
+\end{equation}
+More generally let a family of distinct labels satisfy, for some
+\(T\ge1\) of fixed polynomial size,
+\begin{equation}\label{ar:gain}
+       r_S(ABC)\le RT C,\qquad
+       \mathcal L_S(u,a)\ge\log T
+       \quad\text{for every ordered pair of distinct parameters}.
+\end{equation}
+Then the family has size \(\ll_*R\).
+\end{theorem}
+\begin{proof}
+First consider the bounded list. If there are more than \(B_{g,k}\)
+labels, choose \(a,u_j\) by Lemma~\ref{ar:pivot} and set \(t_j=u_j/a\).
+Take \(Q\) to contain exactly \(S\), primes in the numerator and
+denominator of \(a\), and all primes dividing the selected \(A_jB_jC_j\).
+This meets the unit condition in Proposition~\ref{ar:input}.
+The sum of the \(b_{pj}\log p\) over \(p,j\) is at least
+\(\sum_j\log C_j\). The prime cost \(\sum_{p\in Q}\log p\) is at most
+\[
+       (D+2E)\log N+\sum_j\log C_j-k\eta\log N.
+\]
+The height numerator in \eqref{ar:leanexact} is at most
+\((2+5k)E\log N+2k\log 2\), since
+\(\mathfrak h(t_j)\le2E\log N\) and
+\(\mathfrak h(z-1)\le\mathfrak h(z)+\log 2\).
+Choose \(k\) so that \(k\eta>D+2E+1\) and then \(g\ge3k+2\)
+so that \((2+5k)E/(g+1)<1\). These choices are fixed before
+\(N\) tends to infinity. The inequality would give a positive
+multiple of \(\log N\) bounded by a constant, a contradiction.
+
+For \eqref{ar:gain} it suffices to consider \(R\le N^{2E}\), by
+counting all integer pairs otherwise. Fix \(0<\epsilon<1\).
+For each label select a prime \(p\le(\log N)^2\) outside \(S\)
+and coprime to \(ABC\). Such a prime exists for large \(N\) since
+\(\sum_{p\le x}\log p\gg x\), while the logarithm of the product of
+forbidden primes is at most \((D+3E)\log N\).
+For completeness, the lower bound follows from
+\(\binom{2l}{l}\ge4^l/(2l+1)\). The valuation at \(p\) of the
+binomial coefficient is at most the number of powers \(p^j\le2l\)
+by the factorial formula. Powers with \(j\ge2\) contribute at most
+\(O(\sqrt{2l}\log(2l))\) to the resulting logarithmic upper bound.
+
+For each \(p\) let \(P=p^e\) be the first positive power at least
+\(RN^{\epsilon/2}\). Group the labels by this \(p\) and the residue
+of \(u\bmod P\), which is a unit. The number of groups is
+\(O(RN^{\epsilon/2}(\log N)^4)\). In a group of size greater than
+\(B_{g,k}\), select the pivot and entries as above, adjoining \(p\)
+to the set \(Q\) in the first part of the proof. Now
+\(\nu_p(t_j-1)\ge e\), \(p\nmid C_j\), and \(p\notin S\).
+The extra contributions from \eqref{ar:gain} and from \(p\) are
+therefore disjoint. We obtain
+\begin{align*}
+ \sum_{l\in Q}\sum_j b_{lj}\log l
+     &\ge \sum_j\log C_j + k\log T+k\log P,\\
+ \sum_{l\in Q}\log l
+     &\le (D+2E)\log N+\log p+\sum_j\log C_j+k\log(RT).
+\end{align*}
+The quantity \(k\log T\) cancels. Thus \eqref{ar:leanexact} gives
+\[
+ \left(\frac{k\epsilon}{2}-D-2E-\frac{(2+5k)E}{g+1}\right)\log N
+       \le F_g+\log p+\frac{2k\log2}{g+1}.
+\]
+Choose \(k\epsilon/4>D+2E\), then \(g\ge3k+2\) so large that the
+last term inside the parentheses is less than \(k\epsilon/4\).
+The right side is \(O_{g,k}(1+\log\log N)\). Hence each group has
+bounded size for large \(N\), proving the assertion with a factor
+\(O_\epsilon(N^\epsilon)\). Setting \(T=1\) proves \eqref{ar:Rcount}.
+\end{proof}
+
+\begin{corollary}\label{ar:weightedcount}
+Over all primitive labels of this height,
+\[
+                    \sum_{A+B=C}\min(1,C/r_S(ABC))\ll_*1 .
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{ar:Rcount} at \(R=1\) and then on dyadic intervals
+for \(r_S(ABC)/C\) above one. There are \(O_E(\log N)\) intervals.
+\end{proof}
+
+The linear dependence on \(R\) in \eqref{ar:Rcount} is sharp up
+to subpower factors. For \(S=\varnothing\) and \(\sqrt R\le N^E\),
+all coprime pairs \(1\le A,B\le\sqrt R/2\) qualify since
+\(\operatorname{rad}(ABC)/C\le AB\).
+A positive proportion are coprime, by subtracting the upper bound
+\(\sum_{d\ge2}d^{-2}<1\) for the proportion sharing a divisor.
+
+We use two elementary subpower estimates. An integer bounded by
+a fixed power of \(N\) has \(N^{o(1)}\) divisors. Indeed for fixed
+\(\epsilon>0\), one has \(l+1\le p^{\epsilon l}\) except possibly
+for finitely many primes, and for each such prime a fixed constant
+suffices. Also the number of positive integers up to \(N^E\)
+supported on primes in \(S\) is \(N^{o(1)}\). If \(s=|S|\), then
+\(s!\le N^D\) gives \(s=O_D(\log N/\log\log N)\). The nonnegative
+exponents have sum at most \(E\log_2 N\), hence their number is at
+most \(\binom{s+\lfloor E\log_2N\rfloor}{s}=N^{o(1)}\)
+by the elementary binomial bound. Here \(\log_2\) means logarithm
+to base two. The same conclusion applies after adjoining the
+prime factors of any fixed number of polynomially bounded integers.
+
+
+\section{Lattice unions and distinct third centres}\label{ar:pair}
+
+Throughout this section use \eqref{ar:poly}. Fix \(v_i,v_j\) and a
+set of primes \(S\) of polynomially bounded product. We first keep
+only the speed relation in \eqref{ar:ann}. Allow any positive third
+speed and any primitive relation with nonzero entries and
+\(H\le N^{C_1}\), for fixed \(C_1\). The third speed is then
+automatically polynomially bounded, since
+\(v_k |h_k|\le(v_i+v_j)H\).
+Write
+\begin{equation}\label{ar:ab}
+   M=|h_k|,\qquad d=(h_i,h_j),\qquad
+   h_i=d\alpha,\quad h_j=d\beta,\quad
+   (\alpha,\beta)=1,\quad (d,M)=1 .
+\end{equation}
+
+\begin{theorem}[A uniform deletion in each pair]\label{ar:union}
+Fix \(0<\eta<\kappa\). Collect the distinct lattices
+\eqref{ar:lattice} admitting a witness with
+\[
+        M\ge N^\kappa,\qquad
+        r_S(A_1 A_2 A_3)\le N^{-\eta} M C .
+\]
+For this family \(\mathcal L\),
+\begin{equation}\label{ar:unionbound}
+  U_{ij}\left(\bigcup_{\Lambda\in\mathcal L}\Lambda\right)
+       \le\sum_{\Lambda\in\mathcal L}[\mathbb Z^2:\Lambda]^{-1}
+       \ll_*N^{-\eta}.
+\end{equation}
+The prime set may depend on the fixed pair. It must be chosen before
+the witnesses are enumerated.
+\end{theorem}
+\begin{proof}
+In a range \(M_0\le M<2M_0\) beginning at \(M_0\ge N^\kappa\),
+Theorem~\ref{ar:count} with \(R=2M_0N^{-\eta}\) gives at most
+\(M_0 N^{-\eta+o(1)}\) labels. There are only constantly many
+placements and sign choices. Each determines the reduced ratio
+\(\alpha/\beta\) in \eqref{ar:ab}, and
+\[
+              M\mid\alpha v_i+\beta v_j\ne0 .
+\]
+There are \(\ll_*1\) choices for \(M\) per ratio. The lattice is
+\(\alpha a+\beta b\equiv0\bmod M\), as \(d\) is a unit modulo \(M\).
+Thus each choice gives a single lattice of index \(M\), even if
+many \(v_k,d\) work. Sum their reciprocal indices and use
+Lemma~\ref{ar:grid} and the union bound. The number of dyadic ranges
+is logarithmic.
+\end{proof}
+
+Here is a convenient test in terms of the third label. Suppose
+\(S\) contains all primes dividing \(v_i v_j\). With \(x,y\) as in
+Section~\ref{ar:setup}, put \(e_0=(x\alpha,y\beta)\). Then
+\[
+           e_0=(x,\beta)(y,\alpha),\qquad q=g_{ij}d e_0 .
+\]
+Indeed the two terms determine the gcd of all three since their
+signed sum is the negative of the third. The gcd identity follows
+from \((x,y)=(\alpha,\beta)=1\). In particular \(e_0\mid\alpha\beta\)
+and all its primes belong to \(S\). Consequently
+\begin{equation}\label{ar:thirdtest}
+ \frac{r_S(A_1A_2A_3)}{C}
+   \le\frac{r_S(A_k)}{\max(x/|\beta|,y/|\alpha|)}.
+\end{equation}
+To see this, use \(r_S(A_i A_j)\le|\alpha\beta|/e_0\) and
+\(C\ge\max(x|\alpha|,y|\beta|)/e_0\).
+If \(M=H\), it therefore suffices for deletion that
+\(r_S(A_k)\le N^{-\eta}d L(v_i,v_j)\). This is a sufficient test
+only.
+
+\subsection{A pointwise bound over the same two integers}
+
+We return to all three actual hits, with \(v_k\in V\).
+Let \(S\) contain the primes of \(v_i v_j\).
+Fix a pair of nearest integers \(m_i,m_j\) at distinct-centre hits
+and define
+\[
+ P_l=(v_l,m_l),\quad V_l=v_l/P_l,\quad b_l=m_l/P_l
+       \quad(l=i,j),\qquad
+ g'=(V_i,V_j),\quad D'=\frac{V_i b_j-V_j b_i}{g'} .
+\]
+Then \(D'\ne0\). Let \(Z_R\) be the number of distinct third
+centres that occur with these two integers and satisfy
+\begin{equation}\label{ar:Zcondition}
+                 r_S(A_1A_2A_3)\le R |h_k| C .
+\end{equation}
+One can take the union over all times in \(0\le t<1\) with the
+same two integers. Each candidate must have its own simultaneous
+hit of the three rows. Define
+\[
+                     L_* = P_iP_j\,\frac{|D'|}{r_S(D')}.
+\]
+
+\begin{theorem}\label{ar:completion}
+For each fixed pair of integers as above, simultaneously for \(R\ge1\),
+\[
+                       Z_R\ll_* R L_* .
+\]
+Here \(S\) may use these two integers. If instead \(S\) is fixed
+for the speed pair, regard \(L_*,Z_R\) as functions of time by
+reading the two integers there and setting both quantities to zero
+off the distinct-centre pair event. Then
+\begin{equation}\label{ar:Zmean}
+       \int L_*\,dt\ll_*N^{-2},\qquad
+       \int\sup_{R\ge1} Z_R/R\,dt\ll_*N^{-2}.
+\end{equation}
+In particular, for any fixed \(\theta>0\), outside a set of times
+of measure \(\ll_*N^{-2-\theta}\) for this pair, \(Z_R\le R N^\theta\)
+for all \(R\ge1\).
+\end{theorem}
+
+\begin{proof}
+Divide the two columns \((v_l,m_l)\) by \(P_l\) for \(l=i,j\),
+leaving the third unchanged. The new primitive relation is
+\[
+ (h'_i,h'_j,h'_k)=(P_i h_i,P_j h_j,h_k)/c,\qquad
+                 c=(P_i h_i,P_j h_j,h_k).
+\]
+Prime by prime, \(c\mid P_iP_j\) by primitivity. This replacement
+preserves the primitive labels and the centres. Write \(m=|h'_k|\).
+Then \(m\mid g'D'\), since the cross product of the two new integer
+vectors is an integer multiple of \(h'\). This leaves \(\ll_*1\)
+choices of \(m\).
+For each \(m\), fix the signs and the locations \(I,J',K\) of the
+terms \(A,B,C\) in the label. Each \(u=-A/B\) determines a single
+third centre by \eqref{ar:center}. For all labels under consideration,
+\[
+                     r_S(ABC)\le R P_iP_j m C.
+\]
+
+Set \(x'=V_i/g'\), \(y'=V_j/g'\),
+\(T'=x'h'_i+y'h'_j\), and
+\((Z_i,Z_j,Z_k)=(x'h'_i,y'h'_j,-T')\) in the indicated slots.
+The absolute values of the \(Z_l\), divided by their gcd, are
+the labels. The two congruences
+\[
+      m\mid g'T',\qquad m\mid b_i h'_i+b_j h'_j
+\]
+give
+\begin{equation}\label{ar:reduced}
+  (m,h'_i)=(m,h'_j)=1,\qquad (m,T')\mid D'.
+\end{equation}
+For example, a prime dividing \(m,h'_i\) cannot divide \(h'_j\),
+so it would divide both \(V_j,b_j\). For the other assertion,
+eliminate the two coefficients to see that \((m,T')\) divides
+both \(D'h'_i,D'h'_j\), then use primitivity.
+
+Use subscripts \(1,0\) for the full part supported on \(S\) and the
+remaining coprime part respectively, writing \(m=m_1m_0\),
+\(|D'|=d_1d_0\). Since primes of \(g'x'y'\) are in \(S\),
+\eqref{ar:reduced} implies \(m_0\mid d_0\) and \(m_0\mid A_k\).
+In fact \(m_0\mid T'\) and its primes cannot divide \(x'h'_i\).
+
+Take any second distinct parameter \(a=-A^*/B^*\) in the same
+group, indicating its quantities by stars. The common congruences
+imply \(m\mid V_i\Delta,b_i\Delta\), where
+\(\Delta=h'_i(h'_j)^*-h'_j(h'_i)^*\). Hence \(m\mid\Delta\).
+The cross differences of any two slots of \(Z,Z^*\) have absolute
+value \(x'y'|\Delta|\), since each three-term sum vanishes.
+In particular
+\[
+            \left|\frac{u}{a}-1\right|
+                   =\frac{x'y'|\Delta|}{|Z_{J'} Z_I^*|}.
+\]
+Distinct labels give distinct ratios and \(\Delta\ne0\).
+For \(p\mid m_1\) with \(e=\nu_p(m)>\nu_p(D')\),
+\eqref{ar:reduced} bounds the valuations of \(T'\) and \(T'^*\)
+by \(\nu_p(D')\), and the other two slots have valuations
+\(\nu_p(x'),\nu_p(y')\) in their respective positions. The positions
+\(I,J',K\) are distinct and \(C\mid |Z_K|\), so
+\[
+ \nu_p(Z_{J'}Z_I^*)+\nu_p(C)
+                \le \nu_p(x'y')+\nu_p(D').
+\]
+The gain over \(\nu_p(C)\) in the maximum of the two shifts is at
+least \(e-\nu_p(D')\). At all other primes it is nonnegative.
+
+Enlarge \(S\) to \(S^*=S\cup\{p:p\mid m\}\), still of polynomially
+bounded product. The preceding calculation gives
+\(\mathcal L_{S^*}(u,a)\ge\log T\) with \(T=\max(1,m_1/d_1)\).
+Also
+\[
+\begin{aligned}
+ r_{S^*}(ABC)
+  &\le R P_iP_j C\,m_1\,m_0/\operatorname{rad}(m_0)\\
+  &\le R P_iP_j C\,T d_1\,d_0/\operatorname{rad}(d_0)
+     = R L_* T C.
+\end{aligned}
+\]
+Use \eqref{ar:gain} with parameter \(R L_*\ge1\), and sum over
+the choices of \(m\), permutations and signs. This proves the
+pointwise assertion.
+
+For the integral, enumerate divisors \(P_i\mid v_i,P_j\mid v_j\)
+and relax equality with the row gcds to divisibility of the
+integers. For fixed divisors and \(l\ge1\), the additional condition
+\(l\mid D'\) defines a lattice in the original integer coordinates.
+It is the image under \(\operatorname{diag}(P_i,P_j)\) of the
+index-\(l\) lattice \(x'b_j-y'b_i\equiv0\bmod l\). It contains the
+speed pair. Lemma~\ref{ar:grid} bounds the time with \(D'\ne0\) by
+\(4/(N^2 P_iP_j l)\).
+Let \(w\) be the product of the full prime powers of \(d_0\)
+whose exponents are at least two, with the empty product allowed.
+Then \(L_*=P_iP_j d_1w/\operatorname{rad}(w)\).
+Take \(l=d_1w\). Each such choice contributes at most
+\(4/(N^2\operatorname{rad}(w))\). There are \(\ll_*1\) choices of
+\(P_i,P_j,d_1\), using the fixed set \(S\) and the estimates following
+Corollary~\ref{ar:weightedcount}. For every \(\epsilon>0\),
+\[
+ \sum_{\substack{w\le X\\ p\mid w\Rightarrow p^2\mid w}}
+       \frac{1}{\operatorname{rad}(w)}
+ \le X^\epsilon\prod_p
+       \left(1+\frac{p^{-1-2\epsilon}}{1-p^{-\epsilon}}\right)
+ \ll_\epsilon X^\epsilon .
+\]
+The product converges by comparison with the sum of \(p^{-1-2\epsilon}\).
+Here \(|D'|\) is polynomially bounded, so this proves the first
+part of \eqref{ar:Zmean}. The second follows from the pointwise
+estimate, and the exceptional measure from Markov's inequality.
+\end{proof}
+
+
+\section{From label counts to time estimates}\label{ar:time}
+
+We retain \eqref{ar:poly}. Write \(\mathcal R=A_1 A_2 A_3\).
+The distinction between a fixed list of primes and a list chosen
+from part of a record is important. All prime sets below satisfy
+the same fixed polynomial product bound.
+
+\subsection{Reading one term of the label}
+
+\begin{proposition}\label{ar:single}
+Fix a position \(i\), \(0<\gamma\le1\), and \(\eta>0\).
+For each \(q,A_i\), prescribe at most \(N^{1-\gamma}\) sets \(S\).
+The mass of triples for which one of these sets satisfies
+\(r_S(A_jA_k)< C N^{-\eta}\) is \(\ll_* N^{-\gamma}\).
+For one set per \(q,A_i\) and \(0<\eta<1\), the stronger test
+\begin{equation}\label{ar:singlelarge}
+                 r_{S(q,A_i)}(A_j A_k)\le N^{1-\eta}C
+\end{equation}
+holds on mass \(\ll_*N^{-\eta}\). Both bounds permit all the
+original rows.
+\end{proposition}
+\begin{proof}
+In a dyadic range \(H_0\le H<2H_0\), fix \(v_i,|h_i|\)
+in \(O(NH_0)\) ways. The divisor \(A_i\mid v_i |h_i|\) has
+\(\ll_*1\) choices, determining \(q\). For each prescribed \(S\)
+adjoin all primes of \(A_i\). By the bounded-list part of
+Theorem~\ref{ar:count}, only constantly many ordered primitive
+labels remain. Each other row satisfies \(v_l\mid q A_l\), so
+has \(\ll_*1\) choices, and the magnitudes of the other coefficients
+are determined. Signs and placements cost a constant. Multiply by
+\(4/(N^2 H_0)\) from \eqref{ar:W}, then sum over the logarithmically
+many ranges. For \eqref{ar:singlelarge} the same enlargement of
+\(S\) allows us to use \eqref{ar:Rcount} at \(R=N^{1-\eta}\).
+There are now \(\ll_*N^{1-\eta}\) labels for the single set,
+so the cost per range is \(\ll_* N H_0 N^{1-\eta}/(N^2H_0)\).
+\end{proof}
+
+For a single set \(S(q)\) one may apply the proposition at all
+three positions, multiply the three lower bounds and take a square
+root. Outside mass \(\ll_*N^{-1}\) this gives
+\begin{equation}\label{ar:early}
+               r_{S(q)}(\mathcal R)\ge (C N^{-\eta})^{3/2}.
+\end{equation}
+Also outside mass \(\ll_*N^{-\eta}\), for \(0<\eta<1\),
+\begin{equation}\label{ar:singleterm}
+                     \min_l r_{S(q)}(A_l)>N^{1-\eta}.
+\end{equation}
+Indeed, to test \(A_j\) fix another position \(i\) as in the proof.
+Enumerate the value \(r_{S(q)}(A_j)\le N^{1-\eta}\).
+The remaining prime powers of \(A_j\) are supported on \(S(q)\)
+and primes of that value, giving \(\ll_*1\) possibilities.
+Then \(A_i,A_j\) determine \(A_k\) up to constantly many choices.
+The preceding time estimate applies. If the prime set depends on
+\(A_i\), Proposition~\ref{ar:single} only tests the \emph{other}
+two terms. Example~\ref{ar:self} below shows what can go wrong
+when this restriction is omitted.
+
+\subsection{The three sampling rules}
+
+We now let \(S=S(q,(v_i)_{i\in I})\) be one predetermined choice for
+each indicated tuple, where \(I\) is a fixed set of \(r=0,1,2\)
+positions. We consider three ways to assign weights.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Bounded completions.} For every two positions,
+their prescribed rows and each time, the sum of weights over the
+remaining row and all directions is at most a fixed \(K_0\).
+\item \textbf{One representative.} At each time choose one active
+row per centre, measurably, and allow all triples of these rows.
+The choice is common to the triples at that time.
+\item \textbf{All rows.} Allow all the original rows. Within a
+triple the three centres must still be different.
+\end{enumerate}
+All three cases retain \(0\le\pi_{e,h}\le1\).
+Only case (iii) will need the following correction.
+
+Let \(G_i=(v_j,v_k)\) for complementary positions, \(P_i=(v_i,m_i)\),
+and put
+\[
+          d_*=\operatorname{lcm}(G_1,G_2,G_3),\qquad Q=q/d_* .
+\]
+The integer \(d_*\) divides \(q\), since a pair gcd divides two
+signed terms of the speed relation, hence the third. Assign each
+full prime power of \(Q\) to the position of largest valuation of
+that prime in the speeds. This gives pairwise coprime \(Q_i\)
+with
+\begin{equation}\label{ar:Q}
+ Q=Q_1 Q_2 Q_3,\qquad Q_i\mid P_i,\qquad
+ Q_i\mid (h_j,h_k),\qquad Q_{\bar I}=\prod_{i\notin I}Q_i .
+\end{equation}
+To verify uniqueness, order the three speed valuations
+\(e_1\le e_2\le e_3\) at a prime \(p\). The exponent in \(d_*\)
+is \(e_2\). If \(f=\nu_p(q)>e_2\), the first two coefficients
+are multiples of \(p^{f-e_2}\). The third must be a unit since
+\(h\) is primitive. Thus \(e_3\ge f>e_2\), and the second equation
+in \eqref{ar:ann} gives \(p^{f-e_2}\mid m_3\). This proves
+\eqref{ar:Q} after restoring the positions.
+
+\begin{theorem}[Deletion with prescribed rows]\label{ar:proj}
+Fix \(0<\eta<1\). Put \(Z_I=1\) for (i) and (ii), and
+\(Z_I=Q_{\bar I}\) for (iii). Restrict to records satisfying
+\begin{equation}\label{ar:threshold}
+                      W Z_I\le N^{2-r-\eta}/4.
+\end{equation}
+Outside mass \(\ll_*N^{-\eta\lambda_r}\) among these records,
+\begin{equation}\label{ar:projbound}
+             r_{S(q,(v_i)_{i\in I})}(\mathcal R)>
+                         N^{2-r-\eta}\frac{C}{W Z_I}.
+\end{equation}
+The following choices of the exponents are valid.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Sampling rule & \(\lambda_0\) & \(\lambda_1\) & \(\lambda_2\)\\
+\midrule
+(i) Bounded completions & \(1/4\) & \(1/2\) & \(1/2\)\\
+(ii) One representative & \(1/4\) & \(1/3\) & \(1/3\)\\
+(iii) All rows with correction & \(1/4\) & \(1/3\) & \(1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For (i) and (ii) condition \eqref{ar:threshold} is automatic
+for \(r=0,1\) at large \(N\). For \(r=2\) in these two cases it
+suffices to take \(W\le N^{-\kappa}\) with \(\kappa>\eta\).
+\end{theorem}
+
+For example, fix \(S(q)\), and in case (i) or (ii) use \(r=1\)
+at each position, adjoining the prime divisors of the one prescribed
+speed to \(S(q)\). The outside radical of the corresponding term
+is at most \(|h_i|\). Multiplying the resulting estimates for the
+three complementary pairs gives, with the combined exceptional
+mass bounded by the sum of the individual bounds,
+\begin{equation}\label{ar:prod}
+ r_{S(q)}(\mathcal R)>
+       \frac{(N^{1-\eta} C/W)^{3/2}}{\sqrt{|h_1 h_2 h_3|}}
+               \ \ge\ (N^{1-\eta} C/4)^{3/2}.
+\end{equation}
+The rightmost bound alone, even without the factor \(4\) in
+the denominator, follows for all rows outside mass
+\(\ll_*N^{-\eta}\) by using \eqref{ar:singlelarge} at each
+position with the common set \(S(q)\). The first inequality
+in \eqref{ar:prod} retains the dependence on \(W\) and on the
+three separate coefficients.
+
+\subsection{Proof for bounded completions}\label{ar:cap}
+
+Here is the common counting step. There are \(O(N^{3+3C_0})\)
+records \((e,h)\) up to constants, since \(H\le 2\max V/N\).
+The total mass with \(W<N^{-5-3C_0}\) is \(O(N^{-4})\).
+For the rest use dyadic ranges \(w\le W<2w\), and
+\(z\le Z_I<2z\). In cases (i) and (ii) take \(z=1\).
+If a collection has at most \(LzN^{o(1)}\) possible \(q\)'s for
+each choice of the \(r\) prescribed rows, then the mass in that
+collection violating \eqref{ar:projbound} subject to
+\eqref{ar:threshold} is
+\begin{equation}\label{ar:listcost}
+             \ll_* N^r L z\,
+               \frac{N^{2-r-\eta}}{wz}\frac{2w}{N^2}
+                      \ll_* L N^{-\eta}.
+\end{equation}
+Indeed the middle fraction is at least one by
+\eqref{ar:threshold}, and is the parameter \(R\) in
+Theorem~\ref{ar:count}. Given a label and \(q\), each
+\(v_l\mid q A_l\) and the absolute coefficients are then fixed.
+All ranges have polynomial endpoints. If we subdivide a record in
+time, we may keep its full original \(W\) when applying this bound.
+
+For integers \(b_1,\ldots,b_l\) write
+\[
+       \rho(b_1,\ldots,b_l)=N^{-1}
+          \#\{v\in V:b_j\mid v\ \text{for all }j\}.
+\]
+For each fixed \(l\), the sum of \(\rho\) over all its arguments
+is \(\ll_*1\), by the divisor bound. When a slot has specified
+\(P_i\) and specified divisors of \(v_i\), let \(\rho_i\) be the
+proportion satisfying all these divisibilities, including \(P_i\mid v_i\).
+For any two such slots the mass is at most
+\begin{equation}\label{ar:capcost}
+                  4K_0\,\frac{\rho_i\rho_j}{P_iP_j}.
+\end{equation}
+For each speed pair use the lattice
+\(P_i\mathbb Z\times P_j\mathbb Z\) in Lemma~\ref{ar:grid} and
+then the pointwise capacity. An unrestricted slot can use the
+factor one.
+
+Partition the records into groups \(\xi\) such that within each
+group \(q\) has \(\ll_*1\) choices after the prescribed speeds
+are known. If \(\mu_\xi\) denotes its mass, \eqref{ar:listcost}
+and the elementary inequality
+\(\min(x,y)\le x^\sigma y^{1-\sigma}\) show that
+\(\sum_\xi\mu_\xi^\sigma\ll_*1\) gives total cost
+\(\ll_*N^{-(1-\sigma)\eta}\). We may discard the tiny weights
+once before this partition.
+
+For \(r=0\) use \(\xi=(G_1,G_2,G_3,P_1,P_2,P_3)\).
+\(q\mid\prod_i G_iP_i\) by \eqref{ar:Q}.
+Write \(p_i=\rho(G_j,G_k,P_i)/P_i\). Applying
+\eqref{ar:capcost} to the three pairs gives
+\(\mu_\xi^{3/4}\le(4K_0)^{3/4}\sqrt{p_1p_2p_3}\).
+For the symmetric finite matrix
+\[
+   F_{a,b}=\sum_{P\le N^{C_0}}\sqrt{\rho(a,b,P)/P}
+\]
+one has \(\sum F_{a,b}^2\ll_*1\) by Cauchy, the harmonic sum
+and the divisor bound for \(\rho\). Summing the last bound for
+\(\mu_\xi^{3/4}\), dropping compatibility restrictions, costs at
+most a constant times
+\(\operatorname{tr}(F^3)\le(\sum F_{a,b}^2)^{3/2}\), by the
+spectral theorem. This proves the first exponent.
+
+For \(r=1\) prescribe \(v_1\) and group by \((G_1,P_2,P_3)\).
+Here \(q\mid G_1v_1^2P_2P_3\).
+Using \eqref{ar:capcost} on slots 2 and 3 gives
+\[
+   \sum_\xi\sqrt{\mu_\xi}
+       \ll_{K_0}\sum_a\left(\sum_{P\le N^{C_0}}
+                                  \sqrt{\rho(a,P)/P}\right)^2\ll_*1 .
+\]
+For \(r=2\) prescribe \(v_1,v_2\) and group by \(P_3\).
+Then \(q\mid(v_1v_2)^2P_3\). The analogous sum is bounded by
+a constant times \(\sum_P\sqrt{\rho(P)/P}\ll_*1\), using slots
+3 and one unrestricted slot. These are the other two exponents
+in row (i) of Theorem~\ref{ar:proj}.
+
+
+\section{Removing the bound on the number of completions}\label{ar:nocap}
+
+We prove the other two rows of Theorem~\ref{ar:proj}. We require
+a moment estimate in which two distinguished rows have different
+centres. The remaining row may coincide with either.
+
+\subsection{Two sets of speeds with weights}
+
+For \(l=1,2\) take finite sets of distinct positive integer speeds
+with nonnegative integer weights \(c_l(v)\). The sets may overlap.
+In set \(l\) use half-width \(1/(N D_l)\) in phase, \(D_l\ge1\).
+Suppose the speeds, weights and \(D_l\) are polynomially bounded.
+Write
+\[
+ L_l=\frac{\sum_v c_l(v)}{N D_l},\qquad
+ B_l=\frac{\sum_v c_l(v)^2}{N D_l},\qquad L_l\ll_*1 .
+\]
+Let \(K_l(t)\) be the total weight of hits in set \(l\), and let
+\(Y_{12}\) be the sum of the products of weights over ordered
+distinct-centre pairs, one row from each set.
+
+\begin{lemma}\label{ar:twopools}
+One has
+\[
+          \int Y_{12} K_1\ll_* L_1\sqrt{B_1B_2}+B_1 L_2 .
+\]
+\end{lemma}
+\begin{proof}
+We may assume both sets have positive weight. The overlap proof of
+Lemma~\ref{ar:grid}, with two different half-widths and the full
+integer lattice, gives \(\int Y_{12}\le4L_1L_2\). On the dyadic
+range \(M\le K_1<2M\) put \(R=M/(64L_1)\).
+The ranges with \(R\le\log^2 N\) together cost
+\(\ll_* L_1^2 L_2\ll_*B_1L_2\), since the weights are integers
+and \(L_1\ll_*1\).
+
+For \(R>\log^2N\), multiply both half-widths by \(2R\) and use
+\(K'_l\) for the enlarged counts. Count each integer \(a\) with
+\(|vt-a|\le2R/(ND_l)\) separately, even if the enlarged
+half-width exceeds \(1/2\). Then
+\begin{equation}\label{ar:variance}
+       \mathbb E K'_l=4R L_l,\qquad
+       \operatorname{Var}K'_l\ll_* R B_l .
+\end{equation}
+Indeed, for common phase half-width \(u_0\), the nonzero
+difference layers of two rows \(v,z\) contribute at most
+\(4u_0^2\) by the monotone overlap integral. The zero layer
+has measure with multiplicity \(2u_0/L(v,z)\). This computation
+also holds for \(v=z\). For widths larger than \(1/2\), integrate
+all integer translates of the intersection in a period, giving
+exactly the real overlap length used in the calculation.
+For fixed \(v\), summing \(1/L(v,z)\) over the set of \(z\)'s
+costs \(\ll_*1\). Group by \((v,z)=a\mid v\), write \(z=al\)
+and use \(1/L(v,z)\le1/l\). Now use
+\(2c_l(v)c_l(z)\le c_l(v)^2+c_l(z)^2\) to get
+\eqref{ar:variance}.
+
+Write \(\mathcal E=\{K'_1\ge M\}\). Since
+\(\mathbb E K'_1=M/16\),
+\[
+ \int_{\mathcal E}(K'_1)^2\ll_*R B_1,\qquad
+ \int_{\mathcal E}K'_1\ll_*R B_1/M .
+\]
+Splitting \(K'_2\) into its mean and its centred part and using
+Cauchy gives
+\begin{equation}\label{ar:twosecond}
+       \int_{\mathcal E}K'_1 K'_2\ll_*
+          R\sqrt{B_1 B_2}+\frac{R^2}{M}B_1 L_2 .
+\end{equation}
+
+For each distinguished input pair choose a prime \(R<p\le2R\)
+which does not divide the first speed. By the prime number theorem,
+there are \(\gg R/\log N\) choices at large \(N\), after excluding
+at most \(O(\log N/\log R)\) prime divisors. Send \(t\) to
+\(s=pt-l\), where \(l=\lfloor pt\rfloor\). The input integer \(a\)
+of row \(v\) goes to \(pa-vl\). Thus all original hits give enlarged
+hits and \(s\in\mathcal E\). The nonzero determinant of the marked
+pair of speeds and integers is multiplied by \(p\). Given the output
+rows and their two integers, this determinant is polynomially bounded
+and nonzero, so at most \(O(\log N)\) primes are possible. For
+each such prime the first output integer determines \(l\bmod p\),
+which determines \(0\le l<p\) and the unique preimage.
+The weights are unchanged. Counting the choices of prime and
+using \(ds=p\,dt\) on each branch therefore gives
+\[
+ R^2\int_{M\le K_1<2M}Y_{12}\ll_*
+                              \int_{\mathcal E}K'_1 K'_2 .
+\]
+Multiply \eqref{ar:twosecond} by \(2M/R^2\), then sum the
+logarithmically many ranges.
+\end{proof}
+
+\subsection{Applying the moment to representatives and all rows}
+
+For representatives classify each slot by a dyadic range
+\(D_i\le P_i<2D_i\), where \(P_i=(v_i,m_i)\). We can leave
+a slot unclassified by taking \(D_i=1\) and allowing all its rows.
+For original rows take \(D_i=1\) throughout and do not restrict
+\(P_i\). Here \(D_i\) is a scale local to this section.
+If a slot is restricted by prescribed divisibilities of its speed,
+let \(\rho_i\) be the number of allowed original rows divided by \(N\),
+and put \(p_i=\rho_i/D_i\). Let \(B_i(t)\) count eligible hits
+in that slot and \(Y_{ij}(t)\) count eligible distinct-centre pairs.
+
+In a classified representative slot they inject into hits of
+the distinct speeds in
+\[
+   \{v/d:\ v\ \text{allowed},\ d\mid v,\ d\ge D_i\}
+\]
+with phase half-width \(1/(ND_i)\). Use \(d=P_i\), which preserves
+the centre. Two different active centres cannot have the same
+reduced speed, by uniqueness of its nearest integer. The set has
+size at most \(\rho_i N^{1+o(1)}\). In the other cases use the
+original set of allowed rows. Thus Lemma~\ref{ar:twopools} with
+unit weights gives
+\begin{equation}\label{ar:twocommon}
+                  \int Y_{ij} B_i\ll_*
+                       p_i(p_j+\sqrt{p_i p_j}) .
+\end{equation}
+In particular the right side is \(\ll_*p_i p_j\) for \(p_i\le p_j\).
+The unrestricted same-set case gives \(\int YK\ll_*1\) for the
+number \(K\) of active original rows and their ordered distinct-centre
+pair count \(Y\).
+
+\paragraph{One or two prescribed rows.}
+First prescribe \(v_3\). Partition by the exact value
+\(a=G_3=(v_1,v_2)\), with \(a\mid v_1,v_2\) used as a relaxation
+in upper bounds. Classify the first two slots as above. Fix
+\(D_1,D_2\) and a dyadic range of \(\rho(a)\) containing \(T\)
+possible values of \(a\). In bounds for this range use \(p_i\)
+for the sizes \(\rho(a)/D_i\), up to a factor of two.
+Take \(p_1\le p_2\) by exchanging the slots if necessary.
+Let \(X_a(t)\) count the ordered triples in this part.
+Ignoring weights only increases the count. Two ways of omitting
+one of the slots give
+\[
+       X_a^2\le (Y_{12} B_1)(Y_{23}B_3).
+\]
+Indeed \(X_a\le Y_{12}B_3\) and \(X_a\le Y_{23}B_1\).
+By \eqref{ar:twocommon}, the first factor has integral
+\(\ll_*p_1p_2\) for each \(a\). The second has integral
+\(\ll_*1\) after summing over \(a\). To see this, return to
+the original rows. The second row has only \(\ll_*1\) choices
+for a divisor \(a\), and the remaining sum is bounded by
+\(\int YK\). Hence by Cauchy in \(a,t\), using \(T\rho(a)\ll_*1\),
+\begin{equation}\label{ar:r1mass}
+           \sum_a\int X_a\ll_*\sqrt{T p_1p_2}
+                              \ll_* (T D_1D_2)^{-1/2}.
+\end{equation}
+
+For representatives \(q\mid a v_3^2 P_1P_2\), giving
+\(\ll_* T D_1D_2\) choices for \(q\) at fixed \(v_3\).
+For original rows \(d_*\mid a v_3\) and \(Q_3\mid v_3\).
+The scale \(z\le Q_{\bar I}<2z\) permits \(O(z)\) choices for
+\(Q_{\bar I}\), exactly the factor in \eqref{ar:listcost}.
+Thus the counting bound for either rule in this range is
+\(\ll_* T D_1D_2 N^{-\eta}\).
+Taking the smaller of this and \eqref{ar:r1mass} gives
+\(\ll_* N^{-\eta/3}\). Sum over the dyadic ranges.
+
+With two prescribed rows in the representative case we can use
+the same groups, declaring one prescribed row to be slot 3.
+The list bound remains valid after prescribing a second row,
+and \eqref{ar:listcost} now uses \(r=2\).
+For original rows \(d_*\) divides the product of the two
+prescribed speeds. Each of their \(Q_i\)'s divides its speed.
+The only remaining factor is \(Q_{\bar I}\) with \(O(z)\)
+choices. Hence \eqref{ar:listcost} gives \(\ll_*N^{-\eta}\)
+directly.
+
+\paragraph{No prescribed rows.}
+Partition by the exact triple \(G=(G_1,G_2,G_3)\), relaxing to
+\(G_j,G_k\mid v_i\) for estimates on slot \(i\). Fix the dyadic
+scales \(D_i\), and group further by dyadic ranges of
+\(p_i=\rho(G_j,G_k)/D_i\). Order the slots by \(p_1\le p_2\le p_3\).
+Group also by a dyadic range for \(a_2=\rho(G_2)\).
+As above reuse the symbols for the sizes of these parameters
+within a factor of two. Write \(T\) for the number of distinct
+triples \(G\) in this group and \(D=D_1D_2D_3\).
+We need the following two bounds on \(T\).
+\begin{equation}\label{ar:Tcost}
+            T\sqrt{D p_1p_2p_3}\ll_*1,\qquad
+            T a_2p_2D_2\ll_*1 .
+\end{equation}
+For the first, sum the products of three square roots
+\(\sqrt{\rho(a,b)\rho(b,c)\rho(c,a)}\) over \(a,b,c\) and use
+the trace bound of Section~\ref{ar:cap} with matrix
+\(\sqrt{\rho(a,b)}\). For the second, the number of choices of
+\(G_2\) is \(\ll_*1/a_2\) and the number of pairs \(G_1,G_3\)
+is \(\ll_*1/(p_2D_2)\).
+
+For the count \(X_G\) of original eligible triples in a part,
+\[
+                 X_G^2\le(Y_{12}B_2)(Y_{13}B_3).
+\]
+The first factor summed over \(G\) and integrated is
+\(\ll_*T p_2\sqrt{p_1p_2}\) by \eqref{ar:twocommon}. To sum the
+second, fix \(G_1,G_2\) and drop \(G_3\mid v_1\) from the first
+slot. Before dropping it, each first original row permits only
+\(\ll_*1\) such \(G_3\)'s, while the third slot has no condition
+involving \(G_3\). This multiplicity bound is applied before
+passing to reduced representative speeds. The first slot now has
+parameter \(a_2/D_1\), the third has
+\(p_3=\rho(G_1,G_2)/D_3\le a_2/D_3\). Summing
+\eqref{ar:twocommon} over \(G_1,G_2\) gives
+\[
+ \sum_G\int Y_{13}B_3\ll_*
+          \frac{a_2}{D_3}\left(\frac1{D_1}
+                              +\frac1{\sqrt{D_1D_3}}\right).
+\]
+Cauchy and the second bound in \eqref{ar:Tcost} now give
+\[
+ \left(\sum_G\int X_G\right)^2
+    \ll_* \frac{\sqrt{p_1p_2}}{D}
+                  \left(1+\sqrt{D_1/D_3}\right)
+    \ll_* \frac{\sqrt{p_1p_2}}{\sqrt D}.
+\]
+Since \((p_1p_2)^{1/4}\le(p_1p_2p_3)^{1/6}\), the first bound in
+\eqref{ar:Tcost} gives
+\[
+         \sum_G\int X_G\ll_* T^{-1/3} D^{-5/12}
+                             \le (TD)^{-1/3}N^{o(1)} .
+\]
+For representatives the number of possible \(q\)'s is \(\ll_*TD\),
+using \(Q\mid P_1P_2P_3\). For original rows, \(D=1\) and there
+are \(O(Tz)\) choices on a \(Q\)-range. In both cases the cost in
+\eqref{ar:listcost} is \(\ll_*TD N^{-\eta}\). Taking the smaller
+bound gives \(\ll_* N^{-\eta/4}\), as required. This finishes the
+proof of Theorem~\ref{ar:proj}.
+
+
+\subsection{A correction measured by actual slower rows}\label{ar:rank}
+
+The loss in case (iii) can also be expressed using a count at
+a single centre. For a hit in slot \(i\), choose any divisor
+\(F_i\mid P_i\), write \(w_i=v_i/F_i\), and let \(D_i\) be the power
+of two with \(D_i\le F_i<2D_i\). Define
+\[
+              R_i(F_i)=\#\{d\in[D_i,F_i]\cap\mathbb Z:d w_i\in V\},
+              \qquad R_*=\max_i R_i(F_i).
+\]
+Every such \(d w_i\) is a hit at the same centre. Its integer is
+\(d m_i/F_i\), and its error in phase is at most \(d/(NF_i)\).
+
+\begin{proposition}\label{ar:rankprop}
+Count all original triples at distinct centres. The mass of records
+admitting divisors with \(F_1F_2F_3>T R_*\), \(T\ge1\), is
+\(\ll_*T^{-1/2}\). One may count every such choice of divisors.
+\end{proposition}
+\begin{proof}
+Fix the \(D_i\) and a range \(R\le R_*<2R\). Order them so that
+\(D_1\ge D_2\ge D_3\). For slot \(i\) use the weights at speeds \(w\)
+\[
+           c_i(w)=\min\big(2R,\#\{d\in[D_i,2D_i):d w\in V\}\big)
+\]
+and phase half-width \(1/(ND_i)\). Interpret these weights as
+the first \(c_i(w)\) allowed integers \(d\) in increasing order.
+The chosen \(F_i\) lies among them by its rank, so the map retaining
+the speed \(w_i\) and this integer distinguishes all original choices.
+The divisor bound gives \(L_i\ll_*1/D_i\) and
+\(B_i\ll_*\min(1,R/D_i)\) in the notation of Lemma~\ref{ar:twopools}.
+If \(X(t)\) counts the eligible triples with choices, then
+\(X^2\le(Y_{21}K_2)(Y_{31}K_3)\) for these weighted sets.
+For \(i=2,3\),
+\[
+ \int Y_{i1}K_i\ll_*
+       \frac{\sqrt{R/D_1}}{D_i}+\frac{\min(1,R/D_i)}{D_1}
+       \ll\frac{\sqrt{R/D_1}}{D_i}.
+\]
+The last inequality uses \(D_i\le D_1\).
+Cauchy gives \(\int X\ll_*\sqrt{R/(D_1D_2D_3)}\).
+In a nonempty range of interest \(D_1D_2D_3>TR/8\).
+Summing over ranges proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{ar:rankcorr}
+In case (iii) of Theorem~\ref{ar:proj}, use instead
+\(Z_I=\max_{i\notin I}R_i(Q_i)\) in both \eqref{ar:threshold} and
+\eqref{ar:projbound}. The exponents \(\lambda_r\) may then be taken
+to be \(1/6,1/5,1/3\), respectively. The threshold condition is
+automatic for \(r=0,1\) at large \(N\).
+\end{corollary}
+\begin{proof}
+Let \(e_r=6,5,3\), respectively, and \(T=N^{2\eta/e_r}\).
+Take \(F_i=Q_i\) in the unprescribed positions and \(F_i=1\)
+elsewhere. Proposition~\ref{ar:rankprop} allows us to impose
+\(Q_{\bar I}\le T Z_I\) at cost \(\ll_* N^{-\eta/e_r}\).
+Apply case (iii) with \(\eta'=\eta-2\eta/e_r\). Its threshold
+holds because \(W Q_{\bar I}\le T W Z_I\), and
+\(N^{-\eta'}/Q_{\bar I}\ge N^{-\eta}/Z_I\). Its exceptional mass
+has the same bound. Finally \(Z_I\le\max_i Q_i\le H\), so that
+\(W Z_I\le4\).
+\end{proof}
+
+\section{Lists for ratios of actual differences}\label{ar:slopes}
+
+The primitive label in \eqref{ar:label} contains the speeds.
+Here we apply the counting theorem a second way, directly to
+ratios of integer determinants. Set
+\[
+ E_+(V)=\#\{(a,b,c,d)\in V^4:a-b=c-d\}.
+\]
+Write \(\mathcal E_+=E_+(V)\) and
+\(d_l=G_l/g_0\) for \(G_l\) as above. Then \(d_l\mid h_l\) because
+\(G_l\mid h_l v_l\) and \((d_l,v_l/g_0)=1\).
+For signed ratios put \(\widetilde r_l=h_l/d_l\). The absolute
+reduced coefficient is \(r_l=|\widetilde r_l|\).
+For distinct centres, \eqref{ar:ann} yields the two ratios
+\begin{equation}\label{ar:tworatios}
+  u=\frac{h_i}{h_j}=\frac{v_jm_k-v_km_j}{v_km_i-v_i m_k},
+  \qquad
+  u'=\frac{\widetilde r_i}{\widetilde r_j}
+     =\frac{(v_jm_k-v_km_j)/G_i}{(v_km_i-v_i m_k)/G_j}.
+\end{equation}
+We keep \eqref{ar:poly} in the next two statements.
+
+\begin{theorem}[Lists depending on the opposite row]\label{ar:opp}
+For every ordered triple of distinct rows and every primitive
+relation \(h\cdot e=0\) with nonzero entries, \(H\le N^{C_1}\),
+use the notation of \eqref{ar:ab}. For each tuple
+\begin{equation}\label{ar:opptuple}
+                    (v_k,M,d,q,G_1,G_2,G_3)
+\end{equation}
+one may prescribe a list of at most \(s\) rationals, \(s\ge1\).
+The list may also depend on the dyadic ranges of
+\(|\alpha|,|\beta|\). Then, summing over triples and unoriented
+directions whose \(u\) belongs to their list,
+\begin{equation}\label{ar:opplist}
+     \frac1{N^2}\sum\frac1H\ll_*
+                    \frac{s n+\sqrt{s n\mathcal E_+}}{N^2}.
+\end{equation}
+The same holds for \(u'\). For this static statement the ratios
+are defined by the coefficients, with no hit condition.
+\end{theorem}
+
+\begin{proof}
+The ratio \(u'\) is obtained from \(u\) by a known factor for
+the data in \eqref{ar:opptuple}, so we treat \(u\).
+Choose \(h_k=M>0\). At fixed \(v_k,M\) the remaining data have
+only \(\ll_*1\) choices. Indeed
+\[
+       d\mid v_k,\qquad q\mid M v_k,\qquad
+       G_i,G_j\mid v_k,\qquad g_0=(G_i,G_j),\qquad d_k\mid M .
+\]
+For the first divisibility use \((M,d)=1\).
+Each ratio in a list gives at most two ordered coprime signed
+pairs \((\alpha,\beta)\).
+
+Take dyadic ranges with lower ends \(A,B,D,M_0\) for
+\(|\alpha|,|\beta|,d,M\), respectively. Write
+\(H_0=\max(DA,DB,M_0)\). The equation to solve is
+\[
+              \alpha v_i+\beta v_j=z,\qquad z=-M v_k/d\ne0 .
+\]
+For each \(\alpha,\beta\), let \(R_{\alpha,\beta}(z)\) count
+representations by an ordered pair from \(V^2\). Put
+\(n(l)=\#\{(x,y)\in V^2:x-y=l\}\).
+Two different representations have differences
+\((\beta l,-\alpha l)\) for \(l\ne0\), since \(\alpha,\beta\)
+are coprime. Hence, summing only over coprime pairs on the left,
+\begin{equation}\label{ar:mix}
+\begin{aligned}
+ \sum_{\alpha,\beta,z}R_{\alpha,\beta}(z)(R_{\alpha,\beta}(z)-1)
+  &\le \sum_{l\ne0}
+       \left(\sum_{A\le|\alpha|<2A}n(\alpha l)\right)
+       \left(\sum_{B\le|\beta|<2B}n(\beta l)\right)\\
+  &\ll_* \sqrt{AB}\,\mathcal E_+ .
+\end{aligned}
+\end{equation}
+For the second line apply Cauchy first in \(l\) and then to each
+bracket. Each nonzero difference in \(\sum_{\alpha,l\ne0}n(\alpha l)^2\)
+has only \(\ll_*1\) signed divisors, and
+\(\sum_l n(l)^2=\mathcal E_+\).
+
+After applying the lists there are at most \(s M_0 n N^{o(1)}\)
+different choices of \((v_k,M,d,\alpha,\beta)\).
+Allow one representation for each. For the rest apply Cauchy with
+\((R-1)_+^2\le R(R-1)\). Given \(\alpha,\beta,z\), one has
+\(M\mid z\), \(D\le d<2D\), and \(v_k\) is then determined.
+There are \(\ll_* D\) such choices. We can now omit the lists
+when bounding the sum of squares by \eqref{ar:mix}. The count
+of records in the range is therefore
+\begin{equation}\label{ar:oppcount}
+      \ll_*s M_0 n+
+              \sqrt{s M_0 n D \sqrt{AB}\,\mathcal E_+}.
+\end{equation}
+Both \(M_0\) and \(D\sqrt{AB}\) are at most \(H_0\).
+Divide by \(N^2H_0\) and sum over ranges.
+\end{proof}
+
+\begin{corollary}\label{ar:rational}
+Suppose \(\mathcal E_+\ll N^{3-\delta}\) with \(0<\delta\le1\)
+and fix \(0<\eta<\delta\). At each tuple \eqref{ar:opptuple}
+prescribe a prime set \(S\) as before and a nonconstant rational
+function \(F\) of bounded degree over \(\mathbb Q\), given in reduced
+form by integer polynomials of polynomially bounded coefficients.
+For \(u\) or \(u'\) from \eqref{ar:tworatios}, write the result of
+applying \(F\) in coprime homogeneous coordinates \(a:c\), and
+\(C_y=\max(|a|,|c|,|a-c|)\). Outside mass
+\(\ll_*N^{-\eta/2}\) of the actual triples, the value avoids
+\(0,1,\infty\) and
+\begin{equation}\label{ar:oppbound}
+ \frac{r_S(ac(a-c))}{C_y}>
+   N^{-\eta}\min\left\{\frac{N^2}{n W M},
+             \frac{N^4}{n\mathcal E_+ W^2 M\sqrt{|h_i h_j|}}\right\}
+                     \gg N^{\delta-\eta}.
+\end{equation}
+All three original rows are allowed without any bound on completions.
+\end{corollary}
+\begin{proof}
+The last lower bound follows from \(WH\le4\), \(M\le H\)
+and \(n\le N\). The right side before this comparison is thus
+eventually greater than one. Discard tiny weights as in
+Section~\ref{ar:cap}. In a dyadic range as in
+Theorem~\ref{ar:opp}, with \(w\le W<2w\), replace
+\(W,M,\sqrt{|h_i h_j|}\) on the right by \(w,M_0,D\sqrt{AB}\)
+to obtain an upper threshold \(s\).
+The rational heights of the input and output are polynomially
+bounded. For an output other than \(0,1,\infty\), the three absolute
+values \(|a|,|c|,|a-c|\) form a primitive additive label after
+permutation. Each label gives only constantly many outputs and
+each output has at most \(\deg F\) preimages. Theorem~\ref{ar:count}
+therefore gives lists of size \(\ll_*s\) covering the violations,
+including the preimages of the three special points. For each fixed
+range use \eqref{ar:oppcount} and multiply by \(2w/N^2\). The two
+terms are \(\ll_*N^{-\eta}\) and \(\ll_*N^{-\eta/2}\),
+respectively. Summing proves the assertion.
+\end{proof}
+
+In particular, when \(|h_k|=H\), the data \eqref{ar:opptuple}
+include the lattice index and the completing speed. They do not
+specify the other two rows. The estimate does not permit a list
+chosen from arbitrary data about the completed record.
+
+
+\section{A common list with no bound on the speeds}\label{ar:matrix}
+
+In this section the speeds may be arbitrarily large unless otherwise
+specified. The next estimate distinguishes a common list of the
+original ratios from lists that use gcd data.
+
+\begin{theorem}\label{ar:matrixthm}
+Let \(s\le N^{C_2}\) with \(C_2\) fixed. For any fixed list of
+at most \(s\) rationals, summing over all ordered distinct triples
+and primitive directions \(h\cdot e=0\) with nonzero entries,
+\begin{equation}\label{ar:commonslope}
+             \sum_{h_i/h_j\text{ in the list}} H^{-1}
+                    \ll_* \sqrt{s n\mathcal E_+}.
+\end{equation}
+There is no height restriction on the list or on \(H\).
+For \(H\le N^{C_1}\) one has the weighted form
+\begin{equation}\label{ar:weightmatrix}
+      \sum_{e,h}\frac{|\lambda(h_i/h_j)|}
+                            {|h_i h_j|^{1/4}|h_k|^{1/2}}
+                    \ll_* \sqrt{s n\mathcal E_+},
+       \qquad \sum_{x\in\mathbb Q}|\lambda(x)|^2\le s .
+\end{equation}
+If \eqref{ar:poly} holds, both statements also allow different
+lists or weights for each \(G=(G_1,G_2,G_3)\), with the same
+bound on size or squared norm in each group. In this case one may
+replace \(h_i/h_j\) by \(\widetilde r_i/\widetilde r_j\).
+\end{theorem}
+
+\begin{proof}
+We give the moment estimates used in the proof. For a set \(X\)
+of at most \(N\) positive integers write
+\(f_X(t)=\sum_{x\in X}\exp(2\pi\mathrm i x t)\).
+For a set \(\mathcal A\) of \(A\) distinct nonzero integer multipliers
+of fixed polynomial height, let \(U=\sum_{a\in\mathcal A}\gamma_a f_X(at)\).
+Then
+\begin{equation}\label{ar:scalar}
+   \int|U|^2\ll_* |X|\|\gamma\|_2^2,\qquad
+   \int|U|^4\ll_* A E_+(X)\|\gamma\|_2^4 .
+\end{equation}
+For the first inequality we can replace \(f_X\) by any
+trigonometric polynomial \(f\) with at most \(N^{O(1)}\) distinct
+nonzero integer frequencies and zero constant term, replacing
+\(|X|\) by \(\|f\|_2^2\). Split positive and negative multipliers
+by the triangle inequality. For the positive ones, Fourier
+orthogonality and absolute values reduce the estimate to the
+operator norm of the real symmetric matrix on the frequency set
+\[
+                       K_{xy}=\sum_{a x=b y}|\gamma_a\gamma_b| .
+\]
+In the trace of \(K^{2l}\) for a fixed integer \(l\ge1\), each
+closed walk has \(\prod a_j=\prod b_j\), since its frequencies
+are nonzero. Given the starting frequency and both sequences of
+multipliers, the walk is unique if it exists. For each product
+the sum of weights of its ordered factorizations, squared, is
+bounded by the sum of squared weights times the number of
+factorizations. The latter is \(\ll_*1\) by the divisor bound
+for a product of \(2l\) polynomially bounded integers. Summing
+over the product gives \(\ll_*\|\gamma\|_2^{4l}\) for each starting
+frequency. Take the \(2l\)-th root of the trace bound and choose
+\(l\) arbitrarily large but fixed. This proves the asserted
+operator norm bound uniformly in the frequencies.
+
+Put \(S_X=\sum_{a\in\mathcal A}|f_X(at)|^2\). Applying the
+second-moment assertion to \(|f_X|^2-|X|\) gives
+\[
+                    \int \big|S_X-A|X|\big|^2\ll_* A E_+(X).
+\]
+On \(|U|^2\le2A|X|\|\gamma\|_2^2\) use the first inequality
+of \eqref{ar:scalar} and \(|X|^2\le E_+(X)\). Elsewhere Cauchy
+gives \(|U|^2\le\|\gamma\|_2^2 S_X
+\le2\|\gamma\|_2^2(S_X-A|X|)\).
+This proves the fourth moment.
+
+For another set \(Y\) and multiplier set \(\mathcal B\) of
+size \(B\), and any complex matrix \(M=(M_{ab})\), these estimates
+give
+\begin{equation}\label{ar:matrixmoment}
+ \int\left|\sum_{a,b} M_{ab} f_X(at) f_Y(bt)\right|^2dt
+    \ll_* \sqrt{AB E_+(X)E_+(Y)}\sum_{a,b}|M_{ab}|^2 .
+\end{equation}
+Indeed transpose if necessary so \(A\ge B\). Put
+\(P=\sum_b|\sum_a M_{ab}f_X(at)|^2\), and let
+\(U_M=\sum_{a,b}|M_{ab}|^2\). By \eqref{ar:scalar} and the triangle
+inequality,
+\(\int P\ll_*|X|U_M\) and
+\(\|P\|_2\ll_*\sqrt{A E_+(X)}U_M\).
+The left side of \eqref{ar:matrixmoment} is at most \(\int P S_Y\).
+Separate the mean \(B|Y|\) of \(S_Y\), apply Cauchy to the remaining
+term and use \(B|X||Y|\le\sqrt{AB E_+(X)E_+(Y)}\).
+
+Now fix the ranges \(A,B,D,M_0\) of the previous section with
+\(H\le N^{C_1}\), taking \(h_k=M>0\). Use weights
+\(|\lambda(\alpha/\beta)|\) on coprime signed pairs
+\((\alpha,\beta)\), zero elsewhere. Their squared sum is at most
+\(2s\), since a reduced ratio has only two simultaneous signs.
+Take \(X=Y=V\) in \eqref{ar:matrixmoment}. Parseval bounds the
+sum of squares of the weighted representation counts of
+\(z=-\alpha v_i-\beta v_j\) by \(\ll_*s\sqrt{AB}\mathcal E_+\).
+For the other side let \(P(z)\) count \(M v_k=dz\) with \(z\)
+an integer. The second moment satisfies
+\[
+                          \sum_z P(z)^2\ll_* M_0D n .
+\]
+In fact two representations at speeds \(v,v'\) imply
+\(M d' v=M'd v'\). The two positive products \(M d',M'd\) are
+at most \(4M_0D\), so the number of pairs of products is
+\(O(M_0D)(v,v')/\max(v,v')\). Each product has \(\ll_*1\)
+factorizations. For arbitrary speeds one has
+\begin{equation}\label{ar:gal}
+            \sum_{v,v'\in V}\frac{(v,v')}{\sqrt{vv'}}\ll_* n .
+\end{equation}
+To prove this, form the matrix of the summands, setting entries
+smaller than \(N^{-2}\) to zero at operator norm cost at most \(1/N\).
+In a closed walk of length \(2l\) write each adjacent ratio in
+lowest terms \(a_j/b_j\). A retained entry has \(a_j b_j\le N^4\).
+Both products of numerators and denominators equal the same
+integer \(m\le N^{8l}\) and the weight of the walk is \(1/m\).
+Each pair of ordered factorizations and starting point determines
+at most one walk. The divisor bound and \(\sum_{m\le N^{8l}}1/m\)
+give trace \(\ll_* n\). The even-root argument above proves
+\eqref{ar:gal} by applying the matrix to the all-ones vector.
+This proves the assertion on \(P\).
+
+Cauchy in \(z\) bounds the total weight of the range by
+\(\ll_*\sqrt{s n\mathcal E_+}(AB)^{1/4}(M_0D)^{1/2}\).
+The last two factors are comparable to
+\(|h_i h_j|^{1/4}|h_k|^{1/2}\). Summation gives
+\eqref{ar:weightmatrix}. For \eqref{ar:commonslope} take an indicator
+weight and \(C_1=C_2+5\). At larger \(H\) each triple and ratio
+determine at most one primitive direction up to sign, by the speed
+equation. Thus the tail is at most \(n^3 s N^{-C_1}\).
+
+Finally assume \eqref{ar:poly} and fix \(G\). The three numbers
+\(d_l=G_l/g_0\) are pairwise coprime, and \(\widetilde r\) is primitive.
+The speed equation becomes
+\(\sum_l\widetilde r_l x_l=0\) on the candidate sets
+\[
+          X_i=\{v/(g_0d_jd_k):v\in V,\ g_0d_jd_k\mid v\}.
+\]
+For fixed \(G\) the two ratios differ by a known nonzero factor.
+The same proof, using \(X_i,X_j\) in \eqref{ar:matrixmoment}
+and \(X_k\) for \(P(z)\), bounds the contribution of this group
+to \eqref{ar:weightmatrix} by
+\[
+        \ll_* \sqrt{s}
+          \left(\frac{E_+(X_i)}{d_i}\right)^{1/4}
+          \left(\frac{E_+(X_j)}{d_j}\right)^{1/4}
+          \left(\frac{|X_k|}{d_k}\right)^{1/2}.
+\]
+For each \(i\), the sums of \(E_+(X_i)/d_i\) and \(|X_i|/d_i\)
+over \(G\) are \(\ll_*\mathcal E_+\) and \(\ll_*n\), respectively.
+Indeed \(G_j,G_k\) divide the original row and have \(\ll_*1\)
+choices even on specifying just the first row of an additive
+quadruple. They fix \(g_0\), hence \(X_i\). The remaining \(d_i\)
+costs only a harmonic sum. Apply H\"older with exponents \(4,4,2\)
+over \(G\), and use the same tail argument for the list. This
+proves all claims.
+\end{proof}
+
+\begin{corollary}\label{ar:matrixrad}
+For arbitrary speeds restrict to \(H\le N^{C_1}\), prescribe
+one common \(S,F\) as in Corollary~\ref{ar:rational}, and use
+the original ratio \(u\). Under \eqref{ar:poly} one may also
+use \(u'\) and choose \(S,F\) separately for each \(G\).
+Assuming \(\mathcal E_+\ll N^{3-\delta}\) and \(0<\eta<\delta\le1\),
+outside mass \(\ll_*N^{-\eta/2}\) the output avoids \(0,1,\infty\)
+and
+\begin{equation}\label{ar:strongrad}
+            \frac{r_S(ac(a-c))}{C_y}>
+             \frac{N^{4-\eta}}{n\mathcal E_+ W^2 |h_i h_j|^{1/2}|h_k|}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For the output of \(F\) set \(M_y=\max(1,r_S(ac(a-c))/C_y)\)
+away from the three special points, and \(M_y=1\) at those points.
+Use \(\lambda=M_y^{-1/2}\) on the input ratios of the indicated
+height and zero elsewhere. Its squared norm in each allowed group
+is \(\ll_*1\) by Corollary~\ref{ar:weightedcount} and the bounded
+number of preimages, exactly as for \eqref{ar:oppbound}.
+Write \(B_{ij}=|h_i h_j|^{1/4}|h_k|^{1/2}\).
+Equation~\eqref{ar:weightmatrix} implies
+\[
+      \sum_{e,h: W>0}\int
+         \frac{\pi_{e,h}(t)}{W B_{ij}\sqrt{M_y}}\,dt
+                      \ll_*\frac{\sqrt{n\mathcal E_+}}{N^2}.
+\]
+On \(M_y\le N^{4-\eta}/(n\mathcal E_+ W^2 B_{ij}^2)\)
+the factor multiplying \(\pi_{e,h}\) is at least
+\(\sqrt{n\mathcal E_+}\,N^{-2+\eta/2}\).
+The exceptional mass follows. The threshold exceeds one for
+large \(N\) because \(W B_{ij}\le4\). This also excludes the
+special points.
+\end{proof}
+
+For instance, in the polynomially bounded case use \(u'\)
+and \(F(X)=X\). Since \(r_S(ac(a-c))\le |ac| C_y\), we obtain
+\[
+       \frac{W^2 |h_i h_j|^{3/2}|h_k|}
+        {d_i d_j\,(\widetilde r_i,\widetilde r_j)^2}
+                          >\frac{N^{4-\eta}}{n\mathcal E_+}.
+\]
+For this last numerical inequality alone one may bypass the
+external arithmetic input by using \(\lambda(a/c)=|ac|^{-1/2}\)
+on reduced nonzero fractions of polynomial height. Its squared
+norm is at most a product of two harmonic sums up to fixed
+polynomial limits, including a constant factor for signs.
+Equation~\eqref{ar:strongrad} also tests the third factor
+\(a-c\) and counts only distinct primes outside \(S\).
+
+
+\subsection{Small ratios of coefficient products at arbitrary height}
+
+There is a further consequence for the original coefficients that
+needs no bound on the speeds or on the direction height. Sort
+the three absolute coefficients as \(b_1\le b_2\le H\), and put
+\[
+              Z_k=\frac{b_1b_2}{(h_i,h_j)^2}
+                            \frac{\sqrt{|h_i h_j|}}{H}.
+\]
+Here \((h_i,h_j)\) is a gcd of coefficients, independent of the
+speed gcd \(G_k\).
+
+\begin{proposition}\label{ar:angle}
+For fixed \(B_0>0\), uniformly for \(N^{-B_0}\le T\le N^{B_0}\),
+\[
+              \sum_{e,h:\,\min_k Z_k\le T}\frac1H
+                        \ll_* \sqrt{T n\mathcal E_+}.
+\]
+The directions are all primitive relations with nonzero entries,
+up to sign. For a table with \(\mathcal E_+\ll N^{3-\delta}\),
+\(0<\eta<\delta\le1\), the actual triples outside mass
+\(\ll_* N^{-\eta/2}\) therefore satisfy, for every pair of slots,
+\[
+       H\ \ge\ \frac{\max(|h_i|,|h_j|)}{(h_i,h_j)}
+                                  >N^{(\delta-\eta)/2}.
+\]
+If \(|h_k|=H\), they also satisfy
+\(b_1b_2>(H(h_i,h_j)^2N^{\delta-\eta})^{2/3}\).
+\end{proposition}
+
+\begin{proof}
+Fix \(k\), with \eqref{ar:ab} and \(h_k=M>0\).
+For \(H\le N^{C_1}\) take the dyadic ranges \(A,B,D,M_0\) as
+in the proof of Theorem~\ref{ar:opp}. All possible reduced ratios
+\(\alpha/\beta\) in this range form a list of size \(O(AB)\).
+On this range
+\[
+    Z_k=\frac{|\alpha\beta|^{3/2} M d}{H^2}
+            \asymp\frac{(AB)^{3/2} M_0 D}{\max(DA,DB,M_0)^2}.
+\]
+Thus \eqref{ar:weightmatrix} for the list indicator gives
+\(\sum 1/H\ll_*\sqrt{T n\mathcal E_+}\) on any range meeting the
+test. The number of ranges is logarithmic in each variable.
+
+For the remaining tail, fix one triple and divide its speeds by
+their common gcd, continuing to call them \(v_i,v_j,v_k\).
+Set \(X=\max v_l\). Consider a range \(L\le H<2L\), \(L\ge2\).
+If \(M=H\), then \(|\alpha\beta|\le(2TL)^{2/3}\).
+For each signed pair \(\alpha,\beta\) the speed equation fixes the
+positive reduced fraction \(M/d\). Summing the number of ordered
+pairs by their first factor gives a reciprocal-height sum
+\(O(T^{2/3}L^{-1/3}\log(2+TL))\).
+
+Otherwise exchange \(i,j\) if needed and write \(a=|\alpha|\ge
+c=|\beta|\), so \(H=da>M\). For \(d>L^{2/3}\) both \(a,c\)
+are at most \(2L^{1/3}\), so the same uniqueness gives total
+\(O(L^{-1/3})\). For \(d\le L^{2/3}\) fix \(d\mid v_k\)
+and take dyadic ranges \(c\asymp B\), \(M\asymp M_0\).
+Write \(U=v_k,\ V_0=\max(v_i,v_j)\).
+For fixed \(d,B,M_0\) the reciprocal-height sum is
+\begin{equation}\label{ar:angularcount}
+        O\left(\frac1L+
+              \min\left(\frac B{U},\frac{M_0}{d V_0}\right)\right).
+\end{equation}
+Indeed \((\alpha,\beta,M)\) is primitive and lies in the plane
+with primitive normal \((v_i,v_j,v_k/d)\). Different solutions
+are nonparallel because \(M>0\). Project onto two coordinates,
+omitting a coordinate whose normal component is \(w\).
+Two projected points have determinant a nonzero multiple of \(w\),
+by the cross product. If the two coordinates have absolute bounds
+\(P,Q\), scaling them to the unit square gives angular spacing at
+least \(w/(2PQ)\), hence \(O(1+PQ/w)\) points. Omitting \(M\)
+gives \(O(1+LB/U)\) points. Omitting the coordinate corresponding
+to \(V_0\) gives \(O(1+LM_0/(dV_0))\). This proves
+\eqref{ar:angularcount}.
+
+For a nonempty range take one solution, put \(s=M/d\), and let
+\(\rho=\min(c/U,s/V_0)\), comparable to the minimum in
+\eqref{ar:angularcount}. From \(U\ge d\) and
+\(a\le cV_0+sU\le2cs/\rho\) we get
+\[
+          \rho\le ac/H,\qquad
+          \rho\le 2cs/a=2Z_k/\sqrt{ac}.
+\]
+Consequently \(\rho\ll T^{2/3}L^{-1/3}\).
+Also \(c,s\le2L\) gives \(\rho\le2L/X\). Summing \(1/L\)
+over \(d\le L^{2/3}\) costs \(O(L^{-1/3})\) per pair of ranges.
+For the other term we use the elementary divisor bound
+\(\tau(v_k)\ll X^{1/16}\). When \(X\le L^2\) the sum costs
+\(O(T^{2/3}L^{-5/24})\), and when \(X>L^2\) it costs
+\(O(L^{-7/8})\). The number of range pairs is \(O(\log^2(2L))\).
+
+Take \(C_1=100(B_0+2)\).
+Summing the displayed power bounds over dyadic \(L\ge N^{C_1}/2\)
+costs \(O(N^{-B_0-10})\) per triple, which is absorbed after summing
+the at most \(n^3\) triples. For the actual-time conclusions use
+\eqref{ar:W} with \(T=N^{\delta-\eta}\) and observe that
+\(Z_k\le |h_i h_j|/(h_i,h_j)^2\). For \(|h_k|=H\) substitute
+\(|h_i h_j|=b_1b_2\) in the definition of \(Z_k\).
+\end{proof}
+
+\section{Limits of the deletion statements}\label{ar:examples}
+
+We give explicit families to distinguish four restrictions in the
+theorems. They concern the arithmetic of hits. None supplies a
+failure of the Lonely Runner Conjecture.
+
+\begin{example}[Using a term to choose its own primes]\label{ar:self}
+The prime set in Proposition~\ref{ar:single} cannot in general
+be chosen from one term and then used to test all three products
+of two terms, even when all distinct pairs have \(L\ge N^2\).
+\end{example}
+\begin{proof}
+Let \(4\mid N\), \(L=N/4\), \(M=N^3\), and take
+\[
+ \begin{aligned}
+ V_A&=\{N^2a+1:1\le a\le L\},\\
+ V_B&=\{N^2(M+b):1\le b\le L\},\\
+ V_C&=\{N^2(M+d)+1:1\le d\le2L\}.
+ \end{aligned}
+\]
+There are \(N\) rows of common gcd one and height at most \(N^6\).
+Within \(V_A,V_C\) the gcd divides the difference of indices,
+and within \(V_B\) this holds after removing \(N^2\).
+These facts give the asserted pair height inside each block.
+Between \(V_A\) and the other blocks it follows from the ratio
+of speeds. Between \(V_B\) and \(V_C\) the gcd is coprime to
+\(N^2\) and divides \(M+b\).
+
+There are \(\gg L^2\) coprime pairs \(A\in V_A,B\in V_B\).
+For a possible common prime \(p\le L\), one must have \(p\nmid N\),
+and each index lies in a prescribed residue class.
+This costs at most
+\[
+        \sum_{p\le L}(L/p+1)^2
+          \le (\pi^2/6-1)L^2+O(L\log L).
+\]
+For \(p>L\), each \(A\) has \(O(\log N)\) prime divisors and
+each excludes at most one \(b\). For every remaining pair put
+\(C=A+B\in V_C\). For each \(1\le l\le\lfloor B/(4N)\rfloor\)
+take the orbit of \(B m_A-A m_B=l\) under translation by
+\((A,B)\). Throughout the interval of radius \(1/(4NB)\)
+about \(m_B/B\) the two phase errors are at most \(1/(2N)\),
+so \(m_C=m_A+m_B\) gives an actual third hit. The cross product
+is \(l(1,1,-1)\), and the primitive label is \(A,B,C\).
+Different \(l\)'s have disjoint intervals modulo one by uniqueness
+of the integers. Their lengths sum to at least \(1/(16N^2)\)
+for large \(N\). Giving these triples weight one on the indicated
+intervals yields mass bounded away from zero and completion capacity
+one, since any two rows determine the third.
+
+Take \(S(A)\) to be the prime divisors of \(A\). This is a single
+admissible set per term. Yet on this whole collection
+\[
+           r_{S(A)}(AB)=\operatorname{rad}(B)
+                      \le N(M+b)<C/N.
+\]
+This product contains the selecting term \(A\).
+
+In fact \(G_N(V)\) stays bounded away from zero. For
+\(s=N^2t\bmod1\) take the disjoint intervals
+\(|s-a/q|\le1/(16qN)\) about reduced fractions modulo one with
+\(q\le N/32\). Disjointness follows from the spacing \(1/(qq')\).
+Their total length is
+\((8N)^{-1}\sum_{q\le N/32}\varphi(q)/q\gg1\), by counting
+coprime pairs in a square as after Corollary~\ref{ar:weightedcount}.
+Each \(ls\) with \(l\le2L\) is within \(1/(32q)\) of the
+\(1/q\)-grid. The closed \(1/N+1/(32q)\) neighbourhood \(U_q\) of this grid
+has measure at most \(1/8\). Discard \(s\) with
+\(Ms\in U_q\bmod1\). The discarded fraction in each interval
+is at most \(1/8+O(qN/M)<1/4\) by counting complete periods.
+For the remaining \(s\), all of \(V_B\) avoid. Conditional on \(s\),
+the \(N^2\) choices of \(t\) form an equally spaced grid.
+Removing \(t\) with either \(t\) or \(t+Ms\) in \(U_q\bmod1\)
+costs a fraction at most \(1/4+2q/N^2<1/2\).
+All remaining times avoid \(V_A\) and \(V_C\) as well.
+\end{proof}
+
+\begin{example}[Many speeds at one centre]\label{ar:mult}
+In case (iii) of Theorem~\ref{ar:proj} one cannot set \(Z_I=1\)
+uniformly for \(r=1,2\), even when \(WH\) is bounded above and below
+by positive constants on the records in question.
+\end{example}
+\begin{proof}
+Put \(u=4N\). Use three blocks of speeds \(du,eu+1,fu+2\), with
+integer indices
+\[
+   N/40\le d\le N/30,\qquad N/5\le e\le N/4,\qquad
+   N/10\le f\le N/8.
+\]
+The number of rows is less than \(N/4\) for large \(N\), so even
+the union bound gives \(G_N(V)>1/2\).
+On \(|t-1/u|\le1/(8N^2u)\) all these rows hit with integers
+\(d,e,f\), respectively. Indeed the errors at \(1/u\) are
+\(0,1/u,2/u\), and the extra error is at most
+\((Nu/4+2)/(8N^2u)\).
+Take one row from each block. Their centres are distinct, although
+all rows of the first block have the same centre. With \(L=2e-f\)
+and \(l=(d,L)\),
+\[
+ h=\pm(-L,2d,-d)/l,\quad H=L/l,\quad
+ q=\frac d l q_0,\qquad q_0=(uL,2(eu+1),fu+2).
+\]
+Each triple has \(W=1/(4u)\) if given weight one on this interval
+only. There are \(\gg N^3\) triples. For fixed \(e,f,q\), enumerating
+\(l\mid L\) gives at most \(N^{o(1)}\) possibilities for \(d\).
+Thus even a list of \(N^{1-\theta}\) values of \(q\) per fixed
+\(e,f\), for fixed \(\theta>0\), captures only \(o(1)\) mass here.
+
+One can impose \(\max(l,q_0)=O(1)\) and still retain
+\(\gg N^3\) choices. In fact \(q_0\mid2(L,eu+1)\) since
+\((u,eu+1)=1\). For each \(a\le N\) the constraints
+\(a\mid L,eu+1\) allow at most \((N/a+1)^2\) pairs \(e,f\).
+Either \((a,u)>1\) and there are none, or one can first determine
+\(e\bmod a\) and then \(f\bmod a\). For fixed \(e\), the conditions
+\(a\mid d,L\) give the same bound on pairs \(d,f\).
+Summing for \(a>K\) costs \(O(N^3/K+N^2\log N)\) triples.
+Choose \(K\) large and fixed.
+
+On the remaining records \(H\asymp N\), \(C\asymp N^2\) and
+\(WH\asymp1\), by \eqref{ar:label} and the displayed formulas.
+For \(I=\{2,3\}\) take the primes dividing \(u(eu+1)(fu+2)\).
+The outside radical of \(\mathcal R\) is at most \(2L=O(N)\).
+The uncorrected right side of \eqref{ar:projbound} is
+\(\asymp N^{3-\eta}\). For \(I=\{2\}\) use the primes of \(u(eu+1)\).
+Now the radical is at most \(2L(fu+2)=O(N^3)\), while the
+uncorrected target is \(\asymp N^{4-\eta}\). Both fail for
+\(0<\eta<1\), and both uncorrected thresholds hold.
+The example exploits repeated rows at one centre. It does not
+have a power saving in additive energy, since the first block is
+an arithmetic progression of length comparable to \(N\).
+\end{proof}
+
+\begin{example}[Polynomial pair heights do not suffice]\label{ar:heightfail}
+In Theorems~\ref{ar:union} and \ref{ar:proj}, the polynomial bound
+on the table after division by its common gcd cannot simply be
+replaced by polynomial bounds on all pair heights and on the
+directions being counted.
+\end{example}
+\begin{proof}
+Fix \(B>1\), put \(D=\lfloor N^B\rfloor\) and choose \(N\) distinct
+primes \(D\le p_1<\cdots<p_N\le2D\), possible by the prime number
+theorem. Take
+\[
+                         P=\prod_l p_l,\qquad v_l=P/p_l .
+\]
+The common gcd is one. Each pair height is \(\max(p_i,p_j)\),
+and \(E_+(V)=2N^2-N\), since reduction modulo \(p_l\) in an
+equal-sums equation determines the multiplicity of row \(l\)
+on both sides. The speeds exceed every fixed power of \(N\).
+
+Write \(Pt=X+u\), \(-1/2\le u<1/2\). For uniform time, \(X\bmod P\)
+is uniform and independent of \(u\), so its centred residues
+\(\rho_l\bmod p_l\) are independent and uniform. Partition the
+indices into three consecutive blocks of nearly equal size.
+For one \(i,j,k\) in order from the blocks put \(A_0=D/N\)
+and require
+\[
+  \begin{aligned}
+   -A_0/2&\le\rho_i\le-A_0/4,  & A_0/4&\le\rho_j\le A_0/2,\\
+   |\rho_k|&\le A_0/8,          & |\rho_l|&>3A_0\quad(l\notin\{i,j,k\}).
+  \end{aligned}
+\]
+Each such event has measure \(\asymp N^{-3}\).
+The first three probabilities are comparable to \(1/N\) since
+\(A_0\to\infty\), and the others each exceed \(1-O(1/N)\).
+Exactly these three rows hit, with \(m_l=(X-\rho_l)/p_l\) on
+the common lift and centres \((X-\rho_l)/P\). Thus the events are
+disjoint, have total measure \(\gg1\), and allow completion capacity
+one. For each fixed \(i,j\) the union over \(k\) has measure
+\(\gg N^{-2}\).
+
+Set \(a=(\rho_j-\rho_k,\rho_k-\rho_i)\) and
+\[
+       (\delta_i,\delta_j,\delta_k)=
+          (\rho_j-\rho_k,\rho_k-\rho_i,\rho_i-\rho_j)/a .
+\]
+The three entries are nonzero, pairwise coprime and sum to zero.
+The vector \(h=(p_i\delta_i,p_j\delta_j,p_k\delta_k)\)
+annihilates both \(e\) and \(\mathbf m\). It is primitive since
+a prime common to all entries would divide at least two of the
+\(\delta\)'s. Thus it is the actual direction up to sign.
+We have \(q=d_*=P\), so all \(Q_l=1\). The labels are
+\(|\delta_l|\), the largest being \(C=|\delta_k|\le D/N\).
+Also \(H=|h_k|=p_k C\) and
+\[
+       D\le H\le2D^2/N,\qquad
+       \frac{r_\varnothing(\mathcal R)}{HC}
+                    \le \frac{C^2}{H}\le\frac1N .
+\]
+For any \(0<\eta<\kappa<1\) the lattices of these hits all
+meet the test of Theorem~\ref{ar:union}, yet their union has
+\(U_{ij}\gg1\) for each of the fixed pairs above.
+Moreover \(W\le4/H\) for every record, so
+\[
+        \frac{r_\varnothing(\mathcal R)}
+             {N^{2-r-\eta}C/W}\le 4N^{r-3+\eta}=o(1)
+                         \qquad (r=0,1,2).
+\]
+The threshold \eqref{ar:threshold} holds in every case. These
+failures occur on positive mass for all three sampling rules.
+The labels themselves still have polynomial height. The large
+common product \(q\) prevents recovery of the rows at subpower cost.
+Conditionally on \(u\) the individual hit probabilities are
+\(2/N+O(1/D)\), independently over the rows. Thus \(G_N(V)\to e^{-2}\).
+\end{proof}
+
+\begin{example}[A reduced slope at linear direction height]\label{ar:reducedfail}
+The last assertion of Theorem~\ref{ar:matrixthm}, allowing gcd data
+or reduced ratios, also needs a height hypothesis. The obstruction
+can occur with \(n=N-1\) and \(H\le80N\).
+\end{example}
+\begin{proof}
+Use \(v_l=P/p_l\) as in Example~\ref{ar:heightfail}, now taking all
+primes in \([20N,40N]\) and filling out the table to \(N-1\) rows
+with distinct primes in \([10N\log N,20N\log N]\). The prime
+number theorem gives \(\asymp N/\log N\) small primes and enough
+large primes. For each fixed \(K\) only \(o(N^2)\) ordered
+distinct pairs have \(L\le KN\), since both primes must then
+be in the first interval for large \(N\). The same energy formula
+holds with \(n=N-1\).
+For the small primes use three consecutive blocks of comparable
+size. Require \(\rho_i=3,\rho_j=1,\rho_k=2\) for one from each
+block and \(|\rho_l|>2p_l/N\) for all others.
+Exactly these rows hit with distinct centres. The selected events
+are disjoint of measure \(\asymp N^{-3}\) each, so their total
+measure is \(\gg(\log N)^{-3}\). They give
+\[
+           h=\pm(p_i,p_j,-2p_k),\qquad
+           d_i=p_i,\quad d_j=p_j,\quad d_k=p_k .
+\]
+The reduced ratio is always \(1\), and the original ratio \(p_i/p_j\)
+is determined by the three gcds. A one-element list in either
+proposed extension would give mass \(\ll_*N^{-1/2}\) by
+\eqref{ar:W} and \eqref{ar:commonslope}. This contradicts the
+displayed construction. The original ratio varies with the pair,
+as allowed by the valid common-list theorem. Finally
+\(\sum_l1/p_l=o(1)\), so conditioning on \(u\) as above gives
+\(G_N(V)\to e^{-2}\).
+\end{proof}
+
+\section{What remains}\label{ar:scope}
+
+The estimates separate small outside radicals, certain concentrated
+lists of ratios, and the multiplicity of representatives at one
+centre. In particular, Theorem~\ref{ar:union} removes whole lattices
+with at least one qualifying witness. For the remaining lattices,
+a bound on each index alone does not control how much of the
+two-row event their union covers. The arithmetic estimates here do
+not rule out a positive mass of distinct-centre hits supported on
+many admissible lattices with large radicals. The assumptions on
+additive energy are additional hypotheses. No such power saving
+for arbitrary near covers is proved here.
+
+\end{document}

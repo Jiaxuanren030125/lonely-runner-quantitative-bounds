@@ -1,0 +1,430 @@
+\section{Excess of triple intersections at a common time}\label{ex:section}
+
+We construct four products of row sets.  In each product at least two
+coordinates come from the same set of small additive energy.  Each
+product has a constant factor multiplying both the actual integral
+and its comparison volume.
+
+\begin{lemma}[Excess on four products]\label{lem:excess}
+Let \(N\to\infty\) through integers and let \(V\) consist of \(n\le N\)
+distinct positive integers with \(\max V\le N^{C_0}\) for fixed \(C_0\).
+These are the speeds relative to a stationary runner among \(n+1\)
+runners starting together.  Their common divisor is unrestricted.
+Write \(L(v,w)=\max(v,w)/\gcd(v,w)\).
+Suppose that \(G_N(V)\to0\) and that the dispersion condition
+\(\mathrm{(D)}\) holds, namely
+\[
+ \#\{(v,w)\in V^2:v\ne w,\ L(v,w)\le AN\}=o(N^2)
+ \quad\text{for every fixed }A>0.
+\]
+Here \(G_N(V)\) is the probability that \(\|vt\|>1/N\) for all
+\(v\in V\) at one uniform \(t\in\mathbb R/\mathbb Z\).
+
+On a subsequence there are partitions \(V=X\sqcup Y\) and deterministic
+parameters \(s_v\in[0,1]\) with
+\[
+ |X|\ge (1/2-o(1))N,\qquad
+ E_+(X)=\#\{(x_1,x_2,x_3,x_4)\in X^4:x_1+x_2=x_3+x_4\}=o(N^3).
+\]
+Let \(\mathcal T\) consist of the four types \(XXX,YXX,XYX,XXY\).
+For \(\tau\in\mathcal T\), write \(e\in\tau\) for an ordered triple
+of distinct rows in the indicated product.  There are fixed factors
+\(0<c_\tau\le1\) and measurable weights \(0\le\pi_e(t)\le1\).
+Positive weight requires three simultaneous hits
+\[
+       |vt-m_v|\le s_v/N\qquad(v\in e)
+\]
+with pairwise distinct centres \(m_v/v\) modulo one.  Each \(m_v\) is
+the actual nearest integer to \(vt\) on a common lift of the time.
+Zero widths give no hits.
+
+Put \(\rho_e=c_\tau\pi_e\) for \(e\in\tau\), and set both weights
+to zero outside these products.  For any two positions \(r\ne s\),
+any two rows \(x,x'\), and every time \(t\),
+\begin{equation}\label{ex:capacity}
+ \sum_{e:\,e_r=x,\ e_s=x'}\rho_e(t)\le7,\qquad
+ \sum_{e:\,e_r=x,\ e_s=x'}\pi_e(t)\le9 .
+\end{equation}
+With the normalisation
+\[
+        w_e=\int_0^1\pi_e(t)\,dt,\qquad
+        v_e=\frac{8}{N^3}\prod_{v\in e}s_v ,
+\]
+the excess satisfies
+\begin{equation}\label{ex:excess}
+ \liminf_{N\to\infty}\sum_{\tau\in\mathcal T}
+                 c_\tau\sum_{e\in\tau}(w_e-v_e)
+      \ \ge\ \frac{564662584091}{44800000000000}
+      \ >\ \frac{63}{5000}=0.0126 .
+\end{equation}
+The volume is charged even for triples with identically zero weight.
+The factors have the form \(c_{XXX}=\alpha\) and
+\(c_{YXX}=c_{XYX}=c_{XXY}=\alpha h_0/3\), for the fixed choice
+in \eqref{ex:parameters} below.
+\end{lemma}
+
+In particular, one may also obtain an unweighted sum of \(w_e-v_e\)
+exceeding \(0.0126\) in the limit inferior on a union of whole types.
+Keep the types with nonnegative total excess and pass to a subsequence
+on which this choice is fixed.  This can only increase the bound in
+\eqref{ex:excess}, since \(c_\tau\le1\).
+
+\subsection{The partition under dispersion}
+
+For a partition \(V=X\sqcup Y\), assign each rational centre represented
+in \(X\) to the slowest row of \(X\) having that centre.  Make the
+assignment before changing the widths.  For deterministic
+\(s_v\in[0,1]\), let \(U\) count the active assigned arcs in \(X\) with
+time radii \(s_v/(Nv)\), and let \(I\) be the indicator of a hit by
+any row in \(Y\) at these widths.  Write \(\mathcal E\) for the event
+that at full width some centre is active in both groups.  Set
+\[
+              \sigma(S)=\frac{2}{N}\sum_{v\in S}s_v .
+\]
+We need a partition for which, uniformly in the widths,
+\begin{align}
+ \mathbb E[UI]&=\mathbb E U\,\mathbb E I+o(1),&
+ \Pr(\mathcal E)&=o(1),\label{ex:joint}\\
+ \liminf_{N\to\infty}G_N(Y)&>0,&
+ \mathbb E I&\le \sigma(Y)-\sigma(Y)^2/4+o(1).
+ \label{ex:background}
+\end{align}
+
+To obtain this partition under \(\mathrm{(D)}\), we use the results
+in \cite[\S24]{base} preceding the last step of the proof of
+\BaseFile{proofs/main-theorem/23-energy-decomposition.tex}{Proposition~24.1}
+and check that step separately.  Lemmas~24.4 and~24.5 there apply
+to arbitrary tables.  On a subsequence
+they give \(E_+(X)=o(N^3)\) and increasing prefixes \(Y_j\subseteq Y\)
+with
+\[
+            \lim_{j\to\infty}\limsup_{N\to\infty}
+                    |Y\setminus Y_j|/N=0 .
+\]
+Each fixed prefix is either empty or has \(\gg_j N\) rows.
+Corollary~24.7, also for arbitrary tables, gives the covariance in
+\eqref{ex:joint} and an \(o(1)\) expectation for the number of shared
+active centres at full width.  This implies the second assertion of
+\eqref{ex:joint}.
+
+For a fixed nonempty prefix, Lemma~24.6 compares its hit union with
+that of the corresponding integer rows on a torus with independent
+uniform coordinates, with error \(o_j(1)\) uniform in the widths.
+By the direction construction of Lemma~24.8, the rows on each
+unoriented line \(D\) of this torus model come from speeds in
+\(d_D\{1,\ldots,\lfloor K_jN\rfloor\}\) for a positive integer \(d_D\)
+and fixed \(K_j\).  If there are \(a_D\) such rows, then
+\[
+ a_D(a_D-1)\le
+ \#\{(v,w)\in V^2:v\ne w,\ L(v,w)\le K_jN\}=o_j(N^2).
+\]
+This is the step in the proof of Lemma~24.8 that uses pair sparsity.
+Thus \(\max_D a_D=o_j(N)\).  Each directional union has measure at
+most \(2\max_D a_D/N=o_j(1)\), even at full width.  The sum of their
+measures is at most \(\sigma(Y_j)\le2\) at the prescribed widths.
+The hypotheses of
+\BaseFile{proofs/main-theorem/01-direction-comparison.tex}{Theorem~2.1
+and Lemma~2.3} of \cite{base} hold since \(1/N\le1/|Y_j|\).
+The first gives avoidance at full width at least \(c-o_j(1)\) for an
+absolute \(c>0\).  The second bounds the probability of a hit after
+shortening by \(\sigma(Y_j)-\sigma(Y_j)^2/4+o_j(1)\).
+
+Returning to common time costs \(o_j(1)\).  Restoring the omitted rows
+changes either probability by at most \(2|Y\setminus Y_j|/N\).
+Pass first to the limit in \(N\), then in \(j\), using that
+\(x-x^2/4\) is increasing on \([0,2]\).  This proves
+\eqref{ex:background}, with the case \(|Y|=o(N)\) following directly
+by the union bound.  At full width the assigned arc contains all arcs
+in \(X\) at its centre.  Using a subscript \(1\) for full width gives
+\[
+ G_N(Y)-G_N(V)
+    \le\mathbb E[U_1(1-I_1)]
+    =\mathbb E U_1\,G_N(Y)+o(1).
+\]
+As \(G_N(V)\to0\), we obtain \(2|X|/N\ge\mathbb E U_1\ge1-o(1)\).
+
+\subsection{The last exit from an arc}
+
+We give the exit estimate under \(\mathrm{(D)}\), allowing arcs to
+disappear during shortening.  As in
+\BaseFile{proofs/main-theorem/29-common-time-triples.tex}{\S30}
+of \cite{base}, we bound the probability that no single arc contains
+a prescribed interval.  Write
+\[
+ \ell_v=\frac2{Nv},\qquad
+ \Delta(u)=\sum_{v\in V}v\min(u,\ell_v),\qquad d=\frac{99}{250}.
+\]
+For large \(N\), the plateau of \(\Delta\) is
+\(2n/N\ge1-G_N(V)>d\).  Since \(\Delta\) increases strictly from
+zero up to this plateau, there is a unique \(T>0\) with
+\(\Delta(T)=d\).  Set \(s_v=(1-NvT/2)_+\).  Removing \(T/2\) from
+each end of every arc preserves nesting at each centre.  Thus the
+assigned arcs in \(X\) still give the full shortened union in \(X\).
+At time \(t+T/2\) a shortened arc is active precisely when its original arc
+contains \([t,t+T]\), up to null endpoint events.  Thus
+\(P=\Pr(U=0,I=0)\) equals the probability that no such original arc
+exists.  We claim that, for fixed \(\lambda>0\),
+\begin{equation}\label{ex:exit}
+ P\le (1+\lambda^{-1})G_N(V)+(1+\lambda)d^2/2+o_\lambda(1).
+\end{equation}
+
+Use all translates of the original arcs on the real line.  On the
+event defining \(P\), uncovered starting times cost \(G_N(V)\).
+For a covered start choose an arc \([L_i,R_i]\) containing it with
+largest right endpoint, breaking ties by a fixed row order.  If its
+speed is \(v\), put
+\[
+ u=R_i-t,\qquad 0<u<\min(T,\ell_v),\qquad t'=R_i+\lambda u .
+\]
+We ignore endpoints in this measure calculation.  The map \(t\mapsto t'\)
+has finitely many affine pieces per period, slope \(-\lambda\), and
+commutes with translation by one.  At each uncovered image modulo one,
+translate the preimages to give the same real image.  Charge just the
+preimage with largest \(R_i\) to the uncovered set.  A tie in \(R_i\)
+forces the same preimage.  The charge is at most \(G_N(V)/\lambda\)
+by change of variables on the pieces.
+
+Every remaining start has a second arc \([L_j,R_j]\) of speed \(w\).
+For a covered image take any arc containing \(t'\).  For an uncovered
+image use the arc of a preimage with a later exit.  In either case
+\(R_j>R_i\), whence \(L_j>t\) by maximality at the start.  Also
+\[
+        \max\{t,t'-(1+\lambda)\ell_w\}\le L_j\le t'.
+\]
+Indeed in the second case \(t'=R_j+\lambda u_j\) with
+\(0<u_j<\ell_w\).  The two real centres differ since a concentric
+arc ending later would start earlier.
+
+For a fixed pair of arcs put \(x=L_j-R_i\).  The allowed \(u\)'s have
+length at most
+\[
+ F_{v,w}(x)=
+ \left[\min\left\{T,\ell_v,\frac{x+(1+\lambda)\ell_w}{\lambda}\right\}
+           -\max\{0,-x,x/\lambda\}\right]_+ .
+\]
+The expression inside the positive part is concave in \(x\), so the
+positive superlevel sets of \(F_{v,w}\) are intervals.  Its supremum
+is at most \(\min(\ell_v,(1+\lambda)\ell_w/\lambda)\).  For fixed
+\(0<u<\min(T,\ell_v)\), the interval
+\(\max(-u,\lambda u-(1+\lambda)\ell_w)\le x\le\lambda u\)
+has length \((1+\lambda)\min(u,\ell_w)\).  Consequently
+\[
+ \int_{\mathbb R}F_{v,w}(x)\,dx
+       =(1+\lambda)\int_0^{\min(T,\ell_v)}\min(u,\ell_w)\,du .
+\]
+
+Write \(g=\gcd(v,w)\).  The possible \(x\)'s are
+\(a g/(vw)-(\ell_v+\ell_w)/2\) for nonzero integers \(a\), each with
+multiplicity \(g\) modulo simultaneous integer translation.  Indeed the
+two centre numerators solve one linear equation with coprime reduced
+coefficients, so the solutions differ by multiples of \((v/g,w/g)\).
+Summing all translates in one class and integrating the start over one
+period gives the real-line length above as an upper bound.  If any
+nonzero difference contributes, then
+\[
+    \frac{g}{vw}\le \frac{\ell_v+\ell_w}{2}
+                    +\max(1,\lambda)\ell_v ,
+    \qquad L(v,w)\gg_\lambda N .
+\]
+In this case include the zero difference for an upper bound.  Counting
+grid points in each superlevel interval gives the integral times the
+grid density plus at most one peak height.  After multiplicity, the
+bound for this row pair is
+\[
+ vw\int_{\mathbb R}F_{v,w}(x)\,dx
+      +O_\lambda\big(1/(N L(v,w))\big).
+\]
+If no nonzero difference contributes, we use the main term alone.
+Thus every error is \(O_\lambda(N^{-2})\).  For \(L(v,w)>AN\)
+their sum is \(O_\lambda(1/A)\).  The rest involve only \(o_A(N^2)\)
+pairs by dispersion, including at most \(N\) diagonal pairs.
+Let \(N\to\infty\) before \(A\to\infty\).  The total main term is
+\[
+ (1+\lambda)\int_0^T \Delta'(u)\Delta(u)\,du
+           =(1+\lambda)d^2/2 ,
+\]
+since \(\Delta'(u)=\sum_{\ell_v>u}v\) almost everywhere.  This proves
+\eqref{ex:exit}.  Taking \(N\to\infty\) and then \(\lambda\downarrow0\)
+gives \(\limsup P\le d^2/2\).
+
+\subsection{Moments and a scalar inequality}
+
+At the selected widths, pass to a further subsequence on which
+\[
+  (\sigma(X),\sigma(Y),\mathbb E U,\mathbb E I)
+       \longrightarrow (M,\beta,y,w).
+\]
+We have \(0\le\beta\le1\) by the size of \(X\),
+\(M+\beta\le2-d\) since \(\sigma(V)=2n/N-d\), and
+\(0\le w\le\beta-\beta^2/4\) by \eqref{ex:background}.
+Write \((u)_j=u(u-1)\cdots(u-j+1)\).  Then
+\begin{equation}\label{ex:moments}
+ \mathbb E(U)_2=y^2+o(1),\qquad \mathbb E[UI]=yw+o(1).
+\end{equation}
+For the first identity apply
+\BaseFile{papers/dispersed.tex}{the filtered pair estimate}
+of \cite[Lemma~2.1]{dispersed} to \(X\), which inherits dispersion.
+In row \(v\), the assignment of the centre \(a/v\) depends only on
+\(v/\gcd(a,v)\), the denominator that must divide a competing row.
+The interval \([-s_v,s_v]\) for \(N(vt-a)\) is independent of \(a\).
+Different active assigned arcs have distinct centres and a row has
+at most one active arc.  Thus the estimate sums exactly the required
+off-diagonal terms, with the sum of squared row means at most \(4/N\).
+The second identity follows from \eqref{ex:joint}.
+
+We now select a fixed pair \((p,\ell)\) from
+\(\{(7,4),(7,3),(7,2),(9,2)\}\).  Define
+\begin{equation}\label{ex:parameters}
+ \begin{gathered}
+ h_0=p-\ell,\qquad
+ \alpha=\frac7p\min\{1,3/h_0\},\\
+ K_*=\left\lfloor\frac{(p+2)^2}{4}\right\rfloor,\qquad
+ F_*=\left\lfloor\frac{(\ell+1)^2}{4}\right\rfloor .
+ \end{gathered}
+\end{equation}
+For a suitable choice,
+\begin{equation}\label{ex:scalar}
+ \begin{aligned}
+ \alpha\big[ p y^2+K_*((1-w)(1-y)-d^2/2)
+            &-F_*yw-M^3-h_0\beta M^2\big]\\
+            &\ge \frac{564662584091}{44800000000000}.
+ \end{aligned}
+\end{equation}
+To see this, replace \(M\) by \(z=2-d-\beta\) and minimise over
+all real \(y\).  The resulting lower bound is
+\[
+ Q_{p,\ell}(\beta,w)=\alpha\left[
+ K_*(1-w-d^2/2)-z^3-h_0\beta z^2
+ -\frac{(K_*-(K_*-F_*)w)^2}{4p}\right].
+\]
+Put \(v(\beta)=\beta(1-\beta/4)\) and
+\[
+ u(\beta)=
+ \begin{cases}
+  \beta(933-710\beta)/1000,&0\le\beta\le9/50,\\
+  \beta(911-540\beta)/1000,&9/50<\beta\le1 .
+ \end{cases}
+\]
+Both formulas obey \(0\le u\le v\) on their ranges.
+For \(w\le u\) take \((7,4)\), for which
+\(Q_{7,4}(\beta,w)=Q_{7,4}(\beta,0)-7w^2\).
+For \(w>u\) take \((7,3),(7,2),(9,2)\) on the successive intervals
+cut at \(9/50\) and \(1/2\), assigning each cut to the left interval.
+Concavity in \(w\) reduces the latter choices to \(w=u,v\).
+
+Here is a rational certificate.  Each row of the table uses the formula
+for \(u\) from the interior of its indicated interval, extended to
+both endpoints.  For the first two rows only, split the interval at
+\(9/100,9/80,27/200\).  On each resulting interval \([a,c]\), set
+\(P(x)=Q_{p,\ell}(x,w(x))\) with \(w=u\) or \(v\) as indicated.
+The polynomial has degree at most four.  Its coefficients in the basis
+\(\binom4j t^j(1-t)^{4-j}\), \(t=(x-a)/(c-a)\), are given by
+\[
+ \begin{gathered}
+ \begin{aligned}
+ q_0&=P(a),&q_1&=q_0+(c-a)P'(a)/4,\\
+ q_4&=P(c),&q_3&=q_4-(c-a)P'(c)/4,
+ \end{aligned}\\
+ 6q_2=16P((a+c)/2)-q_0-4q_1-4q_3-q_4.
+ \end{gathered}
+\]
+These formulas follow by taking the two endpoint values, the two
+endpoint derivatives and the midpoint value.  The last two columns
+give the numerator and denominator of the smallest coefficient over
+the indicated interval and all its pieces.
+\begin{center}
+\small
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Range of \(\beta\)&\((p,\ell)\)&\(w\)&Numerator&Denominator\\
+\midrule
+\([0,9/50]\)&\((7,4)\)&\(u\)&564662584091&44800000000000\\
+\([0,9/50]\)&\((7,3)\)&\(u\)&70660447779&5600000000000\\
+\([0,9/50]\)&\((7,3)\)&\(v\)&6342279&437500000\\
+\([9/50,1/2]\)&\((7,4)\)&\(u\)&5849687591&437500000000\\
+\([9/50,1/2]\)&\((7,2)\)&\(u\)&29309529237&2187500000000\\
+\([9/50,1/2]\)&\((7,2)\)&\(v\)&406025553&17500000000\\
+\([1/2,1]\)&\((7,4)\)&\(u\)&886504851&3500000000\\
+\([1/2,1]\)&\((9,2)\)&\(u\)&158601403&3375000000\\
+\([1/2,1]\)&\((9,2)\)&\(v\)&1932799&46875000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 75 coefficients are bounded below by the first fraction.
+The basis functions are nonnegative and sum to one, which proves
+\eqref{ex:scalar}.
+
+\subsection{Sharing the weight among the three positions}
+
+\begin{proof}[Proof of Lemma~\ref{lem:excess}]
+Use the partition, the shortened widths and the fixed parameters above.
+At each time put
+\[
+      C_*=\mathbf 1_{\{U\le p+1\}}I\,\mathbf 1_{\mathcal E^c}.
+\]
+For a triple of active assigned \(X\) rows set
+\[
+             \pi_e=\min\{1,(p-h_0 C_*)/(U-2)\}.
+\]
+This is used only for \(U\ge3\).  If \(C_*=1\), take the slowest
+active row of \(Y\) and insert it in each of the three positions
+of every ordered pair of active assigned \(X\) rows.  Give each such
+triple \(\pi_e=1\).  Set all other weights to zero.  These are
+measurable choices on finite unions of intervals.  The assignment
+in \(X\) and the exclusion of \(\mathcal E\) for mixed triples
+ensure the asserted distinctness of centres.
+
+For two fixed \(X\) positions with their rows prescribed, the
+completion weight for \(\rho\) is at most
+\(\alpha(p-h_0C_*)+\alpha h_0 C_*/3\le7\).  Only one position
+remains available for the chosen \(Y\) row.  For an \(X\) and a \(Y\)
+position a mixed triple requires \(C_*=1\), giving at most
+\(U-1\le p\) choices, with total weight at most \(p\alpha h_0/3\le7\).
+For \(\pi\) the corresponding bounds are \(p-h_0C_*+C_*\le p\)
+and \(p\).  Two \(Y\) positions give no contribution.  This proves
+\eqref{ex:capacity}.
+
+Write \(\sum_e\rho_e=\alpha S\).  Each of the three placements of
+the \(Y\) row contributes \(h_0 C_*(U)_2/3\) to \(S\), so
+\[
+ \begin{aligned}
+ S&=\min\{(U)_3,(p-h_0C_*)(U)_2\}+h_0 C_*(U)_2\\
+  &\ge p(U)_2-K_*(U-1)_+(1-I)-F_* UI
+          -p^2(p+1)\mathbf 1_{\mathcal E}.
+ \end{aligned}
+\]
+Indeed \(U\ge p+2\) gives equality with \(p(U)_2\) in the first
+line.  For \(1\le U\le p+1\), when \(I=0\) the deficit from
+\(p(U)_2\) is \((U-1)U(p+2-U)\le K_*(U-1)\).  When \(I=1\)
+off \(\mathcal E\), it is \(U(U-1)(\ell+2-U)_+\le F_* U\).
+Both bounds use the integer maxima of the indicated quadratics.
+On \(\mathcal E\) in this range the last term pays for the entire
+deficit.  The assertion at \(U=0\) is immediate.
+
+The identity \((U-1)_+=U-1+\mathbf 1_{\{U=0\}}\) and
+\eqref{ex:moments} give
+\[
+ \mathbb E[(U-1)_+(1-I)]=(y-1)(1-w)+P+o(1).
+\]
+By \eqref{ex:joint}, \eqref{ex:exit} and \eqref{ex:moments},
+\[
+ \liminf_{N\to\infty}\sum_e\int_0^1\rho_e(t)\,dt
+ \ge\alpha\big[p y^2+K_*((1-w)(1-y)-d^2/2)-F_*yw\big].
+\]
+Finally, allowing repetitions only increases the sum of the
+nonnegative comparison volumes.  The four resulting products give
+\[
+ \sum_{\tau\in\mathcal T}c_\tau\sum_{e\in\tau}v_e
+    \le\alpha\big(\sigma(X)^3+h_0\sigma(X)^2\sigma(Y)\big)
+    \longrightarrow\alpha(M^3+h_0 M^2\beta).
+\]
+In fact \eqref{ex:scalar} gives the excess even with the larger
+comparison term,
+\[
+ \liminf_{N\to\infty}\left[
+  \sum_e\int_0^1\rho_e(t)\,dt
+       -\alpha\big(\sigma(X)^3+h_0\sigma(X)^2\sigma(Y)\big)\right]
+       \ \ge\ \frac{564662584091}{44800000000000}.
+\]
+This proves \eqref{ex:excess}.
+\end{proof}

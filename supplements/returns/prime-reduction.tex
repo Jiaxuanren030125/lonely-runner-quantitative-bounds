@@ -1,0 +1,1464 @@
+% Compile this article beside research-style.tex.
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Prime divisibility in near covers}
+\begin{document}
+\TitleNote{RESEARCH NOTE}{Prime divisibility in near covers by lonely runner arcs}{Prime divisibility in near covers\\[2pt] by lonely runner arcs}
+
+\begin{abstract}
+Suppose the arcs \(\|vt\|\le 1/N\) associated with at most \(N\)
+distinct positive integer speeds cover all but \(o(1)\) of the time
+circle. Prescribe any threshold \(\omega_N\to\infty\). We extract
+a subfamily with the same coverage property such that, after
+division by its greatest common divisor, every prime
+\(p\ge\omega_N\) fails to divide at least \((1/2-o(1))N\) remaining
+speeds simultaneously. We allow unbounded original speeds and
+arbitrarily many successive deletions. The proof compares the
+actual integer centres after a common shift and controls overlapping
+deletion sets by replacing one shared coordinate per speed.
+An alternative proof for a higher threshold uses a change of
+probability measure on the digits of one time shift. A primitive
+example shows why extraction matters. The general Lonely Runner
+Conjecture remains open in this project.
+\end{abstract}
+
+\section{The reduction}\label{pr:sec-main}
+
+All runners start together. We fix one runner at rest and write \(V\)
+for the set of \(n\) distinct positive integer relative speeds. There
+are \(n+1\) runners. For an integer \(N\ge3\), assume \(n\le N\) and put
+\begin{align*}
+ \mathbb T&=\mathbb R/\mathbb Z,\qquad
+ \|x\|=\min_{a\in\mathbb Z}|x-a|,\\
+ G_N(V)&=\operatorname{meas}\{t\in\mathbb T:\ \|vt\|>1/N
+                       \text{ for all }v\in V\}.
+\end{align*}
+We use normalized Lebesgue measure, so \(G_N(\varnothing)=1\).
+A \emph{hit} includes equality at distance \(1/N\). A \emph{near cover}
+is a sequence with \(N\to\infty\) and \(G_N(V)\to0\). We keep \(N\)
+fixed throughout any sequence of operations on the same input.
+All logarithms are natural. The reduced height and prime valuation are
+\[
+        L(v,w)=\max(v,w)/\gcd(v,w),\qquad
+        \nu_p(v)=\max\{a\ge0:p^a\mid v\}.
+\]
+For any set \(S\) of positive integers, define
+\(m_p(S)=\#\{v\in S:p\nmid v\}\).
+
+\begin{theorem}[Simultaneous prime divisibility]\label{pr:main}
+Fix any sequences \(\omega_N\to\infty\) and \(0\le h_N=o(N)\).
+Every near cover admits nonempty subsets \(U\subseteq V\) for all
+sufficiently large \(N\) such that, writing \(W=U/\gcd U\),
+\[
+ G_N(U)=G_N(W)\longrightarrow0,\qquad
+ \inf_{\substack{p\ \mathrm{prime}\\p\ge \omega_N}}m_p(W)
+       \ge (1/2-o(1))N .
+\]
+In addition \(m_p(W)>h_N\) for every prime \(p\).
+\end{theorem}
+
+The counting scale is \(N\), even when \(|W|<N\). The same
+\(W\) works for every prime above the threshold. Common integer
+scaling preserves \(G_N\), since \(t\mapsto Dt\) preserves the
+uniform measure on \(\mathbb T\) for every positive integer \(D\).
+
+\begin{example}[The original speeds]\label{pr:ex}
+Choose a prime \(p>\max(N^N,\omega_N)\) for each \(N\) and take
+\[
+                  V=\{1\}\cup\{ip:1\le i\le N-2\}.
+\]
+Then \(\gcd V=1\) and \(m_p(V)=1\). This is a near cover.
+Indeed \(0,t,\ldots,(N-1)t\) have a cyclic gap of length at most
+\(1/N\), so the speeds \(1,\ldots,N-1\) cover the circle at the
+stated radius. Discarding the last speed exposes measure at most
+\(2/N\). Multiplying the others by \(p\) preserves that bound,
+and adjoining \(1\) cannot increase avoidance. In fact this set
+meets the exact distance bound at \(t=1/N\), since \(p\) is
+coprime to \(N\) and \(1\le i\le N-2\).
+\end{example}
+
+For the exact Lonely Runner Conjecture, \(N=n+1\) and the required
+distances may equal \(1/N\). The set \(1,\ldots,N-1\) already has
+\(G_N=0\) but attains the required distances at \(t=1/N\).
+Theorem~\ref{pr:main} concerns a necessary property of near covers.
+The extraction need not preserve failure of the exact conjecture.
+
+\subsection{Repeated division}
+
+A \emph{step} at a prime \(p\) replaces the current set \(S\) by
+\[
+                   \{v/p:v\in S,\ p\mid v\}.
+\]
+Its cost in deleted speeds is \(m=m_p(S)\). We choose a finite
+sequence of steps for each \(N\). Their number is unrestricted, and
+the choice of a prime may depend on all earlier sets of integers.
+The sequence is fixed before sampling time. A prime may occur more
+than once. Common division with \(m=0\) is allowed.
+
+\begin{theorem}[Successive deletions]\label{pr:general}
+Fix \(0<\delta<1/2\). Denote the prime and cost of step \(j\)
+by \(p_j\) and \(m_j\). Suppose
+\begin{equation}\label{pr:rules}
+      \max_j m_j\le(1/2-\delta)N,\qquad
+      \rho_N=\max_j\frac{m_j}{Np_j}\longrightarrow0,
+\end{equation}
+where maxima over no steps are zero. Write \(W\) for the final set.
+Then
+\[
+                    G_N(V)\to0\quad\Longleftrightarrow\quad G_N(W)\to0.
+\]
+\end{theorem}
+
+The second condition is equivalent to requiring that for each
+fixed prime \(p\), the maximum cost over all steps at \(p\)
+is \(o(N)\). Indeed, primes exceeding \(K\) contribute at most
+\(1/K\) to \(\rho_N\). For instance, one can mix steps of cost
+at most \(h_N=o(N)\) at arbitrary primes with steps of cost at
+most \((1/2-\delta)N\) at primes \(p\ge\omega_N\to\infty\).
+
+\begin{proof}[Deduction of Theorem~\ref{pr:main}]
+Fix \(\delta\) and use the two rules just given. While the set is nonempty and
+an allowed step is available, perform one. Every step strictly
+decreases the sum of the speeds. By Theorem~\ref{pr:general}, the
+terminal set is a near cover, so it is eventually nonempty. It has
+greatest common divisor one, since all cost-zero steps are allowed.
+If \(D\) is the product of the primes used, with multiplicities,
+then \(U=DW\) is an actual subset of \(V\) and \(D=\gcd U\).
+Termination gives \(m_p(W)>(1/2-\delta)N\) for all \(p\ge \omega_N\)
+and \(m_p(W)>h_N\) for all primes.
+
+Apply this argument separately with \(\delta=1/k\), \(k\ge3\).
+For each \(k\) choose a sufficiently late index from which the
+corresponding avoidance is below \(1/k\), and make these indices
+strictly increasing. On each intervening block use the extraction
+for that \(k\). This gives one sequence with the asserted uniform
+\(o(1)\).
+\end{proof}
+
+The common-denominator argument in \cite{base} tests divisibility
+on a given set. Here each condition is recomputed on the remaining
+speeds. Our proof of Theorem~\ref{pr:general} is in
+Sections~\ref{pr:sec-proj}--\ref{pr:sec-steps}. A second argument
+in the appendix gives an explicit comparison of avoidance
+probabilities under more restrictive deletion rules.
+\section{Projection by one integer}\label{pr:sec-proj}
+
+We begin by keeping track of coincident arc centres. This part uses an entropy estimate from an earlier project
+manuscript \cite[Appendix A.1]{dispersed}. We spell out the uniformity needed when the
+integer used to project the arcs has arbitrarily many digits.
+
+Fix an integer \(q\ge2\), possibly depending on \(V\). Write
+\[
+ X=\{v\in V:q\nmid v\},\qquad Y=V\setminus X,\qquad g=G_N(Y).
+\]
+For \(v\in X\) put
+\[
+ h_v=\gcd(v,q),\qquad e_v=q/h_v,\qquad d_v=v/h_v.
+\]
+Then \(e_v>1\) and \(\gcd(d_v,e_v)=1\). Write
+\(\mathcal E=\{e_v:v\in X\}\), \(X_e=\{v:e_v=e\}\).
+Within each \(X_e\) keep the longest arc at each distinct centre,
+which is the arc of the smallest speed there. This preserves the
+union within that class. Write \(\ell_e\) for its total retained
+length, counting overlaps between different centres, and put
+\(\ell=\sum_e\ell_e\le2|X|/N\).
+
+For \(v\in X_e\) let \(f_v(b)\) indicate retention of the centre
+\(b/v\), using all real lifts. All speeds of \(X_e\) have the
+same \(h_v=q/e\). Multiplying the centres by \(h_v\) shows that
+the test at \(b/d_v\) is whether \(d_v\) is the smallest speed
+in the scaled class having this centre. Thus \(f_v(b)\) depends
+only on \(\gcd(b,d_v)\).
+
+For fixed \(t\), average the retained count over \(t+z/q\),
+where \(z\) is uniform modulo \(q\). The mean is
+\begin{equation}\label{pr:proj-count}
+ B(t)=\sum_{v\in X}Z_v(qt),\qquad
+ Z_v(u)=\frac1{e_v}\sum_{i\in\mathbb Z}
+         f_v(i)\mathbf1_{\{|d_vu-i|\le e_v/N\}} .
+\end{equation}
+Indeed, for this speed the phase is \(vt+d_vz/e_v\).
+Reducing \(z\) modulo \(e_v\) translates the original integer
+label by a multiple of \(d_v\) and preserves its filter.
+The change \(i=e_v b-d_vz\) from \(b\in\mathbb Z\) and a
+representative \(0\le z<e_v\) is bijective, with
+\(\gcd(i,d_v)=\gcd(b,d_v)\). This proves~\eqref{pr:proj-count},
+even if many integers occur in the interval of one speed.
+We have \(\mathbb E B=\ell\). Since the shift fixes all phases in
+\(Y\), the union bound gives
+\begin{equation}\label{pr:proj-exit}
+ G_N(V)\ge\int_{\{t:\,Y\ \mathrm{avoids}\}}(1-B(t))\,dt
+        \ge g(1-\ell)-\sqrt{g(1-g)\operatorname{Var} B}.
+\end{equation}
+The last inequality follows by centring both factors and using
+Cauchy--Schwarz.
+
+\subsection{The actual centre differences}
+
+For \(\mathcal C\subseteq\mathcal E\) write
+\(B_{\mathcal C}(t)=\sum_{e_v\in\mathcal C}Z_v(qt)\).
+In its second moment, the terms with the same real centre from
+classes \(e,f\) contribute at most
+\begin{equation}\label{pr:same}
+                \min(\ell_e/f,\ell_f/e).
+\end{equation}
+Indeed, at any one centre in the \(u\)-coordinate there is at most
+one retained term from class \(f\), of weight \(1/f\).
+Integrate first against all the terms of class \(e\), then reverse
+the roles. This argument includes diagonal terms.
+
+Fix \(v,w\in X\), with \(d_v=ha,\ d_w=hb,\ \gcd(a,b)=1\). Put
+\(r=\gcd(e_v,e_w)\). We have
+\begin{equation}\label{pr:projected-height}
+  \gcd(e_w a,e_v b)=r,\qquad L(v,w)=\frac{\max(e_w a,e_v b)}r,
+  \qquad D=\frac{rL(v,w)}N .
+\end{equation}
+In fact \(v/w=e_w a/(e_v b)\), \(\gcd(a,e_v)=\gcd(b,e_w)=1\).
+In particular \(ab\) divides the product of the reduced numerator
+and denominator of \(v/w\). Define
+\[
+ J_v=\left[-\frac{e_v}{Nd_v},\frac{e_v}{Nd_v}\right],\qquad
+ F(x)=|J_v\cap(J_w-x)|
+\]
+with \(J_w\) defined in the same way. Unfolding a period in
+\(u=qt\bmod1\), the distinct-centre contribution to
+\(\mathbb E Z_v Z_w\) is
+\begin{equation}\label{pr:unfold}
+ \frac{h}{e_v e_w}\sum_{k\ne0}
+ F\left(\frac{k}{hab}\right)\mathbb E_k[f_v(i)f_w(j)] .
+\end{equation}
+Here \(k=bi-aj\) and \(\mathbb E_k\) averages over the \(h\)
+solution classes modulo simultaneous translation by
+\((d_v,d_w)\). Indeed all solutions differ by a multiple of
+\((a,b)\). Shifting \(i,j\) together by \((d_v,d_w)\) translates
+their centres by one, giving the real overlap \(F(k/(hab))\)
+when those translates are summed. This allows \(e_v/N\) or
+\(e_w/N\) larger than one.
+The support is contained in \(|k|\le2D\). By monotonicity,
+\begin{equation}\label{pr:var-F}
+ \frac{h\sup F}{e_ve_w}=\frac{2}{N^2D},\qquad
+ \frac{h\,\operatorname{TV}(F)}{e_ve_w}\le\frac{4}{N^2D},
+\end{equation}
+where \(\operatorname{TV}\) denotes total variation.
+Thus~\eqref{pr:unfold} is \(O(N^{-2})\) even if \(D<1\).
+For \(v=w\), terms with different integers therefore cost
+only \(O(1/N)\) in total.
+
+\section{Two estimates for the original speeds}\label{pr:sec-entropy}
+
+We include the entropy argument of \cite[Appendix A]{dispersed}
+to clarify a point needed below. The bound on exceptional pairs
+requires only an \emph{upper} bound on the original reduced height.
+The projection may substantially change the scale at which a pair
+is counted.
+
+\begin{lemma}\label{pr:exceptions}
+Count ordered pairs of distinct speeds in a set of at most \(N\)
+distinct positive integers. Write \(u/z=v/w\) in lowest terms,
+and let \(L=L(v,w)\). With absolute constants,
+\begin{align}
+ \#\{L\le T\}&\ll N^{3/2}\sqrt T &&(T\ge1),\label{pr:low}\\
+ \#\left\{L\le2NW,\
+   \sum_{\substack{p\mid uz\\p>(\log W)^4}}\frac{\log p}p>1\right\}
+    &\ll N^2/W &&(W\text{ sufficiently large}).\label{pr:tail}
+\end{align}
+Here and below sums indexed by \(p\) are over primes.
+\end{lemma}
+
+\begin{proof}
+Consider any nonempty symmetric set of \(E\) ordered pairs with
+\(L\le T\). Choose an induced subgraph maximizing its number of
+ordered edges divided by its number of vertices to the power \(3/2\).
+If it has \(M\) vertices, then
+\[
+                    \sqrt M\ge E/N^{3/2}.
+\]
+Choose a uniform ordered edge within it. The two endpoints have
+the same marginal distribution \(\pi\). For a vertex subset of
+relative size \(x\), let \(t\) be its marginal mass and \(s\) the
+probability both endpoints lie in it. By maximality,
+\[
+                  s\le x^{3/2},\qquad
+                  1-2t+s\le(1-x)^{3/2}.
+\]
+Consequently, writing \(\kappa=2^{-1/2}\),
+\begin{equation}\label{pr:subset}
+  s\le\min(\kappa t,4t^{3/2})\quad(t\le1/2),\qquad
+  t\le4\sqrt x .
+\end{equation}
+Indeed \(s^{2/3}+(1-2t+s)^{2/3}\le1\). At \(s=\kappa t\)
+the left side is concave in \(t\) with value one at both ends of
+\([0,1/2]\). Also \(x\le2t\) in that range by the complement bound.
+Finally if \(x\le1/2\), enlarge the set uniformly to twice its size.
+The expected internal edge mass is at least
+\(s+2(t-s)x/(1-x)\ge xt\) and at most \((2x)^{3/2}\).
+For \(x>1/2\) the marginal estimate is immediate.
+
+Write \(k_p\) for an integer median of \(\nu_p(v)\) under \(\pi\)
+and \(k_\infty\) for a median of \(\log v\). Define
+\[
+ m_p'=\mathbb E_\pi|\nu_p(v)-k_p|,\quad l_p=m_p'\log p,\quad
+ m_\infty=\mathbb E_\pi|\log v-k_\infty|.
+\]
+Here \(m_p'\) denotes a mean deviation, distinct from the count
+\(m_p(S)\). Let \(H_p\) be the entropy of \(\nu_p(v)\), using
+\(H=-\sum_j r_j\log r_j\) for probabilities \(r_j\), with
+\(0\log0=0\). Put \(R=\sum_p(l_p-H_p)_+\) and \(c=1-\kappa\).
+We claim
+\begin{equation}\label{pr:ent}
+ \log M+R-O(1)\le\sum_p l_p+c m_\infty
+                     \le \log T+0.9R+O(1).
+\end{equation}
+
+For the upper bound use
+\[
+ 2\log L(v,w)=|\log v-\log w|
+                  +\sum_p|\nu_p(v)-\nu_p(w)|\log p .
+\]
+Integrate the probability \(2(t-s)\) that the endpoints are
+separated by a level set on either side of each median. For integer
+valuations take discrete levels. Their individual masses \(t\)
+are at most \(\min(1/2,m_p')\). Their sum is \(m_p'\).
+For the real coordinate the corresponding integral is \(m_\infty\).
+Thus~\eqref{pr:subset} gives
+\[
+ \sum_p l_p+c m_\infty\le
+       \log T+\sum_p\min(\kappa,4\sqrt{m_p'})l_p.
+\]
+Comparing with the probability mass proportional to
+\(p^{-\alpha|j-k_p|}\) on the integers for \(\alpha>0\) gives
+\[
+ H_p\le \alpha l_p+
+           \log\frac{1+p^{-\alpha}}{1-p^{-\alpha}} .
+\]
+This comparison follows by applying \(\log x\le x-1\) to the
+ratio of the comparison mass to the actual mass on its support.
+For \(m_p'\le p^{-3/4}\) the corresponding summand is at most
+\(4p^{-9/8}\log p\), summable over the primes. For sufficiently
+large primes with \(p^{-3/4}<m_p'\le10^{-3}\), take
+\(\alpha=3/4\). Then \(H_p\le0.8l_p\) and \(4\sqrt{m_p'}<0.18\).
+For \(m_p'>10^{-3}\) take \(\alpha=1/10\), obtaining
+\(H_p\le0.15l_p\) for large primes and
+\(\kappa<0.9(1-0.15)\). For the finitely many smaller primes,
+\(\alpha=1/10\) gives \(H_p\le0.1l_p+O(1)\).
+These bounds imply the right side of~\eqref{pr:ent}.
+
+For the lower bound group vertices by their valuation vectors
+at the primes with \(l_p>H_p\). In a group of mass \(r_0>0\),
+divide each speed by the integer having these common valuations
+and the medians at all other primes. Write the quotient in lowest
+terms as \(A/B\). For every \(Z_0>0\) there are \(O(Z_0)\)
+vertices in this group with
+\[
+                  AB\exp(c|\log v-k_\infty|)\le Z_0 .
+\]
+Indeed on any unit interval for \(\log v\), the ratio \(A/B\)
+lies between some \(a_0\) and \(e a_0\). Under \(AB\le U\)
+we have \(A\le\sqrt{e a_0 U}\), \(B\le\sqrt{U/a_0}\).
+Sum the resulting \(O(U)\) bound geometrically over intervals
+at increasing distances from the median.
+
+For \(y\ge0\), use \(Z_0=Mr_0 e^{-y}\) in each group.
+The combined relative size of these sets is \(O(e^{-y})\).
+Their combined marginal mass is \(O(e^{-y/2})\) by~\eqref{pr:subset}.
+Integration in \(y\) bounds the expectation of the positive part of
+\(\log(Mr_0)-\log(AB)-c|\log v-k_\infty|\) by an absolute constant.
+The entropy of the group label is at most
+\(\sum_{l_p>H_p}H_p\), by comparison with the product of the
+marginals. Hence
+\[
+ \log M-\sum_{l_p>H_p}H_p
+             \le\sum_{l_p\le H_p}l_p+c m_\infty+O(1).
+\]
+This proves the left side of~\eqref{pr:ent}.
+
+It follows that \(M\ll T\), proving~\eqref{pr:low}. For
+\eqref{pr:tail}, choose the exceptional pairs as the original graph
+and \(T=2NW\). If \(E\ge N^2/W\) then \(M\ge N/W^2\) and
+\eqref{pr:ent} gives \(R=O(\log W)\). Put \(P_0=(\log W)^4\).
+The chance that the endpoint valuations at \(p\) differ is at
+most \(2m_p'\). For \(p>P_0\) and \(m_p'>p^{-3/4}\) the entropy
+comparisons above give \(l_p\ll(l_p-H_p)_+\). Hence
+\[
+ \mathbb E\sum_{\substack{p\mid uz\\p>P_0}}\frac{\log p}{p}
+   \le 2\sum_{j>P_0}\frac{\log j}{j^{7/4}}
+                  +O(R/P_0)=o(1)\qquad(W\to\infty).
+\]
+Every chosen edge has sum greater than one, a contradiction.
+\end{proof}
+
+\section{Equidistribution after projection}\label{pr:sec-equi}
+
+The following argument adapts the denominator comparison in
+\cite[Appendix A]{dispersed}. The length parameter is \(D\)
+of~\eqref{pr:projected-height}, which need not be comparable
+to \(L(v,w)/N\). Recall the notation \(d_v=ha,\ d_w=hb\)
+of~\eqref{pr:unfold}.
+
+\begin{lemma}\label{pr:labels}
+Let \(D\to\infty\), \(P_0=(\log D)^4\), and assume
+\begin{equation}\label{pr:regular}
+              \sum_{\substack{p\mid ab\\ p>P_0}}
+                         \frac{\log p}{p}\le1 .
+\end{equation}
+Fix \(0<\eta<1\). Choose \(k\) uniformly among the nonzero
+integers in an interval of length at least \(\eta D\) contained
+in \([-3D,3D]\). Then choose a uniform solution class as
+in~\eqref{pr:unfold}. The joint law of
+\((\gcd(i,d_v),\gcd(j,d_w))\) differs in total variation
+by \(o_\eta(1)\) from the law obtained from independent uniform
+residues modulo \(d_v,d_w\), uniformly in \(h,a,b\) and the
+interval.
+\end{lemma}
+
+\begin{proof}
+On the product of the residue groups the map
+\((i,j)\mapsto bi-aj\bmod hab\) is well defined and surjective,
+since \((a,b)=1\). Its kernel has order \(h\) and is generated
+by \((a,b)\). For each fixed \(k\), the \(h\) solution classes
+of~\eqref{pr:unfold} map to distinct residue pairs giving this
+fibre. The target law thus corresponds to \(k\) uniform
+modulo \(hab\), followed by uniform sampling from the fibre.
+
+For truncated valuations set \(\nu_p(0)=+\infty\) and
+\(\nu_p(k)=\nu_p(|k|)\) for \(k\ne0\).
+Conditional on \(k\), the Chinese remainder theorem factors the
+fibre law into its prime components. At each prime the local
+gcd labels depend in distribution only on
+\(\min(\nu_p(k),\nu_p(hab))\), since multiplication by a common
+unit preserves the labels and transports one such fibre to another.
+
+\emph{Small primes.}
+For the interval law and every positive integer \(d\),
+\[
+  \mathbb P(d\mid k)=1/d+O_\eta(1/D),\qquad
+  \mathbb P(d\mid k)\ll_\eta 1/d .
+\]
+For the second bound use \(k\ne0\) and \(|k|\le3D\).
+Compare \(J=\prod_{p\le P_0}p^{\nu_p(k)}\) with
+\(J_*=\prod_{p\le P_0}p^{Y_p}\), where the \(Y_p\) are independent
+and \(\mathbb P(Y_p\ge j)=p^{-j}\) for \(j\ge0\).
+Both variables have expected logarithm at most
+\[
+      O_\eta\left(\sum_{p\le P_0}\frac{\log p}{p-1}\right)
+                 =O_\eta((1+\log P_0)^2).
+\]
+Therefore the probability of exceeding \(D^{1/4}\) tends to zero
+for either variable.
+
+For a possible value \(d\le D^{1/4}\) of \(J\), the event \(J=d\)
+is \(d\mid k\) with all events \(dp\mid k\), \(p\le P_0\), excluded.
+Use the same test on \(J_*\) in place of \(k\). For an intersection
+specified by distinct \(p_1,\dots,p_s\), the comparison probability
+is exactly \(1/(dp_1\cdots p_s)\). Truncate inclusion--exclusion
+at consecutive orders \(t-1,t\), \(t=\lfloor(\log D)^{1/3}\rfloor\).
+The two truncations bound the exact probability on either side.
+Their gap in the comparison model is at most
+\((1+\log P_0)^t/(dt!)\). Each interval truncation differs from
+its comparison value by \(O_\eta((1+P_0)^{t+1}/D)\).
+Summing over all relevant \(d\) bounds the total difference by
+\[
+ O_\eta\left(
+      (1+\log D)\frac{(1+\log P_0)^t}{t!}
+          +D^{-3/4}(1+P_0)^{t+1}\right)=o_\eta(1).
+\]
+Truncating the exponents of \(J_*\) at those of \(hab\) gives
+precisely the required small-prime valuations for \(k\) uniform
+modulo \(hab\). Applying the local fibre laws cannot increase
+total variation.
+
+\emph{Large primes.}
+For each fixed \(k\) first replace the label distributions at
+\(p>P_0\) by independent uniform-residue label distributions,
+leaving the small primes unchanged. The cost for the product is
+bounded by the sum of the local costs, by changing one factor
+at a time.
+
+If \(p\mid a\), then \(p\nmid b\), and \(p\mid i\) holds exactly
+when \(p\mid k\). Also \(j\) is uniform on its local group, by
+translation by multiples of \(b\) in the fibre. Replacing the
+first label by the label of a unit in both laws shows that
+the local cost is at most \(\mathbf1_{p\mid k}+1/p\).
+The case \(p\mid b\) is symmetric. Their total expected cost
+is \(O_\eta(1/\log P_0)\) by~\eqref{pr:regular}.
+
+When \(p\mid h\) and \(p\nmid ab\), both local marginals are
+uniform. The probability of \(p\mid i,j\) is
+\(\mathbf1_{p\mid k}/p\) in the fibre and \(1/p^2\) under
+independence. For two arrays with equal marginals, the sum of
+absolute differences outside a distinguished row and column
+controls the full sum by a factor of four. This follows by
+summing each row or column difference to zero. Taking the
+distinguished labels to be the units, total variation is thus
+at most \(2(\mathbf1_{p\mid k}/p+1/p^2)\).
+The total expected cost is \(O_\eta(\sum_{j>P_0}j^{-2})\).
+After the large-prime replacement the new large-prime factors
+are independent of \(k\), so the small-prime comparison completes
+the proof.
+\end{proof}
+
+\begin{proposition}[Variance of the projected count]\label{pr:project}
+For any sequence of integers \(q\ge2\) and any subcollection
+\(\mathcal C\) of whole classes, suppose for every fixed \(K>0\)
+that
+\begin{equation}\label{pr:Dcond}
+ \#\{v\ne w\in X:e_v,e_w\in\mathcal C,\
+               \gcd(e_v,e_w)L(v,w)\le KN\}=o(N^2).
+\end{equation}
+Then
+\begin{equation}\label{pr:project-var}
+ \operatorname{Var}B_{\mathcal C}
+ \le\sum_{e,f\in\mathcal C}\min(\ell_e/f,\ell_f/e)+o(1).
+\end{equation}
+It suffices for~\eqref{pr:Dcond} that for every fixed \(A\),
+only \(o(N^2)\) ordered pairs of distinct speeds in these classes
+satisfy \(\gcd(e_v,e_w)\le A\).
+\end{proposition}
+
+\begin{proof}
+Under the sufficient condition, pairs in~\eqref{pr:Dcond} with
+\(\gcd(e_v,e_w)>A\) have \(L(v,w)\le KN/A\). By~\eqref{pr:low}
+they number \(O(N^2\sqrt{K/A})\), or zero if \(KN/A<1\).
+First take \(N\to\infty\), then \(A\to\infty\).
+
+To prove~\eqref{pr:project-var}, it remains by~\eqref{pr:same}
+to bound the sum of~\eqref{pr:unfold} by
+\((\mathbb E B_{\mathcal C})^2+o(1)\).
+Consider a pair satisfying~\eqref{pr:regular} at scale
+\(D=\gcd(e_v,e_w)L(v,w)/N\). For fixed \(0<\eta<1\) partition
+\([-2D,2D]\) into intervals of lengths between \(\eta D\)
+and \(2\eta D\), taking half-open intervals except at the ends.
+Replace \(F(k/(hab))\) on each interval by a constant value there.
+By~\eqref{pr:var-F} the cost in~\eqref{pr:unfold} is
+\(O((\eta+1/D)/N^2)\), since the sum of the oscillations
+is at most the total variation. Lemma~\ref{pr:labels} replaces
+the average of the mask product on each interval by
+\(\bar f_v\bar f_w\), where the bars denote uniform averages
+modulo the individual \(d_v,d_w\). The total cost is
+\(o_\eta(1)/N^2\) as \(D\to\infty\).
+Restore \(F\) at the original cost. Including \(k=0\) with the
+new constant mask product and replacing the sum by the integral
+costs another \(O(1/(DN^2))\) by~\eqref{pr:var-F}, using the
+variation bound on each grid cell. The main term is
+\[
+ \frac{h^2ab}{e_ve_w}|J_v||J_w|\,\bar f_v\bar f_w
+         =\frac4{N^2}\bar f_v\bar f_w
+         =\mathbb E Z_v\,\mathbb E Z_w .
+\]
+
+Fix a large \(W_0\). Pairs with \(D<W_0\) cost \(o(1)\) in total
+by~\eqref{pr:Dcond} and~\eqref{pr:var-F}, including the
+\(O(N)\) diagonal pairs. For \(W\le D<2W\), with
+\(W=2^jW_0\), \(j\ge0\), the original height is at most \(2NW\).
+Since \(ab\mid uz\) in the notation of Lemma~\ref{pr:exceptions},
+failure of~\eqref{pr:regular} implies the exceptional event
+in~\eqref{pr:tail}. Even with no upper bound on \(q\) or the
+original speeds these exceptions cost \(O(\sum_{j\ge0}1/(2^jW_0))\).
+Take \(N\to\infty\), then \(W_0\to\infty\), then \(\eta\to0\).
+This proves the claimed variance estimate.
+\end{proof}
+
+\section{Unboundedly many prime steps}\label{pr:sec-steps}
+
+\begin{corollary}[One prime power]\label{pr:power}
+If \(q=p^a\) with \(p\to\infty\) and \(a\ge1\) arbitrary, then
+\[
+       G_N(V)\ge g(1-\ell)-
+                 \sqrt{g(1-g)(\ell/(p-1)+o(1))}.
+\]
+In particular, deleting all speeds not divisible by \(q\)
+preserves near coverage if there are at most
+\((1/2-\delta)N\) of them, for fixed \(\delta>0\).
+\end{corollary}
+
+\begin{proof}
+Every \(e_v\) in \(X\) is a positive power of \(p\), so
+\(\gcd(e_v,e_w)\ge p\). Proposition~\ref{pr:project} applies,
+and the sum in~\eqref{pr:project-var} for all classes is at most
+\(\ell\sum_{j\ge1}p^{-j}=\ell/(p-1)\). Apply~\eqref{pr:proj-exit}.
+The stated size bound gives \(1-\ell\ge2\delta\).
+\end{proof}
+
+We cannot sum an unspecified \(o(1)\) over an unrestricted number
+of steps. For large primes only a bounded number of powers will
+need this estimate. To handle the others simultaneously, we use
+a comparison with independent coordinates.
+
+\begin{lemma}[Distinct centres]\label{pr:centres}
+Suppose \(v,w\) are positive integers and the joint law of two
+shifts \(\sigma,\tau\in\mathbb T\) is independent of a uniform
+\(T\in\mathbb T\). Suppose \(\sigma-\tau\) is uniform on a finite
+subgroup of order \(d\). The probability of simultaneous hits
+at \(T+\sigma,T+\tau\) for which the two centres on the \(T\)-axis
+are distinct modulo one is at most \(4/N^2\).
+\end{lemma}
+
+\begin{proof}
+The centres are \(i/v-\sigma\) and \(k/w-\tau\) for
+\(i\bmod v,\ k\bmod w\). Let \(J(x)\) be the length of the
+intersection of two intervals on the real line with half-widths
+\(1/(Nv),1/(Nw)\) and centre difference \(x\). This is an even
+function, nonincreasing on the positive half-line, with integral
+\(4/(N^2vw)\) by convolution. The circular overlap is its
+periodization.
+
+With \(D=\operatorname{lcm}(v,w,d)\), the map
+\[
+ (i,k,h)\longmapsto i/v-k/w-h/d\bmod1
+\]
+on the product of the three residue groups has image the subgroup
+of order \(D\) and equal fibres. Summing over \(i,k\), averaging over
+\(h\), and omitting coincident centres therefore gives the bound
+\[
+     \frac{vw}{D}\sum_{\substack{r\in\mathbb Z\\D\nmid r}}J(r/D)
+          \le vw\int_{\mathbb R}J(x)\,dx=4/N^2.
+\]
+For the inequality, include every nonzero grid point and compare
+each side of the sum with the integral by monotonicity.
+\end{proof}
+
+\begin{lemma}[Overlapping deletion sets]\label{pr:private}
+For a finite family of powers \(q_p=p^{a_p}\) of distinct primes,
+put \(U_p=\{v\in V:q_p\nmid v\}\),
+\(X'=\bigcup_p U_p\), \(m=\max_p|U_p|\), \(r'=|X'|\), and
+\(g'=G_N(V\setminus X')\). Take \(m=0\) for an empty family. For \(m\ge1\),
+\begin{equation}\label{pr:priv}
+ G_N(V)\ge g'\exp(-2r'/(Ng'))
+         -\frac{m}{N}\left(5+\log\frac Nm\right),
+\end{equation}
+where the first term is zero for \(g'=0\). An empty union gives
+\(G_N(V)=g'\).
+\end{lemma}
+
+\begin{proof}
+Choose for each \(v\in X'\) one prime \(p(v)\) for which
+\(v\in U_{p(v)}\). First use the same time
+\(t+\sum_p z_p/q_p\) for every speed, where \(t\) is uniform on
+the circle and the \(z_p\) are independent uniform residues modulo
+\(q_p\), independent of \(t\). This has avoidance probability
+\(G_N(V)\). In any order, replace the coordinate of \(p(v)\)
+in the time for speed \(v\) alone by a fresh, independent uniform
+copy. We bound the increase in avoidance at each replacement.
+
+Write \(p=p(v)\), \(q=q_p\). Condition on everything except
+the shared \(z_p\) and the fresh copy. In \(\mathbb Z/q\mathbb Z\),
+let \(A\) be the residues giving a hit for \(v\) and \(B'\)
+those giving a hit for any other speed. The increase equals
+\[
+ \frac{|A|\,|B'|-q|A\cap B'|}{q^2}
+                 \le\frac{|A\setminus B'|\,|B'\setminus A|}{q^2}.
+\]
+Indeed the difference of the right and left sides is
+\(|A\cap B'|(q-|A\cup B'|)/q^2\).
+
+For \(a\in A\setminus B'\), \(b\in B'\setminus A\), some
+\(w\in U_p\setminus\{v\}\) still uses the shared coordinate,
+hits at \(b\), and misses at \(a\). Let
+\(\sigma_v,\sigma_w\) be the shifts excluding this coordinate.
+Both have denominators prime to \(p\). If the two hit centres
+on the \(t\)-axis agreed modulo one, then
+\[
+            i/v-j/w\equiv\sigma_v-\sigma_w+(a-b)/q\pmod1
+\]
+for integers \(i,j\). The denominator of \((a-b)/q\) in lowest
+terms would divide \(p^{\max(\nu_p(v),\nu_p(w))}\), hence would
+divide \(v\) or \(w\). This would force \(v\) to hit at \(b\)
+or \(w\) to hit at \(a\), both impossible.
+
+For each possible \(w\), drop the exclusivity conditions and
+keep only the two hits at distinct centres with \(a,b\)
+independently uniform. The difference of shifts is uniform on
+a finite subgroup, since it is the image of independent uniform
+coordinates under a group homomorphism. The common \(t\) is
+independent of all shifts. After removing the conditioning,
+Lemma~\ref{pr:centres} bounds the increase by \(4(m-1)/N^2\)
+per replaced speed.
+
+At the end, condition on \(t\) and the shared coordinates.
+Each speed in \(X'\) has its own independent coordinate.
+For the conditional hit probabilities \(\pi_v\) put
+\(e'_v=q_{p(v)}/\gcd(v,q_{p(v)})\ge p(v)\). Counting equally
+spaced points gives
+\[
+          \pi_v\le 2/N+1/e'_v,\qquad \mathbb E\pi_v=2/N.
+\]
+The surviving speeds outside \(X'\) depend only on \(t\).
+Using \(0\le e^{-x}-(1-x)\le x^2/2\) for \(0\le x\le1\)
+in the product of \(1-\pi_v\), then applying Jensen's
+inequality on the event that the survivors avoid, gives final
+avoidance at least
+\[
+   g'\exp(-2r'/(Ng'))-\frac12\sum_{v\in X'}\mathbb E\pi_v^2
+   \ge g'\exp(-2r'/(Ng'))-\frac{2r'}{N^2}
+                           -\frac1N\sum_{v\in X'}\frac1{e'_v}.
+\]
+Here \(g'>0\) may be assumed. At most \(m\) speeds chose any
+one prime, so with \(T=N/m\),
+\[
+                  \sum_{v\in X'}1/e'_v
+           \le m\sum_{p\le T}1/p+r'/T\le m\log T+m.
+\]
+Allowing for all increases, use
+\((4r'(m-1)+2r')/N^2\le4m/N\) to conclude~\eqref{pr:priv}.
+\end{proof}
+
+\begin{lemma}[A block of large primes]\label{pr:large-block}
+Consider any sequence of blocks of prime steps. Suppose the
+smallest prime in each nonempty block tends to infinity and
+each block in total deletes at most \(cN\) speeds for a fixed
+\(c<1/2\). Near coverage at the start implies near coverage
+at the end.
+\end{lemma}
+
+\begin{proof}
+Take the product of the primes in a block including all repetitions.
+The final set consists of the original multiples of this product,
+divided by the product. Thus we may test its exact prime power
+factors in any order and defer division until the end.
+No one test can delete more than \(cN\) speeds.
+
+Suppose on a subsequence the final avoidance is at least \(g_0>0\).
+Choose \(0<\varepsilon<1\) with
+\[
+       \varepsilon(5+\log(1/\varepsilon))
+                             <\tfrac12 g_0 e^{-2/g_0}.
+\]
+While an untested power would delete at least \(\varepsilon N\)
+current speeds, process one such power. There are at most
+\(1/\varepsilon\) such operations. Each preserves near coverage
+by Corollary~\ref{pr:power}. For varying numbers of operations one
+may pass to a subsequence with the number fixed.
+For all remaining powers together apply Lemma~\ref{pr:private}
+to the current set. Here \(m\le\varepsilon N\) and the survivors
+have avoidance at least \(g_0\). Since \(x(5+\log(1/x))\)
+is increasing on \((0,1]\), the current avoidance is at least
+\(\tfrac12 g_0 e^{-2/g_0}\), contradicting near coverage.
+\end{proof}
+
+\begin{lemma}[Finitely many prime bases]\label{pr:fixed}
+Let \(\rho_N\to0\), \(\rho_N\ge0\). For fixed \(K\ge2\)
+consider any \(q\ge2\) with all prime factors at most \(K\).
+If \(|X_e|\le K\rho_N N\) for every class in
+Section~\ref{pr:sec-proj}, then \(\operatorname{Var} B=o_K(1)\)
+uniformly over these \(q\) and all input sets. There exists a
+sequence \(K_N\to\infty\), depending only on \(\rho_N\), for
+which the resulting bound is still \(o(1)\).
+\end{lemma}
+
+\begin{proof}
+Assign each entire class \(e\) to a prime \(p\) at which
+\(\nu_p(e)\) is maximal, breaking ties by the smallest prime.
+For each fixed \(J\ge1\), in the group assigned to \(p\), those
+\(e\) with \(\nu_p(e)\le J\) admit at most \((J+1)^K\) different
+values. They contain \(o_K(N)\) speeds for fixed \(J\).
+Every other pair in this group has
+\(\gcd(e_v,e_w)>p^J\) if both speeds are outside those classes.
+Proposition~\ref{pr:project} applies to the group, whose variance
+is therefore at most
+\[
+ o_K(1)+2K\rho_N
+      \left(\sum_{\substack{e\ge1\\\text{all prime factors }\le K}}
+                                  e^{-1/2}\right)^2
+    = o_K(1)+2K\rho_N\prod_{p\le K}(1-p^{-1/2})^{-2}=o_K(1).
+\]
+Here \(\ell_e\le2K\rho_N\) and
+\(1/\max(e,f)\le1/\sqrt{ef}\).
+Apply the \(L^2\) triangle inequality to the centered group counts.
+There are at most \(K\) groups. No independence between groups
+is required. In particular we do not need the gcd of class
+indices from different groups to grow.
+
+These estimates are uniform for fixed \(K\), since a sequence
+violating uniformity would contradict the same argument on that
+sequence. Choose increasing integers \(N_k\) so that for all
+\(N\ge N_k\) the variance supremum with \(K=k\) is at most \(1/k\)
+and \(k\rho_N\le1/k\). Take \(K_N=k\) on \(N_k\le N<N_{k+1}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pr:general}]
+Set \(c=1/2-\delta\) and partition the steps in chronological
+order into consecutive blocks, taking each block as long as
+possible subject to total deletions at most \(cN\).
+Adjacent blocks together have more than \(cN\) deletions.
+Since altogether at most \(N\) speeds are deleted, the number
+of blocks is at most \(2/c+1\).
+
+Within a block first process all \(p>K_N\), using the sequence
+of Lemma~\ref{pr:fixed}. Leave the steps with \(p\le K_N\)
+in their original relative order. This reordering preserves the
+final set. It can only decrease the cost of each small-prime step.
+Indeed, for this step the earlier powers of its own prime have
+not changed, and the additional earlier conditions require
+divisibility by primes coprime to it. Every speed now deleted at
+this step would have been deleted at this same step originally.
+
+The large-prime part preserves near coverage by
+Lemma~\ref{pr:large-block}. For the small-prime part use the
+product \(q\) of the remaining steps, ignoring this part if it
+is empty. On its input set a speed \(v\) survives a prefix with
+product \(b\mid q\) precisely when \(b\mid v\), equivalently
+\(b\mid q/e_v\). Consequently each whole class \(X_e\) with
+\(e>1\) is discarded at one step.
+The size of a class is at most \(K_N\rho_N N\).
+By Lemma~\ref{pr:fixed} the projected variance is \(o(1)\).
+Since \(\ell\le2c\), inequality~\eqref{pr:proj-exit} preserves
+near coverage through this entire part as well.
+
+Iterating through a bounded number of blocks, padding with empty
+blocks if necessary, proves the forward implication. The reverse
+implication uses \(G_N(V)\le G_N(W)\), since an integer multiple
+of \(W\) is a subset of \(V\).
+\end{proof}
+
+\section{Thresholds on the original valuations}\label{pr:original}
+
+The procedure in Theorem~\ref{pr:main} recomputes the costs after
+every step. For fixed thresholds \(t_p\) the terminal set obtained
+by exhausting the rules \(m_p(S)\le t_p\) is independent of order.
+Indeed, if distinct primes \(p,p'\) are both allowed, performing
+one can only decrease the cost of the other, since dividing by one
+does not change divisibility by the other. Both orders give the
+original multiples of \(pp'\) divided by \(pp'\), with the empty
+set treated as terminal throughout. Induction on the sum of the
+speeds now gives uniqueness. After each possible first step, the terminal set is unique by
+induction. The common successor forces these terminal sets to
+agree, even though the paths can differ.
+
+A related divisor can be read directly from the original speeds.
+
+\begin{corollary}\label{pr:original-threshold}
+Suppose \(G_N(V)\to0\). Fix \(0<\delta<1/2\), \(\omega_N\to\infty\)
+and \(0\le h_N=o(N)\). Write
+\[
+ a_p(i)=\#\{v\in V:\nu_p(v)=i\},\qquad
+ t_p=\begin{cases}
+ h_N & (p<\omega_N),\\
+ (1/2-\delta)N & (p\ge\omega_N).
+ \end{cases}
+\]
+For all sufficiently large \(N\), simultaneously for every prime,
+\(b_p=\min\{i\ge0:a_p(i)>t_p\}\) exists. Then
+\[
+  D=\prod_p p^{b_p}<\infty,\qquad
+  G_N(\{v/D:v\in V,\ D\mid v\})\longrightarrow0.
+\]
+In particular at least \((1/2-o(1))N\) original speeds satisfy
+\(\nu_p(v)\ge b_p\) for every prime at once.
+\end{corollary}
+
+\begin{proof}
+If along a subsequence some \(p\) had no such level, repeatedly
+performing the step at that prime through the largest occupied
+level would delete every speed at allowed costs, contrary to
+Theorem~\ref{pr:general}. The prime may vary on this subsequence.
+Only primes dividing some speed can have \(b_p>0\).
+Process all primes with \(b_p>0\), using each \(b_p\) times.
+At occurrence \(i+1\) of \(p\) the cost is at most \(a_p(i)\),
+as the other primes can only remove speeds from consideration.
+Apply Theorem~\ref{pr:general} again. Finally each speed covers
+measure \(2/N\), so the union bound gives the size assertion.
+\end{proof}
+
+The first level above the threshold is essential to this argument.
+The conclusion does not identify a largest level or assert that
+the resulting quotient already satisfies all the terminal bounds.
+
+\begin{corollary}[Fixed accuracy]\label{pr:fixed-acc}
+For every fixed \(0<\delta<1/2\) and \(0<\gamma<1\) there exist
+\(0<\alpha<1/2-\delta\), \(P_0,N_0<\infty\) and \(\epsilon>0\)
+such that whenever \(N\ge N_0\) and \(G_N(V)<\epsilon\), the
+following conclusions hold. Use thresholds
+\[
+ t_p=\begin{cases}
+         \alpha N & (p<P_0),\\
+         (1/2-\delta)N & (p\ge P_0).
+     \end{cases}
+\]
+All the levels \(b_p\) of Corollary~\ref{pr:original-threshold}
+exist and its quotient has avoidance less than \(\gamma\).
+Moreover, if we repeatedly choose any prime with
+\(m_p(S)\le t_p\) on the current set \(S\) until it is empty or no
+prime qualifies,
+every terminal set \(W\) is nonempty, satisfies \(\gcd W=1\),
+has \(G_N(W)<\gamma\), and has \(m_p(W)>t_p\) for every prime.
+\end{corollary}
+
+\begin{proof}
+Otherwise, for arbitrarily large integers \(k\), take counterexamples
+to \(\alpha=\epsilon=1/k\) and \(P_0=N_0=k\).
+Along this sequence \(N\to\infty\), \(G_N(V)\to0\),
+and the threshold for primes below \(k\) is \(o(N)\).
+Corollary~\ref{pr:original-threshold} rules out failure of the
+first assertion. For the second, any offending choice of steps
+satisfies~\eqref{pr:rules}. Theorem~\ref{pr:general} forces
+avoidance to tend to zero, which rules out empty terminal sets
+as well. The remaining assertions follow from termination.
+\end{proof}
+
+The constants in this corollary depend on the requested accuracy.
+We do not conclude that one fixed \(\alpha>0\) preserves near
+coverage with an error tending to zero.
+
+\section{A consequence for reduced heights}\label{pr:sec-height}
+
+The prime count also bounds the large prime powers of a specified
+speed when its reduced heights against enough partners are controlled.
+
+\begin{corollary}\label{pr:height}
+Let \(W\) be a terminal set as in the deduction of
+Theorem~\ref{pr:main}, with the fixed parameter \(\delta\).
+Fix \(x\in W\), \(A>0\) and \(0\le\gamma<1/2-\delta\). Suppose
+\(L(x,w)\le N^A\) for all but at most \(\gamma N\) speeds \(w\in W\).
+Then
+\[
+              \prod_{\substack{p\mid x\\p\ge \omega_N}}p^{\nu_p(x)}
+                  \le N^{A/(1/2-\delta-\gamma)} .
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(E\) consist of the exceptional partners. For any integer
+\(b\ge1\), at least \(m_p(W)-|E|\) elements of \(W\setminus E\)
+have \(\nu_p(w)<b\). Hence
+\begin{align*}
+ AN\log N
+ &\ge\sum_{w\in W\setminus E}\log L(x,w)\\
+ &\ge\sum_{p\mid x}\sum_{b=1}^{\nu_p(x)}
+       \#\{w\in W\setminus E:\nu_p(w)<b\}\log p\\
+ &\ge (1/2-\delta-\gamma)N
+                 \sum_{\substack{p\mid x\\p\ge \omega_N}}\nu_p(x)\log p .
+\end{align*}
+The second inequality uses \(L(x,w)\ge x/\gcd(x,w)\), and the
+third uses the simultaneous bound at termination. Exponentiating
+gives the result.
+\end{proof}
+
+For the terminal set of Corollary~\ref{pr:fixed-acc}, every
+prime has \(m_p(W)>\alpha N\). If at most \(\alpha N/2\) partners
+of a given \(x\) fail \(L(x,w)\le N^A\), the same proof sums
+over \emph{all} prime divisors of \(x\) and gives
+\(x\le N^{2A/\alpha}\).
+
+This argument requires a supply of partners for the specified
+speed. A bound on the number of low-height pairs in the entire
+set does not by itself provide this hypothesis. At vanishing avoidance the product bound above concerns only
+primes \(p\ge\omega_N\). It gives no general estimate at the linear height scale \(KN\)
+for fixed \(K\).
+
+\appendix
+\section{An alternative proof with an explicit comparison}\label{pr:sec-digit}
+
+Under stronger hypotheses on the steps we give a separate proof
+of the deletion principle that provides an explicit lower bound
+on \(G_N(V)\) in terms of \(G_N(W)\). It uses Lemma~\ref{pr:centres}
+but needs neither the entropy argument nor the distribution of
+denominator labels. We use the following scales for sufficiently
+large \(N\),
+\begin{equation}\label{pr:scales}
+  P=\frac{\log N}{\log\log N},\qquad
+  Z=\sqrt{\log N\log\log N},\qquad H_N=\exp(3Z/2).
+\end{equation}
+\begin{theorem}[Explicit comparison]\label{pr:peel}
+Fix \(0<\delta<1/2\). Let \(h=h_N\ge0\) satisfy
+\begin{equation}\label{pr:hcond}
+                     hP^2/\log P=o(N).
+\end{equation}
+Suppose that at least one of the following holds at each step.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \(m\le h\).
+ \item \(p\ge H_N\) and \(m\le(1/2-\delta)N\).
+\end{enumerate}
+Write \(W\) for the final set. For each \(0<g_0\le1\) there is
+\(F(\delta,g_0)>0\) such that for all sufficiently large \(N\)
+\begin{equation}\label{pr:implication}
+          G_N(W)\ge g_0\quad\Longrightarrow\quad
+                       G_N(V)\ge F(\delta,g_0).
+\end{equation}
+The threshold for \(N\) may depend on the sequence \(h_N\).
+In particular \(G_N(V)\to0\) if and only if \(G_N(W)\to0\).
+The theorem also holds for \(H_N=\exp(aZ)\) with any fixed \(a>\sqrt2\).
+\end{theorem}
+
+\begin{remark}\label{pr:variation}
+A composite divisor may be used whenever its total deletion cost is
+at most \(h\), by factoring it into prime steps. The same holds for
+a composite with all prime factors at least \(H_N\) if the total cost
+is at most \((1/2-\delta)N\). Each prime step deletes a subset of
+the speeds discarded by the composite step.
+
+Another sufficient rule is \(m\lceil 2p/N\rceil/p\le c\) for fixed
+\(0<c<1\). For \(p<H_N\) it implies \(m\le p\), so one may enlarge
+\(h\) to \(h+H_N\) in~\eqref{pr:hcond}. For \(p\ge H_N\) it implies
+\(m\le cN/2\). This rule can also be mixed with the two rules in the
+theorem by decreasing \(\delta\) to \(\min(\delta,(1-c)/2)\).
+\end{remark}
+
+\section{A mean-square estimate for a single prime}\label{pr:sec-ms}
+
+We first bound a reciprocal sum over all ordered pairs, including
+the diagonal. Only ratios of speeds enter the estimate.
+
+\begin{lemma}[Counting closed walks]\label{pr:walk}
+For any set \(S\) of \(m\le N\) distinct positive integers,
+\begin{equation}\label{pr:reciprocal}
+        \sum_{v,w\in S}\frac1{L(v,w)}
+            \le m\exp\big((\sqrt2+o(1))Z\big),
+\end{equation}
+uniformly in the size of the integers.
+\end{lemma}
+
+\begin{proof}
+Assume \(m>0\). For \(1\le R\le2N\) let \(A\) be the symmetric
+matrix with entries \(\mathbf 1_{\{L(v,w)\le R\}}\) indexed by \(S\).
+Write \(X=\log N\), \(Y=\log\log N\), and choose the even integer
+\[
+                 l=2\left\lceil\sqrt{X/(2Y)}\right\rceil.
+\]
+Every closed walk counted by \(\operatorname{tr}(A^l)\), with
+repetitions and loops allowed, gives a sequence of ratios
+\(v_i/v_{i-1}=r_i/s_i\) in lowest terms. We have
+\[
+    1\le r_i,s_i\le R,\qquad \prod_{i=1}^l r_i=\prod_{i=1}^l s_i.
+\]
+The starting vertex and these ratios determine the walk.
+
+For each prime, assign the exponents in the \(r_i\) to the \(s_j\)
+using an \(l\times l\) matrix of nonnegative integers with the
+prescribed row and column sums. Such a matrix exists by matching
+the individual copies of the prime on the two sides of the product
+identity. Combining the assignments over all primes gives an array
+of positive integers whose row products are \(r_i\) and column
+products are \(s_j\). Different pairs of lists give disjoint
+collections of arrays.
+
+Drop the conditions on the column products. With
+\(\theta=l/\log(2N)>0\), the number of choices for one row satisfies
+\begin{align*}
+ \sum_{d_1\cdots d_l\le R}1
+ &\le R^{1+\theta}
+        \left(\sum_{d\ge1}d^{-1-\theta}\right)^l\\
+ &\le R\left[e\left(1+\frac{\log(2N)}l\right)\right]^l .
+\end{align*}
+Here \(R^\theta\le e^l\) and the sum is at most \(1+1/\theta\)
+by integration. Taking \(l\) such rows and accounting for the
+\(m\) possible starting vertices, we obtain
+\begin{align*}
+ \|A\|_{\mathrm{op}}
+ &\le \operatorname{tr}(A^l)^{1/l}\\
+ &\le Rm^{1/l}
+       \left[e\left(1+\frac{\log(2N)}l\right)\right]^l
+ \le R\exp\big((\sqrt2+o(1))Z\big).
+\end{align*}
+The first inequality uses the even exponent and the real eigenvalues
+of \(A\). For the last one, \(X/l=(1/\sqrt2+o(1))Z\) and
+\(\log(1+\log(2N)/l)=(1/2+o(1))Y\), so the logarithm of the last
+bracket raised to the power \(l\) is also \((1/\sqrt2+o(1))Z\).
+
+The sum of all entries of \(A\) is at most \(m\|A\|_{\mathrm{op}}\).
+Divide the pairs with \(L(v,w)\le N\) into dyadic ranges
+\(R/2<L(v,w)\le R\), starting at \(R=1\). Each range contributes at
+most \(2m\exp((\sqrt2+o(1))Z)\) to~\eqref{pr:reciprocal}. The
+\(O(\log N)\) ranges contribute a further factor \(\exp(o(Z))\).
+The remaining pairs contribute at most \(m^2/N\le m\).
+\end{proof}
+
+\begin{lemma}[The count averaged over a digit]\label{pr:variance}
+For a prime \(p\), define the function
+\[
+ R_p(t)=\frac1p\sum_{v\in S}\#\{0\le z<p:\ \|vt+z/p\|\le1/N\},
+\]
+where \(S\) is as in Lemma~\ref{pr:walk}. Then
+\begin{equation}\label{pr:var}
+ \int_{\mathbb T}R_p=\frac{2m}{N},\qquad
+ \int_{\mathbb T}|R_p-2m/N|^2
+ \le\frac{m}{Np}\exp\big((\sqrt2+o(1))Z\big).
+\end{equation}
+The \(o(1)\) is uniform in \(p\) and \(S\).
+\end{lemma}
+
+\begin{proof}
+For a single \(v\), the number in the definition equals the number
+of integers within \(p/N\) of \(pvt\). Each such integer determines
+one residue \(z\), and the interval has length less than \(p\).
+Writing \(s=\{2p/N\}\) for the fractional part, this count equals
+\(\lfloor2p/N\rfloor\) plus the indicator of an arc of length \(s\)
+in the variable \(pvt\bmod1\), apart from finitely many endpoints.
+Thus
+\[
+ R_p(t)=2m/N+p^{-1}\sum_{v\in S}\phi(pvt),
+\]
+where \(\phi\) is that arc indicator minus \(s\), and \(\phi=0\)
+almost everywhere if \(s=0\). Put \(u=\min(1,2p/N)\). Direct
+integration gives \(\widehat\phi(0)=0\) and
+\[
+ |\widehat\phi(k)|=\left|\int_{\mathbb T}
+       \phi(x)e^{-2\pi \mathrm i kx}\,dx\right|
+       \le\min(u,1/|k|)\qquad(k\ne0).
+\]
+For \(v,w\) let \(a\le b\) be their reduced values after division
+by their gcd, so \(b=L(v,w)\). By Parseval only matched frequencies
+at multiples of \(a,b\) contribute. Their products are absolutely
+summable, and
+\begin{equation}\label{pr:cov}
+ \left|\int_{\mathbb T}\phi(pvt)\phi(pwt)\,dt\right|
+ \le\frac2b\sum_{k\ge1}\frac{\min(u,1/(ka))}{k}
+ \ll \frac{u(1+\log(1/u))}{b}.
+\end{equation}
+Split at \(1/(au)\) if this is at least one. Otherwise the sum is
+at most \(a^{-1}\sum_{k\ge1}k^{-2}\ll u\).
+Now sum~\eqref{pr:cov} over \(v,w\) and use~\eqref{pr:reciprocal}.
+Since \(u\le2p/N\) and \(1+\log(1/u)\ll\log(2N)\), the factor
+\(p^{-2}\) from the averaging gives~\eqref{pr:var}.
+\end{proof}
+
+\section{One common time shift}\label{pr:sec-shift}
+
+Fix the operations of Theorem~\ref{pr:peel}. Number the primes
+\(p_1,\ldots,p_s\) in \emph{reverse} order of deletion. In particular,
+the first step performed uses \(p_s\). Put
+\[
+ D_j=\prod_{i=j}^s p_i,\qquad D_{s+1}=1,\qquad
+ a_j=\nu_{p_j}(D_j),
+\]
+where \(\nu_p(v)\) denotes the exponent of \(p\) in \(v\). Label
+each speed by its original integer value and set
+\[
+ A_0=\{v\in V:D_1\mid v\}=D_1W,\qquad
+ A_j=\{v\in V:D_{j+1}\mid v,\ D_j\nmid v\}\quad(1\le j\le s).
+\]
+These sets partition \(V\). Just before the deletion at \(p_j\),
+the surviving original speeds have been divided by \(D_{j+1}\).
+Thus \(m_j=|A_j|\) is exactly the deletion cost at that step and
+\(\sum_{j=1}^s m_j\le N\).
+
+Let \(\mathbb P\) be the product law of a uniform \(t\in\mathbb T\)
+and independent uniform digits \(z_i\in\{0,\ldots,p_i-1\}\).
+Use the single time
+\begin{equation}\label{pr:shift}
+      t'=t+\sum_{i=1}^s z_i/p_i^{a_i}\pmod1
+\end{equation}
+for every speed. Its marginal under \(\mathbb P\) is uniform.
+Write \(\mathcal F_i\) for the information in \(t,z_1,\ldots,z_i\),
+including \(\mathcal F_0\) generated by \(t\). Write \(E_v\) for
+\(\{\|vt'\|\le1/N\}\), and \(E_j^*=\bigcup_{v\in A_j}E_v\).
+The event that all speeds of \(A_0\) avoid depends only on \(t\)
+and has probability \(g=G_N(W)\).
+
+If \(v\in A_j\), then \(\nu_{p_j}(v)=a_j-1\). All later digits
+have no effect on its phase, as their denominators divide \(D_{j+1}\).
+Hence \(E_j^*\) is \(\mathcal F_j\)-measurable. Define
+\[
+ T_j=t+\sum_{i<j}z_i/p_i^{a_i},\qquad
+ \pi_j=\mathbb P(E_j^*\mid\mathcal F_{j-1}).
+\]
+The quantity \(\pi_j\) is the fraction of the \(p_j\) current
+digits causing at least one hit in \(A_j\), given the earlier
+digits and \(t\). The conditional mean of the number of individual
+hits is \(R_{p_j}(T_j)\) from Lemma~\ref{pr:variance} with
+\(S=A_j\). Indeed, \(v/p_j^{a_j-1}\) is a unit modulo \(p_j\).
+Multiplication by this unit permutes the digits in the count
+for the individual speed. We use this permutation only to
+calculate the mean. The union event uses one common digit, and
+\begin{equation}\label{pr:pi}
+                     \pi_j\le R_{p_j}(T_j).
+\end{equation}
+Under \(\mathbb P\), each \(T_j\) is uniform on the circle.
+
+\subsection{Two readings of a digit}
+
+For the intermediate primes we need a bound that remains useful
+even if~\eqref{pr:var} is large. The next estimate uses the actual
+centres of the hit intervals after the shift is taken into account.
+
+\begin{lemma}[Two distinct digits]\label{pr:two}
+For every \(j\), including repeated uses of the same prime,
+\begin{equation}\label{pr:twoeq}
+  0\le\mathbb E_{\mathbb P}(\pi_j^2-\pi_j/p_j)
+                 \le4m_j^2/N^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Given \(\mathcal F_{j-1}\), take two independent readings \(z,z'\)
+of the current digit. The conditional probability that both readings
+produce a hit in the group and that \(z\ne z'\) is
+\(\pi_j^2-\pi_j/p_j\). Write \(p=p_j\), \(a=a_j\).
+For any pair of witnesses \(v,w\in A_j\), possibly equal, both
+\(p\)-adic valuations equal \(a-1\). Coincidence of the two
+centres on the \(T_j\)-axis would imply
+\[
+                i/v-k/w\equiv (z-z')/p^a\pmod1
+\]
+for integers \(i,k\). The reduced denominator on the left has
+\(p\)-part at most \(p^{a-1}\), whereas the right side has
+\(p\)-part \(p^a\) if \(z\ne z'\).
+
+To apply Lemma~\ref{pr:centres}, complete each digit independently
+to a uniform element modulo \(p^a\) by adding \(p\) times a uniform
+residue modulo \(p^{a-1}\). These additions preserve both hits.
+When the original digits differ, the completed difference remains
+a unit modulo \(p\), so distinctness of centres is preserved as well.
+The completed shifts now have difference uniform on the subgroup
+of order \(p^a\), independently of \(T_j\) under \(\mathbb P\).
+Dropping the restriction on the original digits and counting every
+pair of hits at distinct centres costs at most \(4/N^2\) per
+ordered pair. Summing over the \(m_j^2\) choices proves the claim.
+\end{proof}
+
+\section{Sampling the digits in order}\label{pr:sec-change}
+
+We prove Theorem~\ref{pr:peel} with \(H_N=\exp(aZ)\) for fixed
+\(a>\sqrt2\). Assume \(g\ge g_0>0\) and take \(N\) sufficiently large.
+In particular, \(P<H_N\), \(h=o(N)\) and \(2/P<\delta\).
+Every step with \(p_j\ge H_N\) has
+\(m_j\le(1/2-\delta)N\), even if admitted under rule (i).
+
+For \(p_j\ge P\) define a threshold
+\begin{equation}\label{pr:threshold}
+ b_j=
+ \begin{cases}
+  2/P,&P\le p_j<H_N,\\
+  2m_j/N+2/P,&p_j\ge H_N.
+ \end{cases}
+ \qquad b_j\le 1-\delta .
+\end{equation}
+Define a second law \(\mathbb Q\) by first drawing \(t\) uniformly
+conditional on avoidance by \(A_0\), then drawing the digits in
+increasing order of \(j\). At a step with \(p_j\ge P\) and
+\(\pi_j\le b_j\), draw the digit uniformly from those avoiding the
+entire group \(A_j\). Call this a \emph{restricted} step. There
+is always an available digit since \(b_j<1\).
+All other steps use an ordinary uniform digit, including every
+step with \(p_j<P\). Throughout, \(\pi_j\) means the fraction
+computed with the original uniform current digit, evaluated at
+the history in question.
+
+\subsection{The exceptional events under the original law}
+
+Let \(\mathcal B\) be the event that some step with \(p_j\ge P\)
+has \(\pi_j>b_j\) and actually produces a hit. Then
+\begin{equation}\label{pr:bad}
+                    \mathbb P(\mathcal B)=o(1).
+\end{equation}
+To see this, first take \(p_j\ge H_N\). A threshold violation implies
+\(R_{p_j}(T_j)>2m_j/N+2/P\) by~\eqref{pr:pi}. By~\eqref{pr:var}
+and Chebyshev's inequality, the probability under \(\mathbb P\)
+of any such violation is bounded by
+\[
+ \frac{P^2}{4}\sum_{j:p_j\ge H_N}
+       \frac{m_j}{Np_j}\exp\big((\sqrt2+o(1))Z\big)
+ \le\exp\big((\sqrt2-a+o(1))Z\big)=o(1).
+\]
+Uniformity in~\eqref{pr:var} allows the sum over all steps.
+
+For \(P\le p_j<H_N\), we have \(m_j\le h\). On \(\{\pi_j>b_j\}\),
+the inequality \(b_j\ge2/p_j\) gives
+\(\pi_j^2-\pi_j/p_j\ge b_j\pi_j/2\). This quadratic expression
+is nonnegative everywhere, since \(\pi_j\) is a multiple of
+\(1/p_j\). By~\eqref{pr:twoeq},
+\[
+ \begin{aligned}
+ \sum_{j:P\le p_j<H_N}
+     \mathbb P(\{\pi_j>b_j\}\cap E_j^*)
+ &=\sum_{j:P\le p_j<H_N}
+       \mathbb E_{\mathbb P}[\mathbf 1_{\{\pi_j>b_j\}}\pi_j]\\
+ &\le\sum_{j:P\le p_j<H_N}\frac{8m_j^2}{b_jN^2}
+ \le\frac{4Ph}{N}=o(1).
+ \end{aligned}
+\]
+The first equality uses measurability of the threshold decision
+before the current digit is read. This proves~\eqref{pr:bad}.
+
+\subsection{The cost of changing the law for one speed}
+
+For a fixed \(v\), a digit at position \(i\) is \emph{effective}
+if \(a_i>\nu_{p_i}(v)\). All other digits change its phase by
+integers. Define
+\[
+             e_u(v)=\frac{D_u}{\gcd(D_u,v)}
+                   =\prod_{\substack{i\ge u\\i\ {\rm effective}}} p_i .
+\]
+Under the original product law the phase increment contributed
+by positions \(i\ge u\) is uniform on the subgroup of order
+\(e_u(v)\). Indeed, for each prime \(p\), the exponents \(a_i\)
+in this suffix with \(p_i=p\) range once each from
+\(\nu_p(D_u)\) down to one. After multiplying by \(v\), the
+effective digits give all residues modulo
+\(p^{(\nu_p(D_u)-\nu_p(v))_+}\) equally often, since the part
+of \(v\) coprime to \(p\) is a unit. The subgroups for different
+primes have coprime orders. For \(v\in A_j\) there are no
+effective digits after \(j\).
+
+\begin{lemma}[One speed under the changed law]\label{pr:density}
+There is a constant \(K=K(\delta)\ge1\), independent of the
+speeds and the number of steps, with the following properties.
+For \(v\in A_j\) and \(1\le u\le j\),
+\begin{align}
+ \mathbb Q(E_v\mid\mathcal F_{u-1})&\le 3K/N
+             &&\text{if }e_u(v)\ge N, \label{pr:conditional}\\
+ \mathbb Q(E_v)&\le 3K/(Ng). &&\label{pr:unconditional}
+\end{align}
+Both bounds hold if the current digit at \(j\) is read uniformly
+without restriction, with the earlier digits sampled under
+\(\mathbb Q\).
+\end{lemma}
+
+\begin{proof}
+If \(e_u(v)\ge N\), take the shortest suffix ending at \(j\) for
+which the product of the effective primes is at least \(N\).
+It starts no earlier than \(u\). If \(e_1(v)<N\) and we seek
+the unconditional bound, use all the digits up to \(j\).
+In either case there are at most
+\[
+                         k=\left\lceil\frac{\log N}{\log P}\right\rceil
+\]
+effective digits of prime at least \(P\) in the chosen segment.
+Indeed, for the shortest suffix, removing its first digit makes
+the product less than \(N\). In the other case the product is
+already less than \(N\).
+
+Fix the history before the segment. Relative to a uniform digit
+the conditional density at step \(i\) is at most
+\((1-b_i)^{-1}\) if \(p_i\ge P\), and equals one for \(p_i<P\).
+For each effective digit the same upper bound holds after
+averaging over the intervening ineffective digits. This follows
+by conditioning first on the complete past and then on the
+smaller history consisting only of the earlier effective digits
+in the segment and the history before it. The chain rule now
+bounds the joint density of the effective digits with respect to
+their uniform product law.
+
+In fact, over the effective \(i\) in the segment with \(p_i\ge P\),
+\[
+  \sum_i b_i\le 2\sum_{i=1}^s m_i/N+2k/P\le 2+2k/P .
+\]
+Since \(k/P\to1\) and \(-\log(1-y)\le y/\delta\) for
+\(0\le y\le1-\delta\), the density is at most
+\(K=\exp(6/\delta)\) for all sufficiently large \(N\). Reading
+digit \(j\) without restriction respects the same bounds.
+
+In the first case, the uniform subgroup of order at least \(N\)
+gives a hit probability at most \(2/N+1/N\) for every fixed
+history before the segment. Multiplying by \(K\) and averaging
+back to \(\mathcal F_{u-1}\) gives~\eqref{pr:conditional}.
+Taking \(u=1\) gives~\eqref{pr:unconditional} whenever
+\(e_1(v)\ge N\). Otherwise all effective digits are included,
+and the initial law of \(t\) has density at most \(1/g\).
+The original unconditional hit probability is \(2/N\), giving
+the bound \(2K/(Ng)\) in this last case.
+\end{proof}
+
+\subsection{The primes below the cutoff}
+
+We next prove
+\begin{equation}\label{pr:small}
+   \mathbb Q\bigl(\text{all groups with }p_j<P
+                   \text{ avoid at }t'\bigr)\ge 2^{-B}-o(1)
+\end{equation}
+with \(B=\lceil12K\rceil+2\). Partition the ordered steps into
+consecutive blocks so that each block has
+\(\sum_{j:p_j<P}m_j\le N/(6K)\), counting only steps in that
+block. Use a greedy partition, making each block as long as
+possible. Since \(m_j\le h=o(N)\) whenever \(p_j<P\), every
+completed block except possibly the last has this sum greater
+than \(N/(12K)\) for large \(N\). There are at most \(B\) blocks.
+
+For each prime \(p<P\), designate its first
+\(\lceil\log N/\log p\rceil\) occurrences in each block as early
+steps, or all its occurrences there if fewer. A block has
+\(O(P^2/\log P)\) early steps. To justify the prime count used here,
+for integers \(d\ge2\) the product of primes in \((d,2d]\) divides
+\(\binom{2d}{d}\le4^d\). There are \(O(d/\log d)\) such primes.
+Summing this estimate over dyadic intervals above \(\sqrt P\)
+and counting integers below \(\sqrt P\) gives \(O(P/\log P)\)
+primes up to \(P\). The early steps therefore number at most
+\[
+ O\left(\sqrt P\log N+\frac{P}{\log P}
+                  \left(1+\frac{2\log N}{\log P}\right)\right)
+        =O(P^2/\log P)
+\]
+per block. Their total number of deleted speeds over all blocks is
+\(O_\delta(hP^2/\log P)=o(N)\) by~\eqref{pr:hcond}. By
+\eqref{pr:unconditional} and \(g\ge g_0\), the chance under
+\(\mathbb Q\) of any hit in an early step is \(o(1)\).
+
+Consider a remaining step \(j\) with \(p_j=p<P\) in a block
+starting at \(u\). For each \(v\in A_j\), every earlier occurrence
+of \(p\) in the block is effective, since its exponent exceeds
+\(a_j-1=\nu_p(v)\). Thus \(e_u(v)\ge N\). Conditional on the
+history before this block, the union bound and
+\eqref{pr:conditional} give a probability at most
+\(3K N^{-1}N/(6K)=1/2\) of any hit in these remaining steps.
+The preceding blocks' hits are measurable at this time.
+Iterating the conditional estimate gives probability at least
+\(2^{-B}\) of avoiding all the remaining steps with primes below
+\(P\). Subtracting the unconditional error for early steps
+proves~\eqref{pr:small}.
+
+\subsection{Return to the original probability}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{pr:peel}]
+The likelihood of a path under \(\mathbb Q\) relative to its
+original law is zero off the allowed paths. On the allowed paths
+it equals \(e^L/g\), where
+\[
+                L=\sum_{j\ {\rm restricted}}-\log(1-\pi_j).
+\]
+Indeed, the initial conditioning costs \(1/g\), and each
+restricted digit is uniform on a fraction \(1-\pi_j\) of the
+possible values. By the last assertion of Lemma~\ref{pr:density},
+\[
+ \mathbb E_{\mathbb Q}\pi_j
+      \le\sum_{v\in A_j}\frac{3K}{Ng}.
+\]
+This expectation uses the history under \(\mathbb Q\) and a fresh
+uniform digit in computing the conditional probability.
+Consequently
+\[
+ \mathbb E_{\mathbb Q}L
+ \le \delta^{-1}\sum_{j:p_j\ge P}\mathbb E_{\mathbb Q}\pi_j
+ \le 3K/(\delta g_0)=:C_0 .
+\]
+Set \(T=2^{B+2}C_0\). Markov's inequality gives
+\(\mathbb Q(L>T)\le2^{-B-2}\). On the other hand,
+\[
+ \mathbb Q(\mathcal B\cap\{L\le T\})
+         \le e^T\mathbb P(\mathcal B)/g_0=o(1)
+\]
+by~\eqref{pr:bad}. Combining these estimates with~\eqref{pr:small}
+leaves \(\mathbb Q\)-probability at least \(2^{-B-1}\) for large
+\(N\) on paths with \(L\le T\) that avoid all the speeds.
+Indeed, \(A_0\) and the restricted groups avoid by construction.
+A hit in any other group with \(p_j\ge P\) would belong to
+\(\mathcal B\). All of these checks use the same time \(t'\).
+
+Returning to \(\mathbb P\) yields~\eqref{pr:implication} with
+\[
+                     F(\delta,g_0)=g_0 e^{-T}2^{-B-1}.
+\]
+If \(G_N(V)\to0\) while \(G_N(W)\) stays bounded below by a positive
+constant on a subsequence, this implication gives a contradiction.
+The converse follows from \(G_N(V)\le G_N(D_1W)=G_N(W)\).
+\end{proof}
+\section*{Research status and AI assistance}
+
+This is an independent research project by Jiaxuan Ren. OpenAI
+models assisted with the mathematical arguments, searches for
+counterexamples, computational checks, separate internal reviews
+and the writing of this note. The work has not been externally
+peer reviewed or formally verified. The affiliation identifies
+the author's university. No institutional endorsement or review
+by the university or OpenAI is implied.
+
+\begin{thebibliography}{1}
+\bibitem{base}
+J.~Ren,
+\emph{Arithmetic Structure and Height Bounds in the Lonely Runner
+Conjecture}, independent research manuscript, edition 2.0 (2026),
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/8d789ee11fa8f16db5ca26dd60f407477e5c295a/proofs/main-theorem/10-representative.tex}{subsection \emph{A common denominator on one line}}.
+\bibitem{dispersed}
+J.~Ren, \emph{Triple dilation and dispersed speeds in the lonely
+runner problem}, independent research manuscript (2026),
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/8d789ee11fa8f16db5ca26dd60f407477e5c295a/papers/dispersed.tex}{Appendix A, Sections A.1 and A.2}.
+\end{thebibliography}
+\end{document}

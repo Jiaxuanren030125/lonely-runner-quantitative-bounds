@@ -1,0 +1,837 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Conditional Poisson comparison for integer speeds}
+\begin{document}
+\TitleNote{PROBABILITY}
+ {Conditional Poisson comparison for integer speeds}
+ {Conditional Poisson comparison\\for integer speeds}
+\hypersetup{pdfsubject={Independent research on the Lonely Runner Conjecture}}
+\begingroup
+\newcommand{\pcE}{\mathbb E}
+\newcommand{\pcP}{\mathbb P}
+\newcommand{\pcT}{\mathbb T}
+\newcommand{\pcTV}{d_{\mathrm{TV}}}
+\newcommand{\pcL}{\mathcal L}
+\newcommand{\pcPois}{\operatorname{Pois}}
+\newcommand{\pcVar}{\operatorname{Var}}
+\newcommand{\pcLCM}{\operatorname{lcm}}
+
+\begin{abstract}
+For a finite set of integer speeds, a hit means a return to within
+\(1/N\) of the starting point. We condition on a common phase that
+determines the hits of all speeds divisible by a given least common
+multiple. If each defining modulus misses few speeds, we obtain a
+one-sided comparison of the remaining hit count with a Poisson variable
+of the same conditional mean. The bound controls all integer thresholds
+at once. When a sum over coincident centres tends to zero as well, we
+obtain convergence in mean conditional total variation, including joint
+counts in fixed intervals of signed error. In an integer construction
+the count converges to a Poisson law of mean two, yet the full hit list
+stays far from every conditionally independent model. We also give an
+explicit necessary condition on prime valuations in a near cover.
+\end{abstract}
+
+\noindent{\small\color{muted}AI systems assisted with derivations,
+checking and writing. The arguments have not been formally verified.
+No institutional review or endorsement is implied.\par}
+
+\section{Conditional hit counts}\label{pc:setup}
+
+Let \(V\) consist of \(n\le N\) distinct positive integer speeds, with
+\(N\ge8\) an integer. The runners and the stationary observer all start
+together, so there are \(n+1\) participants. The speeds may have an
+arbitrary common divisor and arbitrary size. Take \(t\) uniform on
+\(\pcT=\mathbb R/\mathbb Z\). Write \(\|x\|\) for distance to the nearest
+integer and put
+\[
+ H_v=\mathbf 1_{\{\|vt\|\le 1/N\}},\qquad
+ G_N(A)=\pcP(H_v=0\text{ for every }v\in A),\qquad
+ L(v,w)=\frac{\max(v,w)}{\gcd(v,w)}.
+\]
+We keep \(N\) fixed on passing to subsets. A near cover is a sequence
+with \(N\to\infty\) and \(G_N(V)\to0\). For \(N=n+1\) the Lonely Runner
+Conjecture asks for one time with every distance at least \(1/N\).
+Our avoidance event uses strict inequalities, so its measure can vanish
+even when the desired time exists. The general conjecture remains open.
+
+For any integer \(q\ge2\), let \(U_q=\{v\in V:q\nmid v\}\). Given a
+finite family \(\mathcal D\) of such integers, define
+\[
+ \begin{aligned}
+ D&=\pcLCM_{q\in\mathcal D}q,&
+ m&=\max_{q\in\mathcal D}|U_q|,&
+ s&=Dt\bmod 1,\\
+ V_0&=\{v\in V:D\mid v\},&
+ X&=V\setminus V_0,& r&=|X|.
+ \end{aligned}
+\]
+Use \(D=1,m=0\) for the empty family. The sets \(U_q\) can overlap
+arbitrarily. The phase \(s\) determines every hit in \(V_0\). Given
+\(s\in[0,1)\), the original time is \((s+j)/D\) with \(j\) uniform
+modulo \(D\). We count every hit in \(X\), including repetitions of a
+centre by different speeds. Write
+\[
+ \begin{gathered}
+ K=\sum_{v\in X}H_v,\qquad
+ \lambda(s)=\pcE(K\mid s),\qquad
+ \ell=\pcE K=2r/N,\\
+ \epsilon=\frac mN\left(5+\log\frac Nm\right),\qquad
+ h=\frac1N\sum_{\substack{v,w\in X\\v\ne w}}\frac1{L(v,w)} .
+ \end{gathered}
+\]
+Set \(\epsilon=0\) when \(m=0\). The sum in \(h\) uses ordered pairs.
+For \(P_x\) of law \(\pcPois(x)\) and \(j\ge1\), set
+\(F_j(x)=\pcE(P_x-j)_+\), where \(u_+=\max(u,0)\).
+Total variation \(\pcTV\) is the supremum of the absolute probability
+difference over events. For a discrete law this equals half the sum
+of the absolute mass differences.
+
+\begin{theorem}[Conditional comparison]\label{pc:main}
+The simultaneous one-sided bound is
+\begin{equation}\label{pc:stops}
+ \pcE_s\sum_{j\ge1}
+   \left(F_j(\lambda(s))-\pcE((K-j)_+\mid s)\right)_+
+ \le \epsilon .
+\end{equation}
+In addition,
+\begin{align}
+ \pcVar\lambda(s)&\le 2h+2\epsilon, \label{pc:var}\\
+ \pcE_s\pcTV\big(\pcL(K\mid s),\pcPois(\ell)\big)
+   &\le 2h+4\epsilon+\sqrt{2h+2\epsilon}. \label{pc:count}
+\end{align}
+\end{theorem}
+
+The functions \(k\mapsto(k-j)_+\) are the elementary convex tests on
+the nonnegative integers. After subtracting an affine function, every
+convex test with second differences in \([0,1]\) is a sum of these
+functions with coefficients in \([0,1]\). The affine terms cancel
+when the two means agree. Thus \eqref{pc:stops} is a quantitative
+one-sided form of convex order, with the test allowed to depend on
+\(s\). It applies even when \(h\) is large. All conditional errors in
+this paper are averaged over \(s\).
+
+\begin{corollary}[Avoidance]\label{pc:avoid}
+With \(g=G_N(V_0)\),
+\begin{equation}\label{pc:weak}
+ G_N(V)\ge g\exp(-\ell/g)-\epsilon ,
+\end{equation}
+where the first term is zero at \(g=0\). If \(m=o(N)\), then
+\(G_N(V)\to0\) if and only if \(G_N(V_0)\to0\). If in addition
+\(h=o(1)\), then \(G_N(V)=g e^{-\ell}+o(1)\).
+\end{corollary}
+\begin{proof}
+The identity \((k-1)_+=k-1+\mathbf1_{\{k=0\}}\) gives, from
+\eqref{pc:stops},
+\[
+ \pcE_s\big(e^{-\lambda(s)}-\pcP(K=0\mid s)\big)_+\le\epsilon .
+\]
+Restrict to the event of avoidance by \(V_0\), which is measurable
+in \(s\). For \(g>0\) the conditional average of \(\lambda\) on that
+event is at most \(\ell/g\). Jensen's inequality proves
+\eqref{pc:weak}. Use \(0\le\ell\le2\) and \(G_N(V)\le g\) for the
+equivalence. Applying \eqref{pc:count} to the zero event on the same
+set of phases gives the last claim.
+\end{proof}
+
+\paragraph{Relation to the earlier denominator argument.}
+The qualitative equivalence already follows from the common denominator
+lemma in \cite{base}. To see this, reduce each \(v/D=a_v/d_v\).
+For any prime \(p\mid D\), the speeds with \(p\mid d_v\) all belong
+to \(U_q\) for a defining \(q\) carrying the full power of \(p\) in
+\(D\). There are at most \(m\) of them. For \(m/N<\zeta<1\), the
+frequency rule in that proof takes \(Q_0=1\), retaining exactly
+\(V_0\), and gives \(g e^{-4/g}\le G_N(V)+8\zeta\). That proof already
+replaces a shared prime coordinate by an independent copy for each
+selected speed. Here we estimate the change for a class of functions
+of the hit vector. The geometric estimate below gives a cost
+\(4/N^2\) per relevant pair for the avoidance test. We give all
+arguments for the present results, including \eqref{pc:weak},
+independently of the earlier lemma.
+
+\section{Two intervals and one replacement}\label{pc:geometry}
+
+For a speed \(v\) read at time \(t+\sigma\), a hit of half-width
+\(B/N\) has centre \(i/v-\sigma\) on the time circle, with \(i\) the
+nearest integer to \(v(t+\sigma)\). Here \(B>0\) and \(2B<N\).
+The corresponding interval in time has half-width \(B/(Nv)\).
+Centres are always compared modulo one.
+
+\begin{lemma}[Averaging a shifted pair]\label{pc:pair}
+Suppose the pair \((\sigma,\tau)\) is independent of \(t\) and
+\(\sigma-\tau\) is uniform on a finite subgroup of \(\pcT\), possibly
+the trivial subgroup. For \(v,w\) read at \(t+\sigma,t+\tau\), the
+probability of two hits of half-width \(B/N\) with distinct centres is
+at most \(4B^2/N^2\). For any fixed shifts the contribution of equal
+centres is at most \(2B/(NL(v,w))\), with equality for equal shifts.
+\end{lemma}
+
+\begin{proof}
+Let \(W(x)\) be the length of intersection of two real intervals of
+half-widths \(B/(Nv)\) and \(B/(Nw)\) whose centres differ by \(x\).
+It is even, nonincreasing for \(x\ge0\), and
+\(\int_{\mathbb R} W=4B^2/(N^2vw)\) by integration in either order.
+If the subgroup has order \(H\), the differences
+\(i/v-j/w-a/H\), with the indices taken modulo \(v,w,H\), give
+equal multiplicity to each point of the grid of order
+\(J=\pcLCM(v,w,H)\). Indeed this is the image of a homomorphism and
+the three grid generators generate that subgroup. Summing over the
+two centre indices and averaging over \(a\) gives weight \(vw/J\)
+per grid point. Periodizing \(W\) and excluding integer differences
+gives
+\[
+ \frac{vw}{J}\sum_{\substack{i\in\mathbb Z\\J\nmid i}} W(i/J)
+ \le vw\int_{\mathbb R} W.
+\]
+The inequality follows by upper bounding the positive and negative
+parts of the sum separately by integrals, using monotonicity away
+from zero. For fixed shifts the equation for equal centres has
+either no solutions or \(\gcd(v,w)\) solutions modulo \(v,w\),
+by the same homomorphism with two generators. Each intersection
+then has length \(2B/(N\max(v,w))\).
+\end{proof}
+
+\subsection{Choosing separate prime powers}
+
+We first allow a general choice of speeds and prime powers. For some
+\(A\subseteq V\), assign to each \(v\in A\) a nonempty finite set
+of primes \(\mathcal P_v\). For \(p\in\mathcal P_v\), choose
+\(k(v,p)>\nu_p(v)\), where \(\nu_p\) is the prime valuation, and
+put \(q(v,p)=p^{k(v,p)}\). In this subsection \(D'\) is any common
+multiple of the chosen powers and \(s'=D't\bmod1\).
+
+Starting from the original time \(t\), add to the time of speed \(v\)
+alone an independent uniform shift \(z_{v,p}/q(v,p)\) for every
+assignment. The integer \(z_{v,p}\) is uniform modulo \(q(v,p)\).
+All the shifts and \(t\) are independent. Process one prime at a time,
+in nonincreasing order of exponent for that prime. Write \(H^*\) for
+the final vector of hit indicators at half-width \(1/N\), including
+unchanged speeds, and set
+\begin{equation}\label{pc:charge}
+ \mathcal C=\sum_{v\in A}\sum_{p\in\mathcal P_v}
+   \big(|U_{q(v,p)}|-1-c(v,p)\big).
+\end{equation}
+Here \(c(v,p)\) counts earlier assignments for this same prime whose
+speeds belong to the \emph{current} set \(U_{q(v,p)}\). An earlier
+speed already divisible by \(q(v,p)\) gives no deduction.
+
+For a real function \(\Phi\) of a binary vector, write
+\(\partial_v\Phi\) for its value with coordinate \(v\) set to one
+minus its value with that coordinate set to zero.
+
+\begin{lemma}[Supermodular tests]\label{pc:step}
+For bounded measurable \(\Phi_{s'}\) on \(\{0,1\}^V\) with
+\(0\le\partial_v\partial_w\Phi_{s'}\le C\) for all distinct \(v,w\),
+\begin{equation}\label{pc:super}
+ \pcE\Phi_{s'}(H^*)-\pcE\Phi_{s'}(H)
+ \le \frac{4C\mathcal C}{N^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the assignment \((v,p)\) with \(q=p^k\). Temporarily
+replace the common time by \(t+z/q\), with \(z\) a new uniform
+residue. This preserves the law before this step, including \(s'\).
+Every earlier assignment at this prime had modulus \(p^{k'}\) with
+\(k'\ge k\). Its private residue absorbs the extra shift by adding
+\(p^{k'-k}z\) modulo \(p^{k'}\). Conditional on \(z\) these translations
+are bijections, so the transformed private residues are independent
+of one another, of \(z\), and of the other variables. The new shift
+in row \(v\) now amounts to replacing its \(z\) by an independent
+uniform residue, since \(z+z_{v,p}\) is uniform independently of \(z\).
+This represents exactly the law after the step.
+
+Fix all variables other than the two uniform residues. Let \(A_v\)
+be the set of labels giving a hit in row \(v\), and let \(x(a)\)
+be the vector of other hits under label \(a\). Put
+\(f=\partial_v\Phi_{s'}\). The increment in conditional expectation
+is
+\[
+ \frac1{q^2}\sum_{\substack{a\in A_v\\b\notin A_v}}
+           \big(f(x(b))-f(x(a))\big).
+\]
+Indeed the terms independent of the \(v\)-th bit cancel after
+averaging, and terms with both labels in \(A_v\) cancel by exchange.
+By changing the other coordinates one at a time, each summand is at
+most \(C\) times the number of rows \(w\) with
+\(x_w(a)=0,\ x_w(b)=1\). Such a row still reads the shared residue,
+and \(q\nmid w\). The number of eligible rows other than \(v\) is
+\(|U_q|-1-c(v,p)\).
+
+For each such \(w\), denote the remaining shifts in the two rows by
+\(\sigma_v,\sigma_w\). Their denominators are prime to \(p\). The hit
+of \(v\) under \(a\) and that of \(w\) under \(b\) must have distinct
+centres. Otherwise for some integers \(i,j\),
+\[
+ \frac{i}{v}-\frac{j}{w}
+ \equiv \sigma_v-\sigma_w+\frac{a-b}{q}\pmod1 .
+\]
+The reduced denominator of \((a-b)/q\) is a power of \(p\) dividing
+\(p^{\max(\nu_p(v),\nu_p(w))}\). Consequently it divides \(v\) or
+\(w\). The corresponding row would have the same phase at both
+labels, contrary to the opposite hit indicators.
+
+Drop the other restrictions on \(a,b\) while retaining the two hits
+and distinct centres. In the resulting average, \(a,b\) are independent
+uniform residues. The shift difference
+\(\sigma_v-\sigma_w+(a-b)/q\) is uniform on a finite subgroup, since
+it is a sum of independent uniform cyclic variables with signs.
+It is independent of \(t\). Lemma~\ref{pc:pair} now gives \(4/N^2\)
+per eligible row. This last averaging includes \(t\), and hence \(s'\).
+Summing the increments proves \eqref{pc:super}.
+\end{proof}
+
+\subsection{The special choice for conditional counts}
+
+Return to the notation of Section~\ref{pc:setup}. For \(p\mid D\)
+let \(q_p=p^{\nu_p(D)}\). Some member of \(\mathcal D\) is a
+multiple of \(q_p\), hence \(|U_{q_p}|\le m\). For every \(v\in X\)
+choose one \(q_v=q_p\) that does not divide \(v\). Use the preceding
+construction with \(A=X\), \(D'=D\) and these single assignments.
+Put
+\[
+ e_v=\frac{q_v}{\gcd(v,q_v)},\qquad
+ \Delta=\frac4{N^2}\sum_{v\in X}(|U_{q_v}|-1).
+\]
+Then \eqref{pc:super} is bounded by \(C\Delta\). Conditional on the
+continuous \(t\), the final indicators in \(X\) are independent, with
+success probabilities \(\pi_v(t)\). Their phases range over translates
+of grids of order \(e_v\ge p\). We have
+\begin{equation}\label{pc:pi}
+ \pi_v\le 2/N+1/e_v,\qquad
+ \pcE\pi_v=2/N,\qquad
+ \pcE(\Lambda\mid s)=\lambda(s),\qquad
+ \Lambda=\sum_{v\in X}\pi_v.
+\end{equation}
+For the conditional identity, each individual shift permutes the
+\(D\) possible times given \(s\), preserving their uniform law.
+Independence given \(t\) therefore gives a mixture of product laws
+when only \(s\) is given.
+
+Let \(b=\tfrac12\sum_{v\in X}\pcE\pi_v^2\). Then
+\begin{equation}\label{pc:small}
+ \Delta+b\le\epsilon .
+\end{equation}
+Indeed, if \(m>0\), put \(T=N/m\). Each prime is assigned to at most
+\(m\) rows. Hence
+\[
+ \sum_{v\in X}\frac1{e_v}
+ \le m\sum_{p\le T}\frac1p+\frac rT
+ \le m\log T+m ,
+\]
+where the middle sum is over primes and can be enlarged to all
+integers from two to \(\lfloor T\rfloor\). By \eqref{pc:pi},
+\(b\le 2r/N^2+N^{-1}\sum_v1/e_v\). Together with
+\(\Delta\le4r(m-1)/N^2\) and \(r\le N\), this proves
+\eqref{pc:small}. When \(m=0\), \(X\) is empty and the claim is
+immediate.
+
+\section{From convex tests to total variation}\label{pc:convex}
+
+\begin{proof}[Proof of Theorem~\ref{pc:main}]
+Choose arbitrary measurable coefficients \(a_j(s)\in[0,1]\) and put
+\(\varphi_s(k)=\sum_{j\ge1}a_j(s)(k-j)_+\).
+Its second forward difference at \(k\) is \(a_{k+1}(s)\), and
+\(0\le\varphi_s(k)\le\binom{k}{2}\). Lemma~\ref{pc:step} applied to
+\(\Phi_s(H)=\varphi_s(K)\) bounds the increment under all replacements
+by \(\Delta\).
+
+Now condition on \(t\). Replace each independent Bernoulli variable
+by an independent Poisson variable of the same mean \(\pi_v\). For
+the sum \(k\) of the other variables and an integer \(z\ge0\),
+\[
+ 0\le\varphi_s(k+z)-\varphi_s(k)
+      -z\big(\varphi_s(k+1)-\varphi_s(k)\big)\le\binom z2 .
+\]
+This follows by summing the bounds on the second differences.
+The remainder vanishes at zero and one, and its expectation for the
+new variable is at most \(\pi_v^2/2\). The new sum has Poisson law
+with mean \(\Lambda\), by multiplying probability generating functions.
+After integration,
+\[
+ \pcE\sum_{j\ge1}a_j(s)
+          \big(F_j(\Lambda)-(K-j)_+\big)\le\Delta+b .
+\]
+Differentiation of the Poisson series gives
+\(F_j'(x)=\pcP(P_x\ge j)\) and
+\(F_j''(x)=\pcP(P_x=j-1)\ge0\). The series and its derivatives
+converge uniformly on bounded intervals. Conditional Jensen and
+\eqref{pc:pi} allow \(F_j(\Lambda)\) to be replaced by
+\(F_j(\lambda(s))\) on the left. Choose \(a_j(s)\) to indicate a
+positive difference after conditioning on \(s\). This proves
+\eqref{pc:stops} by \eqref{pc:small}. The two nonnegative sums before
+subtraction are integrable by the second moment bound for the
+respective random variables.
+
+For the two-sided estimate, put \(R_0=0\) and
+\[
+ R_j(s)=\pcE((K-j)_+\mid s)-F_j(\lambda(s)),\qquad j\ge1.
+\]
+By Lemma~\ref{pc:pair} with zero shifts,
+\begin{equation}\label{pc:factorial}
+ \pcE\binom K2\le \frac{2r(r-1)}{N^2}+h
+              =\frac{\ell^2}{2}+h-\frac{2r}{N^2}.
+\end{equation}
+Since \(\sum_{j\ge1}(k-j)_+=\binom k2\),
+\[
+ \pcE\sum_{j\ge1}R_j
+ =\pcE\binom K2-\tfrac12\pcE\lambda^2
+ \le h-\tfrac12\pcVar\lambda .
+\]
+The sum of the negative parts has expectation at most \(\epsilon\)
+by \eqref{pc:stops}. This proves \eqref{pc:var} and
+\(\pcE\sum_{j\ge1}|R_j|\le h+2\epsilon\).
+
+Given \(s\), the laws of \(K\) and \(P_{\lambda(s)}\) have equal
+means. Their mass difference at \(k\ge1\) is
+\(R_{k-1}-2R_k+R_{k+1}\), and at zero it is \(R_1\).
+Consequently their total variation is at most
+\(2\sum_{j\ge1}|R_j|\). Two Poisson laws of means \(x\le y\) can
+be coupled by adding an independent \(P_{y-x}\). They then differ
+with probability \(1-e^{-(y-x)}\le y-x\). Taking
+\(\pcE|\lambda-\ell|\le\sqrt{\pcVar\lambda}\) proves
+\eqref{pc:count}.
+\end{proof}
+
+\begin{proposition}[The vector and its mixture]\label{pc:vector}
+Restrict the original and final vectors to \(X\). Then
+\begin{equation}\label{pc:mix}
+ \pcE_s\pcTV\big(\pcL(H\mid s),\pcL(H^*\mid s)\big)
+       \le 2h+4\epsilon .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For an arbitrary measurable test \(0\le\Psi_s\le1\) of the vector,
+the mixed second differences have absolute value at most two.
+Apply Lemma~\ref{pc:step} to
+\(2\binom K2+\Psi_s(H)\) with \(C=4\). The final count \(K^*\)
+satisfies
+\[
+ \pcE\binom{K^*}2=\tfrac12\pcE\Lambda^2-b
+                      \ge\tfrac12\ell^2-b .
+\]
+Using \eqref{pc:factorial} gives
+\(\pcE(\Psi_s(H^*)-\Psi_s(H))\le4\Delta+2h+2b\).
+On each fibre take the event where the final probability mass exceeds
+the original mass. This choice is measurable because the state space
+is finite. Equation~\eqref{pc:small} gives the claim.
+\end{proof}
+
+\section{Signed errors}\label{pc:marks}
+
+Keep the single choice \(q_v\) for each \(v\in X\). For fixed \(B>0\)
+assume \(N>2B\). A row read at time \(u\) gives the mark
+\[
+ M_v(u)=
+ \begin{cases}
+ N(vu-a),& |vu-a|\le B/N\text{ for an integer }a,\\
+ \varnothing,&\text{otherwise}.
+ \end{cases}
+\]
+The integer in the first case is unique. Let \(M\) be the vector
+of these marks for \(v\in X\) at the original time and \(M^*\) the
+vector at the final times. Retaining the signed error and the phase
+\(s\) also determines \(a\bmod (v/\gcd(v,D))\), since
+\[
+ Da\equiv vs-DM_v/N\pmod v .
+\]
+Indeed \(Du-s\) is an integer and subtraction of two possible
+solutions gives \(v\mid D(a-a')\). The complete integer \(a\)
+can change under a shift that preserves the phase of the row.
+
+\begin{proposition}[Comparison for exact marks]\label{pc:marked}
+Put
+\[
+ h_{\rm loc}=\frac1N\sum_{v\in X}
+       \sum_{w\in U_{q_v}\setminus\{v\}}\frac1{L(v,w)}\le h .
+\]
+Then
+\begin{equation}\label{pc:exact}
+ \pcE_s\pcTV\big(\pcL(M\mid s),\pcL(M^*\mid s)\big)
+ \le 16B^2m/N+8B h_{\rm loc}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the single-step representation of Lemma~\ref{pc:step}.
+Write \(y(a)\) for the current row's mark and \(x(a)\) for the
+vector of all other marks at label \(a\) modulo \(q=q_v\).
+For \(0\le\Psi_s\le1\) put
+\(f_y(x)=\Psi_s(y,x)-\Psi_s(\varnothing,x)\).
+The conditional change in the test under replacement is
+\[
+ q^{-2}\sum_{a,b\bmod q}
+       \big(f_{y(a)}(x(b))-f_{y(a)}(x(a))\big).
+\]
+This identity follows by cancelling the two averages with empty
+first mark. Each summand has magnitude at most two. A nonzero
+summand requires \(y(a)\ne\varnothing\) and some other row \(w\)
+whose mark changes. This row still reads the shared label,
+\(w\in U_q\), and its mark is nonempty at \(a\) or \(b\).
+
+For each of these two possibilities, drop the change requirement.
+The shift difference is uniform on a finite subgroup even when the
+two labels agree by construction, since in that case the common
+shift cancels. By Lemma~\ref{pc:pair}, each possibility costs at
+most \(4B^2/N^2+2B/(NL(v,w))\). Counting both possibilities and
+the factor two for the test, then summing over the eligible rows
+and steps, proves \eqref{pc:exact}. To justify the supremum in
+total variation, enumerate the finitely many atoms on each fibre
+by \(j\bmod D\) and the private residues. They are measurable
+functions of \(s\). Equality of atoms is measurable, so one may
+sum the masses of coinciding atoms and select the atoms with
+positive mass difference measurably.
+\end{proof}
+
+\begin{theorem}[Counts in fixed intervals]\label{pc:bins}
+Let \(I_1,\ldots,I_k\subseteq[-B,B]\) be a fixed finite family of
+disjoint intervals of lengths \(u_1,\ldots,u_k\).
+Let \(K_j\) count the rows of \(X\) whose original marks fall in
+\(I_j\). If \(m=o(N)\) and \(h=o(1)\), then
+\begin{equation}\label{pc:intervals}
+ \pcE_s\pcTV\left(\pcL((K_j)_{j=1}^k\mid s),
+            \bigotimes_{j=1}^k\pcPois(r u_j/N)\right)=o(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Taking counts cannot increase total variation. By \eqref{pc:exact}
+we may work with \(M^*\). Given \(t\), let \(\pi_{vj}\) be the
+probability that row \(v\) falls in \(I_j\), and write
+\(\pi_v'=\sum_j\pi_{vj}\), \(\Lambda_j=\sum_v\pi_{vj}\).
+The grid argument of \eqref{pc:pi} gives
+\begin{equation}\label{pc:bmarks}
+ b_B=\sum_{v\in X}\pcE\big[(\pi_v')^2\big]
+ \le \frac{2B}{N}\sum_{v\in X}
+      \left(\frac{2B}{N}+\frac1{e_v}\right)=o(1),
+\end{equation}
+using the reciprocal sum in the proof of \eqref{pc:small}.
+For each row replace its single category, possibly empty, by
+independent Poisson counts of means \(\pi_{vj}\). The original
+total is Bernoulli of mean \(\pi_v'\), and the new total is Poisson
+of that mean. Conditional on total one the category distributions
+agree, as follows from the Poisson mass formula. The total variation
+cost is \(\pi_v'(1-e^{-\pi_v'})\le(\pi_v')^2\), by comparing the
+masses at zero, one and higher totals. Taking independent couplings
+of the rows and bounding the probability of any discrepancy gives
+average cost at most \(b_B\). The resulting counts given \(t\) are
+independent Poisson variables with parameters \(\Lambda_j\).
+
+We next show concentration of those parameters. Uniformity gives
+\(\pcE\Lambda_j=r u_j/N\). For \(v\ne w\),
+\begin{equation}\label{pc:offset}
+ \pcE(\pi_{vj}\pi_{wj})
+ \le u_j^2/N^2+u_j/(NL(v,w)).
+\end{equation}
+Indeed the product averages to the joint hit probability in the
+final model, by independence given \(t\). If \(I_j\) has midpoint
+\(\gamma\), the difference grid of Lemma~\ref{pc:pair} acquires
+an offset \(\gamma(1/v-1/w)/N\). The grid order \(J\) is at least
+\(\pcLCM(v,w)\). The real intersection length \(W\) for intervals of
+lengths \(u_j/(Nv),u_j/(Nw)\) obeys
+\[
+ \sum_{i\in\mathbb Z}W(a+i/J)\le J\int_{\mathbb R}W+\max W
+\]
+for every offset \(a\). Each positive superlevel set is an interval,
+containing at most \(J\) times its length plus one grid points.
+Integrating over the levels proves the inequality. Multiplying by
+\(vw/J\) and using \(\max W\le u_j/(N\max(v,w))\) yields
+\eqref{pc:offset}. Endpoints affect only a null set of original
+times.
+
+Expanding the variance gives
+\(\pcVar\Lambda_j\le b_B+u_jh=o(1)\).
+The Poisson increment coupling from Theorem~\ref{pc:main} replaces
+each parameter by its mean at total expected cost at most
+\(\sum_j\pcE|\Lambda_j-r u_j/N|=o(1)\).
+Averaging these couplings over the times in each fibre preserves
+\(s\) and proves \eqref{pc:intervals}.
+\end{proof}
+
+Theorem~\ref{pc:bins} counts the original rows, including equal
+centres. It fixes the number of intervals before taking the limit.
+On any one fibre the actual signed marks have finite support, which
+precludes a direct identification of their full law with a continuous
+Poisson process of positive intensity.
+
+\section{Two limits of the comparison}\label{pc:limitations}
+
+\subsection{The hit list can retain arithmetic constraints}
+
+\begin{theorem}[Failure of conditional product approximation]\label{pc:example}
+There are sets with \(n=N-1\), \(\gcd V=1\),
+\(\max V=O(N^4)\), \(X=V\), \(m=o(N)\) and \(h=o(1)\) for which
+\[
+ \pcE_s\pcTV\big(\pcL(K\mid s),\pcPois(2)\big)\longrightarrow0 .
+\]
+Yet if \(P_s=\pcL(H\mid s)\) and \(Q_s\) is the product of its
+individual marginals, then
+\begin{equation}\label{pc:lower}
+ \liminf_{N\to\infty}\pcE_s\pcTV(P_s,Q_s)\ge1-3e^{-2}.
+\end{equation}
+In fact no sequence of measurable product laws \(R_s\) on the rows
+has \(\pcE_s\pcTV(P_s,R_s)\to0\) along these sets.
+\end{theorem}
+
+\begin{proof}
+Let \(d\ge3\) tend to infinity. For each unordered pair of distinct
+groups \(a,b\in\{1,\ldots,d\}\) choose a distinct prime
+\(p_{ab}=p_{ba}>d\). These primes form \(\mathcal D\). Put
+\[
+ D=\prod_{a<b}p_{ab},\qquad f_a=\prod_{b\ne a}p_{ab},\qquad
+ n=dD,\qquad N=n+1 .
+\]
+Partition the indices \(1,\ldots,n\) into \(d\) groups of size \(D\).
+For \(i\) in group \(a\), take
+\[
+ b_i=1+(N^2+i)D,\qquad v_i=(D/f_a)b_i .
+\]
+Every \(b_i\) is coprime to \(D\), and for \(i\ne j\),
+\(\gcd(b_i,b_j)\mid i-j\) by subtraction. Thus the gcd of \(v_i,v_j\)
+is the product of the gcd of their two factors dividing \(D\) and
+\(\gcd(b_i,b_j)\). In particular \(L(v_i,v_j)>ND\).
+The speeds are distinct, \(h\le1/D\), and
+\(\max_i v_i=O(N^4)\). No prime of \(D\) divides all the speeds.
+Outside \(D\) this follows from coprimality of consecutive \(b_i\).
+Each \(p_{ab}\) misses exactly groups \(a,b\), giving \(m=2D=o(N)\)
+and \(X=V\). The count claim follows from \eqref{pc:count} and
+\(\ell\to2\).
+
+Given \(s\), a hit in row \(i\) of group \(a\) requires
+\[
+             \left\|\frac{b_i(s+j)}{f_a}\right\|\le\frac1N,
+             \qquad j\bmod D\text{ uniform}.
+\]
+Since \(2f_a<N\) and \(b_i\) is a unit modulo \(f_a\), this chooses
+at most one residue class modulo \(f_a\). The marginal
+\(\rho_i(s)\) is zero or \(1/f_a\), so \(\max_i\rho_i=o(1)\)
+uniformly. Call two rows compatible if each chooses a class and
+the classes agree modulo \(\gcd(f_a,f_b)\), using their respective
+groups \(a,b\). The same definition applies within a group.
+By the Chinese remainder theorem, simultaneous hits under \(P_s\)
+require compatibility, and for a compatible pair their probability
+is
+\[
+    \gcd(f_a,f_b)\rho_i\rho_j\ge d\rho_i\rho_j .
+\]
+For distinct groups the common factor contains \(p_{ab}\), and for
+one group it is \(f_a\).
+
+It follows that the expected number of compatible pairs selected
+under \(Q_s\), averaged over \(s\), is at most
+\(d^{-1}\pcE\binom K2=o(1)\) by \eqref{pc:factorial}. On the other
+hand, \(\sum_i\rho_i=\lambda(s)\to2\) in \(L^2\) by \eqref{pc:var}.
+Under \(Q_s\), the count is within \(\sum_i\rho_i^2\) of
+\(\pcPois(\lambda(s))\) in total variation, by the Bernoulli
+coupling used for \eqref{pc:bmarks}. The average error tends to
+zero since \(\pcE\sum_i\rho_i=\ell\). The event of at least two hits
+and no compatible hit pair is impossible under \(P_s\). Its average
+probability under \(Q_s\) tends to \(1-3e^{-2}\).
+This proves \eqref{pc:lower}.
+
+Suppose now that an arbitrary product law \(R_s\) gives vanishing
+average error. On a set of phases of measure \(1-o(1)\), its
+probability of at most ten hits exceeds \(1/2\), by the count
+convergence and the triangle inequality. On those phases its mean
+is below 30. Otherwise, writing the mean as \(x\ge30\), its variance
+is at most \(x\) and Chebyshev gives probability at most
+\(x/(x-10)^2\le30/400\) for at most ten hits. Thus its second
+moment is bounded on these phases.
+
+On each such fibre couple \(P_s,R_s\) by matching their common
+mass at each atom and pairing the residual masses independently.
+The probability of disagreement is their total variation.
+The sum of the absolute differences of the individual marginals
+is at most the expected sum of both hit counts on disagreement.
+The second moment under \(P_s\) is bounded on average by
+\eqref{pc:factorial}. Cauchy--Schwarz therefore gives an integral
+of \(o(1)\) for that sum of marginal differences on the good phases.
+Coupling the individual bits independently bounds
+\(\pcTV(Q_s,R_s)\) by this sum. The exceptional phases have measure
+\(o(1)\), contradicting \eqref{pc:lower}.
+\end{proof}
+
+\subsection{Coincident centres can change the count law}
+
+\begin{example}\label{pc:twins}
+Let \(n=2d\), \(N=2d+1\), and take \(d\) distinct primes
+\(p_i>N^2\). Use these as the moduli, set \(D=\prod_i p_i\), and
+take the two speeds \(D/p_i,2D/p_i\) for each \(i\).
+The speeds are distinct and \(m=2\). Each pair within a group has
+height two, while every pair between groups has height greater
+than \(N^2\). Hence \(h=d/N+o(1)\to1/2\).
+
+For a fixed \(s\), the phases of the first speeds in the groups are
+\((s+j)/p_i\bmod1\). They are independent by the Chinese remainder
+theorem. For a uniform continuous phase \(x\), at least one of
+\(\|x\|\le1/N,\ \|2x\|\le1/N\) occurs on two disjoint arcs of
+total length \(3/N\). The arc at zero has length \(2/N\), and the
+arc at \(1/2\) has length \(1/N\). The translated grid of order
+\(p_i\) changes this probability by at most \(4/p_i\), uniformly
+in \(s\), by counting grid points in intervals. Consequently
+\[
+ \pcP(K=0\mid s)=\prod_{i=1}^d(1-3/N+O(1/p_i))
+                \longrightarrow e^{-3/2}
+\]
+uniformly, since \(\sum_i1/p_i=o(1)\) and \(d/N\to1/2\).
+A Poisson law of the limiting mean two assigns mass \(e^{-2}\) to
+zero. Thus \(m=o(N)\) alone does not suffice for
+\eqref{pc:count} to have vanishing error.
+\end{example}
+
+\section{Valuation ranks in a near cover}\label{pc:ranks}
+
+The replacement argument also gives an avoidance bound when no
+divisibility condition is imposed on the background. Return to the
+general assignments of Section~\ref{pc:geometry}, with any
+\(A\subseteq V\). Put \(g_A=G_N(V\setminus A)\) and, for \(v\in A\),
+\[
+ E_v=\prod_{p\in\mathcal P_v}p^{k(v,p)-\nu_p(v)},\qquad
+ c_v=\frac{\lceil2E_v/N\rceil}{E_v},\qquad
+ \alpha_v=-\frac{\log(1-c_v)}{c_v}.
+\]
+
+\begin{proposition}[Choices for individual speeds]\label{pc:choices}
+With the charge \(\mathcal C\) of \eqref{pc:charge},
+\begin{equation}\label{pc:arb}
+ G_N(V)\ge
+ g_A\exp\left(-\frac{2}{Ng_A}\sum_{v\in A}\alpha_v\right)
+             -\frac{4\mathcal C}{N^2}.
+\end{equation}
+At \(g_A=0\) the first term is interpreted as zero.
+\end{proposition}
+\begin{proof}
+The full avoidance indicator \(\prod_{v\in V}(1-H_v)\) has mixed
+second differences in \([0,1]\), so Lemma~\ref{pc:step} bounds its
+increase by \(4\mathcal C/N^2\). Given \(t\), the shifts produce
+independent phase increments in \(A\). In row \(v\) the orders of
+the individual grids are powers of distinct primes, so their sum
+is uniform on the grid of order \(E_v\). The hit probability
+\(\pi_v(t)\) is at most \(c_v\) except when endpoints align, which
+happens only at finitely many \(t\). Also \(c_v\le1/2\), directly for
+\(E_v=2,3\) and by \(2/N+1/E_v\le1/2\) for \(E_v\ge4\).
+Concavity gives \(\log(1-\pi_v)\ge-\alpha_v\pi_v\). The unchanged
+background depends on \(t\) alone. For \(g_A>0\), apply Jensen on
+its avoidance event and use \(\pcE\pi_v=2/N\). The final avoidance
+is at least the first term of \eqref{pc:arb}, proving the claim.
+\end{proof}
+
+Define the smallest upper rank of a speed over all prime valuations by
+\[
+ d_v^\flat=\min_{p\ {\rm prime}}
+        \#\{w\in V:\nu_p(w)\le \nu_p(v)\},
+ \qquad z_A=N^{-2}\sum_{v\in A}(d_v^\flat-1).
+\]
+Ties are counted in full. Choose a prime attaining the minimum for
+each speed and use \(k(v,p)=\nu_p(v)+1\). The chosen power misses
+exactly \(d_v^\flat\) rows, so \(\mathcal C\le N^2z_A\).
+The power series of \(-\log(1-c)/c\) has nonnegative coefficients,
+so \(c_v\le1/2\) gives \(\alpha_v\le2\log2\).
+Proposition~\ref{pc:choices} yields
+\[
+ G_N(V)\ge g_A\exp\left(-\frac{4\log2\,|A|}{Ng_A}\right)-4z_A .
+\]
+A bound using the frequencies of the chosen primes gives the
+following stronger necessary condition.
+
+\begin{theorem}[Valuation ranks]\label{pc:valuation}
+For every \(A\subseteq V\),
+\begin{equation}\label{pc:rankineq}
+ G_N(V)\ge g_A\exp\left\{-\frac2{g_A}
+ \left(\frac{|A|}N+\sqrt{\frac{23}{100}
+             \left(2z_A+\frac1N\right)}+\frac4N\right)\right\}-4z_A .
+\end{equation}
+In particular, every near cover satisfies
+\begin{equation}\label{pc:ranklimit}
+ \liminf_{N\to\infty}N^{-2}\sum_{v\in V}(d_v^\flat-1)>0.02706 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(t_p\) count rows assigned to \(p\). Ordering them by increasing
+valuation, the \(i\)-th row has \(d_v^\flat\ge i\). Hence
+\(\sum_p t_p^2\le2N^2z_A+|A|\). For every prime put
+\[
+ h_p=-p\log(1-1/p)-1
+                     =\sum_{j\ge1}\frac{p^{-j}}{j+1}.
+\]
+For \(p\le N/2\) one has \(c_v=1/p\) and \(\alpha_v-1=h_p\).
+Summing first over the fifteen primes below 50 gives
+\[
+ \sum_p h_p^2
+ \le \frac1{192}+
+    \sum_{p<50}
+      \left(\sum_{j=1}^4\frac1{(j+1)p^j}
+                  +\frac1{6p^4(p-1)}\right)^2
+ <\frac{229215}{10^6}<\frac{23}{100}.
+\]
+For the first term use \(h_p\le1/(2(p-1))\) and bound the sum
+over integers at least 50 by the integral of \(1/(4x^2)\) from
+48 to infinity. The four-term truncation uses \(j+1\ge6\) in the
+remaining series. The displayed finite inequality follows by
+squaring and adding the indicated rational numbers.
+
+For \(p>N/2\), \(c_v\le4/N\), so
+\(\alpha_v-1\le c_v/(2(1-c_v))\le4/N\).
+Applying Cauchy--Schwarz to the smaller primes gives
+\[
+ \frac1N\sum_{v\in A}\alpha_v
+ \le\frac{|A|}N+\sqrt{\frac{23}{100}
+                   \left(2z_A+\frac1N\right)}+\frac4N .
+\]
+Substitution into \eqref{pc:arb} proves \eqref{pc:rankineq}.
+
+Now take \(A=V\), so \(g_A=1\). On a subsequence realizing
+\(x=\liminf z_V\), use \(n/N\le1\) and \(G_N(V)\to0\) to obtain
+\(4x\ge\exp(-2-2\sqrt{0.46x})\). At
+\(x_0=2706/100000\), put \(y=11157/100000\) and \(z=2+2y\).
+Then \(y^2>0.46x_0\), and direct rational evaluation gives
+\[
+ 4x_0e^z\le
+ 4x_0\left(\sum_{j=0}^{20}\frac{z^j}{j!}
+                   +\frac{z^{21}}{21!(1-z/22)}\right)
+ <\frac{999736}{10^6}<1 .
+\]
+The tail bound uses the ratio \(z/22\) after the first omitted term.
+Strict monotonicity of \(4x\exp(2+2\sqrt{0.46x})\) on \(x\ge0\)
+now proves \eqref{pc:ranklimit}.
+\end{proof}
+
+\begin{corollary}[A height inequality]\label{pc:height}
+Fix an integer \(1\le M<n\) and let \(W\) consist of the speeds
+divisible by every \(q\ge2\) with \(|U_q|\le M\). This is a finite
+family of moduli since each divides at least one speed. If \(W\)
+is nonempty, then for \(v\in W\),
+\[
+ (M+1)\log\frac{v}{\gcd W}
+   \le\sum_{w\in V}\log\frac{v}{\gcd(v,w)}
+   \le\sum_{w\in V}\log L(v,w).
+\]
+\end{corollary}
+\begin{proof}
+Put \(a_p=\min_{w\in W}\nu_p(w)\). The power \(p^{a_p+1}\)
+fails to divide at least one member of \(W\), so it misses at least
+\(M+1\) members of \(V\). Their valuations are at most \(a_p\).
+Hence
+\[
+ (M+1)(\nu_p(v)-a_p)
+ \le\sum_{w\in V}(\nu_p(v)-\nu_p(w))_+ .
+\]
+Multiply by \(\log p\) and sum. The second inequality follows from
+\(v\le\max(v,w)\).
+\end{proof}
+
+When \(M=o(N)\), Corollary~\ref{pc:avoid} transfers near coverage
+to this \(W\). The rank lower bound \eqref{pc:ranklimit} constrains
+the original speeds and makes no assertion about a universal lonely
+distance.
+
+\begin{thebibliography}{1}
+\bibitem{base}
+Jiaxuan Ren,
+\emph{Arithmetic Structure and Height Bounds in the Lonely Runner
+Conjecture}, research edition 2.0, 2026.
+See the \href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/8d789ee11fa8f16db5ca26dd60f407477e5c295a/proofs/main-theorem/10-representative.tex\#L280-L416}{common denominator lemma and proof},
+source label \texttt{base:columns}, revision \texttt{8d789ee11fa8}.
+\end{thebibliography}
+\endgroup
+\end{document}

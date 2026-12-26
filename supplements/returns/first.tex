@@ -1,0 +1,457 @@
+\section{Selecting the first return and treating small common divisors}
+\label{fr:section}
+
+A triple may pass the tests at many entries of its list. Counting its
+volume once at each such entry would overcount the main term.
+We assign the triple to its first successful entry. This choice couples
+the two slower speeds. We show that a planar lattice count reduces the
+coupling to a small exceptional set and a restriction on two separate
+lists. This reduction works for every value of the common divisor \(r\).
+
+\subsection{Comparing two entries of the same list}
+
+Fix the position of the fastest speed \(i\) in the ordered triple and
+write \(j,k\) for the slower speeds in their original order. An entry of
+the list at \(i\) includes its position, so repetitions cause no ambiguity.
+As in Lemma~\ref{lem:grid}, take representatives in \([0,i)\) and
+assume \(\xi<1/2\).
+Here an entry \(a\) is successful if
+\[
+                 0<\|av/i\|\le \xi \qquad (v=j,k).
+\]
+For now fix a successful entry, without imposing any condition on the
+earlier entries. Write \(g_0=\gcd(i,j,k)\),
+\(z=Z=i/g_0,\ x=j/g_0,\ y=k/g_0\), and \(r=\gcd(z,a)\).
+In the coordinates of that lemma, with
+\(P=z/r,\ Q=a/r,\ cP+dQ=1\), the nearest integers \(a_j,a_k\)
+at the auxiliary time \(a/i\) give
+\begin{align*}
+  (P a_j-Qx,P a_k-Qy)&=g(U,B),
+       &g&>0,\quad \gcd(U,B)=1,\\
+  b_x&=cx+d a_j, & b_y&=cy+d a_k,\\
+  x&=P b_x-dgU, & y&=P b_y-dgB .
+\end{align*}
+In particular \(UB\ne0\). The choice of \(c,d\) is fixed for \(P,Q\).
+For the comparison below fix \(i,a,g_0,g\) and a common bound
+\(F\ge \max(|U|,|B|)\) independent of the two slower speeds.
+
+\begin{lemma}[Earlier entries]\label{lem:first}
+Let \(\beta\) be an earlier entry and set
+\[
+ \lambda=\gcd(r,\beta),\qquad m_*=\frac r\lambda,\qquad
+ b'=\frac\beta\lambda,\qquad
+ \theta_\beta=\frac{b'dg}{P},\qquad R_\beta=m_*\xi .
+\]
+Consider the integer points in the closed parallelogram
+\[
+ \mathcal P_\beta=\{(u',n)\in\mathbb R^2:
+       |u'|\le F,\ |\theta_\beta u'-n|\le R_\beta\}.
+\]
+Let the rank be the dimension of their linear span.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item In rank two, each of the two lists contains at most
+\(24Fr\xi\) distinct slower speeds that can pass both entries.
+\item In ranks zero and one, simultaneous success at \(\beta\) is
+impossible unless the span is a line of integer slope \(t_\beta\).
+On such a line the exact criterion for simultaneous success is
+\begin{equation}\label{fr:rankone}
+ \begin{gathered}
+  b'b_x\equiv t_\beta U\pmod{m_*},\qquad
+  b'b_y\equiv t_\beta B\pmod{m_*},\\
+  0<|\theta_\beta-t_\beta|\max(|U|,|B|)\le R_\beta .
+ \end{gathered}
+\end{equation}
+In this case success implies
+\(m_*\mid D_0\), where \(D_0=\gcd(r,U b_y-B b_x)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The identity
+\[
+           \frac{\beta j}{i}
+             =\frac{b'b_x-\theta_\beta U}{m_*}
+\]
+shows that \(j\) passes the earlier test precisely when there is an
+integer \(n_x\) with
+\begin{equation}\label{fr:point}
+       n_x\equiv b'b_x\pmod{m_*},\qquad
+       0<|\theta_\beta U-n_x|\le R_\beta .
+\end{equation}
+The criterion for \(k\) uses \(B,b_y,n_y\). This formulation also
+applies when \(R_\beta\ge 1/2\), since it tests an entire residue class.
+
+In rank two let \(M\) be the number of integer points in
+\(\mathcal P_\beta\). Triangulate their convex hull using all \(M\)
+points as vertices. A triangulation of the extreme vertices has two
+fewer triangles than vertices. Inserting a further point in a face or
+on an edge adds at least one triangle. Thus there are at least \(M-2\)
+nondegenerate triangles, each of area at least \(1/2\) by integrality
+of the determinant. The area of the parallelogram is \(4FR_\beta\),
+which in this case is at least \(1/2\). Consequently
+\[
+          M\le 8FR_\beta+2\le 24FR_\beta .
+\]
+For a fixed point \((U,n_x)\), the congruence in \eqref{fr:point}
+determines \(b_x\) modulo \(m_*\), since \(\gcd(b',m_*)=1\).
+The condition \(0<x<z\) puts \(b_x\) in an open interval of length
+\(r\), allowing at most \(\lambda\) values. Each gives at most one
+speed \(j\). The bound \(\lambda M\le24Fr\xi\) applies also to \(k\).
+
+The origin lies in the parallelogram. If the span has dimension zero or is a
+vertical line, \eqref{fr:point} cannot hold since \(U\ne0\). For any other line
+write \((q,t)\) for its primitive integer direction with \(q>0\).
+Simultaneous success forces \(q\) to divide both \(U\) and \(B\).
+Thus \(q=1\). Substituting \(n_x=tU,\ n_y=tB\) into
+\eqref{fr:point} and its counterpart proves \eqref{fr:rankone} in
+both directions. Multiplying the two congruences by \(B\) and \(U\),
+respectively, and subtracting gives \(m_*\mid U b_y-B b_x\).
+Since \(m_*\mid r\), this proves the last claim.
+\end{proof}
+
+There are two useful ways of applying Lemma~\ref{lem:first}. In both
+we temporarily ignore the earlier entries of rank two. We account for
+the extra volumes this permits at the end of the argument.
+\begin{itemize}
+\item Fix the residues of \(U,B,b_x,b_y\) modulo \(r\). The congruences
+in \eqref{fr:rankone} are then fixed for every earlier entry of integer
+slope. Among those for which both congruences hold and
+\(\theta_\beta\ne t_\beta\), let \(T\) be the largest number
+\(R_\beta/|\theta_\beta-t_\beta|\), with \(T=0\) for an empty set.
+All the earlier tests under consideration fail precisely when
+\(\max(|U|,|B|)>T\). This is a disjoint union of two products of
+one-variable restrictions,
+\begin{equation}\label{fr:rectangles}
+   \big\{|U|>T\big\}
+       \quad\text{and}\quad
+   \big\{|U|\le T,\ |B|>T\big\}.
+\end{equation}
+When the maximum equals a positive threshold, the earlier entry succeeds.
+\item Fix \(U,B,D_0\) instead. Only the earlier entries with
+\(m_*\mid D_0\) can succeed in rank one. All their tests are
+determined by \(b_x,b_y\bmod D_0\). Thus one can retain entire
+pairs of residue classes, regardless of the length of the list.
+\end{itemize}
+
+\subsection{The low range with a small common divisor}
+
+Write \(v=(i,j,k)\), \(u=v/g_0\), \(A=(a,a_j,a_k)\) and
+\(m=(m_i,m_j,m_k)\). The entries of \(m\) are read at one actual
+time \(t\), whereas \(A\) is fixed by the chosen list entry.
+Let
+\[
+   \sigma=10^{-4},\qquad \rho_0=5\cdot10^{-5}.
+\]
+The following estimate allows the longer list bound \(N^{\rho_0}\)
+in this part of the proof.
+
+\begin{lemma}[Small common divisor]\label{lem:smallr}
+Suppose that \(|V|\le N\), \(\max V\le N^{C_0}\) for a fixed
+\(C_0\), and \(\xi=N^{-1+\gamma_N}\) with \(0\le\gamma_N\to0\).
+Let \(V_1,V_2,V_3\) be any three subsets of \(V\), and let
+\(0\le s_v\le1\) be fixed for each speed. Take lists of length at
+most \(N^{\rho_0}\). For each ordered triple of distinct speeds in
+\(V_1\times V_2\times V_3\) with a successful entry at its fastest
+speed, take \(a\) to be the first such entry. Let \(\mathcal E_s\)
+consist of these triples subject to
+\[
+             z\le Z_{\max},\qquad r=\gcd(z,a)\le N^{2\sigma},
+             \qquad Z_{\max}\le N^{2+\sigma},
+\]
+where the cutoff \(Z_{\max}\) is fixed in advance. In particular,
+\(Z_{\max}=N^{2+\eta}\) is allowed. Then
+\begin{equation}\label{fr:small}
+ \sum_{e\in\mathcal E_s}\int_0^1
+    \mathbf 1_{\{\det(u,A,m)\ne0\}}
+    \prod_{v'\in e}\mathbf 1_{\{|v't-m_{v'}|\le s_{v'}/N\}}\,dt
+ \le \sum_{e\in\mathcal E_s}v_e+o(1).
+\end{equation}
+Here \(v_e=8s_i s_j s_k/N^3\). The error is uniform in the lists and
+the widths. We may also insert any measurable weights in \([0,1]\)
+on the left.
+\end{lemma}
+
+\begin{proof}
+We keep the fastest position fixed during the proof and sum over
+its three possibilities at the end. If the determinant vanishes at the
+first successful entry, the event contributes nothing to
+\eqref{fr:small}, even if a later entry would give a nonzero determinant.
+
+\paragraph{Size restrictions.}
+At a counted event, subtracting \((a/z)u\) and \(g_0t u\) from \(A\) and \(m\),
+respectively, gives
+\begin{equation}\label{fr:det}
+     1\le |\det(u,A,m)|\le 6z\xi/N .
+\end{equation}
+With the cyclic ordering \((j,k,i)\) the determinant in
+Lemma~\ref{lem:grid} is unchanged. It equals \(gD\), where
+\[
+ \Delta=U b_y-B b_x,\qquad
+ D=-rB m_j+rU m_k-\Delta m_i .
+\]
+For sufficiently large \(N\), \eqref{fr:det} implies
+\[
+             z\ge N^{2-2\sigma},\qquad 1\le g,|D|\le N^{2\sigma}.
+\]
+The projections satisfy \(g|U|,g|B|\le P\xi\). Thus in
+Lemma~\ref{lem:first} we may use
+\begin{equation}\label{fr:F}
+                   F=N^{1+2\sigma}/r .
+\end{equation}
+
+We first bound the nonzero determinant contribution of a single
+triple. Write \(u\times m=Jh\) with \(J>0\) and \(h\) primitive,
+and set \(H=\|h\|_\infty\). Then
+\[
+          1\le |h\cdot A|\le 2\xi H,\qquad JH\le2z/N .
+\]
+For fixed \(Jh\), two possible integer vectors \(m\) differ by
+an integer multiple of \(u\), since \(u\) is primitive. On replacing
+\(t\) by \(g_0t\bmod 1\), this class has total time at most
+\(2/(Nz)\) by the fastest coordinate. There are at most
+\(2\lfloor2z/(NH)\rfloor\) signed multiples of a primitive direction,
+so its total contribution is at most \(8/(N^2H)\). Distinct directions in
+\(u^\perp\) of heights between \(Y\) and \(2Y\) have a cross product
+which is a nonzero integer multiple of \(u\). Their angular separation
+modulo \(\pi\) is at least \(z/(12Y^2)\). There are
+\(O(1+Y^2/z)\) directions in this range. Summing over dyadic ranges
+from \(1/(4\xi)\) to \(2z/N\) gives the uniform bound
+\begin{equation}\label{fr:single}
+          O\left(\frac1{N^2}\sum_Y
+                       \left(\frac1Y+\frac Yz\right)\right)
+             =N^{-3+o(1)} .
+\end{equation}
+
+Discard the terms with \(|U|<N^{1-9\sigma}\) or
+\(|B|<N^{1-9\sigma}\). For fixed \(i,a,g_0,g,U\), the open interval
+for \(b_x\) allows at most \(r\le N^{2\sigma}\) original speeds.
+The other list has at most \(N\) speeds. The case of small \(|B|\)
+is symmetric. There are \(N^{o(1)}\)
+choices for \(g_0\mid i\), by the bound on the largest speed and
+the elementary divisor bound. Counting also \(i,a,g\) and using
+\eqref{fr:single}, the discarded terms contribute at most
+\begin{equation}\label{fr:discard}
+  N^{1+\rho_0+2\sigma+o(1)}
+      N^{1-9\sigma}N^{2\sigma}N\,N^{-3+o(1)}
+       =N^{\rho_0-5\sigma+o(1)}=o(1).
+\end{equation}
+Here the single-triple bound already sums over all nonzero layers.
+
+\paragraph{Separating the two lists.}
+We now sum over all current entries \(a\), always requiring
+success at the auxiliary time \(a/i\) for the two slower speeds.
+Retain the size restrictions just obtained. Disregard all earlier
+tests of rank two. All other earlier tests must fail, as specified
+by \eqref{fr:rectangles}. This enlargement is valid because the
+terms in \eqref{fr:small} are nonnegative.
+
+Fix \(i,a,g_0,g,D\), with \(D\ne0\). For each slower speed, one
+can check its membership in the prescribed set, its order relative
+to \(i\), its divisibility by \(g_0\), its current test and the
+divisibility of its projection by \(g\) on a single list. We impose
+\(\gcd(U,B)=1\) throughout. In its presence, primitivity of the
+triple reduces to
+\[
+                 \gcd(P,g)=1,\qquad \gcd(r,x,y)=1 .
+\]
+Indeed \(\gcd(P,x,y)=\gcd(P,g)\) by the formulas for \(x,y\) and
+\(\gcd(P,d)=1\). The equal-speed case \(j=k\) would give \(U=B\),
+contrary to coprimality and the lower bounds for the projections.
+Partition by the six residues
+\begin{equation}\label{fr:residues}
+                    U,B,b_x,b_y,x,y \pmod r .
+\end{equation}
+These fix the remaining primitivity test, \(D_0=\gcd(r,\Delta)\),
+the condition \(D_0\mid D\), and \(\Delta/D_0\) modulo
+\(h_0=r/D_0\). Within each class, use the two disjoint products
+in \eqref{fr:rectangles}. The only remaining joint condition on
+the two lists is \(\gcd(U,B)=1\).
+
+\paragraph{The phase in the counting interval.}
+Put \(h_0=h_1h_2\), where \(h_2\) contains the full powers in \(h_0\)
+of exactly the primes dividing \(B\) that occur in \(h_0\). This factorization is fixed by
+\eqref{fr:residues}. In any nonempty class \(\gcd(U,h_2)=1\).
+Write \(b_0\) for the coefficient \(b\) in Lemma~\ref{lem:grid}.
+Choose the solution \(U b_0-B a_*=1\) by
+\[
+ b_0=h_1 b_1,\qquad
+ b_1\equiv\overline{h_1 U}\pmod{h_2|B|},\qquad
+ a_*=\frac{U b_0-1}{B}.
+\]
+A bar denotes inversion in the indicated modulus, with all
+congruences modulo one interpreted as vacuous. This solution
+exists since \(\gcd(h_1 U,h_2|B|)=1\). Modulo \(h_1\), the residues
+of \(b_0,a_*\) are \(0,-\overline B\), respectively. Modulo \(h_2\)
+they are \(\overline U,0\). In particular both are fixed modulo
+\(h_0\) within each residue class. Hence the residue
+\[
+       p_0\equiv (b_0 x-a_*y)\frac{D}{D_0}
+                      \overline{\Delta/D_0}\pmod{h_0}
+\]
+is also fixed. If \(h_0=1\), take \(p_0=0\).
+The shift in \eqref{eq:gridinterval} is
+\begin{equation}\label{fr:phase}
+ \theta=\frac{p_0}{h_0}+\frac{P b_0D}{B h_0}
+    \equiv\frac{p_0}{h_0}
+       +\operatorname{sgn}(B)
+               \frac{P D\,\overline{h_1 U}}{h_2|B|}\pmod 1 .
+\end{equation}
+
+\paragraph{A common interval within each group.}
+Separate the signs of \(U,B\). Within dyadic ranges for their
+absolute values, subdivide each at relative width at most
+\(N^{-20\sigma}\). Partition \(x/z,y/z,s_j,s_k\) separately at
+absolute width at most \(N^{-2\sigma}\), assigning every boundary
+point to one part. The number of groups, including
+\eqref{fr:residues} and \eqref{fr:rectangles}, is at most
+\[
+     O\big(r^6 N^{40\sigma}(\log N)^2 N^{8\sigma}\big)
+                      \le N^{66\sigma+o(1)},
+\]
+since \(x/z,y/z\in(0,1)\). These are still separate restrictions
+on the two lists.
+
+For a fixed fastest-coordinate error \(e_z\in[-s_i,s_i]\), set
+\(w=NBh_0 t'/z\). The two tests for the real variable \(t'\)
+in \eqref{eq:gridinterval} are
+\begin{equation}\label{fr:interval}
+   |(y/z)e_z-w|\le s_k,\qquad
+   \left|(x/z)e_z-(U/B)w+\frac{ND}{rB}\right|\le s_j .
+\end{equation}
+The sum runs over \(t'\in\mathbb Z+\theta\).
+Replace the six parameters \(U,B,x/z,y/z,s_j,s_k\) by representative
+values in their respective parts and increase both tolerances by
+\(N^{-\sigma}\). Keep the exact shift \(\theta\). The new
+interval contains the old one. Indeed \(|w|\le2\) on the old
+interval, while
+\[
+                  |U/B|\le N^{11\sigma},\qquad
+                  |ND/(rB)|\le N^{11\sigma}.
+\]
+The relative changes in the factors \(U,B\) are at most
+\(N^{-20\sigma}\), and \((U/B)w=NUh_0t'/z\). Thus the changes in
+\(w,(U/B)w,ND/(rB)\) are
+\(O(N^{-9\sigma})\) in total, and the other changes are
+\(O(N^{-2\sigma})\). In the enlarged interval the representative
+value of \(w\) has modulus at most three. The same bounds in the
+reverse direction therefore place the enlarged interval inside
+\eqref{fr:interval} with the original parameters and widths
+\(s'_v=s_v+2N^{-\sigma}\). Both inclusions hold for every real
+\(t'\). In particular they apply also to the integral over
+continuous shifts.
+
+\paragraph{Discrepancy of the shifts.}
+Use \(\mathrm e(t)=\exp(2\pi\mathrm i t)\) and put
+\(R=\lfloor N^{12\sigma}\rfloor\). For the enlarged common interval
+\(I\) of any group of \(M\) pairs, the Erd\H{o}s--Tur\'an inequality
+\cite{ET} gives
+\begin{equation}\label{fr:ET}
+ \left|\sum_{\mathrm{pairs}}\#\big((\mathbb Z+\theta)\cap I\big)
+                         - M|I|\right|
+ \ll \frac{M}{R}
+       +\log(2R)\max_{1\le \ell\le R}
+             \left|\sum_{\mathrm{pairs}}\mathrm e(\ell\theta)\right| .
+\end{equation}
+Indeed the integer part of the length contributes that many complete
+periods. The remainder is a closed arc modulo one, possibly a single
+point. One can use the half-open arc estimate by taking a decreasing
+sequence of half-open arcs converging to the closed arc. The set
+of shifts is finite, with multiplicities.
+An empty interval contributes zero. Summing the first term in
+\eqref{fr:ET} over groups costs \(O(N^2/R)\) for the fixed
+\(i,a,g_0,g,D\), since each pair of original speeds belongs to
+at most one group.
+
+For the second term use \eqref{fr:phase}. Apart from a factor
+of modulus one, the exponential sum is
+\[
+  \sum_{\gcd(m_1,m_2)=1}\alpha_{m_1}\beta_{m_2}
+      \,\mathrm e\left(\frac{\mathfrak a\,\overline{m_1}}{m_2}\right),
+ \quad
+ \begin{aligned}
+   m_1&=h_1|U|,\quad m_2=h_2|B|,\\
+   \mathfrak a&=\operatorname{sgn}(UB)\ell P D .
+ \end{aligned}
+\]
+Here \(\overline{m_1}\) is taken modulo \(m_2\).
+The coefficients count original speeds with the indicated
+projections. The coprimality condition is exact because
+\(\gcd(h_1,B)=\gcd(h_2,U)=\gcd(h_1,h_2)=1\) in our class.
+Each multiplicity is at most \(r\), and each list contains at most
+\(N\) speeds. In particular,
+\[
+   \|\alpha\|_2\|\beta\|_2\le Nr\le N^{1+5\sigma},\quad
+   m_1,m_2\le N^{1+4\sigma},\qquad
+   0<|\mathfrak a|\le N^{2+15\sigma}.
+\]
+
+On dyadic ranges \(M_1<m_1\le2M_1\), \(M_2<m_2\le2M_2\), the
+estimate of Duke, Friedlander and Iwaniec
+\cite[Theorem~2, (1.5)]{DFI} bounds this sum in absolute value by
+\[
+ C_\nu\|\alpha\|_2\|\beta\|_2
+        (|\mathfrak a|+M_1M_2)^{3/8}(M_1+M_2)^{11/48+\nu}.
+\]
+The constant depends only on \(\nu>0\). For negative \(\mathfrak a\)
+use complex conjugation. The theorem
+allows arbitrary coefficients on the dyadic ranges, so omitted
+elements receive coefficient zero. Taking \(\nu=10^{-4}\), the
+exponent of \(N\) in this estimate is at most
+\[
+   1+5\sigma+\frac38(2+15\sigma)
+          +(1+4\sigma)\left(\frac{11}{48}+10^{-4}\right)
+      =\frac{297063131}{150000000}<1.982 .
+\]
+Any further dyadic subdivision costs at most a power of \(\log N\).
+Thus the total discrepancy at fixed \(i,a,g_0,g,D,e_z\) is
+\[
+              O\big(N^{2-12\sigma}
+                    +N^{1.982+66\sigma+o(1)}\big).
+\]
+The ranges for \(i,a,g_0,g,D\) have sizes at most
+\(N,N^{\rho_0},N^{o(1)},N^{2\sigma},2N^{2\sigma}\), respectively.
+Thus there are at most \(N^{1+\rho_0+4\sigma+o(1)}\) outer choices. The interval of integration for
+\(e_z\) has length at most two, and the factor \(1/(Nz)\) in
+\eqref{eq:gridinterval} is at most \(N^{-3+2\sigma}\).
+After summation the two error exponents, up to \(o(1)\), are
+\[
+        \rho_0-6\sigma=-0.00055,\qquad
+        1.982-2+72\sigma+\rho_0=-0.01075 .
+\]
+Both contributions tend to zero.
+
+\paragraph{The volume and repeated successes.}
+It remains to sum the lengths in \eqref{fr:ET}. For each original
+triple and current position in the list, the primitivity requirements
+determine \(g_0\) and \(g\) uniquely. The reverse inclusion following
+\eqref{fr:interval} bounds the continuous lengths by those with the
+original parameters and widths \(s'_v\). Sum over \(D\ne0\) before
+estimating any one layer. By \eqref{eq:gridmean}, the resulting
+contribution for this triple and position is at most
+\[
+                         \frac{8s'_i s'_j s'_k}{N^3}.
+\]
+Extending the integral in the fastest-coordinate error to
+\([-s'_i,s'_i]\) only increases this upper bound.
+
+If the current entry is the first successful one, the triple belongs
+to \(\mathcal E_s\). The contribution just obtained occurs once for
+that triple. Replacing all \(s'_v\) by \(s_v\) in this part costs
+\(O(N^{-\sigma})\), since there are at most \(N^3\) triples.
+
+Every other occurrence requires success at some earlier entry
+\(\beta\) of rank two. Indeed the products in \eqref{fr:rectangles}
+excluded every earlier success of rank one. For fixed
+\(i,a,g_0,g,\beta\), Lemma~\ref{lem:first} and \eqref{fr:F}
+give at most \(24N^{1+2\sigma}\xi=N^{2\sigma+o(1)}\) original speeds
+on each side that can pass both tests. Counting the two list
+positions, these extra volumes sum to at most
+\[
+           N^{1+2\rho_0+2\sigma+o(1)} N^{4\sigma+o(1)}O(N^{-3})
+            =N^{-2+2\rho_0+6\sigma+o(1)}=o(1).
+\]
+This accounts also for triples whose true first entry has a large
+common divisor, or for which the determinant at that entry vanishes.
+Together with \eqref{fr:discard} and the discrepancy estimate, this
+proves \eqref{fr:small}.
+\end{proof}

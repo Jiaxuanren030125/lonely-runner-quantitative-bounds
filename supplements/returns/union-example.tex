@@ -1,0 +1,822 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Large lattice unions for dispersed runner speeds}
+\begin{document}
+\TitleNote{RESEARCH NOTE}
+  {Large lattice unions for dispersed runner speeds}
+  {Large lattice unions for dispersed\\[2pt]runner speeds}
+\hypersetup{pdfsubject={Independent research, AI-assisted, not peer reviewed}}
+
+\begin{abstract}
+For three runners close to the origin at the same time, a primitive
+integer relation annihilates both their speeds and the integers
+nearest to their positions. Eliminating one entry produces a
+congruence lattice for
+the other two. We construct dispersed sets of \(N-1\) positive
+integer speeds of additive energy \(O(N^2)\) for which almost every
+ordered pair has normalized lattice-union probability greater than
+\(0.40115\). The lattices have positive time support from actual
+triples, even after restrictions on heights, prime factors, squares
+and prescribed lists of centre ratios. A separate lower bound
+requires the third runner to be present at the time of the pair
+test. The uncovered measure tends to \(e^{-2}\). Thus a proposed
+small upper bound for the union needs information beyond dispersion
+and low energy. The argument leaves the near-cover case open.
+\end{abstract}
+
+\section{The example and its scope}
+
+Let \(V\) consist of \(n=N-1\) distinct positive integer speeds
+relative to a stationary runner. All \(N\) runners start together.
+Time \(t\) is uniform on \([0,1)\). Write \(\|x\|\) for distance to
+the nearest integer. Set
+\[
+ G_N(V)=\Pr_t\{\|vt\|>1/N\ \text{for every }v\in V\},\qquad
+ L(i,j)=\frac{\max(i,j)}{\gcd(i,j)} .
+\]
+Hits include equality. The Lonely Runner Conjecture permits equality
+in the required avoidance distance as well. A near cover is a
+sequence with \(G_N\to0\). We call a sequence dispersed if
+\begin{equation*}\tag{D}
+ \#\{(i,j)\in V^2:i\ne j,\ L(i,j)\le BN\}=o(N^2)
+                    \quad\text{for every fixed }B>0 .
+\end{equation*}
+Pairs and triples will have distinct entries and will be ordered.
+The additive energy is
+\[
+ E_+(V)=\#\{(a,b,c,d)\in V^4:a+b=c+d\}.
+\]
+
+\paragraph{Actual records.}
+At a hit write \(a_v\) for the nearest integer to \(vt\) and
+\(c_v=a_v/v\) for its centre in the real lift. We use the shortening
+and the lattice test of \cite[Sections~1 and~2]{joint}, recalled
+here in full. Each original time arc has length \(2/(Nv)\).
+Shorten it equally at both ends by a total length \(b\), where
+\[
+ \xi=7/18,\qquad
+ \sum_{v\in V} v\min\{b,2/(Nv)\}=\xi,\qquad s_v=(1-Nvb/2)_+ .
+\]
+The equation determines \(b\) uniquely for \(N\ge3\). Discard
+arcs of zero length. The retained part is given by
+\(|vt-a_v|\le s_v/N\). At each active centre keep just the
+slowest row. Denote the number of such representatives by \(C(t)\).
+For \(C(t)\ge3\), give every ordered triple \(e=(i,j,k)\) of
+representatives weight
+\[
+                 \pi_e(t)=\min\{1,7/(C(t)-2)\}.
+\]
+All other weights vanish. For any two fixed positions and rows,
+the sum over the third row at one time is at most seven.
+By mass we mean the sum of the integrals of the weights.
+
+Write \(v=(i,j,k)\), \(a=(a_i,a_j,a_k)\), and let \(h\) be the
+primitive vector parallel to \(v\times a\) with first coordinate
+positive. Index the coordinates by \(i,j,k\). Distinct centres
+ensure all three coordinates are nonzero. We have
+\[
+ h\cdot v=h\cdot a=0,\qquad H=\|h\|_\infty .
+\]
+At each record choose the first position attaining \(H\) in
+absolute value. For the lattice construction denote its row
+by \(k\) and the other two rows in their original order by
+\(i,j\), regardless of the original position of \(k\). Form
+\begin{equation}\label{ue:lattice}
+ \Lambda=\{(x,y)\in\mathbb Z^2:h_i x+h_j y\equiv0\pmod {|h_k|}\}.
+\end{equation}
+The index is \(|h_k|\), by primitivity. Both \((i,j)\) and
+\((a_i,a_j)\) belong to the lattice.
+
+\paragraph{The union and the simultaneous test.}
+We will impose the restrictions below before collecting the
+lattices. Write \(w_e\) for the remaining weight. For each pair
+\((i,j)\), take the family \(\mathcal L_{ij}\) of distinct
+lattices \eqref{ue:lattice} having positive remaining mass from
+that pair, allowing all three choices of the eliminated position.
+Put
+\begin{align}
+ U_{ij}&=\frac{N^2}{4}\Pr_t\left\{
+ \begin{array}{l}
+ \|it\|,\|jt\|\le1/N,\quad c_i\ne c_j,\\
+ (a_i,a_j)\in\bigcup_{\Lambda\in\mathcal L_{ij}}\Lambda
+ \end{array}\right\}, \label{ue:union}\\
+ P_{ij}&=\frac{N^2}{4}\Pr_t\{\exists k:\ w_{(i,j,k)}(t)>0,\
+                      |h_k|>\max(|h_i|,|h_j|)\}. \label{ue:sim}
+\end{align}
+The first probability tests the original arcs. The second
+requires a completion at the very same time on the shortened arcs.
+In particular \(P_{ij}\le U_{ij}\), since there are only finitely
+many possible records of rows and nearest integers at each \(N\).
+
+\paragraph{Permitted restrictions.}
+Fix \(0<\alpha\le1\) and write
+\[
+       M=\lfloor N^{1+\alpha}\rfloor,\qquad
+       W=\lfloor 10^{-9}M\rfloor,\qquad
+       \mathcal I=[M,M+W)\cap\mathbb Z .
+\]
+The following rules may all be used together. In (i)--(iv)
+the prescribed lists, sets and cutoffs may depend on the whole
+table subject to the stated bounds, and are fixed before
+testing any record. In particular a list for \((i,j)\) cannot
+be chosen anew after reading \(a_i,a_j\).
+
+\begin{enumerate}[label=(\roman*)]
+\item Fix \(0<\kappa<\alpha/6\). Require
+\[
+ N^\kappa\le H\le10^7 N,\qquad K_N N<L(i,j)<N^{54/25}
+\]
+on all three pairs, where \(K_N\to\infty\) is any sequence
+for which the lower cutoff excludes only \(o(N^2)\) pairs.
+Such a sequence exists by (D).
+\item Require, on each pair,
+\[
+                 p^2\nmid D_{ij}:=\frac{j a_i-i a_j}{\gcd(i,j)}
+                         \qquad(p>84000\text{ prime}).
+\]
+\item For the record put
+\[
+ q=\gcd_{v\in e}(v|h_v|),\qquad A_v=v|h_v|/q,\qquad
+ C_*=\max_{v\in e} A_v .
+\]
+For each positive integer \(q\) prescribe a set of primes \(S(q)\)
+with product at most \(N^D\), for any fixed \(D>0\). Write
+\(r_q(x)=\prod_{p\mid x,\ p\notin S(q)}p\). For any fixed
+\(0<\eta<1\), require
+\[
+       \min_{v\in e} r_q(A_v)\ge N^{1-\eta},\qquad
+       \min_{v\ne w\in e} r_q(A_v A_w)\ge C_*N^{-\eta}.
+\]
+\item For each pair prescribe a list \(\mathcal B_{ij}\) of
+rational numbers with \(\sum_{i\ne j}|\mathcal B_{ij}|=o(NM)\).
+For the three pairs in the order of their positions, with \(k\)
+denoting the remaining row, require
+\[
+                      \frac{c_k-c_i}{c_j-c_i}\notin\mathcal B_{ij}.
+\]
+\item After these restrictions one may reduce the weights
+to arbitrary nonnegative measurable functions bounded by the
+remaining weights, with total additional mass loss \(o(1)\).
+This last reduction can depend on time.
+\end{enumerate}
+
+\begin{theorem}\label{ue:main}
+For each fixed \(0<\alpha\le1\) there is a sequence of sets
+\(V_N\subset\mathcal I\), defined for all sufficiently large \(N\),
+of \(N-1\) speeds with \(\gcd(V_N)=1\) satisfying (D) and
+\[
+                E_+(V_N)\ll_\alpha N^{3-\alpha},
+                \qquad G_N(V_N)\longrightarrow e^{-2}.
+\]
+The same sequence works for every choice of the permitted
+restrictions. For each such choice, with at most \(o(N^2)\)
+exceptional ordered pairs,
+\begin{equation}\label{ue:target}
+                         U_{ij}>0.40115,\qquad P_{ij}>0.2435 .
+\end{equation}
+Before restrictions the total mass tends to
+\begin{equation}\label{ue:mass}
+  m^2\,\mathbb E\min\{\operatorname{Pois}(m),7\}
+     =4.1810726129\ldots<m^3,\qquad m=2-\xi=29/18 .
+\end{equation}
+After the restrictions its lower limit is greater than \(4.18\).
+Here \(m\) is the limit of the shortened total length \(2n/N-\xi\)
+counting multiplicities.
+\end{theorem}
+
+The companion note \cite[Section~2]{joint} derives
+\(0.013<84N^{-2}\sum_{i\ne j}U_{ij}\) under a near-cover
+hypothesis and other assumptions. Theorem~\ref{ue:main} rules out
+proving the reverse bound \(N^{-2}\sum U_{ij}\le0.013/84+o(1)\)
+from the remaining conditions alone, even at the quadratic energy
+scale. In our example the signed difference from the cubic
+benchmark in \eqref{ue:mass} is negative. No contradiction to a
+bound using near coverage, to an upper bound for a positive
+excess over the cubic benchmark, or to the Lonely Runner Conjecture
+follows.
+
+\paragraph{Comparison with lists of elliptic curves.}
+Rule (iv) also covers the lists of elliptic curves in
+\cite[Section~1]{joint}. Indeed, write \(f(X)=\prod_{v\in e}(X+c_v)\)
+and \(z=\sqrt2\). In one elliptic-curve isomorphism class of
+\(Y^2=f(z)f(X)\) over \(\mathbb Q(\sqrt2)\), the possible ratios
+in (iv) number at most six. An isomorphism preserving infinity
+changes the coordinate \(X\) by an affine map. Indeed a function
+regular off infinity belongs to the affine coordinate ring,
+so it is \(P(X)+YQ(X)\) for polynomials \(P,Q\).
+The pole orders of \(X,Y\) are two and three. Consequently
+the two nonzero summands have pole orders of opposite parity,
+and the functions with pole order at most two are spanned by
+\(1,X\). The three nonzero points of
+order two are permuted, so their three \(X\)-coordinates give only
+the six permutations of one ratio. Lists of \(o(\max(i,j)/N)\)
+classes uniformly per pair thus cost \(o(NM)\) entries in total.
+
+\paragraph{Proof strategy.}
+Sample rows from the short interval \(\mathcal I\).
+Their similar speeds allow a third hit between two marked
+positions to certify the lattice even when the original pair
+is tested outside the shortened arcs. We first bound the effect
+of replacing one sampled row. This gives concentration for
+individual pairs, including any fixed finite part of the square
+test. We then select a single sequence of samples and bound the
+remaining losses by sums over all pairs. The positive margins
+in the individual estimates absorb these losses on all but a
+vanishing fraction of pairs.
+
+\section{Two elementary estimates}
+
+\begin{lemma}\label{ue:grid}
+If a sublattice \(\Lambda\subset\mathbb Z^2\) of index \(r\)
+contains \((i,j)\), the probability of original hits of \(i,j\)
+at distinct centres with \((a_i,a_j)\in\Lambda\) is at most
+\(4/(rN^2)\). In particular the same bound holds with the
+condition \(r\mid D_{ij}\).
+\end{lemma}
+\begin{proof}
+Write \((i,j)=b_0 u\), where \(u\) is primitive in \(\Lambda\).
+Extend \(u\) to a basis \(u,w\) with determinant \(r\).
+A label \(l u+d w\) has absolute centre gap
+\(b_0|d|r/(ij)\). There are \(b_0\) choices of \(l\) modulo
+common period translation. Denote the overlap of intervals of
+radii \(1/(Ni),1/(Nj)\) at signed displacement \(x\) by \(F(x)\).
+It is even, nonincreasing on the positive axis, and
+\(\int_{\mathbb R}F=4/(N^2ij)\) by integration in either order.
+Gluing translates of the unit time interval, the required measure
+is
+\[
+ b_0\sum_{d\ne0} F\left(\frac{b_0 d r}{ij}\right)
+          \le \frac{ij}{r}\int_{\mathbb R}F(x)\,dx .
+\]
+For the last assertion use the kernel modulo \(r\) of the
+primitive linear form defining \(D_{ij}\).
+\end{proof}
+
+\begin{lemma}\label{ue:influence}
+Draw \(i,j,k\) uniformly without replacement from \(\mathcal I\).
+Define
+\[
+ b_k=\frac{N^2}{4}\Pr_t\{i,j,k\text{ all hit the original arcs},
+                                      \ c_i\ne c_j\}.
+\]
+Then \(\mathbb E_{i,j,k} b_k^2\ll N^{-2}+\log(2N)/W\).
+\end{lemma}
+\begin{proof}
+Let \(R\) be the least sup norm of a nonzero integral relation
+on the three speeds. For a fixed primitive relation of sup norm
+\(r\le W\), solve for a coordinate of maximal coefficient.
+The other two coordinates have exactly \(r\) admissible residue
+pairs modulo \(r\) by primitivity. Each coordinate in a fixed
+class has at most \(2W/r\) choices. The probability of this
+relation is therefore \(O(1/(Wr))\). There are \(O(r^2)\) such
+directions at norm \(r\). Hence
+\(\Pr(R\le x)\ll x^2/W\) for \(1\le x\le W\).
+
+If \(R\le N/4\), a shortest relation also annihilates the actual
+labels at a triple hit, since their scalar product with it is an
+integer of absolute value at most \(3/4\). Two distinct centres
+ensure that the speed and label vectors are independent.
+Thus this relation is parallel to their cross product.
+Eliminating a maximal coefficient leaves two distinct centres.
+Lemma~\ref{ue:grid} gives \(b_k\le1/R\), even if the third centre
+coincides with one of the first two.
+
+If \(R>N/4\), put \(D_0=\lfloor N/4\rfloor\). The kernel
+\[
+          F_{D_0}(x)=D_0^{-1}
+           \left|\sum_{a=0}^{D_0-1}e^{2\pi\mathrm i a x}\right|^2
+\]
+is \(\gg N\) for \(\|x\|\le1/N\), by the geometric sum formula.
+The integral of its product along the three speeds is one, since
+no nonzero relation occurs in the frequency support. Hence
+\(b_k\ll N^{-1}\). Summing the short-relation bound over dyadic
+intervals gives the claim.
+\end{proof}
+
+\section{Sampling speeds and counting hits}
+
+Choose \(V\) uniformly without replacement from \(\mathcal I\).
+Write \(x_v=N(vt-a_v)\), taking the nearest integer even outside
+a hit. For intervals \(I_v\subset[-5,5]\) fixed before sampling,
+let \(h(t)\) count the \(v\in\mathcal I\) with \(x_v\in I_v\).
+Then
+\begin{equation}\label{ue:population}
+ \mathbb E_t\left|\frac NW h(t)-\frac1W\sum_{v\in\mathcal I}|I_v|
+                \right|^2
+ \ll \frac NW+\frac{N\log(2W)}{M}=o(1).
+\end{equation}
+Indeed, conditional on \(vt\bmod1\) for \(v>w\), the other phase
+\(wt\bmod1\) is uniform on a translated grid of \(L(v,w)\) points.
+The two indicators have covariance \(O(1/(NL(v,w)))\).
+Grouping by common divisors gives
+\[
+ \sum_{v\ne w\in\mathcal I}\gcd(v,w)
+ \le\sum_{d\le W}d(W/d+1)W/d\ll W^2\log(2W).
+\]
+The diagonal variances are \(O(1/N)\) each. This proves
+\eqref{ue:population}.
+
+For a common interval \(I\), the error in the normalized count
+tends to zero in measure uniformly over all intervals, by
+bracketing with a fixed fine mesh and then refining the mesh.
+The same holds with \(v\equiv r,\ a_v\equiv s\bmod f\) prescribed,
+for any fixed modulus \(f\), with main term \(|I|/f^2\).
+Indeed first average over \(0\le t<f\) and put \(t=fu\).
+Restrict to rows \(v\equiv r\bmod f\) and use the phase interval
+\(s/f+I/(Nf)\) modulo one for \(vu\). The same variance estimate
+applies, and restricting back to \([0,1)\) increases the mean
+square by at most a factor \(f\).
+
+Let \((x)_d=x(x-1)\cdots(x-d+1)\). In particular for the
+original interval \([-1,1]\) we have
+\begin{equation}\label{ue:weighted}
+             \frac{N^2(h(t))_2}{4(W)_2}\longrightarrow1
+                      \quad\text{in }L^1_t .
+\end{equation}
+This is the time density when averaging the normalized
+original double-hit test over a random ordered pair. It allows
+bounded errors tending to zero in time measure to be discarded
+also in this average.
+
+\paragraph{Time distributions for a typical sample.}
+If the average interval length in \eqref{ue:population} tends
+to \(\lambda>0\), the sample count converges in law to
+\(\operatorname{Pois}(\lambda)\) under the joint choice of
+sample and time. Given time, the count is hypergeometric.
+On times where \(Nh/W=\lambda+o(1)\), its zero probability is
+\(\prod_{l=0}^{n-1}(1-h/(W-l))=e^{-\lambda}+o(1)\).
+Indeed its logarithm is \(-nh/W+O(n^2h/W^2+nh^2/W^2)\)
+when \(h=O(W/N)\). The error is \(o(1)\) since \(N/W\to0\).
+Successive probabilities at fixed counts \(d,d+1\) have ratio
+\((h-d)(n-d)/((d+1)(W-h-n+d+1))\to\lambda/(d+1)\).
+The exceptional times have vanishing measure by
+\eqref{ue:population}. For each fixed \(d\) the time probability
+of count \(d\) changes by at most \(20/N\) under a one-row
+exchange. Reveal the sample sequentially and couple completions
+for two possible next entries by transposing these entries in
+the remaining draw. Each difference in the conditional expectation
+martingale is bounded by \(20/N\). Orthogonality gives variance
+\(O(1/N)\). Thus the time probabilities converge in probability
+over samples.
+
+Write \(Z,Z_5\) for the numbers of hits at radii \(1/N,5/N\)
+before identifying centres. We also have
+\begin{equation}\label{ue:pairsum}
+                \sum_{i\ne j\in V}\frac1{NL(i,j)}
+                      \xrightarrow{\ \Pr\ }0
+\end{equation}
+by the preceding common-divisor sum and Markov's inequality.
+This implies (D). Along any deterministic choice satisfying
+these convergences the covariance estimate gives
+\(\mathbb E_t Z^2\to6,\ \mathbb E_t Z_5^2\to110\).
+These are precisely the second moments of the limiting Poisson
+laws of means \(2,10\). Thus both squares are uniformly integrable,
+by truncating the squares and comparing the moments.
+In particular \(G_N\to e^{-2}\). The time probability of any
+coinciding original hit centres is \(o(1)\), since a pair has
+coincidence measure \(2/(NL(i,j))\).
+
+All widths after shortening are positive for large \(N\),
+as the speeds differ by a factor at most \(1+10^{-9}\).
+Thus \(b=\xi/\sum_{v\in V}v\). Temporarily replace it by
+\(b'=\xi/(n\bar v)\), where \(\bar v=M+(W-1)/2\).
+The resulting intervals in the mark coordinate \(x_v\) have
+average length \(2-N\xi/n\to m\) over \(\mathcal I\).
+The sample mean divided by \(\bar v\) tends to one in probability
+by its variance \(O(1/n)\) after normalization. Restoring \(b\)
+changes the count on time measure at most
+\(|b-b'|\sum_{v\in V}v=o(1)\) in probability.
+Folding coincident centres has vanishing cost as well.
+Hence along a choice realizing these convergences
+\(C\Rightarrow\operatorname{Pois}(m)\) in time. The integral of
+the total weight equals
+\(\mathbb E_t (C)_2\min\{(C-2)_+,7\}\).
+It converges by \(C\le Z\) and uniform integrability.
+Shifting the Poisson series by two terms yields \eqref{ue:mass}.
+
+\section{Two tests on the original arcs}
+
+Fix \(\theta=10^{-8}\), and put \(\rho=W/M\). For large \(N\),
+\(\rho,1/N<\theta\), and
+\[
+ |s_v-m/2|\le\frac{\xi}{2}
+                    \frac{\rho+1/N}{1-1/N}<\theta.
+\]
+For an original double hit of \(i,j\) at distinct centres write
+\(d=|x_i-x_j|\). Consider two separate conditions
+\begin{align*}
+  \text{union test}\quad &d<m-10\theta,\\
+  \text{simultaneous test}\quad &
+              |x_i|,|x_j|<m/2-10\theta .
+\end{align*}
+In each test require some third sampled row \(k\) with \(x_k\)
+strictly between the two marks and farther than \(10\theta\)
+from each. The three rows then hit the original arcs. For such
+rows,
+\[
+ |NM(t-c_v)-x_v|\le\rho,\qquad
+ \left|\frac N M |v a_w-w a_v|-|x_v-x_w|\right|\le2\rho.
+\]
+Thus \(c_k\) lies strictly between the two other centres and
+\(|h_k|\) is uniquely maximal. No two distinct centres of
+simultaneous original hits here can include \(0\) or \(1\),
+since their distance is at most \(2/(NM)\), whereas any
+positive distance from such an endpoint is at least \(1/(2M)\).
+
+In the simultaneous test all three rows survive shortening at
+the given time. In the union test at \(t_*=(c_i+c_j)/2\) all
+three errors \(N|vt_*-a_v|\) are bounded by
+\[
+              (1+\rho)(d+2\rho)/2<m/2-2\theta .
+\]
+There is therefore a common shortened interval about \(t_*\) of
+length \(\theta/(2NM)\), with the same labels, within \(2/(NM)\)
+of \(t\) and inside \([0,1)\). In either test a slower row at
+one of the three centres would have hit an original arc at \(t\).
+After excluding times with any coinciding original centres,
+the three rows are therefore the required representatives
+throughout the respective test. The lattice of this record
+contains the original pair labels at \(t\).
+
+\section{The two tests succeed for almost every pair}
+
+Fix an integer \(P_0>84000\). In each test impose rule (ii)
+only for \(84000<p\le P_0\) on all three pairs. For now do
+not exclude coincident centres among the other rows or impose
+the remaining rules. Let \(Y_{ij}\) denote either test's time
+probability, multiplied by \(N^2/4\). For fixed \(i,j\), take
+the rest of \(V\) uniformly without replacement. Exchanging one
+remaining row \(k\) for \(k'\) changes \(Y_{ij}\) by at most
+\(b_k+b_{k'}\) from Lemma~\ref{ue:influence}. Indeed changes
+are possible only when the removed or added row qualifies as
+a third mark. In particular the finite prime test on a triple
+is independent of the other rows.
+
+Use the sequential coupling above for the \(n-2\) further draws.
+Given a prefix, the variance of the next conditional mean is
+half the mean squared difference for two independent possible
+next entries. The transposition coupling gives a bound
+\((b_k+b_{k'})^2\le 2b_k^2+2b_{k'}^2\) for that squared
+difference. Averaging over prefixes and ordered pairs makes
+each of the two entries a uniform third row. Thus
+\begin{equation}\label{ue:concentration}
+ \mathbb E_{i,j}\operatorname{Var}(Y_{ij}\mid i,j)
+ \le 2(n-2)\mathbb E_{i,j,k} b_k^2=o(1).
+\end{equation}
+
+\paragraph{Conditional means before the prime test.}
+For a random pair from \(\mathcal I\), \(N/L(i,j)\to0\) in
+probability by the common-divisor estimate. On such pairs the
+normalized time distribution of the original marks
+\((x_i,x_j)\in[-1,1]^2\) tends to uniform probability on that
+square. Indeed the conditional grid gives error \(O(N/L(i,j))\)
+for every rectangle, including after removing equal centres.
+This suffices for bounded functions with discontinuities on
+finitely many lines by rectangular approximation.
+
+The interval for the third mark has length
+\((d-20\theta)_+\). By \eqref{ue:population} and the uniform
+mesh argument, its count in the population times \(N/W\) differs
+from this length by \(o(1)\) in measure. Omitting the two fixed
+rows costs at most \(2N/W=o(1)\). The logarithmic estimate for
+the hypergeometric zero probability is uniform for bounded
+\(Nh/W\), even when the interval shrinks to zero. It gives
+conditional probability
+\[
+        1-\exp(-(d-20\theta)_+)+o(1)
+\]
+of at least one third mark. The error is bounded and tends
+to zero in measure uniformly in the marks. By
+\eqref{ue:weighted}, its absolute value contributes \(o(1)\)
+on average under the normalized pair test, hence \(o(1)\)
+in probability over pairs.
+
+Under uniform probability on \([-1,1]^2\) the gap \(d\) has density
+\((2-d)/2\) for \(0\le d\le2\). Moving the boundary for the
+union test costs at most \(10\theta\), and moving the two
+boundaries in the simultaneous test costs at most \(20\theta\)
+in total. Trimming the third interval loses at most \(20\theta\)
+in either test. Consequently, before the prime test the two
+conditional means are bounded below by \(\mu_U-30\theta\)
+and \(\mu_P-40\theta\), respectively, up to errors tending
+to zero in probability over pairs. Here
+\begin{align}
+     \mu_U&=\frac12\int_0^m(2-x)(1-e^{-x})\,\mathrm dx
+                    =0.4011824124\ldots , \label{ue:muU}\\
+     \mu_P&=\frac12\int_0^m(m-x)(1-e^{-x})\,\mathrm dx
+      =\frac{m^2-2m+2(1-e^{-m})}{4}
+                    =0.2435313774\ldots . \label{ue:muP}
+\end{align}
+The factor \((m-x)/2\) comes from integrating over the
+centred square of side \(m\) with the original density \(1/4\).
+
+\paragraph{The cost of a fixed prime.}
+For the main pair the cost is at most \(1/p^2\) by
+Lemma~\ref{ue:grid}. A rejected completion on \((i,k)\) must
+satisfy \(k a_i-i a_k\equiv0\bmod p^2\). The proportion of
+residue pairs \((k,a_k)\) satisfying this necessary condition
+is \(g_i/p^2\), where \(g_i=\gcd(i,a_i,p^2)\), by counting the
+image of the linear form. Use the residue version of
+\eqref{ue:population} on the interval between the marks.
+The conditional expected number of such candidates in the
+remaining draw is at most \(d g_i/p^2+o(1)\) outside a set of
+times of vanishing measure. To bound a probability the cost
+on exceptional times is at most one. Thus
+\eqref{ue:weighted} again justifies integration for a typical pair.
+
+Expand \(g_i=\sum_{e\mid\gcd(i,p^2)}\varphi(e)
+{\bf1}_{e\mid a_i}\), where \(\varphi\) is Euler's totient.
+For \(e\mid i\), the extra condition \(e\mid a_i\) replaces the
+first speed by \(i/e\) and the radius by \(1/(Ne)\), stretching
+its mark back by \(e\). The new pair height is at least
+\(L(i,j)/e\). The same rectangle estimate for fixed \(e\)
+therefore gives \(1/e\) times uniform square measure in the
+limit, with error tending to zero in probability. Since the
+uniform mean of \(d\) is \(2/3\), the cost on this pair is at
+most
+\[
+      \frac{2}{3p^2}\sum_{e\mid p^2}\frac{\varphi(e)}{e}+o(1)
+                 \le \frac2{p^2}+o(1).
+\]
+The pair \((j,k)\) has the same bound. For the fixed finite
+prime range the combined cost is thus bounded by
+\[
+           5\sum_{p>84000}\frac1{p^2}+o(1)
+                 \le \frac5{3(84000-6)}+o(1).
+\]
+For the last inequality sum over the two residue classes
+\(\pm1\bmod6\) and compare to integrals of \(x^{-2}\) on
+the preceding intervals of length six.
+
+Subtracting these bounds in \eqref{ue:muU} and
+\eqref{ue:muP} leaves strictly more than \(0.40116\) and
+\(0.24351\), respectively, in the limit. All numerical
+inequalities here and in \eqref{ue:mass} can be checked using
+the Taylor polynomials of degrees 30 and 31 for \(e^{-m}\)
+as upper and lower bounds. In \eqref{ue:mass} one can use
+\(7-e^{-m}\sum_{d=0}^6(7-d)m^d/d!\) for the expectation.
+By \eqref{ue:concentration} the corresponding normalized tests
+exceed these two thresholds with probability tending to one
+for a uniformly chosen pair in the random sample. Equivalently,
+the expected fraction of failing pairs tends to zero, so this
+fraction tends to zero in probability for each fixed \(P_0\).
+
+\section{Selecting one sequence of samples}
+
+We record further bounds for the same sample, to control the
+restrictions that can depend on the full set of speeds.
+
+\paragraph{Energy and common divisors.}
+We have \(\mathbb E E_+(V)\ll N^2+N^4/W\). Solutions with
+a repeated entry number \(O(N^2)\), since either the equation
+is trivial or two entries determine all four. On four distinct
+positions the first three determine the fourth. The probability
+that all rows share a prime divisor is at most
+\(2M(1/2+1/W)^n=o(1)\). For two distinct random rows,
+\(\Pr(\gcd(v,w)\ge t)\ll1/t\) for \(t\ge1\), since the
+common divisor is at most \(W\) and the probability of two
+multiples of \(d\le W\) is \(O(1/d^2)\).
+Consequently the bounds
+\begin{equation}\label{ue:log}
+ \sum_{v,w\in V}\log\gcd(v,w)\ll N^2,\qquad
+ \sum_{v\in V}\log(v/\operatorname{rad}(v))\ll N
+\end{equation}
+hold in expectation, where \(\operatorname{rad}\) denotes
+the product of distinct prime divisors. In the first bound
+the diagonal costs \(O(N\log N)\). For the second, the mean
+per row is bounded by
+\(\sum_{p^a\le 2M,\ a\ge2}\log p\,(p^{-a}+1/W)=O(1)\).
+The first series converges and the second part is
+\(O(\sqrt M\log^2(2M)/W)\).
+For \(K\ge2\), join distinct rows in a graph if their gcd is
+at least \(N/(8K^4)\). Its expected average degree is \(O(K^4)\)
+by the same tail bound.
+
+\paragraph{Small primitive relations.}
+For an original triple hit with three distinct centres write
+\(\ell=\gcd(v\times a)\), taking the positive gcd of the
+coordinates. Every minor has absolute value at most \(4M/N\),
+so \(H\le4M/(N\ell)\le4N\).
+Let \(T_K\) be the sum of the time measures of all these ordered
+triple hits with \(H\le4M/(NK)\), without any weights.
+For a primitive direction of norm \(r\) occurring in such a
+record we have \(|h_i+h_j+h_k|\le3rW/M\) by the speed relation.
+There are \(O(r+r^2W/M)\) possible directions, by fixing a
+maximal entry, choosing another, then using the sum restriction.
+For each direction the probability of the speed relation is
+\(O(1/(Wr))\) as in Lemma~\ref{ue:influence}, since the norms
+here are eventually below \(W\). For speeds satisfying the
+relation, time measure for this direction is at most
+\(4/(N^2r)\) by Lemma~\ref{ue:grid} on the complementary pair.
+Hence
+\begin{equation}\label{ue:TK}
+ \mathbb E T_K\ll\frac NW
+    \sum_{r\le4M/(NK)}(1/r+W/M)
+              \ll \frac{N\log(2N)}W+\frac1K .
+\end{equation}
+
+\paragraph{Simultaneous choice.}
+For a large absolute constant \(C_0\), require graph average
+degree at most \(C_0 K^6\) for every dyadic \(K\ge2\).
+Also require \(T_K\le C_0/\sqrt K\) for dyadic
+\(2\le K\le W/(N\log(2N))\). By Markov's inequality and
+summability over dyadic \(K\), the combined probability of
+failure is \(O(1/C_0)\). Impose fixed large multiples of the
+expectation bounds for energy and \eqref{ue:log} as well.
+All these conditions and gcd one hold together with probability
+at least \(1/2\) for large \(N\). Intersect them with the
+convergences in probability above, including the test fractions
+for each fixed integer \(P_0\). This is a countable collection.
+For every integer \(l\) the first \(l\) errors are all below
+\(1/l\) with probability greater than \(3/4\) for all sufficiently
+large \(N\). Letting \(l\) grow sufficiently slowly and taking
+one successful sample for each large \(N\) gives a deterministic
+sequence, independent of all the lists in the statement.
+
+\section{Removing the remaining arithmetic exceptions}
+
+For fixed \(J\ge3\), consider all original ordered triple hits
+with three distinct centres at times with \(Z\le J\).
+We show that the sum of their time measures lost to rules
+(i), (iii) and (iv) is \(o_J(1)\). These rules depend only on
+the rows and their labels, so the same tests can be used at
+the original time and on the interval about \(t_*\).
+
+\paragraph{Initial exclusions.}
+For each fixed pair of positions an excluded ordered row pair
+costs at most \(4J/N^2\), by Lemma~\ref{ue:grid} and the
+bound of \(J\) on the number of completions. Thus excluding
+\(o(N^2)\) pairs or \(o(N)\) rows costs \(o_J(1)\).
+This treats the lower cutoff on \(L\). The upper cutoffs in
+(i) follow from \(L\le2M\) and \(H\le4N\).
+For every fixed dyadic \(K\ge2\), the conditions \(H<N^\kappa\)
+or \(\ell>K\) imply \(H\le4M/(NK)\) eventually.
+Their combined cost is at most \(C_0/\sqrt K\).
+
+Also exclude any \(\gcd(i,j)>K\) among the three pairs.
+By \eqref{ue:log} this costs \(O_J(1/\log K)\). The same
+bound holds for excluding \(\gcd(i,a_i)>K\) on any row.
+Indeed, with \(n_p=\#\{v\in V:p\mid v\}\),
+\begin{align*}
+ \sum_{v\in V}\frac1v\sum_{a=0}^{v-1}\log\gcd(v,a)
+ &\le \sum_p n_p\frac{\log p}{p-1}\\
+ &\le \left(\sum_{v,w\in V}\log\gcd(v,w)\right)^{1/2}
+      \left(\sum_p\frac{\log p}{(p-1)^2}\right)^{1/2}\ll N .
+\end{align*}
+The first inequality sums the probabilities of divisibility by
+prime powers. The second uses
+\(\sum_p n_p^2\log p\le\sum_{v,w}\log\gcd(v,w)\).
+Each row hits for time measure \(2/N\), with the label uniform
+modulo that row, and there are at most \(J^2\) completions in
+fixed positions.
+
+\paragraph{Prime sets.}
+On the records still under consideration,
+\(q\mid\operatorname{lcm}(i,j,k)\) because for each prime
+some coordinate of \(h\) is a unit at that prime. Moreover,
+\[
+ \gcd(q,i)\mid jh_j\ell=\pm j(i a_k-k a_i),\qquad
+ \gcd(q,i)\mid jk a_i,\qquad \gcd(q,i)\le K^3 .
+\]
+The last inequality follows by bounding the gcd with each
+factor separately. The other two rows give \(q\le K^9\) in
+combination, by taking each prime power in \(q\) from a row
+containing it. For every allowed choice of \(S(q)\) we have
+\begin{align*}
+ \sum_{v\in V}\log(v/r_q(v))
+ &\le O(N)+\sum_{p\in S(q)} n_p\log p\\
+ &\le O(N)+\left(D\log N\sum_{v,w\in V}\log\gcd(v,w)\right)^{1/2}
+ =o(N\log N).
+\end{align*}
+Fix \(0<\zeta<\min(\alpha,1/2)\). For the finitely many
+\(q\le K^9\), exclude \(o_K(N)\) rows in total to ensure
+\(r_q(v)\ge M N^{-\zeta}\) on every remaining row.
+Since \(v\mid q A_v\) and one of the three \(A_v\)'s is the
+sum of the other two, their common gcd one makes them pairwise
+coprime. Thus for large \(N\),
+\[
+ r_q(A_v)\ge MN^{-\zeta}/K^9>N,\qquad
+ r_q(A_v A_w)\ge M^2N^{-2\zeta}/K^{18}>8M^2/N\ge C_*
+                      \quad(v\ne w).
+\]
+This proves (iii) on the remaining records.
+
+\paragraph{Lists of ratios.}
+Write
+\[
+ A=i a_j-j a_i,\qquad B=i a_k-k a_i,\qquad
+ F=j a_k-k a_j,\qquad \lambda=\frac{c_k-c_i}{c_j-c_i}
+                              =\frac{jB}{kA}.
+\]
+For a fixed pair \(i,j\) and fixed \(\lambda\), let \(d_0\)
+be the reduced positive denominator of \(\lambda/j\). We have
+\[
+ d_0\le k|A|\le8M^2/N,\qquad k/\gcd(k,B)\mid d_0,\qquad
+ \gcd(k,B)=\gcd(k,i a_k)\le K^2.
+\]
+For any two different candidate rows \(k,k'\), the corresponding
+divisors of \(d_0\) have least common multiple at most \(d_0\).
+Each is at least \(M/K^2\), so \(\gcd(k,k')\ge N/(8K^4)\).
+They form a clique in the graph of the preceding section.
+Remove rows of degree greater than \(D_0\) at cost
+\(O_J(C_0 K^6/D_0)\). At most \(D_0+1\) candidates then remain.
+
+For fixed \(k\), the ratio \(B/A\) is determined.
+The identities \(iF=jB-kA\) and \(a_i F=a_j B-a_k A\)
+show that \(\gcd(A,B)\) divides both \(i\ell\) and \(a_i\ell\),
+since \(\ell=\gcd(A,B,F)\). Hence \(\gcd(A,B)\le K^2\).
+There are at most \(2K^2\) signed choices of \((A,B)\).
+For each \(A\) there are at most \(\gcd(i,j)\le K\) choices
+of \((a_i,a_j)\) in one period, since endpoint centres are
+excluded and consecutive solutions differ by
+\((i,j)/\gcd(i,j)\). Then \(B\) fixes \(a_k\).
+Each such label triple occupies time at most \(2/(NM)\).
+The cost per entry of a list and per choice of positions is
+therefore at most
+\[
+                       \frac{4(D_0+1)K^3}{NM}.
+\]
+The total list budget makes this negligible for fixed \(K,D_0\).
+Taking \(N\to\infty\), then \(D_0\to\infty\), then dyadic
+\(K\to\infty\) proves the asserted \(o_J(1)\) loss.
+
+\section{Passing from the tests to surviving lattices}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{ue:main}]
+First consider the total weight. For rules (i), (iii) and (iv)
+the preceding argument suffices at \(Z\le J\), since all
+shortened hits are original hits. The tail is bounded by
+\(7\mathbb E_t[Z^2{\bf1}_{Z>J}]\), negligible as \(J\to\infty\)
+by uniform integrability. Rule (ii) costs at most
+\[
+          3\cdot7\cdot4\sum_{p>84000}p^{-2}
+          \le84/84000=0.001
+\]
+by Lemma~\ref{ue:grid}, the three choices of positions and the
+completion weight bound. Rule (v) costs \(o(1)\) by assumption.
+Together with \eqref{ue:mass} this gives lower limit greater
+than \(4.18\).
+
+Next compare the two normalized tests to \(U_{ij},P_{ij}\).
+Measure losses in their averages with factor \(N^{-2}\)
+over ordered pairs. First keep only times with \(Z_5\le J\).
+The cost in either average is at most
+\[
+                 \tfrac14\mathbb E_t[(Z)_2{\bf1}_{Z_5>J}],
+\]
+negligible in the limit \(N\to\infty\) followed by \(J\to\infty\).
+For fixed \(J\), removing original times with any coinciding
+hit centres costs \(o_J(1)\) by \eqref{ue:pairsum}.
+Rules (i), (iii) and (iv) also cost \(o_J(1)\) by the preceding
+section, counting each lost witness by an original triple.
+For primes \(p>P_0\), there are at most \(J\) choices for the
+third row on each fixed pair of positions. Thus the loss for
+this part of (ii) is at most \(3J/P_0\) in either average by
+Lemma~\ref{ue:grid}, including the normalization factor \(1/4\).
+
+Finally let \(\Delta_N=o(1)\) denote the mass removed by (v).
+Every witness in the simultaneous test has weight at least
+\(1/J\) before (v), so the cost to the simultaneous average
+is at most \(J\Delta_N/4\). For the union test, use the common
+interval about \(t_*\) constructed above for each admissible
+ordered triple of rows and labels. For every time \(u\) on
+that interval, each shortened hit there is counted by \(Z_5(t)\)
+at the original time, since
+\[
+         \|vt\|\le\|vu\|+v|u-t|\le1/N+2M\cdot 2/(NM)=5/N .
+\]
+The representative weight is at least \(1/J\) throughout the
+interval, and the arithmetic tests have the same values.
+If the lattice no longer has positive mass, (v) must have
+removed at least \(\theta/(2JNM)\) for this label triple.
+Different ordered row triples are charged separately, and
+different labels for the same rows have disjoint intervals.
+The original witness times for each such label triple have
+measure at most \(2/(NM)\). The cost to the union average is
+therefore at most \(J\Delta_N/\theta\).
+
+For each fixed \(P_0\), all but \(o(N^2)\) pairs pass the
+finite-prime tests above \(0.40116\) and \(0.24351\).
+Failure of either inequality in \eqref{ue:target} on these
+pairs requires a normalized loss at least \(10^{-5}\).
+Use Markov's inequality with the preceding average losses,
+first taking the upper limit in \(N\), then letting
+\(P_0\to\infty\) and finally \(J\to\infty\). The fraction
+of failing pairs tends to zero. This completes the proof.
+\end{proof}
+
+\paragraph{Sources and status.}
+The companion note supplies the definitions and the near-cover
+comparison. The construction and estimates here are proved
+independently of that comparison. This draft received substantial
+assistance from OpenAI models in the derivation, internal review
+and writing. It has not undergone external peer review or formal
+verification.
+
+\begin{thebibliography}{9}
+\bibitem{joint}
+J.~Ren,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/main/supplements/returns/joint-restrictions.tex}{\emph{Joint restrictions on triple hits in a dispersed near cover}},
+2026, Sections~1--2.
+\end{thebibliography}
+\end{document}

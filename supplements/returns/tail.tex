@@ -1,0 +1,158 @@
+\section{Large primitive normals for a single triple}\label{ta:section}
+
+The following bound is uniform in the speeds and their common divisor.
+In this section \(A\) denotes a positive real cutoff.
+
+\begin{lemma}\label{lem:tail}
+Let \(N>2\) and let \(e\) be an ordered triple of distinct positive
+integer speeds. Write \(v=(i,j,k)\) with the fastest speed first,
+\(g_0=\gcd(i,j,k)\), \(u=v/g_0\) and \(Z=i/g_0\).
+Fix \(0\le s_\ell\le 1\) for \(\ell\in e\). Let \(0\le\pi_e(t)\le1\)
+be measurable and supported on the simultaneous hits
+\[
+             |\ell t-m_\ell|\le s_\ell/N \qquad (\ell\in e).
+\]
+Here \(m=(m_i,m_j,m_k)\) consists of the actual nearest integers
+in a common real lift of time. When \(u\times m\ne0\), write
+\(u\times m=Jh\) with \(J\in\mathbb Z_{>0}\) and \(h\in\mathbb Z^3\)
+primitive, and set \(H=\|h\|_\infty\). Otherwise set \(H=0\).
+For every \(A>0\),
+\begin{equation}\label{ta:bound}
+  \int_0^1 \pi_e(t)\,\mathbf{1}_{\{H>AN\}}\,dt
+     \le v_e+\frac{15}{AN^3},
+  \qquad v_e=\frac{8s_i s_j s_k}{N^3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may assume all three half-widths are positive, since a zero width
+gives a null set of hits. Use the lattice
+\[
+         \Lambda=u\times\mathbb Z^3=u^\perp\cap\mathbb Z^3 .
+\]
+Indeed, take \(c\in\mathbb Z^3\) with \(u\cdot c=1\). For \(z\perp u\)
+we have \(u\times(z\times c)=z\). In particular, primitivity in
+\(\Lambda\) agrees with primitivity in \(\mathbb Z^3\).
+
+\paragraph{Time in each integer class.}
+Put \(Q=\prod_{\ell\in e}[-s_\ell/N,s_\ell/N]\). For \(z\in u^\perp\)
+choose \(y\in\mathbb R^3\) with \(u\times y=z\) and define
+\[
+          F(z)=\int_{\mathbb R}\mathbf{1}_Q(\theta u-y)\,d\theta .
+\]
+Changing \(y\) only translates the integration variable.
+For \(z\in\Lambda\) take \(y\) integral. All integer solutions of
+\(u\times m=z\) are \(y+\mathbb Z u\), since \(u\) is primitive.
+The variable \(g_0t\bmod 1\) is uniform on the circle, and the
+solutions give disjoint hits since \(1/N<1/2\). Thus the unweighted
+time of this class is
+\[
+    \int_0^1\sum_{d\in\mathbb Z}
+          \mathbf{1}_Q((\theta-d)u-y)\,d\theta=F(z).
+\]
+The original weight may vary between periods.
+
+Normalize area on \(u^\perp\) so that \(\Lambda\) has covolume one.
+Complete \(u\) to an integer unimodular basis \(u,b_1,b_2\) by the
+Euclidean algorithm. Then \(u\times b_1,u\times b_2\) form a basis
+of \(\Lambda\). Taking \(y=r_1b_1+r_2b_2\), the map
+\((\theta,r_1,r_2)\mapsto\theta u-y\) has absolute determinant one.
+Consequently \(\int_{u^\perp}F(z)\,dz=|Q|=v_e\).
+
+The largest duration is \(F(0)=(2/N)\min_{\ell\in e}(s_\ell/u_\ell)\).
+For \(0<w<F(0)\) the superlevel set of \(F\) is
+\begin{equation}\label{ta:level}
+\begin{aligned}
+ B_w&=\{z:F(z)\ge w\}
+     =\{z\in u^\perp: |z_\ell|\le L_\ell(w)\ \text{for all }\ell\in e\},\\
+ L_\ell(w)&=\frac{u_p s_q+u_q s_p}{N}-u_pu_q w,
+       \qquad \{\ell,p,q\}=\{i,j,k\}.
+\end{aligned}
+\end{equation}
+Indeed, the intervals in \(\theta\) have centres \(y_\ell/u_\ell\)
+and radii \(s_\ell/(Nu_\ell)\). Their common length is at least \(w\)
+exactly when each right endpoint exceeds every left endpoint by at
+least \(w\). For distinct indices the distance between the two
+centres is \(|z_\ell|/(u_pu_q)\), which gives \eqref{ta:level}
+with all \(L_\ell(w)>0\).
+Let \(C(w)\) count the nonzero points of \(B_w\cap\Lambda\) whose
+primitive directions have sup norm greater than \(AN\).
+Integrating in \(w\) gives
+\[
+ \int_0^1\pi_e(t)\,\mathbf{1}_{\{H>AN\}}\,dt
+      \le\int_0^{F(0)} C(w)\,dw,
+ \qquad \int_0^{F(0)} |B_w|\,dw=v_e .
+\]
+
+\paragraph{Counting at one level.}
+Fix \(w\), abbreviate \(L_\ell=L_\ell(w)\), and let \(L=\max_\ell L_\ell\).
+We claim that
+\begin{equation}\label{ta:count}
+                    C(w)\le |B_w|+\frac{6L}{AN}.
+\end{equation}
+If \(L\le AN\) the count is zero. Assume \(L>AN\), and put
+\(P=\operatorname{conv}(B_w\cap\Lambda)\). If \(P\) is a point or a
+segment, all nonzero points lie on at most one primitive line.
+On a counted line the number of such points is at most \(2L/(AN)\).
+
+Suppose \(P\) has dimension two. It is centrally symmetric, and its
+lattice points are exactly those of \(B_w\). Choose one edge from
+each opposite pair of maximal edges. Write its vector as \(b=d a\),
+where \(a\in\Lambda\) is primitive and \(d\) a positive integer.
+Pick's formula gives
+\[
+                 \#(P\cap\Lambda)-1=|P|+\sum_b d .
+\]
+Indeed, a triangulation using all lattice points has \(2I+B-2\)
+triangles by Euler's formula, where \(I\) counts interior points and
+\(B=2\sum_b d\) counts boundary points. Each triangle has area \(1/2\).
+Otherwise two sides from a vertex would generate a sublattice
+of index greater than one. Their half-open parallelogram would
+contain another lattice point. This point or its reflection in the
+centre would be a nonvertex lattice point of the triangle.
+
+Set \(\rho(b)=\max_\ell (|b_\ell|/L_\ell)\). If
+\(\|a\|_\infty>AN\), then \(d\le\|b\|_\infty/(AN)\le L\rho(b)/(AN)\).
+For an edge with \(\|a\|_\infty\le AN\), let \(r\) be the greatest
+nonnegative integer with \(ra\in B_w\). The \(2r\) nonzero points
+\(\pm a,\ldots,\pm ra\) are excluded from \(C(w)\). These exclusions
+are disjoint across the chosen edges because their directions are
+pairwise nonparallel. Thus this edge contributes at most \(d-2r\)
+to the excess over \(|P|\).
+
+By symmetry and convexity \(b/2\in P\), as the midpoint of one
+endpoint and the negative of the other. Hence \(r\ge\lfloor d/2\rfloor\).
+If \(d-2r>0\), then \(d\) is odd, \(d-2r=1\) and
+\((d+1)a/2\notin B_w\). It follows that
+\(\rho(b)>2d/(d+1)\ge1\). Since \(L>AN\), the same bound
+\(L\rho(b)/(AN)\) applies to this excess.
+
+For each coordinate, the two boundary chains between its extremes
+are monotone in that coordinate. Taking just one edge per opposite
+pair therefore gives \(\sum_b |b_\ell|\le 2L_\ell\). This proves
+\eqref{ta:count}, since
+\[
+ C(w)-|B_w|\le C(w)-|P|
+      \le \frac{L}{AN}\sum_b\rho(b)
+      \le \frac{L}{AN}\sum_{\ell\in e}
+                \frac{\sum_b |b_\ell|}{L_\ell}
+      \le \frac{6L}{AN}.
+\]
+
+\paragraph{Integration.}
+Put \(x=NZw/2\) and \(\alpha_\ell=u_\ell/Z\). We have \(0\le x\le1\)
+because \(F(0)\le2/(NZ)\). By \eqref{ta:level},
+\[
+ L_\ell(w)\le \frac ZN
+  (\alpha_p+\alpha_q-2\alpha_p\alpha_q x)
+       \le \frac ZN\max(1,2-2x).
+\]
+The last expression bounds the values at the four corners of the
+unit square in \((\alpha_p,\alpha_q)\), and the function is affine
+in each variable separately. The integrated error in
+\eqref{ta:count} is thus at most
+\[
+ \frac{12}{AN^3}\int_0^1\max(1,2-2x)\,dx=\frac{15}{AN^3}.
+ \qedhere
+\]
+\end{proof}

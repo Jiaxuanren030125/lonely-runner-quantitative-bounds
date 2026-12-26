@@ -1,0 +1,566 @@
+\section{Triple intersections at large primitive height}\label{hi:section}
+
+We treat each ordered triple once, even when several auxiliary integers
+certify its membership in a list.  The first step bounds the time spent
+on one primitive direction.  Above the quadratic scale, a planar
+lattice estimate bounds the contribution of most directions by the
+volume of a box plus a summable error.  An estimate for divisors in a
+short interval controls the remaining directions.
+
+Write \(v=(i,j,k)\) with \(i\) the fastest speed, keeping track of
+the original positions.  Put
+\[
+  g_0=\gcd(i,j,k),\qquad u=v/g_0,\qquad Z=i/g_0 .
+\]
+The parameter \(Z\) depends only on the triple.  At a simultaneous
+hit let \(m\) be the vector of actual nearest integers in the same real
+lift of time.  On three distinct centres write
+\[
+   u\times m=J h,\qquad J\in\mathbb Z_{>0},\qquad
+   h\in\mathbb Z^3\ \text{primitive},\qquad H=\|h\|_\infty .
+\]
+In particular \(h\) carries the sign of the cross product.
+A zero coordinate would force the other two centres to coincide, so
+all coordinates are nonzero.  We use the hit bounds
+\(\lvert v_\nu t-m_\nu\rvert\le s_{v_\nu}/N\) with
+\(0\le s_{v_\nu}\le1\).  Write \(\mathcal D_e\) for the event of
+three distinct centres with all three half-widths set to \(1/N\).
+When using the bound on completions we always fix positions in the
+original ordering.  Rearranging a triple requires at most six cases.
+
+\subsection{A single triple}
+
+\begin{lemma}\label{lem:single}
+For any fixed triple and any \(B\ge1\),
+\begin{equation}\label{hi:single-estimate}
+    \Pr(\mathcal D_e,\ H\ge B)
+             \ll \frac1{N^2}\left(\frac1B+\frac1N\right).
+\end{equation}
+In particular, suppose that for an integer vector \(A=(a,a_j,a_k)\)
+and \(\xi=N^{-1+\gamma_N}\), with \(0\le\gamma_N\to0\), one has
+\[
+      |ja/i-a_j|\le\xi,\qquad |ka/i-a_k|\le\xi.
+\]
+On the layer \(\det(u,A,m)\ne0\) one has
+\begin{equation}\label{hi:support}
+  H\ge (2\xi)^{-1},\qquad JH\le 2Z/N,\qquad
+  1\le|\det(u,A,m)|\le 4Z\xi/N .
+\end{equation}
+Thus \(Z\ge N/(4\xi)\) on this layer, and its measure is at most
+\(N^{-3+o(1)}\), uniformly in \(Z\).  The same estimate holds for
+the union of the nonzero layers over any collection of such \(A\).
+\end{lemma}
+
+\begin{proof}
+Subtracting \(g_0tu\) from \(m\) gives \(JH\le2Z/N\).
+For a fixed signed \(h\) and \(J\), two solutions for the integer
+vector \(m\) differ by an integer multiple of \(u\), since \(u\)
+is primitive.  The image of \(g_0t\) on the circle is uniform.  In
+that variable the fastest coordinate confines a given class of \(m\)
+modulo \(\mathbb Z u\) to an interval of length at most \(2/(NZ)\).
+Summing over the allowed positive values of \(J\) gives
+\begin{equation}\label{hi:one-direction}
+   \Pr(\text{hits with this signed }h)\le\frac4{N^2H}.
+\end{equation}
+This is a bound on unweighted time.  We only change the time variable
+for an individual triple after bounding its weight by one.
+
+Two nonparallel integer normals to \(u\) have cross product a
+nonzero integer multiple of \(u\).  In \(D\le H<2D\) the sine of
+the angle between such normals is therefore at least \(Z/(12D^2)\).
+Packing their directions on a circle modulo antipodes gives
+\(O(1+D^2/Z)\) possibilities, including both signs.  The same bound
+holds when there is only one direction up to sign.  By
+\eqref{hi:one-direction}, the measure in question satisfies
+\[
+  \Pr(\mathcal D_e,\ H\ge B)\ll \frac1{N^2}
+  \sum_{\substack{D=2^a B,\ a\in\mathbb Z_{\ge0}\\D\le2Z/N}}
+                         \left(\frac1D+\frac D Z\right),
+\]
+which proves \eqref{hi:single-estimate} by two geometric sums.
+
+Finally \(h\cdot u=0\), and the first coordinate of \(A-av/i\)
+vanishes.  Hence
+\[
+   |\det(u,A,m)|=J|h\cdot A|
+        =J|h\cdot(A-av/i)|\le2JH\xi .
+\]
+If the determinant is nonzero then \(h\cdot A\) is a nonzero integer.
+This proves \eqref{hi:support}.  The same lower bound on \(H\) applies
+to every auxiliary choice, so \eqref{hi:single-estimate} also bounds
+their union.
+\end{proof}
+
+\subsection{Volume away from the shortest relation}
+
+We recall the
+\BaseFile{proofs/main-theorem/29-common-time-triples.tex}{intersection estimate for one triple}
+from \cite{base}.  The argument keeps the three individual widths in
+the volume term.
+
+\begin{lemma}\label{hi:slices}
+Let \(U=\|u\|_2\) and let \(q\) be a shortest nonzero vector in
+\(u^\perp\cap\mathbb Z^3\), of Euclidean length \(R\).
+Then \(R^2\le 2U/\sqrt 3\), and for the event \(\mathcal B_e\) of
+three simultaneous hits one has
+\begin{equation}\label{hi:volume}
+  \Pr(\mathcal B_e,\ q\cdot m\ne0)
+      \le v_e+\frac{12R}{N^2 U},
+       \qquad v_e=\frac{8s_i s_j s_k}{N^3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If one of the widths is zero the probability is zero.  Otherwise
+consider the box
+\[
+       \mathcal C=\prod_{\nu=1}^3
+           [-s_{v_\nu}/N,s_{v_\nu}/N].
+\]
+For this calculation reduce \(g_0t\) modulo one and translate \(m\)
+by the corresponding multiple of \(u\).  This preserves \(q\cdot m\)
+and the error vector.  Orthogonal projection of \(\mathbb Z^3\)
+onto \(u^\perp\) gives a lattice of covolume \(1/U\).  Indeed,
+one can complete the primitive column \(u\) to a unimodular basis
+by the Euclidean algorithm, and the projections of the other two
+columns span a parallelogram of area \(1/U\).  The dual lattice
+is \(u^\perp\cap\mathbb Z^3\), as can be seen by testing inner
+products with the projections of the three coordinate vectors.
+The vector \(q\) is primitive.  Complete it to a basis of the dual
+and subtract a multiple of \(q\) from the second vector so that its
+component along \(q\) has magnitude at most \(R/2\).  Its length is
+at least \(R\), so the covolume \(U\) is at least
+\(\sqrt3 R^2/2\).
+
+Take orthonormal coordinates \((x,y)\) in the projection plane,
+with first axis \(q/R\).  The first coordinate runs over all
+\(d/R\), \(d\in\mathbb Z\), since the coordinates of \(q\) are
+coprime.  On each level the second coordinates are a translate of
+a lattice of spacing \(R/U\), by the covolume calculation.
+Write \(F(x,y)\) for the length inside the box of the chord parallel
+to \(u\) through \((x,y)\), setting this length to zero for a missing
+chord.  Every projected point contributes \(F(x,y)/U\).  In fact,
+the integer lifts differ by multiples of \(u\), so the integrals
+over a period join to an integral over the whole line.  The sign of
+the projected point has no effect by central symmetry.
+
+Write \(S(x)=\int_{\mathbb R} F(x,y)\,dy\).  For each \(x\) the positive
+superlevel sets of \(F(x,\cdot)\) are intervals.  Indeed, convex
+combinations of two parallel segments in the box remain in the box.
+Counting points of the translated lattice in these intervals gives
+at most
+\[
+                 \frac U R S(d/R)+\frac{2\sqrt3}{N}
+\]
+for the chord sum at level \(d/R\), before division by \(U\).
+Here \(2\sqrt3/N\) bounds the longest chord and accounts for one
+extra point per interval.  The section area \(S\) is even and
+nonincreasing for \(x\ge0\).  To see this, project the three interval
+measures defining the box onto the \(q/R\) axis and convolve them.
+A zero coefficient gives a point mass.  Each other factor has
+constant density on a centred interval.  Convolution preserves evenness
+and monotonicity on the positive half-line by decomposing each density
+into indicators of centred intervals and comparing overlap lengths.
+Equivalently one can solve for any coordinate with nonzero coefficient
+and integrate its closed interval indicator over the other two.
+
+Consequently
+\(\sum_{d\ne0} S(d/R)\le R\int_{\mathbb R}S(x)\,dx=R v_e\)
+by right endpoint sums on the two half-lines.  At most
+\(2\sqrt3 R/N\) nonzero levels meet the box.  Summing the error and
+dividing the chord sum by \(U\) proves \eqref{hi:volume}.
+\end{proof}
+
+\subsection{Elementary prime estimates}
+
+We record the inputs to the integer counting arguments.  For \(y\ge2\)
+and some absolute \(c_1>1\),
+\begin{align}
+   \vartheta(y):=\sum_{p\le y}\log p&\ll y,\qquad
+   \#\{p:y<p\le c_1y\}\gg y/\log y,\label{hi:prime-count}\\
+   \sum_{p\le y}\frac{\log p}{p-1}&=\log y+O(1),\qquad
+   \sum_{p\le y}\frac1p=\log\log y+O(1).\label{hi:prime-sums}
+\end{align}
+Here and below \(p\) denotes a prime.  For completeness,
+\(\vartheta(2m)-\vartheta(m)\le\log\binom{2m}{m}\le 2m\log2\).
+Summing over powers of two proves the first upper bound, which in
+turn gives \(\#\{p\le y\}\ll y/\log y\) by splitting at \(\sqrt y\).
+The exponent of \(p\) in \(\binom{2m}{m}\) is at most
+\(\lfloor\log(2m)/\log p\rfloor\), by the factorial formula for
+valuations.  Since \(\binom{2m}{m}\ge4^m/(2m+1)\), this gives the
+matching lower bound on the number of primes up to \(y\).  Choosing
+\(c_1\) sufficiently large gives \eqref{hi:prime-count}.
+In the expansion of \(\log(\lfloor y\rfloor!)\) over prime powers,
+the terms with powers of exponent at least two contribute
+\(O(y\sum_p\log p/(p(p-1)))=O(y)\).
+Replacing \(\lfloor y/p\rfloor\) by \(y/p\) costs \(O(y)\) as well.
+Integration of \(\log t\) now gives
+\(\sum_{p\le y}(\log p)/p=\log y+O(1)\).
+Replacing \(p\) by \(p-1\) in the denominator costs \(O(1)\).
+Partial summation of the formula with denominator \(p\) gives
+the last estimate in \eqref{hi:prime-sums}.
+
+\subsection{Removing common factors from the normal}
+
+For each of the three positions \(\alpha\), let \(\nu,\mu\) denote
+the other two.  Write
+\[
+  d_\alpha=\gcd(u_\nu,u_\mu),\qquad
+  X_\alpha=\frac{u_\alpha}{d_\nu d_\mu},\qquad
+  R_\alpha=\frac{h_\alpha}{d_\alpha},\qquad
+  r_\alpha=|R_\alpha|,\qquad r_*=\max_\alpha r_\alpha .
+\]
+These definitions also apply to any primitive integer normal \(h\)
+to \(u\).  For each prime, the three valuations of \(u\), in increasing
+order, are \(0,a,b\) with \(0\le a\le b\).  It follows that the
+\(d_\alpha\) are pairwise coprime, the \(X_\alpha\) are pairwise
+coprime integers, and \(\gcd(u_\alpha,d_\alpha)=1\).
+Reducing \(u\cdot h=0\) modulo \(d_\alpha\) shows that the
+\(R_\alpha\) are integers.  In particular
+\begin{equation}\label{hi:reduced}
+    \sum_\alpha X_\alpha R_\alpha=0,\qquad
+    \frac{|v_\nu m_\mu-v_\mu m_\nu|}{\gcd(v_\nu,v_\mu)}
+           =Jr_\alpha
+\end{equation}
+where the second identity is for an actual hit.
+
+\begin{lemma}\label{hi:coefficient}
+Assume \(|V|\le N\) and \(\max V\le N^{C_0}\) for fixed \(C_0\).
+Uniformly for \(D\ge1\), with the sum over original ordered triples
+and all signed primitive integer normals to \(u\),
+\begin{equation}\label{hi:coefficient-sum}
+   \sum_{\substack{e,h:\ H\le 2 Z/(ND)\\ r_*\le H/D}}\frac1H
+                       \le \frac{N^{2+o(1)}}{D}.
+\end{equation}
+Consequently
+\begin{equation}\label{hi:weighted-coefficient}
+  \sum_e\int_{\mathcal D_e}\min\{J,H/r_*\}\,dt\le N^{o(1)},
+\end{equation}
+where the sum is over all ordered triples of distinct rows.
+No completion bound is needed for this lemma.
+\end{lemma}
+
+\begin{proof}
+Fix the four integers
+\(\ell=(g_0,d_1,d_2,d_3)\) in the original order of the positions.
+For each position form the list of all values of \(X_\alpha\)
+appearing in triples of this class, and call its length
+\(n_\alpha(\ell)\).  The original row in that position is uniquely
+determined by the list entry and \(\ell\).
+
+Set \(P=(\log N)^2\) and \(B_\alpha=P\max(1,d_\alpha/D)\).
+Independently in each position choose a uniform prime \(p_\alpha\)
+in \((B_\alpha,c_1B_\alpha]\).  Discard a choice entirely if two
+primes coincide.  Otherwise delete from each list the entries divisible
+by its own prime \(p_\alpha\).  Every original triple survives with
+probability \(1-o(1)\), uniformly in the class.  Indeed, at most
+\(C_0\log N/\log B_\alpha\) primes in the interval divide any
+particular entry, and at most two primes must be avoided because of
+the other choices.  Apply \eqref{hi:prime-count} and
+\(B_\alpha\ge(\log N)^2\).
+
+For a surviving triple, form auxiliary speeds
+\[
+           v'_\alpha=X_\alpha p_\nu p_\mu .
+\]
+The map is injective within each list, and the three lists have
+disjoint images.  Only the image of position \(\alpha\) fails to be
+divisible by \(p_\alpha\).  The triple \(v'\) has gcd one, since a
+prime outside the three chosen primes would have to divide all three
+\(X_\alpha\).  There is no need for \(p_\alpha\) to be coprime to
+the entries in the other two lists.
+
+Divide \((p_\alpha R_\alpha)_\alpha\) by its positive gcd to obtain
+a signed primitive vector \(h'\).  By \eqref{hi:reduced} it is
+perpendicular to \(v'\).  Put \(Z'=\max_\alpha v'_\alpha\) and
+\(H'=\|h'\|_\infty\).  The inequalities
+\begin{align}
+ Z'&\ge P^2 Z/D^2,\notag\\
+ H'&\le c_1 P\max_\alpha\max(r_\alpha,|h_\alpha|/D)
+       \le c_1 P H/D\le \frac{2c_1 Z'}{NP}
+       \label{hi:aux-normal}
+\end{align}
+follow from the choice of the prime intervals and the two restrictions
+in \eqref{hi:coefficient-sum}.  With \(\ell\) and the primes fixed,
+the resulting map on pairs \((e,h)\) is injective.  Indeed the row
+labels are recoverable, and the diagonal rational map on normals is
+invertible on directions, with sign retained.  This construction only
+counts integer relations.  It requires no assertion about the times
+of hits in the auxiliary table.
+
+Arrange the three original list lengths as \(A_1\ge A_2\ge A_3\ge1\).
+Partition the longest list into \(\lceil A_1/A_2\rceil\) pieces of
+length at most \(A_2\), retaining both other lists in each piece.
+Within each piece the auxiliary table has at most \(3A_2\) entries.
+Use Lemma~\ref{lem:raw} with
+\(M=\max(3A_2,M_0)\) in place of \(N\), where \(M_0\) is a fixed
+threshold for that lemma.  For large \(N\), \(M\le3N\) and
+\eqref{hi:aux-normal} implies \(H'\le 2Z'/M\).
+Any requirement to put the largest row first costs at most a constant
+by permuting the three positions and their normal coordinates.
+It is essential here that Lemma~\ref{lem:raw} allows arbitrary
+heights relative to the size of the table in a piece.
+
+For every fixed \(\varepsilon>0\) the sum of \(1/H'\) in one piece
+is \(O_\varepsilon(A_2^{2+\varepsilon})\), taking \(M_0\) large
+enough for this \(\varepsilon\).  Since \(1/H\le c_1P/(D H')\),
+summing the pieces and averaging over the prime choices bounds
+the original contribution of the class by
+\[
+                 \frac{A_1 A_2}{D} N^{o(1)} .
+\]
+The factor \(N^{o(1)}\) is uniform, as seen by first using the bound
+with fixed \(\varepsilon\) and then taking \(\varepsilon\) arbitrarily
+small.
+
+For two fixed positions and two original rows in the corresponding
+lists, \(g_0\) divides both rows and each of \(d_1,d_2,d_3\) divides
+at least one of them.  This remains true if those two entries never
+occur in a common triple.  An integer at most \(N^{C_0}\) has
+\(N^{o(1)}\) divisors uniformly.  Indeed, primes at most
+\(\sqrt{\log N}\) contribute at most
+\((1+O_{C_0}(\log N))^{\sqrt{\log N}}\) choices of exponents.
+For the other primes the exponent sum is
+\(O_{C_0}(\log N/\log\log N)\), and \(a+1\le2^a\).
+Thus the number of possible \(\ell\) for the two entries is
+\(N^{o(1)}\).  Summing by pairs gives
+\[
+   \sum_\ell A_1 A_2
+     \le \sum_{\alpha<\nu}\sum_\ell n_\alpha(\ell)n_\nu(\ell)
+     \le N^{2+o(1)},
+\]
+proving \eqref{hi:coefficient-sum}.
+
+For \eqref{hi:weighted-coefficient}, split
+\(\min(J,H/r_*)\) into dyadic intervals \([D,2D)\) starting at one.
+There are \(O_{C_0}(\log N)\) intervals since \(JH\le 2Z/N\).
+On each interval the conditions of \eqref{hi:coefficient-sum} hold.
+The time bound \eqref{hi:one-direction} gives a contribution at most
+\[
+        \frac{8D}{N^2}
+          \sum_{\substack{e,h:\ H\le 2Z/(ND)\\ r_*\le H/D}}
+             \frac1H\le N^{o(1)}.
+\]
+Summing the intervals proves the assertion.
+\end{proof}
+
+\subsection{An integer divisor in a short logarithmic interval}
+
+\begin{lemma}\label{hi:window}
+Fix \(C,\tau>0\), and set
+\[
+   \lambda=\frac1{\log 2},\qquad
+   \delta_*=1-\lambda+\lambda\log\lambda>0.
+\]
+Let \(0<\epsilon<\min(1/4,\tau/4)\) be fixed.
+For \(1\le W\le 2N^C\) and an interval \(I\) of length at most
+\(4\epsilon\log N\), the number of integers \(z\le W\) admitting
+a factorisation
+\[
+        z=ab,\qquad a,b\in\mathbb Z_{>0},\qquad
+        a,b\ge N^\tau,\qquad \log a\in I
+\]
+is \(O_{C,\tau}(W\epsilon^{\delta_*})\) for sufficiently large
+\(N\) depending also on \(\epsilon\).  The bound is uniform in
+the position of \(I\).
+\end{lemma}
+
+\begin{proof}
+We may assume \(W\ge N^{2\tau}\) and replace it by its integer part.
+Put \(Y=N^\epsilon\), \(B=\log(1/\epsilon)\), and for a positive
+integer \(z\) let
+\[
+      \omega_>(z)=\sum_{\substack{p>Y\\p\mid z}}1,\qquad
+      s_Y(z)=\prod_{p\le Y}p^{\nu_p(z)} .
+\]
+Here \(\nu_p(z)\) is the exponent of \(p\) in \(z\).
+By \eqref{hi:prime-sums},
+\(\sum_{Y<p\le W}1/p\le B+O_C(1)\).
+
+For uniform \(z\) in \(\{1,\ldots,W\}\), expansion with nonnegative
+coefficients and the bound \(\Pr(d\mid z)\le1/d\) give
+\[
+    \mathbb E\lambda^{\omega_>(z)}
+     \le\prod_{Y<p\le W}\left(1+\frac{\lambda-1}{p}\right)
+     \ll_C \exp((\lambda-1)B).
+\]
+Hence the proportion with \(\omega_>(z)>\lambda B\) is
+\(O_C(\epsilon^{\delta_*})\).  Squares of primes larger than \(Y\)
+divide at most a proportion \(O(1/Y)\) of the integers.
+Also
+\[
+    \mathbb E\log s_Y(z)
+      \le\sum_{p\le Y}\frac{\log p}{p-1}\ll\epsilon\log N .
+\]
+The proportion for which \(\log s_Y(z)>(\tau/2)\log N\) is
+\(O_\tau(\epsilon)\).  These three exceptions are within the claimed
+bound, since \(0<\delta_*<1\) and \(N\) is taken sufficiently large.
+
+For each remaining admissible \(z\) choose one factorisation.
+Both \(a\) and \(b\) have a squarefree part supported on primes
+larger than \(Y\) whose logarithm is at least \((\tau/2)\log N\).
+These parts are coprime.  It follows that
+\[
+     \sum_{\substack{p\mid a,\ q\mid b\\p,q>Y}}
+                  (\log p)(\log q)\ge(\tau\log N/2)^2 ,
+\]
+where both indices denote primes.  For a summand put \(n=z/(pq)\)
+and let \(F\) be the part of \(a/p\) supported on primes greater
+than \(Y\).  It is a divisor of \(n\) with at most
+\(2^{\omega_>(n)}\) choices.  For each \(n,F\), the possible values
+of \(\log p\) lie in
+\[
+                 I-\log F-[0,\log s_Y(n)] .
+\]
+Indeed \(a=pF s_Y(a)\) with \(s_Y(a)\mid s_Y(n)\).
+
+For each fixed \(n,p\), summing \(\log q\) over
+\(q\le W/(np)\) costs \(O(W/(np))\) by \eqref{hi:prime-count}.
+On the interval just displayed the sum of \((\log p)/p\) is
+\(O(1+\epsilon\log N+\log s_Y(n))\), by subdividing into intervals
+of bounded logarithmic length and using the same estimate.
+Our tuples \((n,F,p,q)\) determine \(z\), so this is an upper count
+even after dropping the remaining factorisation requirements.
+Since \(\omega_>(n)\le\lambda B\), we can use
+\[
+         2^{\omega_>(n)}
+          \le (2/\lambda)^{\lambda B}\lambda^{\omega_>(n)}
+\]
+and then sum over all \(n\le W\).  Upon division by \(W\), the
+remaining proportion \(P_0\) satisfies
+\begin{equation}\label{hi:sum-window}
+  P_0\ll_\tau
+  \frac{(2/\lambda)^{\lambda B}}{(\log N)^2}
+  \sum_{n\le W}\frac{\lambda^{\omega_>(n)}}n
+                    (1+\epsilon\log N+\log s_Y(n)).
+\end{equation}
+
+Extend the sum without the parenthesis to integers having all prime
+factors at most \(W\).  Its value after extension is
+\[
+  \prod_{p\le W}(1-1/p)^{-1}
+  \prod_{Y<p\le W}(1+(\lambda-1)/p)
+     \ll_C (\log N)\exp((\lambda-1)B).
+\]
+Inserting \(\log s_Y(n)\) multiplies this extended sum by
+\(\sum_{p\le Y}(\log p)/(p-1)\), by the geometric series at each
+of the small primes.  This costs \(O(\epsilon\log N)\).
+Thus the proportion in \eqref{hi:sum-window} is at most
+\[
+     O_{C,\tau}\bigl(\epsilon^{\,2-\lambda+
+                                  \lambda\log(\lambda/2)}\bigr)
+            =O_{C,\tau}(\epsilon^{\delta_*}),
+\]
+since \(\lambda\log 2=1\).  This proves the lemma.
+\end{proof}
+
+\subsection{The upper bound above the quadratic scale}
+
+\begin{lemma}\label{lem:high}
+Let \(\eta>0\) be fixed, in particular \(\eta=10^{-8}\).
+Suppose that \(|V|\le N\), \(\max V\le N^{C_0}\) with fixed \(C_0\),
+and that \(0\le\pi_e(t)\le1\) are weights supported on actual
+simultaneous hits with three distinct centres.  For any two original
+positions, two rows in these positions and any fixed \(t\), assume
+that the sum of the weights over the third row is at most \(K_0\),
+independent of \(N\).  Let \(B_N\ge1\) satisfy
+\(B_N\ge N^{1-\sigma_N}\) with \(\sigma_N\ge0\) and
+\(\sigma_N\to0\).
+For any set \(\mathcal E\) of ordered triples of distinct rows with
+\(Z>N^{2+\eta}\),
+\begin{equation}\label{hi:main}
+   \sum_{e\in\mathcal E}\int_{\{H\ge B_N\}}\pi_e(t)\,dt
+                    \le \sum_{e\in\mathcal E} v_e+o(1).
+\end{equation}
+The error is uniform in \(\mathcal E\), the widths and the weights
+with these bounds for a given sequence \(B_N\).
+In particular the left side may count just the
+part of the hits with \(\det(u,A,m)\ne0\) for any of the auxiliary
+choices of Lemma~\ref{lem:single}.  This requires no energy bound.
+\end{lemma}
+
+\begin{proof}
+First count \(H>N\log N\).  For each triple, take \(q,R,U\) from
+Lemma~\ref{hi:slices}.  The part with \(q\cdot m\ne0\) has measure
+at most \(v_e+O(N^{-3-\eta/2})\), since \(R\ll\sqrt U\) and
+\(U\ge Z>N^{2+\eta}\).  If \(q\cdot m=0\), the independence of
+\(u\) and \(m\) over the reals forces \(h=\pm q\) by primitivity.
+The two signs then contribute at most \(8/(N^3\log N)\) by
+\eqref{hi:one-direction}.  Using \(\pi_e\le1\) and summing over at
+most \(N^3\) original triples proves the desired bound for this part.
+
+It remains to bound the contribution of
+\[
+                      B_N\le H\le N\log N
+\]
+by \(o(1)\), with no further volume term.  There is at most one
+primitive direction up to sign in this range for each triple.
+Otherwise two normals have a cross product of length at least \(Z\)
+and at most \(3N^2(\log N)^2\), which is impossible for large \(N\).
+Put \(\kappa=\min(\eta/2,1/4)\).  The records with \(J\le N^\kappa\)
+contribute at most
+\[
+       \sum_{e\in\mathcal E}\frac{4 N^\kappa}{NZ}
+                       \le 4N^{\kappa-\eta}=o(1)
+\]
+by the bound for a fixed \(J\) in Lemma~\ref{lem:single}.
+
+Fix \(0<\epsilon<\min(1/8,\kappa/4)\).  On the remaining records,
+\(J>N^\kappa\).  The part with \(r_*\le H N^{-\epsilon}\)
+has total weight at most \(N^{-\epsilon+o(1)}\) by
+\eqref{hi:weighted-coefficient}.  Elsewhere, for sufficiently large
+\(N\) we have
+\[
+     N^{1-2\epsilon}\le r_*\le N\log N .
+\]
+Choose a position \(\alpha\) attaining \(r_*\), breaking ties by
+the order of the original positions.  For the other two rows
+\(v_\nu,v_\mu\), put \(Q=\max(v_\nu,v_\mu)/\gcd(v_\nu,v_\mu)\).
+The actual unsigned integer difference on this pair satisfies
+\begin{equation}\label{hi:pair-window}
+    1\le z=\frac{|v_\nu m_\mu-v_\mu m_\nu|}{\gcd(v_\nu,v_\mu)}
+           =Jr_*\le W:=\left\lfloor\frac{2Q}{N}\right\rfloor .
+\end{equation}
+If \(W=0\) there is no contribution.  Otherwise
+Lemma~\ref{hi:window} applies with \(\tau=\kappa\), \(C=C_0+1\),
+\(a=r_*\), \(b=J\).  Indeed \(\log r_*\) belongs to a fixed
+interval of length at most \(4\epsilon\log N\) for large \(N\).
+Hence only \(O_{C_0,\eta}(W\epsilon^{\delta_*})\) different values
+of \(z\) can occur.
+
+For clarity, the time estimate for these integers is taken on the
+original pair.  Write \(g=\gcd(v_\nu,v_\mu)\) and divide both
+speeds by \(g\).  For a fixed signed difference, the two integer
+labels differ among their possible solutions by multiples of the
+primitive speed pair.  In the uniform variable \(gt\bmod 1\), the
+faster of these two rows therefore gives an interval of length at
+most \(2/(NQ)\).  The two signs cost at most \(4/(NQ)\) in total.
+This calculation estimates the measure of a set of original times.
+For each such time all completions in position \(\alpha\) together
+cost at most \(K_0\), irrespective of the number of factorisations
+in \eqref{hi:pair-window}.  The resulting bound per original pair
+is
+\[
+     \ll_{C_0,\eta} K_0\,\frac{W\epsilon^{\delta_*}}{NQ}
+          \ll_{C_0,\eta} K_0\,\frac{\epsilon^{\delta_*}}{N^2}.
+\]
+There are at most \(N^2\) pairs for each choice of positions.
+Taking the upper limit as \(N\) tends to infinity at fixed
+\(\epsilon\), and then taking \(\epsilon\) down to zero, gives
+\(o(1)\) for the remaining contribution.  Each \(v_e\) in
+\eqref{hi:main} has been used only for its own triple.
+\end{proof}
+
+\begin{remark}\label{hi:arbitrary-weights}
+Applying \eqref{hi:main} to the set of triples for which the
+integral exceeds \(v_e\) also gives
+\[
+   \sum_{e:\,Z>N^{2+\eta}}
+    \left(\int_{\{H\ge B_N\}}\pi_e(t)\,dt-v_e\right)_+=o(1),
+      \qquad x_+=\max(x,0).
+\]
+Consequently both the integral and its volume may be multiplied by
+the same nonnegative, uniformly bounded factor depending on the
+triple alone.  In particular there is no factor for the number of
+auxiliary integers witnessing membership of a given triple.
+\end{remark}

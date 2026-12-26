@@ -1,0 +1,955 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Four simultaneous hits and their cross-ratios}
+\newcommand{\BaseFile}[2]{\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/#1}{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\prim}{\operatorname{prim}}
+\newcommand{\Mass}{\mathcal M}
+\begin{document}
+\TitleNote{SUPPLEMENTARY RESEARCH PAPER}{Four simultaneous hits and their cross-ratios in the lonely runner problem}{Four simultaneous hits and their cross-ratios\\[2pt]in the lonely runner problem}
+
+\begin{abstract}
+Suppose that the arcs of radius \(1/N\) in phase nearly cover the
+circle and that only a vanishing proportion of speed pairs have
+reduced height \(O(N)\). We construct a measure of mass greater
+than \(0.0124\) on four simultaneous hits at distinct centres.
+Three of the four have a common primitive relation of height at
+most \(10^8N\) on their speeds and nearest integers. Fixing any
+two speeds at any given time leaves total weight at most nine.
+Two time increments allow us to move certain triples to an instant
+when a fourth hit is present. We also prove two moment bounds
+for the cross-ratio under a polynomial bound on the speeds. They
+allow a separate list of rational values for each pair of speeds.
+\end{abstract}
+
+\section{Four centres at a common time}\label{sec:setup}
+
+Let \(V\) consist of \(n\le N\) distinct positive integer relative
+speeds, with \(n+1\) runners starting at a common point. We allow
+any common divisor. Time \(t\) is uniform on \(\R/\Z\). A row
+\(v\in V\) is hit if
+\[
+   |vt-m_v|\le 1/N,\qquad m_v\in\Z.
+\]
+For \(N>2\) this specifies its integer on any real lift of time.
+Its centre is \(m_v/v\) modulo one. We ignore sets of measure zero
+when counting intervals. Write \(\|x\|\) for distance to the nearest
+integer, and set
+\[
+ G_N=\Pr\{\min_{v\in V}\|vt\|>1/N\},\qquad
+ L(v,w)=\frac{\max(v,w)}{\gcd(v,w)}.
+\]
+The usual lonely runner threshold has \(N=n+1\) and allows equality
+in the avoidance condition. Here we study strict avoidance in
+measure.
+
+At each centre keep the arc of the smallest speed passing through
+it, called its representative. This keeps the union unchanged.
+For an ordered triple of hits at distinct centres, put
+\[
+ H(v_1,v_2,v_3;t)
+   =\|\prim((v_1,v_2,v_3)\times(m_1,m_2,m_3))\|_\infty ,
+ \qquad m_i=m_{v_i}.
+\]
+Here \(\prim\) divides by the positive common divisor of the
+coordinates and chooses the first nonzero coordinate positive.
+All three coordinates are nonzero. Changing the real lift of \(t\)
+adds a common integer multiple of the speed vector to the integer
+vector, leaving the normal unchanged.
+
+A weight \(p_{\boldsymbol v}(t)\) on ordered quadruples of
+distinct rows has \emph{capacity \(J\) in two positions} if fixing
+any two positions, their speeds and the time leaves a sum of at
+most \(J\) over the other positions. We use the analogous definition
+for three positions. The mass is the integral summed over ordered
+quadruples.
+
+\begin{theorem}\label{thm:four}
+Suppose \(N\to\infty\), \(G_N\to0\), and for every fixed \(B>0\)
+\begin{equation}\label{eq:disperse}
+ \#\{(v,w)\in V^2:v\ne w,\ L(v,w)\le BN\}=o(N^2).
+\end{equation}
+For all sufficiently large \(N\) there are measurable weights
+\(0\le p_{\boldsymbol v}(t)\le2\) of mass greater than \(0.0126\)
+and capacities \(9\) and \(2\) in two and three positions,
+respectively. Every positive weight has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At that time all four rows are active representatives of
+distinct centres.
+\item The first three satisfy \(H(v_1,v_2,v_3;t)\le10^8N\).
+\end{enumerate}
+One may further impose, for all six pairs and every prime
+\(\ell>10^6\),
+\begin{equation}\label{eq:square}
+ \ell^2\nmid D_{ij},\qquad
+ D_{ij}=\frac{v_i m_j-v_jm_i}{\gcd(v_i,v_j)} ,
+\end{equation}
+and remove any prescribed \(o(N^2)\) ordered pairs in each pair
+of positions, retaining mass greater than \(0.0124\).
+\end{theorem}
+
+The theorem has no bound on the speeds. It specifies one small
+normal, with no assertion about the size of the other three.
+In Section~\ref{sec:lists} we give a separate result for any
+measure of bounded capacity in two positions. Under its additional
+height and energy assumptions, one may remove prescribed lists of
+cross-ratios from the same simultaneous hits.
+
+\section{Products at two times}\label{sec:shifts}
+
+Let \(d_v\) be the number of representative arcs in row \(v\)
+per period. Extend all the arcs to the real line. A real arc is
+specified by both its row and its integer. Put
+\[
+ D(s)=\sum_{v\in V}d_v\min\{s,2/(Nv)\},\qquad
+ \lambda_0=D(\infty).
+\]
+Thus \(1-G_N\le\lambda_0\le2\). The function \(D\) is increasing
+strictly before its plateau, continuous and concave, with \(D(0)=0\).
+
+We use the filtered pair estimate of \cite[Lemma~2.1]{dispersed}.
+For clarity, the form needed here is as follows. Given a fixed
+\(B\ge1\), let
+\[
+  Y_v(t)=\sum_{a\in\Z} f_v(a)
+                   \ind_{I_v}\bigl(N(vt-a)\bigr),
+\]
+where \(0\le f_v\le1\) depends only on \(\gcd(a,v)\) and \(I_v\)
+is a union of at most \(B\) intervals in \([-B,B]\). For a second
+such family \(Y'_v\), condition \eqref{eq:disperse} gives
+\[
+ \sum_{v\ne w}
+  \big|\E(Y_vY'_w)_{\ne}-\E Y_v\,\E Y'_w\big|=o(1)
+\]
+uniformly, where the subscript excludes equal real centres.
+The representative filter is of this form. Indeed, a row passes
+through a given centre precisely when its speed is divisible by
+the reduced denominator. For representatives from different rows
+the omitted terms are absent. With bounded phase ranges the
+sum of products of row means from the same row is \(O_B(1/N)\).
+
+\begin{lemma}[A common random displacement]\label{lem:shift}
+Take two counts \(U,W\) of representative arcs, each using a
+subinterval of every arc fixed in phase for that row. Each count
+can use its own intervals. Let \(H>0\) depend arbitrarily on the
+table and let \(\theta\) be uniform on \([1-\rho,1]\), independently
+of \(t\), with \(0<\rho<1\) fixed. Then
+\[
+ \E_{t,\theta}\big(U(t)W(t+\theta H)\big)_{\rm diff}
+      \le (\E U)(\E W)+o_\rho(1),
+\]
+where the product omits the same real arc but includes different
+integers in the same row.
+\end{lemma}
+
+\begin{proof}
+Fix \(b>1\) and \(T>1\). Call a row slow if \(NHv\le T\) and
+fast otherwise. For two slow rows the displacement just translates
+the phase interval of the second count by at most \(T\). The
+filtered pair estimate applies uniformly for each \(\theta\).
+If both terms are from one slow row, their integers must agree
+once \(N>T+2\), so the product omits them.
+
+For the terms with a fast second row let \(p_v\) be the fraction
+of each original representative arc used by \(W\). Replace that part
+by the interval about the same centre with time radius \(b/(Nv)\)
+and weight \(p_v/b\). Denote the resulting fast count by \(W_b\).
+It has mean \(\E W_{\rm fast}\). The pair estimate bounds the
+off-diagonal covariance sum by \(o_b(1)\). The sum of the diagonal
+second moments is at most \(2/b\), by the bound on the weights.
+Thus \(\operatorname{Var}W_b\le2/b+o_b(1)\), and the same pair
+estimate gives \(\E U^2\le6+o(1)\).
+
+Let \(I=[(1-\rho)H,H]\) and enlarge both ends by \((1+b)H/T\)
+to form \(I^+\). When a fast subinterval meets \(t+I\), its entire
+replacement lies in \(t+I^+\). The two intervals have equal
+weighted integrals before restricting to these windows. Thus
+\[
+  \int_I W_{\rm fast}(t+s)\,ds
+        \le\int_{I^+} W_b(t+s)\,ds .
+\]
+We may include the same arc in this upper bound. Multiply by
+\(U(t)\), integrate, and apply Cauchy--Schwarz to the centred
+second factor. After division by \(|I|\) the bound is
+\[
+  \left(1+\frac{2(1+b)}{\rho T}\right)
+  \left((\E U)(\E W_{\rm fast})+O(b^{-1/2})+o_b(1)\right).
+\]
+For a fast first row and a slow second row interchange the two
+time origins and use \(-I\). Summing the three disjoint classes
+of row pairs, let \(N\), then \(T\), then \(b\) tend to infinity.
+\end{proof}
+
+\begin{lemma}[Persistence of a single arc]\label{lem:persist}
+For fixed \(0<d<1\), let \(D(H)=d\). Under the assumptions of
+Theorem~\ref{thm:four}, the probability that no original
+representative arc contains all of \([t,t+H]\) is at most
+\(d^2/2+o(1)\).
+\end{lemma}
+
+\begin{proof}
+Fix a positive integer \(J\), let \(D(H_j)=jd/J\) for
+\(j=0,\ldots,J\), and use the same \(\theta\) of
+Lemma~\ref{lem:shift} throughout. The probability of an uncovered
+point among \(t+\theta H_j\) is at most \((J+1)G_N\).
+If all points are covered but no arc persists to the end, choose
+an initial arc whose first missed grid point is as late as possible,
+say the \(j\)-th. A different arc at that point must have entered
+after \(t\). Indeed every initial arc has left by then.
+
+At time \(t\) the remaining length of the first arc lies between
+\((1-\rho)H_{j-1}\) and \(H_j\). At time \(t+\theta H_j\)
+the age of the second arc is at most \(H_j\). These enlarged tests
+are fixed subintervals and have means at most \(d/J+\rho d\)
+and \(jd/J\), respectively, by concavity. Apply
+Lemma~\ref{lem:shift} to different real arcs, then sum over \(j\).
+The probability of no persistence over the random span is at most
+\[
+ (J+1)G_N+\frac{d^2}{2}(1+1/J)+O_J(\rho)+o_{\rho,J}(1).
+\]
+Extending to the exact span \(H\) loses at most
+\(D(H)-D((1-\rho)H)\le\rho d\), by counting initial arcs with
+remaining length in that range. Let \(N\to\infty\), then
+\(\rho\downarrow0\), then \(J\to\infty\).
+\end{proof}
+
+\section{An inequality for two displacements}\label{sec:score}
+
+Fix
+\[
+ (q,x,y)=(282,191,96)/1000,\qquad z=\lambda_0-q-x-y.
+\]
+Choose \(h,R_1,R_2\) by
+\[
+ D(h)=q,\qquad D(h+R_1)=q+x,\qquad D(h+R_2)=q+x+y .
+\]
+For sufficiently large \(N\) they exist uniquely, with
+\(0<R_1<R_2\). Remove \(h/2\) from both ends of every arc,
+discarding arcs of nonpositive length. In row \(v\) the new
+phase radius is \(s_v/N\), where \(s_v=(1-Nvh/2)_+\).
+The full first moment after shortening satisfies
+\begin{equation}\label{eq:mean}
+  m=\frac2N\sum_v s_v\le 2-q .
+\end{equation}
+Indeed the loss \(q\) counts only the representative arcs, and
+all original rows start with total first moment \(2n/N\le2\).
+
+For the shortened representatives take \(r_i=\theta R_i\) with
+one common \(\theta\) as in Lemma~\ref{lem:shift}.
+At \(t\) let \(a,b,c\) count the arcs with remaining times in
+\([0,r_1],(r_1,r_2],(r_2,\infty)\), respectively. At \(t+r_2\)
+let \(A,B,c\) count the corresponding three age ranges. The last
+class consists of the very same real arcs, up to null endpoints.
+At \(t+r_1\) write \(\widehat a\) for the number of arcs of age at
+most \(r_1\). The older ones are exactly the \(b+c\) survivors.
+Reflection about the middle of each span preserves the representative
+choice and gives
+\begin{equation}\label{eq:reflection}
+  (a,b,c)\overset{d}=(A,B,c),\qquad
+  (a,b+c)\overset{d}=(\widehat a,b+c).
+\end{equation}
+
+Write \(o_*(1)\) for errors whose absolute upper limits as
+\(N\to\infty\) tend to zero as \(\rho\downarrow0\). The first
+moments of \(a,b,c\) equal \(x,y,z\), respectively, up to
+\(o_*(1)\). This follows from concavity of
+\(D(h+s)-D(h)\) in \(s\) and its value zero at \(s=0\).
+The conditional means at fixed \(\theta\) differ from these
+values by \(O(\rho)\). Each mixed second moment and each second
+factorial moment at one endpoint equals the corresponding product
+of means up to \(o_*(1)\), by the filtered pair estimate.
+The intervals in a single row are disjoint or its diagonal term
+has been removed by taking a factorial moment.
+
+For the products at different times we need only
+\begin{equation}\label{eq:cross}
+ \E(a\widehat a)\le x^2+o_*(1),\qquad
+ \E\big((a+b)(A+B)\big)\le(x+y)^2+o_*(1).
+\end{equation}
+At each span these products count exits and entrances on different
+real arcs. Enlarge the two end pieces to lengths \(R_i\), capped
+by the shortened lengths. Their means are \(x\) at the short span
+and \(x+y\) at the long span. Continue to exclude the same real
+arc in the enlarged product, and apply Lemma~\ref{lem:shift} to
+each span separately.
+
+Let \(C_0=a+b+c,\ C_1=A+B+c\). By Lemma~\ref{lem:persist},
+\begin{equation}\label{eq:zero}
+ \Pr(C_0=0)\le q^2/2+o(1),\qquad
+ \Pr(b+c=0)\le(q+x)^2/2+o(1).
+\end{equation}
+A shortened arc containing both \(t\) and \(t+r_1\) corresponds
+to an original arc containing \([t-h/2,t+r_1+h/2]\).
+For the upper bound on absence one may extend \(r_1\) to \(R_1\).
+This argument uses the fixed-span conclusion of the lemma.
+
+\subsection{A finite inequality with an unbounded tail}
+
+Write \((u)_2=u(u-1)\) and put
+\begin{align*}
+ F(u)&=\ind_{\{u\ge4\}}(u)_2\min(8,u-2),\\
+ H_0(a,u)&=(2\ind_{\{a=0\}}-1)\ind_{\{u\in\{0,2\}\}},\\
+ I&=\ind_{\{c=3\}}\big(\ind_{\{a+b=0<A+B\}}
+                         +\ind_{\{A+B=0<a+b\}}\big),\\
+ S&=\tfrac12(F(C_0)+F(C_1))+3I .
+\end{align*}
+The term \(3I\) is reserved for the case when exactly three arcs
+are present at one end, all three persist, and the other end
+has an additional arc. Since
+\(H_0(a,u)+H_0(a',u)\ge -2aa'\), the short-span reflection
+and \eqref{eq:cross} give
+\begin{equation}\label{eq:short}
+    \E H_0(a,b+c)\ge -x^2-o_*(1).
+\end{equation}
+
+\begin{lemma}\label{lem:integer}
+For all nonnegative integers \(a,b,A,B,c\), define
+\begin{align*}
+ K(a,b,c)={}&16F(a+b+c)-360+208a+328b+360c\\
+   &-179ab-208ac-90(b)_2-238bc-120(c)_2\\
+   &+450\ind_{\{a+b+c=0\}}+31\ind_{\{b+c=0\}}-89H_0(a,b+c).
+\end{align*}
+Then
+\begin{equation}\label{eq:integer}
+ K(a,b,c)+K(A,B,c)+64(a+b)(A+B)+96 I\ge0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If \(C_0\ge10\), increasing \(a\) by one increases the polynomial
+part by \(256C_0+208-179b-208c\). Increasing \(b\) by one increases
+it by \(256C_0+328-179a-180b-238c\). Both exceed the largest
+possible loss \(31+178\) from the indicators. The cross term
+cannot decrease, and \(I\) stays fixed. The same argument applies
+at the other endpoint. If \(c>10\), reduce both ends to
+\(a=b=A=B=0\) and use \(K(0,0,c)=8(c)_2+360c-360>0\).
+Otherwise both totals may be reduced to at most ten.
+
+The remaining \(12\,298\) cases have minima, in order of
+\(c=0,\ldots,10\),
+\[
+       0,\ 0,\ 0,\ 0,\ 0,\ 0,\ 240,\ 960,\ 2352,\ 4608,\ 7920.
+\]
+The following complete Python check uses only integer arithmetic.
+\begin{small}
+\begin{verbatim}
+def K(a,b,c):
+    t = a+b+c
+    F = t*(t-1)*min(8,t-2) if t >= 4 else 0
+    H = (2*(a == 0)-1)*(b+c in (0,2))
+    return (16*F-360+208*a+328*b+360*c-179*a*b-208*a*c
+            -90*b*(b-1)-238*b*c-120*c*(c-1)
+            +450*(t == 0)+31*(b+c == 0)-89*H)
+
+count, minima = 0, []
+for c in range(11):
+    pairs = [(a,b) for a in range(11-c) for b in range(11-c-a)]
+    vals = []
+    for a,b in pairs:
+        for A,B in pairs:
+            d,e = a+b,A+B
+            I = (c == 3 and min(d,e) == 0 < max(d,e))
+            vals.append(K(a,b,c)+K(A,B,c)+64*d*e+96*I)
+    count += len(vals)
+    minima.append(min(vals))
+assert count == 12298
+assert minima == [0,0,0,0,0,0,240,960,2352,4608,7920]
+\end{verbatim}
+\end{small}
+\end{proof}
+
+Take expectations in \eqref{eq:integer} and divide by two.
+The two \(K\) terms have the same mean. The contribution of
+the two \(F\) terms and \(I\) is \(16\E S\).
+Using \eqref{eq:cross}--\eqref{eq:short} gives
+\begin{align*}
+ 16\E S\ \ge{}&
+ 360-208x-328y-360z+179xy+208xz+90y^2+238yz+120z^2\\
+ &-225q^2-\tfrac{31}{2}(q+x)^2-89x^2-32(x+y)^2-o_*(1).
+\end{align*}
+The quadratic in \(z\) has its real minimum at \(18589/15000\).
+Substituting the three fixed fractions yields
+\begin{equation}\label{eq:score}
+  \E S\ge (2-q)^3+\frac{170213441}{12000000000}-o_*(1).
+\end{equation}
+
+\section{Keeping the three integers during transfer}\label{sec:transfer}
+
+\begin{lemma}[Large normals]\label{lem:normal}
+Let \(s_v\in[0,1]\) be arbitrary and \(m=2\sum_v s_v/N\).
+For ordered triples take any measurable weights in \([0,1]\)
+supported on simultaneous hits of radii \(s_v/N\) in phase
+with distinct centres. The total mass with \(H>TN\), for \(T>0\),
+is at most
+\begin{equation}\label{eq:error}
+ m^3+\mathcal E(T),\qquad
+ \mathcal E(T)=12\sqrt{\frac{2\sqrt2}{\sqrt3\,T}}
+                     +\frac{4\sqrt3}{T}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a speed triple \(e\), let \(e_0=e/\gcd(e)\),
+\(V_*=\|e_0\|_2\), and let \(m_e\) be its actual integer vector.
+A contribution requires
+\[
+ TN < H\le \|e_0\times(m_e-et)\|_\infty
+                         \le \sqrt2 V_*/N .
+\]
+For a shortest nonzero integer relation \(a\) on \(e\), write
+\(R_a=\|a\|_2\). We invoke the single-triple intersection
+lemma in \cite[Section~30, \emph{An intersection estimate for one
+triple}]{base}. In its notation \(R_a^2\le 2V_*/\sqrt3\), and
+the part of the box with \(a\cdot m_e\ne0\) has measure at most
+\[
+ \frac{8s_{v_1}s_{v_2}s_{v_3}}{N^3}+\frac{12R_a}{N^2V_*}
+ \le\frac{1}{N^3}
+ \left(8s_{v_1}s_{v_2}s_{v_3}
+             +12\sqrt{\frac{2\sqrt2}{\sqrt3\,T}}\right).
+\]
+On the zero layer \(e_0,m_e\) are independent by distinctness
+of the centres. Hence the primitive shortest relation is the
+actual normal up to sign. If this layer contributes, \(R_a>TN\).
+The same lemma bounds its distinct-centre measure by
+\(4\sqrt3/(N^2R_a)\le4\sqrt3/(TN^3)\). Sum over at most \(N^3\)
+triples, allowing repetitions in the volume term. This argument
+uses no restriction on the dependence of a weight on other rows
+or other times.
+\end{proof}
+
+\subsection{Assigning triples and moving them}
+
+At an endpoint with \(C\ge4\) active shortened representatives,
+give each ordered triple of them weight \(\min(1,8/(C-2))\).
+If \(I=1\), at the end with exactly three representatives give
+each of their six orders weight one. Give no other triples weight.
+Multiply the weights at each endpoint by \(1/2\).
+The sum is exactly \(S\).
+
+First delete the records with \(H>TN\), taking \(T=10^8\).
+For fixed \(\theta\), each endpoint has a uniform marginal time.
+Before the factor \(1/2\), each endpoint separately meets the
+hypotheses of Lemma~\ref{lem:normal}. Averaging the two bounds and
+using \eqref{eq:mean} and \eqref{eq:score}, the remaining expected
+mass is at least
+\[
+ \frac{170213441}{12000000000}-\mathcal E(10^8)-o_*(1)
+ > \frac{759047047}{6\cdot10^{10}}-o_*(1).
+\]
+For the numerical inequality use \(1.278^4>8/3\) and
+\(6.93^2>48\), which give
+\(\mathcal E(10^8)<15336693/10^{10}\).
+Thus for a sufficiently small fixed \(\rho\) and sufficiently
+large \(N\) we may fix a single \(\theta\) giving mass greater
+than \(0.01264\). The slack will also cover the six square tests.
+
+Move only the contributions from the three-arc end when \(I=1\).
+Translate each such triple to the other end of its span. The
+condition \(c=3\) means all three real arcs contain the entire
+span. Their three integer labels and their normal are preserved.
+Reducing time modulo one only changes the labels by a common
+integer times the speeds. Each direction of transfer is a
+restriction of a translation by \(r_2\) or \(-r_2\), so the
+integral is unchanged. All remaining triples stay at the time
+where they were measured.
+
+\subsection{The fourth position and the capacities}
+
+At the destination time let \(C\) count active shortened
+representatives. Every triple now has \(C\ge4\). Distribute its
+weight equally over the remaining \(C-3\) representatives as
+fourth row. The construction is measurable and preserves mass.
+At this time a given ordered triple can receive stationary
+contributions of total weight at most \(\min(1,8/(C-2))\).
+Each direction of transfer brings at most one unordered triple
+with at most \(1/2\) on each order.
+
+Fixing the first three rows therefore leaves weight at most two.
+If the fixed three positions include the fourth, the stationary
+contribution is at most \((C-3)/(C-3)=1\). Each direction of
+transfer determines at most one choice in the unfilled position,
+so the combined weight is again at most two. This also bounds
+the individual weights.
+
+If two of the first three positions are fixed, the stationary
+sum is at most eight and the incoming sum at most one. If the
+fourth and one earlier position are fixed, there are
+\((C-2)(C-3)\) stationary choices and at most two incoming orders
+per direction. The total is at most
+\[
+   \min(C-2,8)+\frac{2}{C-3}\le 9 .
+\]
+Indeed at \(C=4\) the expression is four, and for \(C\ge5\)
+the second term is at most one.
+
+\subsection{Lattice events and the six square tests}
+
+\begin{lemma}\label{lem:pairgrid}
+Let \(\Lambda\subseteq\Z^2\) have finite index \(r\) and contain
+the speed pair \(v=(v_1,v_2)\). If the phase radii are
+\(\delta_1,\delta_2\le 1/N\), the probability of a hit at two
+distinct centres with \((m_1,m_2)\in\Lambda\) is at most
+\(4\delta_1\delta_2/r\).
+\end{lemma}
+
+\begin{proof}
+Write \(v=\alpha e\), where \(e\) is primitive in \(\Lambda\)
+and \(\alpha\) is a positive integer. Complete \(e\) to a basis
+\(e,w\) of \(\Lambda\) with determinant \(r\). The label
+\(m=ae+bw\) gives centre separation \(\alpha b r/(v_1v_2)\)
+up to sign. Here \(b\ne0\), and each \(b\) gives exactly \(\alpha\)
+classes modulo \(m\mapsto m+v\). The intersection length
+\(F(s)\) of intervals of radii \(\delta_i/v_i\) at separation
+\(s\) is even and nonincreasing for \(s\ge0\), with integral
+\(4\delta_1\delta_2/(v_1v_2)\) over \(\R\). The desired probability
+is at most
+\[
+  \alpha\sum_{b\ne0} F\left(\frac{\alpha b r}{v_1v_2}\right)
+      \le \frac{v_1v_2}{r}\int_\R F(s)\,ds .
+\]
+The quotient by simultaneous translation accounts for intervals
+crossing the cut of the circle.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:four}]
+The congruence \(\ell^2\mid D_{ij}\) defines a lattice of index
+\(\ell^2\) on the integer pair, since the two speed coefficients
+after division by their gcd are coprime. The lattice contains
+the speed pair itself. By Lemma~\ref{lem:pairgrid}, two-position
+capacity and \(n\le N\), the six deletions cost at most
+\[
+  6\cdot9\cdot4\sum_{k>10^6} k^{-2}\le216\cdot10^{-6}.
+\]
+The index-one bound also charges \(o(1)\) for each prescribed
+set of \(o(N^2)\) speed pairs. The remaining mass exceeds
+\(0.01264-0.000216-o(1)>0.0124\) for large \(N\).
+\end{proof}
+
+\begin{remark}[A union of intersections]\label{rem:intersection}
+For a fixed ordered pair of speeds in the first two positions,
+a positive record supplies two lattices, one for each further
+position \(k=3,4\). With \(h\) the actual primitive normal on
+positions \(1,2,k\), its lattice is
+\[
+ \Lambda_k=\{(a,b)\in\Z^2:h_1a+h_2b\equiv0\pmod{|h_k|}\}.
+\]
+It has index \(|h_k|\). Both the speed pair and the actual integer
+pair lie in \(\Lambda_3\cap\Lambda_4\). For each speed pair \(v,w\)
+form the union of these intersections over its surviving records.
+Let \(U_{vw}\) be \(N^2/4\) times the probability of a distinct-centre
+hit of these two original rows with labels in that union. The
+two-position capacity implies
+\[
+       N^{-2}\sum_{v\ne w}U_{vw}>0.0124/36 .
+\]
+By Lemma~\ref{lem:pairgrid} each distinct intersection contributes
+at most the reciprocal of its index to the union bound on \(U_{vw}\).
+Its index divides the determinant of the two vectors in it.
+There is no need to multiply the separate indices.
+\end{remark}
+
+\section{Cross-ratios with separate lists for each pair}\label{sec:lists}
+
+In this section \(V\) is any table of \(n\le N\) distinct positive
+integer speeds with \(\max V\le N^{C_0}\) for a fixed \(C_0\).
+We need neither the dispersion assumption nor a bound on \(G_N\).
+Consider any nonnegative weights on ordered quadruples of distinct
+rows at a common time with four distinct centres, supported on
+the original closed hits. Assume capacity \(J\) in two positions
+for a fixed \(J\). Write \(d\Mass\) for the resulting measure
+on quadruples and time, and set
+\[
+ \Delta_{ij}=v_i m_j-v_jm_i,\qquad
+ \xi=\frac{\Delta_{13}\Delta_{24}}{\Delta_{14}\Delta_{23}},
+ \qquad
+ E=E_+(V)=\#\{x+y=z+w:(x,y,z,w)\in V^4\}.
+\]
+The expression \(\xi\) is the cross-ratio of the four real
+centres in a common lift. It is invariant under a common integer
+shift of those centres. For any two positions \(i,j\), put
+\[
+ p_{ij}(v,w;\alpha)
+      =\Mass\{v_i=v,\ v_j=w,\ \xi=\alpha\}.
+\]
+
+\begin{theorem}\label{thm:cross}
+For each choice of two positions,
+\begin{equation}\label{eq:moment}
+  \sum_{v,w\in V}\sum_{\alpha\in\Q}p_{ij}(v,w;\alpha)^2
+              \le N^{-2+o(1)}\sqrt{E/N^3}.
+\end{equation}
+For each \(i<j\) and each ordered speed pair \(v,w\), choose a
+list of at most \(L\) rational numbers. The mass on which \(\xi\)
+belongs to at least one corresponding list is at most
+\begin{equation}\label{eq:list}
+                    N^{o(1)}\sqrt L\,(E/N^3)^{1/4}.
+\end{equation}
+The lists may use the whole table, but are chosen before the
+integer labels or the time are read.
+\end{theorem}
+
+For instance, suppose \(E\ll N^{3-\delta}\) with fixed
+\(0<\delta\le1\). For any fixed \(0<\eta<\delta/2\), lists of
+length at most \(N^{\delta/2-\eta}\) capture \(o(1)\) mass.
+Under the additional hypotheses of Theorem~\ref{thm:four}, this
+deletion leaves more than \(0.0124\) mass, by the fixed margin
+in its proof. The polynomial bound in Theorem~\ref{thm:cross}
+may be imposed after dividing by the common speed divisor \(g\).
+Indeed, pass to time \(gt\bmod1\), average the weights over the
+\(g\) preimages and use the corresponding divided row labels.
+All determinants are divided by \(g\) on each preimage,
+capacities remain valid and additive energy is unchanged.
+Distinct centres on simultaneous hits remain distinct, since
+their real separations in the new lift are nonzero and less than one.
+
+\subsection{The six determinants}
+
+A permutation of the positions takes \(\xi\) to an invertible
+fractional linear function of \(\xi\), as follows by permuting
+the factors and using the determinant identity below. We may
+therefore fix positions \(1,2\). Define
+\[
+ d=\gcd_{i<j}|\Delta_{ij}|,\qquad R_{ij}=\Delta_{ij}/d,\qquad
+ R=\max_{i<j}|R_{ij}|.
+\]
+The vectors \((v_i,m_i)\) span a lattice of index \(d\) in
+\(\Z^2\). In fact in an oriented basis of their lattice the
+coordinate vectors generate \(\Z^2\), so the gcd of their
+determinants is one, by expanding the determinant of the two
+basis vectors as an integer combination of those determinants.
+Write the coordinate vectors as \(C_i Q_i\) with \(C_i>0\) and
+\(Q_i\) primitive. Thus \(C_i\mid\gcd(v_i,m_i)\), and
+\(R_{ij}=C_iC_j\det(Q_i,Q_j)\).
+
+Let \(b_l\) be the gcd of the three absolute determinants of
+the \(Q_i\) with \(i\ne l\). If a prime divides \(b_l\), the
+three primitive vectors other than \(Q_l\) lie on the same line
+modulo that prime. The fourth lies off it because the vectors
+generate \(\Z^2\). Consequently the \(b_l\) are pairwise coprime,
+and for complementary positions \(k,l\) we may write
+\begin{equation}\label{eq:decomp}
+          R_{ij}=C_i C_j b_k b_l n_{ij},
+      \qquad n_{ij}=-n_{ji}\ne0.
+\end{equation}
+Also \(\gcd(b_i,n_{ij})=1\). The integers \(n_{ij},n_{ik}\)
+are coprime. Otherwise for some prime \(\ell\) and
+\(e=\operatorname{ord}_\ell b_l\) both determinants involving
+\(Q_i\) would vanish modulo \(\ell^{e+1}\). Extending \(Q_i\)
+to an integer basis shows the same for \(\det(Q_j,Q_k)\),
+contrary to the definition of \(b_l\).
+
+Put \(V_i=v_i/C_i,\ W_i=b_i V_i\). Expansion of determinants
+gives
+\begin{align}
+ n_{jk}W_i-n_{ik}W_j+n_{ij}W_k&=0,\label{eq:vel}\\
+ n_{13}n_{24}-n_{14}n_{23}&=n_{12}n_{34}.\label{eq:plucker}
+\end{align}
+The three products in \eqref{eq:plucker} are pairwise coprime.
+The ratio of the first two is \(\xi\). Fixing \(\xi\) therefore
+fixes all three products up to simultaneous sign. All six
+\(n_{ij}\) can then be listed in \(N^{o(1)}\) ways by factoring
+these products. Here and below, the integers being factored
+are nonzero and of size at most \(N^{O(1)}\). We use the elementary
+divisor bound \(\tau(m)\le N^{o(1)}\) in this range. For example,
+for any fixed \(\epsilon>0\), each prime power \(\ell^a\) contributes
+\(a+1\le\ell^{\epsilon a}\) outside finitely many small primes,
+with a bounded factor for each remaining prime.
+
+\begin{lemma}[Allowing the remaining contents to vary]\label{lem:content}
+Restrict to dyadic ranges \(T_i\le C_i<2T_i,\ P\le R<2P\).
+Given all \(V_i,b_i,n_{ij}\) and at least two original speeds in
+specified positions, the total mass of those records is
+\(O_J(1/(N^2P))\).
+\end{lemma}
+
+\begin{proof}
+The divided rows have integer labels \(m_i/C_i\), phase radii
+at most \(1/(NT_i)\) and unchanged centres. The signed determinants
+of the \(Q_i\) are known. Choose a pair \(i,j\) maximising
+\(T_iT_j|\det(Q_i,Q_j)|\). The maximum is at least \(P/4\).
+
+The possible integer pairs in these positions must lie in the
+image of \(\Z^2\) under
+\[
+             z\longmapsto (Q_i\cdot z,Q_j\cdot z).
+\]
+Indeed the functional giving the divided labels takes integer
+values on all four \(Q_s\), which generate \(\Z^2\). The speed
+pair \(V_i,V_j\) lies in that same image. Its index is
+\(|\det(Q_i,Q_j)|\). This image depends only on the given
+determinants. To see this, a pair of integers specifies a rational
+functional via \(Q_i,Q_j\), and the conditions of integrality
+on the two other vectors are given by their coordinates relative
+to \(Q_i,Q_j\), computed as determinant ratios.
+
+If the divided speeds coincide the distinct-centre event is empty.
+Otherwise Lemma~\ref{lem:pairgrid} bounds the time support by
+\(4/(N^2 T_i T_j|\det(Q_i,Q_j)|)\). At each time the given
+original speeds bound the total weight by \(J\). These original
+positions need not be the pair chosen for the time estimate.
+\end{proof}
+
+\subsection{Two reciprocal estimates}
+
+In the following definitions parentheses between two integers
+denote their positive gcd. Set
+\begin{align*}
+ Y&=R/(b_1b_2)\ge1,\qquad
+ u=(|n_{12}|,V_1)=(|n_{12}|,V_2),\qquad M=|n_{12}|/u,\\
+ g_1&=(b_1,V_2),\qquad g_2=(b_2,V_1),\qquad
+ \Omega=\min\{R,YM g_1g_2\}.
+\end{align*}
+Here \(Y\ge1\) follows from \(R_{34}\).
+The two formulas for \(u\) agree by reducing \eqref{eq:vel}
+modulo \(|n_{12}|\) with \(k=3\). The factors \(n_{23},n_{13}\)
+and \(b_1,b_2\) are units modulo that integer.
+
+We will prove the two estimates
+\begin{align}
+ \int_{\{v_1=v,\ v_2=w,\ \xi=\alpha\}}
+           \Omega\,d\Mass&\le N^{-2+o(1)},\label{eq:positive}\\
+ \int \Omega^{-1}\,d\Mass&\le N^{o(1)}\sqrt{E/N^3}.\label{eq:negative}
+\end{align}
+Cauchy--Schwarz applied to \(\sqrt\Omega\) and \(1/\sqrt\Omega\)
+on each event in \eqref{eq:positive}, followed by summation over
+the disjoint events, gives \eqref{eq:moment}. A further application
+of Cauchy--Schwarz to the at most \(N^2 L\) listed events for a
+fixed pair of positions gives \eqref{eq:list} after summing over
+the six choices of positions.
+
+\begin{proof}[Proof of \eqref{eq:positive}]
+Fix the two original speeds \(v,w\) and the cross-ratio.
+Use the dyadic ranges of Lemma~\ref{lem:content} and also
+\(B_i\le b_i<2B_i\). The number of range choices is a fixed
+power of \(O(\log N)\). The six \(n_{ij}\) and the four divisors
+\(C_1,C_2,g_1,g_2\) of known integers together allow only
+\(N^{o(1)}\) choices. Relation \eqref{eq:vel} implies
+\[
+       n_{23}(V_1/u)b_1\equiv n_{13}(V_2/u)b_2\pmod M.
+\]
+Both coefficients are units modulo \(M\), as are \(g_1,g_2\).
+Write \(b_i=g_i e_i\) for \(i=1,2\). The positive pairs
+\((e_1,e_2)\) are primitive, so two different ones give different
+slopes. Their cross determinant is a multiple of \(M\), hence
+the slopes \(e_2/e_1\) are spaced by at least
+\(M g_1^2/(4B_1^2)\). They range over an interval of length
+at most \(2B_2g_1/(B_1g_2)\). Thus, including \(M=1\), the number
+of choices is at most \(1+8B_1 B_2/(M g_1g_2)\).
+
+For each choice \eqref{eq:vel} determines \(W_3,W_4\), which
+are positive. Factoring them gives \(V_3,b_3,V_4,b_4\) in
+\(N^{o(1)}\) ways. Lemma~\ref{lem:content} applies without
+listing \(C_3,C_4\). Multiply its bound by
+\(2P\min(1,Mg_1g_2/(B_1B_2))\), an upper bound on \(\Omega\).
+The two slope-count terms are absorbed, giving
+\eqref{eq:positive}.
+\end{proof}
+
+\subsection{A count with three integer multipliers}
+
+\begin{lemma}\label{lem:multipliers}
+Let \(X_1,X_3,X_4\) be positive integer sets of polynomial height
+and size at most \(N\). Take \(D,A,B\ge1\) of polynomial size.
+The number of solutions of
+\[
+ c x_1-a x_3+b x_4=0,\quad x_i\in X_i,\quad
+ 0<|c|\le D,\quad 0<|a|\le A,\quad 0<|b|\le B
+\]
+is at most
+\begin{equation}\label{eq:mult}
+ N^{o(1)} D^{1/2}(AB)^{3/4}
+       |X_1|^{1/2} E_+(X_3)^{1/4}E_+(X_4)^{1/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a set \(X\) put \(f(t)=\sum_{x\in X}\exp(2\pi i x t)\),
+\(n_X=|X|\), \(q=|f|^2-n_X\).
+For \(T_H f(t)=\sum_{h=1}^{\lfloor H\rfloor}f(ht)\), where
+\(H\ge1\) is of polynomial size, Parseval gives
+\[
+ \|T_H f\|_2^2\le N^{o(1)} H n_X,\qquad
+ \|T_H q\|_2^2\le N^{o(1)} H E_+(X).
+\]
+Indeed both inputs have zero constant term. Each nonzero output
+frequency \(m\) has at most \(\tau(|m|)\) contributing
+multipliers. Apply Cauchy--Schwarz at that frequency, then sum
+the squares of all input coefficients with multiplicity at
+most \(H\).
+
+Writing \(Z=|T_H f|^2\), Cauchy--Schwarz gives
+\[
+ Z\le H^2 n_X+H T_H q,\qquad
+ Z^2\le 2H^2 n_X Z+H^2 |T_Hq|^2 .
+\]
+For the first inequality use
+\(Z\le H\sum_{h\le H}|f(ht)|^2\). The second follows by multiplying
+by \(Z\) and using \(2H Z|T_H q|\le Z^2+H^2|T_H q|^2\).
+Integration and \(n_X^2\le E_+(X)\) give
+\(\|T_H f\|_4^4\le H^3 N^{o(1)}E_+(X)\).
+For each choice of signs the solution count is the integral of
+the product of three such dilation sums, with conjugation for
+negative coefficients. Apply H\"older with exponents \(2,4,4\).
+\end{proof}
+
+\subsection{The inverse moment}
+
+\begin{proof}[Proof of \eqref{eq:negative}]
+We use \(1/\Omega\le 1/R+1/(Y M g_1g_2)\).
+Take any three positions. Their primitive normal has height
+\(H\le R\), since its coordinates before primitive reduction
+can be taken to be the three signed \(R_{ij}\).
+For \(D\le H<2D\), Lemma~\ref{lem:multipliers} with all three
+multipliers bounded by \(2D\) counts the three rows together
+with their normal in at most \(N^{o(1)}D^2\sqrt{NE}\) ways.
+Given these data, choose as the omitted position in the triple
+one with maximum absolute coefficient. The congruence on the
+other two integer labels has index \(H\), by primitivity, and
+contains the corresponding speed pair.
+By Lemma~\ref{lem:pairgrid} and the capacity, the mass is at most
+\(4J/(N^2D)\). Multiply by \(1/R\le1/D\) and sum over the
+\(O(\log N)\) ranges to obtain
+\[
+               \int R^{-1}\,d\Mass\le N^{o(1)}\sqrt{E/N^3}.
+\]
+
+For the other term use the ranges \(T_i,B_i,P\) above. Interchange
+positions \(1,2\) if necessary to have \(B_1/T_1\le B_2/T_2\).
+This leaves \(\Omega\) unchanged. Put \(Y_0=P/(B_1B_2)\asymp Y\).
+Start with positions \(1,3,4\) and write
+\[
+ c=n_{34}b_1,\qquad a=n_{14}b_3,\qquad b=n_{13}b_4,\qquad
+                  cV_1-aV_3+bV_4=0 .
+\]
+Take the extra dyadic range
+\(A\le\max(|a|T_1T_4,|b|T_1T_3)<2A\).
+The three minors \(R_{34},R_{14},R_{13}\) give
+\begin{equation}\label{eq:scales}
+ |c|\ll\frac{Y_0 B_1}{T_3 T_4},\qquad
+             A\ll P/B_2=Y_0 B_1.
+\end{equation}
+
+For each content \(C\), put \(X(C)=\{v/C:v\in V,\ C\mid v\}\).
+Each original speed or ordered additive quadruple contributes
+only for divisors of its first speed. Hence
+\[
+ \sum_C |X(C)|\le N^{1+o(1)},\qquad
+       \sum_C E_+(X(C))\le N^{o(1)}E .
+\]
+Apply Lemma~\ref{lem:multipliers} to the three sets \(X(C_i)\)
+with multiplier bounds constant multiples of
+\[
+             \frac{Y_0 B_1}{T_3T_4},\qquad
+             \frac{A}{T_1T_4},\qquad
+             \frac{A}{T_1T_3}.
+\]
+
+Summing the set-size and energy factors in \eqref{eq:mult}
+over \(C_1,C_3,C_4\) by H\"older costs at most
+\(N^{o(1)}T_1^{1/2}T_3^{3/4}T_4^{3/4}\sqrt{NE}\).
+Including the multiplier factors, the number of choices of the
+three original speeds, their contents and \(c,a,b\) is at most
+\begin{equation}\label{eq:choices}
+ N^{o(1)}
+     \frac{(Y_0 B_1)^{1/2}A^{3/2}}{T_1\sqrt{T_3T_4}}\sqrt{NE}.
+\end{equation}
+
+Factoring the three multipliers recovers
+\(n_{34},n_{14},n_{13},b_1,b_3,b_4\) with \(N^{o(1)}\) choices.
+Only now do we list \(n_{12}=\pm u M\). Its factor \(u\)
+divides the already known \(V_1\). After weighting by \(1/M\),
+all choices of \(n_{12}\) together cost at most \(N^{o(1)}\),
+since \(M\) runs only to polynomial size and we sum a harmonic
+series. We also use \(1/(g_1g_2)\le1\).
+
+For each \(n_{12}\), the equation \eqref{eq:plucker} puts
+\((n_{24},n_{23})\) in one arithmetic progression with step
+\((n_{14},n_{13})\), whose components are coprime. Moreover
+\[
+  |n_{24}|b_3 T_4,\quad |n_{23}|b_4 T_3
+                     \ll P/(B_1T_2).
+\]
+The larger step after these two scalings is at least \(A/T_1\).
+Consequently the number of choices is
+\[
+ O\left(1+\frac{P T_1}{B_1 A T_2}\right)
+                   =O\left(\frac{P T_1}{B_1 A T_2}\right),
+\]
+where the last step uses \eqref{eq:scales} and the chosen order
+of \(B_1/T_1,B_2/T_2\). Equation \eqref{eq:vel} now determines
+\(W_2\), giving \(V_2,b_2\) by divisor enumeration. We already
+know three original speeds, so Lemma~\ref{lem:content} applies
+without enumerating \(C_2\).
+
+Multiply \eqref{eq:choices} by the progression bound, by
+\(O_J(1/(N^2P))\) and by \(O(1/Y_0)\), allowing the divisor
+and harmonic sums above. This gives, for the ranges in question,
+\[
+ N^{o(1)}\sqrt{\frac E{N^3}}\,
+        \frac{1}{T_2\sqrt{T_3T_4}}
+                  \sqrt{\frac A{Y_0 B_1}}
+          \ll N^{o(1)}\sqrt{E/N^3}.
+\]
+Summing over the dyadic ranges proves \eqref{eq:negative},
+and hence Theorem~\ref{thm:cross}.
+\end{proof}
+
+\begin{corollary}[One deletion for all lists]\label{cor:uniform}
+Assume the hypotheses of both theorems and \(E\ll N^{3-\delta}\)
+for a fixed \(0<\delta\le1\). Fix \(0<\rho<\delta/2\). After
+the six square tests, one may remove \(o(1)\) mass independently
+of all lists so that each choice of two positions satisfies
+\[
+  p_{ij}(v,w;\alpha)\le N^{-2-\rho+o(1)}
+          \qquad(v,w\in V,\ \alpha\in\Q)
+\]
+for the remaining measure. In each choice of positions at least
+\(0.00017N^2\) ordered pairs of speeds then occur with at least
+\(0.006N^{\rho-o(1)}\) different cross-ratios of positive mass.
+\end{corollary}
+
+\begin{proof}
+For each choice of positions use the corresponding relabelling
+in the definition of \(\Omega\). Discard records where any one
+of the six values is at most \(N^\rho\). By
+\eqref{eq:negative} the mass removed is at most
+\(N^{\rho-\delta/2+o(1)}\). Equation~\eqref{eq:positive} gives
+the uniform bound. For any fixed positions, a speed pair has
+total mass at most \(36/N^2\) by Lemma~\ref{lem:pairgrid} and
+the capacity nine. If fewer than \(0.00017N^2\) pairs have mass
+at least \(0.006/N^2\), the whole mass is at most
+\(0.006+36\cdot0.00017<0.0124\), contradicting the retained
+margin. Dividing the pair mass threshold by the bound per value
+gives the stated count.
+\end{proof}
+
+\section*{Scope and disclosure}
+
+The four-row argument uses two earlier estimates at the locations
+cited below. Its hypotheses include a near cover and
+\eqref{eq:disperse}. The arguments do not rule out every such
+near cover or establish the general Lonely Runner Conjecture.
+OpenAI models assisted extensively in the derivations, implementation
+of the finite checks, internal review and writing. This research
+draft has not undergone external peer review or formal verification.
+No institutional endorsement or claim of priority is implied.
+
+\begin{thebibliography}{9}
+\bibitem{base}
+J.~Ren, \BaseFile{papers/main-paper.tex}{\emph{Arithmetic structure
+and height bounds in the Lonely Runner Conjecture}}, research
+edition 2.0, 2026. See
+\BaseFile{proofs/main-theorem/29-common-time-triples.tex}{Section~30,
+\emph{An intersection estimate for one triple}}, the lemma on
+the zero and nonzero layers.
+
+\bibitem{dispersed}
+J.~Ren, \BaseFile{papers/dispersed.tex}{\emph{Triple dilation and
+dispersed speeds in the lonely runner problem}}, 2026.
+See Lemma~2.1, \emph{Filtered pair estimate}, and its appendix.
+\end{thebibliography}
+\end{document}

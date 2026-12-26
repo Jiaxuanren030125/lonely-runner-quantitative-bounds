@@ -1,0 +1,529 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Joint restrictions on triple hits}
+\begin{document}
+\TitleNote{RESEARCH NOTE}
+  {Joint restrictions on triple hits in a dispersed near cover}
+  {Joint restrictions on triple hits\\[2pt]in a dispersed near cover}
+\hypersetup{pdfsubject={Independent research, AI-assisted, not peer reviewed}}
+
+\begin{abstract}
+Suppose the arcs \(\|vt\|\le 1/N\) for at most \(N\) speeds cover
+all but a vanishing fraction of the circle, while only a vanishing
+fraction of speed pairs have reduced height at most \(BN\) for
+each fixed \(B\). We find triple hits where one primitive relation
+of size at most \(10^7N\) annihilates both the speeds and their
+actual nearest integers. For polynomially bounded speeds their
+total weight exceeds \(0.013\) even after simultaneous restrictions
+on prime factors, squares and elliptic curve classes. With a power
+saving in additive energy we can also require all three pair
+heights to be below \(N^{54/25}\). For \(\gg N^2\) ordered pairs,
+the probability of a hit by both rows at distinct centres with
+their actual integers in the union of the resulting lattices is
+\(\gg N^{-2}\).
+\end{abstract}
+
+\section{The joint restriction}
+
+Let \(V\) consist of \(n\le N\) distinct positive integer speeds
+relative to one stationary runner. All \(n+1\) runners start
+together. Time \(t\) is uniform on \([0,1)\), and \(\|x\|\) is the
+distance to the nearest integer. For integers \(N\ge3\) put
+\[
+ G_N(V)=\Pr_t\{\|vt\|>1/N\text{ for every }v\in V\},
+ \qquad L(x,y)=\frac{\max(x,y)}{\gcd(x,y)}.
+\]
+A near cover is a sequence with \(N\to\infty\) and \(G_N(V)\to0\).
+Throughout, pairs and triples of rows are ordered and have distinct
+entries. We call the sequence dispersed if
+\begin{equation*}\tag{D}\label{jr:D}
+ \#\{(x,y)\in V^2:x\ne y,\ L(x,y)\le BN\}=o(N^2)
+                         \quad\text{for every fixed } B>0.
+\end{equation*}
+The hit condition includes equality. At \(N=n+1\) the Lonely
+Runner Conjecture allows equality also in the requested avoidance
+distance.
+
+\paragraph{Which triples are counted.}
+Set \(\xi=7/18\). For a near cover, \(2n/N\ge1-G_N(V)>\xi\)
+eventually. Choose \(T>0\) and define \(s_v,m\) by
+\begin{equation}\label{jr:short}
+ \Delta(T):=\sum_v v\min\{T,2/(Nv)\}=\xi,\quad
+ s_v=(1-NvT/2)_+,\quad m=\frac2N\sum_v s_v=\frac{2n}N-\xi .
+\end{equation}
+Here \(b_+=\max(b,0)\). The function \(\Delta\) increases strictly
+until its final plateau, so \(T\) is unique. Each of the \(v\) arcs
+in row \(v\) loses \(T/2\) at each end. Discard arcs of nonpositive
+length. A row is now active if \(s_v>0\) and
+\(|vt-m_v|\le s_v/N\), where \(m_v=m_v(t)\) is the nearest integer.
+Its centre is \(c_v=m_v/v\). We use the actual real lifts, including
+\(c_v=1\) when it occurs. Simultaneous centres are less than one
+apart, so equality agrees with equality modulo one.
+
+At each active centre keep only its slowest active row. Write
+\(Z=Z(t)\) for the number of these representatives. When \(Z\ge3\),
+give every ordered triple \(e=(v_1,v_2,v_3)\) of representatives the
+weight \(\pi_e(t)=\min\{1,7/(Z-2)\}\). All other weights are zero.
+A record consists of \(e\) and \(t\) with positive weight. For a
+condition \(\mathcal B\) on records write
+\[
+ \mathcal W(\mathcal B)=
+   \sum_e\int_0^1 \pi_e(t)\mathbf 1_{\mathcal B}(e,t)\,dt .
+\]
+The sum of completion weights at a fixed time, with any two positions
+and their rows prescribed, is at most seven. Every restriction below
+keeps the old weights on the surviving records.
+
+Put \(u=e/\gcd(v_1,v_2,v_3)\) and
+\(\boldsymbol m=(m_{v_1},m_{v_2},m_{v_3})\).
+Let \(h\) be the primitive vector parallel to \(u\times\boldsymbol m\),
+with first coordinate positive. The centres are distinct, so no
+coordinate vanishes. In particular
+\begin{equation}\label{jr:normal}
+ h\cdot e=h\cdot\boldsymbol m=0,\qquad H=\|h\|_\infty .
+\end{equation}
+The same triple can have different \(h\)'s at different times.
+
+\paragraph{Two prescribed families.}
+For each record define
+\begin{equation}\label{jr:label}
+ q=\gcd_{\ell=1}^3(v_\ell |h_\ell|),\qquad
+ A_i=v_i |h_i|/q,\qquad C=\max_i A_i .
+\end{equation}
+In some order the three terms satisfy \(A+B=C\). They are pairwise
+coprime by \eqref{jr:normal} and the choice of \(q\).
+Fix \(D>0\). For every positive integer \(q\) prescribe a finite
+prime set \(S(q)\) and put
+\[
+ \prod_{p\in S(q)}p\le N^D,\qquad
+ r_q(a)=\prod_{\substack{p\mid a\\p\notin S(q)}}p .
+\]
+For the second family let \(F=\mathbb Q(\sqrt2)\), \(z=\sqrt2\),
+and associate to the record the curve
+\begin{equation}\label{jr:curve}
+ f_e(X)=\prod_{i=1}^3 (X+c_{v_i}),\qquad
+ E_z:\quad Y^2=f_e(z)f_e(X).
+\end{equation}
+We use its smooth projective model with origin at infinity.
+Write \([E_z]_F\) for its isomorphism class over \(F\) as an
+elliptic curve, forgetting the labelling of the roots and any
+marked affine point. For each ordered row pair \(x,y\) prescribe
+a list \(\mathcal A_{xy}\) of such classes, with
+\begin{equation}\label{jr:lists}
+ |\mathcal A_{xy}|\le \varepsilon_N\max(x,y)/N,\qquad
+ \varepsilon_N\longrightarrow0
+\end{equation}
+uniformly over the pairs. Both families may use the whole table.
+They are fixed before testing records. The prime set can read
+only \(q\) from a record, and each class list only the ordered
+row pair. Write
+\[
+ D_{xy}=\frac{y m_x-x m_y}{\gcd(x,y)} .
+\]
+
+\begin{theorem}\label{jr:main}
+On every dispersed near cover, with arbitrary original heights
+and common divisors, for all sufficiently large \(N\),
+\begin{equation}\label{jr:unbounded}
+                  \mathcal W(H\le10^7N)>0.014 .
+\end{equation}
+Suppose next that \(\max V\le N^{C_0}\) for a fixed \(C_0>0\).
+There is a sequence \(K_N\to\infty\) depending only on the tables
+such that the following holds for every fixed \(0<\eta<1\), every
+fixed \(D>0\) and every choice of the prescribed families.
+Keep records with \(H\le10^7N\) satisfying
+\begin{align}
+ \min_i r_q(A_i)&\ge N^{1-\eta}, &
+ \min_{i\ne j}r_q(A_i A_j)&\ge C N^{-\eta},\label{jr:rad}\\
+ L(x,y)&> K_N N, &
+ [E_z]_F&\notin\mathcal A_{xy},\label{jr:pair}\\
+ p^2&\nmid D_{xy} &&\text{for every prime }p>84000 .\label{jr:square}
+\end{align}
+The pair tests apply to all three pairs \(x=v_i,y=v_j\) with \(i<j\).
+The remaining mass is greater than \(0.013\) for all sufficiently
+large \(N\).
+
+If in addition, for some fixed \(\delta>0\),
+\begin{equation}\label{jr:energy}
+ E_+(V):=\#\{(a,b,c,d)\in V^4:a+b=c+d\}\ll N^{3-\delta},
+\end{equation}
+the same mass bound holds after imposing, for any fixed
+\(0<\kappa<\delta/6\),
+\begin{equation}\label{jr:heights}
+       N^\kappa\le H\le10^7N,\qquad
+       K_N N<L(v_i,v_j)<N^{54/25}\quad(i<j).
+\end{equation}
+The surviving records may depend on both families.
+\end{theorem}
+
+All inequalities in \eqref{jr:rad} use the same \(S(q)\).
+Multiplication of the three single and the three pair inequalities
+separately gives
+\[
+ r_q(ABC)\ge
+ \max\{N^{3-3\eta},\, C^{3/2}N^{-3\eta/2}\}.
+\]
+Section~\ref{jr:unions} gives a consequence for pairs that uses the
+actual union of their lattice events.
+
+\subsection{A linear bound on the coefficients}
+
+We recall the part of the common-time argument that fixes the
+numerical margin. The first bound in \cite[Theorem~1.1]{coordinates}
+uses exactly \eqref{jr:short} and our choice of representatives.
+In detail, let \(P=\Pr(Z=0)\), \(\lambda=\mathbb EZ\).
+By \cite[Lemma~2.1]{coordinates}, for each fixed \(b>0\),
+\[
+ P\le (1+1/b)G_N(V)+(1+b)\xi^2/2+o_b(1).
+\]
+This exit estimate uses \eqref{jr:D} and permits arcs to vanish.
+First taking the upper limit in \(N\), then letting \(b\downarrow0\),
+gives \(\limsup P\le\xi^2/2\).
+
+For a centre of reduced denominator \(d\), the slowest available
+row is the least multiple of \(d\) in \(V\). Its time radius
+\((1/(Nv)-T/2)_+\) dominates those of all other rows at that
+centre. Thus the test for a given \(v\) to represent the centre
+depends only on \(\gcd(m_v,v)\). The filtered pair estimate
+\cite[Lemma~2.1]{dispersed}, with intervals \([-s_v,s_v]\) in
+the coordinates \(N(vt-m_v)\), gives
+\(\mathbb E[Z(Z-1)]=\lambda^2+o(1)\). Indeed representatives
+have no concentric pairs, and the sum of the squared individual
+means is at most \(4/N\). The raw mean \(m\) can differ from
+\(\lambda\).
+
+For an integer \(l\ge0\),
+\[
+ l(l-1)\min\{(l-2)_+,7\}\ge7l(l-1)-20(l-1)_+ .
+\]
+The difference for \(2\le l\le9\) is \((l-1)(l-4)(l-5)\).
+The remaining cases follow by substitution. The left side at
+\(l=Z\) sums the triple weights. Since
+\(\mathbb E(Z-1)_+=\lambda-1+P\), the total mass satisfies
+\begin{align}
+ \mathcal W(\text{all records})
+ &\ge 7(\lambda-10/7)^2+40/7-20P-o(1) \notag\\
+ &\ge m^3+\frac{817}{40824}-o(1).
+ \label{jr:excess}
+\end{align}
+Here \(m\le 2-\xi\) and \(40/7-10\xi^2-(2-\xi)^3=817/40824\).
+
+For one fixed ordered triple put \(X=\|u\|_2\). Take a shortest
+nonzero integer vector \(w\) perpendicular to \(u\), in Euclidean
+norm, and set \(R=\|w\|_2\). This choice precedes the time test.
+Let \(B_e\) be the simultaneous hit event at the shortened widths,
+with no representative requirement. The one-triple slicing lemma
+\cite[Lemma~3.1]{coordinates} gives \(R^2\le2X/\sqrt3\) and
+\begin{align*}
+ \Pr(B_e,\ w\cdot\boldsymbol m\ne0)
+   &\le\frac{8s_{v_1}s_{v_2}s_{v_3}}{N^3}+\frac{12R}{N^2 X},\\
+ \Pr(B_e,\ w\cdot\boldsymbol m=0,\ \text{distinct centres})
+   &\le\frac{4\sqrt3}{N^2R}.
+\end{align*}
+These statements allow a common divisor of the speeds. They follow
+by projecting the integer lattice onto \(u^\perp\), where the levels
+of \(w\cdot\boldsymbol m\) are spaced \(1/R\) apart and points in
+each level have spacing \(R/X\).
+
+Put \(K=10^7\). Any record with \(H>KN\) satisfies
+\[
+ H\le\|u\times(\boldsymbol m-te)\|_\infty\le 2X/N,
+ \qquad X>KN^2/2 .
+\]
+At the zero level the vectors \(u,\boldsymbol m\) are independent
+because the centres differ. Hence \(w=\pm h\) there, so if that
+level contributes to the tail, \(R>KN\). Use both bounds once
+per triple, regardless of the number of directions that occur.
+The weight is at most one, and extending the volume sum to allow
+repeated rows gives
+\begin{equation}\label{jr:large}
+ \mathcal W(H>KN)
+ \le m^3+12\sqrt{\frac4{\sqrt3 K}}+\frac{4\sqrt3}{K}
+ <m^3+\frac{577}{10^5}.
+\end{equation}
+Together \eqref{jr:excess} and \eqref{jr:large} prove
+\eqref{jr:unbounded}.
+
+\section{Counting prime exceptions on the same records}
+
+\begin{lemma}\label{jr:grid}
+Let a subgroup \(\Lambda\le\mathbb Z^2\) of finite index \(d\)
+contain the pair of speeds \((x,y)\). Then
+\[
+ \Pr\bigl(\|xt\|\le1/N,\ \|yt\|\le1/N,\ D_{xy}\ne0,\
+                    (m_x,m_y)\in\Lambda\bigr)\le \frac4{dN^2}.
+\]
+\end{lemma}
+\begin{proof}
+Write \((x,y)=a v\) with \(a>0\) integral and \(v\) primitive in
+\(\Lambda\). Extend \(v\) to a basis \(v,w\) of \(\Lambda\) with
+\(\det(v,w)=d\). For an integer pair \(l v+b w\) the centre
+distance is \(ad|b|/(xy)\), and \(b\ne0\) is required. At each
+\(b\) there are \(a\) choices of \(l\) modulo a common time shift
+by one. For each choice summing all its translates over one period
+gives the full real overlap of two intervals with radii
+\(1/(Nx),1/(Ny)\). Write \(F_0(s)\) for this overlap length at
+displacement \(s\). It is even and decreasing weakly on the
+positive half-line. Its integral is the product of the two lengths.
+The right endpoint sums on the two half-lines therefore give
+\[
+ a\sum_{b\ne0}F_0\bigl(adb/(xy)\bigr)
+      \le \frac{xy}{d}\int_{\mathbb R}F_0(s)\,ds=\frac4{dN^2}.
+\]
+This also proves the bound at \(d=1\) for arbitrary distinct-centre
+hits. See also \cite[Lemma~1.1]{arithmetic} and
+\cite[Lemma~4.1]{coordinates}.
+\end{proof}
+
+For a fixed \(e,h\), choose \(k\) with \(|h_k|=H\) and denote the
+other two positions by \(i<j\). Both \((v_i,v_j)\) and
+\((m_{v_i},m_{v_j})\) belong to
+\begin{equation}\label{jr:lattice}
+ \Lambda_{ij}(h)=
+ \{(a,b)\in\mathbb Z^2:h_i a+h_j b\equiv0\pmod{|h_k|}\}.
+\end{equation}
+Its index is \(H\) since \(h\) is primitive. By Lemma~\ref{jr:grid}
+the mass at this triple and direction is at most \(4/(N^2H)\).
+
+Now assume \(\max V\le N^{C_0}\). The bound
+\(H\le2\max V/N\) makes all \(q A_i=v_i|h_i|\) polynomially
+bounded. We show that the mass failing the first and second tests
+in \eqref{jr:rad} is at most \(N^{-\eta+o(1)}\) and
+\(N^{-1+o(1)}\), respectively. The argument specializes
+\cite[Proposition~5.1 and the following estimates]{arithmetic}.
+
+For either test choose a position \(i\) outside the term or terms
+being tested. In a dyadic interval \(H_0\le H<2H_0\), first choose
+\(v_i,|h_i|\) in at most \(2NH_0\) ways. The divisor
+\(A_i\mid v_i|h_i|\) has \(N^{o(1)}\) choices by the divisor bound.
+It fixes \(q\) and hence \(S(q)\). No further count over \(q\) is
+needed.
+
+For a failing single term \(A_j\), enumerate \(r_q(A_j)<N^{1-\eta}\).
+Together with \(S(q)\) its primes have product at most \(N^{D+1}\).
+If there are \(s\) primes in this union then \(s!\le N^{D+1}\),
+so \(s=O_D(\log N/\log\log N)\). Their exponents in \(A_j\)
+sum to at most \(O_{C_0}(\log N)\). The number of exponent vectors
+is at most \(\binom{s+O_{C_0}(\log N)}s=N^{o(1)}\).
+The two known terms determine the third up to a bounded choice.
+
+For a failing product of the two other terms, adjoin the primes
+of \(A_i\) to \(S(q)\), giving \(S'\) with product bounded by a
+fixed power of \(N\). By coprimality the radical of \(ABC\) outside
+\(S'\) equals \(r_q(A_j A_k)\). The first part of
+\cite[Theorem~3.1]{arithmetic} says that for fixed \(E,D',\eta>0\)
+there are only \(O_{E,D',\eta}(1)\) primitive ordered solutions to
+\(A+B=C\), \(C\le N^E\), with radical of \(ABC\) outside \(S'\)
+less than \(C N^{-\eta}\), uniformly for
+\(\prod_{p\in S'}p\le N^{D'}\). Both polynomial bounds hold
+here with fixed exponents.
+
+For each candidate label the two remaining rows divide their
+respective \(q A_l\), so there are \(N^{o(1)}\) choices. Their
+coefficient magnitudes follow, with bounded choices for the signs
+and positions. Multiplying by \(4/(N^2H_0)\) and summing the
+\(O_{C_0}(\log N)\) intervals proves both mass bounds.
+
+\section{Restrictions on pairs and on the size of the relation}
+
+\paragraph{Low pairs and square divisibility.}
+By \eqref{jr:D}, choose \(K_N\to\infty\) slowly enough that only
+\(o(N^2)\) ordered pairs have \(L\le K_N N\). For instance, for
+each integer \(j\ge1\) choose successively increasing cutoffs
+beyond which at most \(N^2/j\) pairs have \(L\le jN\), and use
+\(K_N=j\) until the next cutoff. Each pair costs at most \(4/N^2\)
+in time by Lemma~\ref{jr:grid}, with completion weight at most
+seven for each of three choices of positions. Their total cost
+is \(o(1)\).
+
+For \(g=\gcd(x,y)\), the map
+\((a,b)\mapsto(y/g)a-(x/g)b\bmod d\) is onto and its kernel
+contains \((x,y)\). Thus imposing \(d\mid D_{xy}\ne0\) on a
+pair of hits costs at most \(4/(dN^2)\). Summing over all pairs,
+positions and forbidden prime squares, the mass lost is at most
+\[
+   3\cdot7\cdot4\sum_{p>84000}p^{-2}
+                 \le \frac{84}{84000}=\frac1{1000}.
+\]
+
+\paragraph{Curve classes after the square test.}
+We use \cite[Proposition~3.3 and Section~4]{centres} only at
+\(z=\sqrt2\) and with the fixed prime cutoff \(84000\).
+For one class \([E_z]_F\), among records passing \eqref{jr:square}
+at the specified pair \(x,y\), there are at most a fixed number
+\(B_0\) of possible ratios \(r=(z+c_y)/(z+c_x)\).
+This is the unmarked class estimate obtained there from a uniform
+integral point bound. It requires the square test only on that
+pair and has no lower bound on the mass of the pair. We have
+\[
+ \frac1{r-1}=\frac{c_x}{c_y-c_x}+\frac{1}{c_y-c_x}\sqrt2 .
+\]
+The rational coefficients recover both centres, hence both
+integers when \(x,y\) are fixed. Each integer pair contributes
+at most \(2/(N\max(x,y))\) in time even at full width.
+Consequently \eqref{jr:lists} costs at most
+\(3\cdot7\cdot2 B_0\varepsilon_N=o(1)\) in mass. This uses
+the class count and our own completion bound. In particular,
+the shortening parameter \(2/5\) in the separate application
+\cite[Theorem~6.2]{centres} is not needed.
+
+Writing \(\mathcal T\) for the mass remaining so far, we have
+\begin{equation}\label{jr:margin}
+ \liminf_{N\to\infty}\mathcal T
+ \ \ge\ \frac{817}{40824}-\frac{577}{10^5}-\frac1{1000}
+ \ >\ 0.01324 .
+\end{equation}
+
+\paragraph{Small coefficients under the energy hypothesis.}
+Suppose \eqref{jr:energy} holds. For fixed \(h\) with nonzero
+components, at most \(\sqrt{NE_+(V)}\) triples solve \(h\cdot e=0\).
+Indeed, the sum of squares of the representation function of
+\(h_1 V+h_2 V\) is the inner product of the difference counts of
+the two dilates. Each has squared norm \(E_+(V)\). Apply
+Cauchy--Schwarz first to this inner product and then to the sum
+of the representation function over \(-h_3 V\), as in
+\cite[Lemma~4.2]{coordinates}. There are \(O(N^{3\kappa})\)
+vectors with \(H<N^\kappa\). The pair bound \(4/N^2\) per
+triple makes their total mass \(O(N^{3\kappa-\delta/2})=o(1)\).
+
+\paragraph{High pairs and the order of choosing a relation.}
+Consider only triples with at least one pair of height at least
+\(N^{54/25}\). After the previous restrictions there can be at
+most one direction for each such triple. Indeed, two different
+primitive directions with first coordinate positive would be
+independent. Their cross product would be a nonzero integral
+multiple of \(u\), giving
+\[
+       L(v_i,v_j)\le \|u\|_\infty\le 2(10^7N)^2
+                          \quad\text{for all } i<j .
+\]
+This contradicts the high pair condition for sufficiently large
+\(N\).
+
+We now apply the weighted triple theorem
+\cite[Theorem~1.2]{height} with \(\gamma=4/25\). It gives total
+mass \(o(1)\) for ordered triples with a pair of height at least
+\(N^{2+\gamma-o(1)}\) and one prescribed primitive relation per
+triple, under the following conditions. The table has polynomial
+height after common division. Every coefficient is nonzero and
+the maximum magnitude lies between \(N^\kappa\) and \(N^{1+o(1)}\).
+Wherever the weight is positive, the three centres are distinct,
+the original rows hit and both equations in \eqref{jr:normal} hold.
+For each time and any two prescribed positions and rows, the
+completion weight is at most \(N^{o(1)}\), with uniform subpower
+bounds within the table.
+
+Omit triples with no surviving records. The uniqueness just proved
+supplies the required assignment before integrating. The restrictions
+are measurable, the widths only decreased, \(H\le10^7N\), and
+the completion bound is still seven. Hence the high pairs cost
+\(o(1)\). In particular \eqref{jr:margin} holds also for the mass
+\(\mathcal T\) after \eqref{jr:heights}. This finishes the proof
+of Theorem~\ref{jr:main}.
+
+\section{A lower bound for unions of lattices}\label{jr:unions}
+
+Use the energy hypothesis and all the restrictions in
+Theorem~\ref{jr:main}. Assign each remaining record to the first
+position \(k\) with \(|h_k|=H\). The remaining two positions
+\(i<j\) give the ordered pair \(x=v_i,y=v_j\). For each such
+pair collect the distinct lattices \eqref{jr:lattice} arising with
+positive mass, merging coincidences across all choices of \(k\).
+Call this family \(\mathcal L_{xy}\). Define
+\begin{align*}
+ R_{xy}&=\sum_{\Lambda\in\mathcal L_{xy}}
+                        [\mathbb Z^2:\Lambda]^{-1},\\
+ U_{xy}&=\frac{N^2}{4}\Pr_t\!\left\{
+ \begin{array}{l}
+       \|xt\|\le1/N,\quad \|yt\|\le1/N,\quad D_{xy}\ne0,\\
+       (m_x,m_y)\in\displaystyle\bigcup_{\Lambda\in\mathcal L_{xy}}\Lambda
+ \end{array}\right\}.
+\end{align*}
+For \(U_{xy}\) we test the original widths and the actual pair
+of integers at a single time. We do not require the existence
+of an active third row at that time.
+
+\begin{corollary}\label{jr:many}
+With \(c=0.000075\), for all sufficiently large \(N\) there are
+at least \(cN^2\) ordered pairs satisfying
+\[
+        U_{xy}\ge c,\qquad R_{xy}\ge c,\qquad
+                    |\mathcal L_{xy}|\ge cN^\kappa .
+\]
+\end{corollary}
+\begin{proof}
+Lemma~\ref{jr:grid} at index one and then for each lattice gives
+\(U_{xy}\le\min(1,R_{xy})\).
+For a fixed \(k\), the weight assigned to a given pair at each time
+is at most seven times the indicator of the union event defining
+\(U_{xy}\), up to a null set. Only finitely many pairs \((e,h)\)
+occur at each \(N\), so omitting those of zero mass changes no
+integral. Summing over the three positions gives
+\begin{equation}\label{jr:unionbound}
+ 0.013<\mathcal T
+ \le\frac{84}{N^2}\sum_{x\ne y} U_{xy}
+ \le\frac{84}{N^2}\sum_{x\ne y}\min(1,R_{xy}) .
+\end{equation}
+If fewer than \(cN^2\) pairs have \(U_{xy}\ge c\), the middle
+expression is at most \(168c=0.0126\). Finally, every reciprocal
+index is at most \(N^{-\kappa}\).
+\end{proof}
+
+\paragraph{Scope.}
+The lower bound on \(U_{xy}\) comes from actual records in
+\eqref{jr:unionbound}. The inequality \(U_{xy}\le R_{xy}\)
+only gives an upper bound on the union. We have no estimate
+that rules out a dispersed near cover.
+The prime sets cannot be reselected after reading the tested
+term, as illustrated by \cite[Example~9.1]{arithmetic}.
+The quadratic boundary example in \cite[Section~27]{height}
+also precludes simply replacing the weighted triple input by
+its proposed analogue at exponent two.
+
+For arbitrary starting heights one may use
+\cite[Theorem~11.1]{base} to extract an actual subtable that
+remains a near cover at the same \(N\), then divide it by its gcd
+to make the speeds polynomially bounded. Dispersion is inherited,
+and any existing bound \eqref{jr:energy} is preserved. All
+shortenings, representatives, integers and lists must be computed
+on the new table. This reduction does not establish the energy
+saving for general sequences. Neither a conclusion about every
+prescribed half of a table nor the Lonely Runner Conjecture follows
+from the estimates here.
+
+\paragraph{Sources and status.}
+The label count and the class bound rely on different results
+from Project~03 of Alp\"oge, Anonymous and Claude, as specified
+in \cite[Section~2]{arithmetic} and \cite[Section~3]{centres}.
+The cutoff at pair height \(N^{54/25}\) uses the relative logarithmic
+Jacobian inequality and the Dirichlet nonvanishing input stated in
+\cite[Sections~3 and 19]{height}. This is an independent research
+draft prepared with substantial OpenAI model assistance in
+derivation, internal review and writing. The new argument has
+received neither external peer review nor formal verification.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{coordinates}
+J.~Ren, \href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/main/supplements/returns/coordinates.tex}{\emph{Short relations and integer coordinates for lonely runner speeds}},
+2026.
+\bibitem{dispersed}
+J.~Ren, \href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/papers/dispersed.tex}{\emph{Triple dilation and dispersed speeds in the lonely runner problem}},
+2026.
+\bibitem{arithmetic}
+J.~Ren, \href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/main/supplements/returns/arithmetic.tex}{\emph{Radicals, integer labels and simultaneous runner arcs}},
+2026.
+\bibitem{centres}
+J.~Ren, \href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/main/supplements/returns/centres.tex}{\emph{Elliptic curves from three simultaneous hits}},
+2026.
+\bibitem{height}
+J.~Ren, \href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/main/supplements/height/height.tex}{\emph{A reduced-height bound for near covers by lonely runner arcs}},
+2026.
+\bibitem{base}
+J.~Ren, \href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/proofs/main-theorem/10-representative.tex}{\emph{Arithmetic structure and height bounds in the Lonely Runner Conjecture}},
+research edition 2.0, 2026, Section~11.
+\end{thebibliography}
+\endgroup
+\end{document}

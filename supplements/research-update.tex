@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\input{height/research-style.tex}
+\renewcommand{\RunTitle}{Supplement 2 \(\cdot\) Research guide and handover}
+\newcommand{\ProjectFile}[2]{\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/main/#1}{#2}}
+\newcommand{\Earlier}[2]{\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/#1}{#2}}
+\newcommand{\HeightFile}[2]{\ProjectFile{supplements/height/#1.tex}{#2}}
+\newcommand{\ReturnsFile}[2]{\ProjectFile{supplements/returns/#1.tex}{#2}}
+\newcommand{\guide}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\begin{document}
+\TitleNote{SUPPLEMENT 2 \(\cdot\) 26 DECEMBER 2026}
+ {Near covers in the lonely runner problem. Research guide and handover}
+ {Near covers in the lonely runner problem\\[2pt]Research guide and handover}
+
+\noindent\textbf{The general Lonely Runner Conjecture remains open in
+this project.} This supplement collects the arguments developed since
+\Earlier{supplements/half-cuts/half-cuts.tex}{Supplement 1}.
+It leaves the earlier edition and its checksums intact. Start with
+\ReturnsFile{returns}{return lists} for the newest sufficient condition,
+\ReturnsFile{prime-reduction}{prime divisibility} for a reduction valid at
+arbitrary height, or \HeightFile{height}{the height paper} for the
+strongest whole-table exponent with the indicated external inputs.
+
+\head{What the estimates measure}
+Take \(n\le N\) distinct positive integer speeds \(V\), relative to a
+stationary runner. All \(n+1\) runners start together. With normalized
+measure on \(\mathbb R/\mathbb Z\) and distance to the nearest integer
+denoted by \(\|\cdot\|\), put
+\[
+ G_N(V)=\Pr\{\|vt\|>1/N\text{ for all }v\in V\},\qquad
+ L(i,j)=\frac{\max(i,j)}{\gcd(i,j)}.
+\]
+A near cover has \(N\to\infty\) and \(G_N(V)\to0\).
+The conjecture takes \(N=n+1\) and permits equality. The consecutive
+speeds \(1,\ldots,N-1\) have \(G_N=0\) and attain equality at
+\(t=1/N\). Thus a zero avoidance measure alone gives no counterexample.
+
+\head{The whole-table bound}
+For fixed \(b\) in the indicated ranges there are \(c_b>0,N_b\)
+such that whenever \(N\ge N_b\),
+\[
+ G_N(V)<c_b\ \Longrightarrow\
+ \#\{(i,j)\in V^2:i\ne j,\ L(i,j)< N^b\}\ge c_bN^2 .
+\]
+There is no upper bound on the speeds. The statement counts ordered
+pairs in the whole table. The constants are ineffective here.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Exponent & Additional assumptions relative to edition 2.0\\
+\midrule
+\Earlier{papers/main-paper.tex}{Edition 2.0} & \(2.856\) & Baseline\\
+\HeightFile{height}{Height paper} & \(>35/16\) & Relative logarithmic Jacobian inequality (J)\\
+\HeightFile{height}{Height paper} & \(54/25=2.16\) & (J) and Dirichlet nonvanishing (G)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row includes its endpoint. Section 25 of the height paper
+passes from weighted triples to the whole table. The additional
+hypothesis in the final section is separate. None of these exponents
+is a coefficient in a lower bound for the lonely distance.
+\newpage
+
+\head{Two ways to work with unrestricted speeds}
+\guide{A sufficient condition for strict avoidance.}
+For each \(i\in V\) prescribe at most \(K=\lfloor N^{10^{-9}}\rfloor\)
+integers modulo \(i\). There are absolute \(c,\delta>0\) such that
+the following test suffices for \(G_N(V)\ge c\) for all sufficiently
+large \(N\). Mark at most \(\delta N^2\) unordered pairs. For every
+triple containing no marked pair, write \(i\) for its largest speed.
+Some \emph{one} entry \(a\) on its list must satisfy
+\[
+           0<\|ja/i\|\le N^{-1+\delta},
+           \qquad 0<\|ka/i\|\le N^{-1+\delta}
+\]
+for the other two speeds \(j,k\). The lists are fixed before each
+triple is tested. A single simultaneous approximate return of the
+table with sufficiently small classes of coincident centres suffices.
+The four-group example in \ReturnsFile{returns}{Section 1} shows
+why multiple entries help. The small exponent is asymptotic and
+does not yield a practical numerical threshold.
+
+\guide{Where the saved volume comes from.}
+The \ReturnsFile{returns}{return paper} first restricts to an actual
+subfamily by the \Earlier{proofs/main-theorem/10-representative.tex}
+{polynomial-height reduction}. Each triple takes its first successful
+entry, before the actual time is sampled. The auxiliary nearest
+integers \(A\) and the actual nearest integers \(m\) give a determinant
+\(\det(v,A,m)\). Its zero part is small by a separate argument.
+In the nonzero part we use a planar integer lattice and its actual
+translate. A second planar count either resolves an earlier entry by
+residues or bounds the number of rows that can pass both tests.
+This keeps a single volume charge even if many entries work.
+The \ReturnsFile{first}{small-divisor case} uses the classical
+Duke--Friedlander--Iwaniec estimate. The \ReturnsFile{operator}
+{large-divisor case} uses a prime-power matrix estimate.
+
+\guide{A reduction by successive divisions.}
+At step \(j\) choose a prime \(p_j\) using the current integer table,
+delete precisely the \(m_j\) speeds not divisible by \(p_j\), and
+divide the rest by \(p_j\). Keep \(N\) unchanged.
+The \ReturnsFile{prime-reduction}{prime reduction paper} proves that
+near coverage is equivalent for the original and final tables if,
+for some fixed \(\epsilon>0\),
+\[
+  \max_j m_j/N\le 1/2-\epsilon,\qquad
+  \max_j m_j/(Np_j)\longrightarrow0 .
+\]
+The number of steps is finite at each \(N\) and can be unbounded
+along the sequence. Repetitions are allowed. In particular, for
+any prescribed \(\omega_N\to\infty\) there is an actual subfamily
+still giving a near cover such that after normalization every prime
+\(p\ge\omega_N\) misses at least \((1/2-o(1))N\) of its speeds,
+simultaneously. The paper gives an example showing why extraction
+is needed. These two routes do not require (J) or (G).
+\newpage
+
+\head{A concrete open problem on actual integers}
+
+Call a sequence \emph{dispersed} if for every fixed \(B>0\),
+\[
+  \#\{(i,j)\in V^2:i\ne j,\ L(i,j)\le BN\}=o(N^2). \tag{D}
+\]
+Excluding dispersed near covers would prove a linear reduced-height
+bound \(L\le BN\) for a positive proportion of whole-table pairs.
+Indeed, failure of uniform constants permits a diagonal sequence
+with cutoffs \(B\to\infty\), pair proportions tending to zero and
+\(G_N\to0\). The converse follows by fixing the constants.
+
+\guide{Data forced by near coverage.}
+Suppose (D) holds and \(G_N\to0\). Use the actual polynomial-height
+subfamily and division from page 2, which preserve (D). Apply the
+\ReturnsFile{excess}{four-product lemma} along a subsequence. It
+specifies one partition \(V=X\sqcup Y\), with
+\(E_+(X)=\#\{x_1+x_2=x_3+x_4:x_i\in X\}=o(N^3)\), widths
+\(s_i\in[0,1]\) and weights \(\pi_e(t)\) for ordered distinct triples
+in \(X^3\) and the three placements of \(X^2Y\). At positive weight
+the actual nearest integers \(m_i\) satisfy
+\(|it-m_i|\le s_i/N\), with three distinct centres \(m_i/i\)
+modulo one. Use the same factors \(c_\tau\) as the lemma, and set
+\[
+ W_e=c_\tau\!\int_0^1\!\pi_e(t)\,dt,\qquad
+ B_e=8c_\tau s_i s_j s_k/N^3 .
+\]
+The total signed excess has limit inferior strictly above \(0.0126\).
+For \(\xi=2/N\) and the list size \(K\) on page 2 let \(\mathcal U\)
+be the triples passing the two tests. The volume comparison in
+\ReturnsFile{returns}{Proposition 2.1} gives
+\(\sum_{e\in\mathcal U}(W_e-B_e)\le o(1)\).
+
+\guide{Suggested target.}
+Can one use the geometry of the remaining triples to find, on a
+further subsequence, just one choice of these lists and admissible
+four-product data for which
+\[
+             \limsup\sum_{e\notin\mathcal U}(W_e-B_e)\le0.0126\ ? \tag{*}
+\]
+This is open. A proof for each hypothetical dispersed near cover
+would contradict the strict margin above. In particular, one need
+not show that most triples admit short lists.
+
+\guide{A stronger sufficient estimate.}
+Let \(H\) be the maximum absolute coordinate of the primitive normal
+to the speed and actual integer vectors. For each remaining triple,
+the \ReturnsFile{tail}{large-normal bound} charges at most
+\(B_e+15/(10^5N^3)\) for \(H>10^5N\). It would suffice to bound the
+total actual mass on the remaining \(H\le10^5N\) records by \(0.012\)
+in the limit superior. This stronger target discards much of the
+available volume. Retaining the sign in (*) may be essential.
+\newpage
+
+\head{What should survive a change of method?}
+\guide{The two equations.}
+On a three-centre hit take \(v=(i,j,k)\),
+\(u=v/\gcd(i,j,k)\), \(u\times m=Jh\), \(J>0\), \(h\) primitive.
+Then \(h\cdot v=h\cdot m=0\). For the omitted position \(k\) the
+two vectors \((i,j)\) and \((m_i,m_j)\) lie in the \emph{same}
+index-\(|h_k|\) lattice
+\[
+ \Lambda_h=\{(x,y)\in\mathbb Z^2:h_ix+h_jy\equiv0\pmod{|h_k|}\}.
+\]
+The index follows from primitivity. Fix an ordered pair and collect
+its possible lattices. An integer pair in their union need not be
+extendible at the actual time to an active third row of the specified
+weight. An inverse-index sum also counts intersections repeatedly.
+These two losses both destroy information in (*).
+
+\guide{A useful test of any proposed estimate.}
+For fixed fastest \(i\) and an entry \(a\) write
+\(S_i(a)=\{j<i:0<\|ja/i\|\le 2/N\}\), restricting to \(V\).
+Any actual three-centre hit produces one such rectangle
+\(S_i(a)\times S_i(a)\) with \(a=m_i\bmod i\). Indeed
+\(|jm_i/i-m_j|\le(1+j/i)/N\), and distinct centres exclude zero.
+Select up to \(K\) entries per fastest row greedily using the
+actual mass with \(H\le10^5N\), and remove the triples they
+cover. As shown in
+\ReturnsFile{returns}{Section 6}, every remaining rectangle for that
+row carries mass at most \(168/(NK)\). This is a useful extra
+constraint on the measures in (*). Summing this maximum over all
+possible labels loses the gain.
+
+\guide{Why low energy alone is insufficient.}
+The \ReturnsFile{union-example}{integer examples} permit large unions
+for dispersed tables with \(E_+=O(N^2)\). Their avoidance tends to
+\(e^{-2}\). They refute an unsigned estimate omitting near coverage.
+They leave (*) and the conjecture untouched. For a different
+obstruction, \ReturnsFile{poisson-comparison}{conditional Poisson
+comparison} separates the law of a count from that of its labelled
+hits. Replacing the latter by independent rows requires a proof.
+
+\guide{The stronger half-table question.}
+Do absolute \(A,c,\rho>0\) exist such that, for large \(N\), if
+\(G_N(V)<c\) every prescribed set of \(\lceil N/2\rceil\) speeds
+contains at least \(\rho N^2\) ordered distinct pairs of height at
+most \(AN\)? This is H. Solving (*) would concern the whole table.
+It could leave one specified half without any of the resulting pairs.
+For the half-table route see \Earlier{supplements/half-cuts/half-cuts.tex}
+{Supplement 1, Question 4.3}. Even H leaves further concentration,
+endpoint and finite-size questions.
+\newpage
+
+\head{A pairwise version with explicit tolerances}
+
+Fix the \emph{first two original positions} of each ordered triple,
+whether or not they contain its fastest row. Use the lists and the
+four products from page 3. For \(i\ne j\) let \(R_{ij}\) consist of
+those \(k\) for which \(e=(i,j,k)\) occurs in one of these products,
+is distinct and lies outside \(\mathcal U\). Define
+\[
+ \begin{aligned}
+ P_{ij}&=\{t:i,j\text{ both hit at widths }s_i/N,s_j/N
+                          \text{ with distinct centres}\},\\
+ F_{ij}(t)&=\sum_{k\in R_{ij}}c_{\tau(e)}\pi_e(t),\qquad
+ a_{ij}=\frac{2}{N}\sum_{k\in R_{ij}} c_{\tau(e)}s_k .
+ \end{aligned}
+\]
+Then \(0\le F_{ij}\le7\) by the completion bound and \(a_{ij}\le2\).
+Put \(p_{ij}=\Pr(P_{ij})\). For \(p_{ij}>0\) set
+\(d_{ij}=\mathbb E[F_{ij}\mid P_{ij}]-a_{ij}\), and otherwise set
+\(d_{ij}=0\).
+
+\begin{lemma}
+Under (D), for any such lists and factors,
+\[
+ \sum_{e\notin\mathcal U}(W_e-B_e)
+       =\sum_{i\ne j}p_{ij}d_{ij}+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+The \(F_{ij}\) are supported on \(P_{ij}\). Exactly, even for
+\(p_{ij}=0\), the contribution of this pair to the left side is
+\[
+ p_{ij}d_{ij}-a_{ij}\big(4s_i s_j/N^2-p_{ij}\big).
+\]
+In particular we charge volume also for completions with zero
+actual weight. Divide \(i,j\) by their gcd.
+For the resulting coprime speeds \(p,q\) the centre differences have
+spacing \(1/(pq)\). The overlap of the two intervals, as a function
+of displacement on the line, is even and decreasing on the positive
+half-line in the weak sense. The sum over nonzero grid points is a
+lower sum for its integral times \(pq\), with error at most twice the
+peak value. The support excludes nonzero integer displacements for
+large \(N\). Thus
+\[
+ 0\le4s_i s_j/N^2-p_{ij}
+       \le\min\{4/N^2,4/(N L(i,j))\}.
+\]
+For \(L\le BN\) the summed error is \(o_B(1)\) by (D). Above
+\(BN\) it is at most \(4/B\). Let \(B\) tend to infinity and use
+\(a_{ij}\le2\).
+\end{proof}
+
+\guide{An explicit sufficient test, still open.}
+For just one admissible choice along a subsequence it would suffice
+to have \(d_{ij}\le0.001\) except on at most \(0.0003N^2\) ordered
+pairs. Indeed \(p_{ij}\le4/N^2\) and \(d_{ij}\le7\), giving at most
+\(4(0.001+7\cdot0.0003)=0.0124\) up to \(o(1)\). This sufficient
+test discards negative terms. Failure of this test would leave the
+signed estimate (*) open.
+\newpage
+
+\head{Guide to the other papers}
+
+\guide{When strict avoidance is known.}
+\HeightFile{sparse}{The sparse-set paper} proves
+\(\liminf G_N\ge769/219520\) under either of two explicit Fourier
+hypotheses on the input table. Its separate energy argument uses
+a zero-free hypothesis. The \ReturnsFile{short-ranges}{short-range
+paper} gives \(\liminf G_N>0.00870317\) under (G) if
+\(V\subset[1,M]\), \(T=M/N\to\infty\), \(M\ge T^{4+\epsilon}\) and
+\(E_+(V)\ll N^3T^{-\delta}\) for fixed \(\epsilon,\delta>0\).
+In particular \(M=N^{1+\beta}\) covers \(0<\beta<1/3\), subject
+to the energy assumption. The \ReturnsFile{complements}{complement
+paper} permits arbitrary remaining speeds when the prescribed
+spectrally controlled group has size at least \(0.965N\). See
+its full residue and pair hypotheses before using this assertion.
+
+\guide{Necessary conditions for dispersed near covers.}
+\ReturnsFile{coordinates}{Integer coordinates} treats short relations
+in arbitrary dimension and a planar box criterion. The
+\ReturnsFile{contact}{two-shift estimate} gives excess above
+\(0.2922655\) at completion capacity eight for a different set of
+weights from those on page 3. It cannot simply replace the mixed
+excess there. The \ReturnsFile{four-rows}{four-row paper} keeps four
+actual centres simultaneously. The
+\ReturnsFile{divisibility}{subset divisibility paper} controls the
+joint exceptions to many divisors even on a prescribed half. Its
+conclusion can hold with trivial common divisor.
+
+\guide{Arithmetic inputs and their limits.}
+\ReturnsFile{arithmetic}{Radicals and integer labels} specializes a
+two-shift inequality. \ReturnsFile{centres}{Elliptic curves} uses
+an integral-point bound and distinguishes rational shifts from the
+quadratic shift. Both papers identify the relevant external statements
+in the work of Alp\"oge, Anonymous and Claude. The
+\ReturnsFile{joint-restrictions}{joint paper} states precisely when
+the filters can be combined. Its strongest conclusion needs a power
+saving in energy of the table under analysis, with the additional
+inputs of the height paper. A restriction on the number of classes
+per curve cannot by itself bound the total over varying curves.
+
+\guide{Moments and Fourier estimates.}
+\HeightFile{concentration}{The concentration paper} recovers the
+largest asymptotic fraction of a table among short initial multiples
+by taking limits of hit moments in a prescribed order.
+\HeightFile{energy}{The energy paper} relates coincident centres to
+large hit counts. \HeightFile{wave}{The Fourier paper} gives
+distinct-centre moment estimates for \(r\ge5\) and locates a
+conditional signed signal. An estimate for a wave averaged in space
+and time motivates the analysis. A multiplier of order \(N\) in a
+single factor can be balanced by several other frequencies. Thus
+the argument does not infer \(L(i,j)=O(N)\).
+
+\newpage
+\head{How to verify and continue}
+
+\guide{Rebuild from source.}
+This supplement adds only LaTeX source. Work in the
+\ProjectFile{supplements/research-update.tex}{supplements} directory
+of a checkout. Run the following commands for this guide and the
+two largest proofs, with a standard Tectonic installation and the
+necessary packages available.
+\begin{verbatim}
+tectonic research-update.tex
+cd height
+tectonic height.tex
+cd ../returns
+tectonic returns.tex
+\end{verbatim}
+
+Each source beginning with \verb|\documentclass| is an entry point
+and should be compiled from its own directory. Keep the other
+sources beside it. Cross-file references to old papers link to
+the earlier publication. Section citations refer to the editions
+specified in the individual manuscripts.
+
+\guide{Verification status.}
+These are independent research drafts by Jiaxuan Ren. OpenAI models
+participated extensively in the mathematical exploration, proofs,
+counterexamples, software checks, reviews and writing. Internal checks
+by different model instances vary in scope and may share errors.
+The project has neither external peer review nor a Lean verification
+of the results presented here. No institutional review or endorsement
+is implied. Numerical tests concern finite cases only. The source
+collection is selective and makes no general priority claim.
+
+\guide{Audit order.}
+Check the quantifiers in Section 1 of the return paper, the
+fixed factors in its Section 3 and the passage to a subfamily in
+Section 4. In Sections 8--9 test the exceptional sets against growing
+lists. In Sections 12--15 check primitivity, congruence multiplicity
+and the single charge for each volume. For prime division, check the
+uniformity in the number of operations and the fixed half-size margin.
+For the height estimate, first check the exact specialization of (J)
+and (G). Upstream verification records are cited separately from
+the mathematical deductions made here. We have not independently
+rebuilt those external formal libraries. The height proof does not
+invoke the main theorems of OpenAI Family 385, ABC or BSD.
+
+\guide{A suggested first experiment.}
+Keep an actual pair, its two integer labels and the time interval on
+which they persist. Partition that interval at every change in
+the full and shortened active sets, including the shared-centre
+event and the rule selecting a representative. Compare the
+integral on these pieces with the one
+volume charge per original triple, first on the examples with
+positive avoidance. A proof of (*) must exploit additional structure
+if that comparison has large positive errors. Counts of admissible
+lattice points alone lose the duration of each completion.
+\end{document}

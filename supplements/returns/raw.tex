@@ -1,0 +1,317 @@
+\section{A uniform sum over primitive normals}\label{rw:section}
+
+This section gives a bound independent of the sizes of the speeds.
+The sum includes every normal in the indicated range, whether or not
+it occurs in the given windows. We first realize each normal in
+slightly wider windows. To count these realizations we mark a pair
+of hits with distinct centres and allow the third hit to have either
+centre or a new one.
+
+Let \(V\) consist of \(n\le N\) distinct positive integers. We use normalized
+Lebesgue measure on \(\mathbb R/\mathbb Z\). For an ordered triple \(e\)
+of distinct members of \(V\), put the fastest speed \(i\) first and keep
+the other two, \(j,k\), in their original order. Write
+\[
+ v=(i,j,k),\qquad g_0=\gcd(i,j,k),\qquad u=v/g_0,\qquad Z=i/g_0.
+\]
+The original ordering still indexes the triple. An integer vector \(h\)
+is primitive if its coordinates have greatest common divisor one.
+Write \(H=\|h\|_\infty\) and set
+\[
+ \mathcal D=\{(e,h): h\in\mathbb Z^3\text{ primitive},\quad
+               u\cdot h=0,\ 1\le H\le 2Z/N\}.
+\]
+Both signs of \(h\) are included, and a coordinate may vanish.
+
+\begin{lemma}[All signed primitive normals]\label{lem:raw}
+Uniformly over \(V\), as \(N\to\infty\),
+\begin{equation}\label{rw:sum}
+ \sum_{(e,h)\in\mathcal D}\frac{1}{H}\le N^{2+o(1)} .
+\end{equation}
+For \(J\) a positive integer let \(E_{e,h,J}\) be the set of times when
+all three speeds hit their windows of half-width \(1/N\) and their
+nearest integers \(m=(m_i,m_j,m_k)\) satisfy \(u\times m=Jh\).
+Then \(E_{e,h,J}\) has measure at most \(2/(NZ)\) and is empty for
+\(J>T_{e,h}:=2Z/(NH)\). In particular, for each \((e,h)\in\mathcal D\)
+one may fix a set \(\mathcal J_{e,h}\) of at most
+\(\delta_{e,h}T_{e,h}\) positive integers, with \(\delta_{e,h}\ge0\).
+Then
+\begin{equation}\label{rw:lists}
+ \sum_{(e,h)\in\mathcal D}\ \sum_{J\in\mathcal J_{e,h}} |E_{e,h,J}|
+ \le \frac{4}{N^2}\sum_{(e,h)\in\mathcal D}\frac{\delta_{e,h}}{H}.
+\end{equation}
+If \(\delta_{e,h}\le N^{-\alpha}\) for all \((e,h)\) and some fixed
+\(\alpha>0\), the total is at most \(N^{-\alpha+o(1)}\).
+The sets of integers are fixed independently of the integration time.
+The measure bounds also hold for smaller windows and for integrals of
+weights between zero and one supported on the corresponding events.
+\end{lemma}
+
+\subsection{Realizing a normal}
+
+For \(0<\lambda<N/2\) let \(C_\lambda(t)\) count the \(x\in V\) with
+\(|xt-m_x|\le\lambda/N\) for an integer \(m_x\). Use one real lift of \(t\)
+for all speeds. For two hits define
+\[
+ D_{xy}(t)=\frac{x m_y-y m_x}{\gcd(x,y)}.
+\]
+This integer is independent of the lift. Let \(\mathcal Y_\lambda(t)\)
+be the set of ordered pairs of hits with \(D_{xy}(t)\ne0\), and put
+\(Y_\lambda(t)=|\mathcal Y_\lambda(t)|\). Thus the marked centres
+\(m_x/x\) and \(m_y/y\) are distinct. We will prove below that
+\begin{equation}\label{rw:moment}
+ \int_0^1 C_3(t)Y_3(t)\,dt\le N^{o(1)} .
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:raw} assuming \eqref{rw:moment}]
+In the original windows,
+\(\|u\times m\|_\infty=\|u\times(m-tv)\|_\infty\le 2Z/N\),
+which gives the asserted cutoff for \(J\). Choose \(z\in\mathbb Z^3\)
+with \(u\cdot z=1\). For \((e,h)\in\mathcal D\) put \(m^*=h\times z\).
+Then \(u\times m^*=h\). All integral solutions of \(u\times m=Jh\)
+have the form \(Jm^*+\ell u\) with \(\ell\in\mathbb Z\), since \(u\) is
+primitive.
+
+The variable \(s=g_0t\bmod 1\) is uniform, and reducing \(g_0t\)
+modulo one changes the vector of nearest integers by an integral
+multiple of \(u\). The fastest coordinate forces \(s\) to lie in the
+arc of radius \(1/(NZ)\) about \(Jm_i^*/Z\). This proves the measure
+bound and, by summation, \eqref{rw:lists}.
+
+Conversely, take any \(1\le J\le T_{e,h}\). For \(s\) on this arc
+choose a real lift with \(|s-Jm_i^*/Z|\le 1/(NZ)\). For each coordinate
+\(\nu\) we have
+\[
+ |u_\nu s-Jm_\nu^*|
+ \le \frac{u_\nu}{NZ}+
+      \frac{J}{Z}|u_\nu m_i^*-Z m_\nu^*|
+ \le \frac1N+\frac{JH}{Z}\le\frac3N .
+\]
+For \(N>6\) these are the unique nearest integers in the chosen lift.
+Thus for fixed \(e\) the arcs from distinct \((h,J)\) are disjoint, since
+a nonzero integral vector has a unique expression as a positive
+integer times a signed primitive vector. For each \(h\) the total
+length in the enlarged windows is at least
+\[
+ \frac{2\lfloor T_{e,h}\rfloor}{NZ}
+ \ge \frac{T_{e,h}}{NZ}=\frac{2}{N^2H}.
+\]
+At any such time some pair has distinct centres, since \(Jh\ne0\).
+There are three choices for the pair of original slots, taken in slot
+order. For any choice the number of triples is at most \(Y_3 C_3\).
+Consequently
+\[
+ \frac{2}{N^2}\sum_{(e,h)\in\mathcal D}\frac1H
+ \le 3\int_0^1 Y_3(t)C_3(t)\,dt .
+\]
+This gives \eqref{rw:sum}.
+\end{proof}
+
+\subsection{Two hits and a divisibility condition}
+
+Write
+\[
+ S=\sum_{x,y\in V}\frac{\gcd(x,y)}{\max(x,y)}.
+\]
+For every positive integer \(q\) and \(0<\lambda<N/2\) we have
+\begin{equation}\label{rw:pair}
+ \Pr\bigl((x,y)\in\mathcal Y_\lambda(t),\ q\mid D_{xy}(t)\bigr)
+ \le \frac{4\lambda^2}{qN^2}.
+\end{equation}
+Indeed, let \(g=\gcd(x,y)\), \(\alpha=x/g\), \(\beta=y/g\).
+After the measure-preserving change \(t\mapsto gt\bmod 1\), the
+integer pairs solving \(\alpha m_y-\beta m_x=d\) form one class
+modulo \(\mathbb Z(\alpha,\beta)\). The measure of the double hit at
+difference \(d\) is therefore the intersection length \(W(d)\) of two
+real intervals of radii \(\lambda/(N\alpha)\) and \(\lambda/(N\beta)\)
+whose centres are \(|d|/(\alpha\beta)\) apart. The common integer
+translates account for wrapping around the circle. As a function of
+a real argument, \(W\) is even and nonincreasing on the positive axis,
+and
+\[
+ W(0)=\frac{2\lambda g}{N\max(x,y)},\qquad
+ \int_{\mathbb R}W(s)\,ds
+ =\alpha\beta\frac{2\lambda}{N\alpha}\frac{2\lambda}{N\beta}
+ =\frac{4\lambda^2}{N^2}.
+\]
+The integral follows by integrating one interval over all translates
+of the other. Summing at the nonzero multiples of \(q\) and using
+right endpoint sums on both half-lines proves \eqref{rw:pair}.
+The zero-difference formula includes \(x=y\). Hence
+\begin{equation}\label{rw:variance}
+ \mathbb E Y_\lambda\le4\lambda^2,\qquad
+ \mathbb E C_\lambda=\frac{2\lambda n}{N},\qquad
+ \operatorname{Var}(C_\lambda)\le\frac{2\lambda S}{N}.
+\end{equation}
+For the last inequality, the nonzero differences in the second
+moment total at most \(4\lambda^2 n^2/N^2=(\mathbb E C_\lambda)^2\).
+
+For an integer \(R\ge2\) let \(\mathcal P\) consist of the primes in
+\((R,2R]\). For a nonzero integer \(d\) write
+\(B(d)=\#\{p\in\mathcal P:p\mid d\}\). Expanding the product of
+\(1+(\exp(1)-1)\mathbf 1_{p\mid d}\) over \(p\in\mathcal P\) and
+applying \eqref{rw:pair} with \(q\) equal to the product of the primes
+in each subset gives
+\begin{equation}\label{rw:exp}
+ \int_0^1\sum_{(x,y)\in\mathcal Y_\lambda(t)}
+      \exp(B(D_{xy}(t)))\,dt
+ \le \frac{4\lambda^2 n^2}{N^2}
+       \prod_{p\in\mathcal P}\left(1+\frac{\exp(1)-1}{p}\right)
+ \ll \lambda^2 .
+\end{equation}
+Here \(\sum_{p\in\mathcal P}1/p\le1\). The bound requires no upper
+limit on the nonzero differences.
+
+\subsection{A change of variables at large multiplicity}
+
+We use the elementary bound \(|\mathcal P|\gg R/\log(2R)\) for large
+\(R\). To see it, put \(\vartheta(y)=\sum_{p\le y}\log p\).
+Every prime in \((m,2m]\) divides \(\binom{2m}{m}\), so
+\(\vartheta(2m)-\vartheta(m)\le 2m\log 2\). Iterating with
+\(m=\lceil y/2\rceil\) gives
+\(\vartheta(y)\le 2y\log 2+O(\log(2y))\). In \(\binom{2R}{R}\) the
+exponent of \(p\) is the sum over \(a\ge1\) of
+\(\lfloor 2R/p^a\rfloor-2\lfloor R/p^a\rfloor\), each summand at most
+one. Thus primes up to \(\sqrt{2R}\) contribute \(O(\sqrt R\log R)\)
+to its logarithm. Larger primes have exponent at most one, and
+those in \((2R/3,R]\) have exponent zero for large \(R\). As the central
+coefficient is the largest in the binomial expansion,
+\[
+ 2R\log 2-\log(2R+1)
+ \le \log\binom{2R}{R}
+ \le \vartheta(2R/3)+\vartheta(2R)-\vartheta(R)+O(\sqrt R\log R).
+\]
+It follows that \(\vartheta(2R)-\vartheta(R)\gg R\), as required.
+
+For \(1\le M\le N\) we claim
+\begin{equation}\label{rw:tail}
+ \int_{\{C_3\ge M\}}Y_3(t)\,dt
+ \ll \frac{S}{N}\frac{\log^2(2M)}{M}
+          +\frac{\log(2M)}{M^2}.
+\end{equation}
+For bounded \(M\) this follows from \eqref{rw:variance}. For larger \(M\) take
+\[
+ R=\lfloor M/256\rfloor,\qquad \lambda=6R,\qquad
+ E=\{s:C_\lambda(s)\ge M/2\}.
+\]
+Then \(\lambda<N/2\) and \(\mathbb E C_\lambda\le M/16\).
+
+Fix \(p\in\mathcal P\) and a time \(t\in[0,1)\) with \(c=C_3(t)\ge M\).
+Order the hits by increasing \(p\)-adic valuation of the speed,
+breaking ties by speed. If the largest class with a common centre
+has size \(d\), then \(Y_3(t)\le c^2-d^2\le 2c(c-d)\). Use the marked
+pairs \((x,y)\) with \(x\) among the first \(\lceil c/2\rceil\) hits.
+There are at least \(\lceil c/2\rceil(c-d)\ge Y_3(t)/4\) such pairs.
+For each selected pair put
+\[
+ a=\min(\nu_p(x),\nu_p(y)).
+\]
+At least \(c/2\) of the hits, including \(x,y\), have speed divisible by
+\(p^a\). For each \(b=0,\ldots,p^a-1\) give weight \(p^{-a}\) to the map
+\[
+ s=pt+b/p^a-\ell,\qquad \ell=\lfloor pt+b/p^a\rfloor .
+\]
+Every such hit of speed \(w\) divisible by \(p^a\) gives a hit at \(s\)
+with nearest integer
+\[
+ m'_w=p m_w+(w/p^a)b-w\ell,
+\]
+since its error is multiplied by \(p\) and \(3p\le\lambda\). Thus
+\(s\in E\) and the output difference is
+\(D_{xy}(s)=pD_{xy}(t)\ne0\).
+
+For fixed \(s,x,y,p\) the integer \(a\) is fixed. Choose an endpoint
+\(w\in\{x,y\}\) of valuation \(a\). If \(a=0\), then \(b=0\) and
+\(m'_w\equiv-w\ell\pmod p\) determines \(0\le\ell<p\), hence \(t\).
+If \(a>0\), then \(m'_w\equiv(w/p^a)b\pmod p\) determines \(b\) modulo
+\(p\). There are at most \(p^{a-1}\) possible \(b\), each with at most
+\(p\) preimages of \(s\) on the circle. In both cases the total weight
+of preimages is at most one.
+
+All these maps have slope \(p\) on their intervals of continuity.
+Changing variables for each marked pair and summing over the primes
+therefore gives
+\begin{equation}\label{rw:transfer}
+ \frac14\left(\sum_{p\in\mathcal P}p\right)
+        \int_{\{C_3\ge M\}} Y_3(t)\,dt
+ \le \int_E\sum_{(x,y)\in\mathcal Y_\lambda(s)} B(D_{xy}(s))\,ds .
+\end{equation}
+Indeed, for any output pair the possible primes all divide the same
+nonzero integer \(D_{xy}(s)\). Sorting the input hits separately for
+each prime only restricts the preimages just counted.
+
+Put \(D_*=4\log(2M)\). On terms where \(B>D_*\) use
+\(B\ll\exp(B-D_*/2)\) in \eqref{rw:exp}. Their contribution is
+\(O(\lambda^2\exp(-D_*/2))=O(1)\). The remaining terms contribute at
+most
+\[
+ D_*\int_E C_\lambda^2
+ \ll D_*\operatorname{Var}(C_\lambda)
+ \ll M\log(2M)S/N,
+\]
+since on \(E\) the mean is at most \(C_\lambda/8\). Inserting these
+bounds and \(\sum_{p\in\mathcal P}p\gg M^2/\log(2M)\) into
+\eqref{rw:transfer} proves \eqref{rw:tail}.
+On each range \(M\le C_3<2M\), with \(M\) a power of two, multiply
+\eqref{rw:tail} by \(2M\) and sum to obtain
+\begin{equation}\label{rw:mixed}
+ \int_0^1 C_3(t)Y_3(t)\,dt
+ \ll 1+\frac{S}{N}\log^3(2N).
+\end{equation}
+
+\subsection{The gcd sum without a height restriction}
+
+For completeness we show
+\begin{equation}\label{rw:gcd}
+ S\le \sum_{x,y\in V}G_{xy}
+ \ll n\exp\!\left(C\sqrt{\log(2N)\log\log(3N)}\right),
+ \qquad G_{xy}=\frac{\gcd(x,y)}{\sqrt{xy}},
+\end{equation}
+with an absolute constant \(C\). Indeed,
+\(G_{xy}=\prod_p p^{-|\nu_p(x)-\nu_p(y)|/2}\). If the valuations
+differ at any prime \(p>N^2\) then \(G_{xy}\le 1/N\), so such pairs
+contribute at most \(n^2/N\le n\) in total. Group the speeds by
+their vector of valuations at primes above \(N^2\).
+
+For one group \(U\), let \(z_p\), \(p\le N^2\) prime, be independent
+uniform variables on the complex unit circle, and set
+\[
+ F(z)=\sum_{x\in U}\prod_{p\le N^2}z_p^{\nu_p(x)},\qquad
+ P(z)=\prod_{p\le N^2}\frac{1-p^{-1}}{|1-z_p/\sqrt p|^2}.
+\]
+All products here are over primes. The Fourier coefficient of index
+\(k\) of the factor at \(p\) is \(p^{-|k|/2}\) by two geometric series.
+Thus \(\sum_{x,y\in U}G_{xy}=\int |F|^2P\). Within \(U\) the monomials
+are distinct by unique factorization, so \(\int |F|^2=|U|\) and
+\(|F|\le |U|\). For \(r>1\), H\"older's inequality gives
+\[
+ \int |F|^2P
+ \le \left(\int |F|^{2r/(r-1)}\right)^{1-1/r}\|P\|_r
+ \le |U|^{1+1/r}\|P\|_r .
+\]
+
+The logarithm of a single factor of \(P\) is
+\(\log(1-p^{-1})+X_p\), where
+\(X_p=-2\log|1-z_p/\sqrt p|\). The logarithmic power series gives
+\(\mathbb E X_p=0\) and \(|X_p|\le C_1/\sqrt p\) with an absolute \(C_1\).
+Bounding the exponential by the chord between the endpoints of this
+interval gives
+\[
+ \mathbb E\exp(rX_p)
+ \le \cosh(C_1r/\sqrt p)\le\exp(C_1^2r^2/(2p)).
+\]
+By independence, \(\log\|P\|_r\ll r\sum_{p\le N^2}1/p\).
+For \(\sigma=1+1/\log(N^2)\) we have
+\[
+ \sum_{p\le N^2}\frac1p
+ \le \exp(1)\log\prod_{p\le N^2}(1-p^{-\sigma})^{-1}
+ \le \exp(1)\log\left(1+\frac1{\sigma-1}\right).
+\]
+The first inequality uses \(p^{\sigma-1}\le\exp(1)\) on this range.
+The finite product expands into a subseries of
+\(\sum_{m\ge1}m^{-\sigma}\), which gives the second inequality by
+integral comparison. Taking
+\(r=2+\sqrt{\log(2N)/\log\log(3N)}\) and summing over the groups
+proves \eqref{rw:gcd}. Inserting this bound into \eqref{rw:mixed}
+proves \eqref{rw:moment} and completes the proof of
+Lemma~\ref{lem:raw}.

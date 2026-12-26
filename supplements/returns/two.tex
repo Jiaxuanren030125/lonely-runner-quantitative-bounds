@@ -1,0 +1,627 @@
+\section{Two small reduced coefficients}\label{tw:section}
+
+The estimate proved here concerns triples at their actual hit times.
+Its hypotheses allow an arbitrary common divisor and arbitrary
+dependence of the weights on that time.  It requires a polynomial
+bound on the speeds.  No hypothesis on additive energy is needed.
+
+\begin{lemma}[Two small reduced coefficients]\label{lem:two}
+Let \(N\to\infty\) and let \(V\) consist of at most \(N\) distinct
+positive integers, each at most \(N^{C_0}\), with \(C_0\) fixed.
+For each ordered triple \(e=(v_1,v_2,v_3)\) of distinct elements of
+\(V\), let \(\pi_e(t)\) be a nonnegative measurable weight on
+\(0\le t<1\).  Positive weight requires
+\[
+ |v_i t-m_i|\le 1/N\quad(1\le i\le 3),\qquad
+ m_i/v_i\not\equiv m_j/v_j\pmod 1\quad(i\ne j),
+\]
+where \(m_i\) is the nearest integer to \(v_i t\).  For any two fixed
+positions and any specified speeds there, assume that the sum over
+completions is at most a fixed \(K_0\) for almost every \(t\).  By
+changing the weights on a null set we may impose this bound everywhere.
+
+Write \(v=(v_1,v_2,v_3)\), \(m=(m_1,m_2,m_3)\),
+\(g_0=\gcd(v_1,v_2,v_3)\), and
+\[
+ (v/g_0)\times m=J h,\qquad J\in\mathbb Z_{>0},\quad
+ h\in\mathbb Z^3\ \text{primitive},\qquad H=\|h\|_\infty .
+\]
+For every permutation \((i,j,k)\) of \((1,2,3)\) put
+\[
+       d_k=\frac{\gcd(v_i,v_j)}{g_0},\qquad
+       z_k=h_k/d_k,\qquad r_k=|z_k|.
+\]
+With \(L=\log N\) and \(\gamma=10^{-5}\), one has
+\begin{equation}\label{tw:target}
+ \sum_e\int_0^1\pi_e(t)\,
+ \mathbf{1}_{\{\log H\ge L^{1/4},\ \#\{k:r_k\le H^\gamma\}\ge2\}}
+ \,dt=o(1).
+\end{equation}
+The error is uniform for fixed \(C_0,K_0\).
+\end{lemma}
+
+The indices \(i,j,k\) in this section denote positions, with no
+ordering by speed.  Every \(h_k\) is nonzero by the distinctness of
+the centres.  The relation \(h\cdot v=0\) and
+\(\gcd(d_k,v_k/g_0)=1\) give \(d_k\mid h_k\).
+Thus each \(z_k\) is a nonzero signed integer.
+
+The proof of Lemma~\ref{lem:two} uses an area bound for two phases
+and a partition by the most frequent valuations on blocks.  We use
+the stopping argument of \cite[\S28]{base} to count ratios when a
+divisor has many distinct prime factors.  In this application the
+area bound charges the full height of the normal even when the
+omitted coordinate is small.
+
+\subsection{Two phases and the height of the full normal}
+
+Split the integral for each triple according to the actual signed
+vector \(h\).  A record consists of \(e,h\), with mass
+\[
+  \omega(e,h)=N^2\int_0^1\pi_e(t)\,\mathbf{1}_{\{h(t)=h\}}\,dt .
+\]
+We may restrict these records by deleting weight.  At any given time
+there is only one vector for each triple of positive weight.  The
+capacity \(K_0\) therefore applies to the sum over all retained
+directions of all completions at that time.
+
+We recall the unequal-centre estimate of
+\BaseFile{proofs/main-theorem/24-fixed-ratios.tex}{\S25 of the main paper}
+\cite{base}.  For a fixed pair \(v_i,v_j\), set
+\(X_i=N(v_it-m_i)\) and \(X_j=N(v_jt-m_j)\).  Suppose that
+\(B=-B\subseteq[-1,1]^2\) is compact and convex,
+\(\gcd(b_1,b_2,q)=1\), \(q\ge1\), and \(q\mid b_1v_i+b_2v_j\).
+Then the probability of
+\[
+ (X_i,X_j)\in B,\qquad q\mid b_1m_i+b_2m_j,\qquad
+ m_i/v_i\not\equiv m_j/v_j\pmod 1
+\]
+is at most \(|B|/(qN^2)\), where \(|B|\) denotes area.
+
+For completeness, let \(v_i=gx,\ v_j=gy\) with \(\gcd(x,y)=1\).
+Choose \(s,t_0\) with \(ys-xt_0=1\).  Write
+\((m_i,m_j)=\ell(s,t_0)+b(x,y)\).
+A change of time lift by one adds \(g\) to \(b\).  Put
+\(\kappa=\gcd(q,b_1x+b_2y)\).
+The unimodular change of basis gives
+\(\gcd(b_1s+b_2t_0,\kappa)=1\), and \(q/\kappa\mid g\).
+The congruence thus requires \(\kappa\mid\ell\), and in that case
+precisely \(g\kappa/q\) residues of \(b\bmod g\) meet it.
+For each residue the time is \(F(\ell)/g\), where
+\[
+ F(u)=\int_{\mathbb R}
+       \mathbf{1}_{B}\bigl(N(x\theta-su),N(y\theta-t_0u)\bigr)\,d\theta .
+\]
+Indeed, summing over all lifts of \(b\) makes \(\theta=gt-b\)
+run once through \(\mathbb R\).  The function \(F\) is even and
+nonincreasing on the positive half-line by convexity and symmetry
+of the parallel sections.  Its integral is \(|B|/N^2\) by the
+Jacobian.  Distinct centres require \(\ell\ne0\).  The sum at the
+nonzero multiples of \(\kappa\), multiplied by \(\kappa/q\), is
+at most \(q^{-1}\int_{\mathbb R}F\), as claimed.
+
+For fixed \(v_i,v_j\), all sums in the next two displays range over
+their completions.  The \(k\)-th coordinate of the cross product gives
+\[
+ r_k\mid \frac{v_im_j-v_jm_i}{\gcd(v_i,v_j)}\ne0.
+\]
+Using the primitive pair \((-v_j/g,v_i/g)\) and the whole square
+in the preceding estimate gives
+\begin{equation}\label{tw:pair}
+      \sum_{(e,h):\,q\mid r_k}\omega(e,h)\le \frac{4K_0}{q}\qquad(q\ge1).
+\end{equation}
+In particular every fixed pair has total mass at most \(4K_0\).
+
+Fix \(R\ge L^{1/4}\) and retain only
+\(R\le\log H\le2R\).  We may assume \(R=O_{C_0}(L)\), since
+\(|v_i m_j-v_jm_i|\le 2N^{C_0}/N\) on a hit.
+Fix the ratio \(h_i/h_j=\alpha/\beta\) in lowest terms.  For
+\(q=|h_k|\), write \((h_i,h_j)=b(\alpha,\beta)\).
+Primitivity gives \(\gcd(b,q)=1\), so
+\[
+     q\mid F:=|\alpha v_i+\beta v_j|,\qquad
+     q\mid\alpha m_i+\beta m_j .
+\]
+Here \(F\ne0\) by \(h_kv_k\ne0\), and \(F\le2e^{2R}N^{C_0}\).
+When \(q<e^R\), the equations \(h\cdot v=h\cdot m=0\) imply
+\[
+ |\alpha X_i+\beta X_j|
+ \le \max(|\alpha|,|\beta|)\,q e^{-R}.
+\]
+This strip cuts out an area at most \(4qe^{-R}\) in the square,
+as seen by integrating in the variable with the larger coefficient.
+For \(q\ge e^R\) use the full square.  The area estimate, followed
+by the capacity bound, gives mass at most \(4K_0/\max(q,e^R)\)
+for this ratio and \(q\), summed over every possible common factor
+\(b\).
+
+Set \(\sigma=0.999\).  For every prescribed positive integer \(D\)
+we consequently have
+\begin{equation}\label{tw:strip}
+ \begin{aligned}
+ \sum_{\substack{h_i/h_j=\alpha/\beta\\D\mid h_k}}\omega(e,h)
+ &\le 4K_0\sum_{D\mid q\mid F}\frac1{\max(q,e^R)}\\
+ &\le 4K_0 e^{-(1-\sigma)R}D^{-\sigma}
+                  \prod_{p\mid F}(1-p^{-\sigma})^{-1}\\
+ &\le \exp\bigl((-0.001+o(1))R\bigr)D^{-\sigma}.
+ \end{aligned}
+\end{equation}
+For the second inequality use \(q=Dq'\) and
+\(\max(q,e^R)\ge q^\sigma e^{(1-\sigma)R}\).
+The last product has logarithm \(O_{C_0}(R^{4(1-\sigma)})\).
+Indeed \(F\) has \(O_{C_0}(L)=O_{C_0}(R^4)\) distinct prime
+divisors, and the sum of \(p^{-\sigma}\) over that many primes is
+bounded by the sum over the same number of consecutive integers
+starting at two.  The bound is uniform in the two speeds, the ratio
+and \(D\).
+
+\subsection{Divisor counts for a range of heights}
+
+We use \(\Omega\ge N^2 R^{-o(1)}\) to mean that, for every fixed
+\(\varepsilon>0\), the mass \(\Omega\) is eventually at least
+\(N^2R^{-\varepsilon}\) along the sequence under consideration.
+
+\begin{lemma}[Preparation of the records]\label{tw:preparation}
+Suppose that \(R\ge L^{1/4}\), all records have
+\(R\le\log H\le2R\), and their total mass is
+\(\Omega\ge N^2R^{-o(1)}\).  One can delete \(o(\Omega)\) mass so
+that the following hold simultaneously for all positions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The part of \(r_k\) supported on primes \(p\le e^{\sqrt R}\),
+including their multiplicities, is at most \(\exp(R^{7/10})\).
+\item There is a set \(\mathcal S\) of primes with
+\(\sum_{p\in\mathcal S}\log p\ll_{C_0}R^{14}\) supporting every
+\(d_k\).
+\item Given \(v_i,v_j,h_i/h_j\), the missing \(z_k\) has at most
+\(\exp(o(R))\) possible values.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each position \(k\), apply \eqref{tw:pair} to the powers of
+each prime up to \(e^{\sqrt R}\), and sum over the two known
+speeds.  The sum of the logarithms of the parts in (i), with
+multiplicities and weighted by \(\omega\), is at most
+\[
+ 4K_0N^2\sum_{p\le e^{\sqrt R}}\frac{\log p}{p-1}
+     \ll_{K_0} N^2\sqrt R.
+\]
+The elementary estimate follows from
+\(\sum_{p\le x}\lfloor x/p\rfloor\log p\le\log(\lfloor x\rfloor!)\).
+Deleting records violating (i) costs \(O_{K_0}(N^2 R^{-1/5})\).
+
+Let \(n_p\) be the number of speeds divisible by \(p\), and take
+\(\mathcal S=\{p:n_p\ge N R^{-10}\}\).  Since
+\(\sum_p n_p\log p\le C_0NL\), the required bound on
+\(\sum_{\mathcal S}\log p\) follows.  Outside \(\mathcal S\), remove
+the records with two speeds divisible by the same such prime.
+By \eqref{tw:pair} with \(q=1\) the cost is
+\[
+ O_{K_0}\left(\sum_{p\notin\mathcal S} n_p^2\right)
+       \ll_{C_0,K_0} N^2 R^{-6}.
+\]
+Any prime dividing \(d_k\) divides both \(v_i\) and \(v_j\),
+so this gives (ii).  Both deletions cost \(o(\Omega)\).
+
+For (iii), \(r_k\mid |h_k|\mid F\) with \(F\) fixed by the given
+data as above.  The primes above \(e^{\sqrt R}\) in \(r_k\) are at
+most \(2\sqrt R\) in number with multiplicity.  They come from
+\(O_{C_0}(R^4)\) possible primes.  Using (i) and allowing both signs
+gives at most
+\[
+       2\exp\bigl(R^{7/10}+O_{C_0}(\sqrt R\log R)\bigr)
+\]
+possibilities.  This also proves that for any fixed integer
+\(1\le B\le N^{O(1)}\), all possible values of
+\(\gcd(r_k,B)\) together number at most \(\exp(o(R))\).
+\end{proof}
+
+\subsection{Valuations on the three sets of speeds}
+
+The next argument works after any further restriction of the
+prepared records which retains mass at least \(N^2R^{-o(1)}\).
+Write \(\Omega\) for the mass at this stage and take the probability
+measure \(\mathbb P(e,h)=\omega(e,h)/\Omega\).  For the rest of
+the argument probabilities of subfamilies use this fixed measure.
+For \(p\in\mathcal S\), put
+\[
+  s_i(p)=\nu_p(v_i),\qquad
+  R_p=\mathbb P\{s_1(p),s_2(p),s_3(p)\text{ are not all equal}\}.
+\]
+Here \(s_i(p)\) is a valuation.  We suppress \(p\) when it is clear
+from the summation.  In particular
+\begin{equation}\label{tw:valuation}
+       \nu_p(d_k)=(\min(s_i,s_j)-s_k)_+ ,
+       \qquad y_+=\max(y,0).
+\end{equation}
+Fix \(c=1/2-1/800\).
+
+\begin{lemma}[Valuation estimates and blocks]\label{tw:modes}
+With this probability measure,
+\begin{equation}\label{tw:moment}
+ \sum_{p\in\mathcal S} R_p^2\log p\ll R,\qquad
+ Z_*:=\sum_{p\in\mathcal S}R_p p^{-c}\ll R^{3/4}.
+\end{equation}
+Use a separate copy of the speeds for each position.  One can
+partition retained vertices of these copies into blocks such that,
+after deleting \(o(1)\) probability, each record lies in one block.
+In each block take a most frequent value \(m_p\) of the vertex
+valuation at \(p\), with ties broken arbitrarily.  Across all
+retained blocks at most \(3N(\log R)^3 R_p\) vertices differ from
+their block's \(m_p\).  The deletions can ensure that each remaining
+record satisfies
+\begin{equation}\label{tw:exceptions}
+ \sum_{\substack{p\in\mathcal S\\
+                \#\{i:s_i(p)\ne m_p\}\ge2}}\log p
+       \le R^{1+o(1)},\qquad
+ \sum_{\substack{p\in\mathcal S\\s_i(p)<s_j(p)}}p^{-c}
+       \le R^{7/8}\quad(i\ne j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each record the primes at which one valuation is strictly
+smaller than the other two divide \(d_1d_2d_3\) by
+\eqref{tw:valuation}.  Their logarithms sum to at most \(6R\).
+To treat \(s_i=s_j<s_k\), first sample the pair of speeds in
+positions \(i,j\) from its marginal law.  Given this pair, take
+two independent samples from the conditional law of the record.
+For each prime, the probability that both samples have
+\(s_i=s_j<s_k\) is at least the square of the original probability,
+by Jensen's inequality.
+
+The probability that the two ratios \(h_i/h_j\) coincide is at most
+\[
+ \frac{N^2}{\Omega}\exp\bigl((-0.001+o(1))R\bigr).
+\]
+Indeed, if the masses of the ratios for a fixed pair are \(b_\ell\),
+its contribution to the collision probability is
+\(\sum_\ell b_\ell^2/(\Omega\sum_\ell b_\ell)\).
+Use \eqref{tw:strip} with \(D=1\) to bound the largest \(b_\ell\),
+and omit pairs of zero mass.
+For different ratios, any prime counted by both samples divides
+\[
+                       h_i h'_j-h_j h'_i\ne0.
+\]
+Divide each speed relation by \(p^{s_i}\) and reduce modulo \(p\).
+The two known speeds after division are units, and the contribution
+of the third speed vanishes.  The determinant has absolute value at
+most \(2e^{4R}\).  Thus the logarithms of the common primes sum to
+at most \(4R+\log 2\).  In the collision case we may pay
+\(\sum_{\mathcal S}\log p\ll_{C_0}R^{14}\), since its probability
+is exponentially small in \(R\).  This proves the first estimate
+in \eqref{tw:moment} by taking the three choices of \(k\) together
+with the unique minimum case.
+For \(p\le R^{30}\), Cauchy--Schwarz bounds the contribution to
+\(Z_*\) by \(O(R^{1/2+30(1/2-c)})\).  For larger primes the bound is
+\(O_{C_0}(R^{14-30c})\).  Both exponents are less than \(3/4\).
+
+For the partition use the argument of
+\BaseFile{proofs/main-theorem/27-large-logarithmic-part.tex}{the lemma
+on modes on weighted blocks in \S28} of \cite{base}.  We include it
+to specify the probability measure and the simultaneous nature of
+the estimate.  A fixed pair in two different copies has probability
+at most \(4K_0/\Omega\le N^{-2}R^{o(1)}\).
+Start with one block.  Discard a block of size less than \(N/R\).
+In any other block, if a split into two nonempty sets \(S_1,S_2\)
+has crossing probability less than
+\[
+        \frac{\min(|S_1|,|S_2|)}{N(\log R)^3},
+\]
+discard the crossing records and split the block.  The crossing
+records here have all their vertices in the current block and meet
+both sides of the split.  Retain a block when no such split exists.
+Charging a split equally to the vertices on the smaller side
+charges each vertex at most \(1+\log_2(3R)\) times.  The total loss
+from splits is \(O((\log R)^{-2})\).  The sum of squares of the
+sizes of the small discarded blocks is at most \(3N^2/R\).
+The pair bound gives a further loss of at most \(R^{-1+o(1)}\).
+
+In a retained block each class of a value other than \(m_p\)
+has at most half the vertices.  Its cut has crossing probability
+at least its size divided by \(N(\log R)^3\).  Summing these cuts
+counts a record with nonconstant valuations at most three times
+and one with constant valuations zero times.  This gives the
+asserted vertex bound for every \(p\).  The pair probability bound
+now shows that the expected first sum in \eqref{tw:exceptions},
+restricted to retained records, is at most
+\(R^{o(1)}\sum_p R_p^2\log p\).  Markov's inequality with a slowly
+growing factor gives the first conclusion there outside \(o(1)\)
+probability.  For the second sum use the expectation bound \(Z_*\)
+and Markov's inequality for each of the six ordered pairs.
+\end{proof}
+
+\subsection{Divisors visible from two positions}
+
+For a record retained by Lemma~\ref{tw:modes}, split
+\(d_i=d_i^-d_i^+\) by placing the full prime power \(p^{\nu_p(d_i)}\)
+in \(d_i^-\) when \(s_i<m_p\), and in \(d_i^+\) otherwise.
+The mode \(m_p\) is determined by the block.  Hence a specified
+retained vertex determines every mode to be used on any record
+containing it.
+
+For a set of primes \(\mathcal T\), the number of positive integers
+up to \(Y\) supported on \(\mathcal T\) is at most
+\begin{equation}\label{tw:euler}
+               Y^b \prod_{p\in\mathcal T}(1-p^{-b})^{-1}
+               \qquad(b>0).
+\end{equation}
+This follows by summing \((Y/d)^b\) over such integers \(d\)
+and extending the sum to all positive integers supported on
+\(\mathcal T\).  If \(\sum_{\mathcal T}\log p\le R^{1+o(1)}\) and
+\(Y\le e^{2R}\), the count is \(\exp(o(R))\).  Indeed, take fixed
+\(0<b<1\).  The logarithm of the product is
+\(O_b(R^{1-b+o(1)})\) by ordering the primes.  First let \(R\) tend
+to infinity and then let \(b\) decrease to zero.
+
+\begin{lemma}[Counting the visible factors]\label{tw:visible}
+For given speeds \(v_i,v_j\) in two specified positions, the
+number of possible triples \((d_i^-,d_j^-,d_k^+)\) in the retained
+records is \(\exp(o(R))\) or less.  For every \(Y\ge1\) the number
+of possible \(d_i^+\le Y\) is at most
+\(Y^c\exp(O(R^{7/8}))\), and the same bound holds for \(d_j^+\).
+\end{lemma}
+
+\begin{proof}
+Suppose the pair has a retained completion.  Every prime of
+\(d_i^-\) lies in the known set
+\(\{p\in\mathcal S:s_i<m_p,\ s_i<s_j\}\).
+For any one retained completion, every prime in this set either
+has its unique minimum at \(i\) or satisfies
+\(s_k\le s_i<m_p\).  In the first case it divides \(d_i\).
+In the second it contributes to the first sum in
+\eqref{tw:exceptions}.  The logarithms over the entire known set
+therefore sum to at most \(2R+R^{1+o(1)}\).  Interchange the two
+positions for \(d_j^-\).
+The primes of \(d_k^+\) lie in the known set
+\(\{p\in\mathcal S:s_i>m_p,\ s_j>m_p\}\).
+Both coordinates differ from the mode there, so the same conclusion
+follows from \eqref{tw:exceptions}.  Apply \eqref{tw:euler} to
+these three sets.  Finally \(d_i^+\) uses only primes with \(s_i<s_j\).
+For that set take \(b=c\) in \eqref{tw:euler} and use the second
+bound in \eqref{tw:exceptions}.
+\end{proof}
+
+\subsection{Counting ratios by sampling primes}
+
+We now work under the contrary assumption that \eqref{tw:target}
+fails.  By taking a subsequence and permuting positions, we may
+assume \(r_1,r_2\le H^\gamma\) on records of total mass
+\(\gg N^2\) with \(\log H\ge L^{1/4}\).
+The ranges \(R\le \log H\le2R\) with \(R=2^jL^{1/4}\),
+\(j\ge0\), cover the possible heights with \(O_{C_0}(\log L)\)
+choices of \(j\).  A range of maximum mass thus has
+\(\Omega\ge N^2R^{-o(1)}\).  Apply Lemmas~\ref{tw:preparation}
+and~\ref{tw:modes}, with the probability measure in the latter
+lemma fixed from now on.
+
+Partition the six quantities
+\(\log d_i^+/R,\log r_i/R\) into intervals of length
+\(1/\log R\) in \([0,2]\).  Keep a cell \(\mathcal E_1\) of maximum
+probability.  It has probability at least \(R^{-o(1)}\).  On a
+subsequence there are numbers \(a_i,\rho_i\in[0,2]\) such that,
+uniformly in this cell,
+\begin{equation}\label{tw:scales}
+ \log d_i^+=(a_i+o(1))R,\qquad
+ \log r_i=(\rho_i+o(1))R,\qquad
+ \rho_1,\rho_2\le2\gamma.
+\end{equation}
+No smallness is assumed for \(\rho_3\).
+
+Choose \(\varepsilon=\varepsilon_R\downarrow0\) sufficiently slowly
+that all preceding factors \(R^{o(1)}\) in the pair probability
+bound, the first bound of \eqref{tw:exceptions}, and
+\(1/\mathbb P(\mathcal E_1)\) are \(R^{o(\varepsilon)}\).
+Require also \(R^{\varepsilon/2}/\log R\to\infty\).
+This is possible by taking \(\varepsilon\) larger than the square
+roots of the absolute values of the finitely many vanishing
+exponents and of \(\log\log R/\log R\).  Put
+\[
+ \mathcal P=\{p\in\mathcal S:R\le p\le e^{\sqrt R},\
+                         0<R_p\le R^{-4\varepsilon}\}.
+\]
+For a retained vertex \(u\) of speed \(v(u)\), let
+\[
+ F_u=\{p\in\mathcal P:\nu_p(v(u))>m_p\},\qquad
+ M_u=\sum_{p\in F_u}R_p,
+\]
+where \(m_p\) is taken in its own block.
+
+For any two different positions write \(U,V'\) for the vertices
+there in a sampled record.  The vertex count in
+Lemma~\ref{tw:modes} and the pair probability bound give
+\begin{align*}
+ &\mathbb E\left[
+       \mathbf{1}_{\mathcal E_1}\mathbf{1}_{\{M_U\le R^{1-\varepsilon}\}}
+            |F_U\cap F_{V'}|\right]\\
+ &\quad\le
+   N^{-2}R^{o(\varepsilon)}
+   \sum_{u:\,M_u\le R^{1-\varepsilon}}
+       \sum_{p\in F_u}3N(\log R)^3R_p
+ \le R^{1-\varepsilon+o(\varepsilon)}.
+\end{align*}
+The summand is taken as zero outside \(\mathcal E_1\).
+Consequently, after removing \(o(\mathbb P(\mathcal E_1))\)
+probability from that cell, every ordered pair \(u,v'\) in a
+remaining record satisfies
+\begin{equation}\label{tw:many}
+ |F_u\cap F_{v'}|\ge R^{1-\varepsilon/2}
+              \quad\Longrightarrow\quad M_u>R^{1-\varepsilon}.
+\end{equation}
+
+For each record mark position \(i\) if \(d_i^+\) has at least
+\(R^{1-\varepsilon/2}\) distinct prime divisors in \(\mathcal P\).
+Of the eight possible sets of marked positions keep one of largest
+probability.  Write \(\mathcal E_2\) for the resulting family,
+of probability at least \(R^{-o(1)}\).  The set of marked positions
+is now fixed.
+
+\paragraph{Unmarked positions.}
+If \(i\) is unmarked, \(d_i^+\) has at most \(\exp(o(R))\)
+possible values in this family.  To see this, primes below \(R\)
+have total logarithm \(O(R\log R)\), and those with
+\(R_p>R^{-4\varepsilon}\) have total logarithm \(O(R^{1+8\varepsilon})\)
+by \eqref{tw:moment}.  For their union apply \eqref{tw:euler}.
+Primes with \(R_p=0\) cannot divide any \(d_i\) on a record of
+positive mass.  There are at most \(2\sqrt R\) factors above
+\(e^{\sqrt R}\), with multiplicity, chosen from \(O_{C_0}(R^{14})\)
+primes.  The remaining factors use fewer than
+\(R^{1-\varepsilon/2}\) different primes, each with multiplicity
+\(O(R)\).  Their choices together contribute at most
+\(\exp(O_{C_0}(R^{1-\varepsilon/2}\log R))=\exp(o(R))\).
+
+\paragraph{Marked positions.}
+Suppose \(x\) is a marked position.  For every prime counted in
+its definition the other two valuations are strictly greater than
+\(s_x\ge m_p\) by \eqref{tw:valuation}.  Thus the corresponding
+two vertices have intersection in \eqref{tw:many} of size at least
+\(R^{1-\varepsilon/2}\).  Both of their \(M\) values exceed
+\(R^{1-\varepsilon}\).  By \eqref{tw:exceptions} the primes in
+\(\mathcal P\) with two or more deviations from the mode have total
+\(R_p\) at most \(R^{1-4\varepsilon+o(\varepsilon)}\).
+For either position \(k\ne x\) we conclude, on each record,
+\begin{equation}\label{tw:pool}
+  E_k=\{p\in\mathcal P:s_i=s_j<s_k\},\qquad
+             \sum_{p\in E_k}R_p\ge \tfrac12 R^{1-\varepsilon},
+ \qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+Indeed outside those deviations, whenever the vertex in position
+\(k\) has valuation greater than the mode the other two valuations
+are equal to the mode.
+
+\begin{lemma}[A count of ratios]\label{tw:ratios}
+Fix the two speeds \(v_i,v_j\) and the two values \(d_i,d_j\).
+If \(i\) or \(j\) is marked, the number of ratios \(z_i/z_j\)
+on \(\mathcal E_2\) with these data is at most
+\begin{equation}\label{tw:stop}
+              \exp\bigl((c(\rho_i+\rho_j)+o(1))R\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take one realizing record for each ratio, and associate its set
+\(E_k\) from \eqref{tw:pool} to the ratio.  If two records share a
+prime in their sets, then
+\[
+                       p\mid z_i z'_j-z_j z'_i .
+\]
+Indeed, divide the two speed relations by \(p^{s_i}\) as in
+Lemma~\ref{tw:modes}.  The known \(d_i,d_j\) are units modulo \(p\)
+by \eqref{tw:valuation}, so we may remove their product from the
+determinant.  This argument also covers primes dividing one or
+both of the signed \(z\)'s.
+
+Suppose there is a realizing record, and let
+\(U_0=1+2\max r_i\max r_j\), with maxima over the chosen records.
+Independently draw primes from \(\mathcal S\), each draw giving
+\(p\) probability \(R_p p^{-c}/Z_*\).  The normalizing constant is
+positive by \eqref{tw:pool}.  Stop when the product first exceeds
+\(U_0\).  A ratio succeeds if the draws are all different and all
+lie in its own \(E_k\).  Two distinct ratios cannot both succeed,
+as the product would divide a nonzero determinant of absolute
+value less than \(U_0\).
+
+To bound the success probability for one ratio, use a second law on
+its \(E_k\), drawing without replacement with probabilities
+proportional to \(R_p\), and the same stopping rule.
+There are at most \(1+\lfloor\log U_0/\log R\rfloor\) draws since
+\(p\ge R\).  Up to this many draws, the mass removed is at most
+\[
+         O\bigl((1+R/\log R)R^{-4\varepsilon}\bigr)
+                 =o(R^{1-\varepsilon}).
+\]
+The remaining mass at each draw is therefore at least
+\(R^{1-\varepsilon}/3>Z_*\) for large \(R\), by
+\eqref{tw:moment}.  On each such stopped sequence the first law
+assigns probability at least that under the second law times the
+product of \(p^{-c}\) over the draws.  The last prime is at most
+\(e^{\sqrt R}\), so the probability ratio is at least
+\[
+        (U_0 e^{\sqrt R})^{-c}
+        =\exp\bigl((-c(\rho_i+\rho_j)+o(1))R\bigr).
+\]
+The second law stops with probability one.  Summing over its paths
+and then using disjointness of the success events proves
+\eqref{tw:stop}.
+\end{proof}
+
+\subsection{Putting the three bounds together}
+
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:two}]
+We count the mass on \(\mathcal E_2\) once for each possible pair
+of known positions.  Let
+\[
+ \begin{aligned}
+ b_i^*&=
+   \begin{cases}
+       c a_i &\text{if \(i\) is marked},\\
+       0 &\text{otherwise},
+   \end{cases}
+ &
+ \lambda_k&=
+   \begin{cases}
+       c &\text{if \(i\) or \(j\) is marked},\\
+       1 &\text{otherwise}.
+   \end{cases}
+ \end{aligned}
+\]
+For fixed \(v_i,v_j\) the mass on this pair is at most
+\begin{equation}\label{tw:massbound}
+ \exp\left(
+ \left[b_i^*+b_j^*+\lambda_k(\rho_i+\rho_j)
+       -(1-\sigma)-\sigma(a_k+\rho_k)+o(1)\right]R\right).
+\end{equation}
+First enumerate \(d_i^-,d_j^-,d_k^+\) at cost \(\exp(o(R))\) by
+Lemma~\ref{tw:visible}.  Given these data there are at most
+\(\exp((b_i^*+b_j^*+o(1))R)\) choices for \(d_i^+,d_j^+\).
+Here we used both the estimate for the unmarked positions and
+Lemma~\ref{tw:visible} with the bounds in \eqref{tw:scales}.
+The ratio \(z_i/z_j\) has the bound of Lemma~\ref{tw:ratios}
+when a known position is marked.  In the other case simply count
+the signed integers up to their respective size bounds.
+These choices determine
+\[
+                     \frac{h_i}{h_j}=\frac{d_i}{d_j}\frac{z_i}{z_j}.
+\]
+For each resulting ratio the possibilities for \(z_k\) number
+at most \(\exp(o(R))\) by Lemma~\ref{tw:preparation}.
+Finally \(D=d_k^+ r_k\) divides \(|h_k|\).
+Apply \eqref{tw:strip} to all remaining completions together
+with this \(D\).  Since
+\(\log D=(a_k+\rho_k+o(1))R\), this proves \eqref{tw:massbound}.
+
+The mass on \(\mathcal E_2\) is at least \(N^2R^{-o(1)}\), and
+there are at most \(N^2\) choices of the known speeds.  Hence for
+all three choices of the missing position we have, with
+\(x_k=a_k+\rho_k\),
+\begin{equation}\label{tw:prices}
+       (1-\sigma)+\sigma x_k
+       \le b_i^*+b_j^*+\lambda_k(\rho_i+\rho_j).
+\end{equation}
+All three inequalities concern the same cell and marking pattern.
+Recall
+\[
+      1-\sigma=0.001,\qquad 2c=0.9975<\sigma,\qquad
+      \rho_1,\rho_2\le2\gamma=0.00002.
+\]
+
+If at least two positions are marked, summing \eqref{tw:prices}
+gives \(3(1-\sigma)+\sigma\sum_k x_k\le2c\sum_k x_k\), which is
+impossible.  If neither of positions 1 and 2 is marked, take \(k=3\).
+The right side is at most \(4\gamma<1-\sigma\).
+
+It remains to consider a single marked position among 1 and 2.
+After exchanging them we may take it to be position 1.
+Writing \(b=1-\sigma\), the bounds for \(k=1,3\) give
+\[
+         b+\sigma x_1\le\rho_2+\rho_3,\qquad
+         b+\sigma\rho_3\le c(x_1+\rho_2).
+\]
+Eliminating \(\rho_3\) yields
+\[
+         b(1+\sigma)+(\sigma^2-c)x_1\le(\sigma+c)\rho_2.
+\]
+The left side is at least \(0.001999\), since \(\sigma^2>c\).
+The right side is less than \(0.00003\).  This last contradiction
+proves \eqref{tw:target}.
+\end{proof}

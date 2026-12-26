@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Common divisibility in subsets of a dispersed near cover}
+\begin{document}
+\TitleNote{RESEARCH NOTE}
+ {Common divisibility in subsets of a dispersed near cover}
+ {Common divisibility in subsets\\of a dispersed near cover}
+
+\begin{abstract}
+Suppose that at most \(N\) distinct positive integer speeds cover
+almost all times by the events \(\|vt\|\le 1/N\), while only
+\(o(N^2)\) pairs have reduced ratio of height at most \(BN\) for
+each fixed \(B\). We prove a simultaneous divisibility condition on
+all subsets of the speeds. There is a fixed \(\delta>0\) such that,
+in each subset of size at least \(0.48180605N\), the least common
+multiple of all integers dividing all but at most \(\delta N\)
+members misses at most \(0.48180605N\) members. In particular, in
+each subset of size at least \(N/2\), at least \(0.01819395N\)
+members satisfy all those divisibility conditions at once.
+The proof compares avoidance at two times and bounds the cost of
+covering them by different intervals.
+\end{abstract}
+
+\section{Statement and reduction}\label{dv:setup}
+
+Let \(N\ge3\) be an integer. Let \(V\) consist of \(n\le N\)
+distinct positive integer speeds relative to a stationary observer.
+All \(n+1\) runners start together. We place no restriction on the
+largest speed or the common divisor. For uniform \(t\) on
+\(\mathbb T=\mathbb R/\mathbb Z\), write \(\|x\|\) for distance
+to the nearest integer and put
+\[
+ G_N(U)=\Pr_t\{\|vt\|>1/N\text{ for every }v\in U\},
+ \qquad L(v,w)=\frac{\max(v,w)}{\gcd(v,w)} .
+\]
+The parameter \(N\) stays fixed when passing to a subset \(U\).
+A hit includes equality at \(1/N\). For \(N=n+1\) the Lonely Runner
+Conjecture asks for a time with \(\|vt\|\ge1/N\) for all \(v\in V\).
+Thus \(G_N(V)=0\) is compatible with the conjecture.
+
+We consider sequences with \(N\to\infty\). A near cover satisfies
+\(G_N(V)\to0\). We call a sequence of sets \(U\) dispersed if
+\begin{equation*}\tag{D}\label{dv:disp}
+ \#\{(v,w)\in U^2:v\ne w,\ L(v,w)\le BN\}=o(N^2)
+                  \qquad\text{for every fixed }B>0 .
+\end{equation*}
+Pairs are ordered. A positive integer \(d\) misses a speed \(v\)
+if \(d\nmid v\). Set
+\[
+  a=0.48180605,\qquad
+  D_\delta(S)=\operatorname{lcm}
+     \{d\in\mathbb N:\#\{v\in S:d\nmid v\}\le\delta N\}.
+\]
+For \(|S|\ge aN\) and \(0<\delta<0.4\) the family is finite,
+since every such integer divides at least one member of \(S\).
+
+\begin{theorem}\label{dv:main}
+For every dispersed near cover there is a fixed
+\(\delta\in(0,0.4)\) such that, for all sufficiently large \(N\),
+simultaneously for every \(S\subseteq V\) with \(|S|\ge aN\),
+\begin{equation}\label{dv:conclusion}
+       \#\{v\in S:D_\delta(S)\nmid v\}\le aN .
+\end{equation}
+\end{theorem}
+
+The value of \(\delta\) may depend on the sequence. We do not
+obtain a numerical value for it, or a guarantee that
+\(D_\delta(S)>1\). Taking \(S=V\) when \(n=N-1\) gives at least
+\(0.51819395N-1\) speeds divisible by \(D_\delta(V)\).
+
+The next hypothesis concerns divisibility within \(X\) alone.
+
+\begin{proposition}\label{dv:complement}
+Suppose \(V=X\sqcup Y\) is a near cover, \(Y\) satisfies
+\eqref{dv:disp}, and there are numbers \(\varepsilon_N\to0\)
+such that each \(x\in X\) has a prime power \(q(x)\) with
+\begin{equation}\label{dv:rare}
+ q(x)\nmid x,\qquad
+ \#\{x'\in X:q(x)\nmid x'\}\le \varepsilon_N N .
+\end{equation}
+Then \(\liminf |Y|/N>0.51819395\).
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{dv:main} from the proposition]
+If the assertion fails, take \(\delta_j\downarrow0\) in \((0,0.4)\)
+and a strictly increasing subsequence of \(N\)'s with violating
+subsets \(S\). Let \(X\) consist of the members of \(S\) missed
+by \(D_{\delta_j}(S)\). Each of them is missed by a prime power
+occurring in this least common multiple. That power divides one
+of the defining integers, so it misses at most \(\delta_j N\)
+members of \(S\), hence at most that many members of \(X\).
+Now \(Y=V\setminus X\) inherits dispersion and
+\(|Y|/N<1-a\). This contradicts Proposition~\ref{dv:complement}.
+\end{proof}
+
+We choose a product \(Q\) of prime powers dividing almost all of
+\(X\). When the multiples of \(Q\) avoid two times, the remaining
+speeds must cover both up to a vanishing error. Conditioning on
+\(Qt\bmod1\) bounds how often one interval covers both times.
+Dispersion controls the cost of changing intervals.
+
+\section{Selecting the prime powers}\label{dv:select}
+
+For each prime \(p\) used in \eqref{dv:rare}, replace all the
+powers assigned at \(p\) by their maximum \(q_p=p^{e_p}\).
+The sets of speeds missed by successive powers are nested, so
+the bound \(\varepsilon_N N\) is preserved. Denote the assigned
+prime of \(x\) by \(p_x\).
+
+\begin{lemma}\label{dv:selection}
+Under \eqref{dv:rare} there exist \(X'\subseteq X\), disjoint
+\(Y_0,Y_1\subseteq Y\), and a positive integer \(Q\) such that,
+writing \(W=X'\cup Y_0\), we have
+\begin{gather}
+ |V\setminus(W\cup Y_1)|=o(N),\qquad
+ Q\mid w\quad(w\in W),\qquad
+ Q\nmid y\quad(y\in Y_1),\label{dv:split}\\
+ \sum_{p\mid Q}\frac1p=o(1),\qquad
+ \sum_{i\in X'}\#\{j\in W\setminus\{i\}:q_{p_i}\nmid j\}
+   =o(N^2).\label{dv:cost}
+\end{gather}
+The primes \(p_i\) assigned to \(i\in X'\) all exceed a common
+threshold \(T=T_N\to\infty\).
+\end{lemma}
+
+\begin{proof}
+Choose \(T\to\infty\) slowly enough that \(T\varepsilon_N\to0\).
+Delete members of \(X\) assigned to primes at most \(T\). This
+removes at most \(T\varepsilon_N N\) speeds. Put
+\[
+ f_p=N^{-1}\#\{x\text{ remaining}:p_x=p\},\qquad
+ t_y=\sum_{p:q_p\nmid y}f_p\quad(y\in Y).
+\]
+Then \(f_p\le\varepsilon_N\) and \(\sum_p f_p\le1\).
+Choose integers \(M\to\infty\) with \(M^{4M}\le\sqrt T\).
+For \(R=M^{4j}\), \(1\le j\le M\), the intervals
+\((1/(MR),M/R)\) are disjoint. Choose one such \(R\) for which at
+most \(N/M\) values \(t_y\) lie in this interval and delete those
+speeds. Separate the rest into \(t_y\le1/(MR)\) and \(t_y\ge M/R\).
+
+Select each remaining prime independently with probability \(Rf_p\),
+which is at most one for large \(N\). Let \(Q\) be the product of
+the selected \(q_p\)'s, with empty product one. Retain in \(X'\)
+and \(Y_0\) the multiples of \(Q\) in the remaining part of \(X\)
+and the first part of \(Y\), respectively. Retain in \(Y_1\) the
+nonmultiples in the second part of \(Y\).
+The expected proportions deleted in these three operations, relative
+to \(N\), are at most
+\[
+ R\varepsilon_N\sum_p f_p,\qquad 1/M,\qquad e^{-M}.
+\]
+Indeed each selected power misses at most \(\varepsilon_N N\)
+members of \(X\), and the probability of missing \(y\) with at
+least one selected power lies between \(1-e^{-Rt_y}\) and \(Rt_y\).
+The expected reciprocal sum of the selected primes is at most
+\(R/T\). The sum of these four nonnegative costs has expectation
+\(o(1)\), so a deterministic choice achieves the same bound.
+For this choice the last sum in \eqref{dv:cost} is at most
+\(\varepsilon_N N^2+N\sum_{y\in Y_0}t_y=o(N^2)\), using the
+frequencies before the random selection.
+\end{proof}
+
+\section{Avoidance at two times}\label{dv:replace}
+
+Write \(A_U(t)\) for the indicator of strict avoidance by \(U\) at
+\(t\). For the sets in Lemma~\ref{dv:selection}, put
+\[
+ \begin{aligned}
+  g&=G_N(W), &\beta&=G_N(Y_0), &\gamma&=|X'|/N,\\
+  v(h)&=\mathbb E_t A_W(t)A_W(t+h),&
+  \beta_2(h)&=\mathbb E_t A_{Y_0}(t)A_{Y_0}(t+h).
+ \end{aligned}
+\]
+For \(b,u\ge0\) put \(P_b(u)=u e^{-b/u}\) for \(u>0\), and
+\(P_b(0)=0\). Throughout, \(\mathbb E_h\) refers to the uniform
+distribution on \([(1-\tau)H,H]\), where \(0<\tau<1\) is fixed
+and \(H>0\) may vary arbitrarily with \(N\).
+
+\begin{lemma}\label{dv:two}
+For the sets above,
+\begin{equation}\label{dv:lower}
+  g\ge P_{2\gamma}(\beta)-o(1),\qquad
+  \mathbb E_h v(h)\ge
+        \mathbb E_h P_{4\gamma}(\beta_2(h))-o_\tau(1).
+\end{equation}
+\end{lemma}
+
+We extend the prime coordinate replacement of \cite{base} to two
+times, using a common shift for both.
+
+Let \(F\) be nonnegative, even, integrable and nonincreasing on
+\([0,\infty)\). For \(d>0\) and real \(c\),
+\begin{equation}\label{dv:mesh}
+ \mathbb E_h\, d\sum_{q\in d\mathbb Z\setminus\{0\}}F(q+ch)
+       \le \tau^{-1}\int_{\mathbb R} F(x)\,dx .
+\end{equation}
+The sum is even in \(h\), so enlarging the average to \([-H,H]\)
+costs a factor \(1/\tau\). Convolution with the resulting symmetric
+uniform distribution preserves evenness and monotonicity away from
+zero. This follows by writing \(F\) as an integral of indicators of
+centred intervals and computing intersection lengths. For \(c=0\)
+the function is unchanged. On either half-line, the sum omitting
+zero is bounded by the integral using right endpoints. This proves
+\eqref{dv:mesh}. For \(c=0\) the factor \(1/\tau\) can be omitted.
+
+\begin{proof}[Proof of Lemma~\ref{dv:two}]
+Let \(I_i(t)\) indicate a hit at \(t\) or \(t+h\), using only \(t\)
+for the single-time assertion. In \(\prod_{i\in W}(1-I_i)\)
+replace each \(I_i\) for \(i\in X'\) by its average
+\(\overline I_i\) over shifts \(a/q_{p_i}\) with \(a\) uniform
+modulo \(q_{p_i}\). At a step with \(p=p_i\), \(q_p=p^e\),
+earlier averages at \(p\) are invariant under these shifts since
+the power is the same. Represent each earlier average at another
+prime by an independent uniform shift \(b_j\) on its grid, shared
+by both times. For unaveraged rows put \(b_j=0\).
+
+Write \(t=t_0+U/p^e\), with \(t_0\) uniform on \(\mathbb T\)
+and \(U\) a uniform residue in \(\{0,\ldots,p^e-1\}\), independent
+of each other and the other shifts. Replace the lowest
+\(r=e-\nu_p(i)>0\) base-\(p\) digits of \(U\) by independent
+uniform digits to obtain \(U'\) and \(t'=t_0+U'/p^e\).
+Here \(\nu_p\) is the prime valuation. The conditional expectation
+of \(I_i(t')\) given the original variables is \(\overline I_i(t)\),
+because the higher digits have no effect on this row's phase.
+Let \(B(t)\) be the product of the other avoidance factors, with
+the shifts just described. The increase in the avoidance integral
+at this step equals
+\[
+ \mathbb E[(I_i(t)-\overline I_i(t))B(t)]
+   =\mathbb E[I_i(t')(B(t')-B(t))],
+\]
+by the identical marginals of \(t,t'\). Earlier averages at \(p\)
+are unchanged factors in \([0,1]\), and all other factors of
+\(B\) are indicators once their shifts are fixed. Thus a positive
+summand requires \(I_i(t')=1\) and some \(j\ne i\) with
+\(I_j(t+b_j)=1\), \(I_j(t'+b_j)=0\). We may sum over all such
+rows, which necessarily satisfy \(p^e\nmid j\).
+
+Set \(L_0=\operatorname{lcm}(i,j)\) and
+\(l=e-\nu_p(L_0)=\min(r,e-\nu_p(j))>0\).
+If \(p^l\mid U'-U\), then the phase of \(j\) cannot change.
+For \(l=e-\nu_p(j)\) this follows by divisibility, and for
+\(l=r\) it follows from \(|U'-U|<p^r\). Thus a change implies
+\[
+    \Delta=L_0\big((U'-U)/p^e-b_j\big)\bmod1\ne0 ,
+\]
+since the first term has a nontrivial denominator that is a power
+of \(p\), while the second has denominator prime to \(p\).
+Before imposing the change condition, \(\Delta\) is uniform on
+a finite subgroup of some order \(D\). Indeed the old and new
+lowest \(l\) digits are independent uniform residues, and the
+independent shift \(b_j\) is uniform on a cyclic grid.
+
+Specify the two hits at \(t'+a h\) and \(t+b_j+b h\), with
+\(a,b\in\{0,1\}\). For fixed shifts put \(g_0=\gcd(i,j)\),
+\(u=i/g_0,\ w=j/g_0\). Writing \(y,y'\) for the respective
+signed phase errors with integer labels \(m,m'\), we have
+\[
+ uy'=wy+wm-um'-L_0\big((U'-U)/p^e-b_j\big)+L_0(b-a)h .
+\]
+The kernel for integration over \(t_0\) is
+\[
+ F(x)=\frac1u\int_{-1/N}^{1/N}
+      \mathbf 1_{\{|wy+x|\le u/N\}}\,dy,
+ \qquad \int_{\mathbb R}F=\frac4{N^2}.
+\]
+Each integer value of \(wm-um'\) gives one translate of
+\(\mathbb Z(u,w)\). Unfolding it over a period of \(g_0t_0\)
+gives the factor \(1/u\). By interval intersection \(F\) is
+even and nonincreasing on the positive half-line.
+
+Keep only the two hits and \(\Delta\ne0\) as restrictions.
+Average over the original shift distribution, assigning mass
+\(1/D\) to each nonzero residue of \(\Delta\). The values of
+\(wm-um'-\Delta\) run through \(D^{-1}\mathbb Z\setminus\mathbb Z\).
+Restoring the nonzero integers gives the upper bound
+\[
+ \frac1D\sum_{q\in D^{-1}\mathbb Z\setminus\{0\}}
+                  F(q+L_0(b-a)h).
+\]
+By \eqref{dv:mesh}, the average cost per choice of the two
+times is at most \(4/(\tau N^2)\). For a single time take
+\(a=b=0\) and use \(4/N^2\). Summing over the at most four choices
+and all applicable pairs in \eqref{dv:cost}, the increase is
+\(o_\tau(1)\), or \(o(1)\) for a single time.
+
+Finally set \(k=2\) for the two-time comparison and \(k=1\) for
+the single-time comparison. The grid of phases in the average
+for \(i\) has order \(p^r>T\), so
+\[
+ \overline I_i\le k(2/N+1/T)=:\xi_N=o(1),
+ \qquad \mathbb E_t\overline I_i\le 2k/N .
+\]
+On the corresponding avoidance event for \(Y_0\), of probability
+\(\beta_*\) equal to \(\beta_2(h)\) or \(\beta\), use
+\(\log(1-x)\ge-x/(1-\xi_N)\) for \(0\le x\le\xi_N\).
+Since \(\sum_{i\in X'}\mathbb E_t\overline I_i\le 2k\gamma\),
+Jensen's inequality on that event gives a lower bound for the
+replaced integral of \(P_{2k\gamma/(1-\xi_N)}(\beta_*)\).
+At \(\beta_*=0\) the bound is immediate. The function \(P_b(u)\)
+is 1-Lipschitz in \(b\), uniformly in \(u\), so replacing
+\(1-\xi_N\) by one costs \(o(1)\). Subtract the increase estimated
+above, taking the average over \(h\) in the two-time case.
+\end{proof}
+
+\section{Conditioning on the common phase}\label{dv:phase}
+
+The next estimate allows the quotient \(Q/\gcd(Q,y)\) to be much
+smaller than \(N\). It uses the variance theorem of Koukoulopoulos,
+Maynard and Yang \cite{KMY}. We include the reduction from intervals
+of arbitrary radii to their theorem.
+
+\begin{lemma}\label{dv:profile}
+For finitely many positive integers \(r\), let
+\(f_r:\mathbb R\to[0,\eta]\) be even, compactly supported and
+nonincreasing on \([0,\infty)\). Put
+\[
+ F(u)=\sum_r\sum_{\substack{m\in\mathbb Z\\\gcd(m,r)=1}}
+         f_r(u-m/r),\qquad M=\int_0^1 F(u)\,du .
+\]
+With an absolute constant \(C\),
+\[
+         \|F-M\|_{L^1[0,1]}
+         \le \sqrt{\eta M}+C\eta^{1/4}M^{3/4}.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose first that each support has radius at most \(1/(2r)\)
+and \(\eta>0\). Choose for each \(r\) a uniform level in
+\([0,\eta]\). Its superlevel set is a centred interval, possibly
+empty, of radius \(\psi(r)/r\) with \(0\le\psi(r)\le1/2\), up to
+endpoints. Let \(Z(u)\) be the resulting count of primitive
+intervals and \(\Psi=\int_0^1 Z\). Theorem~2 and the following
+remark in \cite[p.~3]{KMY}, with exponent \(1/2\), give
+\[
+       \int_0^1 (Z-\Psi)^2\le\Psi+C^2\Psi^{3/2}.
+\]
+Use a cutoff at least two exceeding all specified denominators.
+Set \(\psi=0\) on missing indices through the cutoff and extend
+by \(1/2\) thereafter to satisfy the divergence condition,
+which already follows from the prime terms. The implied constant
+is uniform in the finite initial data. Taking expectations over
+the levels gives \(\eta\mathbb E Z=F\) and
+\(\eta\mathbb E\Psi=M\). Cauchy--Schwarz followed by concavity
+gives the claimed bound.
+
+For arbitrary supports of radii \(R_r\), choose a squarefree integer
+\(L\) whose prime factors exceed every \(r\) and every \(2rR_r\).
+In \(F(Lu)\) group the terms by \(d=\gcd(m,L)\). The numerator
+\(m/d\) runs over the primitive numerators of denominator
+\(r'=rL/d\). Conversely every such numerator gives the required
+gcd with \(L\). The pairs \((r,d)\) give distinct \(r'\), since
+removing the primes of \(L\) from \(r'\) recovers \(r\).
+The profile is now \(f_r(L\,\cdot\,)\). For \(d>1\) its radius
+is at most \(1/(2r')\). The part with \(d=1\) has mean
+\(M\varphi(L)/L\), by counting the primitive numerators and
+scaling the interval integrals. Omitting this part and its mean
+costs at most \(2M\varphi(L)/L\) in \(L^1\). Apply the first
+case to the remaining profiles. At fixed original family the
+ratio \(\varphi(L)/L\) can be arbitrarily small by the divergence
+of the sum of reciprocal primes. Multiplication by \(L\) preserves
+uniform measure on \(\mathbb T\), so the result follows.
+The case \(\eta=0\) is immediate.
+\end{proof}
+
+\begin{lemma}\label{dv:condition}
+Let \(Q\) be a positive integer such that
+\(\eta=\sum_{p\mid Q}1/p=o(1)\). Suppose \(Q\nmid y\) for all
+\(y\) in a set \(U\) of at most \(N\) speeds. Uniformly for
+\(0\le b_y\le1/N\) and any indicator \(A\) measurable with
+respect to \(Qt\bmod1\),
+\begin{equation}\label{dv:cond}
+ \Pr_t\{A=1,\ \|yt\|\le b_y\text{ for some }y\in U\}
+       \le (\mathbb E A)\sum_{y\in U}2b_y+o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(Q=1\) the set \(U\) is empty. Otherwise condition on
+\(u=Qt\bmod1\) in \([0,1)\), writing \(t=(u+k)/Q\) with \(k\)
+uniform modulo \(Q\). For \(y/Q=c/q\) in lowest terms, \(q>1\)
+and \(q\mid Q\). A hit with integer label \(m\) has projected
+centre \((qm-ck)/c\). Group all such centres by their exact
+reduced values \(l/r\) on the real line. The conditions at that
+point are precisely
+\[
+       r\mid c,\qquad q\mid rk+l,\qquad
+       |u-l/r|\le q b_y/c .
+\]
+Indeed \(m=(c/r)(rk+l)/q\), and \(\gcd(c,q)=1\).
+For fixed \(r\) and \(u-l/r\), all eligible moduli are coprime
+to \(r\), so \(rk+l\) is uniform modulo their least common
+multiple. Thus the conditional probability of the union at this
+point is a function \(f_r(u-l/r)\) independent of the primitive
+numerator \(l\). It is even, nonincreasing away from zero and
+compactly supported. It is bounded above by \(\eta\), because
+the union requires \(p\mid rk+l\) for at least one prime \(p\mid Q\)
+coprime to \(r\).
+
+Taking the sum over points gives an upper bound \(F(u)\) for the
+conditional union probability. Its mean \(M\) is at most
+\(\sum_y2b_y\le2\), since before grouping, a row has at most one
+active integer label at a given time. Lemma~\ref{dv:profile} gives
+\(\|F-M\|_1=o(1)\), uniformly in the radii and independently of the
+numerators \(c\). Multiplication by the indicator and integration
+prove \eqref{dv:cond}.
+\end{proof}
+
+\section{Changes of covering interval}\label{dv:change}
+
+In this section let \(W,U\) be disjoint sets of speeds, with at
+most \(N\) speeds in total. Assume that \(U\) is dispersed, every
+member of \(W\) is divisible by \(Q\), and \(U,Q\) satisfy the
+hypotheses of Lemma~\ref{dv:condition}. Write
+\[
+ \begin{gathered}
+  g=G_N(W),\quad g_*=G_N(W\cup U),\qquad
+  v(h)=\mathbb E_t A_W(t)A_W(t+h),\\
+  \mu_N=2|U|/N,\qquad
+  d(h)=\sum_{y\in U}\min(hy,2/N)\quad(h\ge0).
+ \end{gathered}
+\]
+The case \(W=\varnothing\) will also be used. In that case
+the conclusions below hold for any dispersed \(U\) without
+choosing \(Q\), by using the ordinary union bound in place of
+Lemma~\ref{dv:condition}.
+
+\begin{lemma}\label{dv:transition}
+We have
+\begin{align}
+  g_*&\ge g(1-\mu_N)-o(1),\label{dv:one}\\
+  \mathbb E_h\big[v(h)\big(d(h)-(\mu_N-1)\big)\big]
+       &\le \mathbb E_h d(h)^2+2g_*+o_\tau(1),\label{dv:exit}
+\end{align}
+where the average uses any \(H>0\) as in Section~\ref{dv:replace}.
+\end{lemma}
+
+\begin{proof}
+The first bound follows from \eqref{dv:cond} with \(A=A_W\)
+and \(b_y=1/N\). For the second, use all real translates of the
+intervals of row \(y\) centred at \(m/y\), \(m\in\mathbb Z\), of
+radius \(a_y=1/(Ny)\). Let \(E_h(t)\) count intervals containing
+\(t\) but not \(t+h\), and \(J_h(t)\) those containing \(t+h\)
+but not \(t\).
+
+For both times to avoid \(W\), either at least one time avoids
+\(W\cup U\), or each time is covered by \(U\). In the latter
+case a single real interval covers both or there is at least one
+exit and one entry. A single interval covering both is detected
+at \(t+h/2\) with phase radius \((1/N-yh/2)_+\), disregarding
+null endpoints. The indicator \(A_W(t)A_W(t+h)\) is measurable
+with respect to \(Q(t+h/2)\bmod1\) at fixed \(h\). The total of
+twice these radii is \(\mu_N-d(h)\). Thus \eqref{dv:cond} gives
+\begin{equation}\label{dv:persistent}
+ v(h)\le 2g_*+v(h)(\mu_N-d(h))
+              +\mathbb E_t E_h(t)J_h(t)+o(1),
+\end{equation}
+uniformly in \(h\). This argument uses the same integer label
+at the two times for an interval that covers both.
+
+We show that
+\begin{equation}\label{dv:costexit}
+        \mathbb E_{h,t} E_h(t)J_h(t)
+                      \le \mathbb E_h d(h)^2+o_\tau(1).
+\end{equation}
+Fix an ordered pair \(y,z\) in \(U\), allowing \(y=z\), and put
+\(b=\gcd(y,z)\), \(\ell_y(h)=\min(h,2a_y)\), with analogous
+notation for \(z\). Exit and entry intervals have distinct real
+centres \(c,c'\), since concentric intervals are nested. Their
+differences \(c'-c\) run over nonzero multiples of \(b/(yz)\),
+each with multiplicity \(b\) modulo simultaneous integer
+translation. Indeed the homogeneous shifts of the two centre
+indices are multiples of \((y/b,z/b)\), whereas a common
+translation by one adds \((y,z)\). Summing translates unfolds
+the integral over a period to the real line.
+
+For fixed \(h\), the exit portion and the entry portion shifted
+back by \(h\) have lengths \(\ell_y(h)\) and \(\ell_z(h)\).
+Their overlap as a function of the centre difference is unimodal,
+has integral \(\ell_y(h)\ell_z(h)\) and is bounded by the smaller
+length. Counting grid points in each superlevel interval gives
+an upper bound for the pair of
+\[
+     yz\,\ell_y(h)\ell_z(h)+b\min(\ell_y(h),\ell_z(h)).
+\]
+For \(L(y,z)>BN\) the error is at most \(2/(BN^2)\).
+
+For the remaining pairs we average before estimating. Set
+\[
+      u=c+a_y-t,\qquad w=t+h-c'+a_z .
+\]
+This change of variables from \((t,h)\) has absolute Jacobian one.
+We have \(0\le u\le\ell_y(H)\), \(0\le w\le\ell_z(H)\).
+For fixed \(u,w\), the identity
+\(h=c'-c-a_y-a_z+u+w\) restricts the difference to an interval
+of length at most \(H\), giving at most \(Hyz+b\) choices with
+multiplicities. If there is a contribution, \(u,w\le h\) and
+the difference is nonzero, so
+\[
+      b/(yz)\le |c'-c|\le H+a_y+a_z .
+\]
+The average pair contribution is consequently bounded by
+\[
+ \frac{(Hyz+b)\ell_y(H)\ell_z(H)}{\tau H}
+ \le \frac{\big(2Hyz+(y+z)/N\big)\ell_y(H)\ell_z(H)}{\tau H}
+ \le\frac{12}{\tau N^2}.
+\]
+For the last inequality use both \(\ell_y(H)\le H\) and
+\(y\ell_y(H)\le2/N\), and likewise for \(z\).
+By dispersion, for fixed \(B\) these remaining pairs, including
+the diagonal, number \(o(N^2)\). The sum of all main terms at
+fixed \(h\) is \(d(h)^2\). Let \(N\to\infty\) first and then
+\(B\to\infty\), proving \eqref{dv:costexit}. Substitution in
+\eqref{dv:persistent} proves \eqref{dv:exit}.
+\end{proof}
+
+\begin{corollary}\label{dv:empty}
+If \(U\) is dispersed and \(G_N(U)\to0\), then
+\(\liminf 2|U|/N\ge5/4\).
+\end{corollary}
+\begin{proof}
+Use \(W=\varnothing\), so \(v(h)=1\). The union bound gives
+\(\mu_N\ge1-o(1)\). Choose \(H\) with \(d(H)=1/2\), possible
+by continuity since \(d\) increases from zero to \(\mu_N\).
+By concavity, \((1-\tau)/2\le d(h)\le1/2\) on the averaging
+interval. Equation~\eqref{dv:exit} gives
+\(\mu_N-1\ge(1-\tau)/2-1/4-o_\tau(1)\).
+Let \(N\to\infty\) and then \(\tau\downarrow0\).
+\end{proof}
+
+\section{The size of the complement}\label{dv:finish}
+
+\begin{proof}[Proof of Proposition~\ref{dv:complement}]
+Write \(\alpha=\liminf |Y|/N\). If \(\alpha\ge5/8\) there is
+nothing to prove. Otherwise pass to a subsequence giving this
+lower limit and apply Lemma~\ref{dv:selection}. Pass to a further
+subsequence along which \(|Y_i|/N\to\alpha_i\) for \(i=0,1\).
+Then \(\alpha_0+\alpha_1=\alpha\). Removing \(o(N)\) speeds
+increases the avoidance probability by at most \(o(1)\), since
+each speed hits with probability \(2/N\). Thus
+\(g_*=G_N(W\cup Y_1)=o(1)\).
+
+Both \(Y_0,Y_1\) inherit dispersion. By Corollary~\ref{dv:empty},
+\(\beta=G_N(Y_0)\) has positive lower limit, since convergence
+to zero on any subsequence would force \(\alpha_0\ge5/8\).
+The first inequality of \eqref{dv:lower} implies
+\(\liminf g>0\). With \(U=Y_1\), all assumptions in
+Section~\ref{dv:change} hold by \eqref{dv:split}--\eqref{dv:cost}.
+Equation~\eqref{dv:one} now gives \(2\alpha_1\ge1\). Set
+\[
+     z=2\alpha-1,\qquad s=2\alpha_0,\qquad
+     \sigma=2\alpha_1-1=z-s .
+\]
+In particular \(0\le s\le z<1/4\).
+
+At every \(h\), a union bound gives
+\(\beta_2(h)\ge1-4|Y_0|/N=1-2s+o(1)\).
+Also \(2\gamma\le2(1-|Y|/N)=1-z+o(1)\).
+The function \(P_b(u)\) is increasing in \(u\) and decreasing
+in \(b\). By the second inequality of \eqref{dv:lower},
+\begin{equation}\label{dv:B}
+   \mathbb E_h v(h)\ge B_0-o_\tau(1),\qquad
+   B_0=(1-2s)\exp\!\left(-\frac{2(1-z)}{1-2s}\right)>0 .
+\end{equation}
+This holds for any choice of \(H>0\). Choose \(H\) in each
+set of speeds so that \(d(H)=B_0/2\), possible eventually since
+\(\mu_N\to1+\sigma\) and \(B_0\le1\). Concavity gives
+\((1-\tau)B_0/2\le d(h)\le B_0/2\) on our interval.
+Using \eqref{dv:exit} without dividing by \(d(h)-(\mu_N-1)\)
+gives
+\[
+   \big((1-\tau)B_0/2-\sigma\big)\mathbb E_h v(h)
+                    \le B_0^2/4+o_\tau(1).
+\]
+If the coefficient on the left is nonpositive, then
+\(\sigma\ge(1-\tau)B_0/2\). If it is positive, insert
+\eqref{dv:B} and take the limit in \(N\) to obtain
+\(\sigma\ge(1-\tau)B_0/2-B_0/4\).
+Sending \(\tau\downarrow0\) in the resulting bound yields
+\(\sigma\ge B_0/4\). Consequently
+\[
+    z\ge s+\tfrac14 P_{2(1-z)}(1-2s)
+             \ge \tfrac14 e^{-2(1-z)} .
+\]
+Indeed \(P_b'(u)=(1+b/u)e^{-b/u}\le1\) for \(u>0\), so the
+middle expression at fixed \(z\) has derivative at least \(1/2\)
+in \(s\) and is smallest at \(s=0\).
+
+For a rational check of the endpoint, let \(z_*=2(0.51819395)-1
+=363879/10^7\) and \(x=2(1-z_*)=9636121/5000000\).
+The Taylor remainder at odd degree has positive sign, and direct
+rational arithmetic gives
+\[
+   \tfrac14e^{-x}-z_*
+     \ge \frac14\sum_{j=0}^{17}\frac{(-x)^j}{j!}-z_*
+     >\frac{15}{10^9}.
+\]
+The function \(e^{-2(1-z)}/4-z\) has derivative at most \(-1/2\)
+for \(0\le z\le1\). It follows that \(z>z_*\), as required.
+\end{proof}
+
+\section*{Scope and internal review}
+
+The theorem gives a necessary condition for a dispersed near cover.
+For instance, in a set of distinct primes every integer larger
+than one divides at most one member. The least common multiple
+in the theorem would then be one on every eligible subset for
+large \(N\), independently of any covering property.
+The argument does not exclude all dispersed near covers or settle
+the general Lonely Runner Conjecture.
+
+OpenAI models assisted with the mathematical derivations, checking
+and preparation of the manuscript. The underlying argument received
+independent internal checks, including the two-time replacement and
+the uniform quantifier over subsets. The work has not been externally
+peer reviewed or formally verified. No institutional endorsement or
+priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{base}
+J.~Ren,
+\emph{Arithmetic Structure and Height Bounds in the Lonely Runner
+Conjecture}, research edition 2.0, December 2026.
+See Section~11,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/proofs/main-theorem/10-representative.tex\#L295-L442}{common denominator lemma and proof}.
+
+\bibitem{KMY}
+D.~Koukoulopoulos, J.~Maynard and D.~Yang,
+\href{https://dms.umontreal.ca/~koukoulo/documents/publications/DS-quantitative.pdf\#page=3}{\emph{An almost sharp quantitative version of the Duffin--Schaeffer conjecture}},
+Theorem~2 and the subsequent remark, p.~3.
+\end{thebibliography}
+\end{document}

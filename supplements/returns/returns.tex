@@ -1,0 +1,573 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Return lists for near covers}
+\newcommand{\BaseFile}[2]{\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/#1}{#2}}
+\setcounter{tocdepth}{1}
+\begin{document}
+\TitleNote{SUPPLEMENTARY RESEARCH PAPER}{Return lists and simultaneous avoidance in the lonely runner problem}{Return lists and simultaneous avoidance\\[2pt]in the lonely runner problem}
+
+\begin{abstract}
+Consider the arcs on which one of at most \(N\) integer speeds comes
+within \(1/N\) of the origin. We give a sufficient condition for a
+uniform positive measure of times outside their union. For each
+speed one may prescribe a list of returns to the origin. Each triple
+must have a return on the list of its fastest member that brings the
+other two close to the origin with nonzero errors. An exceptional set
+of pairs is allowed. In particular, a single simultaneous return with
+no large class of coincident centres suffices. We prove a weighted comparison
+by separating a determinant into its zero and nonzero layers.
+A second lattice count lets us use the first successful entry without
+paying repeatedly for the same triple. The general conjecture remains
+open in this work.
+\end{abstract}
+
+\tableofcontents
+\section{Results and interpretation}
+
+Let \(V\) consist of \(n\le N\) distinct positive integer speeds.
+All start at the same point as a stationary observer, so that there
+are \(n+1\) runners in all. Write \(\|x\|=\min_{a\in\mathbb Z}|x-a|\).
+Use probability Lebesgue measure on \(\mathbb T=\mathbb R/\mathbb Z\).
+For an integer \(N\ge3\), set
+\[
+ G_N(V)=\Pr_t(\|vt\|>1/N\text{ for every }v\in V),\qquad
+ L(i,j)=\frac{\max(i,j)}{\gcd(i,j)}.
+\]
+A sequence with \(N\to\infty\) and \(G_N(V)\to0\) is a near cover.
+At \(N=n+1\) the lonely runner conjecture permits equality with
+\(1/N\). For example \(V=\{1,\ldots,N-1\}\) has \(G_N=0\) by
+cyclic spacing of \(0,t,\ldots,(N-1)t\), yet \(t=1/N\) attains
+the conjectured distance.
+
+\begin{definition}
+For each \(i\in V\) take a list \(\mathcal A_i\) of residues modulo
+\(i\), represented in \([0,i)\). The entry \(a\) specifies the time
+\(a/i\). A triple of distinct speeds with largest member \(i\) and
+remaining members \(j,k\) passes at tolerance \(\xi\) if one entry
+of \(\mathcal A_i\) satisfies
+\begin{equation}\label{main:test}
+             0<\|ja/i\|\le\xi,\qquad 0<\|ka/i\|\le\xi .
+\end{equation}
+The two tests use the same entry. No restriction is placed on
+\(\gcd(i,a)\).
+\end{definition}
+
+\begin{theorem}[Return lists]\label{thm:lists}
+Put \(\rho=10^{-9}\) and \(K=\lfloor N^\rho\rfloor\).
+There are absolute constants \(c,\delta>0\) and \(N_0\) with the
+following property. Suppose \(N\ge N_0\). Give each speed
+a list of length at most \(K\). Mark at most \(\delta N^2\)
+unordered pairs. If every triple containing no marked pair passes
+at tolerance \(N^{-1+\delta}\), then
+\[
+                              G_N(V)\ge c .
+\]
+There is no assumption on the largest speed or the common divisor.
+\end{theorem}
+
+For a near cover and any such lists, take a maximal family of
+failing triples no two of which share a pair. Its members use more
+than \(\delta N^2\) pairs altogether, since otherwise marking their
+pairs would give the hypothesis. Thus there are more than
+\(\delta N^2/3\) such triples for all sufficiently large \(N\).
+The power \(\rho\) records an asymptotic saving. The proof gives no
+practical value of \(N_0\).
+
+\begin{corollary}[A single simultaneous return]\label{cor:anchor}
+There are absolute \(c_0,\delta_0>0\) such that the following
+holds for all sufficiently large \(N\). Suppose there exist
+\(\tau\in\mathbb R\) and integers \(a_v\) satisfying
+\begin{equation}\label{main:common}
+  |v\tau-a_v|\le N^{-1+\delta_0}\quad(v\in V),\qquad
+  \max_{\alpha\in\mathbb Q}\#\{v:a_v/v=\alpha\}\le\delta_0 N .
+\end{equation}
+Then \(G_N(V)\ge c_0\). Even after adding at most \(c_0N/4\)
+arbitrary positive integer speeds, the remaining measure is at
+least \(c_0/2\).
+\end{corollary}
+
+\begin{proof}
+Take \(c_0=c\), \(0<\delta_0<\min(\delta,1/2)\).
+Mark all pairs with \(a_v/v=a_w/w\), at most
+\(\delta_0 N^2/2\) pairs. On every retained triple, take the
+single entry \(a_i\bmod i\). For \(v=j,k\),
+\[
+ 0< |va_i/i-a_v|\le(1+v/i)N^{-1+\delta_0}
+       \le N^{-1+\delta}<1/2
+\]
+for large \(N\), where we may decrease \(\delta\).
+Apply the theorem. Each additional row rules out at most \(2/N\)
+of the circle.
+\end{proof}
+
+\begin{example}[Two direct tests]
+It suffices that for some \(M>0\) each \(v/M\) lies within
+\(N^{-1+\delta_0}\) of a positive integer at most \(\delta_0N\).
+Take \(\tau=1/M\). Alternatively take integers \(d,q\) with
+\(q>0\) such that each \(dv\) has a residue \(r_v\) modulo
+\(q\) with
+\[
+             1\le |r_v|\le\min(\delta_0N,qN^{-1+\delta_0}).
+\]
+Use \(\tau=d/q\) and \(a_v=(dv-r_v)/q\).
+In either test \(\gcd(v,a_v)\le\delta_0N\). Distinct representations
+of a fixed reduced fraction have distinct common factors, giving
+the multiplicity bound in \eqref{main:common}. The condition
+matters. At \(\tau=0\) the approximation alone holds for every table.
+\end{example}
+
+\begin{example}[Four return times]\label{main:four}
+Choose four distinct primes \(N<q_g<16N\) by Bertrand's postulate.
+Write \(Q=\prod_g q_g\), \(P_g=Q/q_g\). Form four groups
+\[
+             \{1+tP_g:1\le t\le\lfloor N/4\rfloor\}.
+\]
+The speeds are distinct, since equality across groups would require
+\(q_g\mid t\) in group \(g\). At \(1/q_g\) every speed outside
+group \(g\) has residue one modulo \(q_g\). Their centres are
+\(1/q_g-1/(q_gv)\), all distinct. Each triple misses some group,
+so recording the four nearest integers for each speed gives
+\eqref{main:test} by the proof of Corollary~\ref{cor:anchor}.
+
+In contrast, suppose that a single time \(\tau\) gives returns
+within \(r=o(1)\) for a fixed positive fraction of each group.
+We show that all returning speeds then have the same centre.
+For each \(g\), there are two such returns whose indices differ by
+a bounded positive \(d_g\). Put \(\beta=\|d_g P_g\tau\|\le2r\).
+If \(\beta>0\), count the returns in each class modulo \(d_g\)
+by lifting the progression with step \(\pm\beta\) to the line.
+The count is \(O((N\beta+2)(2r/\beta+1))\). Thus
+\(\beta\ll r/N\), also true when \(\beta=0\).
+
+Take a bounded common multiple \(D\) of the \(d_g\).
+The nearest integer to \(DQ\tau\) is divisible by each \(q_g\),
+since \(DQ\tau\) lies within \(O(r)\) of a multiple of each.
+Consequently \(\tau=a/D+O(r/Q)\) for an integer \(a\).
+Every returning speed \(v\le Q\) satisfies \(\|va/D\|=O(r)\),
+hence \(va/D\) is integral and is its nearest integer at \(\tau\).
+The common centre is \(a/D\). Even allowing \(N/5\) exceptions,
+a single return with only small centre classes is impossible here.
+This example separates the two hypotheses.
+\end{example}
+
+\section{The comparison needed for the theorem}\label{sec:comparison}
+
+An ordered triple \(e\) consists of distinct speeds in three
+specified subsets \(V_1,V_2,V_3\) of \(V\), which may overlap.
+Keep each original ordering in sums. When doing arithmetic on one
+triple we place the fastest row \(i\) first and keep the remaining
+two rows \(j,k\) in their relative order. Use
+\[
+ v=(i,j,k),\quad g_0=\gcd(i,j,k),\quad u=v/g_0,\quad Z=i/g_0 .
+\]
+Each speed \(x\) has a fixed parameter \(s_x\in[0,1]\). At a time
+\(t\), a hit means \(s_x>0\) and \(|xt-m_x|\le s_x/N\) with
+\(m_x\) the nearest integer. Its centre is \(m_x/x\bmod1\).
+Use one real lift of \(t\) for all rows. On a simultaneous hit
+with three distinct centres, write
+\[
+ m=(m_i,m_j,m_k),\quad u\times m=J h,\quad
+ J\in\mathbb Z_{>0},\quad h\ \text{primitive},\quad H=\|h\|_\infty .
+\]
+Thus \(h\cdot v=h\cdot m=0\), and all three components are nonzero.
+The vector \(h\) can change with \(t\). The integer \(H\) measures
+coefficients of a relation. It need not equal a pair height.
+
+Let \(0\le\pi_e(t)\le1\) be measurable and supported on such
+hits. Assume a uniform bound \(K_0\) on the sum over completions
+when any two positions, their rows and the time are fixed. Put
+\[
+ w_e=\int_{\mathbb T}\pi_e(t)\,dt,\quad
+ v_e=8s_i s_j s_k/N^3,\quad
+ E_+(X)=\#\{(x,y,z,w)\in X^4:x+y=z+w\}.
+\]
+The volume \(v_e\) is a reference value. The actual phases are
+functions of a single time.
+
+
+\begin{proposition}[Volume comparison on a union]\label{prop:union}
+Suppose that \(\max V\le N^{C_0}\) for a fixed \(C_0\), and that
+at least two of the sets \(V_\ell\) are contained in the same
+\(X\subseteq V\) with \(E_+(X)=o(N^3)\). Let
+\(0\le\gamma_N\to0\) and put \(\xi=N^{-1+\gamma_N}\).
+With the weights and completion bound above, let \(\mathcal U\)
+be the ordered triples passing \eqref{main:test} with lists of
+length at most \(\lfloor N^{10^{-9}}\rfloor\). Then
+\begin{equation}\label{main:compare}
+                  \sum_{e\in\mathcal U}(w_e-v_e)\le o(1).
+\end{equation}
+This holds for any sequence of lists, including lists chosen using
+the speeds and weights.
+\end{proposition}
+
+We first deduce the main theorem and a consequence about actual
+integer labels. We then prove the comparison. For a passing triple
+fix its first successful entry and let \(A\) be the nearest integer
+vector at that return. The term with \(\det(v,A,m)=0\) is small
+in total. For a nonzero determinant the normal \(h\) must be large.
+When \(Z\) is large this suffices for the comparison. When \(Z\)
+is small we use the arithmetic of \(A\) to count the possible \(m\).
+In that count the distinction between the first successful entry and
+an arbitrary successful entry is essential.
+
+\input{excess.tex}
+
+\section{From the comparison to return criteria}
+
+Two distinct rows \(i,j\) have simultaneous hits at \emph{different}
+centres for a set of times of measure at most \(4/N^2\). Divide by
+their common divisor, which preserves this measure, and call the
+reduced speeds \(p,q\). The centre differences are \(d/(pq)\)
+modulo one, each occurring once. On the real line the overlap of
+intervals of radii \(1/(Np),1/(Nq)\) as a function of their
+displacement is even and nonincreasing on the positive half-line.
+Its integral is \(4/(N^2pq)\). Summing over nonzero \(d\) costs at
+most \(pq\) times this integral by the right endpoint sum on the
+positive axis and symmetry. Periodising this sum includes every
+required overlap.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lists} assuming Proposition~\ref{prop:union}]
+If the assertion fails, take \(N\to\infty\) with \(G_N(V)\to0\),
+\(D=o(N^2)\) marked pairs and valid lists at tolerances
+\(\xi=N^{-1+\gamma_N}\) for some \(0\le\gamma_N\to0\).
+This follows by testing \(c=\delta=1/l,\ N_0=l\) for integers
+\(l\to\infty\).
+
+By the \BaseFile{proofs/main-theorem/10-representative.tex}{actual
+subfamily theorem} of \cite{base}, there is a subset retaining
+\(G_N\to0\) whose maximum after division by its common divisor \(f\)
+is at most \(N^{C_0}\) for an absolute \(C_0\). Keep \(N\) fixed in
+each reduction. Restrict the marked pairs, divide the speeds by
+\(f\), and reduce each entry modulo \(i/f\). The ratios \(j/i,k/i\)
+are unchanged and either test changes its argument by an integer.
+Haar invariance preserves the avoidance measure of the subset under
+the division. Use the original letters for the new data.
+
+First verify the dispersion condition of Lemma~\ref{lem:excess}.
+Set \(h_0'=\lfloor\sqrt D\rfloor+2\). Ignore marked pairs, pairs
+incident with a row of marked degree at least \(h_0'\), and pairs
+entirely among the slowest \(3h_0'\) rows. There are
+\(O(D+ND/h_0'+(h_0')^2)=o(N^2)\) such pairs. For any remaining
+pair \(i>j\) there is a third row \(k<i\) forming a triple with no
+marked pair, since fewer than \(2h_0'\) rows are excluded by the
+marks at \(i,j\). Thus \(0<\|ja/i\|\le\xi\) for some listed \(a\).
+
+Fix \(i,a\) and write \(j/i=p/q\) in lowest terms. If
+\(q=L(i,j)<N^{3/2}\), then \(q\mid i\), and for some integer \(b\)
+\[
+             0<|pa-qb|\le q\xi .
+\]
+The nonzero integer on the left before taking absolute values
+is a multiple of \(d=(q,a)\). There are at most \(2q\xi/d\)
+choices for it, each admitting at most \(d\) residues \(p\bmod q\).
+As \(0<p<q\) and \(i\le N^{C_0}\), the divisor bound gives at most
+\(N^{1/2+o(1)}\) rows for this entry. Multiplying by \(NK\)
+still gives \(o(N^2)\). This proves (D) for every fixed cutoff \(AN\).
+
+Take the four products, parameters and weights in
+Lemma~\ref{lem:excess}. Put \(W_e=c_\tau w_e,\ B_e=c_\tau v_e\)
+in product \(\tau\). The pair bound and \eqref{ex:capacity} give
+\begin{equation}\label{main:pair}
+ \sum_e W_e\le 28,\qquad
+ \sum_{e\supset\{x,y\}}W_e\le168/N^2 .
+\end{equation}
+Indeed, first fix the first two rows, or in the second bound use
+all six ordered placements of \(x,y\). Consequently the failing
+triples cost at most \(168D/N^2=o(1)\) in actual weight. On the
+passing triples apply Proposition~\ref{prop:union} separately to
+each product with \(K_0=9\), then multiply back by \(c_\tau\).
+It follows that \(\sum_e(W_e-B_e)\le o(1)\), contradicting
+\eqref{ex:excess}.
+\end{proof}
+
+\input{tail.tex}
+
+\section{Many witnesses with actual integer labels}
+
+The following consequence retains the common time \emph{within} each
+triple. It makes no claim that different triples use the same time.
+
+\begin{corollary}\label{main:packing}
+Assume (D) and \(G_N(V)\to0\). For \(K=\lfloor N^{10^{-9}}\rfloor\)
+and any \(0\le\gamma_N\to0\), all sufficiently large \(N\) in the
+sequence admit at least \(N^2/200000\) triples with the following
+properties.
+\begin{enumerate}[leftmargin=*]
+\item No two triples share an unordered pair. Each has a positive
+measure of simultaneous hits at radius \(1/N\), with three distinct
+centres and \(H\le10^5N\).
+\item For each \(i\in V\) and each \(a\bmod i\), at most \(N/K\)
+of the triples with fastest row \(i\) pass at that entry at tolerance
+\(N^{-1+\gamma_N}\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If necessary take a subsequence on which this fails. Reduce to an
+actual subset of polynomial height as in the preceding proof. This
+preserves (D). A triple in the divided subset lifts to the original
+rows by replacing \(t\) by an inverse image under multiplication
+by \(f\). We can take the lift \(t/f\) on the real line, keeping the
+same integers and the same \(u,h,H\). Entries for an original row
+reduce modulo its divided speed. Hence it suffices to work in the
+divided subset.
+
+Take the subsequence and products of Lemma~\ref{lem:excess}, using
+\(W_e,B_e\) as in \eqref{main:pair}. For any lists of length at
+most \(K\), Proposition~\ref{prop:union} gives
+\[
+  \sum_{e\notin\mathcal U}(W_e-B_e)>0.0126
+\]
+eventually, since \eqref{ex:excess} has strict slack. This is uniform
+in the lists by selection of a violating sequence. Let \(u_e\) denote
+the part of \(W_e\) with \(H\le 10^5N\). By Lemma~\ref{lem:tail}
+the remaining part is at most \(B_e+15/(10^5N^3)\).
+There are at most \(N^3\) ordered triples in all four products, so
+\(\sum_{e\notin\mathcal U}u_e>0.012\).
+
+For each \(i\), take up to \(K\) entries greedily, maximising at each
+step the \(u_e\) mass of previously uncovered triples with fastest row
+\(i\) passing at that entry. Stop early only if no positive mass can
+be covered. This mass gain is nonincreasing, and the initial total
+for \(i\) is at most \(168/N\) by \eqref{main:pair} summed over a
+second row. Put \(u'_e=u_e\) on the remaining triples and zero
+elsewhere. Then
+\[
+ \sum_e u'_e>0.012,\qquad
+ \sum_{\substack{e\text{ with fastest row }i\\ e\text{ passes at }a}}
+               u'_e\le 168/(NK)\qquad(i\in V,\ a\bmod i).
+\]
+Independently sample each ordered triple with probability
+\(N^2u'_e/1024\), at most \(168/1024\). Retain a sampled triple only
+if no other sampled triple uses any of its three pairs. Conditional
+on selection, its probability of retention is at least
+\(1-504/1024\) by \eqref{main:pair}. The expected number retained
+therefore exceeds
+\[
+        \frac{0.012}{1024}(1-504/1024)N^2>N^2/200000 .
+\]
+For any \(i,a\) the count \(S\) before retention has mean
+at most \(168N/(1024K)\). The inequality
+\(\mathbb E[2^S]\le\exp(\mathbb ES)\) gives
+\(\Pr(S>N/K)\le\exp(-N/(2K))\). The number of tests is polynomial
+in \(N\). Even counting \(N^3\) lost triples on every bad outcome
+changes the expectation by \(o(1)\). The strict numerical margin
+therefore proves existence. A retained triple has \(u'_e>0\), which
+gives the required positive measure.
+\end{proof}
+
+\section{Plan of the volume estimate}
+
+In the remaining sections use the hypotheses of
+Proposition~\ref{prop:union}. The first two estimates below remove
+the zero determinant records. The next pair controls large \(Z\)
+using the primitive normal. We then describe the grid for small \(Z\),
+treat small common divisors and prove the operator bound for large
+ones. Each section restates the hypotheses needed for its estimate.
+Auxiliary letters are local to each argument. In particular, in the
+small-\(Z\) analysis \(r\) is a common divisor and \(D\) a signed
+determinant. Neither denotes the number of exceptions.
+
+\input{scale.tex}
+\input{power.tex}
+\input{raw.tex}
+\input{high.tex}
+\input{grid.tex}
+\input{first.tex}
+\input{operator.tex}
+
+\section{Large common divisors and the conclusion}
+
+\begin{lemma}\label{lem:larger}
+With the hypotheses of Proposition~\ref{prop:union} let
+\(\eta=10^{-8}\). For each \(e\in\mathcal U\) fix its first
+successful \(a\), set \(z=Z=i/g_0\) and take \(A=(a,a_j,a_k)\)
+as in Section~\ref{gr:section} before cyclic permutation. Put
+\[
+ \mathcal E_l=\{e\in\mathcal U:z\le N^{2+\eta},\
+                                r=\gcd(z,a)>N^{0.0002}\}.
+\]
+Then
+\begin{equation}\label{main:larger}
+ \sum_{e\in\mathcal E_l}\int_{\{\det(u,A,m)\ne0\}}
+                      \pi_e(t)\,dt
+             \le \sum_{e\in\mathcal E_l}v_e+o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Keep the fastest position fixed, and sum over its three possibilities
+at the end. Use the cyclic ordering and notation of
+Section~\ref{gr:section}. Write \(F=N^{1+2\eta}/r\).
+Only rows with
+\[
+ z\ge N/(6\xi),\qquad 1\le g,|D|\le N^{2\eta},\qquad
+                 1\le |U|,|B|\le F
+\]
+can contribute, by \eqref{gr:sizes}. Impose these restrictions,
+including the lower bound on \(z\), throughout the count.
+The charge \(1/(Nz)\) in \eqref{eq:gridinterval} is at most
+\(N^{-3+o(1)}\).
+
+We may discard records with \(|U|<N^{1-9\eta}/r\) or
+\(|B|<N^{1-9\eta}/r\). For the first condition fix \(i,a,k\)
+and \(g_0\mid i\), then \(g\mid P a_k-Qy\), a nonzero integer
+of polynomial size. Both divisor choices cost \(N^{o(1)}\).
+Each nonzero \(U\) permits at most \(r\) choices of \(b_x\) and
+hence of \(j\). Thus at most \(K N^{3-9\eta+o(1)}\) triples
+are involved, including the symmetric case. By Lemma~\ref{lem:single}
+their nonzero determinant mass is at most \(K N^{-9\eta+o(1)}=o(1)\).
+
+For all other triples we enlarge the count to full hits and drop the
+constraint on actual centres. At fixed \(i,a,g_0,g\) take the two
+separate lists of slower rows satisfying the auxiliary tests and
+membership in their prescribed sets. Enforce \(0<x,y<z\), the required
+divisibilities and component bounds on the respective lists. Retain
+only \(\gcd(U,B)=1\), \(\gcd(P,g)=1\) and \(\gcd(r,x,y)=1\).
+These conditions recover the exact \(g_0,g\) by \eqref{gr:primitive}.
+Allowing \(j=k\) here is harmless. We account for those volumes below.
+
+We still require earlier entries to fail whenever the parallelogram
+in Lemma~\ref{lem:first} has rank at most one. At fixed \(U,B,D_0\)
+all such decisions are determined by \(b_x,b_y\bmod D_0\). Indeed an
+earlier success of rank one requires \(m_*\mid D_0\).
+For each \(D_0\mid\gcd(r,D)\) split by these two residues,
+retaining whole pairs of residue classes. There are at most
+\(D_0^2\le N^{4\eta}\) classes. The exact equality
+\(D_0=\gcd(r,\Delta)\) and the remaining joint primitivity test
+will be enforced in \eqref{op:matrix}. We ignore earlier entries
+of rank two and will bound the extra mean separately.
+
+Fix \(e_z\in[-s_z,s_z]\) and \(U,B,D,D_0\). Subdivide the four
+parameters \(x/z,y/z,s_x,s_y\) into intervals of length at most
+\(N^{-2\eta}\), using \(O(N^{8\eta})\) boxes. In
+\eqref{eq:gridinterval} freeze these parameters at their left
+endpoints and add \(N^{-\eta}\) to both frozen widths.
+This includes every original point for sufficiently large \(N\),
+since \(|e_z|\le1\), and is contained in the test with the
+original parameters and widths \(s'_\ell=s_\ell+2N^{-\eta}\).
+In particular the quantities \(U/B,ND/(rB)\) are never rounded.
+Within a box we now have one interval for \(l+\theta\), with the
+actual phase for each pair as in \eqref{gr:phase}.
+
+Use the Erd\H{o}s--Tur\'an estimate underlying \eqref{fr:ET},
+retaining the sum of absolute Fourier sums weighted by \(1/\ell\)
+instead of bounding it by a logarithm times the maximum. Take
+\(R=\lfloor N^{12\eta}\rfloor\). At fixed \(i,a,g_0,g,D\)
+the number of ordered pairs summed over all the subdivisions
+is at most \(N^2\), because the coordinates and residue classes
+are unique. Thus the truncation error after integration and
+summation is
+\[
+ \ll N K N^{o(1)} N^{4\eta} N^{-3+o(1)}N^2/R
+       = K N^{-8\eta+o(1)}=o(1).
+\]
+For the harmonics the phase factor independent of \(b_x,b_y\)
+has absolute value one. The remaining matrix is precisely
+\eqref{op:matrix}. Each residue modulo \(r\) occurs at most once
+on a side for a fixed component, by the open interval of length
+\(r\) in Section~\ref{gr:section}. The separate restrictions,
+including the two residues modulo \(D_0\), are list weights of
+absolute value at most one. For every tuple of the box estimate
+enumerate the retained subdivisions in any order and pad with
+empty lists. This requires \(O(N^{12\eta})\) applications of
+Lemma~\ref{lem:box}, which permits the lists to vary with the tuple.
+Use \(M_1=M_2=F,\ J=N^{2\eta}\).
+
+At fixed \(i,a,g_0,g,e_z\) the harmonic contribution before the
+factor \(1/(Nz)\) is therefore at most
+\[
+ N^{12\eta+o(1)} r^{7/4} F^2 N^{2\eta}
+      =N^{2+18\eta+o(1)}r^{-1/4}.
+\]
+Here the divisor losses are \(N^{o(1)}\), using the explicit
+divisor estimate in the proof of Lemma~\ref{lem:box}.
+There are at most \(N K N^{2\eta+o(1)}\) outer choices,
+the integral has length at most two, and \(r>N^{0.0002}\).
+The resulting total is at most
+\[
+                 K N^{20\eta-0.00005+o(1)}=o(1).
+\]
+
+Finally sum the continuous lengths for each original triple and
+position of the current entry, reversing the enlargement with
+widths \(s'_\ell\) and extending the \(e_z\) interval accordingly.
+The common divisors are determined by these rows and that entry.
+Summing over nonzero \(D\) costs at most
+\(8s'_i s'_j s'_k/N^3\) by \eqref{eq:gridmean}. The width change
+costs \(O(KN^{-\eta})\) overall, and repeated rows cost \(O(K/N)\).
+A genuine first success occurs only once. Each extra occurrence
+has an earlier success \(\beta\) of rank two. For fixed
+\(i,a,g_0,g,\beta\) this restricts \(j\) to at most
+\(24Fr\xi=N^{2\eta+o(1)}\) choices by Lemma~\ref{lem:first}.
+Allowing all \(k\), the total number of extra occurrences is at
+most \(K^2N^{2+4\eta+o(1)}\). At cost \(O(N^{-3})\) each this
+is negligible. This proves \eqref{main:larger}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:union}]
+Assign the first successful entry to each \(e\in\mathcal U\)
+before observing the actual time. Lemma~\ref{lem:power} bounds
+the total weight with \(\det(u,A,m)=0\) by \(o(1)\).
+On the complement, \(h\cdot A\) is a nonzero integer, while
+\(|h\cdot A|\le 2H\xi\) follows by subtracting \((a/i)v\) from
+\(A\). Hence \(H\ge (2\xi)^{-1}=N^{1-o(1)}\).
+Apply Lemma~\ref{lem:high} to all passing triples with
+\(Z>N^{2+\eta}\) at once, with \(\eta=10^{-8}\). The restrictions
+on the weights only decrease the completion sums. On the other
+triples use Lemma~\ref{lem:smallr} for \(r\le N^{0.0002}\) and
+Lemma~\ref{lem:larger} otherwise. These three sets of triples are
+disjoint since the choice of entry is fixed. Their volume charges
+sum to precisely \(\sum_{e\in\mathcal U}v_e\). This proves
+\eqref{main:compare}.
+\end{proof}
+
+\section{Scope and review status}
+
+The auxiliary labels may depend on the entire table. The hypothesis
+requires their success on all triples away from a small set of pairs.
+There is no argument here producing these lists for arbitrary tables.
+The bound \(H\le10^5N\) in Corollary~\ref{main:packing} constrains a
+three-term relation through an actual integer vector. It supplies
+no bound of that order for \(L(i,j)\). A strict avoidance measure
+also leaves an endpoint problem when only equality is attainable.
+
+The analytic input for the small common divisor case is the
+bilinear estimate in \cite{DFI}. We use earlier project results
+in \cite{base,dispersed} at the stated locations. No assumption on
+zeros of Dirichlet \(L\)-functions or on the radical in the ABC
+problem is added here. The proof is a research draft. OpenAI models
+were used extensively in discovery, derivation, adversarial checking
+and writing. Project checks of individual estimates do not constitute
+external peer review or formal verification of this manuscript.
+No institutional endorsement is implied.
+
+\appendix
+\noindent The appendix gives a related estimate for unrestricted
+energies. It is independent of the choice of the lists and is not
+an additional hypothesis of Theorem~\ref{thm:lists}.
+\input{two.tex}
+
+\begin{thebibliography}{9}
+\bibitem{base}
+J.~Ren, \BaseFile{papers/main-paper.tex}{\emph{Arithmetic structure
+and height bounds in the Lonely Runner Conjecture}},
+research edition 2.0, 2026. Section references refer to this edition.
+
+\bibitem{dispersed}
+J.~Ren, \BaseFile{papers/dispersed.tex}{\emph{Triple dilation and
+dispersed speeds in the lonely runner problem}}, 2026.
+See Lemma~2.1 and the appendix.
+
+\bibitem{DFI}
+W.~Duke, J.~Friedlander and H.~Iwaniec,
+\href{https://www.math.ucla.edu/~wdduke/preprints/bilinear.pdf}
+{Bilinear forms with Kloosterman fractions},
+\emph{Invent. Math.} \textbf{128} (1997), 23--43, Theorem~2.
+
+\bibitem{ET}
+P.~Erd\H{o}s and P.~Tur\'an,
+On a problem in the theory of uniform distribution, I and II,
+\emph{Indag. Math.} \textbf{10} (1948), 370--378 and 406--413.
+\end{thebibliography}
+\end{document}

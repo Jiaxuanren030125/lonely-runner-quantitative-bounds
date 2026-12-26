@@ -1,0 +1,1002 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Short relations and integer coordinates for lonely runner speeds}
+\begin{document}
+\TitleNote{RESEARCH NOTE}
+  {Short relations and integer coordinates for lonely runner speeds}
+  {Short relations and integer coordinates\\[2pt]for lonely runner speeds}
+
+\begin{abstract}
+A near cover of the circle by the sets \(\|vt\|\le 1/N\) is called
+dispersed if only \(o(N^2)\) ordered pairs have reduced ratio of
+height at most \(BN\), for each fixed \(B\). We show that such a
+cover forces positive mass on triples for which a primitive integer
+relation of size at most \(3\cdot10^6N\) annihilates both the speeds
+and their nearest integers at the time of the hit. The relation can
+vary with time. We then give two sufficient conditions for strict
+avoidance to have lower limiting measure greater than
+\(3.28\cdot10^{-6}\). One uses integer vectors of arbitrary dimension
+preserving short relations on at most three rows. The other treats
+speeds given by a linear form on a planar box and measures the saving
+in additive energy relative to the area of the box. Neither result
+requires a bound on the original speeds.
+\end{abstract}
+
+\section{Results and conventions}\label{coord:results}
+
+Let \(N\ge3\) be an integer and \(V\) a set of \(n\le N\) distinct
+positive integers. These are speeds relative to a stationary runner,
+so there are \(n+1\) runners and they all start together. Use
+probability Lebesgue measure on \(\mathbb T=\mathbb R/\mathbb Z\).
+Write \(\|x\|\) for distance to the nearest integer, and set
+\[
+ G_N(V)=\Pr_t\{\|vt\|>1/N\text{ for all }v\in V\},
+ \qquad L(i,j)=\frac{\max(i,j)}{\gcd(i,j)}.
+\]
+A \emph{near cover} is a sequence with \(N\to\infty\) and
+\(G_N(V)\to0\). The Lonely Runner Conjecture at \(N=n+1\) allows
+equality at distance \(1/N\). For instance, \(1,\ldots,N-1\)
+give \(G_N=0\) by the spacing of \(0,t,\ldots,(N-1)t\) on the
+circle, yet attain the threshold at \(t=1/N\).
+
+Neither \(\max V\) nor \(\gcd V\) is restricted. A row means one
+speed \(v\) and the arcs centred at the integer multiples of \(1/v\).
+All asymptotic statements concern sequences as \(N\to\infty\).
+Pairs and triples are ordered, with distinct rows unless stated
+otherwise. We use the dispersion condition of \cite{dispersed},
+\begin{equation*}\tag{D}\label{coord:disp}
+    \#\{(i,j)\in V^2:i\ne j,\ L(i,j)\le BN\}=o(N^2)
+                   \quad\text{for every fixed }B>0 .
+\end{equation*}
+
+\subsection{Three rows at a common time}
+
+Choose \(0\le s_v\le1\) for each \(v\in V\). Write
+\[
+  m=\frac{2}{N}\sum_{v\in V}s_v.
+\]
+A hit has \(|vt-m_v|\le s_v/N\), where \(m_v=m_v(t)\) is the
+nearest integer for a common real lift of \(t\). Its centre is
+\(m_v/v\bmod 1\). We omit arcs of zero length, a change on a null
+set. Consider measurable weights \(0\le\pi_e(t)\le1\) indexed by
+ordered triples \(e=(i,j,k)\). They are supported on simultaneous
+hits with three distinct centres. A \emph{completion bound} \(K_0\)
+means that at each time, after any two positions and their rows
+are fixed, the sum over the remaining row is at most \(K_0\).
+Write
+\[
+ \mathcal W(\pi)=\sum_e\int_{\mathbb T}\pi_e(t)\,dt.
+\]
+For a property of the triple and the time, write
+\(\mathcal W(\pi\,;\,\cdot)\) for the integral restricted to that
+property.
+
+At a positive weight put
+\begin{equation}\label{coord:normal}
+ u=\frac{(i,j,k)}{\gcd(i,j,k)},\qquad
+ \boldsymbol m=(m_i,m_j,m_k),\qquad
+ u\times\boldsymbol m=J h,\quad H=\|h\|_\infty ,
+\end{equation}
+where \(J\) is the positive gcd of the three components of the
+cross product and \(h\) is primitive. Each component of the cross
+product is proportional to a difference of two real centres.
+These differences are nonzero under the support assumption and
+all have absolute value less than one.
+A common integral time shift adds a multiple of \(u\) to
+\(\boldsymbol m\). Thus \(h\) is well defined at each hit and
+\[
+                h\cdot(i,j,k)=h\cdot\boldsymbol m=0 .
+\]
+The height \(H\) measures these coefficients. Pair height \(L\)
+measures a reduced ratio of speeds.
+
+Let
+\begin{equation}\label{coord:q}
+   q=\frac{7}{18},\qquad
+   \Delta(a)=\sum_{v\in V}v\min\{a,2/(Nv)\}\quad(a\ge0).
+\end{equation}
+When \(2n/N>q\), there is a unique \(a>0\) with \(\Delta(a)=q\),
+since the function increases strictly until it reaches \(2n/N\).
+Remove \(a/2\) from each end of every arc of the original cover,
+discarding arcs of nonpositive length. The resulting parameters
+are
+\begin{equation}\label{coord:span}
+       s_v=(1-Nva/2)_+,\qquad m=2n/N-q ,
+\end{equation}
+where \(x_+=\max(x,0)\). At each centre keep only the slowest
+active row. If \(C=C(t)\) distinct centres are active, put weight
+\(\min\{1,7/(C-2)\}\) on every ordered triple of their representatives
+when \(C\ge3\), and put zero on all other triples. Denote these
+weights by \(\pi^*\). They have completion bound seven.
+
+\begin{theorem}[A necessary relation at a near cover]\label{coord:extract}
+Assume \eqref{coord:disp} and \(G_N(V)\to0\). Then \eqref{coord:span}
+is defined for all sufficiently large \(N\), and
+\begin{align}
+ \mathcal W(\pi^*)&\ge m^3+\frac{817}{40824}-o(1),\label{coord:gain}\\
+ \mathcal W(\pi^*\,;\,H\le3\cdot10^6N)&>0.010
+                          \quad\text{for all sufficiently large }N .
+                          \label{coord:mass}
+\end{align}
+\end{theorem}
+
+The same ordered triple may contribute different \(h\)'s at different
+times. Under the additional hypothesis \(E_+(V)=o(N^3)\),
+Proposition~\ref{coord:many} gives a consequence for the number of
+distinct lattices seen by a positive proportion of row pairs.
+
+\subsection{Two coordinate criteria}
+
+For a finite set \(U\) of integer vectors, \(E_+(U)\) counts ordered
+solutions of \(u_1+u_2=u_3+u_4\) in \(U^4\), allowing repetition.
+This includes \(E_+(V)\) in dimension one. In the two criteria
+below, the bound on the number of rows on a line is uniform over
+all real lines through the origin. Put
+\begin{equation}\label{coord:constant}
+ c_*=\left(\sqrt{\frac{40/7-(2-q)^3}{20}}-\frac{q}{\sqrt2}\right)^2
+            >3.28\cdot10^{-6}.
+\end{equation}
+
+\begin{theorem}[Integer coordinates]\label{coord:model}
+Suppose that for some fixed \(C_0,\delta>0\) there are distinct
+nonzero vectors \(U_v\in\mathbb Z^d\), one for each \(v\in V\), with
+\(d=d_N\ge1\) arbitrary. Assume that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\|U_v\|_\infty\le N^{C_0}\), and every line through the
+origin contains \(o(N)\) of the vectors.
+\item \(E_+(\{U_v:v\in V\})\ll N^{3-\delta}\).
+\item There is \(T=T_N\) with \(T/N\to\infty\) such that for each
+\(S\subseteq V\), \(|S|\le3\), and integers \(|b_v|\le T\),
+\begin{equation}\label{coord:transfer}
+     \sum_{v\in S} b_v v=0\quad\Longrightarrow\quad
+                       \sum_{v\in S} b_v U_v=0 .
+\end{equation}
+\end{enumerate}
+Then \eqref{coord:disp} holds. For every choice of the widths and
+weights above with fixed completion bound \(K_0\),
+\begin{equation}\label{coord:volume}
+                \mathcal W(\pi)\le m^3+o(1).
+\end{equation}
+Consequently \(\liminf_{N\to\infty}G_N(V)\ge c_*\).
+\end{theorem}
+
+The implication in \eqref{coord:transfer} is one way. For example,
+suppose \(v=U_v\cdot A\) for a vector \(A\) admitting no nonzero
+integral relation of sup norm at most \(3TN^{C_0}\). Then
+\(\sum_{v\in S}b_vU_v\) lies in this range, and its dot product
+with \(A\) vanishes for every speed relation under consideration.
+Thus the coordinate sum vanishes.
+
+\begin{theorem}[Planar boxes]\label{coord:plane}
+Suppose \(v=A x_v+B y_v\), where \(A,B\in\mathbb Z\) are coprime,
+\(U_v=(x_v,y_v)\in\mathbb Z^2\), \(|x_v|\le P\), \(|y_v|\le Q\),
+and \(P,Q\) are positive integers. The parameters may vary with
+\(N\). Assume that every line through the origin contains \(o(N)\)
+of the \(U_v\), and that for some fixed \(\delta>0\),
+\begin{equation}\label{coord:planehyp}
+  K=\frac{PQ}{N}\longrightarrow\infty,\qquad
+  F=\frac1N\max\!\left(\frac{|B|}{P},\frac{|A|}{Q}\right)
+              \longrightarrow\infty,\qquad
+  E_+(V)\ll N^3 K^{-\delta}.
+\end{equation}
+Then \eqref{coord:disp} and \eqref{coord:volume} hold with the same
+scope for the weights, and \(\liminf_{N\to\infty}G_N(V)\ge c_*\).
+\end{theorem}
+
+The saving in \eqref{coord:planehyp} can be smaller than any fixed
+power of \(N\). When \(K=o(N)\), it suffices to check the line
+condition on the two axes. Every other line contains at most
+\(2\min(P,Q)\le 2\sqrt{KN}=o(N)\) nonzero lattice points in the box.
+
+The proof uses one estimate from \cite{dispersed} on two rows with
+gcd restrictions. We give the exit argument for arcs that can
+disappear under shortening and recall the single-triple section
+calculation from \cite{base}. Together these put the excess in
+\eqref{coord:gain} on actual relations of linear size. The same
+calculation bounds the part of \(\mathcal W(\pi)\) with large \(H\)
+by one sum of volumes and an explicit error. For small \(H\),
+\eqref{coord:transfer} gives congruences involving just two integer
+labels. We count the possible congruences before summing over
+completions.
+
+\section{Shortening the arcs}\label{coord:shortening}
+
+\subsection{An estimate based on the last exit}
+
+The following inequality applies to every shortening time \(a\),
+including values at which some arcs vanish. Its conclusion uses
+only \eqref{coord:disp}.
+
+\begin{lemma}\label{coord:exit}
+Let \(P_a\) be the probability that no shortened arc contains
+a uniform time. For every fixed \(b>0\), uniformly in \(a\ge0\),
+\begin{equation}\label{coord:exitineq}
+    P_a\le (1+1/b)G_N(V)+(1+b)\Delta(a)^2/2+o_b(1)
+\end{equation}
+along any sequence satisfying \eqref{coord:disp}.
+\end{lemma}
+
+\begin{proof}
+Work on the real line with every integral translate of each arc.
+For a row \(v\) put \(\ell_v=2/(Nv)\) and
+\(a_v=\min(a,\ell_v)\). Translate the time by \(a/2\).
+Then \(P_a\) is the probability that no one original arc contains
+all of \([t,t+a]\). Endpoints may be ignored.
+
+If \(t\) itself is uncovered, the cost is \(G_N(V)\).
+Otherwise, among all arcs containing \(t\), take one whose right
+endpoint is latest, breaking ties by a fixed row order. Call this
+arc \(I=[L_I,R_I]\) and its row \(v\). On the event being estimated,
+\[
+        0<u=R_I-t<a_v,\qquad t'=R_I+bu .
+\]
+The map \(t\mapsto t'\) commutes with translation by one and is
+piecewise affine of slope \(-b\), with finitely many pieces per
+period. If \(t'\) is uncovered, translate each preimage and the
+corresponding arcs by an integer so that the real images agree.
+Charge just the preimage with largest \(R_I\) to the uncovered
+set. Equal right endpoints give the same preimage. By the slope,
+this charge costs at most \(G_N(V)/b\).
+
+Every remaining preimage has a second arc \(I'=[L_{I'},R_{I'}]\),
+of row \(w\), as follows. If \(t'\) is covered, choose any arc
+containing it. Otherwise take the arc of the later exit at the
+same image. In both cases \(R_{I'}>R_I\), so \(L_{I'}>t\)
+by the choice of \(I\). In the second case
+\(t'=R_{I'}+bu'\) with \(0<u'<\ell_w\). Hence in both cases
+\begin{equation}\label{coord:leftend}
+             \max\{t,t'-(1+b)\ell_w\}\le L_{I'}\le t'.
+\end{equation}
+The real centres differ, since concentric arcs with the second
+right endpoint later would have \(L_{I'}\le L_I\).
+
+For each fixed ordered pair of rows \(v,w\), including \(v=w\),
+we bound the measure by summing over all distinct real centres
+satisfying \eqref{coord:leftend}. Write \(x=L_{I'}-R_I\).
+The allowed length in \(u\) is bounded by
+\[
+ D_{vw}(x)=
+ \left[
+   \min\!\left(a_v,\frac{x+(1+b)\ell_w}{b}\right)
+       -\max(0,-x,x/b)
+ \right]_+ .
+\]
+Indeed the inequalities are \(0\le u\le a_v\),
+\(-u\le x\le bu\), and \(x\ge bu-(1+b)\ell_w\).
+For fixed \(u\), the interval of \(x\)'s has length
+\((1+b)\min(u,\ell_w)\). Thus
+\begin{equation}\label{coord:kernel}
+             \int_{\mathbb R}D_{vw}(x)\,dx
+                   =(1+b)\int_0^{a_v}\min(u,\ell_w)\,du .
+\end{equation}
+Positive superlevel sets of \(D_{vw}\) are intervals since the
+expression inside the positive part is concave. Its maximum is
+at most \(\min(\ell_v,(1+b)\ell_w/b)\).
+
+With \(g=\gcd(v,w)\), the centre differences are
+\(jg/(vw)\) for \(j\in\mathbb Z\), each with \(g\) representatives
+modulo simultaneous integer translation. This follows by solving
+the linear equation in the two integer numerators. Solutions at a
+given difference vary by multiples of \((v/g,w/g)\), whereas
+translation by one changes them by \((v,w)\).
+Summing the lengths over translates unfolds a one-period
+integral to the real line. Thus the row pair costs at most
+\[
+      g\sum_{j\ne0}D_{vw}\!\left(\frac{jg}{vw}
+                                      -\frac{\ell_v+\ell_w}{2}\right).
+\]
+If a term contributes, the spacing \(g/(vw)\) is at most
+\((\ell_v+\ell_w)/2+\max(1,b)a_v\), so
+\(g\ll_b\max(v,w)/N\). In this case we may insert the missing
+zero term for an upper bound. Counting mesh points in each
+superlevel interval gives at most its length divided by the
+spacing, plus one. Consequently the cost is at most
+\[
+     vw\int_{\mathbb R}D_{vw}(x)\,dx
+                     +O_b\!\left(\frac1{N L(v,w)}\right),
+\]
+where \(L(v,v)=1\). For pairs with no contributing term only
+the main term is needed. For every other pair the error is
+\(O_b(N^{-2})\) by the spacing condition above. Those with
+\(L(v,w)>BN\) have total error \(O_b(1/B)\). The remaining pairs
+give \(o_b(1)\) at each fixed \(B\), by \eqref{coord:disp} and
+the \(O(N)\) diagonal pairs. Let \(B\) tend to infinity after
+taking the limit in \(N\).
+
+Finally \(\Delta'(u)=\sum_{\ell_v>u}v\) almost everywhere.
+Equation~\eqref{coord:kernel} gives
+\[
+ \sum_{v,w}vw\int_{\mathbb R}D_{vw}(x)\,dx
+       =(1+b)\int_0^a \Delta'(u)\Delta(u)\,du
+       =(1+b)\Delta(a)^2/2 .
+\]
+Adding the two costs for uncovered times proves
+\eqref{coord:exitineq}.
+\end{proof}
+
+\subsection{Counting one row per centre}
+
+At a rational centre of reduced denominator \(d\), the candidate
+speeds are precisely the multiples of \(d\) in \(V\). The time
+radii \((1/(Nv)-a/2)_+\) decrease with \(v\). Whenever an arc
+there is active, the slowest candidate is active. For a fixed row
+\(v\), the test for being that candidate at \(m_v/v\) therefore
+depends only on \(\gcd(m_v,v)\).
+
+We use the filtered pair estimate of \cite[Lemma~2.1 and
+Appendix~A]{dispersed}. In the special case needed here, under
+\eqref{coord:disp}, set
+\[
+  Y_v(t)=\sum_{r\in\mathbb Z}f_v(r)
+                  \mathbf 1_{[-s_v,s_v]}(N(vt-r)),
+\]
+where \(0\le f_v(r)\le1\) depends only on \(\gcd(r,v)\).
+If \((Y_vY_w)_{\ne}\) omits summands with equal real centres,
+the estimate is
+\[
+       \sum_{v\ne w}
+       \left|\mathbb E(Y_vY_w)_{\ne}
+                     -\mathbb E Y_v\,\mathbb E Y_w\right|=o(1)
+\]
+uniformly in the filters and the widths. Here the filters are
+the representative tests above. Equal centres modulo one among
+simultaneous hits are equal as real centres, and two distinct
+representatives have distinct centres. Each row has mean at
+most \(2/N\), so the sum of squared row means is at most \(4/N\).
+Writing \(\lambda=\mathbb E C\), we obtain
+\begin{equation}\label{coord:factorial}
+                  \mathbb E[C(C-1)]=\lambda^2+o(1).
+\end{equation}
+No estimate for the difference between \(\lambda\) and \(m\)
+is required.
+
+For integer \(z\ge0\) the inequality
+\[
+ A_7(z):=z(z-1)\min\{(z-2)_+,7\}
+          \ \ge\ 7z(z-1)-20(z-1)_+
+\]
+has difference \((z-1)(z-4)(z-5)\) for \(2\le z\le9\).
+The other cases follow by substitution. At a common time the
+weights \(\pi^*\) sum to \(A_7(C)\). Since
+\(\mathbb E(C-1)_+=\lambda-1+P_a\), \eqref{coord:factorial} yields
+\begin{equation}\label{coord:scalar}
+ \mathcal W(\pi^*)\ge
+       7(\lambda-10/7)^2+40/7-20P_a-o(1).
+\end{equation}
+
+For a dispersed near cover, \(2n/N\ge1-G_N(V)>q\) eventually.
+Take \(a\) from \eqref{coord:span}. In \eqref{coord:exitineq} first
+take the upper limit in \(N\) at fixed \(b\), then let \(b\)
+decrease to zero. This gives \(\limsup P_a\le q^2/2\). As
+\(m\le2-q\), \eqref{coord:scalar} proves \eqref{coord:gain} by
+\[
+             40/7-10q^2-(2-q)^3=817/40824.
+\]
+
+\begin{corollary}\label{coord:avoid}
+Suppose \eqref{coord:disp} holds and
+\(\mathcal W(\pi^*)\le m^3+o(1)\) on the indices where \(2n/N>q\).
+Then \(\liminf G_N(V)\ge c_*\).
+\end{corollary}
+\begin{proof}
+When \(2n/N\le q\), the union bound gives \(G_N(V)\ge1-q\).
+On the other indices \eqref{coord:scalar} gives
+\[
+ P_a\ge \rho_*-o(1),\qquad \rho_*=\frac{40/7-(2-q)^3}{20}
+                            =\frac{62557}{816480}>\frac{q^2}{2}.
+\]
+Equation~\eqref{coord:exitineq} now bounds the lower limit of
+\(G_N(V)\) on these indices by
+\[
+           \frac{b\rho_*}{1+b}-\frac{bq^2}{2}
+\]
+from below, for every fixed \(b>0\).
+Taking \(b=\sqrt{2\rho_*}/q-1\) gives \(c_*\). Already
+\(b=659/100000\) gives
+\(1351389553/410930301600000>3.28\cdot10^{-6}\).
+\end{proof}
+
+\section{The cost of a large actual relation}\label{coord:large}
+
+We recall the geometric estimate in \cite[Lemma~30.4]{base}. We
+give the calculation to specify the roles of the shortest relation
+of the speeds and the primitive vector at the actual time.
+
+\begin{lemma}[One triple]\label{coord:section}
+Fix a triple \(e\) and the primitive velocity \(u\) in
+\eqref{coord:normal}. Put \(X=\|u\|_2\). Let \(p\) be a shortest
+nonzero integer vector in \(u^\perp\) in Euclidean norm and put
+\(R=\|p\|_2\). Let \(B_e\) be the simultaneous hit event for the
+three rows at the given widths, without a centre restriction.
+Then \(R^2\le2X/\sqrt3\) and
+\begin{align}
+ \Pr(B_e,\ p\cdot\boldsymbol m\ne0)
+       &\le \frac{8s_i s_j s_k}{N^3}+\frac{12R}{N^2X},
+                   \label{coord:off}\\
+ \Pr(B_e,\ p\cdot\boldsymbol m=0,\ \text{three distinct centres})
+       &\le \frac{4\sqrt3}{N^2R} .\label{coord:on}
+\end{align}
+\end{lemma}
+\begin{proof}
+The common gcd of the triple can be absorbed into the time
+variable, preserving uniform measure. Changing the lift of the
+new time adds a multiple of \(u\) to the integer labels. Equality
+of real centres is preserved by scaling, and in both descriptions
+simultaneous hits have real centres less than one apart.
+
+Project \(\mathbb Z^3\) orthogonally onto \(u^\perp\).
+The projected lattice has covolume \(1/X\), as one sees by
+completing \(u\) to a unimodular basis and computing its volume
+using the other two projected vectors. Its dual consists of the
+integer vectors in \(u^\perp\), since the inner products there
+with the projected coordinate vectors give the original
+coordinates. The shortest vector \(p\) is primitive. Complete it
+to a basis of this dual lattice and subtract an integer multiple
+of \(p\) from the second vector so its component along \(p\)
+has length at most \(R/2\). The second vector still has length
+at least \(R\), hence its component perpendicular to \(p\)
+has length at least \(\sqrt3 R/2\). The dual covolume \(X\)
+gives the asserted bound on \(R\). For the two probability
+bounds we may suppose all three widths are positive, since
+otherwise both events have measure zero.
+
+Use orthonormal coordinates \((x,y)\) on the projection plane,
+with first axis \(p/R\). Projected points have \(x=j'/R\) for
+\(j'=p\cdot\boldsymbol m\in\mathbb Z\). Primitivity gives every
+such level. At each level the \(y\)'s form a translate of a lattice
+of step \(R/X\), by the covolume calculation. Let \(f(x,y)\) be
+the length of the chord parallel to \(u\) through \((x,y)\) in
+the box
+\[
+          \mathcal B=\prod_{v\in e}[-s_v/N,s_v/N],
+\]
+with a missing chord assigned zero length. Each projected lattice
+point contributes \(f(x,y)/X\) to the probability. Indeed, its
+integer lifts differ by multiples of \(u\), so the corresponding
+time integrals over one period join to an integral on the whole
+line. Reflection through the origin preserves the chord lengths.
+
+At fixed \(x\), the positive superlevel sets of \(f(x,\cdot)\)
+are intervals by convexity. Write \(J_0(x)=\int_{\mathbb R} f(x,y)\,dy\).
+Counting lattice points in each superlevel interval bounds the
+sum of chord lengths at \(x=j'/R\) by
+\[
+                (X/R)J_0(j'/R)+2\sqrt3/N ,
+\]
+where the error is the diameter bound for the box.
+The section area \(J_0\) is even and nonincreasing on
+\([0,\infty)\). Indeed it is the convolution density obtained by
+projecting the three interval measures onto the \(p/R\) axis,
+with an atom at zero for any zero component. Symmetric decreasing
+densities retain this property under convolution, by writing them
+as integrals of centred interval indicators and comparing
+intersection lengths. Hence
+\[
+    \sum_{j'\ne0}J_0(j'/R)\le R\int_{\mathbb R}J_0(x)\,dx
+               =R\,\frac{8s_i s_j s_k}{N^3}.
+\]
+There are at most \(2\sqrt3 R/N\) nonzero levels meeting the box.
+After division by \(X\) this gives \eqref{coord:off}.
+
+At level zero the projected origin gives coincident centres.
+Its omission leaves two right-endpoint sums for the even,
+unimodal function \(f(0,\cdot)\). Their contribution after
+division by \(X\) is at most \(J_0(0)/R\). At least one component
+of \(p/R\) has magnitude at least \(1/\sqrt3\). Projecting the
+central section along that coordinate shows
+\(J_0(0)\le4\sqrt3/N^2\), proving \eqref{coord:on}.
+\end{proof}
+
+\begin{proposition}\label{coord:high}
+For every real \(B>0\) and all the weights in
+Section~\ref{coord:results}, even without a completion bound,
+\begin{equation}\label{coord:tail}
+   \mathcal W(\pi\,;\,H>BN)
+       \le m^3+\mathcal E(B),\qquad
+   \mathcal E(B)=12\sqrt{\frac{2\sqrt2}{\sqrt3 B}}
+                                  +\frac{4\sqrt3}{B}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+If a triple contributes, then at such a time
+\[
+ BN<H\le
+  \|u\times(\boldsymbol m-t(i,j,k))\|_\infty
+                  \le\sqrt2 X/N .
+\]
+For each component of the cross product this uses just two
+coordinates of the error vector. Thus \(X>BN^2/\sqrt2\).
+In \eqref{coord:off} this gives
+\[
+       \frac{12R}{N^2 X}
+              \le\frac{12}{N^3}\sqrt{\frac{2\sqrt2}{\sqrt3 B}} .
+\]
+On the other level \(p\cdot\boldsymbol m=0\), the vectors
+\(u,\boldsymbol m\) are independent because the centres differ.
+Both \(p\) and \(h\) are primitive and perpendicular to them,
+so \(p=\pm h\). If this level contributes, then \(R>BN\)
+and \eqref{coord:on} is at most \(4\sqrt3/(BN^3)\).
+These two estimates charge the volume only once per ordered
+triple even when \(h\) varies. Summing the errors over at most
+\(N^3\) triples and extending the volume sum to repeated rows
+gives \eqref{coord:tail}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{coord:extract}]
+We proved \eqref{coord:gain} in Section~\ref{coord:shortening}.
+Applying \eqref{coord:tail} to \(\pi^*\) and subtracting gives
+\[
+    \liminf_{N\to\infty}\mathcal W(\pi^*\,;\,H\le BN)
+                         \ge 817/40824-\mathcal E(B).
+\]
+For \(B=3\cdot10^6\) the error is at most
+\(12\sqrt{1.64/B}+6.96/B<0.009\).
+Since \(817/40824>0.020\), this proves \eqref{coord:mass}.
+\end{proof}
+
+\section{Lattices for pairs of integer labels}\label{coord:lattice}
+
+For the congruence estimate in \cite[Section~25]{base}, the
+multiplicity of the common integer translates is essential.
+We give the argument for an arbitrary finite-index sublattice
+of \(\mathbb Z^2\).
+
+\begin{lemma}\label{coord:pair}
+Let \(\Lambda\subseteq\mathbb Z^2\) have index \(r\) and contain
+\((i,j)\). Then
+\[
+ \Pr\!\left(
+ \begin{array}{c}
+     \|it\|,\|jt\|\le1/N,\quad (m_i,m_j)\in\Lambda,\\
+     m_i/i\ne m_j/j\bmod 1
+ \end{array}\right)\le\frac4{rN^2}.
+\]
+\end{lemma}
+\begin{proof}
+Let \(p\) be the generator of \(\Lambda\cap\mathbb R(i,j)\)
+on the positive ray through \((i,j)\). Write
+\((i,j)=\alpha p\) with \(\alpha\) a positive integer.
+Since \(p\) is primitive in
+\(\Lambda\), it extends to a basis \(p,z\) with \(\det(p,z)=r\).
+For \((m_i,m_j)=a p+b z\) the signed centre difference
+\(m_j/j-m_i/i\) equals \(\alpha br/(ij)\). For each fixed
+\(b\ne0\) there are \(\alpha\) classes modulo simultaneous
+integral translation, according to \(a\bmod\alpha\). The condition
+\((i,j)\in\Lambda\) ensures invariance under this translation.
+
+Let \(f(x)\) be the overlap length of intervals of radii
+\(1/(Ni),1/(Nj)\) whose centres differ by \(x\). The function
+is even, nonincreasing on the positive half-line, and has
+integral \(4/(N^2ij)\). Unfolding the classes over one period
+and using right-endpoint sums bounds the probability by
+\[
+       \alpha\sum_{b\ne0} f(\alpha br/(ij))
+           \le \frac{ij}{r}\int_{\mathbb R} f(x)\,dx
+           =\frac4{rN^2}.
+\]
+\end{proof}
+
+In particular, a set of \(o(N^2)\) ordered pairs accounts for
+\(o(1)\) total weight in any two fixed positions, by taking
+\(r=1\) and using the completion bound \(K_0\) at each time.
+This also permits the omission of all triples touching \(o(N)\)
+rows in an upper bound.
+
+\begin{lemma}\label{coord:energy}
+Let \(U\) be a set of at most \(N\) distinct integer vectors
+and \(b_1,b_2,b_3\) nonzero integers. The number of ordered
+solutions in \(U^3\) of \(b_1u_1+b_2u_2+b_3u_3=0\) is at most
+\(\sqrt{N E_+(U)}\).
+\end{lemma}
+\begin{proof}
+Write \(f\) for the representation function of
+\(b_1U+b_2U\). Then \(\sum f^2\) is the inner product of the
+difference representation functions of \(b_1U\) and \(b_2U\),
+by reversing the second difference. Each function has squared
+norm \(E_+(U)\), since nonzero integral dilation is injective.
+Cauchy--Schwarz gives \(\sum f^2\le E_+(U)\). Apply it again to
+sum \(f\) over the distinct elements of \(-b_3U\).
+\end{proof}
+
+\begin{proposition}[Distinct lattices at a near cover]\label{coord:many}
+Under the hypotheses of Theorem~\ref{coord:extract}, assume in
+addition that \(E_+(V)=o(N^3)\). There is \(R_0=R_0(N)\to\infty\)
+with the following property. For each ordered pair \(i,j\), take
+all third rows \(k\) and all \(h\) occurring on a set of positive
+\(\pi^*_{(i,j,k)}\)-integral with
+\[
+                R_0<|h_k|=H\le3\cdot10^6N .
+\]
+Here and below \(h_i,h_j,h_k\) denote the components in the
+corresponding positions. Form the family \(\mathcal L_{ij}\)
+of distinct lattices
+\begin{equation}\label{coord:family}
+      \Lambda=\{(x,y)\in\mathbb Z^2:
+                       h_i x+h_j y\equiv0\bmod |h_k|\}.
+\end{equation}
+With \(c=5\cdot10^{-5}\), for all sufficiently large \(N\) at least
+\(cN^2\) ordered pairs satisfy
+\begin{equation}\label{coord:sum}
+        \sum_{\Lambda\in\mathcal L_{ij}}[\mathbb Z^2:\Lambda]^{-1}\ge c .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose \(R_0\to\infty\) slowly enough that
+\(R_0^3\sqrt{E_+(V)/N^3}\to0\). There are \(O(R_0^3)\) possible
+vectors \(h\) with \(H\le R_0\). Lemma~\ref{coord:energy} bounds
+the number of speed triples for each of them. Applying
+Lemma~\ref{coord:pair} with \(r=1\) to each triple gives a total
+of \(o(1)\) in this range.
+
+For each remaining contribution in \eqref{coord:mass}, choose
+a position of largest absolute coefficient, breaking ties by
+position. Permute that position to the end, keeping the order
+of the other two. The representative weight is invariant under
+permutation, and a sign change of the normal makes no change
+to \eqref{coord:family}. Thus apart from a null set, the first
+two rows and their actual integer labels belong to one of the
+lattices in \(\mathcal L_{ij}\). Primitivity gives index
+\(|h_k|\), since the linear form maps onto the full residue group.
+
+For one choice of the largest position and a fixed pair, first take
+the union of the lattice events. The integral over all completions
+is at most
+\[
+   \frac{4\cdot7}{N^2}
+       \min\left(1,\sum_{\Lambda\in\mathcal L_{ij}}
+                           [\mathbb Z^2:\Lambda]^{-1}\right)
+\]
+by the pointwise bound and Lemma~\ref{coord:pair}.
+If fewer than \(cN^2\) pairs satisfied \eqref{coord:sum}, summing
+over all pairs and the three positions would give at most
+\(3\cdot4\cdot7\cdot2c=0.0084\), contradicting \eqref{coord:mass}
+after the \(o(1)\) loss.
+\end{proof}
+
+\begin{remark}
+For a pair satisfying \eqref{coord:sum}, some interval of indices
+\((2^\ell R_0,2^{\ell+1}R_0]\), with \(\ell\ge0\) integral,
+contains at least \(c\,2^\ell R_0/(2(\ell+1)^2)\) distinct
+lattices in the family. Otherwise the reciprocal sum would be
+at most \((c/2)\sum_{\ell\ge0}(\ell+1)^{-2}<c\).
+If \(\gcd(i,j)=1\), there is at most one lattice of each index
+containing \((i,j)\). Indeed the quotient of \(\mathbb Z^2\) by
+\(\mathbb Z(i,j)\) is then infinite cyclic, with a unique subgroup
+of each finite index.
+\end{remark}
+
+\section{Using short relations in the coordinate model}\label{coord:short}
+
+We prove an elementary lattice rule common to both coordinate
+criteria. The integer labels in this rule always come from the
+original speeds at their actual time.
+
+\subsection{A lattice determined before the third row is known}
+
+Suppose the nonzero vectors \(U_v\in\mathbb Z^d\) satisfy
+\eqref{coord:transfer} with \(T/N\to\infty\). If \(L(i,j)\le BN\)
+for fixed \(B\), then for large \(N\) the relation with coefficients
+\(j/\gcd(i,j),-i/\gcd(i,j)\) is preserved. Thus \(U_i,U_j\)
+are collinear. If each line contains \(o(N)\) vectors, the number
+of ordered collinear pairs is \(o(N^2)\), by summing the sizes
+of the corresponding line classes over their first rows.
+This proves \eqref{coord:disp}. Lemma~\ref{coord:pair} and the
+completion bound allow us to discard all triples containing such
+a collinear pair at total cost \(o(1)\).
+
+To prove \eqref{coord:volume} it now suffices, by
+Proposition~\ref{coord:high} with \(B=T/N\), to show that
+\begin{equation}\label{coord:toshow}
+                    \mathcal W(\pi\,;\,H\le T)=o(1).
+\end{equation}
+Here the discarded collinear pairs may be omitted throughout.
+Whenever an actual normal is counted in \eqref{coord:toshow},
+it satisfies
+\begin{equation}\label{coord:shortrelations}
+       h_iU_i+h_jU_j+h_kU_k=0,\qquad
+       h\cdot(i,j,k)=h\cdot\boldsymbol m=0 .
+\end{equation}
+The first equality follows from the second by the one-way
+implication \eqref{coord:transfer}.
+
+For every noncollinear pair \(U_i,U_j\), fix one nonzero two-column
+minor \(\Delta_{ij}\) of the matrix with these two rows.
+Fix an integral linear form on the coordinates and denote its
+values by \(w_v\). We use it on rows where \(w_v\ne0\) and allow
+equal values on different rows. For \(e=(i,j,k)\) define
+\[
+  g_{ij}=\gcd(w_i,w_j),\qquad g_e=\gcd(w_i,w_j,w_k),\qquad
+  d_k=\frac{g_{ij}}{g_e},\qquad r_k=\frac{|h_k|}{d_k},
+\]
+taking positive gcds also for signed integers. Define the other
+two pairs of parameters by cycling the positions. These gcds
+refer to the auxiliary form \(w\).
+
+\begin{lemma}\label{coord:onegrid}
+Under \eqref{coord:shortrelations}, \(r_k\) is a positive integer
+dividing \(\Delta_{ij}\). Both \((i,j)\) and \((m_i,m_j)\) belong to
+\begin{equation}\label{coord:auxgrid}
+ \Lambda_{ij}(r_k)=
+ \left\{(x,y)\in\mathbb Z^2:
+             \frac{w_i y-w_j x}{g_{ij}}\equiv0\bmod r_k\right\}.
+\end{equation}
+For fixed \(i,j,r\), the lattice \(\Lambda_{ij}(r)\) has index
+\(r\) and is independent of the third row.
+\end{lemma}
+\begin{proof}
+The auxiliary column \(w=(w_i,w_j,w_k)\) is perpendicular
+to \(h\). Divide \(h\cdot w=0\) by \(g_e\) and reduce modulo
+\(d_k\). Since \(\gcd(w_k/g_e,d_k)=1\), we have \(d_k\mid h_k\).
+The cross product of any two integer columns perpendicular to
+\(h\) is an integer multiple of \(h\), possibly zero, by primitivity.
+Apply this to the two coordinate columns chosen for \(\Delta_{ij}\)
+to see that \(h_k\mid\Delta_{ij}\). Next cross \(w/g_e\) with
+\((i,j,k)\) and with \(\boldsymbol m\). Their last components
+give
+\[
+         |h_k|\ \bigm|\ \frac{w_i y-w_j x}{g_e},
+             \qquad (x,y)=(i,j)\text{ or }(m_i,m_j).
+\]
+Cancelling \(d_k\) gives \eqref{coord:auxgrid}. The two reduced
+coefficients of this congruence are coprime, giving the index.
+\end{proof}
+
+Two consequences will be used repeatedly. First, for a fixed
+ordered pair of rows in fixed positions, all completions with
+\(r_k>R\) have combined integral at most
+\begin{equation}\label{coord:bigdiv}
+      \frac{4K_0}{N^2}
+            \sum_{\substack{r\mid |\Delta_{ij}|\\r>R}}\frac1r .
+\end{equation}
+Indeed, take the union over the possible \(r\) before applying
+the completion bound, and use Lemma~\ref{coord:pair} once per
+lattice. A candidate lattice missing \((i,j)\) can be left out,
+as it has no such completion. Second, put
+\[
+           a_d=\frac1N\#\{v:d\mid w_v\},
+\]
+counting only the rows under consideration. For any set of
+positive integers \(\mathcal D\), the number of ordered pairs
+that could have \(d_k\in\mathcal D\) is at most
+\begin{equation}\label{coord:pairstat}
+                     N^2\sum_{d\in\mathcal D}a_d^2 ,
+\end{equation}
+because \(d_k\mid g_{ij}\). Both bounds hold for each choice
+of the two positions.
+
+\subsection{Polynomially bounded coordinates in arbitrary dimension}
+
+\begin{proof}[Proof of Theorem~\ref{coord:model}]
+For each row choose one column in which its entry is nonzero.
+There are at most \(N\) chosen columns. Put independent uniformly
+random coefficients from \(\{1,\ldots,N+1\}\) on these columns
+and zero on the others. For each row the chance of getting
+zero is at most \(1/(N+1)\), by conditioning on all coefficients
+but one. Hence there is a choice of the form \(w\) with
+\[
+   0<|w_v|\le N^{C_0+3}\quad(v\in V),\qquad
+   0<|\Delta_{ij}|\le 2N^{2C_0}
+\]
+for all the noncollinear pairs. This choice is made once for
+the table, regardless of its dimension.
+
+Write \(\tau(d)\) for the number of positive divisors of \(d\).
+For every fixed \(\xi>0\), \(\tau(d)\ll_\xi d^\xi\).
+Indeed \(a+1\le p^{\xi a}\) for every positive integer \(a\)
+once \(p^\xi\ge2\), and the finitely many smaller primes have
+a bounded ratio \((a+1)/p^{\xi a}\).
+It follows uniformly that
+\[
+         \tau(|\Delta_{ij}|)\le N^{o(1)},\qquad
+         \sum_{d\ge1}a_d=\frac1N\sum_v\tau(|w_v|)\le N^{o(1)} .
+\]
+
+Fix \(0<\varepsilon<\delta/12\), and put \(R=N^\varepsilon\).
+By \eqref{coord:bigdiv} the total integral with some \(r_k>R\)
+is \(O(K_0N^{-\varepsilon+o(1)})\).
+By \eqref{coord:pairstat}, the pairs admitting some
+\(d_k\) with \(a_{d_k}<1/R\) number at most
+\(N^2 R^{-1}\sum_d a_d=o(N^2)\) for each choice of positions.
+They contribute \(o(1)\).
+
+There remain at most \(R N^{o(1)}\) choices of \(d_k\) and
+at most \(R\) choices of \(r_k\) in each of the three positions.
+Since \(|h_k|=d_k r_k\), including signs yields at most
+\(O(R^6N^{o(1)})\) vectors \(h\). For each such vector apply
+Lemma~\ref{coord:energy} to the first identity in
+\eqref{coord:shortrelations}. There are at most
+\(O(N^{2-\delta/2})\) ordered triples per vector. The total is
+\(O(N^{2+6\varepsilon-\delta/2+o(1)})=o(N^2)\).
+By Lemma~\ref{coord:pair} each triple contributes at most
+\(4/N^2\), so \eqref{coord:toshow} follows.
+Together with \eqref{coord:tail} and \(T/N\to\infty\), this
+proves \eqref{coord:volume}. Corollary~\ref{coord:avoid} gives
+the asserted bound for \(G_N(V)\).
+\end{proof}
+
+\section{A planar box with a small energy saving}\label{coord:box}
+
+The divisor estimates for the planar model must be measured
+against \(K=PQ/N\). This matters when \(K\) grows more slowly
+than any fixed power of \(N\). We count over the whole box
+and then restrict the estimates to the given rows.
+
+\subsection{Two divisor estimates}
+
+For a positive integer \(d\) put
+\(\sigma_{-\alpha}(d)=\sum_{r\mid d}r^{-\alpha}\).
+Let \(\mathcal B\) consist of the integer points with
+\(0<|x|\le P,\ 0<|y|\le Q\).
+
+\begin{lemma}\label{coord:det}
+For each fixed positive integer \(b\),
+\begin{equation}\label{coord:detmoment}
+   \sum_{\substack{u,u'\in\mathcal B\\\det(u,u')\ne0}}
+            \sigma_{-1/2}(|\det(u,u')|)^b\ll_b (PQ)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a signed nonzero determinant \(j\). Write \(u=d z\)
+where \(d>0\) and \(z\) is primitive. Then \(d\mid j\), and
+\(\rho=\max(|z_1|/P,|z_2|/Q)\le1/d\).
+For each \(z\), the second vector \(u'\) lies, if it exists, on
+a lattice line with step \(z\), giving at most \(1+2/\rho\)
+choices in the box. In a range \(s/2<\rho\le s\) there are at
+most \(4PQs^2\) choices of \(z\), since neither coordinate
+vanishes. Summing over \(s=2^{-l}/d\), \(l\ge0\), gives
+\(O(PQ/d)\) pairs for this \(d\). Hence there are at most
+\(O(PQ\,\sigma_{-1}(|j|))\) pairs of determinant \(j\).
+
+Use \(|j|\le2PQ\) and \(\sigma_{-1}\le\sigma_{-1/2}\).
+For \(X\ge1\), expanding the divisor sums gives
+\[
+  \sum_{j=1}^{\lfloor X\rfloor}\sigma_{-1/2}(j)^{b+1}
+     \le X\sum_{r_1,\ldots,r_{b+1}\ge1}
+         \frac{(r_1\cdots r_{b+1})^{-1/2}}
+              {\operatorname{lcm}(r_1,\ldots,r_{b+1})}.
+\]
+The Euler factor at \(p\), grouped by the largest valuation \(a\),
+is at most \(1+\sum_{a\ge1}(a+1)^{b+1}p^{-3a/2}
+=1+O_b(p^{-3/2})\). The product converges. Combining the estimate
+with the determinant count gives \eqref{coord:detmoment}.
+\end{proof}
+
+\begin{lemma}\label{coord:xdiv}
+Take any subset of at most \(N\) points \(U_v=(x_v,y_v)\)
+in \(\mathcal B\). For the form \(w_v=x_v\), let
+\(a_d=N^{-1}\#\{v:d\mid x_v\}\). If \(K=PQ/N\to\infty\)
+and \(L_0=\lfloor K^8\rfloor\), then
+\begin{align}
+            \sum_{d>L_0}a_d^2&\ll K^{-6},\label{coord:biggcd}\\
+            \sum_{d\le L_0}a_d&\ll_\eta K^\eta
+                         \qquad\text{for every fixed }\eta>0 .
+                          \label{coord:smallgcd}
+\end{align}
+\end{lemma}
+\begin{proof}
+At most \(4PQ/d\) points of the whole box have first coordinate
+divisible by \(d\), by counting nonzero multiples. Thus
+\(a_d\le4K/d\), giving \eqref{coord:biggcd}.
+For the other bound put \(D_0(x)=\sum_{d\le L_0,\ d\mid x}1\)
+and fix an integer \(b>2/\eta\). Expanding the moment and
+using the same box count at a least common multiple gives
+\begin{align*}
+ \sum_{(x,y)\in\mathcal B}D_0(x)^b
+  &\le 4PQ\sum_{d_1,\ldots,d_b\le L_0}
+                  \frac1{\operatorname{lcm}(d_1,\ldots,d_b)}\\
+  &\le 4PQ\sum_{l\le L_0^b}\frac{\tau(l)^b}{l}
+       \ll_b PQ K .
+\end{align*}
+For the last estimate use \(\tau(l)\ll_b l^{1/(8b^2)}\) and
+\(L_0^b\le K^{8b}\). H\"older's inequality on the selected
+points gives
+\[
+       \frac1N\sum_v D_0(x_v)
+             \ll_b \left(\frac{PQ K}{N}\right)^{1/b}
+             =K^{2/b}\ll K^\eta .
+\]
+This proves \eqref{coord:smallgcd}. In particular, the implied
+constants are independent of \(N\) and the side lengths.
+\end{proof}
+
+\subsection{Proof of the planar criterion}
+
+\begin{proof}[Proof of Theorem~\ref{coord:plane}]
+The vectors \(U_v\) are distinct and nonzero because the speeds
+are distinct and positive. Set \(T=NF/4\). For any integral
+relation on at most three speeds with coefficients bounded by
+\(T\), the corresponding linear combination of vectors lies
+in \(\mathbb Z(B,-A)\) by coprimality. Its coordinates have
+absolute values at most \(3TP,3TQ\). A nonzero multiple would
+give \(\max(|B|/P,|A|/Q)\le3T<NF\), a contradiction.
+This proves \eqref{coord:transfer} with \(T/N\to\infty\).
+The argument at the start of Section~\ref{coord:short}
+gives \eqref{coord:disp}, removes collinear pairs, and reduces
+the task to \eqref{coord:toshow}.
+
+Omit triples touching the axes, at cost \(o(1)\) by the line
+hypothesis and Lemma~\ref{coord:pair}. Work with \(w_v=x_v\)
+on the remaining rows and \(\Delta_{ij}=x_i y_j-y_i x_j\ne0\).
+The choice of this single coordinate is possible because
+Lemma~\ref{coord:onegrid} requires only nonvanishing of the
+auxiliary entries. All pair probabilities are evaluated at
+the original speeds.
+
+Choose \(0<\varepsilon\le\min(\delta/32,1/10)\) and put
+\(R=K^\varepsilon\). We remove three classes of events, each
+time allowing all three choices of the completing position.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For \(r_k>R\), use \eqref{coord:detmoment} with a fixed
+integer \(b>12/\varepsilon\). The number of pairs with
+\(\sigma_{-1/2}(|\Delta_{ij}|)>R^{1/4}\) is at most
+\[
+           O_b((PQ)^2 R^{-b/4})=o(N^2).
+\]
+These pairs cost \(o(1)\) by the completion bound. For the
+remaining pairs the divisor sum in \eqref{coord:bigdiv}
+is at most
+\[
+     R^{-1/2}\sigma_{-1/2}(|\Delta_{ij}|)\le R^{-1/4}.
+\]
+The resulting integral is \(o(1)\).
+\item For \(d_k>L_0\), \eqref{coord:pairstat} and
+\eqref{coord:biggcd} give \(O(N^2K^{-6})\) pairs. They again
+cost \(o(1)\).
+\item For \(d_k\le L_0\) with \(a_{d_k}<K^{-\varepsilon}\),
+use \eqref{coord:pairstat} and \eqref{coord:smallgcd} with
+\(\eta=\varepsilon/2\). The number of pairs is bounded by
+\[
+       N^2 K^{-\varepsilon}\sum_{d\le L_0}a_d
+                          \ll N^2 K^{-\varepsilon/2}.
+\]
+This costs \(o(1)\) as well.
+\end{enumerate}
+
+There are \(O(K^{3\varepsilon/2})\) choices left for each
+\(d_k\), by \eqref{coord:smallgcd}, and at most \(K^\varepsilon\)
+choices for each \(r_k\). Thus there are at most
+\(O(K^{15\varepsilon/2})\) signed vectors \(h\).
+For each of them, Lemma~\ref{coord:energy} applied to
+\(h_i i+h_j j+h_k k=0\) bounds the number of triples by
+\(O(N^2 K^{-\delta/2})\). Since \(15\varepsilon/2<\delta/2\),
+the total is \(o(N^2)\). Lemma~\ref{coord:pair} gives
+\eqref{coord:toshow}. Applying Proposition~\ref{coord:high}
+and Corollary~\ref{coord:avoid} completes the proof.
+\end{proof}
+
+\section*{Scope and acknowledgements}
+
+The coordinate criteria are sufficient conditions for avoidance.
+We have not obtained such coordinates for an arbitrary dispersed
+near cover. The lattice conclusion for small additive energy is
+a necessary condition on a hypothetical sequence. It gives no
+upper bound strong enough to rule out the union of lattice events
+on that sequence. The question of excluding every dispersed near
+cover and the general Lonely Runner Conjecture remain open here.
+
+This independent research was developed with substantial assistance
+from OpenAI models in the derivations, internal checks and preparation
+of the text. The work has not been externally peer reviewed or
+formally verified. No institutional endorsement or priority is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{base}
+J.~Ren,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/8d789ee11fa8f16db5ca26dd60f407477e5c295a/papers/main-paper.pdf}
+{\emph{Arithmetic Structure and Height Bounds in the Lonely Runner Conjecture}},
+research edition 2.0, December 2026.
+Section~25,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/8d789ee11fa8f16db5ca26dd60f407477e5c295a/proofs/main-theorem/24-fixed-ratios.tex}
+{Two phases modulo an integer}.
+Section~30, Lemma~30.4,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/8d789ee11fa8f16db5ca26dd60f407477e5c295a/proofs/main-theorem/29-common-time-triples.tex}
+{An intersection estimate for one triple}.
+
+\bibitem{dispersed}
+J.~Ren,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/8d789ee11fa8f16db5ca26dd60f407477e5c295a/papers/dispersed.tex}
+{\emph{Triple dilation and dispersed speeds in the lonely runner problem}},
+December 2026. Lemma~2.1 (Filtered pair estimate) and
+Appendix~A (Proof of the filtered pair estimate).
+\end{thebibliography}
+\end{document}
