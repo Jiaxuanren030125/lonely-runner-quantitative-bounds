@@ -1,0 +1,719 @@
+\section{From simultaneous hits to arithmetic graphs}\label{sec:extraction}
+
+We begin the proof of Theorem~\ref{thm:triple}.  A pair of hitting rows
+determines an integer measuring the separation of their centres.  For
+each possible third row a factor of its relation coefficient must divide
+that integer.  We first sum the weights at a fixed time, while the
+integer is common to all completions.  The resulting bound will control
+both the degrees of our graphs and the number of original rows that can
+give the same arithmetic data.
+
+\subsection{Weights and integer differences}
+
+Use the hypotheses of Theorem~\ref{thm:triple}.  Thus there are at most
+$N$ distinct positive integer speeds.  Each ordered triple $e$ of
+distinct rows under consideration carries one primitive integer vector
+$\mathbf h$ with all entries nonzero and a nonnegative measurable weight
+$\pi_e(t)$.  Write
+\[
+ H=\|\mathbf h\|_\infty,\qquad
+ N^\kappa\le H\le N^{1+o(1)},\qquad
+ W_e=N^2\int_{\mathbb R/\mathbb Z}\pi_e(t)\,dt .
+\]
+Here $\kappa>0$ is fixed.  We use letters such as $i,j,k$ both for
+positions and for the speeds occupying them.  Write $m_i$ for the
+nearest integer to $it$.  A hit means $|it-m_i|\le1/N$ and its centre
+is $m_i/i$ modulo one.  The weight is supported on simultaneous hits
+with pairwise distinct centres, where $\mathbf h$ annihilates both the
+vector of speeds and that of actual nearest integers.  Use a common
+bound $K_N=N^{o(1)}$ for the sum of the weights at any time with any
+two positions and their rows prescribed.  In sums over the remaining
+row $k$, write $W_{ijk}$ for $W_e$ with the indicated rows in their
+prescribed positions.  Put $L(i,j)=\max(i,j)/\gcd(i,j)$.  Greatest
+common divisors are positive and ignore signs.
+
+We work in units in which all speeds are at most $N^C$ for a fixed
+$C$.  If the bound is given after dividing the whole table by $G$,
+pass to the time $s=Gt\bmod 1$ and average each weight over
+$t=(s+r)/G$, $0\le r<G$.  For the speed $i/G$ the new nearest integer
+is $m_i-r(i/G)$.  Both linear equations and all pair bounds survive
+this averaging.  On the hit set the lifted centres $m_i/i$ lie within
+$1/(Ni)$ of $t$.  After the change of variables their lifts are
+$Gm_i/i-r$, still within $1/(N(i/G))$ of $s$.  For $N>2$ the
+differences of the lifts have absolute value less than one in both
+systems.  Thus distinctness modulo one is preserved.  All integrals and
+all values of $L$ are unchanged.
+
+For a permutation $i,j,k$ of a triple put
+\begin{equation}\label{ext:labels}
+ g_0=\gcd(i,j,k),\qquad d_i=\frac{\gcd(j,k)}{g_0},\qquad
+ X_i=\frac{i}{g_0d_jd_k},\qquad r_i=\frac{h_i}{d_i}.
+\end{equation}
+After division of the speeds by $g_0$, their valuations at a prime
+have the form $0,A,B$ in some order, with $0\le A\le B$.  Removing
+the pairwise common factors leaves at most one positive valuation.
+Hence the $X_i$ are pairwise coprime integers.  Since $d_i$ is coprime
+to $i/g_0$, the speed equation gives $d_i\mid h_i$.  In particular the
+$r_i$ form a primitive integer vector and
+\begin{equation}\label{ext:relation}
+ r_iX_i+r_jX_j+r_kX_k=0,\qquad
+ \gcd(r_j,r_k)=\gcd(r_j,X_i)=\gcd(r_k,X_i).
+\end{equation}
+Indeed, the first gcd divides $X_i$ by primitivity, and
+$\gcd(r_j,X_i)$ divides $r_k$ since $\gcd(X_i,X_k)=1$.
+
+\begin{lemma}\label{ext:weight-lemma}
+One has $W_e\le 12K_N/H$.  For any fixed two positions and rows $i,j$
+and any positive integer $D$,
+\begin{equation}\label{ext:divisibility}
+  \sum_{k:\,D\mid r_k} W_{ijk}\le \frac{8K_N}{D},
+  \qquad
+  \#\{k:D\mid r_k,\ W_{ijk}\ge W_*\}
+      \le \frac{8K_N}{D W_*}\quad (W_*>0).
+\end{equation}
+The integer $D$ may be chosen separately for each prescribed pair.
+\end{lemma}
+
+\begin{proof}
+For one triple write $\mathbf v=(i,j,k)/g_0$ and
+$\mathbf m=(m_i,m_j,m_k)$.  At a time of positive weight,
+\[
+                    \mathbf v\times\mathbf m=J\mathbf h,
+                    \qquad J\in\mathbb Z\setminus\{0\}.
+\]
+Distinct centres give a nonzero cross product, and the primitive vector
+$\mathbf h$ spans the common orthogonal line.  With
+$M=\|\mathbf v\|_\infty$, taking the cross product with
+$\mathbf m-g_0t\mathbf v$ gives $|J|\le3M/(NH)$.  For a fixed $J$
+the possible integer vectors differ by integral multiples of
+$\mathbf v$, since $\mathbf v$ is primitive.  Thus in the variable
+$g_0t\bmod 1$ the common hit set for this $J$ lies in one arc of length
+at most $2/(NM)$, using a coordinate of size $M$.  This variable is
+uniform.  Summation over the nonzero integers $J$ and the pointwise
+bound $\pi_e\le K_N$ give the first assertion.
+
+For a fixed pair use
+\[
+ J_{ij}=\frac{i m_j-jm_i}{\gcd(i,j)},\qquad
+            0<|J_{ij}|\le\frac{2L(i,j)}{N}.
+\]
+The corresponding entry of the cross product is $\pm d_k J_{ij}$,
+so $r_k\mid J_{ij}$.  For fixed $J_{ij}$ the integer pairs
+$(m_i,m_j)$ differ by multiples of $(i,j)/\gcd(i,j)$.  In the
+variable $\gcd(i,j)t\bmod 1$ this confines the pair to one arc of
+length at most $2/(NL(i,j))$.  There are at most $4L(i,j)/(ND)$
+possible nonzero multiples of $D$.  For each of them the sum over
+all relevant $k$ is bounded by $K_N$ pointwise on the same pair
+event.  Integrating and multiplying by $N^2$ gives
+\eqref{ext:divisibility}.
+\end{proof}
+
+\subsection{A common set of exponents}
+
+Suppose, along a sequence with $N\to\infty$, that the total integral
+is at least $N^{-o(1)}$.  This includes a subsequence witnessing failure
+of the conclusion of Theorem~\ref{thm:triple}.  Call a family
+\emph{saturated} if its total $W_e$ is at least $N^{2-o(1)}$.
+The total is at most $N^{2+o(1)}$ by \eqref{ext:divisibility}.
+Choose a pair witnessing the height hypothesis in each triple,
+breaking ties by position.  Passing to one of at most six classes
+fixes the positions $u,v,k$ with
+\begin{equation}\label{ext:large-pair}
+         u>v,\qquad L(u,v)\ge N^{2+\gamma-o(1)}
+\end{equation}
+and leaves saturation.  The letters $u,v,k$ retain this meaning even
+when we choose a different position as an anchor.  The parameter
+$\gamma>0$ is fixed.  If necessary we can decrease it to $1/3$
+when proving the theorem.
+
+Discarding $W_e<N^{-2}$ costs at most $N$ in total.  The remaining
+weights occupy $O(\log N)$ dyadic intervals by
+Lemma~\ref{ext:weight-lemma}.  Keep a saturated interval
+$[W_*,2W_*)$ and pass to a subsequence so that
+$W_*=N^{-w+o(1)}$.  Keep also a saturated dyadic interval for $H$,
+with $H=N^{\alpha+o(1)}$.  The bound on $W_e$ and the at most $N^3$
+triples give
+\begin{equation}\label{ext:saturated}
+ \kappa\le\alpha\le w\le1,\qquad
+ |\mathcal E|=N^{2+w+o(1)},\qquad
+ \#\{k:(i,j,k)\in\mathcal E,\ D\mid r_k\}
+       \le N^{w+o(1)}/D .
+\end{equation}
+Here $\mathcal E$ denotes the current family.  These estimates continue
+to hold on every saturated subfamily, in every order of the positions.
+All exponent errors in a family are uniform over its members.
+
+We use the elementary fact that a nonzero integer of absolute value
+at most $N^B$, for fixed $B$, has $N^{o(1)}$ divisors uniformly.
+Indeed, for any fixed $\epsilon>0$, $a+1\le p^{\epsilon a}$ for
+every $a\ge0$ at all sufficiently large primes $p$.  At each remaining
+prime this holds with a fixed multiplicative constant.  Multiplying
+over primes and then letting $\epsilon$ decrease proves the bound.
+It applies also to signed factorizations into any fixed number of
+nonzero integers.
+
+We can fix the \emph{exact} values of $g_0,d_i,d_j,d_k$ throughout
+the family, allowing them to depend on $N$.  To see this, consider
+one of these labels, of value $t$, which divides the speeds in two
+specified positions.  Write $n_1(t),n_2(t)$ for the numbers of rows
+divisible by $t$ available to the two positions.  Then
+$\sum_t n_j(t)\le N^{1+o(1)}$ for each $j$.  If $W(t)$ is the total
+weight of the class, \eqref{ext:divisibility} gives
+$W(t)\le8K_N n_1(t)n_2(t)$.  Cauchy's inequality yields
+\[
+ \sum_t\sqrt{W(t)}\le N^{1+o(1)},\qquad
+ \sum_t W(t)\le\max_t\sqrt{W(t)}\sum_t\sqrt{W(t)} .
+\]
+Thus a class of one exact value is still saturated.  Repeat for
+the four labels.  In particular $X_i$ and the original row in position
+$i$ now determine one another.
+
+For fixed $\nu,B>0$ and each pair $i,j$, the total weight with
+$\gcd(r_k,M)\ge N^\nu$ is at most $N^{-\nu+o(1)}$, uniformly for
+$1\le M\le N^B$.  This follows by summing
+\eqref{ext:divisibility} over the divisors of $M$ of size at least
+$N^\nu$.  Use $B\ge C$, $M=i$ and \eqref{ext:relation}, and sum over the
+fixed pairs.  The triples with $\gcd(r_j,r_k)\ge N^\nu$ cost at
+most $N^{2-\nu+o(1)}$.  Applying this in the three positions and
+taking $\nu$ to zero sufficiently slowly gives, on a saturated family,
+\begin{equation}\label{ext:gcd}
+                 \gcd(r_j,r_k)=\gcd(r_j,X_i)\le N^{o(1)} .
+\end{equation}
+For clarity, one can use $\nu=1/h$ on successive ranges, starting
+each range late enough that the discarded fraction is at most $1/h$.
+
+After further dyadic subdivisions, keeping a saturated subfamily,
+and passage to a subsequence write
+\begin{equation}\label{ext:scales}
+ X_i=N^{s_i+o(1)},\qquad |r_i|=N^{\rho_i+o(1)},\qquad
+ d_i=N^{\delta_i+o(1)},\qquad
+ \theta_i=\alpha-\rho_i\ge\delta_i .
+\end{equation}
+Only a fixed number of quantities of polynomial size are involved.
+Each position has at least $N^{1-o(1)}$ distinct rows, since one
+row carries at most $8NK_N$ weight by \eqref{ext:divisibility}.
+The injectivity of $i\mapsto X_i$ within its position gives $s_i\ge1$.
+
+\subsection{Divisors determined by two rows}
+
+When the rows in two positions $i,x$ are known, part of $r_i$ may
+already be determined.  We choose six divisors, one for each ordered
+pair of positions, to remove as much of this dependence as possible.
+
+\begin{lemma}\label{ext:predictors}
+After passage to a subsequence and a saturated subfamily there are
+positive integers $D_{ix}$ depending only on the rows in positions
+$i,x$ and their positions, with
+\begin{equation}\label{ext:factors}
+ D_{ix}\mid r_i,\qquad D_{ix}=N^{c_{ix}+o(1)},\qquad
+ |r_i/D_{ix}|=N^{\iota_{ix}+o(1)},\qquad
+ \iota_{ix}=\rho_i-c_{ix}.
+\end{equation}
+For each ordered pair of positions $i,x$ and fixed $\nu,B>0$ there
+is $\eta>0$ such that eventually
+\begin{equation}\label{ext:worst}
+ \sum_{x,i}\ \max_{1\le M\le N^B}\,
+   \sum_{\substack{e\in\mathcal E\ \mathrm{with\ rows}\ x,i\\
+             \gcd(r_i/D_{ix},M)\ge N^\nu}} W_e
+        \le N^{2-\eta}.
+\end{equation}
+The outer sum is over the actual row pairs in those positions.
+The maximum is over integers and is taken for each such pair.
+For every pair of positions,
+\begin{equation}\label{ext:pair-sum}
+                       \iota_{ix}+\iota_{xi}\ge w .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Maximize $\sum_{i\ne x}c_{ix}$ over all further subsequences,
+saturated subfamilies and choices satisfying \eqref{ext:factors}.
+All six divisors can initially be one.  The attainable exponents lie
+in a compact box.  To see that the supremum is attained, take a
+sequence of witnesses approaching it and pass to a convergent
+subsequence of their six exponent vectors.  From witness $h$ choose
+one table with $N$ larger than all previous choices, with uniform
+errors in the logarithms to base $N$ at most $1/h$ and with weight at
+least $N^{2-1/h}$.  The resulting sequence realizes the limiting
+vector and retains all the preceding estimates.
+
+If \eqref{ext:worst} fails for some direction and some fixed $\nu,B$,
+its left side is at least $N^{2-o(1)}$ along a further subsequence.
+Choose a maximizing $M$ for each pair.  Among its divisors
+$t\ge N^\nu$ choose one maximizing the weight for which
+$t\mid r_i/D_{ix}$, dropping pairs with no such completions.
+There are only $N^{o(1)}$ divisors for each pair, so the retained
+completions are saturated.  Replace $D_{ix}$ by $t D_{ix}$ and
+keep the five other functions.  A dyadic subdivision in $t$ and
+passage to a subsequence increase the sum of the exponents by at
+least $\nu$, a contradiction.
+
+For prescribed $i,x$ the two signed quotients in these directions
+have at most $N^{\iota_{ix}+\iota_{xi}+o(1)}$ possibilities.  They
+determine $h_i,h_x$.  The third coefficient divides the nonzero
+integer $h_i i+h_x x$, which is the negative of the third term
+of the speed equation.  Each choice of that divisor determines the
+third row.  There are at most $N^2$ prescribed pairs, so comparison
+with \eqref{ext:saturated} proves \eqref{ext:pair-sum}.
+\end{proof}
+
+\subsection{Graphs and their edge labels}
+
+Choose any anchor position $x$, and call the other positions $y,z$.
+For each actual row $x$ make a bipartite graph with the rows in
+positions $y,z$ on its two sides.  A triple in $\mathcal E$ gives
+one edge $(y,z)$.  These graphs are simple because the ordered rows
+determine the triple and its assigned relation.  Separate copies of
+the same speed on the two sides retain their position labels.
+
+By \eqref{ext:relation} and \eqref{ext:gcd}, the integer
+$d_0=\gcd(r_y,r_z)$ is a divisor of $X_x$ of size $N^{o(1)}$.
+For each $x$ keep the largest edge class with a common value of
+$d_0$.  There are $N^{o(1)}$ classes per graph, so there remain
+$N^{2+w+o(1)}$ edges in total.  The integer $d_0$ is henceforth
+fixed by $x$ in this graph family.  Define
+\[
+ q=\frac{X_x}{d_0},\qquad
+ D'_{ix}=\frac{D_{ix}}{\gcd(D_{ix},d_0)},\qquad
+ V_i=X_iD'_{ix},\qquad c_i=\frac{r_i}{d_0D'_{ix}}
+                    \quad(i=y,z).
+\]
+Here $c_i$ is a signed integer attached to one end of an edge,
+whereas $c_{ix}$ in \eqref{ext:factors} is an exponent.  The number
+$V_i$ depends only on the vertex and the anchor.  Indeed
+$D'_{ix}\mid r_i/d_0$ and $c_i\mid r_i/D_{ix}$, as follows by
+taking prime valuations.  Also $\gcd(r_i,X_x)=d_0$.  Thus
+$r_i/d_0$ and $X_i$ are both coprime to $q$, even when
+$\gcd(q,d_0)>1$.  In particular
+\begin{equation}\label{ext:units}
+\begin{gathered}
+ q=N^{s_x+o(1)},\qquad |c_i|=N^{\iota_{ix}+o(1)},\qquad
+ \gcd(c_y,c_z)=1,\qquad \gcd(c_i V_i,q)=1,\\
+ c_y V_y+c_z V_z=-r_x q,\qquad
+ R(i\to j):=-\frac{c_i}{c_j}\equiv\frac{V_j}{V_i}\pmod q
+                  \quad(\{i,j\}=\{y,z\}).
+\end{gathered}
+\end{equation}
+Rational congruences use the inverse of the denominator.  In a walk
+we read each $c_i$ on the edge being traversed, including on repeated
+visits to the same vertex.
+
+\begin{lemma}\label{ext:graphs}
+For each choice of anchor position we may pass to subgraphs with
+$N^{2+w+o(1)}$ edges in total.  Every nonisolated vertex has degree
+$N^{w+o(1)}$, uniformly.  There is a sequence $\nu_N\downarrow0$
+with the following property.  For each fixed $B>0$, once $N$ is
+sufficiently large, at every nonisolated vertex and for every integer
+$1\le M\le N^B$, the proportion of incident edges with
+\[
+                 \gcd(c_y,M)\ge N^{\nu_N}
+           \quad\text{or}\quad \gcd(c_z,M)\ge N^{\nu_N}
+\]
+is at most $1/\log N$.  Some individual graph has $N^{1+w+o(1)}$
+edges.  The subgraphs for different choices of the anchor position
+may be selected separately from the same saturated family.
+\end{lemma}
+
+\begin{proof}
+Write $E_0=N^{2+w+o(1)}$ for the edge count after the choice of
+$d_0$ and before any vertex deletions.  The maximum degree is
+$N^{w+o(1)}$ or smaller by \eqref{ext:saturated}.  Fix $\nu,B>0$.
+At a vertex $v$ let $B_v$ be the sum, over the two ends of an
+incident edge, of the maximum number of incident edges for which
+the factor at that end has gcd at least $N^\nu$ with a test integer
+$M\le N^B$.  The two maxima may use different test integers.
+
+For the end at $v$ use \eqref{ext:worst} since $c_i\mid r_i/D_{ix}$.
+For the opposite end use \eqref{ext:divisibility} for the two
+prescribed rows, summing over the large divisors of $M$ as in the
+proof of \eqref{ext:gcd}.  Both estimates apply after the restriction
+on $d_0$, by nonnegativity.  Dividing by the lower endpoint $W_*$
+of the weight interval shows that for some $\eta'>0$,
+\[
+                     \sum_v B_v\le N^{2+w-\eta'+o(1)} .
+\]
+This sum includes vertices on both sides in all the graphs.
+
+Delete vertices with $B_v>E_0/(8N^2\log N)$.  There are at most
+$N^{2-\eta'+o(1)}$ of them, so by the maximum degree bound the cost
+is $o(E_0)$ edges.  Next repeatedly delete any vertex of current
+degree less than $E_0/(8N^2)$.  There are at most $2N^2$ vertices,
+so this costs at most $E_0/4$ additional edges.  The original $B_v$
+still bounds the number of forbidden edges at each surviving vertex.
+Dividing by its final degree gives the asserted proportion.  Run this
+argument with $\nu=1/h,\ B=h$ on successive ranges, increasing $h$
+slowly enough that the first deletion costs at most $E_0/h$ on
+each range.  This also permits all three choices of anchor position.
+Finally there are at most $N$ graphs, each with at most $N$ vertices
+on either side.  Averaging and the maximum degree bound give the
+last size assertion.
+\end{proof}
+
+\begin{lemma}\label{ext:trees}
+Take any fixed tree with $t$ edges, a root and a prescribed side for
+its root.  Over all graphs of Lemma~\ref{ext:graphs} for one anchor
+position there are $N^{2+tw+o(1)}$ labelled copies with distinct
+actual rows, including the anchor, and with the $2t$ edge factors
+pairwise of gcd at most $N^{o(1)}$.  At each extension from a known
+vertex to a new one, prescribing a nonzero value $c$ for the factor
+at the new end leaves at most $N^{w+o(1)}/|c|$ choices of the new row.
+\end{lemma}
+
+\begin{proof}
+There are $N^{2+o(1)}$ choices of a graph and a nonisolated root on
+the specified side, by the total edge count and maximum degree.
+Grow the tree one vertex at a time.  Test both new factors against
+the absolute values of all previous factors, separately.  There are
+at most $2t$ tests, and the two new factors are coprime by
+\eqref{ext:units}.  The forbidden proportion is $o(1)$ at every
+step, uniformly in the previous choices.  Excluding all previously
+used row values costs only a bounded number of choices, since
+$w\ge\kappa>0$.  The degree estimates give the count.  Finally
+$|c|$ must divide the new row's $r_i$, so \eqref{ext:saturated}
+gives the asserted upper bound with just the anchor and the old
+vertex prescribed.
+\end{proof}
+
+The edges of any one of these trees need only have positive weight
+separately.  The simultaneous hits used in the proof occurred within
+each original triple.
+
+\subsection{Path products and recovery of the intermediate rows}
+
+The exponents of the three terms of \eqref{ext:relation} have maximum
+$U_*=\max_i(s_i+\rho_i)$ attained at least twice.  A unique maximum
+would give one term larger in absolute value than the sum of the
+absolute values of the other two.  For an arbitrary anchor position
+$x$ put
+\[
+ I=\iota_{yx}+\iota_{zx},\qquad \ell=\theta_y+\theta_z,\qquad
+ S_x=U_*-\rho_x,\qquad \omega=S_x-s_x\ge0 .
+\]
+The quantity $E=\theta_v-\delta_v+\theta_k\ge0$ refers throughout
+to the fixed positions in \eqref{ext:large-pair}.  We have
+\begin{equation}\label{ext:anchor}
+ 0\le\ell\le2\alpha-I\le2w-I,\qquad
+                 S_x\ge 2+\gamma-\ell+E .
+\end{equation}
+Indeed $I\le\rho_y+\rho_z=2\alpha-\ell$ and
+$L(u,v)=d_v X_u$, so $s_u+\delta_v\ge2+\gamma$.  Thus
+$S_x\ge s_u+\theta_x-\theta_u$, where
+$\theta_x-\theta_u=\theta_v+\theta_k-\ell$.
+
+For each directed edge from $i$ to $j$ we have the real identity
+\[
+ R(i\to j)=\frac{V_j}{V_i}
+       \left(1+\frac{r_xX_x}{r_jX_j}\right)
+\]
+by \eqref{ext:units}.  If $\omega>0$ both other positions have term
+exponent $U_*$.  Consequently in this case
+\begin{equation}\label{ext:real}
+ R(i\to j)=\frac{V_j}{V_i}
+             \bigl(1+O(N^{-\omega+o(1)})\bigr).
+\end{equation}
+The same estimate holds for the product along a path of fixed
+length, with $V_j/V_i$ replaced by the ratio at its two endpoints.
+
+Fix a length $m\ge1$ and a starting side, and write
+$i_0,\ldots,i_m$ for the vertices of an alternating path in one
+graph.  In subscripts of the exponents only the positions matter.
+With $t_+=\max(t,0)$ define
+\begin{equation}\label{ext:gains}
+\begin{gathered}
+ G_y=w-(\iota_{xz}-\iota_{yx})_+,\qquad
+ G_z=w-(\iota_{xy}-\iota_{zx})_+,\\
+ A_m=w+\sum_{j=1}^{m-1}G_{i_j}.
+\end{gathered}
+\end{equation}
+\begin{lemma}\label{ext:path-bound}
+For either starting side, every fixed $m\ge1$ and every anchor position,
+\begin{equation}\label{ext:path}
+             A_m\le1\qquad\text{or}\qquad S_x\le 1+mI-A_m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the $N^{2+mw+o(1)}$ paths supplied by Lemma~\ref{ext:trees}.
+On step $j$ let $p_j,t_j$ be the signed edge factors at departure
+and arrival, respectively, and $r_{x,j}$ the anchor coefficient
+$r_x$ on that edge.  Thus
+\[
+ p_jV_{i_{j-1}}+t_jV_{i_j}=-r_{x,j}q,\qquad
+ \frac{A}{B}=\prod_{j=1}^{m}\frac{-p_j}{t_j},\qquad
+                    \gcd(A,B)=1,\quad B>0 .
+\]
+The cancelled factor is at most
+$\prod_{j,l}\gcd(p_j,t_l)=N^{o(1)}$.  Write
+$|A|=N^{P+o(1)}$ and $B=N^{D+o(1)}$.  The starting side determines
+both exponents for this length, and $P+D=mI$.
+
+Prescribe the actual rows $x,i_0,i_m$.  The congruences in
+\eqref{ext:units} telescope to
+$A/B\equiv V_{i_m}/V_{i_0}\pmod q$.  For two distinct products
+the nonzero cross difference $AB'-A'B$ is divisible by $q$.
+Their separation on the real line is therefore at least
+$N^{s_x-2D-o(1)}$.  When $\omega=0$ the magnitude of the fractions
+puts them in an interval of length at most $N^{P-D+o(1)}$.
+When $\omega>0$, \eqref{ext:real} puts them in an interval about the
+fixed ratio $V_{i_m}/V_{i_0}$ of length at most
+$N^{P-D-\omega+o(1)}$, since this ratio has size $N^{P-D+o(1)}$
+whenever a path exists.  Combining the interval length and the
+separation gives
+\begin{equation}\label{ext:directions}
+ \#\{\text{distinct products at fixed }x,i_0,i_m\}
+               \le N^{o(1)}\bigl(1+N^{mI-S_x}\bigr).
+\end{equation}
+
+Given the reduced product, enumerate the cancelled factor and the
+two signed factorizations of length $m$.  There are only $N^{o(1)}$
+possibilities.  We can now recover the intermediate rows successively.
+Suppose the known row is $i$ and the next one is $l$, with factors
+$p,t$ on their edge.  The divisor $D_{xi}$ is known, and
+\[
+       D_{xi}q\,\frac{r_x}{D_{xi}}\equiv -pV_i\pmod{|t|}.
+\]
+Every actual realization has
+$\gcd(t,q)=1$ and
+$\gcd(t,D_{xi})\le\gcd(r_l,r_x)\le N^{o(1)}$
+by \eqref{ext:units} and \eqref{ext:gcd}.  Hence the quotient
+$r_x/D_{xi}$ lies in one class modulo an integer of size
+$N^{\iota_{lx}+o(1)}$.  Its absolute value is at most
+$N^{\iota_{xi}+o(1)}$, so there are at most
+$N^{(\iota_{xi}-\iota_{lx})_++o(1)}=N^{w-G_l+o(1)}$ choices.
+Each fixes $V_l$ by the edge equation.  Enumerating $D'_{lx}\mid V_l$
+recovers $X_l$ and then the actual row, with $N^{o(1)}$ choices.
+The last step has both rows prescribed and at most one edge.
+
+Thus a product at fixed endpoints and anchor accounts for at most
+$N^{mw-A_m+o(1)}$ paths.  Multiplying by \eqref{ext:directions} and
+the at most $N^3$ choices of the prescribed rows gives
+\[
+                     2+mw\le 3+mw-A_m+(mI-S_x)_+ .
+\]
+If $A_m>1$ this forces $S_x\le1+mI-A_m$, as claimed.
+\end{proof}
+
+\subsection{The first strict crossing for small weight exponents}
+
+\begin{proposition}\label{ext:first}
+Suppose $w\le1/2$.  One can choose an anchor $x$ maximizing
+$\theta_x$ with $B_*=G_y+G_z>0$.  Let $m$ be the first length for
+which $A_m>1$ for at least one starting side.  Then $m\ge3$ is finite
+and, writing $F=B_*-I$, we have
+\begin{equation}\label{ext:crossing}
+\begin{gathered}
+ F\ge 2(w-\alpha)+\ell,\qquad
+                w+(m-2)B_*/2\le 1,\\
+ 1+\gamma+E+mF-\ell\le (m+1)B_*/2-w\le mw,\\
+ \frac{1+\gamma}{m}\le w\le\frac{3-(m-2)\gamma}{2m-1},
+                    \qquad (m-1)\gamma\le1 .
+\end{gathered}
+\end{equation}
+In particular if $\gamma>1/5$ then $m\in\{3,4,5\}$.
+\end{proposition}
+
+\begin{proof}
+For a maximizing anchor,
+\[
+ G_y-\iota_{yx}
+      =w-\max(\iota_{xz},\iota_{yx})\ge w-\alpha+\theta_y ,
+\]
+since $\iota_{xz}\le\rho_x\le\rho_y$ and $\iota_{yx}\le\rho_y$.
+Adding the corresponding inequality for $z$ proves the lower
+bound on $F$.  If $B_*=0$, both gains and both incoming exponents
+vanish.  Then \eqref{ext:gains} gives
+$\iota_{xy}=\iota_{xz}=w$, forcing $\rho_x=\alpha=w$.
+All three $\theta$'s are therefore zero.  We can take another
+maximizing anchor with a positive incoming exponent, hence with
+$B_*>0$.
+
+The average of the two values of $A_j$ from the two starting sides
+is $w+(j-1)B_*/2$.  It grows without bound, whereas $A_1=w$ and
+$A_2\le2w\le1$.  At the first strict crossing take the side with
+larger $A_m$, so that
+\[
+        A_m\ge w+(m-1)B_*/2,\qquad w+(m-2)B_*/2\le1 .
+\]
+All these choices depend on the limiting exponents.  Thus the
+length is fixed before \eqref{ext:path} is applied.  Combining
+\eqref{ext:anchor} with the second alternative of \eqref{ext:path}
+gives $1+\gamma+E+mF-\ell\le(m+1)B_*/2-w$.
+Use $B_*\le2w$ to bound the right side by $mw$.  Since
+$mF-\ell\ge0$, this gives the lower bound on $w$.
+Using instead $B_*\le 2(1-w)/(m-2)$ gives the upper bound.
+Their compatibility requires $(m^2-1)\gamma\le m+1$, as desired.
+\end{proof}
+
+\subsection{Recovering a common neighbour for large weight exponents}
+
+If $w>1/2$, two edges through a common vertex suffice for a stronger
+estimate.  In recovering that vertex the anchor coefficient has two
+available divisors.  We will determine the one that depends on the
+unknown vertex by eliminating the vertex from the two equations.
+
+\begin{proposition}\label{ext:high-anchor}
+Suppose $w>1/2$.  Choose an anchor attaining $s_x+\rho_x=U_*$
+and satisfying
+\begin{equation}\label{ext:usable}
+ \max(\iota_{yx},\iota_{zx})\ge\min(\iota_{xy},\iota_{xz}).
+\end{equation}
+Such an anchor exists.  Order the other positions so that
+$a=\iota_{zx}\ge b=\iota_{yx}$, and set
+$d=I$, $c=c_{yx}+c_{zx}$, $\lambda=1-\alpha$ and $g=w-\alpha$.
+With $\ell,E$ as in \eqref{ext:anchor}, we have
+\begin{equation}\label{ext:high}
+\begin{gathered}
+ 0<b\le a\le\alpha\le w\le1,\qquad d=a+b=2\alpha-\ell-c,\\
+ Q:=2+\gamma-\ell+E\le s_x\le1+2d-2w,\qquad
+                         q\ge N^{Q-o(1)},\\
+ 2\lambda+\ell+2c+E+2g\le1-\gamma,\qquad
+ b\ge1-\lambda-\ell-c\ge\gamma+\lambda.
+\end{gathered}
+\end{equation}
+The same choice of anchor and ordering can be used for all subsequent
+counts in this case.
+\end{proposition}
+
+\begin{proof}
+Two different anchors cannot both fail \eqref{ext:usable}, since
+each would then give a strict inequality in the opposite direction
+between the same two exponents.  At least two positions attain $U_*$,
+so there is a choice as asserted.  By \eqref{ext:pair-sum} and
+\eqref{ext:usable} we have $a\ge w/2>0$.  Indeed, the smaller
+outgoing exponent is at most $a$, and its reverse is also at most $a$.
+
+Use paths $y,z,y'$ from Lemma~\ref{ext:trees}, with $z$ the vertex
+on the side of the larger incoming exponent.  There are
+$N^{2+2w+o(1)}$ such paths.  Their two equations are
+\[
+          pV_z+tV_y=-r_x q,\qquad
+          p'V_z+t'V_{y'}=-r'_x q,
+\]
+where $|p|,|p'|=N^{a+o(1)}$ and $p,t,p',t'$ have pairwise gcds
+at most $N^{o(1)}$.  At fixed $x,y,y'$ the product $tp'/(pt')$
+takes at most $N^{o(1)}(1+N^{2I-s_x})$ values by
+\eqref{ext:directions}, since $S_x=s_x$.  For each value the four
+signed factors can again be recovered in $N^{o(1)}$ ways.
+
+Eliminating $V_z$ gives
+\[
+          T=p t' V_{y'}-p't V_y=(p'r_x-p r'_x)q .
+\]
+Here $T\ne0$.  Otherwise $p\mid p'r_x$, and hence
+\[
+       |p|\le\gcd(p,p')\gcd(p,r_x)\le N^{o(1)}
+\]
+by the path restriction and \eqref{ext:gcd}, contradicting $a>0$.
+Thus $T/q$ is a known nonzero integer of polynomial size.  Both
+$r_x$ and $r'_x$ are divisible by the same $D_{xz}$, so this
+divisor can be found among the $N^{o(1)}$ divisors of $T/q$.
+The other divisor $D_{xy}$ of $r_x$ is already known.  Choose
+$D$ among these two that gives the smaller exponent for $r_x/D$.
+This exponent is at most $a$ by \eqref{ext:usable}.  In the
+congruence
+\[
+                  Dq\,\frac{r_x}{D}\equiv -tV_y\pmod{|p|}
+\]
+any true realization has $\gcd(p,Dq)\le\gcd(p,r_x)\le N^{o(1)}$.
+Thus $r_x/D$ lies in one residue class modulo an integer of size
+$N^{a+o(1)}$, giving at most $N^{o(1)}$ choices even at equality
+of the two exponents.  Each determines $V_z$, and then enumerating
+$D'_{zx}\mid V_z$ recovers $z$ in $N^{o(1)}$ ways.  Both edges are
+now determined.
+
+Consequently $2+2w\le3+(2I-s_x)_+$.  As $w>1/2$, the positive
+part is strictly positive, so $s_x\le1+2I-2w$.  Using
+\eqref{ext:anchor} and $I=2\alpha-\ell-c$ yields
+\[
+  2+\gamma-\ell+E\le1+4\alpha-2\ell-2c-2w ,
+\]
+which gives the third line of \eqref{ext:high} upon substituting
+$w=\alpha+g$.  In detail, $b=I-a\ge1-\lambda-\ell-c$ and
+$\ell+c\le1-\gamma-2\lambda$, so $b\ge\gamma+\lambda>0$.
+\end{proof}
+
+\subsection{Common columns and the multiplicity of a ratio}
+
+Fix an individual graph with $N^{1+w+o(1)}$ edges as in
+Lemma~\ref{ext:graphs}, using the anchor and ordering in
+Proposition~\ref{ext:high-anchor}.  Regard $y$ as a row and $z$ as
+a column.  Put
+\begin{equation}\label{ext:fraction}
+ t(y,z)=\frac{A}{B}=R(z\to y)=-\frac{c_z}{c_y}
+       \equiv\frac{V_y}{V_z}\pmod q,\qquad T(y,z)=AB ,
+\end{equation}
+where the fraction is reduced and $B>0$.  In particular
+$|A|=|c_z|=N^{a+o(1)}$, $B=|c_y|=N^{b+o(1)}$,
+$|T|=N^{d+o(1)}$, and $\gcd(T,q)=1$.  Write $m_z$ for the degree
+of column $z$.
+
+\begin{lemma}\label{ext:columns}
+In each nonempty column a given value of $T$ occurs at most
+$N^{w-b+o(1)}=m_zN^{-b+o(1)}$ times.  In a fixed row the corresponding
+bound is $N^{w-a+o(1)}$.  For some $\Gamma_N=N^{o(1)}$, all but
+$o(m_z^2)$ ordered pairs of edges in a column have
+$\gcd(T_1,T_2)\le\Gamma_N$, uniformly over nonempty columns.
+
+Fix an integer $r\ge2$.  In each nonempty column allow any further
+exclusion of $o(m_z^r)$ ordered $r$-tuples of incident rows, uniformly
+in $z$.  There exist distinct rows $y_1,\ldots,y_r$ and a set
+$\mathcal Z$ of their common columns such that the ordered tuple
+escapes all exclusions in each of these columns.  Moreover, writing
+$t_i(z)=t(y_i,z)$ and $T_i(z)=T(y_i,z)$, we can require
+$\gcd(T_i(z),T_j(z))\le\Gamma_N$ for every $i\ne j$, and
+\begin{equation}\label{ext:column-count}
+\begin{aligned}
+ |\mathcal Z|&\ge N^{rw-(r-1)-o(1)},\\
+ \max_{u\in\mathbb Q}
+       \#\{z\in\mathcal Z:t_i(z)/t_j(z)=u\}
+                  &\le N^{w-a+o(1)}\qquad (i\ne j).
+\end{aligned}
+\end{equation}
+Each ratio $t_i(z)/t_j(z)$ is constant modulo $q$ across these
+columns, for its specified pair $i,j$.
+\end{lemma}
+
+\begin{proof}
+A fixed $T$ determines $A,B$ up to $N^{o(1)}$ possibilities by
+factorization.  In a column use $B\mid r_y$ in
+\eqref{ext:saturated} with $x,z$ fixed.  In a row use $|A|\mid r_z$
+with $x,y$ fixed.  This proves the individual multiplicity bounds.
+For the pair assertion take $\Gamma_N=N^{4\nu_N}$, where $\nu_N$
+is supplied by Lemma~\ref{ext:graphs}.  After choosing one edge,
+test the two factors of the next edge against both factors of the
+first.  The four cross gcds have product at most $\Gamma_N$ outside
+an exceptional proportion $o(1)$, and that product bounds the gcd
+of the two values of $T$.
+
+In each nonempty column, the pair restrictions for a fixed $r$
+exclude $o(m_z^r)$ tuples by a union bound.  Requiring different
+rows excludes at most $O_r(m_z^{r-1})=o(m_z^r)$ more.  After the
+additional exclusions there remain $(1-o(1))m_z^r$ tuples.  By
+convexity, allowing zero columns to bring their number up to $N$,
+\[
+              \sum_z m_z^r\ge N^{1-r}\left(\sum_z m_z\right)^r
+                      \ge N^{1+rw-o(1)} .
+\]
+There are at most $N^r$ ordered row tuples, so one occurs in at
+least the stated number of columns.  Each occurrence counts a
+different original column label because the graph is simple.
+
+For these fixed rows, \eqref{ext:fraction} gives the congruence
+$t_i/t_j\equiv V_{y_i}/V_{y_j}\pmod q$.  For an exact rational
+value of the ratio consider the reduction of
+$A_i B_j/(B_i A_j)$.  Since $\gcd(A_i,B_i)=1$, its nonzero reduced
+numerator is divisible by $D=|A_i|/\gcd(A_i,A_j)$.
+Now $\gcd(A_i,A_j)\le\gcd(T_i,T_j)\le\Gamma_N$, so $D\ge N^{a-o(1)}$.
+Enumerate the $N^{o(1)}$ divisors of this numerator as candidates for
+$D$.  The true one divides $r_z$ on the edge with $y_i$.
+Applying \eqref{ext:saturated} with $x,y_i$ fixed proves the second
+bound in \eqref{ext:column-count}.
+\end{proof}
+
+Thus the count of distinct rational ratios for each fixed pair of
+rows is at least $N^{\mu_r-o(1)}$, where
+\[
+                  \mu_r=(r-1)w-(r-1)+a .
+\]
+The list in \eqref{ext:column-count} retains all its column labels,
+including those giving the same rational ratio.

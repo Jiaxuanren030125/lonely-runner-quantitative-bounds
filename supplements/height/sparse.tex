@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Positive avoidance for sparse sets of speeds}
+\setcounter{tocdepth}{1}
+\begin{document}
+\TitleNote{RESEARCH NOTE V}{Positive avoidance for sparse sets of speeds}{Positive avoidance for sparse sets of speeds}
+\begin{abstract}
+For at most \(N\) distinct positive integer speeds, we study the
+measure of times at which every runner is strictly farther than
+\(1/N\) from the origin. We prove a lower limit of \(769/219520\)
+under either of two Fourier hypotheses. A separate arithmetic
+criterion uses a power saving in additive energy in a restricted
+range of heights and the Dirichlet zero-free input specified below.
+The three estimates are sufficient conditions. Sparsity of pairs
+of small reduced height alone is an open case.
+\end{abstract}
+\tableofcontents
+\section{The problem}
+Time is uniform on \(\mathbb T=\mathbb R/\mathbb Z\), all runners
+start together, and the speeds are relative to a runner at rest.
+For \(V\) of size \(n\le N\), set
+\[
+ G_N(V)=\Pr(\|vt\|>1/N \text{ for all }v\in V),
+\]
+where the norm denotes distance to the nearest integer. An integer
+\(N=n+1\) gives the threshold of the Lonely Runner Conjecture, which
+allows equality. We keep \(N\) fixed when deleting rows. Our main
+application of the next section is
+\begin{equation}\label{spec:headline}
+ \liminf_{N\to\infty}G_N(V)\ \ge\ 769/219520>7/2000
+ \quad\text{under \eqref{spec:R} or \eqref{spec:W}.}
+\end{equation}
+The proof is given in Theorem~\ref{grid:lower} and its application.
+The energy version, Theorem~\ref{freq:energy}, has different hypotheses.
+\input{spectral-arcs.tex}
+
+\section{From a weighted bound to four common times}
+\begin{theorem}\label{grid:lower}
+Suppose \(Y\) satisfies \eqref{spec:disp} at every fixed \(K>0\)
+and \(q=3/14<2|Y|/N\). For the shortening times
+\[
+ \sum_{v\in Y}v\min\{H_j,2/(Nv)\}=j q/3,\quad j=0,1,2,3,
+ \qquad H=H_3,
+\]
+assume the exit bound \eqref{spec:gridbound} with \(J=3\) and
+the weighted upper bound \eqref{spec:upper} of Theorem~\ref{spec:triple}
+at \(s_v=(1-NHv/2)_+\). Then
+\(\liminf G_N(Y)\ge769/219520\).
+\end{theorem}
+\begin{proof}
+For each of the \(v\) arcs on row \(v\) remove \(H/2\) from each end,
+discarding empty or degenerate arcs. At a common time let \(K_1\)
+count active rows and \(C\) their distinct centres. Each centre
+retains its slowest row as representative. Since the arcs at a
+common centre are nested before and after shortening, the representative
+is determined by the reduced denominator of the centre. Let
+\(U=K_1-C\) and write
+\[
+ m=\mathbb E K_1=2|Y|/N-q,\quad \ell=\mathbb E C,\quad
+ \tau=m-\ell,\quad P=\Pr(C=0).
+\]
+The filtered pair lemma of \cite{Dispersed} applies to both classes.
+For clarity, for each row it allows a weight in \([0,1]\) depending
+on \(\gcd(m_v,v)\), and a fixed bounded number of intervals for
+\(N(vt-m_v)\) inside a fixed compact interval. The sum over distinct
+ordered rows of the absolute errors in replacing the distinct-centre
+product integrals by products of means is \(o(1)\).
+Here the interval is \([-s_v,s_v]\). Each extra row has exactly one
+representative at its centre, and the products of means for equal
+rows sum to at most \(4/N\). Thus, with \((z)_2=z(z-1)\),
+\[
+ \mathbb E(C)_2=\ell^2+o(1),\qquad
+ \mathbb E[U(C-1)]=\tau\ell+o(1).
+\]
+Count ordered triples at distinct centres. For three representatives use
+weight \(\min(1,7/(C-2))\), and for precisely one extra row use
+\(\min(1,2/(C-2))\). All other weights are zero. These rules for
+positive weights apply only when \(C\ge3\). The first part has
+completion bound seven. For each of the other three parts fix the
+extra row and one representative. The completing representatives
+have total weight at most two. Hence the same upper bound applies
+once to all four parts together. It gives
+\[
+ \mathbb E\big[(C)_2\min((C-2)_+,7)
+   +3U(C-1)\min((C-2)_+,2)\big]\le m^3+o(1).
+\]
+For integers \(z\ge0\) and \(u\ge0\) we have
+\[
+ \begin{split}
+ (z)_2\min((z-2)_+,7)&\ge7(z)_2-20(z-1)_+,\\
+ 3u(z-1)\min((z-2)_+,2)&\ge6u(z-2).
+ \end{split}
+\]
+For \(2\le z\le9\) the first difference is
+\((z-1)(z-4)(z-5)\ge0\). The other cases follow by substitution
+or by reaching the cap. Consequently
+\[
+ \begin{aligned}
+ 20P&\ge7\ell^2-20\ell+20+6\tau(\ell-1)-m^3-o(1)\\
+ &=7m^2-20m+20-m^3+(14-8m)\tau+\tau^2-o(1)\\
+ &\ge F(m)-o(1),\qquad
+ F(m)=7m^2-20m+20-m^3-(4m-7)_+^2 .
+ \end{aligned}
+\]
+The derivative \(14m-20-3m^2\) of the cubic is negative everywhere.
+Thus \(F(m)\ge F(25/14)\) since \(m\le 2-q\). Using the four-time
+bound \(P\le4G_N(Y)+2q^2/3+o(1)\) proves the claim, since
+\[
+ \frac14\left(\frac{F(25/14)}{20}-\frac23(3/14)^2\right)
+ =\frac{769}{219520}.
+\]
+\end{proof}
+
+To obtain \eqref{spec:headline}, if \(n<N/4\) use \(G_N(V)>1/2\).
+Otherwise apply Theorem~\ref{spec:triple} and Lemma~\ref{spec:exit}
+with input \(V\) and use their conclusions for the retained set \(Y\),
+for which \(2|Y|/N\ge1/2-o(1)>q\).
+Reinserting \(o(N)\) rows costs at most \(2|V\setminus Y|/N=o(1)\).
+This argument is independent of the external zero-free input used next.
+
+\input{spectral-energy.tex}
+\clearpage
+\section*{Status}
+Independent research developed with substantial OpenAI model assistance,
+including derivation, counterexample searches and drafting. The sections
+have received internal checks of varying scope. The combined manuscript
+is a working draft. No external peer review or formal verification of
+these results is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Dispersed} J.~Ren, \href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/papers/dispersed.tex}{Triple dilation and dispersed speeds in the lonely runner problem},
+filtered pair lemma and its proof in the appendix, 2026.
+\bibitem{GRH} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{Extended Riemann hypothesis}, formal statement and imports, 2026.
+\bibitem{Height} J.~Ren, \emph{A reduced-height bound for near covers by lonely runner arcs}, companion research note, 2026, section on smooth character sums.
+\end{thebibliography}
+\end{document}

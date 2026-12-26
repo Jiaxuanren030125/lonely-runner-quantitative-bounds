@@ -1,0 +1,822 @@
+\section{Two stars sharing an edge}\label{sec:double}
+
+The obstruction addressed here is that fixing three vertices on one
+side of a bipartite graph may leave too few common neighbours.  We
+instead fix two leaves on each side and vary a pair of adjacent
+centres.  The edge joining the centres contributes the \emph{same}
+coefficient to two linear equations.  This improves the lower bound
+for the height of a relation.  The corresponding bound for a plane of
+relations will allow a third projection, down to a single coordinate.
+
+\subsection{Statement and inputs}
+
+\begin{proposition}\label{double:positive}
+Assume the logarithmic Jacobian inequality \eqref{jac:joint}.
+Suppose that the saturated class of triples in
+Section~\ref{sec:extraction} has limiting weight exponent $w>1/2$,
+and that every triple has a pair of reduced height at least
+$N^{2+\gamma-o(1)}$, for a fixed $\gamma>1/5$.
+Take the anchor and the ordering of the two remaining slots given by
+Proposition~\ref{ext:high-anchor}, with $a\ge b$.  Then
+\[
+                         \mu_3=2w-2+a>0 .
+\]
+\end{proposition}
+
+We recall the inputs to specify the quantifiers.  The original data
+are $n\le N$ distinct positive integer relative speeds, with common
+starting point and largest speed at most $N^C$ after division by
+their common divisor.  A triple carries at most one specified
+primitive relation with all three entries nonzero and maximum norm
+between $N^\kappa$ and $N^{1+o(1)}$, for fixed $C,\kappa>0$.
+Its nonnegative weight is supported on simultaneous hits
+$\|it\|\le 1/N$ with distinct centres, where the relation annihilates
+both the speeds and the three actual nearest integers.  Fixing two
+slots and their row indices gives a pointwise sum of completion
+weights at most $N^{o(1)}$.  In the class under consideration, the
+integrals multiplied by $N^2$ lie in one dyadic interval of size
+$N^{-w+o(1)}$ and sum to at least $N^{2-o(1)}$.  Reduced height
+means $\max(i,j)/\gcd(i,j)$.  We use the following consequences of
+the common lemmas.  All asymptotic estimates on entries of a class
+are uniform.
+
+\paragraph{The extracted graph.}
+Write $\alpha$ for the exponent of the relation norm, and put
+$g=w-\alpha$.  Proposition~\ref{ext:high-anchor}, in particular
+\eqref{ext:high}, supplies nonnegative $\ell,c,E,g$ with
+\begin{equation}\label{double:input}
+\begin{gathered}
+  0<b\le a\le\alpha\le w\le1,\qquad
+  d=a+b=2\alpha-\ell-c,\qquad Q=2+\gamma-\ell+E,\\
+  2w\ge 1+\gamma+\ell+2c+E+4g,\qquad b\ge 1+\gamma-\alpha .
+\end{gathered}
+\end{equation}
+In particular the term $4g$ on the right results from substituting
+$\alpha=w-g$ into
+$2(1-\alpha)+\ell+2c+E+2(w-\alpha)\le 1-\gamma$.
+
+Fix a graph supplied by Lemma~\ref{ext:graphs}, with anchor $x$ and
+$d_0=\gcd(r_y,r_z)=N^{o(1)}$ fixed.  It is a simple bipartite graph
+on two sets of at most $N$ actual row indices, with at least
+$N^{1+w-o(1)}$ edges.  Every nonisolated vertex has degree
+$N^{w+o(1)}$.  Each edge $yz$ carries a reduced fraction
+\begin{equation}\label{double:unit}
+ t_{yz}=\frac{A}{B}=-\frac{c_z}{c_y}
+     \equiv \frac{V_y}{V_z}\pmod q,\qquad
+ q=X_x/d_0\ge N^{Q-o(1)},\qquad \gcd(AB,q)=1 ,
+\end{equation}
+where $B>0$, $|A|=N^{a+o(1)}$, $B=N^{b+o(1)}$.
+In the notation of \eqref{ext:units},
+\[
+ e_i=\gcd(D_{ix},d_0),\qquad
+ c_i=\frac{r_i}{D_{ix}}\frac{e_i}{d_0},\qquad
+ V_i=X_i\frac{D_{ix}}{e_i}\qquad(i=y,z).
+\]
+Indeed $c_iV_i=r_iX_i/d_0$, and the relation
+$r_x X_x+r_yX_y+r_zX_z=0$ gives \eqref{double:unit}.
+If a prime dividing $q$ divided $r_y/d_0$, it would also divide
+$r_z/d_0$, since $X_y,X_z$ are units modulo $q$.
+Thus dividing by $d_0$ before splitting the factors works for
+composite $q$ as well.  The factors $V_i$ depend only on the
+vertex, whereas $c_i$ may depend on the entire edge.
+We have $|A|\mid r_z$ and $B\mid r_y$.
+
+We need two uniform bounds in this graph.
+\begin{enumerate}[label=(\roman*)]
+\item At fixed $y$, at most $N^{w+o(1)}/D$ incident edges have
+$D\mid A$.  At fixed $z$ the same estimate holds for $D\mid B$.
+Here $D$ is any positive integer.  These follow from
+\eqref{ext:divisibility} on the missing row divided by the lower
+edge weight.
+\item For some $\nu_N\to0$, at either fixed endpoint, the proportion
+of incident edges with $\gcd(A,L)\ge N^{\nu_N}$ or
+$\gcd(B,L)\ge N^{\nu_N}$ is $o(1)$, uniformly for
+$1\le L\le N^2$.
+\end{enumerate}
+We always sample in the full neighbourhoods of this one graph.
+The labels of its edges come from actual triples.  The witnesses
+for different edges may occur at different times.
+
+\paragraph{A bound for one star.}
+We use Lemma~\ref{top:screen} in the following form.
+In a list of $L=N^{w+o(1)}$ labelled nonzero integers of absolute
+value $N^{d+o(1)}$, suppose $d\ge2b>0$ and each value occurs at
+most $L N^{-b+o(1)}$ times.  For any fixed $0\le\tau_0<3b/4$,
+only $o(L^3)$ ordered triples have all pairwise gcds bounded by
+a prescribed $N^{o(1)}$ and admit a nonzero integral relation with
+coefficients of absolute value at most $N^{\tau_0}$.
+The gcd restriction is imposed on the sampled triple.
+
+\paragraph{Two general tools.}
+We use the logarithmic Jacobian inequality \eqref{jac:joint} and
+removal of an auxiliary modulus with multiplicities.  Here a rational
+number of polynomial height has reduced numerator and denominator
+bounded in absolute value by $N^{O(1)}$.  For (J) we work in a
+nonprincipal ultraproduct of sequences of rational numbers, with
+scale $\log N$.  Let $K$ have positive transcendence degree and be
+finitely generated over $\mathbb Q$ by elements of polynomial height.
+Take a fixed finite list of transcendence bases $x^\sigma$ with a
+distinguished member $x^0$.  Write
+\[
+ \rho_\sigma=
+ \frac{\bigwedge_i d\log x_i^\sigma}{\bigwedge_i d\log x_i^0}
+ \quad\text{over }\mathbb Q,\qquad
+ b_{\sigma p}=\mathbf 1_{\{\exists i:\ |x_i^\sigma|_p\ne1\}}\log p,
+ \qquad b_{\sigma\infty}=0 .
+\]
+Then $\sum_v\max_\sigma(\log|\rho_\sigma|_v-b_{\sigma v})
+\le o(\log N)$ in the sense of (J), with $|p|_p=p^{-1}$.
+The charge at $p$ is made once for the whole chosen basis.
+
+For removal of an auxiliary modulus as in Lemma~\ref{jac:erase},
+let a list have between $N^{m-o(1)}$ and $N^{O(1)}$ indices.
+For a fixed $R\ge2$ the indices carry nonzero vectors in
+$\mathbb Q^R$, rational numbers $U$ of polynomial height, and
+nonzero integers of polynomial height divisible by the respective
+denominators of $U$.  Call these integers the forbidden factors.
+Assume each $U$ occurs at most $N^{M+o(1)}$ times and
+$0<\delta<m-M$.  For a sufficiently large fixed $J_0$, consider
+every product $P$ of $J_0$ distinct primes in
+$[N^{\delta/J_0},2N^{\delta/J_0}]$.
+For each residue of $U$ modulo $P$ keep only indices whose
+forbidden factors are coprime to $P$.  If the vectors in each
+such class lie in a proper hyperplane, a single proper hyperplane
+contains at least $N^{m-o(1)}$ of the original indexed vectors.
+This applies even when the other data vary among indices with
+the same $U$.  We choose $R$ before $J_0$.
+
+\subsection{The exponents under the contrary assumption}
+
+Suppose $\mu_3\le0$.  By \eqref{double:input},
+$w\ge(1+\gamma)/2$ and $d\ge1+\gamma$.  Since $a\ge d/2$,
+we need consider only $1/5<\gamma\le1/3$.  Define
+\begin{equation}\label{double:sizes}
+ v=2d-Q,\qquad m=5w-3,\qquad M=2w-d,\qquad
+ \mu=m-M=3w+d-3 .
+\end{equation}
+We will find $N^{m-o(1)}$ ordered pairs of centres and bound
+the multiplicity of certain rational coordinates by $N^{M+o(1)}$.
+Here $M\ge0$ and $\mu\ge(5\gamma-1)/2>0$.
+
+Put $A_*=a-d/2\ge0$ and $R_*=2-2w-a\ge0$.  Substituting
+$3w=2+g+(\ell+c)/2-A_*-R_*$ gives
+\begin{align*}
+ 2Q-3d
+   &=2\gamma+2c+2E+4g+2(A_*+R_*),\\
+ \tfrac34 b-v
+   &=\gamma-\tfrac16+\tfrac{\ell}{12}+\tfrac{13c}{12}
+                  +E+\tfrac{13g}{6}+\tfrac{A_*}{3}+\tfrac{13R_*}{12},\\
+ 3Q+\mu-5d
+   &=3\gamma-\tfrac13+\tfrac{\ell}{6}+\tfrac{19c}{6}
+                  +3E+\tfrac{19g}{3}+\tfrac53(A_*+R_*).
+\end{align*}
+All three quantities are positive.  The other two margins follow
+from $b\ge 1+\gamma-\alpha$ and $w\ge(1+\gamma)/2$,
+\begin{align*}
+ 2Q+\mu+b-4d
+   &=-1+2\gamma+w+4g+2c+2E+R_*
+       \ \ge\ (5\gamma-1)/2,\\
+ \mu+b/3-v
+   &\ge (4\gamma-2+2w+7g)/3+c+E
+       \ \ge\ (5\gamma-1)/3.
+\end{align*}
+We can therefore fix, before sampling,
+\[
+ \max(0,v)<\tau_0<3b/4,\qquad
+ 0<\delta<\mu,\qquad 0<\tau<b,\qquad 0<\beta<b/3
+\]
+so that
+\begin{equation}\label{double:margins}
+\begin{aligned}
+ 2Q&>3d, & Q+\tau_0&>2d,\\
+ 3Q+\delta&>5d, & 2Q+\delta+\tau&>4d,\\
+ Q+\delta+d+\beta&>3d .
+\end{aligned}
+\end{equation}
+The first line will be used with one centre fixed.  The last three
+inequalities will be used with both centres variable.
+
+\subsection{Sampling the two stars}
+
+Choose an edge $y_0z_0$ uniformly.  Given that edge, draw $y_1,y_2$
+uniformly from the neighbours of $z_0$ and $z_1,z_2$ uniformly
+from the neighbours of $y_0$, making all four draws independently
+with replacement.  Thus the two
+stars share precisely their central edge when the vertices are
+distinct.  Write
+\[
+ t_i=t_{y_i z_0},\qquad s_i=t_{y_0 z_i}\quad(i=1,2),\qquad
+ h=t_{y_0z_0}.
+\]
+For the five fractions in the order $(t_1,t_2,s_1,s_2,h)$ write
+$A_i/B_i$ as in \eqref{double:unit}, and set $T_i=A_iB_i$, retaining
+the sign.  In particular $|T_i|=N^{d+o(1)}$.  The indices
+$1,2,5$ form one star and $3,4,5$ the other.
+
+The following conditions hold with probability $1-o(1)$.
+\begin{enumerate}[label=(\roman*)]
+\item All the vertex labels are distinct, and any two of the ten
+integers $A_i,B_i$ have gcd at most $N^{o(1)}$.
+\item On each of the two stars, the three $T_i$ have no nonzero
+integral relation of maximum norm at most $N^{\tau_0}$.
+\end{enumerate}
+Indeed, after reading the central edge, expose the leaves one at a
+time.  Excluding a bounded number of labels has cost $o(1)$, and
+each previously exposed integer can be used in the uniform gcd
+test since it has absolute value at most $N^2$ for large $N$.
+Within a single edge the two integers are coprime.  In particular
+all the $T_i$ are pairwise coprime up to a factor $N^{o(1)}$, with
+a uniform bound given by the fourth power of the bound on the ten
+integers.
+
+For the second condition, a specified nonzero value $T=AB$
+at fixed $z_0$ occurs at most $N^{w-b+o(1)}$ times.  Enumerate the
+positive divisors $B$ of $|T|$ of size $N^{b+o(1)}$ and apply the
+divisibility estimate \eqref{ext:divisibility}.  We use the elementary
+bound that integers of polynomial height have $N^{o(1)}$ divisors.
+At fixed $y_0$ the corresponding bound, obtained from $|A|$, is
+$N^{w-a+o(1)}$.  Thus each specified value has conditional probability
+at most $N^{-b+o(1)}$ in either neighbourhood.
+Conditional on $z_0$ alone, the three vertices $y_0,y_1,y_2$ are
+independent uniform neighbours of $z_0$.  The analogous statement
+holds conditional on $y_0$ alone.  Apply Lemma~\ref{top:screen}
+to these two marginal distributions, with $d=a+b\ge2b$.  The union
+bound controls a violation of (ii) subject to (i).
+In particular, we have not conditioned either marginal distribution
+on passing the gcd tests.
+
+\subsection{Two simultaneous equations}
+
+For each sample let
+\begin{equation}\label{double:space}
+ \mathcal R(T)=
+ \{u\in\mathbb Q^5:
+ u_1T_1+u_2T_2+u_5T_5=0,\quad
+ u_3T_3+u_4T_4+u_5T_5=0\}.
+\end{equation}
+The height of a rational plane of dimension two will mean the
+maximum absolute entry of its primitive integral Pl\"ucker vector.
+This vector is obtained from the two-row matrix of any rational
+basis by taking its $2$ by $2$ minors, clearing denominators and
+dividing by the common gcd.
+
+\begin{lemma}\label{double:avoid}
+With probability $1-o(1)$, the sampled stars also satisfy both
+of the following conditions.
+\begin{enumerate}[label=(\roman*)]
+\item Every nonzero integral vector in $\mathcal R(T)$ has
+maximum norm greater than $N^\tau$.
+\item Every rational plane of dimension two in $\mathcal R(T)$
+has height greater than $N^{d+\beta}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix the entire central edge.  We estimate the probability of a
+violation together with the pairwise gcd bounds, using the original
+independent choices of the four leaves.  All estimates are uniform
+in the central edge.
+
+\emph{One relation.}
+Let $H=N^\tau$.  In a nonzero solution of
+\eqref{double:space} of norm at most $H$, every coefficient must be
+nonzero.  Indeed, if $u_5=0$, one star has a nontrivial two-term
+relation.  If $u_5\ne0$ and an outer coefficient vanishes, the
+same conclusion holds.  Such a relation requires norm at least
+$N^{d-o(1)}$ by the gcd bounds.
+
+On either star there is at most one primitive relation of norm
+at most $H$, up to sign.  Otherwise the cross product of two
+independent relations is a nonzero integral multiple of the
+primitive vector in the direction of the three $T_i$.  Its norm
+is at least $N^{d-o(1)}$ and at most $2H^2$, which is impossible
+since $2\tau<2b\le d$.
+
+Divide the two triples of coefficients separately by their gcds.
+Count first the case where the first primitive triple has norm $K$
+at least as large as the second.  Once the first two leaves have
+been exposed, $K$ and the primitive coefficient at the central edge
+are determined up to sign, if a relation exists at all.  The common
+coefficient $u_5$ is a nonzero multiple of that primitive coefficient
+with multiplier of absolute value at most $H/K$.  The second
+primitive central coefficient divides $u_5$, leaving at most
+$(H/K)N^{o(1)}$ possibilities in total.  Expose one leaf of the
+second star.  Its primitive coefficient has at most $2K$ possible
+nonzero values.  The product of the remaining coefficient and the
+last $T_i$ is now a known nonzero integer of polynomial height.
+If the prescribed product is zero, there is no such solution.
+Otherwise the divisor bound and the conditional value probability
+give a total probability at most
+\[
+        (H/K)N^{o(1)}\cdot 2K\cdot N^{-b+o(1)}
+                       \le N^{\tau-b+o(1)} .
+\]
+The reverse ordering gives the same bound.  Ordering the two
+primitive norms has avoided a separate summation over either norm.
+
+\emph{A plane of relations.}
+Suppose its primitive minors $C_{ij}$ satisfy
+$|C_{ij}|\le N^{d+\beta}$, and put $C_{ji}=-C_{ij}$,
+$C_{ii}=0$.  Taking the determinant of each column relation
+with column $j$ gives
+\begin{equation}\label{double:minor-rows}
+ T_1 C_{1j}+T_2 C_{2j}+T_5 C_{5j}=0,\qquad
+ T_3 C_{3j}+T_4 C_{4j}+T_5 C_{5j}=0 .
+\end{equation}
+Write $g_{ij}=\gcd(T_i,T_j)>0$.  Taking $j=5$ gives
+\begin{equation}\label{double:central-minors}
+ (C_{15},C_{25})=L(T_2,-T_1)/g_{12},\qquad
+ (C_{35},C_{45})=J(T_4,-T_3)/g_{34}
+\end{equation}
+for integers $L,J$ with $|L|,|J|\le N^{\beta+o(1)}$.
+
+If $L=J=0$, the fifth column of the basis matrix vanishes by
+rank two.  The two columns on each side are proportional by
+\eqref{double:space}, so $C_{13}\ne0$.  By
+\eqref{double:minor-rows} it is divisible by both $T_2/g_{12}$
+and $T_4/g_{34}$.  Their least common multiple in absolute value
+is at least $N^{2d-o(1)}$, a contradiction.
+
+By interchanging the stars we may now take $L\ne0$.  Expose
+the leaves carrying $T_1,T_2,T_4$.  The unknown $g_{34}$ has
+only $N^{o(1)}$ candidates among the divisors of $|T_4|$.
+The first equation of \eqref{double:minor-rows} at $j=3$ and
+the second at $j=1$ imply
+\begin{equation}\label{double:congruences}
+\begin{aligned}
+ T_1 C_{13}&\equiv C_{35}T_5\pmod {|T_2|},\\
+ T_3 C_{13}&\equiv -C_{15}T_5\pmod {|T_4|}.
+\end{aligned}
+\end{equation}
+For each $g_{34}$ and $J$, the first right-hand side is known
+by \eqref{double:central-minors}.  The modulus after division
+by $g_{12}$ is at least $N^{d-o(1)}$, hence there are at most
+$N^{\beta+o(1)}$ choices of $C_{13}$.  For each such choice
+and each nonzero $L$, solvability of the second congruence implies
+\[
+   \gcd(C_{13},T_4)\mid C_{15}T_5,\qquad
+   \gcd(C_{13},T_4)\le \gcd(L,T_4)N^{o(1)} .
+\]
+Here we used the pairwise gcd bounds for $T_2,T_4,T_5$.
+In the allowed signed range the last leaf therefore has at most
+$\gcd(L,T_4)N^{o(1)}$ possible values.  This also treats
+$C_{13}=0$ by the solvability condition.  For
+$H_1=N^{\beta+o(1)}$ we have
+\[
+   \sum_{1\le |L|\le H_1}\gcd(L,T_4)
+     \le 2\sum_{f\mid |T_4|} f\lfloor H_1/f\rfloor
+     \le H_1 N^{o(1)} .
+\]
+Thus enumerating $J$, $C_{13}$ and summing over $L$ costs
+$N^{3\beta+o(1)}$ possible values for $T_3$.  The probability of
+the event is at most $N^{3\beta-b+o(1)}=o(1)$.
+\end{proof}
+
+Call a sample good if it has all the properties just obtained,
+including the one-star conditions.  An ordered sample has probability
+\[
+ \frac{1}{|\mathcal E|\deg(y_0)^2\deg(z_0)^2}
+       \le N^{-1-5w+o(1)},
+\]
+where $\mathcal E$ is the edge set.  There are at least
+$N^{1+5w-o(1)}$ good samples.  Fixing a single ordered quadruple
+of leaves therefore leaves a list $\mathcal L$ of at least
+$N^{5w-3-o(1)}=N^{m-o(1)}$ distinct ordered centre pairs.
+Define
+\begin{equation}\label{double:quotients}
+   U=t_1/t_2,\qquad V=s_1/s_2,\qquad
+   W_{ij}=t_i s_j/h,\qquad W=W_{11}.
+\end{equation}
+All are units modulo $q$ with residues fixed throughout $\mathcal L$.
+Indeed \eqref{double:unit} gives the respective residues
+$V_{y_1}/V_{y_2}$, $V_{z_2}/V_{z_1}$ and $V_{y_i}/V_{z_j}$.
+
+\subsection{The projection estimate used below}
+
+We give the precise specialization of
+Proposition~\ref{jac:projection} and Corollary~\ref{jac:cost}
+used for both the stars and the pair of stars.
+Write $h_{\rm proj}$ for the logarithm of the maximum absolute
+coordinate of a primitive integral representative of a rational
+projective point.  We use $r=3$ or $5$ edge fractions, each with
+signed product $T_i$ of numerator and denominator.  Thus
+$|T_i|=N^{d+o(1)}$.  The ambient coordinates $Y$ are ratios of
+these fractions or products of such ratios and fractions.  Only
+the chosen ambient coordinates need have fixed residues modulo $q$.
+
+Suppose there are $k$ polynomial equations in $Y$ of fixed bounded
+degree with integral coefficients $\theta$ of polynomial height.
+Use projections $x^B$ to $j$ coordinates, indexed by sets $B$ of
+$k$ omitted edges.  Each coordinate is a Laurent monomial in $Y$
+and is a Laurent monomial with coefficient one in the edge
+fractions outside $B$.
+Choose a reference $B_0$.  For each sample let $D_B$ be the
+corresponding derivative determinant, with $D_{B_0}\ne0$.
+Terms with $D_B=0$ are ignored.  For $k=0$ we use
+$D_{\varnothing}=1$.  The dimension $j$ is determined by the
+ambient coordinates and equations, and need not equal $r-k-1$.
+
+The differential condition may be checked over the coefficient
+field $K_0=\mathbb Q(\theta)$ in an ultraproduct.  If $x^{B_0}$
+is algebraically independent over $K_0$, then $K_0(Y)$ must have
+transcendence degree $j$ over $K_0$, and we must have
+\begin{equation}\label{double:relative}
+  \frac{\bigwedge d\log x^B}{\bigwedge d\log x^{B_0}}
+                     =\pm D_B/D_{B_0}
+       \qquad\text{relative to } K_0 .
+\end{equation}
+The nonzero ratios in \eqref{double:relative} belong to $K_0(Y)$.
+We check this condition explicitly at each use.
+All projections are units modulo $q$, with each named projection
+fixed modulo $q$ across the samples.  If an auxiliary modulus
+$P=N^{\delta+o(1)}$ is used, we require $\gcd(q,P)=1$, all edge
+fractions to be units modulo $P$, all $D_B$ to be integral at
+$p\mid P$, and $D_{B_0}$ to be a unit there.  One coordinate of
+$x^{B_0}$, denoted by $U$ in the applications with $P>1$, is fixed
+modulo $P$.  We take $\delta=0$ for $P=1$.
+
+We take $A=1$ and $\omega=0$ in Corollary~\ref{jac:cost},
+with $R_i=T_i$ and projection dimension $j$.
+By \eqref{jac:uniform}, if
+\begin{equation}\label{double:cost}
+ h_{\rm proj}\left(\left[D_B\bigg/\prod_{i\in B}T_i\right]_B\right)
+       \ge \eta\log N,\qquad
+                jQ+\delta+\eta>(r-k)d ,
+\end{equation}
+the reference coordinates on the entire class satisfy a nonzero
+rational polynomial of uniformly bounded degree.  In particular
+the bound precedes any choice of the number of auxiliary primes.
+
+We recall the cost calculation to identify the contribution of
+each modulus.
+In the absence of a uniform degree bound, take a sequence of classes
+whose least relation degrees tend to infinity.  One can select any
+fixed number $s$ of samples in the ultraproduct so that each
+reference tuple is algebraically independent over the coefficients
+and all previously selected ambient coordinates.  Indeed that
+field is countable, and finitely many avoidance conditions can be
+combined by multiplying the nonzero polynomials.  For a fixed
+finite list this product has bounded degree and is nonzero on a set
+of indices in the ultrafilter.  At all sufficiently large indices
+in that set the product has degree below the least relation degree,
+so a sample avoiding its zero set exists.  Taking successively
+longer finite lists gives the selection.  Include a transcendence
+basis chosen from
+the coefficients in each full basis.  Its total charge is
+$O(\log N)$ independently of $s$, since its length and the heights
+of its entries are bounded in terms of the given coefficient bounds.
+Exterior multiplication by the differentials of that basis removes
+all coefficient differentials.  Thus \eqref{double:relative} gives
+the full Jacobian ratio as a product over the samples.
+
+At a finite place the following expression is a lower bound for
+the contribution of one sample, before exploiting congruences,
+\begin{align*}
+ &\max_{B:D_B\ne0}
+ \left(\log |D_B/D_{B_0}|_p+\sum_{i\notin B}\log|T_i|_p\right)\\
+ &\qquad=
+ \sum_i\log|T_i|_p+
+ \log\max_B\left|D_B\bigg/\prod_{i\in B}T_i\right|_p
+ -\log|D_{B_0}|_p .
+\end{align*}
+Indeed a nonunit projected coordinate requires a nonunit factor
+among the retained edges.  Charging each such factor individually
+is sufficient even if a factor appears in several coordinates.
+At infinity the contribution is $\log\max_B |D_B/D_{B_0}|$,
+with no charge.  It is bounded below by the second line with
+$p$ replaced by $\infty$ and the initial sum replaced by
+$(kd-o(1))\log N$.  The product formula and the first inequality
+of \eqref{double:cost} give at least
+$(\eta-(r-k)d-o(1))\log N$ per sample.
+
+For $p\mid q$, group the samples according to the maximizing $B$
+at that place, in at most $g_0=\binom{r}{k}$ groups.
+In each group keep the first sample and replace each later
+coordinate $X_i$ by $X_i-X_1$, for every named coordinate.
+This invertible change contributes the logarithmic Jacobian
+factor $X_i/(X_i-X_1)$ per replacement.  The selected
+coordinates form a transcendence basis, so these differences
+are nonzero.  Each replacement gains at least
+$\operatorname{ord}_p(q)\log p$.  The whole changed basis costs
+at most one additional $\log p$.  In total this gains at least
+$(j(s-g_0)-1)\log q$ over the previous bound.
+At $p\mid P$, choosing $B_0$ throughout already realizes the
+previous maximum, since all $T_i$ are units, the determinants
+are integral and the reference determinant is a unit.  Taking
+differences only in the specified coordinate gains a further
+$(s-2)\log P$ in total.  The two sets of primes are disjoint.
+For fixed $s$ there are only finitely many choices of projections
+and changes of coordinates, all available in \eqref{jac:joint}.
+After division by $\log N$, the lower bound is
+\begin{equation}\label{double:sum}
+   (j(s-g_0)-1)Q+(s-2)\delta
+       +s\big(\eta-(r-k)d\big)-O(1)-o(1)
+\end{equation}
+for sufficiently large fixed $s$.  Its constant term is bounded
+independently of $s$.  The second inequality of
+\eqref{double:cost} allows a fixed $s$ for which the bound is
+positive in the limit, contradicting \eqref{jac:joint}.
+
+We also recall a height convention when obtaining a polynomial
+on a finite list of samples.  Once its degree is bounded, one
+can choose a nonzero integral relation with coefficients of
+polynomial height.  Form the evaluation matrix of the monomials
+of bounded degree.  A maximal nonsingular square minor and one
+dependent column give a kernel vector by clearing denominators
+in Cramer's rule.  Only a bounded number of entries of polynomial
+height enter this computation.  A relation in ratios may be
+homogenized in the original coordinates without increasing the
+degree bound.
+
+\subsection{Bounding the multiplicity of a centre pair}
+
+\begin{lemma}\label{double:multiplicity}
+On the list $\mathcal L$, each value of any one of
+$U,V,U^{-1},V^{-1}$ occurs for at most $N^{M+o(1)}$ ordered
+centre pairs.
+\end{lemma}
+
+\begin{proof}
+Fix $z_0$.  As $y_0$ varies, put
+$(\zeta_1,\zeta_2,\zeta_3)=(s_1,s_2,h)$ and denote their three
+signed products by $\widetilde T_i$.  All the ratios of the
+$\zeta_i$ have fixed residues modulo $q$, by \eqref{double:unit}.
+There is no auxiliary modulus in the next two applications.
+First use $(r,k,j)=(3,0,2)$ with
+$Y=(\zeta_1/\zeta_3,\zeta_2/\zeta_3)$ and $\eta=0$.
+The reference projection is the identity.
+Since $2Q>3d$, we obtain a nonzero homogeneous relation
+$F_0(\zeta_1,\zeta_2,\zeta_3)=0$ of bounded degree, with integral
+coefficients of polynomial height.
+
+If the ordinary gradient vanishes on at least half the samples,
+restrict to them and replace the polynomial by a partial derivative
+which is nonzero as a polynomial.  This lowers the degree, and a
+nonzero constant cannot vanish on a nonempty list.  Thus we can
+keep a fixed positive fraction with nonzero gradient.  By a
+further bounded partition we may fix an index with
+$E_i=\zeta_i\partial_i F_0\ne0$, using the final polynomial,
+and arrange that this index is $2$.  Homogeneity gives
+$E_1+E_2+E_3=0$.
+
+For $(r,k,j)=(3,1,1)$, omit index $i$ and use the ratio
+of the other two entries, with $D_{\{i\}}=E_i$.
+The reference coordinate is $\zeta_1/\zeta_3$.
+If this coordinate is transcendental over the coefficients,
+$\zeta_2/\zeta_3$ is algebraic over it, since the derivative in
+that variable is nonzero after setting $\zeta_3=1$.
+The relative differential relation
+\[
+ E_1\,d\log(\zeta_1/\zeta_3)+E_2\,d\log(\zeta_2/\zeta_3)=0
+\]
+and $\sum_i E_i=0$ give the ratios $\pm E_i/E_2$ in
+\eqref{double:relative}.  Homogeneity makes these ratios functions
+of $Y$.  A primitive integral representative of
+$[E_i/\widetilde T_i]_i$ is a nonzero relation on the three
+signed products.  Its maximum norm exceeds $N^{\tau_0}$ by
+the one-star condition.  Now $Q+\tau_0>2d$ gives a univariate
+relation on the reference coordinate by \eqref{double:cost}.
+The degrees and the fraction retained are uniform in the fixed
+centre.  We have obtained a bounded number of ratio values on a
+fixed positive fraction of its list.
+
+For any such ratio, the denominator before reduction includes
+the factor $B$ of the edge in its numerator.  The cancellation
+is at most $N^{o(1)}$ by the pairwise gcd condition on the ten
+integers.  Thus the reduced denominator has a divisor of size at
+least $N^{b-o(1)}$ dividing this $B$.  The endpoint on the
+$z$-side of the edge is fixed.  Enumerating divisors and applying
+the divisibility bound at that endpoint gives at most
+$N^{w-b+o(1)}$ possibilities for $y_0$.  The bound for the
+retained fraction implies the same bound for the entire list
+at $z_0$.  Interchanging the roles, for fixed $y_0$ use the
+three values $t_1,t_2,h$ and a divisor of the reduced numerator
+coming from $|A|$.  There are at most $N^{w-a+o(1)}$ choices
+of $z_0$.
+
+Finally, if $U=t_1/t_2$ is prescribed, its reduced numerator
+retains a divisor of $|A_1|$ of size $N^{a-o(1)}$.  The fixed
+leaf $y_1$ therefore allows at most $N^{w-a+o(1)}$ choices of
+$z_0$.  For each such choice use the bound just proved on $y_0$.
+The product is $N^{2w-a-b+o(1)}=N^{M+o(1)}$.
+For $V=s_1/s_2$ first fix $y_0$ using the denominator factor
+at the prescribed leaf $z_1$, then count $z_0$.
+Taking reciprocals leaves the multiplicities unchanged.
+\end{proof}
+
+\subsection{Three successive projections}
+
+\begin{proof}[Proof of Proposition~\ref{double:positive}]
+Continue under the assumption $\mu_3\le0$.  The good list
+$\mathcal L$ has at least $N^{m-o(1)}$ indexed samples, and
+Lemma~\ref{double:multiplicity} applies on every sublist.
+The three rounds below use $r=5$ and respectively
+$(k,j)=(0,3),(1,2),(2,1)$.  No common multiple of three auxiliary
+moduli is needed.
+
+\paragraph{Order of the operations.}
+At the beginning of a round, we have at least $N^{m-o(1)}$ of the
+original ordered centre pairs.  The equations from earlier rounds
+are fixed, as are the reference projection and the coordinate $U$
+to be used modulo $P$.  The forbidden factor at each pair contains
+$q\prod_{i=1}^5 |T_i|$.  We will specify the additional factors
+for each round.  They are absolute numerators and denominators of
+nonzero rational numbers of polynomial height, fixed before $P$
+is chosen.
+
+For every eligible class with $U\bmod P$ fixed,
+\eqref{double:cost} gives a relation of degree at most $D_*$
+on the reference projection.  Form the vector of all monomials
+of degree at most $D_*$ in its $j$ coordinates, of dimension
+$R=\binom{D_*+j}{j}$.  Only now choose a sufficiently large
+fixed $J_0$ with
+\[
+                \delta+(4R+1)\delta/J_0<\mu=m-M .
+\]
+Apply Lemma~\ref{jac:erase} to the vectors on the original indices,
+using the products of $J_0$ primes described above.  The exceptional
+count in that lemma has exponent at most
+$M+\delta+(4R+1)\delta/J_0+o(1)$, strictly below $m$.
+A single nonzero polynomial thus vanishes on a sublist of at least
+$N^{m-o(1)}$ original pairs.  We choose its coefficients integral
+and of polynomial height by the evaluation matrix argument.
+This procedure is repeated afresh at each round.  In particular,
+the loss from restricting to one auxiliary residue class is never
+deducted from $m$.
+
+\paragraph{The three coordinates.}
+For the first round the ambient tuple and the reference projection
+are both $Y=(U,V,W)$.  Use the forbidden factor
+$q\prod_i |T_i|$ alone.  The empty determinant is $1$ and
+$\eta=0$.  The congruences of \eqref{double:quotients} and
+$3Q+\delta>5d$ give a nonzero polynomial $F(U,V,W)$ after
+removal of the auxiliary modulus.  This application uses the
+gain from the auxiliary coordinate already in dimension three.
+
+By descending in degree as in the proof of
+Lemma~\ref{double:multiplicity}, we retain a sublist of the same
+exponent on which the ordinary gradient of $F$ does not vanish.
+To describe its projections write
+\[
+ (\xi_1,\xi_2,\xi_3,\xi_4,\xi_5)=(t_1,t_2,s_1,s_2,h),\qquad
+ \mathcal A=
+ \begin{pmatrix}
+  1&-1&0&0&0\\
+  0&0&1&-1&0\\
+  1&0&1&0&-1
+ \end{pmatrix}.
+\]
+The rows are the exponents of $U,V,W$ in the five variables.
+Denote the columns by $r_i'$.  For the logarithmic gradient in
+the three ambient coordinates put
+\[
+    a'=(U F_U,V F_V,W F_W),\qquad
+    G_i=\xi_i\,\partial_{\xi_i} F(U,V,W)=a'\cdot r_i' .
+\]
+Thus $G$ is nonzero, since $\mathcal A$ has rank three, and
+\begin{equation}\label{double:gradient}
+                G_1+G_2+G_5=G_3+G_4+G_5=0 .
+\end{equation}
+At least one outer edge has nonzero derivative.  Keep a fixed
+positive fraction with a common such edge, then exchange the
+stars or permute the leaves so that $G_4\ne0$.
+This rearranges the five fractions.  It induces an invertible
+Laurent monomial substitution on the three coordinates, since
+the new $U,V$ are a permutation of the old ones up to inversion,
+and the new $W$ is one of
+\[
+             W_{11}=W,\quad W_{12}=W/V,\quad
+             W_{21}=W/U,\quad W_{22}=W/(UV).
+\]
+Clearing a monomial denominator in the transformed $F$ multiplies
+all its logarithmic derivatives on the zero set by the same
+nonzero factor.  The degrees and coefficient height exponents
+stay bounded.  We use the new notation from now on.
+The new $U$ satisfies the multiplicity bound, and both assertions
+of Lemma~\ref{double:avoid} are invariant under these permutations.
+
+\paragraph{Omitting one edge.}
+In the second round the reference projection is $(U,W)$,
+omitting edge $4$.  The polynomials in the coefficient field
+are represented by the chosen integral $F$.  In addition to
+$q\prod_i |T_i|$, put the absolute reduced numerator and
+denominator of each nonzero $G_i$ into the forbidden factor.
+The following pairs use no occurrence of the omitted edge.
+\[
+\begin{array}{c|ccccc}
+ i&1&2&3&4&5\\ \hline
+ x^{\{i\}}&(V,W_{21})&(V,W)&(U,W_{12})&(U,W)&(U,V)
+\end{array}
+\]
+Their residues modulo $q$ are fixed across all samples.
+We take $D_{\{i\}}=G_i$ and use each pair when $G_i\ne0$.
+
+To verify \eqref{double:relative}, suppose the two reference
+coordinates are algebraically independent over the coefficients.
+Then $V$ is algebraic over them, since
+$G_4=-V F_V\ne0$.  Write $\omega=(d\log U,d\log V,d\log W)$
+for the relative differentials.  They satisfy $a'\cdot\omega=0$.
+The exponent vectors of the two coordinates in column $i$ of
+the display, taken in $(U,V,W)$, have cross product
+$\pm r_i'$.  For example the first pair has exponent rows
+$(0,1,0)$ and $(-1,0,1)$, with cross product $(1,0,1)=r_1'$.
+In the basis $d\log U,d\log W$, the vector of the three signed
+two-row minors of $\omega$ is proportional to $a'$, since it is
+orthogonal to the two coefficient columns of $\omega$.  Hence
+the exterior product of the two projected differentials, divided
+by $d\log U\wedge d\log W$, is $\pm G_i/G_4$, as required.
+
+By \eqref{double:gradient} the rational vector $(G_i/T_i)_i$
+belongs to $\mathcal R(T)$.  Applying
+Lemma~\ref{double:avoid}(i) to its primitive representative gives
+\[
+              h_{\rm proj}([G_i/T_i]_i)>\tau\log N.
+\]
+We have $\eta=\tau$ in \eqref{double:cost}, with $r-k=4$.
+The inequality $2Q+\delta+\tau>4d$ thus gives a nonzero
+polynomial $H(U,W)$ after removal of this second auxiliary
+modulus.
+
+If $H$ depends only on $U$, its bounded number of roots contradicts
+$m>M$.  Otherwise, if $H_W$ vanishes on at least half the current
+list, replace $H$ by $H_W$ and restrict to that half.  Iteration
+lowers the degree in $W$.  The case of a polynomial in $U$ alone
+has just been settled, so we may retain at least $N^{m-o(1)}$
+pairs with $W H_W\ne0$.  In the three ambient coordinates set
+\[
+  b'=(U H_U,0,W H_W),\qquad
+  J_i=b'\cdot r_i',\qquad D_{ij}=G_iJ_j-G_jJ_i \quad(i<j).
+\]
+We have $J_4=0$, $J_3=W H_W$, and in particular
+\begin{equation}\label{double:pivot}
+                        D_{34}=-G_4 W H_W\ne0 .
+\end{equation}
+
+\paragraph{Omitting two edges.}
+In the final round the reference coordinate is $U$ and the
+reference pair of omitted edges is $\{3,4\}$.  Add just the
+absolute reduced numerator and denominator of $D_{34}$ to the
+base forbidden factor $q\prod_i|T_i|$.  At primes dividing an
+eligible $P$, all determinants are integral since $F,H$ have
+integral coefficients and the three ambient coordinates are units.
+The reference determinant is a unit by construction.
+
+For $i<j$ let $f_{ij}$ denote the Laurent monomial in $U,V,W$
+with exponent vector $r_i'\times r_j'$.  Its exponent on edge
+$l$ is $(r_i'\times r_j')\cdot r_l'$, zero for $l=i,j$.
+Explicitly the ten choices are
+\[
+\begin{array}{c|ccccc}
+ ij&12&13&14&15&23\\ \hline
+ f_{ij}&V^{-1}&W_{22}&W_{21}^{-1}&V&W_{12}^{-1}\\[3pt]
+ ij&24&25&34&35&45\\ \hline
+ f_{ij}&W&V^{-1}&U&U^{-1}&U
+\end{array}
+\]
+and each is fixed modulo $q$.
+With $U$ transcendental over the coefficients, $W$ is algebraic
+over $U$ by $H=0$ and $H_W\ne0$, and $V$ is then algebraic by
+$F=0$ and $F_V\ne0$.  The relative differential vector $\omega$
+is orthogonal to both $a'$ and $b'$, which are independent by
+\eqref{double:pivot}.  It is consequently proportional to
+$a'\times b'$.  Since $r_3'\times r_4'=(1,0,0)$, the identity
+\[
+   (r_i'\times r_j')\cdot(a'\times b')
+        =(r_i'\cdot a')(r_j'\cdot b')-(r_j'\cdot a')(r_i'\cdot b')
+        =D_{ij}
+\]
+gives $d\log f_{ij}=(D_{ij}/D_{34})\,d\log U$.  These are
+precisely the required ratios for the nonzero determinants.
+
+The vector $J$ satisfies the same two identities as $G$ in
+\eqref{double:gradient}.  Therefore $(G_i/T_i)_i$ and
+$(J_i/T_i)_i$ span a rational plane in $\mathcal R(T)$.
+Its minors are $D_{ij}/(T_iT_j)$, so
+Lemma~\ref{double:avoid}(ii) gives
+\[
+       h_{\rm proj}\left(\left[D_{ij}/(T_iT_j)\right]_{i<j}\right)
+                       >(d+\beta)\log N .
+\]
+In \eqref{double:sum} there are at most ten groups, and the
+lower bound in the final round becomes
+\[
+       (s-11)Q+(s-2)\delta-s(2d-\beta)-O(1)-o(1).
+\]
+Its leading coefficient is positive by
+$Q+\delta+d+\beta>3d$.  Consequently the reference coordinate
+$U$ satisfies a nonzero univariate polynomial of uniformly
+bounded degree in every eligible class.  Applying the removal
+argument with the vector $1,U,\ldots,U^{D_*}$ gives a bounded
+number of values of $U$ on at least $N^{m-o(1)}$ of the original
+centre pairs.  Lemma~\ref{double:multiplicity} bounds the number
+of such pairs by $N^{M+o(1)}$.  This contradicts $\mu=m-M>0$
+and proves the proposition.
+\end{proof}
+
+\begin{remark}
+At $\gamma=1/5$ the exponent data $w=\alpha=a=b=3/5$,
+$\ell=c=E=g=0$ give $m=\mu=0$.  The argument requires a positive
+exponent for distinct values before the auxiliary moduli are
+introduced.  These data describe a limitation of the estimates
+and make no assertion of realizability by speeds.
+\end{remark}

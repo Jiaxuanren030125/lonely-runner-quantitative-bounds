@@ -1,0 +1,730 @@
+\section{Common columns with a positive three-row margin}\label{sec:top}
+
+We now treat the case in which three rows have enough common
+columns to distinguish many values of a ratio.  The number of rows
+needed in the proof will be chosen from the limiting exponents.
+Among the choices considered here, three rows give the largest
+lower bound for the number of common columns.
+Increasing the number of rows, up to six, allows the use of more
+independent congruences at the same modulus.
+
+\begin{proposition}\label{top:main}
+Assume the logarithmic Jacobian inequality \textup{(J)}.
+Suppose a saturated class as in Section~\ref{sec:extraction} has
+$w>1/2$ and each triple contains a pair of reduced height at least
+$N^{2+\gamma-o(1)}$ for some fixed $\gamma>1/5$.
+For the anchor and ordering of Proposition~\ref{ext:high-anchor},
+one necessarily has
+\[
+                         \mu_3=2w-2+a\le 0 .
+\]
+\end{proposition}
+
+\subsection{Inputs and notation}
+
+The underlying table consists of $n\le N$ distinct positive integer
+relative speeds with a common starting point.  After division by the
+common divisor the largest speed is at most $N^C$ for fixed $C$.
+The reduced height of a pair $u,v$ is $\max(u,v)/\gcd(u,v)$.
+We recall the class assumptions used in the extraction.
+Each ordered triple of distinct rows under consideration carries
+one specified primitive integer relation with three nonzero
+entries and maximum norm between $N^\kappa$ and
+$N^{1+o(1)}$ for fixed $\kappa>0$.  Its nonnegative weight is
+supported on simultaneous hits $\|vt\|\le 1/N$ with distinct
+centres, at which the relation annihilates both the speeds and the
+actual nearest integers.  With two slots and their indices fixed,
+the sum over completions is at most $N^{o(1)}$ at each time.
+In the class, the integrals of the weights, scaled by $N^2$, belong
+to one dyadic range of size $N^{-w+o(1)}$ and sum to at least
+$N^{2-o(1)}$.
+We work on a subsequence on which all the exponents below have
+limits.  The errors in the estimates for the entries are uniform.
+
+\paragraph{The graph and its exponents.}
+Write $\alpha$ for the exponent of the norm of the relation,
+$g=w-\alpha$ and $\lambda=1-\alpha$.
+At the chosen anchor $x$ order the other slots $y,z$ so that
+$a=\iota_{zx}\ge b=\iota_{yx}$.  We use the following part of
+\eqref{ext:high}, where $\ell,c,E,g$ are nonnegative.
+\begin{equation}\label{top:parameters}
+\begin{gathered}
+ 0<b\le a\le\alpha\le w\le 1,\qquad d=a+b=2\alpha-\ell-c,\\
+ Q=2+\gamma-\ell+E,\qquad b\ge\gamma+\lambda,\\
+ 2\lambda+\ell+2c+E+2g\le 1-\gamma .
+\end{gathered}
+\end{equation}
+In particular $Q>0$ and $d\ge 2b$.
+By Lemma~\ref{ext:graphs} and \eqref{ext:units} we can fix a row in
+slot $x$ and a value $d_0=\gcd(r_y,r_z)=N^{o(1)}$.  The resulting
+simple bipartite graph has at most $N$ original row labels $y$, at
+most $N$ original column labels $z$ and at least $N^{1+w-o(1)}$ edges.
+Each nonempty column has $m_z=N^{w+o(1)}$ neighbours.
+On an edge put
+\begin{equation}\label{top:fraction}
+\begin{gathered}
+ t(y,z)=\frac{A}{B}=-\frac{c_z}{c_y}
+       \equiv \frac{V_y}{V_z}\pmod q,\\
+ T(y,z)=AB,\qquad q=X_x/d_0\ge N^{Q-o(1)} .
+\end{gathered}
+\end{equation}
+Here $c_i=(r_i/D_{ix})\gcd(D_{ix},d_0)/d_0$ and
+$V_i=X_iD_{ix}/\gcd(D_{ix},d_0)$ for $i=y,z$, with $X_i,r_i$
+and $D_{ix}$ as in \eqref{ext:labels} and \eqref{ext:factors}.
+The $V_i$ are vertex labels, all units modulo $q$.
+The fraction is in lowest terms with $B>0$, $|A|=N^{a+o(1)}$,
+$B=N^{b+o(1)}$, and $\gcd(AB,q)=1$.  All moduli have polynomial
+size.  In particular $T$ is a signed integer with
+$|T|=N^{d+o(1)}$.  Distinct edges need not be witnessed at the
+same time.
+
+We use Lemma~\ref{ext:columns} in the following form.
+Each value of $T$ in a column has multiplicity at most
+$m_zN^{-b+o(1)}$.  For some $\Gamma_N=N^{o(1)}$, all but
+$o(m_z^2)$ ordered pairs in each column satisfy
+$\gcd(T_1,T_2)\le\Gamma_N$.  Fix any $r\ge3$ independent of $N$.
+In each column we may forbid an additional $o(m_z^r)$ ordered
+$r$-tuples of row labels, uniformly in $z$.  Then we can choose
+$r$ distinct rows and a set $\mathcal Z$ of their common columns
+obeying all the restrictions, including the pairwise gcd bound, with
+\begin{equation}\label{top:columns}
+\begin{aligned}
+ |\mathcal Z|&\ge N^{rw-(r-1)-o(1)},\\
+ \max_{u\in\mathbb Q}\#\{z\in\mathcal Z:t_i(z)/t_j(z)=u\}
+       &\le N^{w-a+o(1)}\qquad (i\ne j).
+\end{aligned}
+\end{equation}
+Here $t_i(z)=t(y_i,z)$ and $T_i(z)=T(y_i,z)$.
+The first bound counts original column labels.  In fact
+$\sum_z m_z^r\ge N^{1+rw-o(1)}$ by convexity, and there are at most
+$N^r$ choices for the rows.  For the multiplicity bound, cancellation
+in $A_iB_j/(B_iA_j)$ removes at most $\Gamma_N$ from $|A_i|$.
+A fixed reduced numerator thus determines, up to $N^{o(1)}$ choices,
+a divisor of $A_i$ of size at least $N^{a-o(1)}$.  Since $A_i$
+divides $r_z$ on this edge, \eqref{ext:divisibility} with the anchor
+and row $y_i$ fixed gives the second bound.  Likewise a fixed $T$
+determines $B\mid r_y$ up to $N^{o(1)}$ choices, giving the stated
+multiplicity in a column.  We use throughout the elementary fact
+that an integer of absolute value
+between $1$ and $N^{O(1)}$ has $N^{o(1)}$ divisors.
+
+\paragraph{The geometric input.}
+We use \eqref{jac:joint}, in the form of the successive projection
+criterion of Proposition~\ref{jac:descent}.  To recall the external
+inequality, fix a nonprincipal ultrafilter along $N\to\infty$.
+In the ultrapower of $\mathbb Q$, let $K$ be a field finitely
+generated over $\mathbb Q$ by elements of logarithmic height
+$O(\log N)$, with positive transcendence degree.  For a fixed
+finite family of ordered transcendence bases $x^\sigma$ of
+$K/\mathbb Q$, including $x^0$, use
+\[
+ \begin{gathered}
+ \rho_\sigma=\frac{\bigwedge_i d\log x_i^\sigma}
+                  {\bigwedge_i d\log x_i^0},\\
+ b_{\sigma p}=\mathbf 1_{\{\exists i:\,|x_i^\sigma|_p\ne1\}}\log p,
+ \qquad b_{\sigma\infty}=0 .
+ \end{gathered}
+\]
+With $|p|_p=p^{-1}$, the sum over all places of
+$\max_\sigma(\log|\rho_\sigma|_v-b_{\sigma v})$ on representatives
+is at most $\epsilon\log N$ on a set in the ultrafilter, for every
+fixed $\epsilon>0$.
+
+Here is the precise consequence we need.  Let $r\ge3$ be fixed,
+$\rho,d,Q\ge0$ and $\mu>0$.  Consider at least
+$N^{\rho+\mu-o(1)}$ indexed columns with $r$ nonzero reduced rational
+entries $t_i=A_i/B_i$ of polynomial height and
+$|T_i|=|A_iB_i|\le N^{d+o(1)}$.  Let $q\ge N^{Q-o(1)}$ be a common
+positive integer of polynomial size.  Assume all entries are units
+modulo $q$, each ratio $t_i/t_j$ for fixed $i\ne j$ is constant
+modulo $q$, and every rational value of this ratio occurs at most
+$N^{\rho+o(1)}$ times.  Let $\eta_0=0$.  For $1\le k\le r-2$
+suppose that in every column each rational $k$-plane orthogonal to
+that column's $\mathbf T=(T_1,\ldots,T_r)$ has primitive integral
+Pl\"ucker coordinates of maximum absolute value at least
+$N^{\eta_k-o(1)}$.  Then such lists cannot exist for arbitrarily
+large $N$ if
+\begin{equation}\label{top:project}
+       (r-k-1)Q+\mu+\eta_k>(r-k)d\qquad(0\le k\le r-2).
+\end{equation}
+We will verify the plane condition on the original integer lists
+before choosing any polynomial equations.
+
+\subsection{Two lists and three-term relations}
+
+We start with an arithmetic estimate that allows different lists at
+the two ends of a congruence.  Every draw in this section is uniform
+on the labels, with replacement.  The values on the labels may be
+repeated and may have either sign.
+
+\begin{lemma}\label{top:two-lists}
+Let $D=N^{I+o(1)}$ be a positive integer, with $I\ge 2b>0$ fixed.
+Let $Y$ and $Z$ be independent draws from two nonempty labelled lists
+of integers.  In each list designate a subset of eligible labels,
+possibly the whole list.  Assume $\gcd(W,D)\le N^{o(1)}$ at each
+eligible label of either list.  For $W=Y,Z$ assume the uniform estimate
+\begin{equation}\label{top:residue}
+ \Pr(uW\equiv t\pmod D)\le \gcd(u,D)N^{-b+o(1)}
+ \qquad (u\in\mathbb Z\setminus\{0\},\ t\in\mathbb Z).
+\end{equation}
+Let $H=N^{\tau+o(1)}$ with $0\le\tau<3b/4$.  Then the probability
+that both labels are eligible and there are integers $u,v$ with
+\[
+    uY\equiv vZ\pmod D,\qquad 1\le |u|,|v|\le H
+\]
+is at most $N^{\tau-3b/4+o(1)}$.
+\end{lemma}
+
+\begin{proof}
+Join a pair of eligible labels when it admits such a congruence,
+choosing one witness per edge.  On reversing the edge, interchange
+the two coefficients.  For an oriented edge write
+\[
+  h=\gcd(u,v,D),\qquad U=u/h,\qquad V=v/h,\qquad D'=D/h.
+\]
+On an edge from $Y$ to $Z$ we have $UY\equiv VZ\bmod D'$.
+Since $\gcd(U,V,D')=1$, the number $\gcd(V,D')$ divides $Y$.
+It is therefore at most $N^{o(1)}$, and the analogous assertion
+holds for $\gcd(U,D')$.  It follows from \eqref{top:residue},
+applied to the original coefficients $hU,hV$, that for fixed
+$h,U,V$ and either fixed endpoint the proportion of possible
+opposite labels is at most $hN^{-b+o(1)}$.  This step includes
+the common prime powers of the two coefficients and the modulus.
+
+Consider a path $Y\to Z\to W$ with $W$ an independent draw from
+the first list.  Repeated labels at the ends are allowed.  Fix
+$h_1,h_2\mid D$ for the two edges, at a cost of $N^{o(1)}$ choices.
+Use the reduced coefficients in their respective orientations and
+put
+\[
+ \begin{gathered}
+ p=U_1U_2,\qquad q'=V_1V_2,\qquad L=H^2/(h_1h_2),\\
+ k=\gcd(p,q'),\qquad h_*=\min(h_1,h_2),\\
+ \phi=2\tau-b/2,\qquad K=N^\phi/h_*.
+ \end{gathered}
+\]
+Here $0<|p|,|q'|\le L$.  For each signed pair $(p,q')$ there
+are only $N^{o(1)}$ possible factorizations into the four reduced
+coefficients.
+
+For $k\ge K$, the number of possible pairs is bounded by
+\[
+ 4L^2\sum_{j\ge\max(1,\lceil K\rceil)}j^{-2}\ll L^2/K .
+\]
+Starting with $Y$ and using the one-edge estimate twice, we bound
+the path probability from this range by
+\[
+ N^{-2b+o(1)}h_1h_2 L^2/K
+       \le N^{4\tau-\phi-2b+o(1)} .
+\]
+The bound remains valid when $K\le1$.
+
+For $1\le k<K$, fix the two endpoint labels.  The identity
+\[
+ pY-q'W
+    =U_2(U_1Y-V_1Z)+V_1(U_2Z-V_2W)
+\]
+gives a congruence modulo $M=D/\operatorname{lcm}(h_1,h_2)$.
+Writing $(p,q')=k(P_1,P_2)$, the primitive vector $(P_1,P_2)$
+belongs to the lattice
+\[
+    P_1Y-P_2W\equiv0\pmod{M'},\qquad M'=M/\gcd(M,k).
+\]
+Its index is $M'/\gcd(Y,W,M')\ge D/(h_1h_2 k N^{o(1)})$.
+This also holds for equal endpoint labels.  In a square of half
+width $L/k$ the number of primitive vectors in this lattice is
+\[
+           \ll N^{o(1)}\left(1+\frac{L^2h_1h_2}{Dk}\right).
+\]
+Indeed, the absolute determinant of two nonparallel lattice vectors
+is at least the index.  Thus the angular separation of their
+directions modulo $\pi$ is at least the index divided by
+$2(L/k)^2$, and a direction gives at most two primitive vectors.
+
+For each $k$ and primitive vector, factor the products and use
+the step with the smaller $h_i$ to bound the proportion of possible
+middle labels.  Summing over $k$ costs at most a harmonic sum in the
+second term.  The resulting probability is at most
+\[
+ N^{-b+o(1)}h_*\left(K+\frac{L^2h_1h_2}{D}\right)
+      \le N^{-b+o(1)}\left(N^\phi+N^{4\tau-I}\right).
+\]
+After summing over $h_1,h_2$, the two ranges give an upper bound
+$N^{2\tau-3b/2+o(1)}$, since $I\ge2b$ and $2\tau<3b/2$.
+Conditionally on the middle label the probability of a path is the
+square of its fraction of neighbours.  Cauchy--Schwarz therefore
+bounds the square of the edge probability by the path probability,
+as required.
+\end{proof}
+
+For a rational subspace $\Pi\subseteq\mathbb Q^r$ of dimension $k$,
+denote by $H(\Pi)$ the maximum absolute value of its primitive
+integral Pl\"ucker coordinates, so the logarithmic height is
+$\log H(\Pi)$.  Equivalently $H(\Pi)$ is the maximum
+absolute $k$-rowed minor of a basis matrix of
+$\Pi\cap\mathbb Z^r$.  Indeed, this lattice is saturated, so its
+basis extends to an integral basis of $\mathbb Z^r$ and the minors
+are coprime.  Cauchy--Binet gives
+\begin{equation}\label{top:lattice}
+ H(\Pi)\le\det(\Pi\cap\mathbb Z^r)
+     \le \binom rk^{1/2} H(\Pi),\qquad H(\Pi^\perp)=H(\Pi).
+\end{equation}
+Here the determinant denotes Euclidean covolume.  The equality
+follows because the primitive coordinates of the orthogonal
+complement are the complementary minors, up to signs.  For instance,
+one can reduce an invertible block of a rational basis matrix to
+the identity, write a basis of the kernel with the other identity
+block, and expand the minors.
+
+\begin{lemma}\label{top:screen}
+Let a list of $m$ labels carry nonzero integers $T$ with
+$|T|=N^{d+o(1)}$, where $d\ge2b>0$.  Suppose each value has
+multiplicity at most $m N^{-b+o(1)}$.  Fix $\Gamma_N=N^{o(1)}$.
+Call a tuple admissible if all its pairwise gcds are at most
+$\Gamma_N$.
+\begin{enumerate}[label=(\roman*)]
+\item For $0\le\tau<3b/4$, the number of ordered admissible triples
+whose entries satisfy a nonzero integral linear relation with
+coefficients bounded in absolute value by $N^{\tau+o(1)}$ is at most
+\begin{equation}\label{top:three}
+                         m^3 N^{\tau-3b/4+o(1)} .
+\end{equation}
+\item Assume in addition that all but $o(m^2)$ ordered pairs are
+admissible.  Fix $r\ge3$ and set
+\begin{equation}\label{top:nu}
+ \nu_{r,0}=0,\qquad \nu_{3,1}=\frac34,\qquad
+ \nu_{r,k}=\frac{k}{r-2}\quad(r\ge4,\ 1\le k\le r-2).
+\end{equation}
+For each $1\le k\le r-2$ fix $0<\eta_k<\nu_{r,k}b$.
+For all but $o(m^r)$ ordered tuples the vector
+$\mathbf T=(T_1,\ldots,T_r)$ is admissible and satisfies
+\begin{equation}\label{top:planes}
+ H(\Pi)>N^{\eta_k}
+ \quad\text{for every rational } k\text{-plane }
+ \Pi\subseteq\mathbf T^\perp
+\end{equation}
+simultaneously for $1\le k\le r-2$.
+\end{enumerate}
+The estimates are uniform over lists with uniform error bounds.
+\end{lemma}
+
+\begin{proof}[Proof of part \textup{(i)} and the case $r=3$]
+Fix the first label $X$ and put $D=|X|$.  A relation involving
+only two of the three entries has a coefficient of absolute value
+at least $N^{d-o(1)}$, by admissibility.  A one-term relation is
+impossible.  Thus reducing the given relation modulo $D$ gives
+a congruence with two nonzero coefficients as in
+Lemma~\ref{top:two-lists}.  On each of two copies of the list
+declare a label $W$ eligible when $\gcd(W,D)\le\Gamma_N$.
+The denominator of the probability remains the full list size.
+For \eqref{top:residue}, a solvable congruence specifies one class
+modulo $D/\gcd(u,D)$.  The size bound on the entries permits at
+most $\gcd(u,D)N^{o(1)}$ integer values in this class, each of
+probability at most $N^{-b+o(1)}$.  This proves
+\eqref{top:three} upon summing over $X$.  In part \textup{(ii)}
+the extra assumption discards $o(m^3)$ inadmissible triples,
+and $H(\Pi)$ for a line is the maximum absolute coefficient of
+its primitive generator.
+\end{proof}
+
+\subsection{Relations on four or more entries}
+
+The proof for larger $r$ has two stages.  First we can control
+subspaces of dimension $r-2$ directly, since their orthogonal
+complements have dimension two.  We then use that bound in a
+count of pairs of relations sharing their first $r-1$ labels.
+The count keeps the content of the vector obtained by elimination.
+
+\begin{proof}[Proof of Lemma~\ref{top:screen}\textup{(ii)} for $r\ge4$]
+All fixed collections of positions have the admissibility property
+outside $o(m^r)$ tuples, by the pairwise assumption and a union bound.
+
+\paragraph{Planes containing the vector of entries.}
+Fix $0<\eta<b$ and put $Y=N^\eta$.  We claim that outside
+$o(m^r)$ tuples there is no rational two-dimensional subspace
+containing $\mathbf T$ of height at most $Y$.  By
+\eqref{top:lattice} this is precisely the bound needed at rank
+$r-2$.  It suffices to prove the claim for four positions.
+Indeed, projecting onto four coordinates containing a nonzero
+two-rowed minor preserves the dimension two, and the projected
+primitive minors are a sublist of the original ones divided by a
+common factor.  There are only boundedly many choices of positions.
+
+Write the four entries as $x,y,z_3,z_4$.  Reorder them so that
+$p_{12}$ has largest absolute value among the primitive minors of the
+plane, and choose the sign so that $0<p_{12}\le Y$.  Projection onto
+positions $1,2,j$ gives
+\begin{equation}\label{top:four}
+ a_j x+b_j y+c_j z_j=0,\qquad
+ 0<c_j\mid p_{12},\qquad |a_j|,|b_j|\le c_j\quad(j=3,4),
+\end{equation}
+by making $(p_{2j},-p_{1j},p_{12})$ primitive.
+Interchange the last two entries if necessary so that
+$C=c_3\ge c_4$.  Fix the first three labels.
+The first primitive relation in \eqref{top:four} is then unique
+if it exists.  Two independent such relations would have a nonzero
+integral cross product parallel to $(x,y,z_3)$, of maximum norm
+at most $2Y^2$.  The primitive vector on this line has maximum norm
+at least $N^{d-o(1)}$ by admissibility, whereas $2\eta<d$.
+In particular $C$ is determined.
+
+Put $f=\gcd(C,c_4)$.  There are $N^{o(1)}$ choices for $f\mid C$,
+and $\operatorname{lcm}(C,c_4)\mid p_{12}$ gives
+\[
+                   c_4^2\le Cc_4\le Yf .
+\]
+Consequently $|a_4|,|b_4|\le\sqrt{Yf}$, and
+$a_4 x+b_4 y\equiv0\bmod f$.  In a full square of residues modulo
+$f$ there are $f\gcd(f,x,y)\le f\Gamma_N$ solutions.  Since
+$\sqrt{Yf}\ge f$, the whole box is covered by $O(Y/f)$ such
+squares.  There are at most $Y N^{o(1)}$ candidate pairs in all.
+For a solution the integer $a_4x+b_4y$ is nonzero and divisible
+by $z_4$.  Its size is polynomial in $N$, so its divisors and
+the multiplicity bound give at most $mN^{\eta-b+o(1)}$ choices
+of the fourth label.  This proves the claim, including all the
+boundedly many reorderings.
+
+\paragraph{An initial bound for a single relation.}
+For any fixed $s\ge2$ the proportion of $s$-tuples admitting a
+nonzero integral relation of maximum norm at most $N^\sigma$ is
+at most $N^{(s-1)\sigma-b+o(1)}$ for $\sigma>0$.
+Put a nonzero coefficient last.  Choose the first $s-1$ labels
+and their coefficients.  The remaining product is specified and
+must be nonzero.  The last entry is a signed divisor of this product
+and each possible value has at most $mN^{-b+o(1)}$ labels.
+Thus the bound for $s=r$ is $o(1)$ for every
+$0<\sigma<b/(r-1)$.
+
+\paragraph{Improvement by pairing relations.}
+Assume we have proved an $o(1)$ bound for the proportion of
+$r$-tuples admitting a nonzero relation of maximum norm at most
+$N^\sigma$, for some $0<\sigma<b/(r-2)$.  We prove the same bound
+at every exponent $\tau$ satisfying
+\begin{equation}\label{top:improve}
+                 \sigma<\tau<\frac{\sigma+b/(r-2)}2 .
+\end{equation}
+Write $H=N^\tau$.  Suppose to the contrary that a positive
+proportion admit a relation of maximum norm at most $H$ along
+a subsequence.  Tuples admitting such a relation with any zero
+coefficient have proportion $o(1)$, by the initial bound with
+$s=r-1$.  Choose one witness for each remaining tuple.  Group
+them according to the position of a coefficient largest in
+absolute value, breaking ties in a fixed order.  After a common
+permutation a positive proportion thus satisfy
+\begin{equation}\label{top:linear}
+ \begin{gathered}
+ p x+\sum_{i=1}^{r-2}u_i y_i+s z=0,\\
+ 0<|s|\le |p|\le H,\qquad 0<|u_i|\le |p|.
+ \end{gathered}
+\end{equation}
+Here $x,y_i,z$ denote integer values and all counts are on the
+original labels.
+
+For each choice of the first $r-1$ labels square the number of
+possible last labels.  Cauchy--Schwarz gives a total
+$\gg m^{r+1}$ ordered choices of
+$(x,y_1,\ldots,y_{r-2},z,z')$ with two witnesses of the form
+\eqref{top:linear}, the second with coefficients $p',u_i',s'$ and
+last entry $z'$.  For the $r$ entries
+\[
+                \mathbf Y=(y_1,\ldots,y_{r-2},z,z')
+\]
+we may impose all three of the following conditions.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathbf Y$ is admissible.
+\item There is no nonzero integral relation on $\mathbf Y$ of
+maximum norm at most $N^\sigma$.
+\item Every rational $(r-2)$-plane in $\mathbf Y^\perp$ has
+height greater than $N^\eta$, for a fixed $0<\eta<b$ to be
+chosen below.
+\end{enumerate}
+Indeed, among \emph{all} $m^r$ ordered choices of these labels
+the exceptional set has size $o(m^r)$ by the hypotheses and the
+two-dimensional argument above.  Each exceptional choice gives
+at most $m$ possible labels for $x$, so the deletion costs
+$o(m^{r+1})$ even in the count of paired witnesses.
+
+\paragraph{Recovering the first label.}
+Fix an allowed $\mathbf Y$.  Set
+$\Lambda=\mathbf Y^\perp\cap\mathbb Z^r$ and $R=2\sqrt r\, H^2$.
+Eliminating $x$ produces
+\[
+ v=\big((p'u_i-pu_i')_{i=1}^{r-2},\, p's,\, -ps'\big)
+             \in\Lambda,\qquad 0<\|v\|_2\le R.
+\]
+The two final nonzero entries give at most $N^{o(1)}$ possibilities
+for $p,p',s,s'$ by signed factorization.
+Write $f=\gcd(p,p')$ and let $\operatorname{cont}(v)$ be the
+positive gcd of the entries of $v$.  Then
+$f\mid\operatorname{cont}(v)$.
+Each $u_i$ is fixed modulo $|p|/f$ by the $i$-th entry of $v$.
+With a least nonnegative representative $u_i^0$ write
+\[
+        u_i=u_i^0+(|p|/f)h_i,\qquad |h_i|\le f+1 .
+\]
+The original equation \eqref{top:linear} modulo $|p|$ determines
+$\sum_i h_i y_i$ modulo $f$ if there is a solution.  Over a full
+box of residues the number of possibilities for the lifts is
+\[
+ f^{r-3}\gcd(f,y_1,\ldots,y_{r-2})\le f^{r-3}\Gamma_N .
+\]
+Here $r-2\ge2$ is essential.  A bounded number of such boxes cover
+the allowed ranges.  Once the $u_i$ have been chosen, the integer
+$x$ is fixed by \eqref{top:linear}.  Its multiplicity therefore
+bounds the fraction of possible first labels, for this $\mathbf Y$,
+by
+\begin{equation}\label{top:content}
+ N^{-b+o(1)}
+ \sum_{\substack{0\ne v\in\Lambda\\ \|v\|_2\le R}}
+                       \operatorname{cont}(v)^{r-3}.
+\end{equation}
+
+\paragraph{A weighted lattice point bound.}
+Put $A(S)=\#\{0\ne u\in\Lambda:\|u\|_2\le S\}$.
+By saturation and condition \textup{(b)}, the sum in
+\eqref{top:content} is at most
+\begin{equation}\label{top:sum}
+           \sum_{1\le j\le R/N^\sigma} j^{r-3} A(R/j).
+\end{equation}
+In fact the term $j=\operatorname{cont}(v)$ already accounts for
+$v$, because $v/j\in\Lambda$.
+
+Suppose that the points counted by $A(S)$ span a space of
+dimension $i>0$, and write $\Lambda_i$ for the intersection of
+$\Lambda$ with this space.  Then
+\[
+                       A(S)\ll_r S^i/\det\Lambda_i .
+\]
+To see this, take $i$ independent lattice vectors of length at most
+$S$.  Their integral span has covering radius at most $iS/2$ in
+this space, by rounding the coefficients of a real linear
+combination.  The same upper bound holds for $\Lambda_i$.
+Translate a nearest-point fundamental region of $\Lambda_i$ to each
+of the points counted by $A(S)$.  These translates overlap only on
+sets of measure zero and lie in the ball of radius $(1+i/2)S$,
+which proves the estimate.
+
+For $1\le i\le r-3$, condition \textup{(b)} gives
+$\det\Lambda_i\gg_r N^{i\sigma}$ by injecting the open ball of
+radius $N^\sigma/2$ into the quotient by the lattice.
+For $i=r-2$ use condition \textup{(c)} and \eqref{top:lattice}
+to get $\det\Lambda_i\ge N^\eta$.  For $i=r-1$ one has
+\[
+           \det\Lambda
+           =\|\mathbf Y\|_2/\operatorname{cont}(\mathbf Y)
+           \ge N^{d-o(1)}
+\]
+by the primitive normal vector formula and admissibility.
+Separating these ranges of $i$ at $S=R/j$, we bound
+\eqref{top:sum} by
+\begin{equation}\label{top:weighted}
+ N^{o(1)}\left[
+       \left(\frac{R}{N^\sigma}\right)^{r-2}
+       +\frac{R^{r-2}}{N^\eta}+\frac{R^{r-1}}{N^d}\right].
+\end{equation}
+The first range uses the sum of $j^{r-3-i}$ up to $R/N^\sigma$.
+At ranks $r-2$ and $r-1$ the exponents of $j$ are $-1$ and $-2$,
+respectively.
+
+By \eqref{top:improve} we have $(r-2)(2\tau-\sigma)<b$.
+Choose $\eta<b$ sufficiently close to $b$ that
+$2(r-2)\tau-\eta<b$.  Finally
+\[
+             2(r-1)\tau<\frac{2(r-1)b}{r-2}\le3b\le b+d.
+\]
+Thus \eqref{top:weighted} makes \eqref{top:content} uniformly
+$o(1)$.  Summing over at most $m^r$ choices of $\mathbf Y$
+contradicts the lower bound for the number of pairs.
+
+Starting at any fixed $\sigma$ in $(0,b/(r-1))$, increase it each
+time by a quarter of the distance to $b/(r-2)$.  The improvement
+just proved reaches any fixed smaller target in finitely many
+steps.  Now take $\sigma<b/(r-2)$ with $k\sigma>\eta_k$ for all
+$1\le k\le r-2$.  Off the exceptional set for a single relation
+of maximum norm at most $N^\sigma$, the open-ball argument gives
+$\det(\Pi\cap\mathbb Z^r)\gg_r N^{k\sigma}$ for every rational
+$k$-plane in $\mathbf T^\perp$.  Formula \eqref{top:lattice} proves
+\eqref{top:planes}.  Every estimate is uniform for the stated input
+bounds.  A failure of uniformity would give a subsequence of lists
+on which the preceding argument applies.
+\end{proof}
+
+\subsection{Applying the Jacobian bound to the common columns}
+
+For each fixed $r\ge3$ put
+\begin{equation}\label{top:tests}
+ \begin{aligned}
+ \mu_r&=(r-1)w-(r-1)+a,\\
+ L_{r,k}&=\mu_r-(r-k)d+(r-k-1)Q+\nu_{r,k}b
+                  \qquad(0\le k\le r-2),
+ \end{aligned}
+\end{equation}
+with $\nu_{r,k}$ given by \eqref{top:nu}.  The number $\mu_r$ is the
+difference between the exponents for the number of labels and the
+maximum ratio multiplicity in \eqref{top:columns}.
+
+\begin{lemma}\label{top:criterion}
+Under \textup{(J)} the extracted graph is impossible if there is
+a fixed $r\ge3$ with
+\[
+               \mu_r>0,\qquad L_{r,k}>0\quad(0\le k\le r-2).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $0<\delta<\mu_r$ and $0<\eta_k<\nu_{r,k}b$ for
+$1\le k\le r-2$ sufficiently close to their respective upper
+bounds.  Put $\eta_0=0$.  All the inequalities
+\begin{equation}\label{top:strict}
+          (r-k-1)Q+\delta+\eta_k>(r-k)d
+                  \qquad(0\le k\le r-2)
+\end{equation}
+then hold simultaneously.  In each full column apply
+Lemma~\ref{top:screen} to the list of $T(y,z)$ on its incident
+edges.  Its size and multiplicity hypotheses hold by
+\eqref{top:parameters} and the graph estimates.  Forbid all
+exceptional tuples in the lemma before fixing any rows.
+Use \eqref{top:columns} to choose the $r$ rows and $\mathcal Z$.
+With $\rho=w-a\ge0$ we have at least $N^{\rho+\mu_r-o(1)}$
+column labels, and each ratio at two distinct positions has
+multiplicity at most $N^{\rho+o(1)}$.  Moreover, \eqref{top:fraction}
+gives
+\[
+              \frac{t_i(z)}{t_j(z)}
+                      \equiv \frac{V_{y_i}}{V_{y_j}}\pmod q
+                  \qquad(z\in\mathcal Z).
+\]
+In particular all the ratios have a common residue for each fixed
+ordered pair, including when $q$ has repeated prime factors.
+
+Thus \eqref{top:project} applies with $\mu=\mu_r$, since
+$\mu_r>\delta$ and \eqref{top:strict} holds.
+We explain how the height terms are supplied by these particular
+integer lists.  In the successive projections, suppose $k$ common
+homogeneous equations $F_l(t)=0$ have been obtained and put
+\[
+   G_{li}=t_i\partial_i F_l(t),\qquad
+   D_B=\det G_B \quad (|B|=k).
+\]
+Here $G_B$ uses the columns in $B$ in increasing order, and the
+empty minor equals one.  At this step some fixed $D_{B_0}$ is
+nonzero throughout the retained list.  Euler's identity gives
+\[
+       \sum_i(G_{li}/T_i)T_i=\deg(F_l)F_l(t)=0 .
+\]
+The row space of $(G_{li}/T_i)_{l,i}$ is consequently a rational
+$k$-plane in $\mathbf T^\perp$.  Its maximal minors are
+$D_B/\prod_{i\in B}T_i$.  For $k>0$ their projective logarithmic
+height is greater than $\eta_k\log N$ by \eqref{top:planes}.
+
+To see why these particular minors occur, work over the coefficient
+field in the ultrapower argument of Corollary~\ref{jac:star}.
+Normalize one coordinate outside $B_0$ to one.  Relative logarithmic
+differentials satisfy $G\,d\log t=0$.  When the reference ratios
+are algebraically independent over this field, express the
+$d\log t_i$ in the basis of logarithmic differentials of those
+ratios.  The rows of the resulting coefficient matrix, together
+with the row of ones, span the kernel of $G$.  Complementary minors
+give the relative logarithmic Jacobian factor $\pm D_B/D_{B_0}$
+for each projection omitting a set $B$ with $D_B\ne0$.  Since
+\eqref{jac:joint} allows independent choices of projections across
+columns at each place, the cost in \eqref{jac:exact} for a column
+is at most
+\[
+ \begin{aligned}
+ &\max_{B:D_B\ne0}\ \sum_{i\notin B}\log|T_i|
+     -h_{\rm proj}\left(\left[D_B\Big/\prod_{i\in B}T_i\right]_B\right)\\
+ &\hspace{25mm}\le \big((r-k)d-\eta_k+o(1)\big)\log N .
+ \end{aligned}
+\]
+Here $h_{\rm proj}$ is the logarithm of the largest absolute
+primitive coordinate.  The argument uses the signed products
+$T_i=A_iB_i$ in both the arithmetic and the projection.
+
+In \eqref{top:strict} the term $\delta$ is available from any one
+ratio between two slots outside $B_0$.  On a class of this ratio
+modulo an auxiliary $P\ge N^\delta$, keep for this test only the
+labels at which $P$ is coprime to $q\prod_i T_i$ and to the
+numerator and denominator of $D_{B_0}$.  The degree bound from
+Corollary~\ref{jac:star} is uniform in these primes.  Thus after
+fixing the number $R$ of monomials, one can take the number $J$
+of auxiliary primes large enough that
+$\delta+(4R+1)\delta/J<\mu_r$.  Take all products $P$ of $J$
+distinct primes in $[N^{\delta/J},2N^{\delta/J}]$.
+With the bound $N^{\rho+o(1)}$
+on the multiplicity of the ratio, Lemma~\ref{jac:erase} retains
+at least $N^{\rho+\mu_r-o(1)}$ original labels.  All the arithmetic
+conditions persist on this subset.  Proposition~\ref{jac:descent}
+therefore applies through $k=r-2$, where a bounded-degree binary
+form would allow only boundedly many values of the last ratio.
+This contradicts $\mu_r>0$.
+\end{proof}
+
+\subsection{Choosing the number of rows}
+
+\begin{proof}[Proof of Proposition~\ref{top:main}]
+Suppose $\mu_3>0$.  Put $A_*=a-d/2\ge0$, so that $b=d/2-A_*$.
+Substituting \eqref{top:parameters} into \eqref{top:tests} gives,
+with $\nu=\nu_{r,k}$,
+\begin{equation}\label{top:identity}
+ \begin{aligned}
+ L_{r,k}={}&(r-k-1)\gamma-1+\nu+(r-2k-\nu)\lambda\\
+     &+\frac{1-\nu}{2}\ell
+       +\left(r-k-1+\frac{1-\nu}{2}\right)c+(r-k-1)E\\
+     &+(r-1)g+(1-\nu)A_* .
+ \end{aligned}
+\end{equation}
+All terms on the last two lines are nonnegative.
+For $r=3$ the coefficient $3/4$ in Lemma~\ref{top:screen} gives
+\[
+ \begin{aligned}
+ L_{3,1}-\frac{L_{3,0}}{12}
+    &=\frac{10\gamma-2+\ell+11c+10E+22g+2A_*}{12}>0 .
+ \end{aligned}
+\]
+Thus $L_{3,0}>0$ already yields a contradiction by
+Lemma~\ref{top:criterion}.  We may assume $L_{3,0}\le0$.
+Then
+\begin{equation}\label{top:nonpositive}
+                 3\lambda+\ell/2+5c/2+2E\le1-2\gamma .
+\end{equation}
+Consequently, for every $r\ge3$,
+\begin{equation}\label{top:margin}
+ \mu_r=1-r\lambda-(\ell+c)/2+(r-1)g+A_*
+                 \ge2\gamma-(r-3)\lambda .
+\end{equation}
+
+Choose the least integer $r\ge4$ with $L_{r,0}>0$.
+It exists and is at most six, because
+$L_{6,0}\ge5\gamma-1+6\lambda>0$.  By minimality and the case
+$r=3$ just handled, $L_{r-1,0}\le0$.  Formula \eqref{top:identity}
+therefore implies
+\[
+                    \lambda\le\frac{1-(r-2)\gamma}{r-1}.
+\]
+For $r=4,5,6$ respectively, the values of
+\[
+                 \frac{r-3}{(r-1)+(r-3)(r-2)}
+\]
+are $1/5,1/5,3/17$.  Since $\gamma>1/5$, it follows that
+$\gamma>(r-3)\lambda$.  In particular \eqref{top:margin} gives
+$\mu_r>0$, and \eqref{top:identity} yields
+\[
+             L_{r,r-2}=\gamma-(r-3)\lambda+c+E+(r-1)g>0 .
+\]
+For this $r\ge4$ we have $\nu_{r,k}=k/(r-2)$ at every index,
+including $k=0$.  Hence $L_{r,k}$ is affine in $k$ and both
+endpoint values are positive.  Lemma~\ref{top:criterion} applies
+to this choice of $r$, using a fresh extraction of its rows from
+the full graph.  This proves the proposition.
+\end{proof}
+
+\begin{remark}
+The strict range $\gamma>1/5$ corresponds to the reduced-height
+threshold $N^{11/5+\epsilon}$ for fixed $\epsilon>0$.
+At $\gamma=1/5$ with $\ell=c=E=g=A_*=0$, the choice $\lambda=1/5$
+gives $L_{3,0}=L_{3,1}=L_{4,2}=0$.  The choice $\lambda=1/10$
+gives $L_{4,0}=L_{5,3}=0$.  These equalities concern the exponent
+tests alone.  The argument makes no assertion of realizability by
+a speed table and uses no endpoint case of the arithmetic bounds.
+\end{remark}

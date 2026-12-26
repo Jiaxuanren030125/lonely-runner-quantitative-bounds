@@ -1,0 +1,558 @@
+\section{A conditional result for a prescribed set of rows}\label{transfer:axissection}
+
+The extra hypothesis in this section concerns one integer direction.
+It is not used in Theorem~\ref{thm:whole}.  We state just the estimate
+needed here, to distinguish it from a bound for the full untruncated
+second moment.
+
+\paragraph{One-axis hypothesis at \(q\).}
+Let \(X\) have at most \(N\) distinct positive integer speeds with
+\(\max X/\gcd X\le N^C\) for some fixed \(C\),
+\(E_+(X)=o(N^3)\) and \(P_q(X)=o(N^2)\).  Choose the least row at
+each centre in \(X\) before changing the widths.  Write \(U\) for
+the count of the chosen arcs at deterministic phase radii \(s_x/N\),
+\(0\le s_x\le1\).  For every positive integer \(D\), every
+\(F\colon\mathbb R/\mathbb Z\to[0,1]\) of total variation \(O(N^2)\)
+and every fixed positive integer \(k\), assume
+\begin{equation}\label{transfer:axisinput}
+ \mathbb E\big[F(Dt)\mathbf 1_{\{U\le k+1\}}(U)_2\big]
+ \le \left(\int_0^1 F(u)\,du\right)(\mathbb E U)^2+o(1).
+\end{equation}
+The data other than \(q,C,k\) and the variation constant may vary
+with \(N\).  A bound by \(o(1)\) on the sum of the positive parts
+of the corresponding ordered-pair discrepancies suffices.  Indeed,
+use the same test in both positions and truncate their combined
+count \(2U\) at \(2(k+1)\).  The sum of the products of the two
+individual means over distinct rows is at most \((\mathbb E U)^2\).
+
+\begin{corollary}\label{transfer:prescribed}
+Assume \eqref{transfer:axisinput} at a fixed \(95/41<q<7/3\).
+Let \(V=A\sqcup B_0\) consist of at most \(N\) distinct positive
+integers, with \(G_N(V)\to0\) and \(\limsup |B_0|/N\le 1/2\).
+Suppose that for every fixed \(\delta>0\) there is an integer
+\(j=j(\delta)\) such that eventually all but at most \(\delta N\)
+members of \(B_0\) belong to the union of at most \(j\) finite
+integer sets \(S\), each satisfying \(|S+S|\le jN\).  Then
+\[
+                         \liminf P_q(A)/N^2>0 .
+\]
+For fixed \(j\) there are also uniform \(\eta>0\) and \(N_0\)
+depending only on \(q,j\).  If \(N\ge N_0\), \(G_N(V)<\eta\),
+\(|B_0|\le N/2\), and at most \(\eta N\) rows of \(B_0\) are
+missed by such a union for this \(j\), then \(P_q(A)\ge\eta N^2\).
+\end{corollary}
+
+The sequential statement applies with \(A=R\) to the actual
+remainder of \cite[Section~2, items (i) and (iii)]{R020Half}.
+Indeed \(|R|/N\to\rho>1/2\) there, and the prefixes of its complement
+have exactly the required approximation property.  This does not
+identify \(R\) with a half of the original table.  If the one-axis
+estimate is available for every \(95/41<q<7/3\), these conclusions
+hold with \(P_b\) for every \(b>95/41\), by choosing \(q<b\).
+
+\subsection{Extracting two majorities}
+
+Suppose \(P_q(A)=o(N^2)\) on a subsequence.  Failure of the uniform
+statement for fixed \(j\) gives the same situation by taking
+\(\eta\downarrow0\) and \(N\to\infty\).  Use
+\cite[Theorem~11.1 and Corollary~11.2]{R020Main} to take an actual
+subtable and divide it by its gcd \(g\), obtaining a polynomially
+bounded minimal near cover \(W\).  Thus for each fixed \(\delta>0\)
+every subtable missing at least \(\delta N\) rows of \(W\) has
+avoidance at least some \(c_\delta>0\) eventually.  The denominator
+is still \(N\).  Every set \(D\{1,\ldots,\lfloor KN\rfloor\}\)
+with fixed \(K\) meets \(W\) in at most \(N/2+o_K(N)\) rows,
+uniformly in \(D\).  Indeed, on multiplying back by \(g\), the
+rows in \(A\) in this set are pairwise of height at most \(KN\).
+
+By \cite[Lemma~4.2]{R020Residual} pass to a subsequence with a real
+scale \(T\gg N\) and \(W=Z\sqcup W_f\) such that
+\begin{equation}\label{transfer:real}
+ \max(Z\cup\{0\})=o(T),\quad \lim |W_f|/N>1/2,\quad
+ \lim_{M\to\infty}\limsup_N
+       |W_f\setminus[T/M,MT]|/N=0 .
+\end{equation}
+Independently use \cite[Lemmas~24.4--24.6 and Corollary~24.7]{R020Main}
+on \(W\).  They give \(W=X\sqcup Y\) with \(E_+(X)=o(N^3)\),
+prefixes \(Y_j\subseteq Y\) with
+\(\lim_j\limsup_N|Y\setminus Y_j|/N=0\), the fixed-prefix
+coordinate models, the covariance and the common-centre estimate
+of \eqref{transfer:separation}.  Here and below we use the
+covariance and the common-centre estimate for arbitrary tables.
+The area bound for the whole of \(Y\) in that display would need
+an additional hypothesis.
+
+For each \(S\) in the approximation to \(B_0\),
+\[
+       |gX\cap S|^4\le |S+S| E_+(gX)=o_j(N^4)
+\]
+by Cauchy--Schwarz.  First fixing \(\delta\) and then letting it
+decrease to zero gives \(|gX\cap B_0|=o(N)\).  Consequently
+\(P_q(X)\le P_q(A)+2N|gX\cap B_0|=o(N^2)\).  For any \(v\in W\)
+the rows \(x\in X\) with \(L(v,x)\le KN\) have mutual reduced
+heights at most \(K^2N^2<N^q\) eventually, by composition of
+reduced ratios.  Thus their number is \(o_K(N)\) uniformly in
+\(v\), and the number of such cross pairs is \(o_K(N^2)\).
+
+For clarity we detail the strict majority argument from
+\cite[proof of Proposition~4.3]{R020Residual} with these inputs.
+Take limits of the normalized sizes.  If \(|X|=o(N)\), then for
+each sufficiently large fixed \(j\), every direction class of
+\(Y_j\) in \cite[Lemma~24.8]{R020Main} misses at least \(\delta N\)
+rows of \(W\), with \(\delta>0\) independent of \(j\), by the
+window bound above and \(\lim |W|/N>1/2\).  The first conclusion
+of that lemma and minimality give \(\liminf G_N(Y_j)\ge c c_\delta\)
+with \(c>0\) absolute.  This contradicts
+\(G_N(Y_j)\le G_N(W)+2|W\setminus Y_j|/N\) as \(j\to\infty\).
+Hence \(\lim |X|/N>0\) and \(G_N(Y)\) is bounded below by minimality.
+The full-width covariance against avoidance of \(Y\) now gives
+\(\liminf\mathbb E U_X(\mathbf 1)\ge1\), where \(U_X\) counts
+the chosen \(X\)-arcs.  In particular \(\lim |X|/N\ge1/2\).
+
+If equality held, choose \(P\subseteq X\cap[aT,bT]\) of positive
+limiting proportion with fixed \(0<a<b\), using \eqref{transfer:real}.
+The chosen \(X\)-arcs on \(P\) have mean count at least
+\(G_N(W\setminus P)-G_N(W)\gg1\).  Shorten just these arcs to phase
+radius \((1-s)/N\), keeping the other chosen \(X\)-arcs and all
+of \(Y\).  By \cite[Lemma~3.3]{R020Residual} the new avoidance has
+upper limit \(o(s)\) as \(s\downarrow0\), by the cross-pair bound
+and upper tightness in \eqref{transfer:real}.  But the covariance
+at the changed widths makes this avoidance at least
+\(G_N(Y)(1-\mathbb E U_X(\mathbf s))+o(1)\), which has lower limit
+at least a positive constant times \(s\).  We have proved
+\begin{equation}\label{transfer:strict}
+               \lim |X|/N>1/2,\qquad
+               \lim 2|Y|/N\le1-\epsilon
+\end{equation}
+for some fixed \(\epsilon>0\) along this sequence.
+
+\subsection{Tests on a fixed grid}
+
+We record the consequence of \cite[Theorem~23.1 and the proof of
+Lemma~24.6]{R020Main} used below.  On a fixed prefix \(Y_j\) we can
+compare the common time with the independent model for every fixed
+Boolean combination of unions of tests
+\[
+                    N(yt-m)\in I_y,\qquad m\in\mathbb Z ,
+\]
+where each list of intervals has bounded length and bounded
+endpoints, with bounds fixed in the \(N\)-limit.  In the independent
+model replace \(yt\) by \(c_y\xi\), where the \(c_y\) are the
+integral rows in the proof of \cite[Lemma~24.8]{R020Main} and
+\(\xi\) is a Haar point of the product torus.  The probabilities
+differ by \(o(1)\).  In the common-time model such a Boolean test
+has covariance \(o(1)\) with any count of chosen \(X\)-arcs with
+phase radii at most \(1/N\), including counts restricted to
+subsets with the original choices kept.
+
+Here are the details for intervals that are not centred at zero.
+Round both endpoints to a fixed mesh, changing the probability
+by at most a constant times the mesh size in either model.  For
+a row \(q_y y=z_y\mathcal W\) in the coordinates of
+\cite[Lemma~24.5]{R020Main}, include the interval list and
+memberships in the finitely many unions in its horizontal colour.
+In the chart test of Lemma~24.6 the last coordinate of the row
+\(hG\) now lies in \(q_y I_y\), and the congruence on the last
+entry of \(h\gamma\) is unchanged.  The bounded list of possible
+\(h\)'s on a compact chart and the null boundaries are unchanged
+apart from the fixed endpoint bound.  Boolean combinations expand
+into finite sums of allowed chart tests.  The same exceptional
+\(o(N)\) rows of \(X\) cost \(o(1)\) in first moment, by the
+small-sumset argument in that proof.  Theorem~23.1 gives both
+comparisons on the charts.  The chart and mesh errors weighted by
+a chosen count are at most the square root of six times the error
+probability, by \cite[Corollary~12.3]{R020Main}.  This proves the
+assertions.  We may change the common time origin for a comparison
+provided all translated interval lists retain fixed bounds.
+
+Group rows by the unoriented lines of \(c_y\) in the independent
+model.  Distinct lines have pairwise independent phases.  For
+any one line, even for the interval tests, the entire list of
+phases on that line has exactly its common-time law.  Indeed
+\(c_y=k_y h_D\) for a primitive row \(h_D\), with
+\(Qy=k_y w_D\) for positive integers \(w_D,Q\), and both
+\(h_D\xi\) and \(w_Dt/Q\) are uniform modulo one when the real
+time is taken over \(Q\) periods.  Each line consists of actual
+speeds in \(D\{1,\ldots,\lfloor K_jN\rfloor\}\) for a suitable
+positive integer \(D\), by \cite[Lemma~24.8]{R020Main}.
+
+Fix a large even integer \(r\) and a positive constant \(L\) to be
+chosen independently of \(r\).  Use \(r+1\) equally spaced points
+with uniform midpoint \(t\) and total span \(\tau/(NT)\),
+\(0\le\tau\le L\).  Fix \(j,M\) sufficiently large that omitting
+\(Y\setminus Y_j\) and all speeds above \(MT\) costs in total at
+most \(r^{-2}N\) rows eventually.  Write \(X'\) for the remaining
+part of \(X\).  Choose \(0<\zeta<1/r\) with
+\(r(1+LM)^2\zeta\le1/r\).  In the remaining part of \(Y_j\)
+call lines with more than \(\zeta N\) rows heavy.  The other
+lines form a set \(B\) of individual rows.  For fixed parameters
+there are at most \(1/\zeta\) heavy lines.  After taking a
+subsequence and deleting \(o(N)\) more rows, each heavy line
+is entirely in \(Z\) or entirely in \(W_f\).  In fact a line
+with positive limiting fast proportion contains a speed at
+least \(aT\) for some fixed \(a>0\) by \eqref{transfer:real}.
+Its step \(D\) is then at least \(aT/(K_jN)\), so only \(o(N)\)
+of its rows can belong to \(Z\).  For a line with vanishing
+fast proportion remove its fast rows.
+
+The objects we follow from point to point are the chosen real
+arcs in \(X'\), all real arcs in \(B\), and one object per heavy
+line, active whenever any row on it hits.  The slower rows of
+\(X\) were kept in \(X'\) whenever a faster row was kept, so
+selection there agrees with selection in \(X\).  For all large
+\(N\) a given row cannot change its nearest integer between two
+hits on this grid, since \(LM/N+2/N<1\).  Survival of a real arc
+through all points thus means, up to a null set, a hit at the midpoint at phase
+radius
+\[
+                 s_v/N,\qquad s_v=(1-\tau v/(2T))_+ .
+\]
+On a heavy line different rows may cover different grid points.
+
+Let \(\lambda_i\) be the expected number of objects active at
+point zero which have missed at least one point through point
+\(i\).  Write \(I_D\) for survival of a heavy line, \(I\) for
+their union, \(J_B\) for survival of at least one \(B\)-arc,
+and \(J=I\cup J_B\).  Indicators and events are identified.
+Set
+\[
+ a_N=\sum_D\Pr(I_D),\quad b_N=\frac2N\sum_{v\in B}s_v,\quad
+ c_N=a_N+b_N,\quad d_N=\lambda_r .
+\]
+These are continuous functions of \(\tau\) on each finite table
+by continuity of translation in measure.  At \(\tau=0\) we have
+\(d_N=0\), and \(c_N\le 2|Y|/N\) throughout.  We next justify
+choosing the span so that
+\begin{equation}\label{transfer:root}
+                         d_N=\min(2/5,1-c_N).
+\end{equation}
+
+\subsection{Existence of the span}
+
+All estimates in this paragraph take \(N\to\infty\) first with
+\(L,r,j,M,\zeta\) fixed.  Let \(F_Z\) indicate full avoidance of
+\(Z\), so \(\mathbb E F_Z\) stays bounded away from zero by
+minimality.  For any subset of fast rows with the centre choices
+in a larger table kept, let \(C\) count its chosen full arcs.  Then
+\begin{equation}\label{transfer:slow}
+                 \mathbb E F_Z C=\mathbb E F_Z\,\mathbb E C+o(1).
+\end{equation}
+Indeed, write \(K_H\) for the average over shifts of absolute
+value at most \(H/(NT)\).  By \cite[Lemma~3.1]{R020Residual},
+\[
+        \lim_{H\to\infty}\limsup_N
+                   \|K_H C-\mathbb E C\|_1=0 .
+\]
+First restrict to \(v\ge aT\) with \(a>0\) fixed.  The averaging
+lemma applies by a diagonal argument, since the averaging
+parameter at \(aT\) is \(aH\), and the discarded \(L^1\) mass is
+arbitrarily small by \eqref{transfer:real} as \(a\downarrow0\).
+For \(H_N\to\infty\) sufficiently slowly,
+\(H_N\max(Z\cup\{0\})/T\to0\).  The \(L^1\) change of \(F_Z\)
+under every shift in this average is at most
+\(2H_N\sum_{v\in Z}v/(NT)=o(1)\), and the \(L^2\) change is \(o(1)\)
+as well.  Since \(\mathbb E C^2\le6\), moving the average across
+the integral proves \eqref{transfer:slow}.
+
+At the initial point count the fast chosen arcs of \(X'\), the
+chosen arcs within \(B\cap W_f\), and the chosen arcs within each
+fast heavy line separately.  Denote the sum of their means by
+\(\Lambda\).  On avoidance of \(Z\) they cover except on the
+original avoidance and the omitted rows' hits.  Thus
+\eqref{transfer:slow} gives
+\(\liminf_N\Lambda\ge1-O(r^{-2})\), with a constant depending on
+the minimal sequence.  Replacing the count on a fast heavy line
+of size \(n_D\) by its union loses at most \(2n_D^2/N^2\) in
+mean, by the pair cost \cite[Lemma~12.1]{R020Main} on chosen
+arcs at different centres.  Summing gives loss at most
+\(2|Y|^2/N^2\le1/2+o(1)\).  Using all fast \(B\)-arcs only
+increases the mean.  Thus the initial fast objects have mean
+at least \(1/2-O(r^{-2})-o(1)\).
+
+At \(\tau=L\) the mean number of surviving fast real arcs is
+at most \(2|\{v\in W_f:v<2T/L\}|/N\), negligible as \(L\to\infty\)
+after the \(N\)-limit.  For fast heavy lines let \(C_Y\) count
+the chosen arcs in all of \(Y\cap W_f\) at full width.
+By \eqref{transfer:strict}, \(\mathbb E C_Y\le1-\epsilon+o(1)\).
+Its time average over the entire span is \(K_{L/2} C_Y\), which
+is close to this mean in \(L^1\) as \(L\to\infty\) after \(N\).
+The discrete average at the first \(r\) grid points differs from
+the time average in \(L^1\) by at most
+\[
+            \frac1N\sum_{v\in W_f}\min(4,2Lv/(rT)).
+\]
+This follows by summing the changes of the arc indicators over
+one grid step.  The bound tends to zero for fixed \(L\) as
+\(r\to\infty\) after \(N\), by \eqref{transfer:real}.  Survival
+of any fast heavy line forces the discrete average to be at
+least one.  Its probability can therefore be made arbitrarily
+small by first choosing \(L\) large, then \(r\) large, for
+sufficiently large \(N\).
+
+To bound the \emph{sum} of these survival probabilities, the
+number of heavy lines active at the initial point has second
+moment at most \(2+o(1)\).  Indeed its mean is at most
+\(2|Y|/N\le1+o(1)\), and the pair terms factor up to \(o(1)\)
+by the fixed-prefix comparison and pairwise independence.
+Cauchy--Schwarz now gives the same smallness for the expected
+number of surviving fast heavy lines.  All the bounds used to
+choose \(L,r\) are independent of the subsequent fixed choices
+\(j,M,\zeta\) in the \(N\)-limit.  Thus one fixed \(L\) works
+for all sufficiently large even \(r\), giving \(d_N(L)>2/5\)
+eventually.  Continuity and \eqref{transfer:strict} yield
+\eqref{transfer:root}.  We use the resulting deterministic span
+on each table.
+
+\subsection{Changes of covering object}
+
+Call an object departing at step \(i\) if it covered all the
+points through \(i-1\) and misses \(i\).  Call it receiving if
+it covers \(i\) but did not cover all the preceding points.
+The two expected counts are \(\lambda_i-\lambda_{i-1}\) and
+\(\lambda_i\), respectively, by translation invariance and
+subtraction of the count surviving through \(i\).  If every
+grid point is covered but no object survives, the last departure
+of an initially active object has a receiving object at that step.
+
+We bound the probability of such a pair at step \(i\) by the
+product of the expected counts, up to a total error over the
+grid of \(O(1/r)+o(1)\).  The following details avoid any
+independence assertion for three or more directions.
+\begin{itemize}
+\item For two real arcs in \(X'\), a departure and a reception
+have distinct centres.  The first arc contains the initial point
+and misses the current point, while the second contains the
+current point and misses the initial one.  They cannot be nested,
+and one row cannot use two different centres on the grid.
+The phase tests at a common origin have bounded endpoints and
+the original denominator masks, so
+\cite[Proposition~12.2]{R020Main} bounds the sum by the product
+of the corresponding expectations plus \(o(1)\).
+\item For \(X'\) against \(Y_j\), use the fixed-grid comparison
+with the event that at least one object on the \(Y_j\) side
+plays the required role.  This is a fixed Boolean combination
+of unions.  For example, a real arc departing at step \(i\)
+covers the first \(i\) points but not the next, an interval
+test in its row phase.  The count of \(X'\)-departures is the
+difference of the counts surviving through \(i-1\) and through
+\(i\).  The receiving count is the count at \(i\) minus that
+surviving through \(i\).  Each constituent is a chosen count
+at symmetric widths at the appropriate subinterval midpoint
+or at point \(i\).  Shift the time origin there.  All interval
+endpoints on the other side remain bounded by \(1+LM\).
+The comparison factors each such first moment, and the union
+probability is at most its expected count.
+\item Keep each heavy line as a separate group.  Pack the light
+lines, without splitting any, into groups of at most \(2\zeta N\)
+rows, closing a group when it reaches \(\zeta N\).  There are
+boundedly many groups for fixed \(\zeta\).  For two different
+groups use the unweighted comparison on the intersection of
+the two role events.  In the independent model sum the bounds
+over pairs of different lines, using independence for each pair.
+For a light line use the sum over its rows.  The individual
+probabilities equal their actual ones by the single-line law.
+Within one heavy line a departure and a reception are incompatible.
+Within a light group the two real arcs must have distinct centres
+as above.  Both are active at the initial point upon enlarging
+their phase radii to \((1+LM)/N\).  Lemma~12.1 of \cite{R020Main}
+bounds the total cost over these groups by
+\(8(1+LM)^2\zeta\) per step.
+\end{itemize}
+Summing over types proves the product bound.  The probability
+of some uncovered grid point is at most
+\((r+1)(G_N(W)+2r^{-2}+o(1))\).
+Moreover the largest increment of \(\lambda_i\) is at most
+\(N^{-1}\sum_{v\in W}\min(2,Lv/(rT))\), by counting rows whose
+arcs have ended in one step.  This tends to zero in the iterated
+limit by \eqref{transfer:real}.  Since
+\[
+ \sum_{i=1}^r(\lambda_i-\lambda_{i-1})\lambda_i
+     =\tfrac12 d_N^2+\tfrac12\sum_{i=1}^r(\lambda_i-\lambda_{i-1})^2,
+\]
+the probability of no surviving object is at most \(d_N^2/2\)
+up to an error tending to zero first in \(N\), then in \(r\).
+
+Write \(U\) for the chosen surviving \(X'\)-count and
+\(m_N=2\sum_{x\in X'}s_x/N\).  Pass to scalar limits in \(N\)
+for each fixed \(r\), then along even \(r\to\infty\), writing
+\(a,b,c,d,m,y,w\) for the limits of
+\(a_N,b_N,c_N,d_N,m_N,\mathbb E U,\Pr(J)\).
+No estimate for a growing grid at finite \(N\) is required.
+We obtain
+\begin{equation}\label{transfer:limits}
+ \begin{gathered}
+  c=a+b\le1-\epsilon,\quad d=\min(2/5,1-c),\quad
+  1-d\le y\le m\le 2-c-d,\quad w\le c-b^2/4,\\
+  \limsup\Pr(U=0,J=0)\le d^2/2,\quad
+  \mathbb E UJ\longrightarrow yw,\quad
+  \mathbb E(U)_2\longrightarrow y^2 .
+ \end{gathered}
+\end{equation}
+Here the limits and upper limits are iterated, first in \(N\)
+and then in even \(r\). The full-width chosen count of \(X'\) has lower limiting
+mean at least one since the omitted \(X\)-tail has vanishing
+proportion.  The exit count is at most the decrease of the raw
+real-arc counts plus the decrease in the number of active heavy
+lines, giving \(m+c+d\le2\).  For the union of surviving light
+arcs, compare with the independent model and use
+\cite[Lemma~2.3]{R020Main}.  The sum of the line probabilities
+is at most \(b_N\), and the largest is at most \(2\zeta\).
+Consequently the light union has upper limit at most \(b-b^2/4\).
+The last two moments follow from the fixed-grid comparison
+and \cite[Corollary~12.3]{R020Main}, respectively.
+
+\subsection{The three-row estimate with a prescribed pair}
+
+Fix integers \(k\ge1\), \(0\le\ell\le k\), and put
+\(h=k-\ell\), \(K=\lfloor(k+2)^2/4\rfloor\),
+\(H=\lfloor(\ell+1)^2/4\rfloor\).  Each heavy line has a step
+\(D\) as above.  Its survival indicator is a function of \(Dt\)
+of variation \(O_{j,r}(N^2)\), because each of at most \(N\) rows
+has frequency at most \(K_j N\) in that phase at each grid point.
+The line indices are counted separately even if their steps agree.
+Apply \eqref{transfer:axisinput} on \(X'\) and sum over the
+bounded number of heavy lines at fixed grid parameters.  Since
+\(X'\subseteq X\) inherits the energy and pair bounds and has
+polynomial height, this gives
+\begin{equation}\label{transfer:axisused}
+   \limsup\mathbb E[I\mathbf 1_{\{U\le k+1\}}(U)_2]\le a y^2 .
+\end{equation}
+
+For \(C\in\{0,1\}\) define
+\[
+ S(C)=\min\{(U)_3,(k-hC)(U)_2\}+hC(U)_2 .
+\]
+Take \(C_B=\mathbf 1_{\{U\le k+1\}}J_B\mathbf 1_{\mathcal E^c}\)
+where \(\mathcal E\) is the common-centre event for \(X,Y\) at
+full width at the midpoint.  It has probability \(o(1)\) by
+\cite[Corollary~24.7]{R020Main}.  The weight assignment of
+Section~\ref{sec:transfer} on \(X'\) and \(B\) gives
+\begin{equation}\label{transfer:cap}
+             \limsup\mathbb E S(C_B)\le m^3+h b m^2 .
+\end{equation}
+Here are the changes in the deduction.  Work first with fixed
+grid parameters.  In both rules the first two slots lie in
+\(X'\).  Discard triples only when this pair has \(L<N^q\),
+at cost \(O_k(P_q(X')/N^2)=o(1)\).  All three completion bounds
+are still at most \(k\) before multiplication, and the remaining
+triples have \(V_*\ge N^q\).  The nonzero layers therefore cost
+at most \(m_N^3+h b_N m_N^2+O_k(N^{1-q/2})\).  On the zero layer
+the range \(\|a_e\|_\infty>AN\) costs \(O_k(1/A)\) for fixed
+\(A>0\).  For the rest, \cite[Corollary~29.3]{R020Main} requires
+just the maximum pair height at least \(N^q\), \(q>2\), and
+two slots of small energy in addition to the other conditions
+already verified in Section~\ref{sec:transfer}.  Hence a positive
+limiting mass here would give a fixed \(\kappa>0\) with positive
+mass in \([N^\kappa,AN]\) on a subsequence, by the same diagonal
+argument.  This contradicts Theorem~\ref{thm:triple} with
+\(\gamma=q-2>1/5\).  Let \(A\to\infty\) after the \(N\)-limit
+and then pass to the grid limit.  This proves \eqref{transfer:cap}
+without a pair hypothesis on \(B\).
+
+Changing \(C_B\) to
+\(C_*=\mathbf 1_{\{U\le k+1\}}J\mathbf 1_{\mathcal E^c}\)
+increases \(S\) by at most \(h I\mathbf 1_{\{U\le k+1\}}(U)_2\).
+The pointwise lower bound for \(S(C_*)\) in
+Section~\ref{sec:transfer} applies with this \(J\), since it
+uses only the values of \(U,J,\mathbf 1_{\mathcal E}\).  By
+\eqref{transfer:limits}--\eqref{transfer:cap}, for every such
+fixed \(k,\ell\) we have
+\begin{equation}\label{transfer:scalar}
+ 0\ge k y^2-h(a y^2+b m^2)-m^3+
+       K\big((1-w)(1-y)-d^2/2\big)-H y w .
+\end{equation}
+The limits defining the parameters do not depend on \(k,\ell\).
+Thus we may choose the integers after fixing these limits.
+
+\subsection{The scalar contradiction}
+
+Denote the right side of \eqref{transfer:scalar} by \(F\).
+Replacing \(m\) by \(M=2-c-d\) decreases \(F\) weakly.
+We show that some \(k,\ell\) give \(F>0\) even with this replacement.
+
+\paragraph{The range \(0\le c\le3/5\).}
+Here \(d=2/5\), \(M=8/5-c\).  Set
+\[
+              u=c(9/10-2c/5),\qquad v=c-b^2/4 .
+\]
+For \(w\le u\) take \((k,\ell)=(7,4)\).
+Since \(a y^2+b M^2\le cM^2\), the first case in the proof
+of \cite[Lemma~30.3]{R020Main} gives \(F>1/400\).
+For \(u\le w\le v\) take \((7,2)\) and check the two endpoints,
+using affinity in \(w\).  At \(u\) again charge \(cM^2\).
+Minimizing over all real \(y\) then gives
+\[
+     28 F\ge 28\{20(23/25-u)-M^3-5cM^2\}-(20-18u)^2 .
+\]
+In the degree-four Bernstein basis on \(r=5c/3\in[0,1]\) the
+coefficients on the right, multiplied by \(31250\), are
+\[
+                     (16000,19000,-2075,157435,492238).
+\]
+They give a positive polynomial, since the basis functions
+\(B_i(r)=\binom4i r^i(1-r)^{4-i}\) satisfy
+\(B_1+B_3\ge4B_2/3\).  At \(v\) keep the two charges separate.
+Writing \(A_*=7-5c+5b>0\), minimization gives
+\[
+       4A_* F\ge 4A_*\{20(23/25-v)-M^3-5bM^2\}-(20-18v)^2 .
+\]
+Put \(b=cs\), \(0\le s\le1\).  The coefficients on the right
+in \(B_i(r)B_j(s)\), with rows indexed by \(i=0,\ldots,4\),
+multiplied by \(2500\), are
+\[
+ \begin{pmatrix}
+ 1280&1280&1280&1280&1280\\
+ 34640&27860&21080&14300&7520\\
+ 36200&39800&36000&24800&6200\\
+ 22700&35075&33845&22385&4070\\
+ 4400&14900&9980&3140&1319
+ \end{pmatrix}.
+\]
+Both expansions follow by replacing a power \(r^i\) by
+\(\sum_{j=i}^4\binom ji B_j(r)/\binom4i\), and likewise in \(s\).
+This proves strict positivity on the entire first range.
+
+\paragraph{The range \(3/5<c<1\).}
+Now \(0<d=1-c<2/5\), \(M=1\) and \(x=1-y\in[0,d]\).
+Take \(\ell=2\).  The worst allowed \(w\) is \(c-b^2/4\)
+because \(0\le y\le1\).  Expanding at that value and completing
+the square in \(b\) gives
+\begin{align*}
+ F&\ge A_0+A_1x+A_2x^2-\frac{(k-2)^2x^2(2-x)^2}{2+(K-2)x},\\
+ A_0&=kd-1-Kd^2/2,\qquad A_1=Kd-2kd-2c,\qquad A_2=kd+2c .
+\end{align*}
+For \(0<d\le1/8\) take \(k=\lceil4/d\rceil-2\).
+Then \(A_0\ge1-2d-d^2/8>0\), since
+\(4-2d\le kd<4-d\) and \(K\le(k+2)^2/4\).
+Also \(A_1\ge4/d-d/4-10>16\) and the subtracted term is
+at most \(4(k-2)^2x/(K-2)\le16x\).
+
+For \(1/8\le d\le1/4\) use \(k=19\), and for
+\(1/4\le d\le2/5\) use \(k=11\).  The displayed lower bound is
+concave in \(d\) for fixed \(x\).  Check each endpoint for all
+\(0\le x\le1\).  After multiplying by \(2+(K-2)x\) and using
+\(x^4\le x^3\), a lower bound is
+\[
+  2A_0+x(P+Qx+Rx^2),\qquad
+  \begin{aligned}
+   P&=2A_1+(K-2)A_0,\\
+   Q&=(K-2)A_1+2A_2-4(k-2)^2,\\
+   R&=(K-2)A_2+3(k-2)^2 .
+  \end{aligned}
+\]
+The following values give \(A_0,P,R>0\) and
+\(4PR>\min(Q,0)^2\) in all four cases.
+\[
+ \begin{array}{cccccc}
+ \toprule
+ k&d&A_0&P&Q&R\\
+ \midrule
+ 19&1/8&33/64&1123/16&-1459/4&2625/2\\
+ 19&1/4&5/16&267/4&1277/2&1542\\
+ 11&1/4&7/16&49/2&-351/2&413\\
+ 11&2/5&1/25&76/5&-204/5&467\\
+ \bottomrule
+ \end{array}
+\]
+This contradicts \eqref{transfer:scalar} and proves
+Corollary~\ref{transfer:prescribed}.\hfill\(\square\)

@@ -1,0 +1,222 @@
+\section{From simultaneous hits to the whole table}\label{sec:transfer}
+
+We prove Theorem~\ref{thm:whole}.  We use the numbering of the
+standalone monograph \cite{R020Main}.  Proposition~30.1 there has
+the particular exponent \(2.856\).  We give the reduction at a
+variable exponent, specifying which of its ingredients apply.  The
+argument will use the sparsity of pairs in the \emph{whole} table.
+
+\subsection{Extraction and the common interval}
+
+Fix \(b\ge54/25\). By monotonicity in \(b\) we may suppose
+\(b\le11/5\). Use the version of the weighted estimate for
+\(\gamma=b-2\). If \(b>35/16\), Corollary~\ref{ebd:unconditional}
+suffices, without the character input.
+Suppose the conclusion fails for this fixed \(b\).
+For each integer \(h_0\ge1\) take
+the candidate constant \(1/h_0\). Choose strictly increasing \(N_{h_0}\)
+and sets \(V\) of at most \(N=N_{h_0}\) distinct positive integers with
+\[
+    G_N(V)\longrightarrow0,\qquad P_{b}(V)=o(N^2).
+\]
+Here time is uniform on \(\mathbb R/\mathbb Z\), a hit means
+\(\|vt\|\le 1/N\), and \(P_b\) counts ordered distinct pairs with
+\(L(v,w)=\max(v,w)/\gcd(v,w)<N^{b}\).
+Throughout the fixed-exponent analytic estimates we use
+\[
+                \beta=21/10<b\le11/5 .
+\]
+By \cite[Theorem~11.1 and Corollary~11.2]{R020Main} we may take a
+subset and divide all its speeds by their common divisor to obtain
+a table \(W\) with
+\[
+    \max W\le N^C,\qquad G_N(W)\longrightarrow0,\qquad
+    P_\beta(W)\le P_{b}(W)=o(N^2)
+\]
+for fixed \(C\).  The denominator stays \(N\).  Division preserves
+the measure of avoidance by invariance of Haar measure under
+multiplication by a positive integer, and preserves each reduced
+pair height.  We will not need minimality under deletions.
+
+We use \cite[Proposition~24.1]{R020Main}, whose pair hypothesis
+allows any fixed exponent greater than one.  On a subsequence it
+gives \(W=X\sqcup Y\), with
+\[
+ \liminf |X|/N\ge 1/2,\qquad
+ E_+(X)=\#\{(a_1,a_2,a_3,a_4)\in X^4:a_1+a_2=a_3+a_4\}=o(N^3).
+\]
+At each centre \(c\) of an \(X\)-arc retain the least \(v\in X\)
+with \(vc\in\mathbb Z\).  Make this choice at full width.  For any
+deterministic \(s_v\in[0,1]\), let \(U\) count the retained \(X\)-arcs
+containing \(t\) after the time radii have been changed to
+\(s_v/(Nv)\), and let \(J\) indicate that at least one \(Y\)-arc
+contains \(t\) at its changed radius.  All \(Y\)-arcs are tested.
+Let \(\mathcal E\) be the event that some centre is active in both
+groups at full width at \(t\).  The same proposition gives
+\begin{equation}\label{transfer:separation}
+ \begin{aligned}
+ \mathbb E[UJ]&=\mathbb E U\,\mathbb E J+o(1),&
+ \Pr(\mathcal E)&=o(1),\\
+ \mathbb E J&\le B_N-B_N^2/4+o(1),&
+ B_N&=\frac2N\sum_{v\in Y}s_v .
+ \end{aligned}
+\end{equation}
+
+Take \(d=2/5\) and choose the length \(T\) by
+\[
+       \sum_{v\in W}\min(vT,2/N)=d,\qquad
+       s_v=(1-NvT/2)_+ .
+\]
+By \cite[Lemma~30.2]{R020Main}, such a length exists for large
+\(N\), and the probability that no single arc covers an interval of
+length \(T\) with uniform midpoint is at most \(d^2/2+o(1)\).
+The lemma requires \(G_N(W)\to0\) and \(P_\beta(W)=o(N^2)\)
+with \(\beta>1\).  Use the midpoint as \(t\).  Containment of the
+interval in an arc is exactly the changed-radius test there, up to
+null events.  Since \(s_v/(Nv)=(1/(Nv)-T/2)_+\) decreases weakly
+with \(v\), selection at a common centre preserves the union in
+\(X\).  Thus
+\[
+   \Pr(U=0,J=0)\le d^2/2+o(1),\qquad
+   \mathbb E (U)_2=(\mathbb E U)^2+o(1),
+\]
+where \((u)_i=u(u-1)\cdots(u-i+1)\).  The second assertion is
+\cite[Proposition~12.2 and Corollary~12.3]{R020Main} applied to
+\(X\).  It uses the polynomial height bound, the monotonicity just
+checked and \(P_\beta(X)\le P_\beta(W)\) with \(\beta>1\).
+
+Set \(m_N=2\sum_{v\in X}s_v/N\).  Passing to a further subsequence,
+write \(m,B,y,w\) for the limits of \(m_N,B_N,\mathbb E U,\mathbb E J\),
+respectively.  These are bounded since \(\mathbb E U\le m_N\) and
+\(m_N+B_N=2|W|/N-d\).  In particular
+\[
+      0\le B\le1,\qquad 0\le w\le B-B^2/4,\qquad 0\le m\le2-d-B .
+\]
+Here \(B\le1\) follows from the lower bound on \(|X|/N\).
+By the scalar inequality \cite[Lemma~30.3]{R020Main}, we can fix
+\[
+ (k,\ell)\in\{(7,4),(7,2),(9,2)\},\quad h=k-\ell,\quad
+ K=\lfloor(k+2)^2/4\rfloor,\quad H=\lfloor(\ell+1)^2/4\rfloor
+\]
+so that
+\begin{equation}\label{transfer:margin}
+ k y^2+K\big((1-w)(1-y)-d^2/2\big)-H y w
+          >m^3+hB m^2+1/400 .
+\end{equation}
+
+\subsection{Weights and their excess}
+
+We use the assignment in the proof of \cite[Proposition~30.1]{R020Main}.
+Call an arc active if it passes the changed-radius test.  Put
+\[
+    C_*=\mathbf 1_{\{U\le k+1\}}J\mathbf 1_{\mathcal E^c}.
+\]
+Give every ordered triple of distinct active retained \(X\)-rows
+the weight
+\[
+             p_e(t)=\min\{1,(k-hC_*)/(U-2)\}.
+\]
+This rule is used only for \(U\ge3\).  If \(C_*=1\), append the
+least active \(Y\)-row to each ordered pair of distinct active
+retained \(X\)-rows and give the resulting triple weight one.
+All remaining weights are zero.  These are measurable selections
+on actual rows at a common time.  The centres are distinct by
+selection in \(X\) and the exclusion of \(\mathcal E\) in the
+second rule.
+
+For summation only, put \(\lambda_e=1\) on \(X^3\) and
+\(\lambda_e=h\) on \(X^2\times Y\).  Fixing the first two rows,
+the pure triples have total weight at most \(k-hC_*\) and the
+mixed ones add at most \(hC_*\) even with the multiplier.  For
+either other choice of two slots, the last row determines which
+rule applies.  The pure triples again have total weight at most
+\(k\), and in the mixed case there are at most \(U-1\le k\)
+completions.  Thus in every pair of slots, for each pair of rows
+and each time, the completion sums for \(p_e\) and
+\(\lambda_e p_e\) are at most \(9\) and \(7k\), respectively.
+
+The sum with multipliers satisfies
+\begin{align*}
+ S&=\sum_e\lambda_e p_e
+     =\min\{(U)_3,(k-hC_*)(U)_2\}+hC_*(U)_2\\
+  &\ge k(U)_2-K(U-1)_+(1-J)-HUJ-O_k(\mathbf 1_{\mathcal E}).
+\end{align*}
+Indeed for \(U\ge k+2\) it equals \(k(U)_2\).  Otherwise all
+terms are bounded, and off \(\mathcal E\) the deficit for \(J=0\)
+is at most \(K(U-1)_+\) by \(u(k+2-u)\le K\) for integers \(u\).
+For \(J=1\) it is \((U)_2(\ell+2-U)_+\le HU\).
+Using \((U-1)_+=U-1+\mathbf 1_{\{U=0\}}\) together with
+\eqref{transfer:separation} and \eqref{transfer:margin} gives
+\begin{equation}\label{transfer:excess}
+ \liminf \mathbb E S
+ \ge k y^2+K\big((1-w)(1-y)-d^2/2\big)-H y w
+ >m^3+h Bm^2+1/400 .
+\end{equation}
+
+\subsection{Passing to exact relations}
+
+Discard every triple with any pair of height below \(N^{b}\).
+The probability that two given rows hit at distinct centres is
+at most \(4/N^2\) by \cite[Lemma~12.1]{R020Main}.  Summing the
+completion bound for each of the three pairs of slots costs at
+most \(3\cdot7k\cdot4 P_{b}(W)/N^2=o(1)\) in \(\mathbb E S\).
+Thus every pair in every remaining triple has reduced height at
+least \(N^b\), and in particular at least \(N^\beta\).
+
+For a remaining ordered triple \(e=(v_1,v_2,v_3)\), choose once
+and for all a shortest nonzero integer relation \(a_e\) in
+Euclidean norm.  It is primitive.  Write
+\[
+ V_*=\frac{\|e\|_2}{\gcd(v_1,v_2,v_3)},\quad R=\|a_e\|_2,\quad
+ j=a_e\cdot(m_1,m_2,m_3),
+\]
+where \(m_i\) is the nearest integer to \(v_it\) on a hit.  Each
+pair height is at most \(V_*\), so \(V_*\ge N^\beta\).
+For the simultaneous hit event \(D_e\) at widths \(s_{v_i}/N\)
+in phase, \cite[Lemma~30.4]{R020Main} gives \(R^2\le 2V_*/\sqrt3\)
+and
+\begin{align*}
+ \Pr(D_e,\ j\ne0)
+    &\le \frac{8s_{v_1}s_{v_2}s_{v_3}}{N^3}
+                    +\frac{12R}{N^2 V_*},\\
+ \Pr(D_e,\ j=0,\ \text{distinct centres})
+    &\le \frac{4\sqrt3}{N^2 R}.
+\end{align*}
+The latter event is empty if a coordinate of \(a_e\) vanishes.
+There are at most \(N^3\) ordered triples, and the sum of the
+errors in the first estimate, including multipliers, is
+\(O(N^{1-\beta/2})=o(1)\).  Each ordered triple has only one
+weight \(p_e\le1\).  Enlarging the two disjoint classes of
+triples to all choices in their respective slots bounds the sum
+of the volume terms by \(m_N^3+h B_Nm_N^2\).
+
+Keep only \(j=0\), and discard \(\|a_e\|_\infty>10^5N\).
+The second estimate bounds the latter cost including multipliers
+by \(28\sqrt3/10^5\).  Hence by \eqref{transfer:excess}, writing
+\(p_e\) for the restricted weights without multipliers,
+\[
+  \liminf\sum_e\int_0^1 p_e(t)\,dt
+       \ge \frac17\left(\frac1{400}-\frac{28\sqrt3}{10^5}\right)
+       >\frac1{4000}.
+\]
+Every surviving relation has full support and annihilates both
+the velocity vector and the nearest integers wherever \(p_e>0\).
+
+Any subfamily with \(\|a_e\|_\infty\le N^{o(1)}\) uniformly has
+integral \(o(1)\) by \cite[Theorem~29.1 and Corollary~29.3]{R020Main}.
+Indeed the maximum pair height is at least \(N^\beta\) with
+\(\beta>2\), the first two rows lie in \(X\) with \(E_+(X)=o(N^3)\),
+and the three completion bounds are fixed constants.  The table
+has polynomial height and each ordered triple occurs only once.
+If no fixed \(\kappa>0\) left mass at least \(1/8000\) infinitely
+often on \(\|a_e\|_\infty\ge N^\kappa\), choose successively
+larger \(N\) with mass below \(1/8000\) above or at \(N^{1/i}\)
+for \(i=1,2,\ldots\).  The complementary subfamilies would then
+have uniformly subpower coefficients and positive lower mass.
+
+On the resulting subsequence with a fixed \(\kappa>0\), the range
+\(N^\kappa\le\|a_e\|_\infty\le10^5 N\) therefore carries mass at
+least \(1/8000\).  All restrictions preserve the pointwise
+completion bounds.  Applying Theorem~\ref{thm:triple} with
+\(\gamma=b-2\) gives mass \(o(1)\), a contradiction.
+This proves Theorem~\ref{thm:whole}.\hfill\(\square\)

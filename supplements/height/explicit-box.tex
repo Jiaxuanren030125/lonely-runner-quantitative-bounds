@@ -1,0 +1,618 @@
+\section{Two boxes with a controlled loss of labels}\label{exp:box}
+
+We give a version of Proposition~\ref{shb:main} in which the two
+products may have different sizes. We also allow a loss in the
+number of common labels when choosing a pair of boxes. The proof
+uses \textup{(J)} through Proposition~\ref{jac:projection}.
+The auxiliary congruence will be imposed on the ratio of the two
+products. This ratio retains a useful multiplicity bound even when
+the directions in a box repeat many times.
+
+\begin{proposition}\label{ebx:main}
+Fix $0<h\le w$, $0\le E<h$, $\ell_1,\ell_2\ge0$ and $C_1\ge C_2\ge0$.
+Write
+\[
+               \theta=h-E,\qquad \ell=\max(\ell_1,\ell_2).
+\]
+For each $N$ let $X,Z$ be fixed nonzero integers of absolute value
+at most $N^{O(1)}$. Let $\mathcal Y$ be a list of distinct nonzero
+integers. At each label $Y$ take nonzero integers $A,B,C$ with
+\begin{equation}\label{ebx:list}
+ \begin{gathered}
+   BY=ZA+XC,\qquad \gcd(A,B,C)=1,\qquad
+   P=AB,\quad Q=CB,\quad L=ZP+XQ=B^2Y,\\
+   B=N^{h+o(1)}>0,\qquad |A|=N^{\ell_1+o(1)},\qquad
+   |C|=N^{\ell_2+o(1)},\\
+   \#\{Y\in\mathcal Y:f\mid B\}\le N^{w+o(1)}/f
+                    \quad\text{for every integer } f\ge1 .
+ \end{gathered}
+\end{equation}
+Suppose the values of $P$ and $Q$ lie respectively in two fixed
+symmetric integer boxes, of volumes at most $N^{C_1+o(1)}$ and
+$N^{C_2+o(1)}$. Each box has the form \eqref{shp:box}, or just
+one nonzero integer generator with an integer coefficient in a
+symmetric interval about zero. Volume counts the parameter tuples,
+including repetitions of an output. When both boxes have two
+generators, write them as $(u,v)$ and $(u',v')$ and assume
+\begin{equation}\label{ebx:content}
+       \gcd(B,G)\le N^{o(1)},\qquad
+       G=\gcd(X,Z)\gcd(u,v)\gcd(u',v').
+\end{equation}
+All exponent errors are uniform within the list.
+If
+\begin{equation}\label{ebx:tests}
+       C_1+2C_2<4\theta,\qquad
+       C_1+4C_2+2\ell+6E<8h ,
+\end{equation}
+there is no sequence with $N\to\infty$ and
+$|\mathcal Y|\ge N^{w-E-o(1)}$.
+\end{proposition}
+
+The condition on $G$ allows a large common divisor in a pair of
+generators. For example, suppose a box for a quotient of $P$ is
+multiplied by an integer $F=d^2D'$ to recover $P$, where
+$d=\gcd(B,A)\le N^{o(1)}$ and $D'\mid A/d$. These factors are
+fixed throughout the box. Then $\gcd(B,F)\mid d^2$. Indeed, at a
+prime with $\nu_p(B)>\nu_p(d)$ one has $p\nmid D'$. At every other
+prime the claim follows from $\nu_p(B)\le\nu_p(d)$. Thus a box
+with generator gcd at most $N^{o(1)}$ before this multiplication
+still contributes at most $N^{o(1)}$ to \eqref{ebx:content}. The
+same argument applies to $Q$.
+
+\subsection{Counts and the common auxiliary coordinate}
+
+Assume a sequence as in the forbidden conclusion. We pass to
+subsequences, always keeping at least $N^{w-E-o(1)}$ original
+labels. A bounded number of dyadic subdivisions of quantities
+between $1$ and $N^{O(1)}$ costs only $N^{o(1)}$ in the count.
+After restricting to one range we may pass to a subsequence on
+which its exponent converges.
+
+Put $\kappa=w-h$, so the number of labels is at least
+$N^{\kappa+\theta-o(1)}$. Each value of $B$, $P$ or $Q$ has
+multiplicity at most $N^{\kappa+o(1)}$ by \eqref{ebx:list} and
+the divisor bound. Put
+\[
+              U=P/Q=A/C,\qquad
+              (A,C)=g(A_0,C_0),\qquad g=\gcd(A,C).
+\]
+Given $U$, the primitive pair $(A_0,C_0)$ is determined up to
+sign. Since $\gcd(B,g)=1$,
+\begin{equation}\label{ebx:ratio}
+                B\mid ZA_0+XC_0\ne0 .
+\end{equation}
+The integer on the right has polynomial size. Hence $U$ too has
+multiplicity at most $N^{\kappa+o(1)}$. Each of these four quantities
+has at least $N^{\theta-o(1)}$ distinct values on every retained list.
+
+For any fixed nonzero integer $T$ of polynomial size, chosen after
+the current list is known, we can restrict further so that
+\begin{equation}\label{ebx:sieve}
+                        \gcd(B,T)\le N^{E+o(1)} .
+\end{equation}
+For fixed $\nu>0$, summing over divisors of $T$ of size at least
+$N^{E+\nu}$ costs at most $N^{w-E-\nu+o(1)}$ labels. Let $\nu$
+decrease sufficiently slowly. We use this observation only a
+bounded number of times.
+
+\paragraph{How the auxiliary modulus is removed.}
+In each projection below the main modulus and the common integer
+in \eqref{jac:local} are one, and the width exponent is zero.
+The first coordinate of the reference tuple is $U$. Suppose the
+local maxima from \eqref{jac:local} satisfy
+\begin{equation}\label{ebx:budget}
+       \sum_v M_v\ge-(\beta+o(1))\log N
+                        \qquad\text{with }\beta<\theta .
+\end{equation}
+Choose $\max(0,\beta)<\delta<\theta$. For every auxiliary modulus
+at least $N^\delta$, take one residue of $U$ and the labels for
+which the indicated forbidden integer is coprime to the modulus.
+In each use the forbidden integer has polynomial size, contains
+the reduced denominator of $U$, and ensures that all active
+coordinates are units and the relative determinant ratios are
+integral at the auxiliary primes. Once \eqref{jac:chart} is checked,
+Proposition~\ref{jac:projection} gives a uniform degree bound for
+an equation in each class. For the resulting monomial dimension
+$R_*$ choose $J$ with $\delta+(4R_*+1)\delta/J<\theta$.
+Lemma~\ref{jac:erase} misses at most
+$N^{\kappa+\delta+(4R_*+1)\delta/J+o(1)}$ labels. We obtain one
+bounded-degree equation on at least $N^{\kappa+\theta-o(1)}$ labels.
+By Lemma~\ref{jac:gradient} and the factor bound in
+Section~\ref{sec:sharp-box}, we may retain a primitive integral
+factor irreducible over $\mathbb Q$ with coefficients of polynomial
+size on a list of this same size.
+
+\paragraph{Choice of coordinates.}
+Choose one representation of each product. We explain how to
+arrange for the two summands separately to satisfy the size bound
+for the product. Consider the first box with half-lengths $M_1,M_2$
+and let $P_*=N^{h+\ell_1+o(1)}$ bound all $|P|$. On $\mathbb Z^2$
+use the Euclidean norm given by
+\[
+       \|(m,n)\|_*^2=(m/M_1)^2+(n/M_2)^2+((um+vn)/P_*)^2 .
+\]
+Here and below $n$ is a local coordinate. If the chosen points
+span two dimensions, take a shortest lattice vector and complete
+it to a basis as in the proof of \eqref{long:box}. The two lengths
+$s_i$ are bounded, since two independent points have bounded norm,
+and the sine of the angle is at least $\sqrt3/2$. The covolume
+is at least $1/(M_1M_2)$ by projection onto the first two scaled
+coordinates. The new coordinates have bounds $O(1/s_i)$ and their
+half-lengths have product $O(M_1M_2)$. Each new generator is at
+most $s_iP_*$ in absolute value. The basis change is unimodular,
+so the gcd of the generators is unchanged. Treat the other box
+in the same way.
+
+If the chosen points span a line, write them as integer multiples
+of one primitive vector. The multiplier is at most the larger
+original half-length in absolute value. This gives an expression
+$P=ck$ with $c$ a fixed nonzero integer. A zero generator after
+the change of basis gives the same type of expression. Split also
+according to which coordinates are zero. A zero coordinate again
+leaves such a one-variable expression. We retain a largest class
+and allow interchange of the boxes, simultaneously interchanging
+$A,C$ and $X,Z$.
+
+For each box retaining two nonzero coordinates, continue to write
+$P=um+vn$ or $Q=u'r+v's$ using the new generators. Subdivide by
+coordinate sizes. For a two-coordinate box let $c_i$ be the
+exponent of the product of the absolute coordinates, and for a
+one-variable expression let it be the exponent of the absolute
+multiplier. Each $c_i$ is at least $\theta$ by the distinct value
+count. After sorting $c_1\ge c_2$ we have $c_i\le C_i$ even if the
+order changed. In particular
+\begin{equation}\label{ebx:side}
+     c_1+2c_2<4\theta,\qquad c_1+c_2<3\theta,\qquad c_1<2\theta .
+\end{equation}
+In a two-coordinate box with exponent $c$ we can retain
+\begin{equation}\label{ebx:dir}
+    \gcd(m,n)\le N^{c-\theta+o(1)},\qquad
+    \max_x\#\{Y:m/n=x\}\le N^{\kappa+c-\theta+o(1)}
+\end{equation}
+and likewise for the other box. Indeed the number of nonzero pairs
+in the current rectangle with gcd at least $T\ge1$ is at most
+$O(N^{c+o(1)}/T)$, by summing over common divisors. Each pair
+determines its product, of multiplicity at most $N^{\kappa+o(1)}$.
+Take $T=N^{c-\theta+\nu}$ and then let $\nu$ decrease slowly.
+The remaining multiplier of a primitive direction gives the
+second bound.
+
+\subsection{A relation in one direction and the product ratio}
+
+We record a consequence that will apply in two different cases.
+Suppose $Q=u'r+v's$ with $r,s$ nonzero and
+$|rs|=N^{c_y+o(1)}$, and put $y=r/s$. Assume
+\eqref{ebx:dir} for this box, $c_y<2\theta$, and one irreducible
+bounded-degree equation of polynomial height in $y,U$ on the
+retained labels. Then the number of distinct signed values of
+$C_0$ is at most
+\begin{equation}\label{ebx:den}
+                         N^{c_y-\theta+o(1)} .
+\end{equation}
+
+Indeed, a single-variable equation is impossible by the
+multiplicity bounds. If the degree in $U$ is $k\ge2$, there
+are at most $N^{c_y/k+o(1)}$ directions $y$. We use the argument
+of \eqref{shb:curve} with the first rectangle of volume exponent
+$c_y$ and the second pair representing $U$ of polynomial size.
+For each fixed $\nu>0$ the primes can be taken of order
+$N^{c_y/k+\nu}$. If the second rectangle has volume at most
+$N^D$, the real determinant bound for $J_0=k(K_0+1)$ columns is
+\[
+       J_0!\,N^{(c_y K_0+D(k-1)+o(1))J_0/2}.
+\]
+Taking $\nu(J_0-1)>D(k-1)+1$ suffices for the same divisibility
+argument. Each $y$ gives only boundedly many $U$, since the
+irreducible equation has no vertical component. This contradicts
+the count of $U$.
+
+We are left with
+\[
+        U=\frac{N_0(r_0,s_0)}{D_0(r_0,s_0)},\qquad
+        (r_0,s_0)=(r,s)/g_2,\qquad g_2=\gcd(r,s),
+\]
+where $N_0,D_0$ are coprime integral binary forms of equal degree
+with coefficients of polynomial size. Homogenize to the larger
+degree of the two univariate polynomials, so they have no common
+root at infinity. Write
+\[
+             V(R,S)=u'R+v'S,\qquad W=ZN_0+XD_0 .
+\]
+At the primitive point $(r_0,s_0)$ we have
+$B\mid g_2 V(r_0,s_0)$ and $B\mid W(r_0,s_0)\ne0$ by
+\eqref{ebx:ratio}. For any integral binary form $T$ of degree $a$,
+the common divisor of $V(r_0,s_0)$ and $T(r_0,s_0)$ divides
+$T(-v',u')$. In fact, modulo the common divisor,
+$(u'r_0,u's_0)=s_0(-v',u')$ and
+$(v'r_0,v's_0)=-r_0(-v',u')$. Homogeneity and
+$\gcd(r_0,s_0)=1$ give the claim.
+
+If $V$ does not divide $W$ over $\mathbb Q$, the fixed nonzero
+integer $R_0=W(-v',u')$ therefore satisfies $B\mid g_2R_0$.
+By \eqref{ebx:sieve} and \eqref{ebx:dir} this forces
+$h\le c_y-\theta+E$, impossible. Thus $V$ divides $W$.
+Since $Z\ne0$ and the forms $N_0,D_0$ are coprime, we have
+$R_1=D_0(-v',u')\ne0$. The reduced denominator $|C_0|$ divides
+both $D_0(r_0,s_0)$ and $Q=g_2 V(r_0,s_0)$, hence divides
+$g_2R_1$. Enumerating $g_2$ and the divisors of $g_2R_1$ gives
+\eqref{ebx:den}.
+
+\paragraph{A box with one variable.}
+Suppose $P=ck$ and $|k|=N^{c_k+o(1)}$. If the other expression
+is also of this type, say $Q=c'j$, write
+$Q=c'(j-1)+c'\cdot1$. The discarded value $j=1$ costs at most
+$N^{\kappa+o(1)}$ labels. Thus we may use the notation $Q=u'r+v's$
+of the preceding argument, with $c_k+c_y<3\theta$.
+
+Take the reference $(U,y)$, the full data $(k/s,y)$, and common
+parameters $X,Z,c,u',v'$. Since $U=c(k/s)/(u'y+v')$, the
+reference has the same logarithmic wedge as $(k/s,y)$. Use the
+latter pair and also $(P/s,L/s)$ as projections. The determinant
+ratio of the last pair is
+\[
+                         \frac{X c k u'r}{P L}.
+\]
+These identities give \eqref{jac:chart}. Use the forbidden integer
+$T k r s P Q L$ with $T=XZcu'v'$. As in \eqref{shb:first}, the
+pair $(k/s,y)$ costs at most $\log|krs|$ in total, and at $p\mid B$
+the last pair gives a gain of at least
+$(2\nu_p(B)-\nu_p(T))_+\log p$ over the corresponding local lower
+bound. Here $B^3\mid PL$ and the basis pays at most one $\log p$.
+By \eqref{ebx:sieve}, $\gcd(B^2,T)\le N^{2E+o(1)}$. Thus
+\[
+     \sum_v M_v\ge(2h-c_k-c_y-2E-o(1))\log N .
+\]
+This meets \eqref{ebx:budget} because $c_k+c_y<3\theta$. We get
+the equation in $y,U$ and hence \eqref{ebx:den}.
+Write $|A|=N^{\ell_A+o(1)}$ after any interchange. Since
+$|c|=N^{h+\ell_A-c_k+o(1)}$ and $c/\gcd(c,B)\mid A$, applying
+\eqref{ebx:sieve} to $c$ gives at most $N^{c_k-\theta+o(1)}$
+possible $A$. Indeed $\gcd(c,B)$ ranges over the divisors of
+the fixed $c$. Each $A$ gives only $N^{o(1)}$ divisors $A_0$.
+Together with \eqref{ebx:den} this gives fewer than
+$N^{\theta-o(1)}$ values of $U$ by a fixed power, a contradiction.
+This argument did not use \eqref{ebx:content}.
+
+\subsection{Choosing a projection at each prime}
+
+Both products now have two nonzero coordinates and generators.
+Order the boxes by the actual exponents $c_1\ge c_2$, keeping
+the notation $P=AB,\ Q=CB$ after any interchange. Put
+\begin{equation}\label{ebx:setup}
+ \begin{gathered}
+   (w_1,w_2,w_3,w_4)=(m,n,r,s),\quad
+   a=(u,v,0,0),\quad b=(0,0,u',v'),\\
+   P=um+vn,\quad Q=u'r+v's,\quad
+   |mn|=N^{c_1+o(1)},\quad |rs|=N^{c_2+o(1)},\\
+   x=m/n,\quad y=r/s,\quad z=n/s,\quad
+   U=z(ux+v)/(u'y+v') .
+ \end{gathered}
+\end{equation}
+Use \eqref{ebx:sieve} with $T=XZuvu'v'$. All parameters now
+have polynomial size. For a prime $p$ put
+\[
+      b_p'=\nu_p(B),\qquad S_p=\sum_i\nu_p(w_i),\qquad
+      g_p'=\nu_p(G).
+\]
+The key consequence of \eqref{ebx:content} is
+\begin{equation}\label{ebx:truncated}
+     \sum_{p\mid B}\min(2b_p',g_p')\log p
+                     \le2\log\gcd(B,G)=o(\log N).
+\end{equation}
+The truncation is needed because a generator gcd can contain a
+large power of a prime that occurs only once in $B$.
+
+\paragraph{First projection.}
+Take full data $(x,y,z)$, common parameters $X,Z,u,v,u',v'$ and
+reference $(U,x,y)$. The two tuples are related by an invertible
+rational change with logarithmic determinant one up to sign.
+Keep $(x,y,z)$ as an alternative. For $i\in\{1,2\}$ and
+$j\in\{3,4\}$ let $i',j'$ be the other indices of the respective
+pairs. Add the projections
+\[
+       (P/w_{j'},L/w_{j'},w_{i'}/w_{j'}),\qquad
+       (Q/w_{j'},L/w_{j'},w_{i'}/w_{j'}).
+\]
+Their logarithmic determinant ratios, up to signs, are
+\begin{equation}\label{ebx:first}
+       \frac{X a_i b_j w_iw_j}{PL},\qquad
+       \frac{Z a_i b_j w_iw_j}{QL}.
+\end{equation}
+Indeed the coordinates $w_i/w_{i'},w_j/w_{j'},w_{i'}/w_{j'}$
+are obtained by an invertible integral monomial change. In them
+the computation of \eqref{shb:first} applies, and exchanging the
+first linear form replaces the coefficient $X$ by $-Z$.
+This verifies \eqref{jac:chart}. The forbidden integer
+$TmnrsPQL$ ensures the required auxiliary units and integral ratios.
+
+At every prime the alternative $(x,y,z)$ gives
+$M_p/\log p\ge-S_p$. For $p\mid B$, choose independently the
+smaller valuation in each of the pairs $(X,Z),(u,v),(u',v')$
+in \eqref{ebx:first}. Both $PL$ and $QL$ are multiples of $B^3$.
+After the single possible $\log p$ penalty we have
+\[
+                M_p/\log p\ge -S_p+(2b_p'-g_p')_+ .
+\]
+Keep the reference at infinity. On summing and using
+\eqref{ebx:truncated} we get
+\begin{equation}\label{ebx:first-cost}
+         \sum_v M_v\ge(2h-c_1-c_2-o(1))\log N .
+\end{equation}
+Set
+\begin{equation}\label{ebx:q}
+        q_* = 2h+\theta-c_1-c_2=3h-E-c_1-c_2>2E ,
+\end{equation}
+where the inequality follows from \eqref{ebx:side}.
+Thus \eqref{ebx:budget} gives an irreducible polynomial equation
+$\Psi(U,x,y)=0$ of bounded degree and polynomial height.
+
+\paragraph{A normal vector.}
+We will dispose of any equation in $x,y$ alone in the last
+subsection. If $\Psi$ is independent of $U$, we already have
+such an equation. Otherwise, for any nonzero partial derivative
+of $\Psi$, its resultant with $\Psi$ in $U$ is nonzero. Indeed
+$\Psi$ is irreducible, has positive $U$-degree, and cannot divide
+its nonzero partial derivative. Hence we can either retain a list
+of the required size on a curve in $x,y$, or assume that every
+partial derivative which is a nonzero polynomial is nonzero at
+every retained label. An equation in $U$ alone is impossible by
+\eqref{ebx:ratio}. In the remaining case $\Psi_U\ne0$ and at
+least one of $\Psi_x,\Psi_y$ is nonzero.
+
+Define the homogeneous polynomial
+\[
+ F(m,n,r,s)=R\,\Psi(P/Q,m/n,r/s),\qquad
+ R=Q^{\deg_U\Psi}n^{\deg_x\Psi}s^{\deg_y\Psi}.
+\]
+It is nonzero by the rational inverse for $z$ in
+\eqref{ebx:setup}. At a zero, differentiation gives
+$mF_m+nF_n=RU\Psi_U\ne0$. Use the primitive ordinary normal
+$\lambda=\nabla F/a_0$ with $a_0$ the positive gcd of the four
+derivatives. Define $\alpha_i,\mathcal M,K,D_1,D_2,\mathcal D$
+as in \eqref{shb:normal}. Direct differentiation gives
+\begin{equation}\label{ebx:partials}
+  a_0 K=RU\Psi_U,\qquad
+  a_0D_1=-RP\Psi_x/n^2,\qquad
+  a_0D_2=-RQ\Psi_y/s^2 .
+\end{equation}
+For instance $u\partial_n-v\partial_m$ kills $P/Q$ and sends
+$m/n$ to $-P/n^2$. Thus $K\ne0$, and at least one of the two
+differences $D_1,D_2$ is nonzero.
+
+\paragraph{Second projection.}
+Adjoin the coefficients of $\Psi$ to the common parameters and
+keep $(x,y,z)$ as the full data. When $D_1\ne0$, take $(U,y)$ as
+reference. Otherwise take $(U,x)$, with $D_2\ne0$. Relative to
+$(x,y)$ the two logarithmic determinants are, up to sign,
+\begin{equation}\label{ebx:change}
+                     \frac{mnD_1}{PK},\qquad
+                     \frac{rsD_2}{QK}.
+\end{equation}
+This follows from \eqref{shb:relative} and
+$d\log U=(um/P)d\log x-(u'r/Q)d\log y+d\log z$.
+If the selected reference is independent over the parameter
+field, the remaining variable is algebraic over it by $\Psi=0$
+and the corresponding nonzero partial in \eqref{ebx:partials}.
+The column field thus has relative transcendence degree two.
+Also $\Psi_U\ne0$ makes $x,y$ a transcendence basis in this case.
+As in \eqref{shb:relative}, the ratios obtained with the primitive
+gradient agree with those computed using the ordinary gradient
+at $(xz,z,y,1)$. They belong to the column field.
+
+Include $(x,y)$, the four projections omitting one coordinate in
+\eqref{shb:second}, and the pairs
+\[
+              (P/w_j,L/w_j),\qquad (Q/w_j,L/w_j)
+                             \qquad (1\le j\le4).
+\]
+Use only active choices. Relative to $(x,y)$ and after multiplying
+by $K$, the last pairs have determinants, up to signs,
+\begin{equation}\label{ebx:second}
+  \frac{X\prod_{i\ne j}w_i}{PL}\,M_j,\qquad
+  \frac{Z\prod_{i\ne j}w_i}{QL}\,M_j,\qquad
+  M_j=\det
+     \begin{pmatrix} a\\ b\\ \lambda\end{pmatrix}_{\widehat j}.
+\end{equation}
+Here the hat means deletion of column $j$. To see the formula,
+write the two log differentials on the chart $w_j=1$.
+Equivalently, before normalization use $d\log(w_i/w_j)$ for
+$i\ne j$. The first two rows of coefficients are
+$(a_iw_i/P)$ and $((Za_i+Xb_i)w_i/L)$ for the first pair.
+The relation row is $(\lambda_iw_i)_{i\ne j}$.
+The determinant of the three rows gives the asserted coefficient
+up to sign. Indeed the change from $d\log x,d\log y,d\log z$ to
+the three logarithmic differentials of ratios has determinant
+$\pm1$, and in the former coordinates the relation row is
+$(\alpha_1,\alpha_3,K)$.
+Eliminating $d\log z$ divides by $K$. This also proves the
+formula for the other pair. The four minors, up to signs, are
+\[
+                       vD_2,\quad uD_2,\quad v'D_1,\quad u'D_1 .
+\]
+Together with \eqref{ebx:change} this verifies \eqref{jac:chart}.
+For the auxiliary primes use the forbidden integer $TmnrsPQLK$
+times the nonzero $D_i$ used for the reference. These factors
+suffice even for the inverse of the corresponding determinant
+in \eqref{ebx:change}.
+
+For the sum over places we can work relative to $(x,y)$ and with
+the determinants multiplied by $K$. The resulting local maxima
+$\widetilde M_v$ have the same sum as the original ones, by the
+product formula applied to the common change of determinant.
+The omission argument of \eqref{shb:cost} gives
+\[
+            \widetilde M_\infty\ge\log\mathcal M,\qquad
+            \widetilde M_p/\log p\ge-S_p .
+\]
+In detail, at $p$ omit an index where $\lambda_i$ is a unit.
+The corresponding determinant has valuation $\nu_p(w_i)$ and
+the coordinate $w_i$ does not enter its penalty. At infinity
+omit an index maximizing $|\lambda_iw_i|$.
+
+For $p\mid B$ set $e_p=\min(\nu_p(D_1),\nu_p(D_2))$,
+with $\nu_p(0)=+\infty$. The minors in \eqref{ebx:second} allow
+a difference of valuation $e_p$ to be paired with either generator
+of the other box. We can also choose between $X$ and $Z$.
+Thus
+\[
+         \widetilde M_p/\log p\ge-S_p+(2b_p'-e_p-g_p')_+ .
+\]
+Take dyadic ranges with $\mathcal M=N^{t+o(1)}$ and
+$\mathcal D=\gcd(B^2,D_1,D_2)=N^{D+o(1)}$. Since
+$\min(2b_p',e_p+g_p')\le\min(2b_p',e_p)+\min(2b_p',g_p')$,
+equation \eqref{ebx:truncated} yields
+\begin{equation}\label{ebx:second-cost}
+       \sum_v M_v\ge(t-D+2h-c_1-c_2-o(1))\log N .
+\end{equation}
+
+If $D-t<q_*$, condition \eqref{ebx:budget} holds. In the first
+choice of reference we obtain an equation in $U,y$, whereas
+$\Psi$ depends on $x$ by \eqref{ebx:partials}. Their resultant
+in $U$ is nonzero. In fact the irreducible $\Psi$ cannot divide
+a nonzero polynomial independent of $x$. The other choice gives
+the same conclusion with $x,y$ interchanged. We again obtain a
+curve in $x,y$. It remains, before considering such curves, to
+rule out
+\begin{equation}\label{ebx:remaining}
+                D-t\ge q_*,\qquad t\le2h-q_* .
+\end{equation}
+The second inequality uses $D\le2h$.
+
+\subsection{The two cases for the first difference}
+
+\paragraph{The case $D_1\ne0$.}
+Write $|m|=N^{m_0+o(1)}, |n|=N^{n_0+o(1)}$, so $m_0+n_0=c_1$.
+Both $\lambda_1$ and $\lambda_2$ must be nonzero. For example,
+if $\lambda_1=0$, then $D_1=u\lambda_2$ and
+$\mathcal D\le\gcd(B^2,u)|\lambda_2|$. By \eqref{ebx:sieve}
+with $T=XZuvu'v'$ this implies $D\le2E+t$, in conflict with
+\eqref{ebx:q} and \eqref{ebx:remaining}. The same argument applies
+if $\lambda_2=0$.
+
+Write $|A|=N^{\ell_A+o(1)}$ in the current order. By the individual
+bounds on the summands of $P$ and the definition of $\mathcal M$,
+\[
+ \begin{gathered}
+   |\lambda_1|\le N^{t-m_0+o(1)},\qquad
+   |\lambda_2|\le N^{t-n_0+o(1)},\\
+   0<|D_1|\le N^{t+h+\ell_A-c_1+o(1)} .
+ \end{gathered}
+\]
+Both exponents in the first line are nonnegative. Therefore the
+number of possible differences $D_1-\widetilde D_1$ is at most
+$N^{2t-c_1+o(1)}$, by counting the two integer differences of
+normal entries. This holds also for a bounded half-length.
+Since $\mathcal D$ divides $D_1$ and $B^2$, the fraction
+$D_1/B^2$ takes at most $N^{R_*+o(1)}$ values, where
+\[
+                 R_* = 3h+\ell_A+t-c_1-2D .
+\]
+This follows by counting numerators and denominators after division
+by $\mathcal D$.
+
+For a fixed nonzero fraction $f$, choose one representative of
+each distinct positive $B$ giving that fraction. Every pair of
+distinct representatives satisfies
+\[
+           (B-\widetilde B)(B+\widetilde B)
+                         =(D_1-\widetilde D_1)/f\ne0 .
+\]
+The right side is an integer of polynomial size. Its signed
+factorizations allow only $N^{o(1)}$ ordered pairs for any given
+difference $D_1-\widetilde D_1$. Hence each $f$ accounts for at most
+$N^{t-c_1/2+o(1)}$ distinct $B$, including the case of just one
+representative. By \eqref{ebx:remaining},
+\[
+ \begin{aligned}
+   2R_*+2t-c_1
+      &=6h+2\ell_A-3c_1-4(D-t)\\
+      &\le 6h+2\ell_A-3c_1-4q_*<2\theta .
+ \end{aligned}
+\]
+The last inequality is exactly
+$c_1+4c_2+2\ell_A+6E<8h$, which follows from
+\eqref{ebx:tests}. This contradicts the lower bound on the number
+of distinct $B$.
+
+\paragraph{The case $D_1=0$.}
+By our treatment of partial derivatives, $\Psi_x$ is identically
+zero. Thus $\Psi$ is an equation in $y,U$ and \eqref{ebx:den}
+bounds the number of possibilities for $C_0$ by
+$N^{c_2-\theta+o(1)}$. Put $u_0=\gcd(u,v)$. The pair
+$(\lambda_1,\lambda_2)$ is an integral multiple of
+$(u,v)/u_0$, and the multiple is nonzero since $K\ne0$.
+Consequently
+\[
+           2\mathcal M\ge |K|\ge |P|/u_0,\qquad
+           u_0\ge N^{h+\ell_A-t-o(1)} .
+\]
+We have $u_0/\gcd(u_0,B)\mid A$, and $\gcd(u_0,B)\le N^{o(1)}$
+by \eqref{ebx:content}. Enumerating the divisors of $u_0$ gives
+at most $N^{t-h+o(1)}$ choices for $A$ and hence for $A_0$ by
+the divisor bound. If $t<h$ this already precludes any label.
+Otherwise the exponent for the count of $U$ is at most
+\[
+       t-h+c_2-\theta
+         \le h-q_*+c_2-\theta
+         = c_1+2c_2-h-2\theta < \theta ,
+\]
+by \eqref{ebx:side} and $\theta\le h$. This is again impossible.
+
+\subsection{The remaining curves}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{ebx:main}]
+It remains to exclude an equation in $x,y$ on a retained list.
+Choose a bounded-degree irreducible factor of polynomial height
+on such a list as before. A single variable is excluded by
+\eqref{ebx:dir} and $c_1,c_2<2\theta$.
+
+If the degree in $y$ is at least two, the direction count used
+for \eqref{ebx:den} gives at most $N^{c_1/2+o(1)}$ distinct $x$.
+Each allows only boundedly many $y$. Using the multiplicity of
+$y$ in \eqref{ebx:dir}, the exponent for the count of labels is
+at most
+\[
+          c_1/2+\kappa+c_2-\theta < \kappa+\theta
+\]
+by \eqref{ebx:side}. If the degree in $x$ is at least two, we
+have at most $N^{c_2/2+o(1)}$ distinct $y$. Use the same
+multiplicity of $y$ and $c_2\le c_1$.
+
+In the remaining case the two degrees are one. As in
+Section~\ref{sec:sharp-box}, an integral matrix $M$ of polynomial
+size and nonzero determinant satisfies
+\[
+             (r,s)^{\mathsf T}=\mu M(m,n)^{\mathsf T}
+\]
+with a nonzero rational $\mu$ depending on the label.
+Write $g_1=\gcd(m,n)$, $g_2=\gcd(r,s)$ and let $g_3$ be the gcd
+of the two entries of $M(m,n)^{\mathsf T}$. Then
+$g_3\mid|\det M|g_1$ and $\mu=\pm g_2/g_3$.
+Let $\Delta$ be the determinant with rows $(u,v)$ and $(u',v')M$.
+
+If $\Delta\ne0$, then $B\mid g_1g_2\Delta$. Indeed, the matrix
+with rows $(u,v)$ and $g_2(u',v')M$ sends $(m,n)^{\mathsf T}$
+to the pair $P,\pm g_3Q$, both divisible by $B$. Apply the
+adjugate. Using \eqref{ebx:sieve} for the fixed integer $\Delta$
+and \eqref{ebx:dir} gives
+\[
+                 h\le c_1+c_2-2\theta+E<h
+\]
+by \eqref{ebx:side}. If $\Delta=0$, each value of $\mu$ fixes
+$P/Q$. There are at most $N^{c_1+c_2-2\theta+o(1)}$ choices of
+$\mu$ by counting $g_1,g_2$ and the divisors of $|\det M|g_1$.
+Since $c_1+c_2<3\theta$, this contradicts the count of distinct
+$U$. All cases are exhausted.
+\end{proof}
+
+\begin{remark}\label{ebx:ordered}
+In \eqref{ebx:tests} one may replace the second test by the
+two inequalities
+\[
+            C_i+4\min(C_i,C_j)+2\ell_i+6E<8h
+                         \qquad (i\ne j,\quad i,j\in\{1,2\}).
+\]
+Indeed only the case $D_1\ne0$ uses that test. If the larger
+actual coordinate product comes from box $i$, then $c_1\le C_i$,
+$c_2\le\min(C_i,C_j)$ and $\ell_A=\ell_i$ in that argument.
+\end{remark}

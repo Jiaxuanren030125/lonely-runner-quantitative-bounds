@@ -1,0 +1,405 @@
+\section{Sign changes under displacement}\label{wave:sign}
+
+Fix the density \(x=\lceil N/2\rceil/|R|\) of Question~4.3
+in \cite{Halves}.  Moving the probe window through a finite set
+of positions produces both signs of a weighted discrepancy at this
+same density.  The other rows always read the original clock.  The
+proof separates a contribution supported on the original probe arc
+from a covariance that satisfies a square sum bound.  For half-width
+end strips the sign changes follow from a discrete second difference.
+For general strip widths we use a second derivative on the real line.
+
+\subsection{The displaced probe}\label{wsi:probe}
+
+We work on a sequence with the inputs of \cite[Section~2]{Halves}.
+The table \(W=R\sqcup S\) has at most \(N\) distinct positive integer
+speeds, with a common start and arbitrary common divisor.
+Write \(M=|R|\), with \(M/N\to\rho>1/2\).  Expectations refer to
+uniform time on \(\mathbb R/\mathbb Z\).  The count \(Z_U\) includes
+every row of \(U\) satisfying \(\|it\|\le 1/N\), and
+\(F_U=\mathbf1_{\{Z_U=0\}}\).  In particular
+\(\mathbb E F_W=G_N(W)=o(1)\).  Take any \(D_N\to\infty\) such that
+\[
+ H_i=\{v\in W\colon L(i,v)\le D_NN\},\qquad
+ L(i,v)=\frac{\max(i,v)}{\gcd(i,v)},\qquad
+ \sum_{i\in R}|H_i|=o(N^2).
+\]
+For \(0\le y\le1\), with \(0^0=1\), write the function
+in \eqref{wcu:deleted} as
+\begin{equation}\label{wsi:score}
+ \begin{aligned}
+ G_y&=F_S y^{Z_R}, & G_{i,y}&=F_{S\setminus H_i}y^{Z_{R\setminus H_i}},\\
+ Q_i(y)&=G_{i,y}-1+Z_{S\setminus H_i}+(1-y)Z_{R\setminus H_i}.
+ \end{aligned}
+\end{equation}
+
+At a centre \(m/i\), let \(b_i(m)\) indicate that \(i\) is its
+slowest representative in \(R\).  This choice depends only on
+\(\gcd(i,m)\) for each \(i\).  We keep this assignment when
+restricting the probes to a subset of \(R\) unless we explicitly
+reassign the centres.  For a real step function \(\phi\)
+of compact support and \(U\subseteq R\) put
+\begin{equation}\label{wsi:linear}
+ \begin{aligned}
+ T_{i,\phi}(t)&=\sum_{m\in\mathbb Z}b_i(m)\phi\big(N(it-m)\big),\\
+ d_i(\phi,y)&=\operatorname{Cov}(T_{i,\phi},Q_i(y)),&
+ \mathcal D_U(\phi,y)&=\sum_{i\in U}d_i(\phi,y).
+ \end{aligned}
+\end{equation}
+Thus for \(\chi=\mathbf1_{[-1,1]}\) we have \(T_{i,\chi}=h_i\)
+and \(C=C_R=\sum_{i\in R}h_i\).  The argument of every other row
+in a term with \(u=N(it-m)\) is evaluated at \(t=(m+u/N)/i\).
+The weights use the full period, without conditioning on the
+fraction of retained numerators.
+
+Recall the profile in \eqref{wcu:phases}.  We use the convention
+\begin{equation}\label{wsi:profile}
+ \ell_s(u)=\chi(u)-s^{-1}\mathbf1_{\{1-s<|u|\le1\}},\qquad
+ A_{s,U}(r;y)=\mathcal D_U\big(\ell_s(\,\cdot-r),y\big),
+ \qquad 0<s<1.
+\end{equation}
+In particular \(A_{s,P}(0;y)=A_s(y)\) for the band \(P\)
+of \eqref{wcu:band}.  The profile has integral zero.  A displacement
+\(r\) amounts to a phase shift \(r/N\) of the probe, or a time
+shift \(r/(Ni)\) on row \(i\).  Reflection \(t\mapsto-t\) gives
+the exact identity
+\begin{equation}\label{wsi:reflection}
+ d_i(\phi(-\,\cdot),y)=d_i(\phi,y)
+\end{equation}
+for each row, since \(b_i(-m)=b_i(m)\) and \(Q_i(y)\) is even.
+Consequently two reflected windows with the same \(y\) contribute
+only through the sum of their weights.  Opposite weights cancel
+exactly.  The identity does not permit changing \(y\) on one side.
+
+\begin{theorem}[Two signs at the prescribed density]\label{wsi:signs}
+For each fixed \(0<s<1\) there are a finite set
+\(\mathcal H\subset\mathbb Q_{\ge0}\) and \(c>0\), depending only
+on \(s\) and the sequence, such that eventually
+\begin{equation}\label{wsi:both}
+ \max_{r\in\mathcal H} A_{s,R}(r;x)\ge c,\qquad
+ \min_{r\in\mathcal H} A_{s,R}(r;x)\le-c .
+\end{equation}
+The two positions may depend on the table.  For \(s=1/2\)
+one can use the explicit half-integer grid in
+Section~\ref{wsi:grid}.
+\end{theorem}
+
+\subsection{The contribution from the probe centre}\label{wsi:centre}
+
+We use two estimates on the extracted sequence.  For distinct
+rows in \(R\times W\), the different-centre intersection measure
+agrees with the product of the row means up to errors summable
+in absolute value to \(o(1)\).  This is
+\cite[Proposition~2.6]{Residual} at scale \(N\).  It allows a
+supremum for each pair over bounded phase windows of bounded
+interval complexity and over the masks above.  Also, the expected
+number of centres active in both \(R\) and \(S\) is \(o(1)\)
+by \eqref{wcu:shared}.
+
+\begin{lemma}\label{wsi:components}
+Fix \(B\ge1\) and bounds on the number and coefficients of the
+interval indicators making up \(\phi\), supported in \([-B,B]\).
+On \(h_i=1\) let \(u_i=N(it-m_i)\) and let \(a_i(t)\) count all
+active \(R\)-rows at \(m_i/i\), including \(i\).  Define
+\[
+ \int\phi\,d\nu_{i,y}
+   =\mathbb E\!\left[h_i\phi(u_i)F_S
+              \big(y^{Z_R-a_i(t)}-y^{Z_R}\big)\right],
+\]
+where the integrand is zero off \(h_i=1\).
+Write \(\bar b_i=i^{-1}\sum_{m\bmod i} b_i(m)\).
+Then \(0\le\nu_{i,y}\le (\bar b_i/N)\chi(u)\,du\), and
+\begin{equation}\label{wsi:decomp}
+ \begin{aligned}
+ d_i(\phi,y)&=\operatorname{Cov}(T_{i,\phi},G_y)
+                    +\int\phi\,d\nu_{i,y}+\epsilon_i(\phi,y),\\
+ \sum_{i\in R}\sup_{\phi,\,0\le y\le1}|\epsilon_i(\phi,y)|&=o(1).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to consider a single interval.  In the linear terms of
+\eqref{wsi:score} only \(v\notin H_i\) occur.  Use the pair estimate
+for the different-centre part.  The common-centre overlap of the
+enlarged probe and row \(v\) has length at most \(2B/(NL(i,v))\)
+in total, by counting the \(\gcd(i,v)\) shared centres.
+Summing this bound over the retained pairs costs \(O_B(1/D_N)\).
+Replacing \(\mathbb E G_{i,y}\) by \(\mathbb E G_y\) in the product
+of means costs at most \(\sum_i(2B/N)(2|H_i|/N)=o(1)\).
+
+Consider a retained numerator \(m\) with \(|u|\le B\), where
+\(u=N(it-m)\) is defined on this entire enlarged window.
+Three kinds of exceptions suffice when comparing \(G_{i,y}\)
+and \(G_y\) there.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A deleted row hits at a different centre.  The cost is at most
+\(4B^2/N^2\) per pair, by enlarging both radii to \(B/N\) in phase
+and summing the overlap lengths at nonzero grid differences as in
+\cite[Lemma~2.1]{Halves}.  The total is \(o(1)\).
+\item An \(S\)-row hits at \(m/i\).  At each shared centre use the
+widest \(S\)-arc.  Enlarging the representative arc by \(B\)
+increases their intersection by a factor at most \(B\).
+The shared-centre estimate therefore gives \(o(1)\) in total.
+\item An undeleted \(R\)-row hits at \(m/i\).  The common-centre
+bound above costs \(O_B(1/D_N)\).
+\end{enumerate}
+Outside these exceptions, if \(|u|>1\) no \(R\)-row can hit at
+\(m/i\), since \(i\) is the slowest one there.  If \(|u|\le1\),
+the deletion removes precisely the \(a_i(t)\) active rows at this
+centre.  This gives the correction in \eqref{wsi:decomp}.
+All the costs are uniform in the window and in \(y\).
+The correction is nonnegative, and unfolding the \(i\) numerators
+with \(dt=du/(Ni)\) gives the asserted density bound.
+\end{proof}
+
+\subsection{Intervals outside the original arc}\label{wsi:exterior}
+
+\begin{proposition}\label{wsi:outer}
+For each \(i\in U\subseteq R\), choose at most \(J_0\) intervals
+\(I_{ij}\subset[-B,B]\setminus(-1,1)\) of length at most \(b\)
+with pairwise disjoint interiors within that row.  Write
+\(d_{ij}(y)=d_i(\mathbf1_{I_{ij}},y)\).  For fixed \(B,b,J_0\),
+uniformly in the intervals,
+\begin{equation}\label{wsi:squares}
+ \begin{aligned}
+ N\sum_{i,j}|d_{ij}(y)|^2
+     &\le b\,\operatorname{Var}(G_y)+o(1) &&(0\le y\le1),\\
+ N\sum_{i,j}\sup_{0\le y\le1}|d_{ij}(y)|^2
+     &\le b\,\frac{\pi^2}{4}\frac{2M}{N}+o(1).
+ \end{aligned}
+\end{equation}
+If all the intervals lie on one side of the arc, both leading
+bounds may be halved.
+\end{proposition}
+
+\begin{proof}
+Set \(X_{ij}=T_{i,\mathbf1_{I_{ij}}}-\mathbb E T_{i,\mathbf1_{I_{ij}}}\).
+For uniformly bounded real coefficients \(\alpha_{ij}\),
+\begin{equation}\label{wsi:gram}
+ \Big\|\sum_{i,j}\alpha_{ij}X_{ij}\Big\|_2^2
+     \le \frac bN\sum_{i,j}\alpha_{ij}^2+o(1).
+\end{equation}
+Indeed, for one row and \(N>2B\), unfolding gives
+\[
+ \operatorname{Cov}(T_{i,\phi},T_{i,\psi})
+ =\frac{\bar b_i}{N}\int\phi\psi
+  -\frac{\bar b_i^2}{N^2}\int\phi\int\psi .
+\]
+Use disjointness before subtracting the square of the mean.
+Two different retained rows cannot represent the same
+centre, so the pair estimate controls all cross terms.  This argument
+works also for intervals inside the arc.
+
+Let \(c_{ij}(y)=\mathbb E X_{ij}G_y\).  The numbers \(Nc_{ij}(y)\)
+are uniformly bounded.  Taking them as coefficients in
+\eqref{wsi:gram} and pairing with \(G_y-\mathbb E G_y\) proves the
+first bound for \(c_{ij}\).  For the second, take a maximizer
+\(y_{ij}\) of \(|c_{ij}|\) and set
+\(\alpha_{ij}=Nc_{ij}(y_{ij})\), \(K=N\sum_{i,j}c_{ij}(y_{ij})^2\).
+Expand \(G_{y_{ij}}=G_0+\int_0^1\mathbf1_{\{z\le y_{ij}\}}G'_z\,dz\)
+and use \eqref{wsi:gram} for each subsum.  This gives
+\[
+ K\le \sqrt{bK+o(1)}
+     \left(\sqrt{G_N(W)}
+            +\int_0^1\sqrt{\frac{2M/N}{1-z^2}}\,dz\right).
+\]
+Indeed \(kz^{2k-2}\le\sum_{a=0}^{k-1}z^{2a}\) for \(k\ge1\), so
+\(\|G'_z\|_2^2\le\mathbb E Z_R/(1-z^2)\).
+
+On these exterior intervals the measure in \eqref{wsi:decomp}
+vanishes.  Also \(N|d_{ij}(y)|=O_B(1)\) uniformly.  To see this,
+bound the product term by one and use the two overlap bounds
+\(4B^2/N^2\) and \(2B/(NL(i,v))\) on the linear terms, summing
+over \(v\notin H_i\) at fixed \(i\).  Hence the total absolute error
+in \eqref{wsi:decomp} permits replacing \(c_{ij}\) by \(d_{ij}\)
+in both square sums.  For one-sided intervals adjoin the reflected
+intervals and use \eqref{wsi:reflection}.
+\end{proof}
+
+\subsection{A positive full-arc integral}\label{wsi:integral}
+
+By \cite[Lemma~2.2]{Halves} there are \(\gamma>0\) and a fixed
+integer \(J\ge2\) with
+\[
+ \mathbb E\big[\mathbf1_{\{2\le Z_R\le J\}}F_S(C-1)\big]\ge\gamma/2
+\]
+eventually.  Write \(a_c\) for the active \(R\)-multiplicity
+at a centre \(c\).  Taking \(\phi=\chi\) in \eqref{wsi:decomp} gives
+\begin{equation}\label{wsi:full}
+ \mathcal D_R(\chi,x)
+  =\mathbb E\!\left[F_S\left(\sum_{c\ {\rm active\ in}\ R}
+                   x^{Z_R-a_c}-(\mathbb E C)x^{Z_R}\right)\right]+o(1)
+  \ge \gamma 2^{-J}-o(1).
+\end{equation}
+When \(Z_R>0\), the bracket multiplying \(F_S\) is at least
+\((C-1-1/N)x^{Z_R-1}\), since
+\(x\mathbb E C\le2\lceil N/2\rceil/N\).
+Use \(x\ge1/2\) on the bounded range above.  The case \(Z_R=0\)
+costs at most \(2G_N(W)\).
+
+\subsection{An explicit grid for half-width strips}\label{wsi:grid}
+
+Put \(\eta=\gamma 2^{-J}/4\), \(K=\lceil128/\eta^2\rceil\),
+and \(K'=2K+7\).  Define
+\[
+ v_j=\mathcal D_R\big(\mathbf1_{[(j-1)/2,(j+1)/2]},x\big)
+ \qquad(j\in\mathbb Z).
+\]
+Reflection and \eqref{wsi:full} give \(v_{-j}=v_j\) and
+\(v_1=\mathcal D_R(\chi,x)/2\ge\eta\).
+For \(3\le j\le K'\) separate the two parities.  Within each
+parity the intervals have disjoint interiors.  Cauchy--Schwarz
+over the rows in \eqref{wsi:squares} gives
+\(\sum_{j=3}^{K'}v_j^2\le1/2+o(1)\), even using the weaker two-sided
+bound.  For some integer \(4\le L\le K+3\),
+\[
+ \max\{|v_{1-L}|,|v_{1+L}|,|v_{1+2L}|\}\le\eta/8 .
+\]
+Otherwise summing the three squares over these \(L\) would give
+at least \(K\eta^2/64\ge2\), whereas each of the three sums is at
+most \(1/2+o(1)\).
+
+The window identity and its telescoping sum are
+\[
+ \begin{aligned}
+ e_j&=A_{1/2,R}(j/2;x)=2v_j-v_{j-1}-v_{j+1},\\
+ \sum_{|j-m|<L}(L-|j-m|)e_j&=2v_m-v_{m-L}-v_{m+L}.
+ \end{aligned}
+\]
+At \(m=1\) the right side is at least \(7\eta/4\), and at
+\(m=1+L\) it is at most \(-5\eta/8\).  The weights sum to \(L^2\).
+By reflection, \eqref{wsi:both} follows with
+\[
+ \mathcal H=\{j/2\colon 0\le j\le 2K+7,\ j\in\mathbb Z\},
+ \qquad c=\frac{\eta}{2(K+3)^2}.
+\]
+
+\subsection{All fixed strip widths}\label{wsi:compact}
+
+\begin{proof}[Proof of Theorem~\ref{wsi:signs} for general \(s\)]
+Suppose \eqref{wsi:both} fails.  Enumerate the nonnegative rationals.
+For the first \(k\) positions choose successively larger tables on
+which one sign fails with margin \(1/k\).  Take a subsequence with
+the same failing sign.  We show that these tables give a nonzero
+real even \(f\in L^2(\mathbb R)\) with \(\ell_s*f\) of one weak sign.
+
+For a fixed compactly supported step function \(\phi\), the argument
+of \eqref{wsi:gram}, retaining the exact single-row integrals, gives
+\[
+ \left|\operatorname{Cov}\left(\sum_{i\in R}T_{i,\phi},G_x\right)\right|
+ \le \left(\frac MN\int_{\mathbb R}|\phi|^2+o_\phi(1)\right)^{1/2}
+        \sqrt{\operatorname{Var}(G_x)}.
+\]
+The sum of the measures in \eqref{wsi:decomp} has density bounded
+by \(\chi\).  Pass diagonally to limits of \(\mathcal D_R(\phi,x)\)
+on indicators of bounded intervals with rational endpoints.  The
+limits extend linearly to their span and continuously to \(L^2\).
+By the Riesz representation theorem the resulting functional is
+\(\phi\mapsto\int\phi f\), with \(f\) even by \eqref{wsi:reflection}.
+Approximating fixed real endpoints by rational ones gives the same
+convergence for each fixed step function, using the displayed bound
+on the difference before taking the approximation limit.  By
+\eqref{wsi:full}, \(\int_{-1}^1 f>0\).
+
+The limits of the displaced tests are the values of \(\ell_s*f\).
+Continuity and reflection extend the weak sign to the real line.
+Let \(v_s\) be the compactly supported solution of
+\(-v_s''=\ell_s\), which exists since the zeroth and first moments
+of \(\ell_s\) vanish.  Then \(v_s*f\) is bounded, belongs to
+\(L^2\), and is convex or concave on \(\mathbb R\).  It must vanish
+identically.  Thus \(\ell_s*f=0\).  The Fourier transform of
+\(\ell_s\) is a nonzero entire function, so its real zero set has
+measure zero.  Plancherel now gives \(f=0\), a contradiction.
+\end{proof}
+
+\begin{corollary}[One grid for many cuts]\label{wsi:cuts}
+Let \(Y\subseteq R\) satisfy
+\(\operatorname{Cov}(C_Y,F_{W\setminus Y})\ge a>0\).
+Assign the representatives within \(Y\) and sum their displaced
+tests against the single function \(F_{W\setminus Y}\).  The two
+signs in \eqref{wsi:both} hold uniformly over such cuts, allowing
+the two positions to depend on \(Y\).  For \(s=1/2\) one can use
+the grid above with \(\eta=a/2\).
+\end{corollary}
+
+\begin{proof}
+The full-arc integral is now at least \(a\) by hypothesis.  The
+argument of \eqref{wsi:gram} applies to the new representatives
+and the common function has variance at most \(1/4\).  This proves
+the grid claim directly.  For general \(s\), failure of uniformity
+would select a sequence of cuts to which the preceding compactness
+proof applies.  In particular the prefixes satisfying the covariance
+bound in \cite[Theorem~1.2]{Halves} may all use one grid.
+\end{proof}
+
+\subsection{The zero parameter and the missing sign}\label{wsi:end}
+
+Take the fast band \(P\) of \eqref{wcu:band} and set
+\(\nu_N=\sum_{i\in P}\nu_{i,0}\).  This even measure records the
+phase of the unique active \(R\)-representative on \(F_S=1,C=1\)
+when that representative belongs to \(P\).  Its mass is \(p_N\).
+Since \(G_0=F_W\), Cauchy--Schwarz and \eqref{wsi:gram} make the
+sum of covariances in \eqref{wsi:decomp} negligible.  For fixed
+\(s\) and any fixed bounded range of \(r\) we obtain uniformly
+\begin{equation}\label{wsi:zero}
+ A_{s,P}(r;0)=(\ell_s*\nu_N)(r)+o(1).
+\end{equation}
+The convolution is supported on \([-2,2]\).  The measure may vary
+with \(N\).  Along a weakly convergent subsequence its limit has
+density bounded by \(\chi\), so the interval endpoints have no
+mass and the convolution converges at each fixed \(r\).  Convergence
+is locally uniform since the density bounds control the change under
+translation by the \(L^1\) change of the profile.
+
+By evenness and the vanishing zeroth moment,
+\[
+ \int_0^2 A_{s,P}(r;0)\,dr=o(1),\qquad
+ \int_0^2 r^2 A_{s,P}(r;0)\,dr
+      =-\frac{(1-s)(2-s)}3\,p_N+o(1).
+\]
+Indeed \(\int u^2\ell_s(u)\,du=-2(1-s)(2-s)/3\).
+The minimum on \([0,2]\) is therefore at most
+\(-(1-s)(2-s)p_N/8+o(1)\).  At zero displacement the value is
+positive for sufficiently small fixed \(s\) by \eqref{wcu:tips}.
+
+At the original density, let \(p_N^{\rm tip}(s)\) be the mass of
+\(\nu_N\) on \(1-s<|u|\le1\).  In \eqref{wsi:decomp} the mean
+of \(T_{i,\ell_s}\) is zero.  Combining the covariance and the
+correction and separating \(C=1\) gives
+\begin{equation}\label{wsi:unshifted}
+ \begin{aligned}
+ A_{s,P}(0;x)
+   &=p_N-\frac{p_N^{\rm tip}(s)}s\\
+   &\quad+\mathbb E\!\left[
+       F_S\mathbf1_{\{C\ge2\}}\sum_{i\in P}
+       h_i\ell_s(u_i)x^{Z_R-a_i(t)}\right]+o_s(1).
+ \end{aligned}
+\end{equation}
+The second line retains both signs of the profile and the raw
+multiplicity at the probe centre.  On \(C\ge2\) the power of \(x\)
+is at most \(x\) on each active term.  Discarding the positive
+part of this line can therefore cost \(2x(1-s)|P|/N\) in the
+lower bound, which need not be smaller than the first line.
+
+At the prescribed \(x\), neither the full-arc integral nor the
+exterior square bounds determine the sign at zero displacement.
+For example the even functions
+\[
+ f_\pm(u)=\frac{\rho}{4}
+       \left(1\pm\frac{1-3u^2}{4}\right)\chi(u)
+\]
+have the same integral \(\rho/2\) and vanish on the exterior, yet
+\(\int f_\pm\ell_s=\pm\rho(1-s)(2-s)/8\).
+These functions test only the inference from the integral and
+exterior bounds.  No integer speed realization is asserted.
+The sign of \(A_{s,R}(0;x)\) remains open.  Question~4.3
+in \cite{Halves} asks whether one can choose \(D_N\) so that
+\[
+ \liminf_{N\to\infty}\frac{N}{2M}
+    \sum_{i\in R}\operatorname{Cov}(B_i,Q_i(x))\le0,\qquad
+ B_i=\mathbf1_{\{\|it\|\le1/N\}}.
+\]
+This uses every numerator of the undisplaced probe and the full
+window.  A negative displaced test supplies no such estimate,
+and Question~4.3 also remains open.

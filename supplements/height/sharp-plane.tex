@@ -1,0 +1,310 @@
+\section{From low planes to integer boxes}\label{sec:sharp-plane}
+
+\begin{proposition}\label{shp:main}
+Let $H\to\infty$ and let $m=H^{1+o(1)}$ labels carry nonzero
+signed integers $T_i$ with $|T_i|=H^{2+o(1)}$. Suppose each value
+has multiplicity at most $H^{o(1)}$. Assume that for all but
+$o(m^4)$ ordered quadruples of labels the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The labels are distinct and the gcd of any two of their
+values is at most $H^{o(1)}$.
+\item The vector of the four values belongs to a rational linear
+two-plane in $\mathbb Q^4$ of height at most $H^{1+o(1)}$.
+\end{enumerate}
+Here the height is the maximum absolute primitive integral
+Pl\"ucker coordinate. The plane may depend on the quadruple.
+All exponent errors are uniform within the list.
+
+Then $H^{o(1)}$ boxes cover the values at all but $o(m)$ labels.
+Each box is a proper generalized arithmetic progression
+\begin{equation}\label{shp:box}
+ \mathcal P=\{d_1s_1+d_2s_2:s_1,s_2\in\mathbb Z,\quad
+                         |s_1|\le L_1,\ |s_2|\le L_2\}
+\end{equation}
+with nonzero integer generators and integer half-lengths
+$L_1,L_2\ge1$. Proper means that the displayed parametrization
+is injective. Uniformly over the boxes,
+\begin{equation}\label{shp:bounds}
+ L_1L_2=H^{1+o(1)},\qquad
+ \max_{j=1,2}|d_j|L_j\le H^{2+o(1)},\qquad
+ \gcd(d_1,d_2)\le H^{o(1)} .
+\end{equation}
+The same conclusion holds if the two assumptions are given for
+all but $o(m^r)$ ordered $r$-tuples, with a two-plane in
+$\mathbb Q^r$, for any fixed $r\ge4$.
+\end{proposition}
+
+We first count the quadruples for which one plane has small
+height after projection onto each triple of coordinates. Outside
+this set a single projection gives a large divisor of one of the
+four-coordinate minors. Fixing that minor will put many labels
+in the image of a single two-dimensional lattice.
+
+\subsection{Projections and their possible normals}
+
+Choose $\Gamma\ge1$ with $\Gamma=H^{o(1)}$ so that
+\begin{equation}\label{shp:scale}
+ H/\Gamma\le m\le H\Gamma,\qquad
+ H^2/\Gamma\le |T_i|\le H^2\Gamma,\qquad
+ \max_t\#\{i:T_i=t\}\le\Gamma .
+\end{equation}
+Enlarge $\Gamma$ to include the pairwise gcd bound and put
+$Y=H\Gamma$ so that the plane height bound is at most $Y$.
+Call a tuple good if it has distinct labels, its pairwise gcds
+are at most $\Gamma$ and it has a witnessing plane of height
+at most $Y$.
+
+On any such plane the coordinate functions in any two positions
+are independent for large $H$. Indeed, each is nonzero since it
+is nonzero on the vector of values. If the functions in two
+positions were proportional, choose a third function independent
+of them. The ratio of the first two values would then be a ratio
+of two nonzero primitive minors. Its reduced height would be at
+most $Y$, whereas \eqref{shp:scale} and the gcd bound give at least
+$H^2/\Gamma^2>Y$. Projection onto any four positions therefore
+preserves dimension two. Its primitive minors are a sublist of
+the original minors divided by their common gcd. Thus a bad
+quadruple in the first four positions admits no good extension
+to $r$ positions. This proves the reduction to $r=4$.
+
+The same projection argument on three positions gives a plane
+whose primitive integral normal consists of its three primitive
+minors, up to order and signs. For fixed values $x,y,z$ from
+three positions of a good quadruple, we have
+\begin{equation}\label{shp:normals}
+  \#\{\text{possible primitive normals of maximum norm}\le Y\}
+   \ll\Gamma^4 .
+\end{equation}
+To see this, the integer lattice orthogonal to $(x,y,z)$ has
+Euclidean covolume
+\[
+     \frac{\|(x,y,z)\|_2}{\gcd(x,y,z)}\ge H^2/\Gamma^2 .
+\]
+Indeed, a basis of this lattice together with an integer vector
+pairing to one with the primitive normal to the lattice forms a
+basis of $\mathbb Z^3$. Taking volumes gives the formula.
+
+For any plane lattice $\Lambda$, if the disk of radius $D$
+about zero contains two independent lattice vectors, it contains
+$O(D^2/\det\Lambda)$ lattice points. Rounding the coefficients
+in the two independent vectors gives covering radius at most $D$.
+The nearest-point cells of the points in the disk therefore lie
+in the disk of radius $2D$ and have disjoint interiors. Apply
+this estimate with $D=\sqrt3Y$. If the vectors in the disk span
+at most one dimension, at most two of them are primitive integer
+vectors. These cases give \eqref{shp:normals}.
+
+\subsection{Four small projections on one plane}
+
+\begin{lemma}\label{shp:count}
+Let $1\le B\le Y$. The number of good ordered quadruples admitting
+a witnessing plane with all four three-coordinate projections
+of height at most $B$ is at most
+\begin{equation}\label{shp:short}
+ m^3 B W,\qquad
+ W=C\Gamma^8 d_*^2(1+\log Y),\qquad
+ d_*=\max_{1\le n\le Y^2}\tau(n),
+\end{equation}
+where $\tau$ counts positive divisors and $C\ge1$ is absolute.
+\end{lemma}
+
+\begin{proof}
+Take a witnessing plane as in the lemma. Permute the coordinates
+so that the first two attain its largest absolute primitive minor.
+Use the first two coordinates as parameters on the plane. The
+four coordinate functions then have coefficient vectors
+\[
+ e_1=(1,0),\qquad e_2=(0,1),\qquad
+ p=(a,b)/q,\qquad p'=(u,v)/c,
+\]
+where $q,c>0$ and $\gcd(a,b,q)=\gcd(u,v,c)=1$.
+Write the four values as $x,y,z,z'$ and put
+$F(\xi)=x\xi_1+y\xi_2$, so $F(p)=z$ and $F(p')=z'$.
+In these parameters each coefficient is a signed ratio of
+minors to the chosen minor. The primitive relations from the
+first two coordinates and either remaining coordinate have
+coefficient vectors $(a,b,-q)$ and $(u,v,-c)$. Hence
+\[
+ |a|,|b|\le q\le B,\qquad |u|,|v|\le c\le B .
+\]
+Swap the last two positions to arrange $c\le q$, and the first
+two to arrange $|b|\ge|a|$. It follows that
+\begin{equation}\label{shp:large}
+      |b|\ge \frac{q|z|}{|x|+|y|}\ge\frac{q}{2\Gamma^2}.
+\end{equation}
+We also have $v\ne0$ by independence of $e_1,p'$.
+
+Fix the first three labels and one of the $O(\Gamma^4)$ possible
+triples $(a,b,q)$ from \eqref{shp:normals}. In the basis $e_1,p$,
+\[
+             p'=\frac{ub-va}{cb}e_1+\frac{qv}{cb}p .
+\]
+Let $t$ be the least positive common denominator of these two
+coefficients. The primitive relation for positions $1,3,4$
+has last coefficient of absolute value $t$. Thus
+\begin{equation}\label{shp:t}
+                        t\mid c|b|,\qquad t\le B .
+\end{equation}
+For fixed $c,t$ consider the lattices
+\[
+ \begin{aligned}
+ \Lambda_1&=\{\xi\in c^{-1}\mathbb Z^2:F(\xi)\in\mathbb Z\},\\
+ \Lambda_2&=\{(r e_1+s p)/t:r,s\in\mathbb Z,\ t\mid rx+sz\}.
+ \end{aligned}
+\]
+Their intersection contains $e_1$ and every candidate $p'$.
+The map $(r,s)\mapsto rx+sz$ modulo $t$ has image size
+$t/\gcd(t,x,z)$. Including the change of basis gives
+\[
+             \det\Lambda_2=\frac{|b|}{qt\gcd(t,x,z)} .
+\]
+Put $h=\gcd(q,c)$. The vector $p$ belongs to $\Lambda_2$ and
+has order $q/h$ modulo $\Lambda_1$. Indeed $F(p)$ is integral,
+and $np\in c^{-1}\mathbb Z^2$ is equivalent to $q\mid nca,ncb$,
+which by primitivity is equivalent to $q\mid nc$. Therefore
+\begin{equation}\label{shp:intersection}
+ \det(\Lambda_1\cap\Lambda_2)
+   \ge(q/h)\det\Lambda_2\ge\frac{|b|}{th\Gamma}.
+\end{equation}
+
+If any candidate exists, the square $[-1,1]^2$ contains two
+independent points $e_1,p'$ of this intersection. The disk
+estimate above with radius $\sqrt2$, \eqref{shp:large} and
+\eqref{shp:intersection} bound the number of candidates by
+\[
+       O\left(\frac{th\Gamma}{|b|}\right)
+       \ll\frac{B\Gamma^3h}{q}\le\frac{B\Gamma^3}{j},
+             \qquad j=c/h\le q/h .
+\]
+Each point gives one value $z'$ and at most $\Gamma$ labels.
+There are at most $d_*$ choices for $h\mid q$. For each $c=hj$,
+\eqref{shp:t} gives at most $d_*$ choices of $t$ since
+$c|b|\le Y^2$. Summation over $j\le q/h$ costs at most
+$1+\log Y$. Multiplying by the number of possible first three
+labels, the bound \eqref{shp:normals} and at most $24$
+permutations proves \eqref{shp:short}.
+\end{proof}
+
+\subsection{Recovering the generators}
+
+\begin{proof}[Proof of Proposition~\ref{shp:main}]
+First suppose only that at least $\lambda m^4$ quadruples are
+good, where $0<\lambda\le1$ and $\lambda^{-1}=H^{o(1)}$.
+We construct one box containing the values at $H^{1-o(1)}$
+labels. In \eqref{shp:short} we have $W=H^{o(1)}$. Indeed, for
+each fixed $\epsilon>0$ the bound $a+1\le p^{\epsilon a}$
+holds for all integers $a\ge0$ at every sufficiently large prime
+$p$, and holds up to a fixed factor at each remaining prime.
+Multiplication gives $\tau(n)\ll_\epsilon n^\epsilon$.
+
+Take $B=\lambda m/(2W)$, which is in $[1,Y]$ for large $H$.
+At least $\lambda m^4/2$ good quadruples admit no witnessing
+plane with all four projections of height at most $B$. Choose
+one witness for each remaining quadruple. Put a projection of
+height greater than $B$ in the first three slots, and place a
+largest absolute minor of \emph{this projection} in positions
+$1,2$. The largest minor of the full plane could be elsewhere.
+There are at most $24m^3$ choices for the permutation and the
+first three labels. Fix one choice leaving at least
+$\lambda m/48$ distinct fourth labels.
+
+Write $x,y,z$ for the fixed values and fix one primitive normal
+$(a,b,-q)$ with $q>0$ to the chosen projection, losing a factor
+of at most $O(\Gamma^4)$ by \eqref{shp:normals}. Its largest
+absolute entry is $q>B$. If $M$ is the absolute primitive minor
+of the full plane in positions $1,2$, then
+\[
+                         q\mid M,\qquad B<q\le M\le Y.
+\]
+Indeed, the minors in the three positions are made primitive
+by dividing them all by the same positive integer. Thus $M$ has
+at most $Y/B$ choices. Fix one such $M$ so that the remaining
+set $\mathcal I$ of fourth labels satisfies
+\begin{equation}\label{shp:labels}
+        |\mathcal I|\gg\frac{\lambda m B}{\Gamma^4Y}=H^{1-o(1)} .
+\end{equation}
+Put
+\[
+ F(\xi)=x\xi_1+y\xi_2,\qquad R=Y/M,\qquad
+ \Lambda_M=\{\xi\in M^{-1}\mathbb Z^2:F(\xi)\in\mathbb Z\}.
+\]
+Every retained fourth value is $F(\xi)$ for some
+$\xi\in\Lambda_M\cap[-R,R]^2$. In fact, the coefficients of
+the fourth coordinate in terms of the first two are signed
+minors divided by $M$, and the value itself is integral.
+
+The lattice contains both standard basis vectors. Counting the
+image of $(u,v)\mapsto ux+vy$ modulo $M$ gives its covolume
+\[
+             \Delta=\det\Lambda_M=\frac1{M\gcd(M,x,y)} .
+\]
+Take a shortest nonzero vector $f_1$ of length $a_1$.
+It is primitive in the lattice and extends to a lattice basis
+$f_1,f_2$, by B\'ezout's identity in any initial basis. Subtract
+an integer multiple of $f_1$ from $f_2$ so that its component
+parallel to $f_1$ has length at most $a_1/2$. The perpendicular
+component has length $a_2=\Delta/a_1$. Since $\|f_2\|_2\ge a_1$,
+$a_2\ge\sqrt3\,a_1/2$ and hence $\|f_j\|_2\le2a_j$ for $j=1,2$.
+Both $a_j$ are at most one. For $a_2$ this follows because at
+least one standard basis vector has perpendicular component
+of length a nonzero integer multiple of $a_2$.
+
+For $\xi=s_1 f_1+s_2 f_2$ in the square $[-R,R]^2$, the two
+orthogonal components give
+\[
+ |s_2|\le\frac{\sqrt2 R}{a_2},\qquad
+ |s_1|\le\frac{\sqrt2 R}{a_1}+\frac{|s_2|}{2}\le\frac{3R}{a_1}.
+\]
+Take
+\[
+     L_j=\lceil 3R/a_j\rceil,\qquad d_j=F(f_j)\in\mathbb Z.
+\]
+Then \eqref{shp:box} covers the retained values. Since
+$1\le R=H^{o(1)}$ and $L_j\le4R/a_j$, we have
+\begin{equation}\label{shp:volume}
+ L_1L_2\asymp R^2/\Delta
+       =R^2M\gcd(M,x,y)=H^{1+o(1)} .
+\end{equation}
+Here $B<M\le Y$ gives $M=H^{1+o(1)}$ and
+$\gcd(M,x,y)\le\Gamma$. The generators satisfy
+\begin{equation}\label{shp:steps}
+ \begin{aligned}
+ |d_j|L_j&\le\sqrt2 H^2\Gamma\cdot 2a_j\cdot(4R/a_j)
+                 =8\sqrt2 H^2\Gamma R,\\
+ \gcd(d_1,d_2)&=\frac{\gcd(x,y)}{\gcd(M,x,y)}\le\Gamma .
+ \end{aligned}
+\end{equation}
+For the gcd identity, $d_1,d_2$ generate the group
+\[
+        F(\Lambda_M)=\left(\frac{\gcd(x,y)}{M}\mathbb Z\right)
+                         \cap\mathbb Z .
+\]
+To check properness, differences of parameter pairs in the box
+give lattice vectors of length at most
+$2L_1\|f_1\|_2+2L_2\|f_2\|_2\le24R$, using $\|f_1\|_2=a_1$.
+Any nonzero vector of $M^{-1}\mathbb Z^2$ in
+$\ker F$ is a nonzero integral multiple of
+$(y,-x)/(M\gcd(x,y))$, of length at least
+\[
+       \frac{H^2}{M\Gamma^2}=R\,\frac{H}{\Gamma^3}>24R
+\]
+for all sufficiently large $H$. The parametrization is therefore
+injective. Since both half-lengths are at least one, both
+generators are nonzero.
+
+Finally, suppose the number of bad quadruples in the whole list
+is $\epsilon m^4$ with $\epsilon=o(1)$. Put
+$\theta=\max(\epsilon^{1/8},1/\log H)$. Every sublist of
+$m'\ge\theta m$ labels has at most $\epsilon m^4$ bad
+quadruples, a proportion at most $\epsilon/\theta^4=o(1)$.
+Use the common enlarged bound $\Gamma/\theta$ in
+\eqref{shp:scale} for all these sublists and adjust $Y,W$
+accordingly. Every previously good quadruple still qualifies.
+Apply the construction to the remaining list with $\lambda=1/2$
+and delete all labels whose values lie in the resulting box.
+By \eqref{shp:labels} each step removes at least $H^{1-o(1)}$
+labels uniformly as long as $m'\ge\theta m$. Thus $H^{o(1)}$
+steps suffice to leave fewer than $\theta m=o(m)$ labels.
+Equations \eqref{shp:volume} and \eqref{shp:steps} hold uniformly
+at every step and prove \eqref{shp:bounds}.
+\end{proof}

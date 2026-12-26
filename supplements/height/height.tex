@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{A reduced-height bound for near covers}
+\setcounter{tocdepth}{1}
+\begin{document}
+\TitleNote{RESEARCH NOTE II}{A reduced-height bound for near covers by lonely runner arcs}{A reduced-height bound for near covers\\[2pt] by lonely runner arcs}
+\begin{abstract}
+We give an argument that a near cover
+by the arcs \(\|vt\|\le1/N\) of at most \(N\) distinct positive
+integer speeds forces a positive proportion, on the scale \(N^2\),
+of ordered distinct pairs with reduced height below \(N^b\)
+for \(b=54/25=2.16\).
+There is no restriction on the original speeds. The main new input
+is an estimate for weighted simultaneous hits of three rows whose
+integer relation annihilates both the speeds and their actual nearest
+integers. Its proof combines arithmetic graphs, bounds for the
+heights of relation spaces, and a relative logarithmic Jacobian
+inequality from OpenAI's work on Vojta's conjecture. Our proof for
+\(b>35/16\) uses two choices of a fixed row and integer boxes with a
+common square divisor. For the stronger estimate we use a zero-free
+half-plane for Dirichlet functions to bound shifted congruences in
+a chain of stars. We give the
+specialization used and state explicitly the previous near-cover
+results required to pass to arbitrary speeds. The bound concerns a
+necessary structure for near coverage. The linear scale and the
+exact Lonely Runner Conjecture remain open in this project.
+\end{abstract}
+\tableofcontents
+
+\section{Statements and proof strategy}
+For \(n\le N\) consider \(V\), a set of \(n\) distinct positive
+integer speeds measured relative to a runner at rest. All start
+together. Time belongs to \(\mathbb T=\mathbb R/\mathbb Z\), with
+normalized Lebesgue measure. Write \(\|x\|=\min_{m\in\mathbb Z}|x-m|\),
+\(N\ge3\) an integer, and
+\[
+ \begin{aligned}
+ G_N(V)&=\operatorname{meas}\{t:\|vt\|>1/N\ \text{for every }v\in V\},\\
+ L(i,j)&=\max(i,j)/\gcd(i,j),\\
+ P_b(V)&=\#\{(i,j)\in V^2:i\ne j,\ L(i,j)<N^b\}.
+ \end{aligned}
+\]
+A near cover is a sequence with \(N\to\infty\), \(G_N(V)\to0\).
+All heights of pairs in the paper are reduced in the sense of \(L\).
+
+\begin{theorem}[Whole-table estimate]\label{thm:whole}
+For each fixed \(b\ge54/25\) there are \(c_b>0\) and \(N_b\) such
+that for \(N\ge N_b\) and every such \(V\),
+\[
+                G_N(V)<c_b\quad\Longrightarrow\quad P_b(V)\ge c_b N^2 .
+\]
+\end{theorem}
+
+The baseline in \cite{R020Main} is the exponent \(2.856\).
+At \(b=2.19>35/16\) the only new external input needed here is the
+relative logarithmic Jacobian inequality. At \(b=2.16\)
+the proof also uses the result on Dirichlet characters specified
+below. The constants \(c_b,N_b\) are not effective in this argument.
+Passing to the limit in \(b\) need not preserve the conclusion.
+The general conjecture at \(N=n+1\) would permit equality at
+distance \(1/N\). The set \(\{1,\ldots,N-1\}\) has zero strict
+avoidance by cyclic spacing of the \(N\) points \(0,t,\ldots,(N-1)t\),
+but it attains the threshold at \(t=1/N\).
+
+For a hit \(\|it\|\le1/N\), let \(m_i(t)\) be the nearest integer
+to \(it\) for a chosen real lift. The centre is \(m_i(t)/i\bmod1\).
+All statements about centres and the two simultaneous linear equations
+below are independent of the lift.
+
+\begin{theorem}[Weighted triples]\label{thm:triple}
+Fix \(C,\kappa>0\) and \(\gamma\ge4/25\). Consider a sequence of
+nonempty tables with \(\max V/\gcd V\le N^C\). For any collection
+of ordered triples \(e=(i,j,k)\) of distinct rows, assign to each
+triple one primitive integer vector \(\mathbf h_e\) with all entries
+nonzero and a nonnegative measurable function \(\pi_e(t)\).
+Suppose that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every triple has \(\max(L(i,j),L(j,k),L(k,i))\ge
+N^{2+\gamma-o(1)}\) and \(N^\kappa\le\|\mathbf h_e\|_\infty
+\le N^{1+o(1)}\).
+\item Wherever \(\pi_e(t)>0\), all three rows hit at this time, their
+centres are pairwise distinct, and
+\[
+        \mathbf h_e\cdot(i,j,k)=
+        \mathbf h_e\cdot(m_i(t),m_j(t),m_k(t))=0 .
+\]
+\item For any two positions and any prescribed rows occupying them,
+the sum of \(\pi_e(t)\) over all completions at a fixed time
+is at most \(N^{o(1)}\).
+\end{enumerate}
+All subpower terms are uniform over the stated data within each
+table. Then \(\sum_e\int_{\mathbb T}\pi_e(t)\,dt=o(1)\).
+\end{theorem}
+
+\paragraph{Which external inputs are used.}
+The arithmetic argument uses the specialization of the external
+theorem stated as Theorem~\ref{jac:external}. We refer to its
+inequality as \textup{(J)}.
+This is a direct use of an intermediate result from OpenAI Family 383
+\cite{OAIJ}. The new argument requires neither a separate
+resolution-of-singularities deduction from the global Vojta
+conjecture nor an independent assumption on exceptional sets.
+It does not invoke an ABC inequality, BSD, a result on the exponent
+of matrix multiplication or a main theorem of Family 385.
+The bound for \(4/25\le\gamma\le3/16\) additionally uses nonvanishing
+to the right of the critical line for nonprincipal Dirichlet
+characters. We write \textup{(G)} for this input and derive the
+precise estimate in Section~\ref{erh:short} from Family~384
+\cite{GRH}. The version with only \textup{(J)} is
+Corollary~\ref{ebd:unconditional}.
+The whole-table step uses earlier analytic and arithmetic results
+of \cite{R020Main} and inherits their dependencies.
+The external machine checks discussed in Section~\ref{sec:jacobian}
+do not verify the new deductions in this note.
+
+\paragraph{Why the joint estimate matters.}
+The centre difference for a pair is an integer label after a
+fixed rescaling. A row completing this pair must divide the label
+through a coefficient of the relation. Summing this constraint
+before integrating gives enough control to sample a graph without
+discarding the original multiplicities. The row labels turn into
+rational ratios with a common congruence. For a family of rational
+coordinates the logarithmic Jacobian bound permits different bases
+at different primes, with at most one nonunit charge at each prime.
+Linear dependence can reduce the number of useful coordinates.
+The heights of the complementary minors then provide an additional
+term. The proof uses both kinds of information on the same list.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.26\linewidth}p{.43\linewidth}p{.22\linewidth}@{}}
+\toprule
+Range after extraction & Configuration or estimate & Location\\ \midrule
+All triples & Labels, graphs and common columns & Section~\ref{sec:extraction}\\
+All projections & Relative Jacobians and auxiliary moduli & Section~\ref{sec:jacobian}\\
+\(w>1/2,\ \mu_3>0\) & Three to six rows with common columns & Section~\ref{sec:top}\\
+\(w>1/2,\ \mu_3\le0\) & Two stars sharing one edge & Section~\ref{sec:double}\\
+\(w\le1/2,\ m\ge4\) & Two long arms and one short arm & Section~\ref{sec:long}\\
+\(w\le1/2,\ m=3\) & A choice of two or three long arms & Section~\ref{sec:short}\\
+\(\gamma=1/5\) & Two-dimensional boxes and changes of anchor &
+Sections~\ref{sec:sharp-plane}--\ref{sec:sharp-switch}\\
+\(w=3/5\) & Seven edges and four path coordinates &
+Sections~\ref{sec:sharp-chain}--\ref{sec:sharp-projection}\\
+\(w\le1/2\) at equality & Common initial parts of paths &
+Section~\ref{sec:sharp-arms}\\
+\(1/6<\gamma\le1/5\) & Paths and seven-edge tests &
+Sections~\ref{exp:low}--\ref{exp:seven}\\
+\(\gamma>3/16\) & Two anchors with quantitative losses &
+Sections~\ref{exp:plane}--\ref{exp:bands}\\
+\(\gamma>1/6\) & Shifted character sums and trees &
+Sections~\ref{erh:short}--\ref{sec:character-trees}\\
+\(4/25\le\gamma\le1/6\) & Average over anchors and longer trees &
+Sections~\ref{rcg:section}--\ref{sec:refined-trees}\\
+Arbitrary speeds & Extraction and weighted excess & Section~\ref{sec:transfer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(w\) is defined by \(N^2\int\pi_e=N^{-w+o(1)}\) on one
+dyadic class, \(\mu_3\) is the margin in Proposition~\ref{top:main},
+and \(m\) the first crossing length in Proposition~\ref{ext:first}.
+The letter \(b\) in the graph calculations is a local exponent,
+independent of the target \(b\) in Theorem~\ref{thm:whole}.
+Sections~\ref{sec:top}--\ref{sec:short} first treat \(\gamma>1/5\).
+For a first reading of the endpoint argument, one can proceed from
+the general lemmas on projections, the single-star estimates,
+the two-star bounds and the direction count to
+Section~\ref{sec:sharp-plane}. For the shortest route to \(2.167\),
+read the extraction and arithmetic projection lemmas first, then the
+star estimates in Sections~\ref{sec:top}--\ref{sec:double}, the tree
+projections in Section~\ref{sec:sharp-projection}, and
+Sections~\ref{exp:low}--\ref{exp:seven},
+\ref{erh:short}--\ref{sec:character-trees} and \ref{sec:transfer}.
+For \(2.16\), include Sections~\ref{rcg:section}--\ref{sec:refined-trees}
+before the transfer. The two-box estimates are an alternative when avoiding \textup{(G)}.
+
+\input{height-extraction.tex}
+\input{height-jacobian.tex}
+\input{height-top.tex}
+\input{height-double.tex}
+\input{height-long.tex}
+\input{height-short.tex}
+\subsection{Completion above the critical exponent}
+\begin{proof}[Proof of Theorem~\ref{thm:triple} for \(\gamma>1/5\)]
+If the sum of the integrals does not tend to zero, restrict to a
+subsequence along which it is bounded below by a positive constant.
+Section~\ref{sec:extraction} then gives a saturated class and
+\(\kappa\le\alpha\le w\le1\) in \eqref{ext:saturated}.
+If \(w>1/2\), take the anchor and the ordering in
+Proposition~\ref{ext:high-anchor}. Propositions~\ref{top:main}
+and~\ref{double:positive} give respectively \(\mu_3\le0\)
+and \(\mu_3>0\) for the same exponents. If \(w\le1/2\),
+Proposition~\ref{ext:first} supplies a first crossing \(m\ge3\).
+For \(m\ge4\), Proposition~\ref{long:bound} gives
+\(\gamma\le 2/(3m-2)\le1/5\). For \(m=3\),
+Proposition~\ref{short:three-step} gives a contradiction.
+All cases are exhausted.
+\end{proof}
+\input{sharp-plane.tex}
+\input{sharp-box.tex}
+\input{sharp-switch.tex}
+\input{sharp-chain.tex}
+\input{sharp-projection.tex}
+\input{sharp-arms.tex}
+\subsection{Completion at the critical exponent}
+\begin{proof}[Proof of Theorem~\ref{thm:triple} for \(\gamma=1/5\)]
+Suppose the conclusion fails. As before, pass to a subsequence with
+a saturated class as in Section~\ref{sec:extraction}. None of the
+extraction estimates used here requires a fixed positive excess over \(1/5\).
+For \(w\le1/2\), Proposition~\ref{sha:main} gives a contradiction.
+For \(w>1/2\), Proposition~\ref{shw:main} gives the parameters of
+Proposition~\ref{shj:chain}, which rules out the remaining class.
+This includes a lower bound \(N^{11/5-o(1)}\) for the largest pair
+height on each triple, with a common vanishing error along the
+sequence. This uniformity will be important below.
+\end{proof}
+\input{explicit-low.tex}
+\input{explicit-seven.tex}
+\input{explicit-plane.tex}
+\input{explicit-box.tex}
+\input{explicit-bands.tex}
+\input{character-sums.tex}
+\input{character-trees.tex}
+\subsection{Completion with the character estimate}
+\begin{proof}[Proof of Theorem~\ref{thm:triple} for \(1/6<\gamma\le1/5\)]
+Suppose that the integral does not tend to zero. On a subsequence
+bounded away from zero, extract a saturated class as in
+Section~\ref{sec:extraction}. Proposition~\ref{elw:main} forces
+\(w>1/2\). Take the anchor supplied by
+Proposition~\ref{ext:high-anchor}, with \(a\ge b\). For precisely
+this choice Proposition~\ref{esv:main} gives \(2w-2+a>0\), whereas
+the tree estimate in Section~\ref{sec:character-trees}
+gives \(2w-2+a\le0\). This contradiction excludes the class.
+\end{proof}
+\input{character-graph.tex}
+\input{refined-low.tex}
+\input{refined-seven.tex}
+\input{refined-trees.tex}
+\subsection{Completion at the explicit exponent}
+\begin{proof}[Proof of Theorem~\ref{thm:triple} down to \(\gamma=4/25\)]
+For every \(\gamma\ge4/25\) the height lower bound in the theorem
+implies the same bound with \(\gamma=4/25\). Use that fixed value.
+Suppose the conclusion fails and extract one saturated class as
+in Section~\ref{sec:extraction}. The exact labels and limiting
+exponents refer to the same subsequence at every position.
+Proposition~\ref{rcg:main} gives \(g=\theta_1=\theta_2=\theta_3=0\).
+As \(4/25>2/13\), Proposition~\ref{rlw:main} gives \(w>1/2\).
+Choose an anchor attaining \(U_*\) and satisfying \eqref{ext:usable},
+as in Proposition~\ref{ext:high-anchor}. Order the other two slots
+so that \(a\ge b\). Proposition~\ref{rsv:main} gives
+\(2(w-1)+a>0\) whereas Proposition~\ref{rtr:main} gives
+\(2(w-1)+a\le0\). Both assertions concern this same set of limiting
+exponents. The graphs sampled inside the two proofs need not
+be identical. This excludes the class and proves the estimate.
+\end{proof}
+\input{height-transfer.tex}
+\input{height-transfer-axis.tex}
+\input{boundary-prime.tex}
+\section{Limitations and provenance}
+Theorem~\ref{thm:whole} gives a statement about the whole table.
+The same number of pairs could in principle lie outside a particular
+half-table. The assertion H of \cite{R020Residual} asks instead for
+pairs of height at most \(KN\) in \emph{every} subtable of
+\(\lceil N/2\rceil\) rows, with \(K\) fixed. A bound at any fixed
+power above one does not supply this conclusion. Neither theorem
+here increases the guaranteed lonely distance directly.
+
+The earlier work on exterior powers and valuations in \cite{R020Main}
+was influenced by arithmetic tensor geometry. In the present argument
+the two arithmetic inputs, used in different ranges, are stated in
+Sections~\ref{sec:jacobian} and~\ref{erh:short}. Bounds for the count of admissible rows
+and the simultaneous equations on actual labels must be proved
+separately. They do not follow from a comparison of tensor ranks.
+
+The comparison of two different products on the same row was
+motivated in part by looking at frequency localization and the loss
+incurred by observing a wave on one line. The two-box proof here
+is an arithmetic argument. No local smoothing inequality is used
+as a premise.
+
+\paragraph{Finite checks.}
+Two local programs use exact arithmetic to test the indicated
+parameter regions. They supplement the inequalities proved in the
+text. They do not test arbitrary tables or certify the external theorem.
+The project used OpenAI models for discovery, derivation, numerical
+checks, code, drafting and separate adversarial readings.
+The work is an independent project of the author. The affiliation
+implies no sponsorship or endorsement. This manuscript has not
+undergone external peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{R020Main}
+J. Ren, \emph{Arithmetic Structure and Height Bounds in the Lonely
+Runner Conjecture}, independent research manuscript,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/papers/main-paper.pdf}{fixed edition}, 2026.
+\bibitem{R020Residual}
+J. Ren, \emph{A Residual Discrepancy Problem in the Lonely Runner
+Conjecture}, independent research manuscript,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/open-problems/residual-discrepancy.pdf}{fixed edition}, 2026.
+\bibitem{R020Half}
+J. Ren, \emph{Random Halves and Simultaneous Returns in the Lonely Runner Problem},
+independent research manuscript,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/supplements/half-cuts/half-cuts.pdf}{Supplement 1}, 2026.
+\bibitem{OAIJ}
+OpenAI, \emph{Family 383}, Lean source for
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Vojta/Unbounded/RelativeJacobian.lean\#L8-L13}{the relative logarithmic Jacobian bound},
+revision \texttt{d8a83e95f2784780115951f4e26343f0de305676}, 2026.
+\bibitem{MITAudit}
+A.~V. Sutherland, \href{https://math.mit.edu/~drew/vojta/}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+machine-verification status and scope, MIT, accessed December 2026.
+\bibitem{GRH}
+OpenAI, \emph{Family 384}, theorem for primitive Dirichlet characters,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean\#L176-L208}{source and proof},
+revision \texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}, 2026.
+\bibitem{MITGRH}
+A.~V. Sutherland, \href{https://math.mit.edu/~drew/erh/}{Extended Riemann hypothesis},
+verification report, MIT, accessed December 2026.
+\bibitem{MRGRH}
+M.~O. Rubinstein,
+\href{https://mrubinst.github.io/openai-erh-lean-check/}{Independent check of the OpenAI ERH formalization},
+accessed December 2026.
+\end{thebibliography}
+\end{document}

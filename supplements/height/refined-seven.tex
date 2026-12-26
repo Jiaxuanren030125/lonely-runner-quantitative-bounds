@@ -1,0 +1,693 @@
+\section{Two leaves at the middle centre}\label{rsv:section}
+
+The five-edge and seven-edge tests in Section~\ref{exp:seven}
+can lose their strict margins at the same parameter values.
+We add a second leaf to the middle centre of the seven-edge tree.
+A three-dimensional space of low height would then give two
+short relations involving the \emph{same} two middle leaves.
+Counting their common solutions will recover a strict margin.
+We also use a shorter version of this argument on the original
+seven edges.
+
+\begin{proposition}\label{rsv:main}
+Assume \textup{(J)} and \textup{(G)}. Use the hypotheses on the
+weighted triples in Theorem~\ref{thm:triple}, allowing any fixed
+\(\gamma\ge 4/25\) in the lower bound \(N^{2+\gamma-o(1)}\) on
+the largest pair height. Suppose a saturated class
+\eqref{ext:saturated} has \(w>1/2\).
+For any anchor attaining \(s_x+\rho_x=U_*\) and satisfying
+\eqref{ext:usable}, order the remaining positions so that
+\(a=\iota_{zx}\ge b=\iota_{yx}\). Then
+\[
+                         \mu_3=2(w-1)+a>0 .
+\]
+\end{proposition}
+
+\subsection{The graph and the three-neighbour estimate}
+
+Suppose \(\mu_3\le0\). We use Proposition~\ref{rcg:main} on the common
+class at \eqref{ext:scales}, before introducing the divisors
+that depend on pairs of rows. It gives \(g=\theta_i=0\) for
+all three positions, so \(\alpha=w\) and \(\ell=E=0\) in
+\eqref{ext:high}. These exponents persist on the subsequent
+saturated subfamilies. The proof of Proposition~\ref{ext:high-anchor}
+applies in the present range. Indeed \(a\ge w/2>0\) ensures that
+the eliminated integer in its two-edge argument is nonzero.
+Condition~\eqref{ext:usable} bounds the smaller outgoing exponent
+by \(a\), so the middle row can be recovered with subpower
+multiplicity. As \(2w>1\), the resulting inequality
+\(2+2w\le3+(2d-s_x)_+\) gives \(s_x\le1+2d-2w\).
+
+For this section measure exponents to base \(P=N^{1/6}\). Write
+\[
+\begin{gathered}
+ W=6w,\qquad A=6a,\qquad B=6b,\qquad D=A+B,\qquad Q=259/20,\\
+ u=W-A,\qquad v=W-B,\qquad \Delta=W-4 .
+\end{gathered}
+\]
+In particular \(P^6=N\), and the exponents in each application
+of a previous projection result are divided by six when expressed
+to base \(N\). We use the lower bound \(Q<12+6(4/25)\)
+throughout. From \eqref{ext:high} and the assumed sign of \(\mu_3\),
+\begin{equation}\label{rsv:range}
+\begin{gathered}
+ 0\le u\le v,\qquad 3\Delta\le u,\qquad Q\le6+2D-2W,\\
+ u+v\le\Delta+21/40,\qquad B\ge139/40,\qquad D\ge2B .
+\end{gathered}
+\end{equation}
+Indeed \(D=2W-u-v\), giving \(u+v\le W-(Q-6)/2\).
+
+Fix one graph of Lemma~\ref{ext:graphs} with
+\(|\mathcal E|=P^{6+W+o(1)}\) edges. Both the original anchor
+row and \(d_0\) are fixed. There are at most \(P^6\) original
+rows on either side, the graph is simple, and every positive
+degree is \(P^{W+o(1)}\). The weights used to obtain this graph
+require simultaneous hits with distinct centres and the two
+equations on the actual speeds and nearest integers within each
+triple. Different edges may have different times of positive weight.
+
+Use the orientation of \eqref{ext:fraction}. On edge \(i\) write
+\[
+ t_i=A_i/B_i\equiv V_y/V_z\pmod q,\qquad T_i=A_iB_i,\qquad
+ |A_i|=P^{A+o(1)},\quad B_i=P^{B+o(1)} .
+\]
+Here \(q=X_x/d_0\ge P^{Q-o(1)}\) is common to the graph.
+The fractions are reduced, the products \(T_i\) retain their
+signs, and \(A_i,B_i,V_y,V_z\) are units modulo \(q\).
+All integer data have polynomial size. With \(y\) fixed, prescribing
+\(f\mid A_i\) leaves at most \(P^{W+o(1)}/f\) original neighbours
+for each positive integer \(f\). With \(z\) fixed the same holds
+for \(f\mid B_i\). These are \eqref{ext:divisibility} for the
+missing original row. By enumerating the signed factorizations of
+a given \(T_i\) and dividing by the degree we obtain
+\begin{equation}\label{rsv:atom}
+ \max_m\Pr(T_i=m)\le
+ \begin{cases}
+ P^{-A+o(1)}&\text{at a fixed vertex on side }y,\\
+ P^{-B+o(1)}&\text{at a fixed vertex on side }z.
+ \end{cases}
+\end{equation}
+Each draw here is uniform on the full neighbourhood.
+
+All trees below have bounded size. As each new neighbour is drawn
+we can test both new factors against each previous factor by
+Lemma~\ref{ext:graphs}. The two factors on a single edge are
+coprime. With probability \(1-o(1)\) the original rows are
+distinct and all the factors have pairwise gcds at most
+\(P^{o(1)}\). In particular the same holds for the signed products
+\(T_i\). We use uniform subpower bounds for these tests. All failure
+probabilities below refer to the original sampling law and count
+failures together with the required gcd bounds.
+
+Put
+\begin{equation}\label{rsv:slack}
+                 \xi=1/2400,\qquad b_0=B-\xi .
+\end{equation}
+At a centre with three independent uniform draws, we require
+\begin{equation}\label{rsv:short}
+  \sum_{i=1}^3 n_iT_i=0,\quad n\in\mathbb Z^3\setminus\{0\}
+                       \quad\Longrightarrow\quad
+                         \|n\|_\infty>P^{b_0}.
+\end{equation}
+By Corollary~\ref{erc:triple} with \(H=P^B\), product exponent
+\(D/B\ge2\), and \(R=P^{b_0}\), the failure probability is at most
+\(P^{-\xi+o(1)}\). This is where we use the character sum bound
+\eqref{erc:sum} for a single neighbourhood. On a star satisfying
+\eqref{rsv:short}, the number of integer relations of maximum norm
+at most \(P^{b_0+\sigma+o(1)}\) is at most
+\begin{equation}\label{rsv:pack}
+                           P^{2\sigma+o(1)}
+                           \qquad(\sigma\ge0).
+\end{equation}
+Indeed these points lie in a real plane and have mutual distances
+at least \(P^{b_0}\).
+
+\begin{lemma}\label{rsv:centre}
+Fix three distinct original neighbours. Among centres satisfying
+the factor tests and \eqref{rsv:short}, there are at most
+\(P^{u+o(1)}\) choices on side \(z\), or \(P^{v+o(1)}\) on
+side \(y\), uniformly in the neighbours.
+\end{lemma}
+
+\begin{proof}
+For a centre on side \(z\), prescribing the ratio of any two
+incident fractions gives at most \(P^{u+o(1)}\) centres.
+The reduced numerator retains a divisor of the first numerator
+of size at least \(P^{A-o(1)}\). Enumerate its possible divisors
+and use the divisibility bound at the first fixed neighbour.
+On side \(y\) use the reduced denominator and exponent \(B\).
+Write \(\rho=u\) or \(v\), respectively.
+
+If the conclusion fails, some choices of the three neighbours
+give at least \(P^{\rho+\nu}\) original centres along a subsequence,
+for some fixed \(\nu>0\). Corresponding ratios are fixed modulo
+\(q\). The line heights in Proposition~\ref{jac:descent} are
+provided by \eqref{rsv:short}. Its tests for three slots and
+margin \(\nu\) follow from
+\[
+ \begin{aligned}
+ 2Q-3D&=19/10-6\Delta+3(u+v)\ge19/10,\\
+ Q+b_0-2D&=19/20-3\Delta+2u+v-\xi\ge19/20-\xi ,
+ \end{aligned}
+\]
+by \eqref{rsv:range}. This is a contradiction.
+\end{proof}
+
+\subsection{The extra leaf and the space of relations}
+
+Let \(i,j,k\) be the successive centres, with \(j\) on side \(y\).
+Use two leaves at each centre. The edges, with their \(y\)
+endpoints first, are
+\[
+\begin{array}{c|cccccccc}
+ m&1&2&3&4&5&6&7&8\\ \hline
+ (y,z)&(\ell_1,i)&(\ell_2,i)&(j,i)&(j,\ell_4)&(j,\ell_5)&
+                       (j,k)&(\ell_7,k)&(\ell_8,k).
+\end{array}
+\]
+Choose \(j\) with probability \(\deg(j)/|\mathcal E|\), then
+\(i,k,\ell_4,\ell_5\) independently and uniformly from its
+neighbourhood. Draw the two leaves at each end independently
+from the respective neighbourhoods. All draws are with replacement.
+Each internal edge is marginally uniform. Given either outer
+centre alone, its three neighbours are independent uniform draws.
+We impose \eqref{rsv:short} on both outer stars. For later counts
+we can reveal \(j,i,k\) and all four outer leaves before either
+middle leaf.
+
+Write \(\mathcal R_8\subset\mathbb Q^8\) for the five-dimensional
+space defined by
+\begin{equation}\label{rsv:space}
+ \sum_{m\in S} T_m n_m=0
+ \qquad\bigl(S\in\{\{1,2,3\},\{3,4,5,6\},\{6,7,8\}\}\bigr).
+\end{equation}
+Use the multiplicative primitive Pl\"ucker height \(H(\Pi)\)
+of a rational plane. It equals the height of the orthogonal
+complement and is comparable to the covolume of
+\(\Pi\cap\mathbb Z^8\) by \eqref{top:lattice}.
+
+\begin{lemma}\label{rsv:eight}
+Suppose \(B>96/25\). Put
+\[
+ \delta=1/6,\qquad \lambda=4/3,\qquad \zeta=32/25 .
+\]
+With probability \(1-o(1)\) the factor and outer star conditions
+hold and every rational \(r\)-plane \(\Pi\subseteq\mathcal R_8\),
+\(1\le r\le4\), satisfies \(H(\Pi)\ge P^{\eta_r-o(1)}\), where
+\begin{equation}\label{rsv:heights}
+ (\eta_1,\eta_2,\eta_3,\eta_4)
+       =(b_0,\,2b_0,\,3b_0+\delta,\,2D+\zeta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use
+\begin{equation}\label{rsv:leaf-tests}
+ B+\delta+\lambda<D,\quad 2\lambda+4\delta<B,\quad
+                    7\delta<\lambda,\quad 3\zeta<B.
+\end{equation}
+Indeed \(D\ge2B\), \(\delta+\lambda=3/2\),
+\(2\lambda+4\delta=10/3\), \(7\delta=7/6\) and \(3\zeta=96/25\).
+Any nonzero integer vector in \(\mathcal R_8\) either restricts
+nontrivially to an outer star, or gives a nonzero two-term
+relation on \(T_4,T_5\). The latter has maximum norm at least
+\(P^{D-o(1)}\) by the gcd bounds. In either case the norm exceeds
+\(P^{b_0}\). A ball of half this radius in any \(r\)-plane
+injects into the quotient by its integer lattice, giving height
+\(\gg P^{rb_0}\). This suffices for \(r=1,2\).
+
+\paragraph{Two short vectors from a three-plane.}
+Suppose \(H(\Pi)\le P^{3b_0+\delta}\) for a three-plane \(\Pi\).
+Project \(\Lambda=\Pi\cap\mathbb Z^8\) onto the three left star
+coordinates. The image has rank \(s\le2\) and covolume
+\(\gg P^{sb_0}\) by \eqref{rsv:short}, with covolume one in
+rank zero. The kernel is primitive in \(\Lambda\). Extend a basis
+of the kernel to a basis of \(\Lambda\). The remaining vectors
+project to a basis of the image. Choose a maximal absolute minor
+of the kernel on the complementary coordinates and a maximal
+absolute minor of the image on the three star coordinates.
+The corresponding minor of the full basis is block triangular,
+so
+\[
+ \operatorname{covol}(\ker)\ll
+        H(\Pi)/\operatorname{covol}(\operatorname{im})
+                   \ll P^{(3-s)b_0+\delta}.
+\]
+The kernel has rank \(3-s\ge1\). The ball argument now gives
+a nonzero vector there of norm \(\ll P^{b_0+\delta/(3-s)}\).
+Project also onto the right star. Thus we have two nonzero integer
+vectors of norm at most \(R=P^{b_0+\delta+o(1)}\), one supported on
+the left star and the two middle leaves, the other on the right
+star and the same leaves. Use a uniform upper bound \(R\) for
+these norms.
+
+The respective coefficients \(c_3,c_6\) on the internal edges
+must both be nonzero. If either vanishes, the corresponding
+vector satisfies two separate two-term relations on leaf pairs.
+Any nonzero one would require norm at least \(P^{D-o(1)}\).
+Fix \(j,i,k\) and the four outer leaves. The restrictions of
+the two vectors to their respective outer stars have at most
+\(P^{4\delta+o(1)}\) pairs of possibilities by \eqref{rsv:pack}.
+For each such pair set
+\[
+                    K_1=-T_3c_3,\qquad K_2=-T_6c_6 .
+\]
+These are fixed nonzero integers of polynomial size. The middle
+leaf products \(X=T_4,\ Y=T_5\) must admit solutions of
+\begin{equation}\label{rsv:two}
+ Xx_1+Yy_1=K_1,\qquad Xx_2+Yy_2=K_2,\qquad
+                 |x_i|,|y_i|\le R,\quad x_i,y_i\in\mathbb Z .
+\end{equation}
+We count such solutions by their possible leaf values, requiring
+also \(\gcd(X,Y)\le P^{o(1)}\). Under the original law the two
+draws are still independent given the exposed data.
+
+\paragraph{Small directions.}
+If \(y_1=y_2=0\), then \(X\mid K_1\), leaving \(P^{o(1)}\)
+signed values of \(X\). Otherwise write
+\((y_1,y_2)=m(r,s)\) with \(m>0\) and \(\gcd(r,s)=1\), and let
+\(L=\max(|r|,|s|)\). Multiplying the first equation by \(s\)
+and subtracting \(r\) times the second gives
+\begin{equation}\label{rsv:dir}
+                          X\mid K_1s-K_2r .
+\end{equation}
+For \(L\le P^\lambda\) the right hand side cannot vanish.
+Vanishing would imply \(rs\ne0\) and
+\[
+             |T_3|/\gcd(T_3,T_6)\mid c_6r ,
+\]
+which is impossible by \eqref{rsv:leaf-tests}. Enumerating
+the directions and the signed divisors of each nonzero integer
+in \eqref{rsv:dir} gives at most \(P^{2\lambda+o(1)}\) choices
+of \(X\). By \eqref{rsv:atom} the probability for the given
+\(K_1,K_2\) is at most \(P^{2\lambda-B+o(1)}\).
+
+\paragraph{Large directions.}
+For \(L>P^\lambda\), fix \(X\) and put
+\(g_*=\gcd(X,K_1,K_2)\). By \eqref{rsv:two} and primitivity
+of \((r,s)\), we have \(g_*\mid Ym\).
+Since \(\gcd(g_*,Y)\le\gcd(X,Y)\le P^{o(1)}\),
+\[
+           g_*P^{-o(1)}\le m\le RP^{-\lambda},\qquad
+                         L\le U:=RP^{o(1)}/g_* .
+\]
+The lattice of solutions of \eqref{rsv:dir} in \(\mathbb Z^2\)
+has index \(|X|/g_*\), the size of the image of
+\((r,s)\mapsto K_1s-K_2r\bmod |X|\). The number of primitive
+vectors in this lattice of maximum norm at most \(U\) is
+\begin{equation}\label{rsv:angles}
+              O(1+U^2g_*/|X|)\le P^{2\delta+o(1)} .
+\end{equation}
+Indeed the absolute determinant of two nonparallel vectors is
+at least the lattice index. Hence the sine of their angle is at
+least \(|X|/(2g_*U^2)\). Count the directions modulo \(\pi\),
+with at most two primitive vectors per direction. The bound
+includes the case of a single line. Its final inequality uses
+\(D\ge2B\) and the factor \(1/g_*\) in \(U\).
+
+For each direction choose integers \(a',b'\) with
+\(a'r+b's=1\). Then
+\(mY\equiv a'K_1+b'K_2\bmod |X|\), giving at most
+\(\gcd(m,X)\) residue classes of \(Y\). Each class has at most
+\(P^{o(1)}\) possible signed values since
+\(|Y|,|X|=P^{D+o(1)}\). The divisor estimate
+\[
+ \sum_{1\le m\le M}\gcd(m,X)
+    \le\sum_{f\mid |X|}f\lfloor M/f\rfloor\le M\tau(|X|)
+\]
+therefore leaves at most \(P^{B+\delta-\lambda+o(1)}\) values of
+\(Y\) per direction. With \eqref{rsv:angles} and \eqref{rsv:atom}
+this gives probability at most \(P^{3\delta-\lambda+o(1)}\)
+uniformly in \(X\). Taking the union over the pairs of outer
+restrictions, the probability of a three-plane of the indicated
+height is at most
+\[
+  P^{2\lambda+4\delta-B+o(1)}
+                  +P^{7\delta-\lambda+o(1)}=o(1)
+\]
+by \eqref{rsv:leaf-tests}. This bound already counts the existence
+of the two vectors, so there is no further factor for the choice
+of the plane.
+
+\paragraph{Four-planes.}
+Suppose \(H(\Pi)\le P^{2D+\zeta}\) for a four-plane \(\Pi\).
+Let \(V\) be the span of the three coefficient rows in
+\eqref{rsv:space}. Their minors on \(1,4,7\) and \(2,5,8\)
+are \(T_1T_4T_7\) and \(T_2T_5T_8\), whose gcd is \(P^{o(1)}\).
+The index of the lattice generated by those rows in
+\(V\cap\mathbb Z^8\) divides both minors. Lift a generator of the
+free rank-one quotient
+\[
+             (\Pi^\perp\cap\mathbb Z^8)/(V\cap\mathbb Z^8)
+\]
+to an integer row \(p\). Appending it to the original three
+rows gives four-row minors of absolute value at most
+\(P^{2D+\zeta+o(1)}\) by the index bound and the equality of
+complementary heights.
+
+Take columns \(1,4,8\) as pivots and put
+\(U_0=p_1/T_1,\ V_0=p_4/T_4,\ S_0=p_8/T_8\).
+Subtract the combination of the first three rows with these
+coefficients from the last row. Each remaining entry is a
+four-row minor divided, up to sign, by \(T_1T_4T_8\). Thus
+\begin{equation}\label{rsv:errors}
+\begin{gathered}
+ L_0=p_1T_2-p_2T_1,\quad M_0=p_4T_5-p_5T_4,\quad
+                         R_0=p_8T_7-p_7T_8,\\
+ |L_0|,|M_0|,|R_0|\le P^{\zeta+o(1)},\\
+ E_3=p_3-(U_0+V_0)T_3,\qquad E_6=p_6-(V_0+S_0)T_6,\qquad
+ |E_3|,|E_6|\le P^{-D+\zeta+o(1)} .
+\end{gathered}
+\end{equation}
+The five quantities cannot all vanish since \(p\notin V\).
+
+If \(M_0\ne0\), leave leaf \(5\) unexposed. Enumerating \(L_0\)
+and solving \(p_1T_2\equiv L_0\bmod |T_1|\) gives at most
+\(P^{\zeta+o(1)}\) choices of \(U_0\bmod1\), since
+\(\gcd(T_1,T_2)\le P^{o(1)}\). For each choice the bound on
+\(E_3\) gives at most
+\[
+ O\bigl(\gcd(T_3,T_4)+|T_4|P^{-D+\zeta+o(1)}\bigr)
+                         \le P^{\zeta+o(1)}
+\]
+residues of \(p_4\bmod |T_4|\). Indeed \(T_3p_4/T_4\bmod1\)
+runs over an equally spaced grid with multiplicity
+\(\gcd(T_3,T_4)\). For each residue, \(h_0=\gcd(p_4,T_4)\)
+is fixed. The nonzero integer \(M_0\) is a multiple of \(h_0\)
+and hence has at most \(P^{\zeta+o(1)}/h_0\) possibilities.
+Each gives at most \(h_0P^{o(1)}\) signed values of \(T_5\)
+by \(p_4T_5\equiv M_0\bmod |T_4|\). Thus the probability is
+at most \(P^{3\zeta-B+o(1)}\).
+
+If \(M_0=0\), expose both middle leaves. The reduced denominator
+of \(V_0\) divides \(\gcd(T_4,T_5)\), giving \(P^{o(1)}\)
+choices modulo one. For \(R_0\ne0\) leave leaf \(7\) unexposed.
+Use \(E_6\) to obtain at most \(P^{\zeta+o(1)}\) residues of
+\(p_8\bmod |T_8|\). As before the count of nonzero multiples
+\(R_0\) of \(\gcd(p_8,T_8)\) cancels the corresponding factor
+in the number of solutions for \(T_7\). This gives at most
+\(P^{2\zeta+o(1)}\) values of \(T_7\). For \(L_0\ne0\) use
+\(E_3\) and leave leaf \(2\) unexposed. Both probabilities are
+at most \(P^{2\zeta-B+o(1)}\). If all three integers vanish, the
+denominators of \(U_0,V_0,S_0\) are bounded by the respective
+leaf-pair gcds. The rational numbers \(E_3,E_6\) then have
+subpower denominators, so \eqref{rsv:errors} forces both to
+vanish, a contradiction.
+
+These counts use only residues of the lifted row, with no size
+restriction on the lift. Each choice of a leaf to leave unexposed
+bounds a separate event under the original law. Their union has
+probability \(o(1)\) by \eqref{rsv:leaf-tests}. Together with
+the preceding estimates this proves the lemma.
+\end{proof}
+
+\subsection{The five-edge and seven-edge height bounds}
+
+We use two smaller trees when fewer coordinates suffice. The
+five-edge tree has two adjacent centres with two leaves each.
+Choose the internal edge uniformly, then the four leaves
+independently from the respective neighbourhoods. The seven-edge
+tree is obtained from the eight-edge tree by omitting leaf \(5\),
+with the same law on the remaining labels. For each tree, define
+\(\mathcal R_e\) by one equation as in \eqref{rsv:space} for
+each centre, using the edges incident with that centre. We
+impose \eqref{rsv:short} at every centre of these trees. Given
+a centre alone, its three neighbours are independent uniform
+draws, so the total probability lost is \(o(1)\).
+
+\begin{lemma}\label{rsv:smaller}
+With probability \(1-o(1)\) all factor and star conditions hold
+and every rational \(r\)-plane in \(\mathcal R_e\) has height
+at least \(P^{\eta_r-o(1)}\) for the following exponents.
+\[
+\begin{array}{c|ccc}
+ e&\eta_1&\eta_2&\eta_3\\ \hline
+ 5&b_0&D+B/3-\xi&\\
+ 7&b_0+2/5&D+B/2-\xi&2D+B/4-\xi
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+For five edges the bound on lines follows by restriction to a
+star. For planes use the proof of Lemma~\ref{double:avoid}(ii)
+with \(\beta_D=B/3-\xi\) in the present units. We recall the
+parameter dependence. If both multipliers of the leaf pairs
+are zero, a nonzero mixed minor is divisible by two integers
+with least common multiple at least \(P^{2D-o(1)}\). In the
+other case, after interchanging the stars if necessary, the
+nonzero multiplier is \(L\) in that proof. Given the internal
+edge and three leaves, the other multiplier and a mixed minor
+each have at most \(P^{\beta_D+o(1)}\) possibilities. For the
+last leaf the number of signed values for each \(L\) is at most
+\(\gcd(L,T_4)P^{o(1)}\) in the numbering of that lemma.
+Summing over \(0<|L|\le P^{\beta_D+o(1)}\) costs
+\(P^{\beta_D+o(1)}\) by the divisor estimate. This gives
+failure probability at most \(P^{3\beta_D-B+o(1)}=o(1)\).
+
+For seven edges we first give a stronger bound on lines.
+Take \(\sigma=2/5\) and suppose there is a nonzero integer
+relation vector of norm at most \(P^{b_0+\sigma}\).
+Expose both outer stars, leaving only leaf \(4\) unexposed.
+By \eqref{rsv:pack} the two restrictions of the vector have
+at most \(P^{4\sigma+o(1)}\) pairs of possibilities. If both
+internal coefficients \(c_3,c_6\) vanish, the two outer leaf
+pairs would each satisfy a two-term relation and the middle
+leaf coefficient would be zero. This forces the vector to be
+zero since \(B+\sigma<D\). Otherwise
+\[
+                         K=-T_3c_3-T_6c_6\ne0
+\]
+by the same two-term bound applied to the internal products.
+The remaining product \(T_4\) divides \(K\), leaving
+\(P^{o(1)}\) signed values for each pair of restrictions.
+By \eqref{rsv:atom} the probability is at most
+\(P^{4\sigma-B+o(1)}=o(1)\).
+
+For the two higher dimensions we use the corresponding arguments
+in the proof of Lemma~\ref{esv:heights}, with
+\[
+          \beta=B/2-\xi,\qquad \zeta_7=B/4-\xi .
+\]
+To specify the dependence on the parameters, temporarily number
+the edges \(1,2,3,4,6,7,8\) consecutively as in that lemma.
+In dimension two the rank-zero case gives height at least
+\(P^{2D-o(1)}\). In the rank-one cases the largest multiplier
+on a primitive direction exceeds \(P^{b_0}\) by
+\eqref{rsv:short}. The adjacent two-term relation then gives
+a minor of size at least \(P^{D+b_0-o(1)}\), and \(b_0>\beta\).
+In the remaining case use \eqref{esv:multipliers} and
+\eqref{esv:congruences}. The two outer multipliers each cost
+\(P^{\beta+o(1)}\), and the two mixed minors cost at most
+\(P^{2\beta+o(1)}/(h_2h_6)\) by their spacings.
+The nonzero product in \eqref{esv:minor} determines the middle
+minor up to a divisor choice. The last two leaves then have at
+most \(h_2h_6P^{o(1)}\) pairs of values. The two draws are
+independent given the exposed labels, yielding failure probability
+at most \(P^{4\beta-2B+o(1)}=o(1)\).
+
+In dimension three the two vanishing end multipliers in
+\eqref{esv:errors} would give a middle star relation of norm
+at most \(P^{\zeta_7+o(1)}\), ruled out by
+\(\zeta_7<b_0\) unless the lifted row is in the span of the
+three star rows. For a nonzero end multiplier the residue count
+in that proof costs \(P^{4\zeta_7+o(1)}\) possible values of
+the last leaf and \(4\zeta_7<B\). These applications use the
+arithmetic estimates of the two proofs under their original
+sampling laws. The numerical choice of tree in
+Lemma~\ref{esv:margins} is unnecessary here.
+\end{proof}
+
+\subsection{Original labels and path coordinates}
+
+Let \(e\) be the number of edges and \(h=\dim\mathcal R_e\).
+There are \(h+1\) leaves. A particular ordered sample has
+probability \(P^{-6-eW+o(1)}\). For eight edges this follows
+from the exact expression
+\[
+      \frac{1}{|\mathcal E|\deg(j)^3\deg(i)^2\deg(k)^2}.
+\]
+For seven edges the exponent of \(\deg(j)\) is two, and for
+five edges the denominator is \(|\mathcal E|\) times the squares
+of the two centre degrees. We will use the eight-edge tree only
+when \(B>96/25\). By Lemmas~\ref{rsv:eight} and~\ref{rsv:smaller},
+we may fix \(h+1\) ordered leaves and retain at least
+\(P^{eW-6h-o(1)}\) ordered tuples of centres passing all tests.
+The leaves have at most \(P^{6(h+1)}\) possible assignments.
+Simplicity ensures that each tuple of original centres determines
+all edges once the leaves are fixed.
+
+We give \(h\) path coordinates. The multiplicity of any given
+rational value of any one coordinate will be at most
+\(P^{\rho_e+o(1)}\). Write \(m_e=eW-6h-\rho_e\), so the list
+has at least \(P^{\rho_e+m_e-o(1)}\) original labels. The
+parameters are
+\begin{equation}\label{rsv:labels}
+\begin{array}{c|c|c|c}
+ e&h&\rho_e&m_e\\ \hline
+ 5&3&u+v&3W+D-18\\
+ 7&4&2u+v&4W+D+A-24\\
+ 8&5&2u+v&8W-30-2u-v .
+\end{array}
+\end{equation}
+
+For five edges let \(t_1,t_2\) join the two fixed \(y\)-leaves
+to the \(z\)-centre, \(s_1,s_2\) join the \(y\)-centre to the
+two fixed \(z\)-leaves, and \(t_0\) join the centres. Take
+\[
+                  t_2/t_1,\qquad s_2/s_1,\qquad t_0/(t_1s_1).
+\]
+Their residues modulo \(q\) depend only on the fixed leaves.
+For the first ratio the reduced numerator restricts the
+\(z\)-centre to \(P^{u+o(1)}\) choices. Each choice leaves
+three fixed neighbours for the \(y\)-centre, so
+Lemma~\ref{rsv:centre} gives the other factor \(P^{v+o(1)}\).
+For the second ratio first use the denominator to restrict the
+\(y\)-centre. For the reciprocal of the third coordinate the
+reduced numerator retains a divisor of the numerator of \(t_1\)
+of size at least \(P^{A-o(1)}\), and the reduced denominator
+retains a divisor of the denominator of \(s_1\) of size at
+least \(P^{B-o(1)}\). Divisor enumeration at the fixed leaves
+bounds the two centres separately.
+
+Return to the original numbering of the eight-edge tree. Take
+\begin{equation}\label{rsv:paths}
+      t_1t_4/t_3,\quad t_2t_4/t_3,\quad
+      t_7t_4/t_6,\quad t_8t_4/t_6,\quad t_5/t_4 .
+\end{equation}
+For seven edges omit the last coordinate. Modulo \(q\) the
+first four are \(V_{\ell_m}/V_{\ell_4}\) for \(m=1,2,7,8\)
+respectively, and the last is \(V_{\ell_4}/V_{\ell_5}\).
+If any one value is prescribed, its reduced denominator
+retains a divisor of \(B_4\) for the first four coordinates or
+of \(B_5\) for the last, of size at least \(P^{B-o(1)}\).
+This follows from the pairwise gcd bounds on all numerator and
+denominator factors. Enumerating divisors and using the fixed
+middle leaf gives at most \(P^{v+o(1)}\) choices for \(j\).
+Each outer centre now has three fixed neighbours.
+Lemma~\ref{rsv:centre} gives at most \(P^{u+o(1)}\) choices
+for each. This proves the same multiplicity bound even for
+the path joining the two middle leaves.
+
+The exponent matrix of \eqref{rsv:paths} has columns
+\[
+ e_1,\quad e_2,\quad -e_1-e_2,\quad
+ (1,1,1,1,-1)^{\mathsf T},\quad e_5,\quad
+                          -e_3-e_4,\quad e_3,\quad e_4 .
+\]
+It contains all unit columns and is totally unimodular. After
+expansion along the unit columns, every two-row minor of the
+remaining three columns is \(0\) or \(\pm1\). The three columns
+sum to zero on the first four rows, and a three-row minor
+involving the last row can be expanded along it. For seven
+edges delete the last row and column \(5\). For five edges
+the columns in the order \(t_1,t_2,s_1,s_2,t_0\) are
+\[
+                 -e_1-e_3,\quad e_1,\quad -e_2-e_3,\quad e_2,\quad e_3,
+\]
+with the same properties by expansion. In each case the columns
+incident with any one centre sum to zero. Dividing each column
+by its signed edge product gives row space exactly
+\(\mathcal R_e\) by equality of dimensions.
+
+\subsection{Choice of tree and strict margins}
+
+\begin{proof}[Proof of Proposition~\ref{rsv:main}]
+We apply Proposition~\ref{shj:general} with \(e\) fractions,
+\(h\) coordinates, \(\rho=\rho_e\), \(\mu=m_e\), and
+\(\omega=0\), in the units fixed above. We first compute with the
+following exponents before the losses in \eqref{rsv:slack}.
+Set \(\bar\eta_0=0\) and use
+\[
+\begin{array}{c|cccc}
+ e&\bar\eta_1&\bar\eta_2&\bar\eta_3&\bar\eta_4\\ \hline
+ 5&B&D+B/3&&\\
+ 7&B+2/5&D+B/2&2D+B/4&\\
+ 8&B&2B&3B+1/6&2D+32/25 .
+\end{array}
+\]
+For \(0\le r<h\) put
+\[
+              F_{e,r}=(h-r)Q+m_e+\bar\eta_r-(e-r)D .
+\]
+We choose the tree by three quantities from the five-edge test.
+Direct substitution of \eqref{rsv:labels} gives
+\begin{equation}\label{rsv:branch}
+ \begin{aligned}
+ m_5&=2+5\Delta-u-v,\\
+ F_{5,2}&=17/60+4\Delta/3+u+2v/3,\\
+ F_{5,1}&=-1/10-2\Delta+3u+2v .
+ \end{aligned}
+\end{equation}
+Take \(s_0=1/600\). If \(m_5\le s_0\) or \(F_{5,2}\le s_0\),
+use seven edges. Otherwise use eight edges if \(F_{5,1}\le s_0\)
+and five edges if \(F_{5,1}>s_0\).
+
+\paragraph{Five edges.}
+The three quantities in \eqref{rsv:branch} exceed \(s_0\).
+The remaining test is
+\[
+                F_{5,0}=17/20-5\Delta+4u+4v\ge17/20
+\]
+by \eqref{rsv:range}.
+
+\paragraph{Seven edges.}
+If \(m_5\le s_0\), then \(59/40+4\Delta\le s_0\) by
+\eqref{rsv:range}. If \(F_{5,2}\le s_0\), then
+\(17/60+4\Delta/3\le s_0\). In either case
+\[
+  -21/40\le\Delta\le-169/800,\qquad
+  m_7=4+7\Delta-2u-v\ge59/20+5\Delta\ge13/40 .
+\]
+The four tests are bounded below as follows.
+\[
+\begin{array}{c|l|c}
+ r& F_{7,r}&\text{lower bound}\\ \hline
+ 0&-1/5-7\Delta+5u+6v&1023/800\\
+ 1&-3/4-4\Delta+4u+4v&19/200\\
+ 2&-1/10-\Delta/2+2u+5v/2&9/1600\\
+ 3&39/20+13\Delta/4+3v/4&39/160
+\end{array}
+\]
+The second row uses the gain \(2/5\) from the single remaining
+middle leaf.
+
+\paragraph{Eight edges.}
+From \(F_{5,1}\le s_0\) and \(3\Delta\le u\) we obtain
+\[
+      \Delta\ge-61/1200,\qquad 7u/3+2v\le61/600,\qquad
+                                   v\le61/1200 .
+\]
+Thus \(B\ge4-61/600>96/25\), as required for
+Lemma~\ref{rsv:eight}. Also
+\[
+             m_8=2+8\Delta-2u-v\ge2-11\cdot61/1200>1 .
+\]
+In the first three rows below use \(3\Delta\le u\), and in
+the last two use \(\Delta\ge-61/1200\).
+\[
+\begin{array}{c|l|c}
+ r& F_{8,r}&\text{lower bound}\\ \hline
+ 0&11/4-8\Delta+6u+7v&11/4\\
+ 1&9/5-5\Delta+5u+5v&9/5\\
+ 2&17/20-2\Delta+4u+3v&17/20\\
+ 3&1/15+\Delta+3u+v&19/1200\\
+ 4&23/100+4\Delta+v&2/75
+\end{array}
+\]
+
+\paragraph{Allowing for the losses.}
+In the proof of Proposition~\ref{shj:general} take the auxiliary
+exponent \(m_e-\xi>0\). The list retains its full exponent
+\(\rho_e+m_e\). By Lemma~\ref{rsv:smaller}, the actual positive-rank
+heights for five and seven edges lose \(\xi\) each from the
+displayed exponents. For eight edges the four losses are
+\(\xi,2\xi,3\xi,0\) by \eqref{rsv:heights}. Including the
+auxiliary exponent, the maximum losses in the projection tests
+are therefore \(2\xi,2\xi,4\xi\), respectively. They are
+strictly smaller than the respective lower bounds
+\(1/600,9/1600,19/1200\). Thus all inequalities
+\eqref{shj:tests} hold on the chosen list of original labels.
+Proposition~\ref{shj:general} rules out that list, contradicting
+the assumption \(\mu_3\le0\).
+\end{proof}

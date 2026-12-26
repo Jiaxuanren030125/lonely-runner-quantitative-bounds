@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Additive energy and large simultaneous hit counts}
+\begin{document}
+\TitleNote{RESEARCH NOTE III}{Additive energy and large simultaneous hit counts}{Additive energy and large\\[2pt] simultaneous hit counts}
+\begin{abstract}
+Let at most \(N\) distinct positive integer speeds be partitioned
+as \(W=X\sqcup Y\). A speed \(v\) hits at time \(t\) when
+\(\|vt\|\le1/N\). We study two quantities that detect how the rows
+of \(X\) contribute to large hit counts. For a mixed fourth moment
+at coincident centres we obtain a bound in terms of the additive
+energy of \(X\) with optimal logarithmic exponent
+\(6\sqrt[3]{2}-7\).
+When \(|Y|\le N/2\) and at least \((1/2+\delta)N\) rows hit
+together on a set of measure at least \(N^{-2}\), we determine
+the leading and square root terms in the logarithm of the extremal
+energy ratio. We take \(N\) large after fixing \(\delta\).
+The lower bounds use integer sets, including examples with two
+equally sized groups. None of the results assumes near coverage.
+\end{abstract}
+\input{energy-proof.tex}
+\section{Scope and verification}
+All speeds, including the rows added in the examples, are tested
+at a common time. The probability condition is essential in the
+second theorem. The lower examples establish the sharpness of the
+stated estimates on general positive integer sets. They do not
+settle the corresponding signed moment question for near covers or
+the Lonely Runner Conjecture.
+
+The paper uses the same normalization of time as
+\cite{Moments}. Its estimates on high multiplicities there are
+used before passage to the common grid. The derivation of those
+estimates is independent of the earlier half-table extraction and
+of the joint logarithmic Jacobian approach to reduced heights.
+The finite arithmetic checks accompanying the project test specific
+weight transforms and local factors. They do not establish the
+limiting quantifiers.
+
+\paragraph{Authorship and assistance.}
+This work forms part of an independent research project. OpenAI
+models were used extensively for mathematical exploration, proofs,
+computational checks, drafting and separate internal readings.
+There has been no external peer review or formal verification.
+The author's affiliation implies no institutional sponsorship
+or endorsement.
+
+\begin{thebibliography}{9}
+\bibitem{Moments} J. Ren, \emph{Moments and arithmetic concentration
+for lonely runner speeds}, Research Note I, accompanying independent
+research draft, December 2026. Theorem 1.2, Lemma 3.2 and
+Corollary 5.3.
+\end{thebibliography}
+\end{document}

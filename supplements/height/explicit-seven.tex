@@ -1,0 +1,488 @@
+\section{A seven-edge estimate for small three-row margins}\label{exp:seven}
+
+We extend the positive margin in Proposition~\ref{double:positive}
+by using either two or three adjacent stars.  In the three-star
+case a further identity among the minors determines the middle
+multiplier up to a divisor choice.  This improves the exponent
+for a plane of relations and allows unequal sizes at the two ends
+of an edge.
+
+\begin{proposition}\label{esv:main}
+Assume \eqref{jac:joint}. Use the input hypotheses of
+Theorem~\ref{thm:triple}, allowing the largest pair height on
+each triple to be at least \(N^{2+\gamma-o(1)}\) for any fixed
+\(\gamma>1/6\). Suppose a saturated dyadic class as in
+\eqref{ext:saturated} has \(w>1/2\). For any anchor \(x\)
+attaining \(s_x+\rho_x=U_*\) and satisfying \eqref{ext:usable},
+order the other positions so that
+\(a=\iota_{zx}\ge b=\iota_{yx}\). Then
+\[
+                      \mu_3=2w-2+a>0 .
+\]
+\end{proposition}
+
+\subsection{Inputs and the choice of tree}
+
+We first explain the range of the extraction used here.
+The passage to fixed labels, the divisor bounds, the choice of
+predictors and Lemmas~\ref{ext:graphs} and~\ref{ext:trees} use no
+numerical lower bound on \(\gamma\). The identity \(L(u,v)=d_vX_u\)
+gives \eqref{ext:anchor} for the present value of \(\gamma\).
+At least two positions attain \(U_*\), and at most one can fail
+\eqref{ext:usable} by comparing the two directions between any
+two such failures. For the chosen anchor, \eqref{ext:pair-sum}
+gives \(a\ge w/2>0\).
+
+In the two-edge argument of Proposition~\ref{ext:high-anchor},
+the eliminated expression \((p'r_x-pr'_x)q\) is nonzero since
+otherwise \(|p|\le\gcd(p,p')\gcd(p,r_x)=N^{o(1)}\). Its quotient
+by \(q\) supplies the unknown predictor by divisor enumeration.
+The smaller outgoing exponent is at most \(a\), so the congruence
+modulo \(|p|\) in that proof recovers the middle vertex in
+\(N^{o(1)}\) ways. Thus \eqref{ext:directions} still gives
+\(2+2w\le3+(2d-s_x)_+\). Since \(2w>1\), we obtain
+\(2+\gamma-\ell+E\le s_x\le1+2d-2w\), and hence all of
+\eqref{double:input}. In particular, with \(g=w-\alpha\),
+\begin{equation}\label{esv:data}
+\begin{gathered}
+ 0<b\le a\le\alpha\le w\le1,\qquad
+ d=a+b=2w-2g-\ell-c,\qquad Q=2+\gamma-\ell+E,\\
+ 2w\ge1+\gamma+\ell+2c+E+4g,\qquad
+ b\ge1+\gamma-\alpha,\qquad d\ge1+\gamma .
+\end{gathered}
+\end{equation}
+
+Suppose throughout the rest of the proof that \(\mu_3\le0\).
+As \(w,a\ge(1+\gamma)/2\), this requires \(\gamma\le1/3\).
+Set
+\[
+ \begin{gathered}
+ \varepsilon=\gamma-1/6,\qquad \xi=\varepsilon/4,\qquad
+ \tau_0=3b/4-\xi,\qquad \tau=b-\xi,\\
+ \beta_D=b/3-\xi,\qquad \beta=b/2-\xi,\qquad \zeta=b/4-\xi .
+ \end{gathered}
+\]
+These are positive since \(b\ge\gamma\), and
+\(\zeta<\beta<\tau_0\). For two centres and three centres,
+respectively, define the multiplicity exponents and margins by
+\begin{equation}\label{esv:sizes}
+\begin{aligned}
+ M_D&=2w-d,   &\mu_D&=5w-3-M_D=3w+d-3,\\
+ M_C&=3w-d-a, &\mu_C&=7w-4-M_C=4w+d+a-4 .
+\end{aligned}
+\end{equation}
+Both multiplicity exponents are nonnegative. Put
+\(D_*=Q+\mu_D+b/3-2d\).
+
+\begin{lemma}\label{esv:margins}
+We have \(2Q>3d\) and \(Q+\tau_0>2d\).
+Choose the row of the following table labelled \(D\) if
+\(\mu_D,D_*>\varepsilon\), and the row labelled \(C\) otherwise.
+\[
+\begin{array}{c|cc|c|l}
+ &r&l&\delta&(\eta_0,\ldots,\eta_{l-1})\\ \hline
+ D&5&3&\mu_D-\xi &(0,\tau,d+\beta_D)\\
+ C&7&4&\mu_C-\xi &(0,\tau,d+\beta,2d+\zeta)
+\end{array}
+\]
+For the chosen row \(\delta>0\) and
+\begin{equation}\label{esv:tests}
+ (l-k)Q+\delta+\eta_k-(r-k)d\ge\varepsilon/2
+                         \qquad(0\le k<l).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the nonnegative quantities
+\[
+ \Delta=a-d/2,\quad R=2-2w-a,\quad
+ Y=(\ell+c)/2-\Delta=\alpha-a,\quad
+ Z=2w-1-\gamma-\ell-2c-E-4g .
+\]
+In particular \(3w=2+g+Y-R\). Substitution gives
+\begin{align*}
+ 2Q-3d&=2\gamma+2c+2E+4g+2(\Delta+R),\\
+ Q+3b/4-2d&=\varepsilon+\ell/12+13c/12+E+13g/6
+                  +\Delta/3+13R/12,\\
+ 3Q+\mu_D-5d&=3\varepsilon+1/6+\ell/6+19c/6+3E+19g/3
+                  +5(\Delta+R)/3,\\
+ 2Q+\mu_D+b-4d&=2\varepsilon+13g/3+2c+2E+Y/3+2R/3 .
+\end{align*}
+The first two lines give the one-centre tests. In case \(D\)
+the last two lines and \(D_*>\varepsilon\) give \eqref{esv:tests}
+after losses of \(\xi,2\xi,2\xi\), respectively.
+
+For case \(C\), \(\mu_C\ge7(1+\gamma)/2-4=1/12+7\varepsilon/2\).
+Write
+\[
+ \bar\eta=(0,b,d+b/2,2d+b/4),\qquad
+ P_k=(4-k)Q+\mu_C+\bar\eta_k-(7-k)d .
+\]
+Expanding with \eqref{esv:data} gives
+\begin{align*}
+ P_0&=4\varepsilon+26g/3+\ell/3+13c/3+4E+10\Delta/3+7R/3,\\
+ P_2&=2\varepsilon+13g/3+\ell/6+13c/6+2E+2\Delta/3+R/6,\\
+ P_3&=(21\gamma-3)/8+13Z/8+\ell+29c/8+21E/8+29g/4+3\Delta/4,\\
+ 3P_1+4\mu_D&=13\gamma-2+4Z+32g+3\ell+16c+13E,\\
+ P_1+3D_*&=6\varepsilon+13g+6c+6E+Y .
+\end{align*}
+If \(\mu_D\le\varepsilon\), the fourth line gives
+\(P_1\ge1/18+3\varepsilon\). If \(D_*\le\varepsilon\), the last
+line gives \(P_1\ge3\varepsilon\). Thus the four margins before
+the losses are at least \(4\varepsilon,3\varepsilon,2\varepsilon\)
+and \(1/16+21\varepsilon/8\), respectively. We lose \(\xi\) at
+\(k=0\) and \(2\xi\) at every other step.
+\end{proof}
+
+\subsection{Counting original labels}
+
+Fix the graph of Lemma~\ref{ext:graphs} with
+\(|\mathcal E|=N^{1+w+o(1)}\) edges. It has at most \(N\)
+vertices on each side, all nonzero degrees are \(N^{w+o(1)}\),
+and the fractions of \eqref{double:unit} satisfy
+\[
+ t(y,z)=A/B\equiv V_y/V_z\pmod q,\qquad
+ q\ge N^{Q-o(1)},\quad |A|=N^{a+o(1)},\quad B=N^{b+o(1)} .
+\]
+They are reduced, both factors are units modulo \(q\), and
+\(T=AB\) retains its sign. At fixed \(y\), the number of neighbours
+with \(D\mid A\) is at most \(N^{w+o(1)}/D\) by
+\eqref{ext:divisibility}. At fixed \(z\) the same bound holds for
+\(D\mid B\). Enumerating signed factorizations of \(T\) shows that
+a uniform neighbour gives any prescribed value of \(T\) with
+probability at most \(N^{-b+o(1)}\) on either side.
+
+We use the sampling laws of Sections~\ref{sec:double} and
+\ref{sec:sharp-chain}. For the chain we interchange the two sides,
+putting the outer centres on the \(z\) side. In both laws an
+internal edge is uniform, and given that edge the four other
+neighbours at its two ends are independent uniform draws. Given
+only one centre, the three neighbours there are independent and
+uniform. All draws are with replacement. With probability \(1-o(1)\)
+the vertex labels are distinct and all numerator and denominator
+factors on the tree have pairwise gcds at most \(N^{o(1)}\).
+Indeed when exposing a new neighbour we can test each previous
+factor by Lemma~\ref{ext:graphs}, and factors on the same edge
+are coprime. In particular the \(T_e\) have pairwise gcds at most
+\(N^{o(1)}\).
+
+We require also that each star have no nonzero integral relation
+on its three \(T_e\) of maximum norm at most \(N^{\tau_0}\).
+By Lemma~\ref{top:screen}\textup{(i)} the probability of a
+violation together with the gcd bounds is at most
+\(N^{\tau_0-3b/4+o(1)}\) per star, since \(d\ge2b\).
+On each pair of adjacent stars we use Lemma~\ref{double:avoid}
+with \(\tau,\beta_D\). Its arithmetic proof uses only the
+conditional draws just described, the gcd and value bounds,
+\(2\tau<d\), \(\tau<b\) and \(3\beta_D<b\). The two probabilities
+of failure together with the gcd bounds are at most
+\(N^{\tau-b+o(1)}\) and \(N^{3\beta_D-b+o(1)}\).
+All these estimates are made under the original sampling law.
+We retain the samples passing the tests by a union bound.
+
+\begin{lemma}\label{esv:one}
+Fix three distinct neighbours of a prospective centre. Among
+centres satisfying the factor and one-star conditions just imposed,
+there are at most \(N^{w-a+o(1)}\) choices on the \(z\) side,
+or \(N^{w-b+o(1)}\) on the \(y\) side, uniformly in the neighbours.
+\end{lemma}
+
+\begin{proof}
+For a centre on the \(z\) side, any prescribed ratio of two
+incident fractions has multiplicity at most \(N^{w-a+o(1)}\).
+Its reduced numerator retains a divisor of the numerator on
+the first edge of size at least \(N^{a-o(1)}\), by the gcd
+conditions. Enumerate divisors of the reduced numerator and apply
+the divisibility bound at that fixed neighbour. For a centre on
+the \(y\) side use the reduced denominator and exponent \(b\).
+Write \(\rho\) for the applicable multiplicity exponent.
+
+If the claimed bound fails, for some fixed \(\nu>0\) we can
+choose three neighbours at each index of a subsequence with at
+least \(N^{\rho+\nu}\) common centres satisfying the tests.
+All corresponding ratios are fixed modulo \(q\). The one-star
+condition gives height greater than \(N^{\tau_0}\) for every
+rational line orthogonal to the three products. Apply
+Proposition~\ref{jac:descent} with \(r=3,\ \mu=\nu,\ \eta_1=\tau_0\).
+Its two inequalities hold by Lemma~\ref{esv:margins}. This is a
+contradiction.
+\end{proof}
+
+\subsection{Two centres}
+
+Suppose the chosen row is \(D\). As in Section~\ref{sec:double},
+fix four ordered leaves \(y_1,y_2,z_1,z_2\) admitting at least
+\(N^{5w-3-o(1)}\) ordered pairs of centres \(y_0,z_0\) passing
+the tests. Indeed each ordered sample has probability
+\(1/(|\mathcal E|\deg(y_0)^2\deg(z_0)^2)\).
+Set \(t_i=t(y_i,z_0)\), \(s_i=t(y_0,z_i)\) for \(i=1,2\), and
+\(t_0=t(y_0,z_0)\). On the ordered edge list
+\((t_1,t_2,s_1,s_2,t_0)\) take coordinates
+\[
+      t_2/t_1,\qquad s_2/s_1,\qquad t_0/(t_1s_1).
+\]
+All have fixed residues modulo \(q\) by cancellation. For the
+first ratio its reduced numerator restricts \(z_0\) to
+\(N^{w-a+o(1)}\) choices. For each, \(y_0\) has three fixed
+neighbours, so Lemma~\ref{esv:one} allows \(N^{w-b+o(1)}\)
+choices. For the second ratio first recover \(y_0\) from the
+denominator and then count \(z_0\). For the reciprocal of the
+last coordinate the reduced numerator retains a divisor of the
+numerator of \(t_1\) of size \(N^{a-o(1)}\), and the reduced
+denominator retains one of the denominator of \(s_1\) of size
+\(N^{b-o(1)}\). Divisor enumeration at \(y_1,z_1\) gives the
+same product bound. Thus every coordinate has multiplicity at
+most \(N^{M_D+o(1)}\).
+
+The exponent matrix has columns
+\[
+              -e_1-e_3,\quad e_1,\quad -e_2-e_3,\quad e_2,\quad e_3 .
+\]
+Expansion along the unit columns proves total unimodularity.
+After division of column \(i\) by \(T_i\) the row space is
+\eqref{double:space}, by the two vanishing star sums and equality
+of dimensions. Lemma~\ref{double:avoid} supplies both required
+height bounds. Since \(\mu_D>\delta\), \eqref{esv:tests}
+implies \eqref{shj:tests} for
+\((r,l,\rho,\mu,\omega)=(5,3,M_D,\mu_D,0)\).
+Proposition~\ref{shj:general} therefore excludes this list.
+
+\subsection{Heights on the seven edges}
+
+It remains to consider row \(C\). Denote the three centres by
+\(i,j,k\) in order, with \(j\) on the \(y\) side. The edges,
+written with the \(y\) endpoint first, are
+\[
+\begin{array}{c|ccccccc}
+ e&1&2&3&4&5&6&7\\ \hline
+ (y,z)&(\ell_1,i)&(\ell_2,i)&(j,i)&(j,\ell_4)&(j,k)&
+              (\ell_6,k)&(\ell_7,k).
+\end{array}
+\]
+Choose \(j\) with probability \(\deg(j)/|\mathcal E|\), draw
+\(i,\ell_4,k\) independently from its neighbours and then draw
+the four outer leaves independently from the respective end
+neighbourhoods. Write \(t_e=A_e/B_e\) and \(T_e=A_eB_e\).
+The relation space \(\mathcal R(T)\) in \eqref{shc:space} has
+one equation \(\sum_{e\in S}T_e u_e=0\) for each of
+\[
+ S\in\bigl\{\{1,2,3\},\{3,4,5\},\{5,6,7\}\bigr\}.
+\]
+
+\begin{lemma}\label{esv:heights}
+With probability \(1-o(1)\) the preceding tests hold and every
+rational subspace \(\Pi\subseteq\mathcal R(T)\) of dimension
+\(s\in\{1,2,3\}\) satisfies
+\[
+             H(\Pi)>N^{\eta_s},\qquad
+             (\eta_1,\eta_2,\eta_3)=(\tau,d+\beta,2d+\zeta).
+\]
+\end{lemma}
+
+\begin{proof}
+A nonzero integral vector restricts nontrivially to at least one
+pair of adjacent stars, giving the first bound. For the other
+dimensions we count violations together with the preceding tests.
+
+\paragraph{Two relations.}
+Suppose \(H(\Pi)\le N^{d+\beta}\). Take a basis of the saturated
+integer lattice of \(\Pi\) as the two rows of a matrix. Write
+\(v_e\) for its columns and \(C_{ef}=\det(v_e,v_f)\), so that
+\(|C_{ef}|\le N^{d+\beta}\). The three star relations hold with
+\(v_e\) in place of \(u_e\).
+
+If the middle star has rank zero, the two end pairs span distinct
+lines and \(C_{16}\ne0\) is divisible by both
+\(|T_2|/\gcd(T_1,T_2)\) and \(|T_7|/\gcd(T_6,T_7)\). Their least
+common multiple is at least \(N^{2d-o(1)}\), which is impossible.
+If the middle star has rank one, write its columns as integer
+multiples of a primitive vector \(v\). The largest absolute
+multiplier exceeds \(N^{\tau_0}\) by the one-star condition.
+An adjacent star has a column outside this line. Taking its
+equation in determinants against \(v\) kills the shared column
+and leaves a nonzero two-term relation. Its larger coefficient
+has size at least \(N^{d-o(1)}\) by the gcd bounds. Multiplying
+by the largest multiplier gives a minor of size at least
+\(N^{d+\tau_0-o(1)}\), contrary to \(\beta<\tau_0\).
+Thus the middle star has rank two and all its pairs are independent
+since its relation has full support. Neither end star can have
+rank zero. If one has rank one, apply the same determinant argument
+with its primitive direction and the middle star.
+
+All three stars now have rank two. At least one of \(v_6,v_7\)
+is independent of \(v_1\), so we may count the case
+\(C_{17}\ne0\) and its image under exchange of the two right
+leaves. For each fixed ordering, expose the middle star and leaves
+\(2,6\). Leaves \(1,7\) are still independent uniform draws under
+the original law. Write
+\[
+ g_M=\gcd(T_3,T_4,T_5),\qquad g_L=\gcd(T_1,T_2),\qquad
+ g_R=\gcd(T_6,T_7).
+\]
+As in \eqref{shc:multipliers}, the middle minors and the two end
+relations give nonzero integers \(L,K,J\) of absolute value
+\(\le N^{\beta+o(1)}\) with
+\begin{equation}\label{esv:multipliers}
+ C_{35}=-LT_4/g_M,\qquad C_{13}=KT_2/g_L,\qquad
+ C_{75}=JT_6/g_R .
+\end{equation}
+Taking determinants in the three equations gives
+\begin{equation}\label{esv:congruences}
+\begin{aligned}
+ T_5 C_{15}&\equiv -T_3 C_{13}\pmod {|T_4|},&
+ T_1 C_{15}&\equiv -T_3 C_{35}\pmod {|T_2|},\\
+ T_3 C_{73}&\equiv -T_5 C_{75}\pmod {|T_4|},&
+ T_7 C_{73}&\equiv -T_5 C_{53}\pmod {|T_6|}.
+\end{aligned}
+\end{equation}
+
+Enumerate \(K,J\), postponing \(L\). From the divisors of
+\(|T_2|,|T_6|\) enumerate \(g_L,g_R\) and
+\(h_2=\gcd(L,T_2),\ h_6=\gcd(L,T_6)\), in \(N^{o(1)}\) ways.
+We need only \(g_L,g_R\le N^{o(1)}\) and
+\(h_2,h_6\le N^{\beta+o(1)}\). As \(L\mid C_{35}\), the first
+congruence on the right gives \(h_2\mid T_1 C_{15}\). Hence
+\[
+              m_2=\frac{h_2}{\gcd(h_2,g_L)}\mid C_{15},
+\]
+since \(\gcd(h_2,T_1)=\gcd(h_2,g_L)\). The first congruence on
+the left gives one class modulo \(|T_4|/\gcd(T_4,T_5)\) if
+solvable. Combining the two conditions gives spacing at least
+\(h_2 N^{d-o(1)}\), since \(\gcd(m_2,T_4)\le\gcd(T_2,T_4)\).
+The same argument applies to \(C_{73}\) with \(h_6,g_R\).
+Thus the numbers of choices of \(C_{15},C_{73}\) are at most
+\[
+             N^{\beta+o(1)}/h_2,\qquad N^{\beta+o(1)}/h_6 ,
+\]
+respectively. The bounds on \(h_2,h_6\) absorb the constant terms
+in the interval counts.
+
+Now the right side of the identity
+\begin{equation}\label{esv:minor}
+              C_{35} C_{17}=-C_{15}C_{73}+C_{13}C_{75}
+\end{equation}
+is known and must be nonzero. Enumerating its signed divisors
+recovers \(C_{35}\), hence \(L\), in \(N^{o(1)}\) ways. Discard
+choices inconsistent with the guessed gcds. Solvability on the
+right of \eqref{esv:congruences} requires
+\[
+ \gcd(C_{15},T_2)\le\gcd(T_3 C_{35},T_2)\le h_2N^{o(1)},\qquad
+ \gcd(C_{73},T_6)\le h_6N^{o(1)}
+\]
+by \eqref{esv:multipliers} and the pairwise gcd bounds. Thus
+there are at most \(h_2N^{o(1)}\) possible signed values of
+\(T_1\) and \(h_6N^{o(1)}\) of \(T_7\). These factors cancel the
+two previous divisors. Counting \(K,J\) and the two mixed minors
+costs at most \(N^{4\beta+o(1)}\) pairs of values in total.
+The probability of a violation is at most
+\(N^{4\beta-2b+o(1)}=o(1)\), including the two fixed orderings.
+
+\paragraph{Three relations.}
+Suppose \(H(\Pi)\le N^{2d+\zeta}\). Let \(V\) be the span of the
+three coefficient rows of \eqref{shc:space}. The minors on
+\(1,4,6\) and \(2,3,7\) are \(T_1T_4T_6\) and \(T_2T_3T_7\),
+with gcd \(N^{o(1)}\). Hence the lattice generated by the three
+rows has index \(N^{o(1)}\) in \(V\cap\mathbb Z^7\), since this
+index divides both minors. Lift a generator of the free rank-one
+quotient
+\[
+       (\Pi^\perp\cap\mathbb Z^7)/(V\cap\mathbb Z^7)
+\]
+to an integral row \(p\). Appending it to the three original rows
+gives four-row minors of size at most \(N^{2d+\zeta+o(1)}\)
+by the index bound and \eqref{top:lattice}. Use columns \(1,4,7\)
+as pivots, and put \(u=p_1/T_1,\ v=p_4/T_4,\ s=p_7/T_7\).
+On subtracting the corresponding combination of the first three
+rows, each remaining entry is a four-row minor divided, up to
+sign, by \(T_1T_4T_7\). Thus
+\begin{equation}\label{esv:errors}
+\begin{gathered}
+ L_*=p_1T_2-p_2T_1,\qquad J_*=p_7T_6-p_6T_7,\qquad
+ |L_*|,|J_*|\le N^{\zeta+o(1)},\\
+ E_3=p_3-(u+v)T_3,\qquad E_5=p_5-(v+s)T_5,\qquad
+ |E_3|,|E_5|\le N^{-d+\zeta+o(1)} .
+\end{gathered}
+\end{equation}
+The four quantities cannot all vanish, since \(p\notin V\).
+
+If \(L_*=J_*=0\), the reduced denominators of \(u,s\) divide
+\(\gcd(T_1,T_2),\gcd(T_6,T_7)\), respectively. Let \(f=N^{o(1)}\)
+be their least common multiple. Then \(K_e=fT_4 E_e\) for
+\(e=3,5\) are integers of size at most \(N^{\zeta+o(1)}\).
+The terms involving \(v\) cancel, giving
+\(k_*=(T_5K_3-T_3K_5)/T_4\in\mathbb Z\) of the same size.
+The middle relation with coefficients \((-K_5,-k_*,K_3)\)
+must vanish coefficientwise since \(\zeta<\tau_0\), a contradiction.
+
+For \(J_*\ne0\) leave just leaf \(6\) unexposed. Enumerating
+\(L_*\) and solving \(p_1T_2\equiv L_*\pmod {|T_1|}\) gives
+\(N^{\zeta+o(1)}\) possibilities for \(u\bmod1\). For each,
+\eqref{esv:errors} bounds the number of residues of \(p_4\)
+modulo \(|T_4|\) by
+\[
+ O\bigl(\gcd(T_3,T_4)+|T_4|N^{-d+\zeta+o(1)}\bigr)
+                  \le N^{\zeta+o(1)} .
+\]
+Indeed \(T_3 p_4/T_4\bmod1\) ranges over an equally spaced grid
+with multiplicity \(\gcd(T_3,T_4)\). The second error gives the
+same bound for \(p_7\bmod |T_7|\) once \(v\bmod1\) is fixed.
+Write \(h=\gcd(p_7,T_7)\). The nonzero integer \(J_*\) is a
+multiple of \(h\), leaving at most \(N^{\zeta+o(1)}/h\) choices.
+Each gives at most \(hN^{o(1)}\) signed values of \(T_6\) from
+\(p_7T_6\equiv J_*\pmod {|T_7|}\). This counts only residue
+classes of the integral lift and requires no bound on its size.
+The probability is at most \(N^{4\zeta-b+o(1)}=o(1)\) by the
+value bound for the final leaf. Reversing the chain treats
+\(L_*\ne0\). This completes the proof.
+\end{proof}
+
+\subsection{Four paths from the middle leaf}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{esv:main}]
+A specified ordered chain has probability
+\[
+ \frac{1}{|\mathcal E|\deg(i)^2\deg(j)^2\deg(k)^2}
+                  \le N^{-1-7w+o(1)} .
+\]
+By Lemma~\ref{esv:heights}, at least \(N^{1+7w-o(1)}\) samples
+pass all tests. Some ordered choice of the five leaves therefore
+admits at least \(N^{7w-4-o(1)}\) ordered centre triples. These
+count original labels since the graph is simple. Take the coordinates
+\[
+  x=\left(t_1t_4/t_3,\ t_2t_4/t_3,\ t_6t_4/t_5,\ t_7t_4/t_5\right).
+\]
+Each entry, indexed by the corresponding outer edge \(e\), is
+congruent to \(V_{\ell_e}/V_{\ell_4}\) modulo \(q\). If its value
+is prescribed, the reduced denominator retains a divisor of \(B_4\)
+of size at least \(N^{b-o(1)}\), since the fourteen factors have
+pairwise gcds at most \(N^{o(1)}\). Divisor enumeration at the
+fixed leaf \(\ell_4\) gives at most \(N^{w-b+o(1)}\) original
+choices for \(j\). Each outer centre then has three fixed
+neighbours. Lemma~\ref{esv:one} bounds the choices of each by
+\(N^{w-a+o(1)}\). Taking the product yields the multiplicity
+bound \(N^{M_C+o(1)}\) for each of the four coordinates.
+
+Their exponent matrix has columns
+\[
+ e_1,\quad e_2,\quad -e_1-e_2,\quad \mathbf 1,\quad
+                      -e_3-e_4,\quad e_3,\quad e_4 .
+\]
+It is totally unimodular. After expansion along unit columns,
+the three remaining columns sum to zero and have all minors of
+order at most two in \(\{0,1,-1\}\). On dividing column \(e\)
+by \(T_e\), the row space is \(\mathcal R(T)\) by the three star
+sums and equality of dimensions. Hence Lemma~\ref{esv:heights}
+provides all the subspace bounds in Proposition~\ref{shj:general}.
+Apply that proposition with
+\((r,l,\rho,\mu,\omega)=(7,4,M_C,\mu_C,0)\).
+Its tests hold by \eqref{esv:tests} and \(\mu_C>\delta\), a
+contradiction. Both choices of tree have now been excluded under
+the assumption \(\mu_3\le0\).
+\end{proof}
+
+\begin{remark}
+At \(\gamma=1/6\), the parameters \(w=\alpha=a=b=2/3\) and
+\(\ell=c=E=g=0\) give \(Q+3b/4=2d\) and \(P_0=P_2=0\).
+These equalities explain the strict hypothesis of this estimate.
+They do not assert the existence of a saturated class at that point.
+\end{remark}

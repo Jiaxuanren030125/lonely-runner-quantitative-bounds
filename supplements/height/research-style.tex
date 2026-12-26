@@ -1,0 +1,54 @@
+% Shared typography for the supplementary research notes.
+\usepackage[a4paper,top=26mm,bottom=27mm,left=27mm,right=27mm,
+  headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem}
+\usepackage{xcolor,fancyhdr,graphicx}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{183248}
+\definecolor{accent}{HTML}{055E65}
+\definecolor{muted}{HTML}{425A6C}
+\definecolor{rulecolor}{HTML}{B6CAD0}
+\usepackage[unicode=true,bookmarksnumbered=true,colorlinks=true,
+ linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\urlstyle{same}
+\newcommand{\RunTitle}{Arithmetic structure in the Lonely Runner Conjecture}
+\newcommand{\TitleNote}[3]{%
+ \hypersetup{pdftitle={#2},pdfauthor={Jiaxuan Ren},pdfsubject={Independent research note, internal review}}
+ \thispagestyle{plain}
+ \noindent{\color{accent}\footnotesize\sffamily\bfseries LONELY RUNNER CONJECTURE\hfill #1}\par
+ \vspace{.5em}\noindent{\color{accent}\rule{\linewidth}{1pt}}\par
+ \vspace{1em}\noindent{\LARGE\bfseries\color{ink}#3\par}
+ \vspace{.75em}
+ \noindent{\large Jiaxuan Ren}\par
+ \smallskip\noindent{\small Independent research project \(\cdot\) University of California, Santa Barbara}\par
+ \vspace{.5em}\noindent{\small\color{muted}Research draft \(\cdot\) December 2026 \(\cdot\) Not peer reviewed}\par
+ \vspace{.6em}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}\RunTitle}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}J. Ren}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Independent research \(\cdot\) December 2026}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist{topsep=.3em,parsep=.2em,itemsep=.18em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2.5em}
+\interfootnotelinepenalty=10000
+\widowpenalty=7200
+\clubpenalty=7200
+\allowdisplaybreaks[2]
+\raggedbottom

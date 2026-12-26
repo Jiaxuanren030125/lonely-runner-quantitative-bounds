@@ -1,0 +1,446 @@
+\section{A first crossing at length four or more}\label{sec:long}
+
+\begin{proposition}\label{long:bound}
+In the setting of Section~\ref{sec:extraction}, suppose $w\le1/2$
+and choose an anchor maximizing $\theta_x$ as in
+Proposition~\ref{ext:first}. If the first
+crossing has length $m\ge4$, then saturation requires
+\[
+                         \gamma\le\frac{2}{3m-2}.
+\]
+In particular, when $\gamma>1/5$, the only possible
+first crossing has length three.
+\end{proposition}
+
+We use a tree with three leaves. Two arms of length $m-1$ share a
+root with an arm of length one. The two paths of length $m$ give
+rational numbers $U,W$. Fixing the anchor and the leaves fixes their
+residues, and the short arm gives their numerators a large common
+factor. We first give the counting lemma that uses this common factor.
+It also applies to the trees used for a crossing at length three.
+
+\subsection{Counting rational directions on a curve}
+
+\begin{lemma}\label{long:directions}
+Let $(U,W)$ range over pairs of nonzero rationals of polynomial
+height, written in lowest terms as $U=P/F$, $W=P'/F'$ with positive
+denominators. Suppose the pairs satisfy one nonzero rational
+polynomial equation of bounded total degree, possibly depending on
+$N$. Let $q=N^{s+o(1)}$ be a positive integer such that all $U$ are
+units in one residue class modulo $q$. Suppose for fixed nonnegative
+$A,C,\omega,a$ and one real $v$ of absolute value at most
+$N^{O(1)}$ that
+\begin{equation}\label{long:strip}
+\begin{gathered}
+ |P-vF|\le N^{A-\omega+o(1)},\qquad F\le N^{C+o(1)},\\
+ g=\gcd(P,P'),\qquad \min(g,|P|/g)\ge N^{a-o(1)} .
+\end{gathered}
+\end{equation}
+Put $B=A+C-\omega-s$. The number of distinct values of $U$ is at most
+\[
+                       N^{\max(0,B/2,B-a)+o(1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+We first explain the size of the parameter box for the directions
+$[P:F]$. If the common residue is $r$, the lattice
+\[
+        \Lambda=\{(p,f)\in\mathbb Z^2:p\equiv rf\pmod q\}
+\]
+has index $q$. We may also impose $d\mid p$ for a prescribed positive
+integer $d$ coprime to $q$, in which case the index is $qd$ by the
+Chinese remainder theorem. Initially $d=1$. Choose uniform upper
+bounds $L_1=N^{A-\omega+o(1)}$ and $L_2=N^{C+o(1)}$ in
+\eqref{long:strip}. Under the map
+\[
+                  (p,f)\longmapsto ((p-vf)/L_1,f/L_2)
+\]
+the lattice has covolume $qd/(L_1L_2)$ and the points lie in the
+square $[-1,1]^2$. If there is at most one direction we are
+done for this lattice. Otherwise take a shortest nonzero vector and
+complete it to a basis, reducing the projection of the second vector
+on the first to at most half the first length in absolute value.
+The shortest vector is primitive in the lattice. For the two lengths
+$\lambda_1,\lambda_2$ we have $\lambda_1\le\lambda_2$, and the sine
+of the angle is at least $\sqrt{3}/2$. Both lengths are bounded,
+since one of the given points is independent of the shortest vector
+and its perpendicular component is an integer multiple of that of
+the second basis vector.
+
+Returning to the integer coordinates gives two integral linear forms
+$L,M$ of polynomially bounded coefficients and determinant of absolute
+value $qd$. We can write
+\begin{equation}\label{long:box}
+ \begin{gathered}
+       (P,F)=(L(u,t),M(u,t)),\qquad \gcd(u,t)=1,\\
+       |u|\le S_1,\quad |t|\le S_2,\qquad S_1,S_2\ge1,\qquad
+       S_1S_2\ll L_1L_2/(qd).
+ \end{gathered}
+\end{equation}
+Indeed the two bounds can be taken to be constant multiples of
+$1/\lambda_1,1/\lambda_2$, respectively. Primitivity follows from
+$\gcd(P,F)=1$. The full lattice therefore gives at most
+$O(1+L_1L_2/(qd))$ directions, and for $d=1$ we will improve this
+count on curves of higher degree.
+
+We may assume the equation has integer coefficients of size
+$N^{O(1)}$ by the first assertion of Lemma~\ref{jac:gradient}.
+Factor the resulting polynomial over $\mathbb Q$ and take primitive integral
+factors. These still have polynomially bounded coefficients. Indeed,
+substitute different powers of one variable for the variables,
+using exponents $1,D+1$ for a degree bound $D$. Monomials of each
+factor and of the product remain distinct. For each univariate
+factor, its leading coefficient divides that of the product and its
+roots have polynomially bounded size by the elementary root bound.
+The coefficient claim follows by expanding the product of the
+linear factors. It suffices to count separately on each irreducible
+factor $\Phi(U,W)$. Write $h=\deg_W\Phi$.
+
+\paragraph{Degrees zero and one.}
+For $h=0$ there are only boundedly many $U$. For $h=1$ write
+\[
+                  W=\frac{A_0(P,F)}{C_0(P,F)}
+\]
+with coprime homogeneous integer forms of equal degree, excluding
+the boundedly many directions where the denominator vanishes.
+A zero numerator form gives no pairs. If $A_0(0,1)\ne0$, then
+$g\mid A_0(0,1)$, since $P'$ divides $A_0(P,F)$ and $F$ is coprime
+to $P$. Otherwise $P\mid A_0(P,F)$ and $C_0(0,1)\ne0$. From
+$P'C_0(P,F)=F'A_0(P,F)$ we obtain
+$|P|/g\mid C_0(P,F)$, hence $|P|/g\mid C_0(0,1)$.
+In either case $P$ has a divisor $d\ge N^{a-o(1)}$ of a fixed nonzero
+integer of polynomial size. Since $P$ is a unit modulo $q$, so is
+$d$. There are $N^{o(1)}$ choices of $d$. Applying the full lattice
+count with this extra condition gives at most
+$N^{\max(0,B-a)+o(1)}$ directions.
+
+\paragraph{Degree at least two.}
+Use \eqref{long:box} with $d=1$. We show that the number of
+directions is
+\begin{equation}\label{long:cover}
+               O_\epsilon\bigl(N^\epsilon(S_1S_2)^{1/h}\bigr)
+                        \qquad(\epsilon>0).
+\end{equation}
+Replacing $U$ by $L(u,t)/M(u,t)$ in $\Phi$ and clearing powers of
+$M$ gives a polynomial $\Psi(u,t,Z)$ homogeneous in $u,t$,
+with $Z$ standing for $W$. It is irreducible in
+$\mathbb Q(u/t)[Z]$ up to a scalar on the chart $t\ne0$, since
+the fractional linear change is invertible. The same holds on the
+other chart. The derivative with respect to $Z$ is coprime to
+this polynomial over the function field. Its resultant with
+$\Psi$ thus discards only boundedly many directions, after which
+$\partial_Z\Psi(u,t,P'/F')\ne0$.
+
+Set $Y=N^\epsilon(S_1S_2)^{1/h}$. Take sufficiently many distinct
+primes $p\ge Y$ of order $Y$, with their number a constant depending only on
+$\epsilon$ and the height and degree bounds. Such a list exists by
+successive applications of Bertrand's postulate. To each point assign
+one of these primes $p$ dividing neither $F'$ nor the numerator of
+$\partial_Z\Psi(u,t,P'/F')$. This is possible since their product is
+nonzero of polynomial size and each chosen prime is at least
+$N^\epsilon$. Use the chart $p\nmid t$ or, interchanging $u,t$, the
+chart $p\nmid u$. In the first chart put $\lambda=u/t$ and group
+by $(\lambda,Z)\bmod p$. There are at most $hp$ groups, since only
+simple roots of $\Psi(\lambda,1,Z)$ are used for each residue
+of $\lambda$.
+
+Fix a group and a point $(\lambda_0,Z_0)$ in it. On this group $Z$
+is a power series in $\lambda-\lambda_0$ with coefficients in
+$\mathbb Z_p$. Indeed substitute a series with constant term $Z_0$
+into $\Psi(\lambda,1,Z)$ and solve for each successive coefficient
+by dividing by the unit derivative at the chosen point. The series
+converges on $\lambda-\lambda_0\in p\mathbb Z_p$. Two roots in the
+same residue class for a given $\lambda$ coincide, since the
+divided difference is a unit.
+
+For a sufficiently large fixed $K$ put $J=(K+1)h$. Form the
+evaluation matrix on the group of the $J$ monomials
+\[
+             u^i t^{K-i}(P')^j(F')^{h-1-j},
+                    \qquad 0\le i\le K,\quad 0\le j<h .
+\]
+For $|P'|,F'\le N^{C'}$, every $J$-row determinant has absolute
+value at most
+\[
+                J!(S_1S_2)^{KJ/2}N^{C'(h-1)J}.
+\]
+Dividing each row by the unit $t^K(F')^{h-1}$ gives evaluations of
+integral power series. On expanding the determinant column by
+column, a nonzero term must use distinct powers of
+$\lambda-\lambda_0$, so the determinant is divisible by
+$p^{J(J-1)/2}$. This expansion can first be made modulo any fixed
+power of $p$. Since $(J-1)/h\ge K$, taking
+$\epsilon(J-1)/2>C'(h-1)+1$ makes this divisor larger than the
+upper bound for large $N$. All the determinants vanish.
+
+The group therefore satisfies a nonzero polynomial equation of
+degree at most $K$ in $\lambda$ and at most $h-1$ in $Z$.
+Its resultant in $Z$ with $\Psi(\lambda,1,Z)$ is nonzero by
+irreducibility and has bounded degree. There are only boundedly many
+directions in the group. Summing over both charts and the fixed
+list of primes proves \eqref{long:cover}. Taking $\epsilon$ arbitrarily
+small and using $h\ge2$ completes the proof.
+\end{proof}
+
+\subsection{Exponents at the first crossing}
+
+We now prove Proposition~\ref{long:bound}. Work with the saturated
+class of Section~\ref{sec:extraction}. Use the anchor position $x$
+of Proposition~\ref{ext:first} and order the two remaining positions
+so that
+\[
+ \begin{gathered}
+ a=\iota_{zx}\ge b=\iota_{yx},\qquad I=a+b,\qquad
+ d=2w-I,\qquad f=w-a,\qquad 0\le f\le d/2,\\
+ S=S_x=U_*-\rho_x,\qquad \omega=S-s_x\ge0,\qquad
+ \ell=\theta_y+\theta_z .
+ \end{gathered}
+\]
+Thus $b=w-d+f$. We keep this anchor even if $\omega>0$.
+Recall the gains from \eqref{ext:gains} and put
+\[
+ \begin{gathered}
+ G_y=w-(\iota_{xz}-b)_+,\qquad G_z=w-(\iota_{xy}-a)_+,\\
+ B_*=G_y+G_z,\qquad H_0=2w-B_*,\qquad F_0=B_*-I .
+ \end{gathered}
+\]
+Here $t_+=\max(t,0)$ and $F_0$ is the $F$ of
+\eqref{ext:crossing}. By \eqref{ext:crossing} and \eqref{ext:anchor},
+\begin{equation}\label{long:anchor}
+ H_0\ge0,\qquad F_0\ge\ell\ge0,\qquad d=H_0+F_0,\qquad
+ S\ge2+\gamma-\ell\ge2+\gamma-d .
+\end{equation}
+For an alternating path $i_0,\ldots,i_j$ the quantity
+$A_j=w+\sum_{l=1}^{j-1}G_{i_l}$ averages to
+$w+(j-1)B_*/2$ over the two starting sides. At the first crossing
+$m$ the larger value exceeds one, so \eqref{ext:path} bounds that
+value by $1+mI-S$. Both values at $m-1$ are at most one. Consequently
+\begin{equation}\label{long:cross}
+\begin{aligned}
+ mw-1-\gamma
+    &\ge \frac{m+1}{2}H_0+mF_0-\ell
+      \ge \frac{m+1}{2}d,\\
+ (m-1)w&\le 1+\frac{m-2}{2}H_0\le1+\frac{m-2}{2}d .
+\end{aligned}
+\end{equation}
+The last inequality on the first line uses $m-1\ge(m+1)/2$.
+Eliminating $w$ gives
+\begin{equation}\label{long:ranges}
+ \begin{gathered}
+    0\le d\le\frac{2(1-(m-1)\gamma)}{2m-1},\qquad
+    b\ge w-d>0,\\
+    (m-1)I\le 2-d,\qquad S-(m-1)I\ge\gamma .
+ \end{gathered}
+\end{equation}
+Indeed $m(w-d)\ge1+\gamma-(m-1)d/2>0$, and the bound on
+$(m-1)I$ follows from the second line of \eqref{long:cross}.
+
+\subsection{Two paths through the short arm}
+
+Take a tree with three arms meeting only at their root, of lengths
+$1,m-1,m-1$, with respective leaves $l_0,l_1,l_2$. Use
+Lemma~\ref{ext:trees} in the graphs of Lemma~\ref{ext:graphs}.
+In particular all incidence factors on distinct edges have pairwise
+gcds at most $N^{o(1)}$. Write $T_j$ for the product of
+$R(i\to i')$ towards the root along the arm starting at $l_j$.
+Both long leaves lie on side $y$. The choice of root and the
+orientations of the two ratios are as follows.
+\[
+\begin{array}{c@{\qquad}cc@{\qquad}cc}
+ \toprule
+ m & \text{root side}& \text{side of }l_0 & U & W\\
+ \midrule
+ \text{odd}  & y & z & T_0/T_1 & T_0/T_2\\
+ \text{even} & z & y & T_1/T_0 & T_2/T_0\\
+ \bottomrule
+\end{array}
+\]
+These orientations put the factor of the short edge on side $z$
+in both numerators.
+
+There are $N^{2+(2m-1)w+o(1)}$ labelled trees. Fix one actual anchor
+row and three actual leaf rows by averaging over at most $N^4$
+choices. We retain at least
+\begin{equation}\label{long:copies}
+                       N^{(2m-1)w-2-o(1)}
+\end{equation}
+different assignments of internal rows. For this anchor the modulus
+$q=X_x/d_0=N^{s_x+o(1)}$ is fixed. By \eqref{ext:units},
+$T_j\equiv V_{\rm root}/V_{l_j}\pmod q$. Thus $U,W$ are units
+with fixed residues even as the root varies. If $\omega>0$, both
+nonanchor terms in \eqref{ext:relation} attain exponent $U_*$, so
+\begin{equation}\label{long:width}
+ R(i\to i')=\frac{V_{i'}}{V_i}
+     \left(1+\frac{r_x X_x}{r_{i'}X_{i'}}\right)
+   =\frac{V_{i'}}{V_i}\bigl(1+O(N^{-\omega+o(1)})\bigr).
+\end{equation}
+The vertex ratios telescope, giving both $U$ and $W$ relative
+width at most $N^{-\omega+o(1)}$ around fixed ratios of leaf values.
+No width estimate is needed when $\omega=0$.
+
+Write $U=P/F$, $W=P'/F'$ as in Lemma~\ref{long:directions}, let
+$\epsilon_m$ be one for odd $m$ and zero for even $m$, and put
+\[
+       A=\frac{mI+\epsilon_m(a-b)}2,\qquad
+       C_1=\frac{mI-\epsilon_m(a-b)}2 .
+\]
+Then
+\begin{equation}\label{long:products}
+ |P|,|P'|=N^{A+o(1)},\qquad F,F'=N^{C_1+o(1)},\qquad
+                    \gcd(P,P')=N^{a+o(1)} .
+\end{equation}
+In fact the factors of a path product in its numerator are the
+incidences at the departing ends, and those in its denominator are
+the incidences at the arriving ends. Two successive edges contribute
+exponent $I$ to each. For odd $m$ the path has one extra departure
+on side $z$ and one extra arrival on side $y$. Cancellation removes
+only a factor of size $N^{o(1)}$, since there are a fixed number of
+incidences and their pairwise gcds are at most $N^{o(1)}$. The two
+numerators share exactly the short edge's $z$ factor up to these
+same losses. In particular $A-a\ge a$ since $m\ge4$.
+
+\begin{lemma}\label{long:multiplicity}
+The retained trees give at least $N^{\mu-o(1)}$ distinct values of
+$U$, where
+\begin{equation}\label{long:mu}
+                   \mu=(2m-1)w-2-(m-2)d-f .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Given $U$, recover the signed factors on the path joining $l_0$ and
+$l_1$, oriented from $l_0$ for odd $m$ and from $l_1$ for even $m$.
+There are $N^{o(1)}$
+possibilities, by enumerating the cancelled factor and applying the
+divisor bound to each of the two products. Starting from a known
+leaf, recover the $m-1$ internal rows one at a time. By
+Lemma~\ref{ext:trees}, each new row costs an exponent $w-a$ on
+side $z$ and $w-b$ on side $y$, since the factor at the arriving
+end is known. The last edge has both rows specified.
+
+The root is now known. Consequently $T_2$ has a fixed residue
+$V_{\rm root}/V_{l_2}\bmod q$. Before cancellation, the exponents of
+the numerator and denominator of $T_2$ sum to $(m-1)I$ and each is
+fixed by the orientation. For two candidates their cross difference
+is divisible by $q$ and has absolute value at most
+\[
+             N^{(m-1)I-\omega+o(1)}
+                     \le N^{s_x-\gamma+o(1)}=o(q).
+\]
+For $\omega>0$ this follows by multiplying \eqref{long:width} on
+the remaining arm, whose endpoint values are now fixed. For
+$\omega=0$ it follows by the triangle inequality. The exponent
+inequality is \eqref{long:ranges}. Thus $T_2$ is unique as a
+rational number. Factor it as above and recover the $m-2$ interior
+rows of this arm starting from $l_2$.
+
+In all, the unknown rows comprised $m-1$ on side $z$ and $m-2$
+on side $y$. For odd $m$ the first path contributes equally many
+of both sides, and for even $m$ the last arm does so. The total
+multiplicity exponent is at most
+\[
+          (m-1)(w-a)+(m-2)(w-b)=(m-2)d+f .
+\]
+Subtracting this from the exponent in \eqref{long:copies} proves
+the claim.
+\end{proof}
+
+\subsection{The projection and the final count}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{long:bound}]
+Suppose $\gamma>2/(3m-2)$. Define
+\[
+                 B=mI-S,\qquad \beta=(2m-1)I.
+\]
+The first exponent is the area exponent in
+Lemma~\ref{long:directions}. The second bounds the cost of all the
+primes at which one of $U,W$ fails to be a unit. Indeed each such
+prime divides at least one of the incidence factors on the tree.
+The product of the absolute values of all these factors is
+$N^{\beta+o(1)}$, counting the incidences of the short arm just once.
+
+We need the strict inequalities
+\begin{equation}\label{long:margins}
+                \mu>\max(0,B/2,B-a,\beta-2S).
+\end{equation}
+Using $I=2w-d$, $a=w-f$, $f\le d/2$, $S\ge2+\gamma-d$ and the
+lower bound on $w$ in \eqref{long:cross} gives
+\[
+\begin{aligned}
+ \mu &\ge \frac{(2m-1)\gamma-1}{m}
+                          +\left(2-\frac1{2m}\right)d>0,\\
+ 2\mu-B
+   &=(2m-2)w-4+(4-m)d-2f+S\\
+   &\ge \frac{(3m-2)\gamma-2}{m}
+                          +\left(2-\frac1m\right)d>0,\\
+ \mu-B+a&=S-2+2d-2f\ge\gamma .
+\end{aligned}
+\]
+For the last comparison in \eqref{long:margins} use instead the
+upper bound on $w$ in \eqref{long:cross}. It gives
+\[
+\begin{aligned}
+ \mu-\beta+2S
+   &=2S-(2m-1)w-2+(m+1)d-f\\
+   &\ge 2\gamma-\frac1{m-1}+\frac{m}{2(m-1)}d-f\\
+   &\ge 2\gamma-\frac1{m-1}+\frac{d}{2(m-1)}>0 ,
+\end{aligned}
+\]
+since $4/(3m-2)>1/(m-1)$ for $m>2$.
+
+Choose one witness for each distinct $U$ in
+Lemma~\ref{long:multiplicity}. Fix a real $\delta$ with
+\[
+                  \max(0,\beta-2S)<\delta<\mu .
+\]
+For each index take the forbidden integer $q|PFP'F'|$. For any
+auxiliary modulus $D\ge N^\delta$, keep the indices whose forbidden
+integers are coprime to $D$ and whose $U$ have one prescribed
+residue modulo $D$. If the resulting list is nonempty, $q,D$ are
+coprime. Apply Proposition~\ref{jac:projection} to this list with
+a single projection, the identity on $(U,W)$, no common parameters,
+$D_{B_0}=1$, $h=2$, $Q=s_x$, and auxiliary modulus $D$. Take the
+integer $A$ in \eqref{jac:local} to be $1$. The algebraic condition
+\eqref{jac:chart} is the identity. The unit and congruence conditions
+hold by construction, and \eqref{long:width} gives the relative
+width condition when $\omega>0$. The cost in \eqref{jac:local}
+sums to at least $-(\beta+o(1))\log N$ by the incidence product
+bound. The strict inequality needed for the projection is
+\[
+                    2s_x+\delta+2\omega=2S+\delta>\beta.
+\]
+Thus there is a nonzero equation in $U,W$ of degree at most a fixed
+$D_*$ for every such list, uniformly over the auxiliary moduli
+and residues. We can take $D_*\ge1$.
+
+Use the vector of all monomials of degree at most $D_*$ in $U,W$,
+of dimension $R_*=\binom{D_*+2}{2}$. Choose a positive integer $J$
+large enough that $\delta+(4R_*+1)\delta/J<\mu$. Apply
+Lemma~\ref{jac:erase} with products of $J$ primes from
+$[N^{\delta/J},2N^{\delta/J}]$. Each $U$ occurs just once, the list
+has polynomial size, and its forbidden integers have polynomial
+size and contain the reduced denominators of $U$. The exceptional
+count in that lemma is smaller by a fixed power of $N$ than the
+lower bound in Lemma~\ref{long:multiplicity}. We therefore obtain
+one nonzero polynomial equation on at least $N^{\mu-o(1)}$ distinct
+values of $U$. Only the original congruence modulo $q$ is needed
+from here on.
+
+If $\omega>0$, let $v$ be the fixed ratio of leaf values for $U$
+in \eqref{long:width}. Then $|v|=N^{A-C_1+o(1)}$ by
+\eqref{long:products}, so $|P-vF|\le N^{A-\omega+o(1)}$. If
+$\omega=0$, take $v=0$. In both cases \eqref{long:products} and
+$A-a\ge a$ verify the two divisor bounds in \eqref{long:strip}.
+Lemma~\ref{long:directions} applies with $C=C_1$, $s=s_x$ and
+\[
+                      A+C_1-\omega-s_x=mI-S=B .
+\]
+Its upper bound contradicts \eqref{long:margins}. This proves the
+asserted inequality for every $m\ge4$.
+
+In particular $m=4$ gives $\gamma\le1/5$ and $m=5$ gives
+$\gamma\le2/13$. Larger $m$ give still smaller upper bounds.
+For $w\le1/2$ the quantities at lengths one and two are at most
+$2w\le1$. Thus $\gamma>1/5$ leaves only length three.
+\end{proof}

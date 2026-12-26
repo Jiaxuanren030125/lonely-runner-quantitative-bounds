@@ -1,0 +1,471 @@
+\section{Switching the anchor on a common list of rows}\label{sec:sharp-switch}
+
+\begin{proposition}\label{shw:main}
+Assume \eqref{jac:joint}.  Consider a saturated class as in
+Section~\ref{sec:extraction}, with $\gamma=1/5$ in
+\eqref{ext:large-pair} and $w>1/2$.  For the anchor and ordering of
+Proposition~\ref{ext:high-anchor} one necessarily has
+\[
+ w=\alpha=a=b=\frac35,\qquad \ell=c=E=g=0,\qquad
+ s_x\ge Q=\frac{11}{5}.
+\]
+In particular the graph at this anchor has modulus
+$q\ge N^{11/5-o(1)}$.
+\end{proposition}
+
+The arguments for one star and two adjacent stars leave three
+possible values of $w$ at the endpoint.  For two of these values we
+will use the same original triples twice.  Fix rows in two positions
+and vary the third row.  Using each of the fixed rows as anchor gives
+two lists of products on the same set of labels.  We will show that
+almost all quadruples in each list lie in rational planes of small
+height, with the plane allowed to depend on the quadruple.
+Propositions~\ref{shp:main} and~\ref{shb:main} will rule out the
+simultaneous occurrence of these lists.
+
+\subsection{A second choice of anchor}
+
+We use the exponents of \eqref{ext:scales} and \eqref{ext:factors}
+on one saturated family with the six divisors of
+Lemma~\ref{ext:predictors}.  The weight and divisibility estimates,
+the graph construction and the path count \eqref{ext:directions}
+in Section~\ref{sec:extraction} are unchanged at $\gamma=1/5$.
+The positions $u,v,k$ in
+\eqref{ext:large-pair} stay fixed.  Recall
+\[
+ U_*=\max_i(s_i+\rho_i),\qquad E=\theta_v-\delta_v+\theta_k .
+\]
+Call a position $x$ admissible as an anchor if it satisfies
+\eqref{ext:usable}.  Two positions cannot both fail that inequality,
+as they would give opposite strict orderings of the two exponents
+between them.  Thus at least two positions are admissible.  Since
+at least two attain $U_*$, one admissible position attains $U_*$.
+
+For any admissible $x$ order the other positions $y,z$ so that
+$a=\iota_{zx}\ge b=\iota_{yx}$.  Write
+\[
+ \begin{gathered}
+ S_x=U_*-\rho_x=s_x+\omega,\qquad
+ \ell=\theta_y+\theta_z,\qquad c=c_{yx}+c_{zx},\\
+ d=a+b,\qquad \lambda=1-\alpha,\qquad g=w-\alpha,\qquad
+ Q=11/5-\ell+E .
+ \end{gathered}
+\]
+The ordering and the local parameters can change with the anchor.
+We claim that
+\begin{equation}\label{shw:input}
+ \begin{gathered}
+ 0<b\le a\le\alpha\le w\le1,\qquad d=2\alpha-\ell-c,\qquad
+ Q\le S_x\le1+2d-2w,\\
+ 2\lambda+\ell+2c+E+2g\le4/5,\qquad b\ge1/5+\lambda .
+ \end{gathered}
+\end{equation}
+Indeed, the argument of Proposition~\ref{ext:high-anchor} uses
+$s_x+\rho_x=U_*$ only to replace $S_x$ by $s_x$ in counting the
+products of paths of length two.  Keep $S_x$ in
+\eqref{ext:directions}.  At fixed anchor and leaves there are at
+most $N^{o(1)}(1+N^{2d-S_x})$ distinct products.  For each product
+the elimination of the middle vertex uses the actual modulus
+$q=X_x/d_0$.  The nonzero integer obtained by dividing the
+elimination identity by $q$ still supplies the unknown divisor of
+the anchor coefficient.  Recovery modulo the factor of size
+$N^{a+o(1)}$ uses \eqref{ext:usable} and the same gcd bounds as
+before.  Thus each product costs $N^{o(1)}$ choices of the middle
+row.  Comparing with the $N^{2+2w+o(1)}$ paths gives
+$2w\le1+(2d-S_x)_+$.  Since $2w>1$, this proves the upper bound
+on $S_x$.  The rest follows from \eqref{ext:anchor} and the
+algebra of \eqref{ext:high}.  These arguments use no strict
+inequality on $\gamma$ at $1/5$.
+
+\paragraph{The width at the real place.}
+In the one-star test of Lemma~\ref{top:criterion} we may use $S_x$
+in place of $Q$ even if $s_x<S_x$.  To see this, first take the
+graph of Lemma~\ref{ext:graphs} for this anchor.  The multiplicity
+and counting arguments of Lemma~\ref{ext:columns} use no lower
+bound on $s_x$.  After the rows have been fixed, every column has
+the same residues for all ratios $t_i/t_j$ modulo $q$.  If
+$\omega>0$, \eqref{ext:real} also gives
+\begin{equation}\label{shw:real}
+       \frac{t_i}{t_j}
+          =\frac{V_{y_i}}{V_{y_j}}
+            \bigl(1+O(N^{-\omega+o(1)})\bigr)
+\end{equation}
+uniformly over these columns.  Each tuple used in the proof of
+Corollary~\ref{jac:star} consists of such ratios, with the same
+choices of indices whenever the corresponding minor is active.
+Hence any two columns on which a projection is active satisfy the
+relative width condition of Proposition~\ref{jac:projection} for
+that projection.  This property passes to every sublist.
+
+In the last step of the proof of Corollary~\ref{jac:star}, apply
+Corollary~\ref{jac:cost} with the exponent $s_x$ for the finite
+modulus and retain $\omega$ at infinity.  For $h=r-k-1$ the left
+side of the strict test in \eqref{jac:uniform} becomes
+\[
+                h s_x+\delta+h\omega+\eta_k
+                       =hS_x+\delta+\eta_k .
+\]
+All auxiliary primes are still tested against the actual $q$.
+The removal and differentiation steps in
+Proposition~\ref{jac:descent} therefore work with $S_x$ in
+\eqref{jac:all}.  This proves the asserted form of the one-star
+test, including the case $\omega=0$ by the original argument.
+At this stage the graphs for different anchors can be chosen
+separately.  The limiting exponents come from the same family
+before any such graph is chosen.
+
+\subsection{The three endpoint cases}
+
+First take an admissible anchor attaining $U_*$.  From
+\eqref{shw:input} we have
+\[
+          d\ge6/5+c+E+2g,\qquad w\ge3/5 .
+\]
+If $w=3/5$, the bounds $a,b\le\alpha\le w$ force
+$a=b=\alpha=w$, and then $\ell=c=E=g=0$ and
+$S_x=s_x=11/5$.  Suppose henceforth that $w>3/5$.
+
+We first check that $\mu_3=2w-2+a>0$.  Otherwise the proof of
+Proposition~\ref{double:positive} applies with positive margins.
+In fact $\mu=3w+d-3>0$ in \eqref{double:sizes}.  The three
+identities following that display give
+\[
+ 2Q-3d\ge2/5,\qquad
+ 3b/4-(2d-Q)\ge1/30,\qquad
+ 3Q+\mu-5d\ge4/15 .
+\]
+The remaining two estimates there give
+\[
+ \begin{aligned}
+ 2Q+\mu+b-4d&\ge w-3/5>0,\\
+ \mu+b/3-(2d-Q)&\ge 2(w-3/5)/3>0 .
+ \end{aligned}
+\]
+Thus the choices in \eqref{double:margins} can all be made
+strictly.  The graph sampling and projections then give the same
+contradiction as in Section~\ref{sec:double}.
+
+Now use the tests $L_{r,k}$ of \eqref{top:tests}, initially with
+$Q=11/5-\ell+E$.  Put $A_*=a-d/2\ge0$.  By
+\eqref{top:identity} at $\gamma=1/5$,
+$L_{3,1}\ge L_{3,0}/12$.  Thus $L_{3,0}>0$ is impossible, and
+\eqref{top:nonpositive} gives $\lambda\le1/5$.  We have
+$L_{6,0}\ge6\lambda$.  If $L_{6,0}=0$, all of
+$\lambda,\ell,c,E,g,A_*$ vanish.  In that case take $r=7$.
+Then $\mu_7=1$ and $L_{7,0}=L_{7,5}=1/5$.  The tests are affine
+in $k$ for every $r\ge4$, and Lemmas~\ref{top:screen}
+and~\ref{top:criterion} allow any fixed $r$.  This rules out
+the equality $L_{6,0}=0$.
+
+Choose the least $r\in\{4,5,6\}$ with $L_{r,0}>0$.
+Since $L_{r-1,0}\le0$, \eqref{top:identity} and
+\eqref{top:margin} give
+\begin{equation}\label{shw:selection}
+ \begin{gathered}
+ \lambda\le\frac{1-(r-2)/5}{r-1},\qquad
+ \mu_r\ge2/5-(r-3)\lambda>0,\\
+ L_{r,r-2}=1/5-(r-3)\lambda+c+E+(r-1)g .
+ \end{gathered}
+\end{equation}
+The last expression is positive for $r=6$ and nonnegative for
+$r=4,5$.  A positive value contradicts the one-star test by
+affinity.  Equality requires $\lambda=1/5$ for $r=4$ or
+$\lambda=1/10$ for $r=5$, with $c=E=g=0$.  Substitution into
+$L_{r-1,0}\le0$ forces $\ell=A_*=0$ as well.  Thus
+\begin{equation}\label{shw:cases}
+      (w,r)=(4/5,4)\ \text{or}\ (9/10,5),\qquad
+      a=b=\alpha=w,\qquad \ell=c=E=g=0 .
+\end{equation}
+If $S_x>11/5$, using $S_x$ instead of $Q$ would make the final
+test strict as well.  Hence $S_x=11/5$.
+
+\paragraph{Checking the other position.}
+Keep $x$ fixed and name the remaining positions so that
+$\iota_{yz}\ge\iota_{zy}$.  This makes $z$ admissible.  Use
+\eqref{shw:input} now at $z$, with $a,b$ the larger and smaller of
+$\iota_{xz},\iota_{yz}$, $c=c_{xz}+c_{yz}$ and
+$\ell=\theta_x+\theta_y$.  At this point $\theta_x$ could still
+be positive.  We have $a+b\ge6/5$, $a\ge3/5$ and $b\ge6/5-w$.
+For $w=4/5$ it follows that $\mu_3\ge1/5$, and direct substitution
+gives
+\[
+ \begin{aligned}
+ L_{3,0}&=\ell/2+5c/2+2E+A_*,\\
+ L_{3,1}&=\ell/8+9c/8+E+A_*/4 .
+ \end{aligned}
+\]
+For $w=9/10$ we have $\mu_4\ge3/10$ and
+\[
+ L_{4,0}=\ell/2+7c/2+3E+A_*,
+ \qquad L_{4,2}=1/10+c+E .
+\]
+Here $A_*$ is computed at $z$.  In either case a positive value of
+any of $\ell,c,E,A_*$ would make every indicated test strict.
+The argument using \eqref{shw:real} allows this application even
+when $z$ does not attain $U_*$.  It also rules out $S_z>11/5$
+once $\ell=c=E=0$.
+
+Combining the vanishing of $\ell,c$ at both anchors, we obtain
+\begin{equation}\label{shw:common}
+ \begin{gathered}
+ \rho_i=\alpha=w,\qquad \theta_i=\delta_i=0
+                            \quad(i=x,y,z),\\
+ c_{yx}=c_{zx}=c_{yz}=c_{xz}=0,\qquad S_x=S_z=11/5 .
+ \end{gathered}
+\end{equation}
+Only these four divisor exponents will be used.  No lower bound
+$s_z\ge11/5$ is needed.
+
+\subsection{Two lists indexed by the same third rows}
+
+Return to the common family on which \eqref{shw:common} holds.
+For the remainder of this section use $H=N^w$ as the scale of a
+coefficient.  Set $X=X_x$, $Y=X_y$, $Z=X_z$ as in
+\eqref{ext:labels}.  These are positive integers of fixed polynomial
+size in $H$, pairwise coprime on each triple.  Each determines the
+original row in its position.  Choose the common sign of the three
+coefficients on each edge so that $B=r_y>0$, and put
+$A=-r_z$, $C=-r_x$.  From now on $C$ denotes this signed coefficient
+and $P,Q$ denote the two signed products
+\begin{equation}\label{shw:products}
+ \begin{gathered}
+ BY=AZ+CX,\qquad |A|,B,|C|=H^{1+o(1)},\\
+ P=AB,\qquad Q=CB,\qquad ZP+XQ=B^2Y .
+ \end{gathered}
+\end{equation}
+The pairwise gcds of $A,B,C$ are $H^{o(1)}$ by \eqref{ext:gcd}.
+The same bound holds for each coefficient against either of the
+two speed labels in the other positions.  If desired, it holds
+also against its own speed label after discarding a negligible
+fraction of edges.  Indeed for every $i$ there is some $j$ with
+$c_{ij}=0$ in \eqref{shw:common}.  Apply \eqref{ext:worst} with
+test integer $X_i$ and absorb $D_{ij}=H^{o(1)}$.  For each fixed
+positive threshold exponent this saves a fixed power, so we can
+let the threshold exponent decrease sufficiently slowly.
+
+Fix the exact values
+\[
+              d_X=\gcd(A,B),\qquad d_Z=\gcd(C,B)
+\]
+simultaneously on a saturated subfamily.  There are only $H^{o(1)}$
+possible pairs of values.  Here and below these choices may depend
+on $N$.  We can use the coefficients in \eqref{shw:products}
+directly, leaving the small divisors $D_{ij}$ in them.
+The two reduced fractions and their products of numerator and
+denominator are
+\begin{equation}\label{shw:fractions}
+ \begin{aligned}
+ t_X&=\frac{A/d_X}{B/d_X}\equiv\frac{Y}{Z}\pmod{X/d_X},
+          & T_X&=P/d_X^2,\\
+ t_Z&=\frac{C/d_Z}{B/d_Z}\equiv\frac{Y}{X}\pmod{Z/d_Z},
+          & T_Z&=Q/d_Z^2 .
+ \end{aligned}
+\end{equation}
+For example, \eqref{ext:relation} gives
+$\gcd(A,X)=\gcd(B,X)=d_X$.  Thus both entries of the first
+reduced fraction are units modulo $X/d_X$, also at primes shared by
+$d_X$ and $X/d_X$.  The same argument works at $Z$.  The estimate
+\eqref{shw:real} still holds for ratios in a common column, now
+with $V_{y_i}=Y_i$.  For example, if $\omega=S_z-s_z>0$, then
+$t_Z=(Y/X)(1-AZ/(BY))$ and $|AZ/(BY)|=N^{-\omega+o(1)}$.
+In each list the common scalar in \eqref{shw:fractions} leaves
+all linear subspaces containing a tuple of products unchanged.
+
+\paragraph{Uniform estimates at a fixed pair.}
+Call a pair $(X,Z)$ a root and let its list consist of all
+completions $Y$ in this family.  There is only one edge for each
+such label.  For every fixed $\nu,K>0$ there is $\eta>0$ such that
+\begin{equation}\label{shw:worst}
+ \sum_{X,Z}\ \max_{1\le D\le H^K}
+       \#\{Y:\gcd(ABC,D)\ge H^\nu\}\le N^{2+w-\eta}.
+\end{equation}
+The maximum is over integers, separately at each root.
+In the event being counted, at least one of $|A|,B,|C|$ has gcd
+at least $H^{\nu/3}$ with $D$.  For $A$ and $C$ use
+\eqref{ext:worst} with the ordered pairs $(z,x)$ and $(x,z)$,
+respectively.  In each case the divisor being removed is
+$H^{o(1)}$, so it suffices to test the quotient at threshold
+$H^{\nu/4}$.  Dividing the weight bound by the lower endpoint of
+the dyadic interval costs $N^{w+o(1)}$.  For $B$ enumerate the
+divisors of $D$ of size at least $H^{\nu/3}$ and use
+\eqref{ext:saturated} with the two fixed rows.  These estimates
+prove \eqref{shw:worst} after decreasing $\eta$ if necessary.
+
+Let $E_0=N^{2+w+o(1)}$ be the number of edges before pruning the
+roots.  Each root has at most $N^{w+o(1)}$ completions.  For fixed
+$\nu,K$, remove roots where the maximum in \eqref{shw:worst}
+exceeds $N^{w-\eta/2}$.  This removes at most
+$N^{2-\eta/2}$ roots and $o(E_0)$ edges.  Remove also roots with
+fewer than $E_0/(4N^2)$ completions, at a cost of at most $E_0/4$
+edges.  We can do this for a slowly growing initial segment of
+the tests $(\nu,K)=(1/j,j)$, $j\ge1$.  For each fixed segment
+of length $l$, start late enough that the first removals together
+cost at most $E_0/(l+1)$ and the proportion failing any single
+test at a surviving root is at most $1/l$.  The degree cutoff
+uses the same $E_0$ throughout.  We retain $N^{2+o(1)}$ roots,
+each with a list of length $m_*=H^{1+o(1)}$.  For every fixed
+$\nu,K>0$ we still have, with some $\sigma>0$,
+\begin{equation}\label{shw:local}
+ \max_{1\le D\le H^K}
+       \#\{Y:\gcd(ABC,D)\ge H^\nu\}\le H^{1-\sigma}
+\end{equation}
+uniformly at all retained roots, by taking a fixed $j$ with
+$1/j\le\nu$ and $j\ge K$.
+
+At these same roots there is a uniform $\Gamma=H^{o(1)}$ such
+that all but $o(m_*^2)$ ordered pairs of labels have
+\[
+                  \gcd(A_1B_1C_1,A_2B_2C_2)\le\Gamma .
+\]
+Indeed fix the first label and take $D=|A_1B_1C_1|$ in the last
+test of the segment.  This gives the pairwise bounds within each
+list of products.  On a single label the two products have the
+large common divisor $B$, with $\gcd(P,Q)=B\gcd(A,C)$.
+We also have
+\begin{equation}\label{shw:labels}
+ \begin{aligned}
+ \#\{Y:f\mid B\}&\le H^{1+o(1)}/f \qquad(f\ge1),\\
+ \max_t\#\{Y:T=t\}&\le H^{o(1)}\qquad(T=B,P,Q).
+ \end{aligned}
+\end{equation}
+The first bound is \eqref{ext:saturated}.  For the second, a
+specified nonzero product leaves only $H^{o(1)}$ possible positive
+divisors $B$, each of size $H^{1+o(1)}$.  Apply the first bound to
+each of them.  In particular all multiplicities here count
+original row labels.
+
+\subsection{Planes of small height at almost every root}
+
+The height of a rational subspace is the maximum absolute value
+of its primitive integral Pl\"ucker coordinates.
+We work with the two pairs $(w,r)$ in
+\eqref{shw:cases}.  All tuples at a root are ordered, with
+replacement.
+
+\begin{lemma}\label{shw:planes}
+Fix $\epsilon,\delta>0$ and take $T=P$ or $T=Q$.
+For some $\eta>0$, at most $N^{2-\eta}$ retained roots have
+at least a fraction $\delta$ of their $r$-tuples for which
+$(T_1,\ldots,T_r)$ lies in no rational two-dimensional linear
+subspace of height at most $H^{1+\epsilon}$.
+\end{lemma}
+
+\begin{proof}
+Take $T=P$.  If there is no power saving on the number of such
+roots, then on a subsequence there are $N^{2-o(1)}$ of them.
+Keep the full list at each of these roots.  In each list apply
+Lemma~\ref{top:screen} with $d=2w$, $b=w$, using
+\eqref{shw:labels} and the pairwise gcd bound just obtained.
+For $1\le k<r-2$ take exponents $\eta_k$ strictly below and
+sufficiently close to $kw/(r-2)$.  Discard the tuples with
+a large pairwise gcd or a $k$-plane in the orthogonal complement
+of height at most $N^{\eta_k}$ for one of these $k$.  This costs
+$o(m_*^r)$ tuples uniformly in the root.  We can also require
+distinct labels at the same cost.  Since $\delta$ is fixed,
+at least $\delta m_*^r/2$ tuples per root remain that have no
+plane as in the statement.  The primitive minors of an orthogonal
+complement are the complementary primitive minors up to signs.
+Thus for these tuples the height exponent at rank $r-2$ in the
+orthogonal complement can be taken to be
+\[
+                       \eta_{r-2}=w(1+\epsilon).
+\]
+The same assertions hold for the vector of products $T_X$ in
+\eqref{shw:fractions}.
+
+The number of tuples with their roots is at least
+$N^{2+rw-o(1)}$.  Fixing $X$ and the $r$ ordered labels
+$Y_1,\ldots,Y_r$ costs at most $N^{r+1}$ choices.  We therefore
+obtain at least $N^{rw-r+1-o(1)}$ distinct original columns $Z$
+on which all these restrictions hold.  Each ratio
+\[
+              t_{X,i}/t_{X,j}=\frac{A_iB_j}{B_iA_j}
+                      \qquad(i\ne j)
+\]
+has multiplicity at most $H^{o(1)}$ over these columns.
+Indeed the factor $|A_i|$ in the numerator loses at most
+$\gcd(A_i,B_i)\gcd(A_i,A_j)\le H^{o(1)}$ on reduction.
+The reduced numerator therefore has a divisor of size at least
+$H^{1-o(1)}$ dividing $|A_i|$.  There are $H^{o(1)}$ candidates
+for that divisor.  Now the two fixed rows are $X,Y_i$ and the
+missing row is $Z$, with coefficient $-A_i$.  Applying
+\eqref{ext:saturated} to each candidate proves the bound.
+
+Use Proposition~\ref{jac:descent} with the width modification
+proved above, taking $\rho=0$, $\mu=rw-r+1$ and $S_x=11/5$.
+The residues, units and width come from \eqref{shw:fractions}
+and \eqref{shw:real}.  For clarity, the margins at the unperturbed
+exponents $\eta_k=kw/(r-2)$ are
+\[
+ \begin{array}{c|c|c|cc}
+ w&r&\mu& L_{r,0}&L_{r,r-2}\\ \hline
+ 4/5&4&1/5&2/5&0\\
+ 9/10&5&1/2&3/10&0
+ \end{array}
+ \, .
+\]
+The intermediate margins are strictly positive by affinity in $k$.
+Our choice of $\eta_{r-2}$ raises the last margin by $w\epsilon$,
+and we can take the intermediate exponents sufficiently close to
+their upper limits to keep all margins strict.  This contradicts
+the projection criterion.  For $T=Q$ interchange $X$ and $Z$,
+using the second fraction of \eqref{shw:fractions} and
+$S_z=11/5$.  In particular, if $s_z<11/5$ it is
+\eqref{shw:real} that supplies the difference at every projection.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{shw:main}]
+We now exclude the two alternatives in \eqref{shw:cases} together.
+For both products apply Lemma~\ref{shw:planes} at
+$\epsilon=\delta=1/j$.  For each fixed $j$, the union of the two
+exceptional sets of roots is a vanishing fraction of the retained
+roots.  Taking $j$ to infinity sufficiently slowly, we can choose
+one root $(X,Z)$ for each $N$ such that in both lists a proportion
+$1-o(1)$ of the $r$-tuples lie in rational two-dimensional
+subspaces of height at most $H^{1+o(1)}$ and also pass the
+pairwise gcd test.  These tuples have distinct labels, since a
+repeated entry of absolute value $H^{2+o(1)}$ would fail that test.
+
+Apply Proposition~\ref{shp:main} to each of the two lists, using
+the size and multiplicity estimates in \eqref{shw:products}
+and \eqref{shw:labels}.  Its final assertion includes the case
+$r=5$, by projection onto four coordinates.  For each product
+we obtain $H^{o(1)}$
+integer boxes centred at zero covering all but $o(m_*)$ labels.
+Intersect the two covered sets of labels first.  Since the number
+of pairs of boxes is $H^{o(1)}$, some fixed pair covers at least
+$H^{1-o(1)}$ common labels $Y$.  In the notation of
+Proposition~\ref{shb:main}, choose one representation per label
+and write
+\[
+ \begin{gathered}
+ P=um+vn,\qquad Q=u'r+v's,\\
+ |m|\le M_1,\quad |n|\le M_2,\quad |r|\le M_3,\quad |s|\le M_4 .
+ \end{gathered}
+\]
+Here $m,n,r,s$ are local integer coordinates.  The half-lengths
+are at least one and the generators are nonzero integers.
+By \eqref{shp:bounds} we have
+\[
+ \begin{gathered}
+ M_1M_2,\ M_3M_4=H^{1+o(1)},\qquad
+ \max(\gcd(u,v),\gcd(u',v'))\le H^{o(1)},\\
+ \max(|u|M_1,|v|M_2,|u'|M_3,|v'|M_4)\le H^{2+o(1)} .
+ \end{gathered}
+\]
+
+Finally remove the labels for which any chosen coordinate is zero.
+For example, if $m=0$, then $P=vn$ and $|n|\le H^{1+o(1)}$,
+so $|v|\ge H^{1-o(1)}$.  At each such label $|v|$ divides $AB$.
+Apply \eqref{shw:local} at the original root with $D=|v|$,
+$\nu=1/2$ and $K=3$.  This removes at most $H^{1-\sigma}$
+labels for a fixed $\sigma>0$.  The bound allows the generator
+to be chosen after reading the list.  The other three coordinates
+are treated in the same way.  The remaining $H^{1-o(1)}$
+distinct positive integers $Y$ satisfy \eqref{shw:products},
+$\gcd(A,C)\le H^{o(1)}$ and the first bound of
+\eqref{shw:labels} for every positive divisor.  They meet all
+hypotheses of Proposition~\ref{shb:main}, which gives a fixed
+power saving, a contradiction.  Only $w=3/5$ remains, with the
+parameters established at the beginning of the classification.
+\end{proof}

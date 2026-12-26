@@ -1,0 +1,550 @@
+\section{Transferring coefficients along a path of centres}
+\label{sec:refined-trees}
+
+A coefficient on an internal edge occurs in the equations at both
+of its ends. We count all choices of that coefficient as we move
+from one centre to the next. The estimate for the last centre only
+needs to detect a solution. This permits up to seven centres in
+the argument below.
+
+\begin{proposition}\label{rtr:main}
+Assume \eqref{jac:joint} and the character sum estimate
+\eqref{erc:sum}. Use the hypotheses on triples and weights of
+Theorem~\ref{thm:triple}, allowing a lower bound
+$N^{2+\gamma-o(1)}$ on the largest reduced pair height of each
+triple for any fixed $\gamma\ge4/25$. Consider a saturated class
+as in Section~\ref{sec:extraction} with $w>1/2$.
+For the anchor and ordering of Proposition~\ref{ext:high-anchor},
+\[
+                         \mu_3=2(w-1)+a\le0 .
+\]
+\end{proposition}
+
+\subsection{The single-star tests at the new exponent}
+
+Throughout the proof take $\gamma=4/25$, decreasing the given
+lower bound if necessary. Suppose that $\mu_3>0$. We use
+\eqref{ctree:parameters}--\eqref{ctree:atoms} at this value of
+$\gamma$. Indeed the graph estimates in Lemma~\ref{ext:graphs}
+use the saturation and divisor bounds, and \eqref{ext:high}
+uses $w>1/2$ and the pair height in \eqref{ext:large-pair}.
+Fix one of the graphs with $|\mathcal E|=N^{1+w+o(1)}$ edges
+supplied by the averaging in Lemma~\ref{ext:graphs}. The anchor
+row $x$ and $d_0$ are fixed in this graph. We always use its full
+neighbourhoods. All positive degrees are $N^{w+o(1)}$.
+Write
+\begin{equation}\label{rtr:parameters}
+ \begin{gathered}
+ \zeta=w-a,\qquad 0\le\zeta\le\xi=w-b,\qquad
+ u=\zeta+\xi=2g+\ell+c,\\
+ d=a+b,\qquad Q=2+\gamma-\ell+E,\qquad
+ Q-d\ge 2+\gamma-2w>0 .
+ \end{gathered}
+\end{equation}
+
+Lemma~\ref{ctree:shift} and the proof of \eqref{ctree:heights}
+apply since $d=a+b$, $a\ge b>0$. In particular we may use the
+three-slot exponent $\nu_{3,1}=1$ in Lemma~\ref{top:criterion}.
+The last test at three slots is $\gamma+c+E+2g>0$, so $B_3\le0$
+in \eqref{ctree:single}. Take the smallest $p+1\ge4$ with
+$B_{p+1}>0$. This exists since $B_8\ge7\gamma-1>0$.
+As $B_p\le0$, \eqref{ctree:single} gives
+\[
+ \alpha\ge\frac{(p-1)(1+\gamma)}p,\qquad
+ \mu_{p+1}\ge\alpha-1+(p-1)\gamma\ge 7/75 .
+\]
+The tests for $p+1$ slots are affine in the rank, so
+$C_{p+1}\le0$. For $p=6$ the lower bound on $\alpha$ gives
+$C_7\ge(26\gamma-4)/6>0$, and for $p=7$ it gives
+$C_8\ge(37\gamma-5)/7>0$. Hence $p=3,4,5$.
+As in \eqref{ctree:range}, the inequalities $B_p,C_{p+1}\le0$
+give
+\begin{equation}\label{rtr:bands}
+ \frac{(p-1)(1+\gamma)}p\le w\le1-\frac{\gamma}{p-2},
+ \qquad \xi\le pw-(p-1)(1+\gamma).
+\end{equation}
+In particular $b\ge(p-1)(1+\gamma-w)\ge16/25$ and $\xi\le1/5$.
+We will work with these bounds throughout.
+
+\subsection{A count on each consecutive part of the path}
+
+Let $s\ge2$ be fixed. The centres $1,\ldots,s$ form a path
+starting on side $z$, with $m_i\ge3$ additional leaves at
+centre $i$. Set
+\begin{equation}\label{rtr:tree}
+ h=\sum_{i=1}^s m_i-1,\qquad e=h+s,\qquad
+ v_i=\begin{cases}b&i\text{ odd},\\a&i\text{ even}.\end{cases}
+\end{equation}
+There are $e$ edges. Draw the first centre with probability
+proportional to degree and then move along the path by drawing
+a uniform neighbour at each step. Given the path of centres,
+draw all leaves independently from the respective uniform
+neighbourhoods, with replacement. Each internal edge is uniform
+in $\mathcal E$. Given any one centre, its preceding and following
+neighbours, when present, are independent and uniform by the
+transition law and its reversal. The leaves at that centre have
+the same law and are independent of those neighbours.
+
+Index the signed products $T_i$ of \eqref{ctree:edge} by edges.
+Use the space $\mathcal R$ of \eqref{ctree:space} for this tree.
+A leaf column of $E_0$ is the unit vector of its centre and an
+internal column is the sum of the unit vectors at its ends.
+We have $\dim\mathcal R=h$.
+As in Section~\ref{sec:character-trees}, admissibility means that
+all pairwise gcds of the edge products are at most
+$\Gamma=N^{o(1)}$. Take $\Gamma$ large enough for the tests of
+Lemma~\ref{ext:graphs}. Testing the new factors against each
+earlier product and avoiding the bounded number of previously
+used labels gives admissibility and distinct original rows with
+probability $1-o(1)$. By the preceding marginal laws we may also
+require \eqref{ctree:heights} on every fixed subset of at least
+two edges of each star. These exclusions are made under the
+original sampling law.
+
+For any interval $I$ of consecutive centres write
+\[
+        c(I)=\sum_{i\in I}(m_i-1)-1,\qquad
+        t_*=\frac{\sum_i v_i}{h-s}.
+\]
+The following conditions include equality on the whole path.
+\begin{equation}\label{rtr:conditions}
+ (m_i-2)t_*<b\quad(1\le i\le s),\qquad
+ c(I)t_*\le\sum_{i\in I}v_i\quad(|I|\ge2).
+\end{equation}
+
+\begin{lemma}\label{rtr:screen}
+Suppose \eqref{rtr:conditions} holds and $0<t<t_*$ is fixed.
+With probability $1-o(1)$ every rational $k$-plane
+$P\subseteq\mathcal R$, $0\le k<h$, satisfies
+$H(P)\ge N^{\eta_k-o(1)}$, where
+\begin{equation}\label{rtr:eta}
+ \eta_k=kt\quad(0\le k\le h-s),\qquad
+ \eta_{h-j}=(s-j)d+jb\quad(1\le j<s).
+\end{equation}
+The height is the largest absolute primitive minor as in
+\eqref{top:lattice}.
+\end{lemma}
+
+\begin{proof}
+Put $R=N^t$. First we exclude nonzero integral vectors of maximum
+norm at most $R$ in $\mathcal R$. Fix a path of centres whose
+internal products have pairwise gcds at most $\Gamma$.
+The leaves at different centres are still independent, with
+the full laws of \eqref{ctree:atoms}.
+
+\paragraph{A step with a prescribed incoming term.}
+Consider a consecutive run of internal edges with nonzero
+coefficients. At a centre $i$ before its last centre, write $D$
+for the outgoing signed product and $X_1,\ldots,X_{m_i}$ for
+the products on the leaves. The incoming term $K$ is zero at
+the start of the run. Later it has the form $\lambda'D'$ with
+$D'$ the preceding internal product and $1\le|\lambda'|\le R$.
+Count the integer solutions of
+\[
+       K+\sum_{\nu=1}^{m_i} n_\nu X_\nu+\lambda D=0,\qquad
+       |n_\nu|\le R,\qquad 1\le|\lambda|\le R .
+\]
+Set the count to zero if any $\gcd(X_\nu,D)>\Gamma$. Uniformly
+for the incoming terms just specified, the expected count is
+at most
+\begin{equation}\label{rtr:step}
+                       R^{m_i-1}N^{-v_i+o(1)} .
+\end{equation}
+
+Indeed, when at least two leaf coefficients are nonzero, choose
+two such positions, expose the other leaves and enumerate their
+$O(R^{m_i-2})$ coefficient choices. Modulo $|D|$, the remaining
+two coefficients must satisfy a shifted congruence. By
+\eqref{ctree:collision} and Cauchy--Schwarz, their expected
+number of choices is at most $RN^{-v_i+o(1)}$. This is a count
+of all coefficient pairs, since the two functions in the scalar
+product sum over the coefficients. Either sign reflects a function
+and the shift translates one. In particular the estimate also
+applies for $v_i=a$ when $d<2a$, since $d-v_i=b\ge t$.
+The integer equation determines at most one $\lambda$ for
+each choice.
+
+If exactly one leaf coefficient is nonzero, enumerate $\lambda$.
+A zero value of $-K-\lambda D$ is impossible in this case.
+Any nonzero value has polynomial size and $N^{o(1)}$ signed
+factorizations, giving total expected count at most
+$RN^{-v_i+o(1)}$. If all leaf coefficients vanish, the start
+of a run is impossible. At a later centre we would need
+$|D|/\gcd(D,D')$ to divide $\lambda'$, which is impossible
+since $d>t$. This proves \eqref{rtr:step}.
+
+\paragraph{The end of a run.}
+Suppose a maximal run connects the centres in $I=[l,r]$,
+$l<r$. Expose the leaves in this interval from left to right.
+For each solution on the exposed prefix, the next leaves are
+fresh draws. Apply \eqref{rtr:step} to each such prefix and sum
+the conditional expectations. This uses linearity even when
+several prefixes prescribe the same incoming term. At $r$ the
+incoming term is nonzero and the outgoing term is zero.
+Lemma~\ref{ctree:shift} bounds the probability of a solution
+with admissible leaves there by $R^{m_r-2}N^{-v_r+o(1)}$.
+Thus the probability of an admissible solution on this run is at most
+\[
+ \left(\prod_{i=l}^{r-1}R^{m_i-1}N^{-v_i+o(1)}\right)
+      R^{m_r-2}N^{-v_r+o(1)}
+   =N^{tc(I)-\sum_{i\in I}v_i+o(1)}=o(1).
+\]
+We can ignore all other runs and sum over the finitely many
+possible intervals. If every internal coefficient vanishes,
+some leaf list has a nonzero homogeneous relation. Its probability
+together with admissibility is $o(1)$ by Lemma~\ref{ctree:shift}
+and $(m_i-2)t<b$. The bounds are uniform over the specified
+paths of centres. Averaging and adding the original exclusions
+proves the asserted absence of short vectors with probability
+$1-o(1)$.
+
+As in Lemma~\ref{ctree:screen}, the open ball of radius $R/2$
+in the real span of $P$ injects into the quotient by
+$P\cap\mathbb Z^e$. Its volume gives $H(P)\gg R^k$.
+
+\paragraph{The last ranks.}
+Project first onto the leaves at centre $1$ and its outgoing edge.
+At centre $i$ project the kernel left from the previous step
+onto its leaves and outgoing edge, using just the leaves at $s$.
+The incoming coefficient has already been set to zero. Thus each
+image lies in the corresponding star relation space and the
+maximum ranks are $m_1,\ldots,m_{s-1},m_s-1$, with sum $h$.
+The heights multiply as lower bounds by the block triangular
+minor argument of Lemma~\ref{ctree:screen}. A full part contributes
+exponent $d$ by its primitive normal. A part one rank below full
+contributes at least $b$ by \eqref{ctree:heights}. For a loss of
+$j_i\ge2$ ranks we lose at most $d\le j_i(d-b)$ in the exponent.
+Summing gives $sd-j(d-b)$ when $k=h-j$, as required.
+\end{proof}
+
+\subsection{Reference paths and missing centres}
+
+Let $\Delta_i$ be the graph degree of centre $i$, and let $p_i$
+be its degree in the path of centres. A specified ordered sample
+has probability
+\[
+     |\mathcal E|^{-1}\prod_i\Delta_i^{-(m_i+p_i-1)}
+                   =N^{-1-ew+o(1)} .
+\]
+Keep the samples satisfying the preceding exclusions and
+Lemma~\ref{rtr:screen}. There are at most $N^{h+1}$ ordered
+leaf lists. Fix one leaving $N^{M-o(1)}$ or more distinct
+ordered tuples of original centres, where
+\begin{equation}\label{rtr:list}
+                            M=ew-h .
+\end{equation}
+The simple graph and these labels determine the sample.
+
+Use the monomials $Y$ of an integral basis of $\ker_{\mathbb Z}E_0$
+as in Section~\ref{sec:character-trees}. They have fixed residues
+modulo $q$ because the centre labels cancel. At step $k<h$ suppose
+the current list of at least $N^{M-o(1)}$ tuples satisfies $k$
+equations in $Y$ of bounded degree with integral coefficients of
+polynomial size. Let $G$ be their matrix of logarithmic gradients
+in the edge fractions, of rank $k$ throughout the list.
+Then $E_0G^{\mathsf T}=0$ and
+$P$ in \eqref{ctree:plane} lies in $\mathcal R$.
+We need a coordinate $U$ of a reference projection whose
+multiplicity among the original tuples is at most $N^{\rho+o(1)}$.
+Write $\mu=M-\rho$.
+
+The leaf selection in Section~\ref{sec:character-trees} applies
+for any fixed $s$. In detail, the internal columns of $E_0$
+together with any leaf are an integral basis. Thus deleting the
+internal columns of $G$ leaves $G_{\rm leaf}$ of rank $k$ even
+if one more leaf column is removed. A rank drop would give a
+nonzero vector in the row space of $G$ supported on independent
+columns of $E_0$. Let the rows of $Z$ be a basis of the right
+kernel of $G_{\rm leaf}$. Its rank is $h+1-k\ge2$. One row can
+be the alternating signs on the groups of leaves, obtained by
+the alternating sum of the rows of $E_0$. All columns are nonzero.
+
+Extend two independent columns of $Z$ to a column basis. Its
+complement among the leaves gives a $k$-set $B_0$ with
+$D_{B_0}=\det G_{B_0}\ne0$, since projection of the right kernel
+onto the basis positions is injective. Use the internal columns
+and the first chosen leaf as pivots. The free coordinate for
+the second chosen leaf gives the alternating product $U$ on the
+path between the two. Its reduced denominator divides
+$\prod_i|T_i|$. A prescribed value recovers the fractions along
+the path up to $N^{o(1)}$ possibilities. Indeed the cancelled
+factor divides the product of the cross gcds, so we may restore
+it and enumerate signed factorizations as before. Starting at
+a fixed leaf, the cost in the exponent for each new centre on
+side $z$ is $\zeta$, and on side $y$ it is $\xi$, by
+\eqref{ext:divisibility}. At a given step we fix the path and
+pivot choices on a most frequent sublist. There are only finitely
+many choices, so the lower bound with exponent $M$ persists.
+
+\paragraph{A path through all centres.}
+If the two end groups of leaves offer an independent pair in $Z$,
+choose it. With $r=\lceil s/2\rceil$ there are $r$ centres on
+side $z$, so we can use
+\begin{equation}\label{rtr:long}
+          \rho=r\zeta+(s-r)\xi,\qquad
+          \mu=h(w-1)+ra+(s-r)b .
+\end{equation}
+We use the heights of \eqref{rtr:eta} in this case.
+
+\paragraph{When the end groups give no independent pair.}
+All their columns in $Z$ are parallel. After multiplication by
+their alternating signs they are equal. This case requires $s\ge3$,
+since $Z$ has rank at least two. Let $J$ consist of the $m_1+m_s$
+end leaf edges and the $s-1$ internal edges. The signed differences
+of the end leaf unit vectors span a space of dimension $m_1+m_s-1$
+in the row space of $G_{\rm leaf}$. They lift uniquely to the row
+space of $G$ with support on $J$. As $(E_0)_J$ has rank $s$,
+they fill its entire kernel of dimension $|J|-s=m_1+m_s-1$.
+Dividing the columns by $T_i$ gives
+\begin{equation}\label{rtr:kernel}
+ P\cap\mathbb Q^J
+     =\ker_{\mathbb Q}\big((E_0)_J\operatorname{diag}(T_i:i\in J)\big),
+\end{equation}
+with zero extension outside $J$.
+
+Each column of $(E_0)_J$ can be avoided by some nonzero maximal
+minor. For a leaf take the internal edges and a different leaf.
+For an internal edge take the other internal edges and one leaf
+at each end. The two components then each have a leaf unit
+vector. In either case the unweighted determinant is $\pm1$.
+Every nonzero maximal minor of the weighted matrix has size
+$N^{sd+o(1)}$. At a prime $p'$ choose a minor avoiding an edge
+of largest $\nu_{p'}(T_i)$ in $J$. Its valuation is at most the
+sum of the remaining valuations, bounded in turn by
+\[
+           \sum_{i<j,\ i,j\in J}\min(\nu_{p'}(T_i),\nu_{p'}(T_j)).
+\]
+Thus the common divisor of all maximal minors divides the product
+of the pairwise gcds and is $N^{o(1)}$. By complementary minors
+the kernel in \eqref{rtr:kernel} has height at least $N^{sd-o(1)}$.
+It is the kernel of projection of $P$ onto the other leaves, so
+the height product argument gives the same lower bound for $P$.
+At this step we may use
+\begin{equation}\label{rtr:short}
+                         \eta_k=sd .
+\end{equation}
+
+Some leaf at an interior centre gives a column independent of
+the common end direction. Choose the farther end and pair one
+of its leaves with this leaf. Their path visits at least
+$z_*=\lfloor s/2\rfloor+1$ centres. Each costs at most $\xi$
+in the exponent. Recover all other centres in succession from
+known neighbours, paying at most $w$ each by the degree bound.
+Counting only $z_*$ of the path centres at cost $\xi$, we get
+\begin{equation}\label{rtr:mass}
+                     \mu\ge(h+z_*)w-h-z_*\xi .
+\end{equation}
+The same bound holds for \eqref{rtr:long}.
+
+\paragraph{Three centres with three leaves each.}
+For $s=3$ and $m=(3,3,3)$ we need a stronger estimate than
+\eqref{rtr:mass}. When the path misses an end, it visits two
+centres at total cost $u$. The missing centre lies on side $z$
+and has three fixed leaves on side $y$. Form the list of
+distinct original labels $z$ that occur at this end in our
+retained samples. Each such label gives one column of three
+fractions. All ratios have their prescribed residues modulo $q$
+by \eqref{ctree:edge}. For any two of the leaves the multiplicity
+of a rational ratio is at most $N^{\zeta+o(1)}$ by the same
+path count through $z$ alone. Each column already satisfies
+the rank-one bound $N^{b-o(1)}$ from \eqref{ctree:heights}
+on its three leaf edges. This bound was imposed before fixing
+the leaves, with the slack tending to zero sufficiently slowly.
+
+Consequently the number of possible missing labels is at most
+$N^{\Lambda+o(1)}$, where
+\begin{equation}\label{rtr:missing}
+                 \Lambda=\zeta+\max(0,3d-2Q,2d-Q-b).
+\end{equation}
+Indeed, if a list of size greater than $N^{\Lambda+\epsilon}$
+existed along a subsequence for some fixed $\epsilon>0$, apply
+Proposition~\ref{jac:descent} with three slots, multiplicity
+exponent $\zeta$, height exponent $\eta_1=b$ and margin
+$\mu'=\Lambda-\zeta+\epsilon/2$. Its inequalities are
+$2Q+\mu'>3d$ and $Q+\mu'+b>2d$. All entries are units modulo
+$q$ and all integer data have polynomial size. This contradicts
+the proposition. Selecting one offending list on the subsequence
+also proves uniformity over choices of the fixed leaves.
+
+Counting the two visited centres first, we can therefore take
+$\rho=u+\Lambda$. Since $M=11w-8$, the three alternatives give
+\begin{equation}\label{rtr:exceptional}
+ \mu\ge\min\{11w-8-3\xi,\ 2w-2+4\gamma,\ 8w-6+\gamma-2\xi\}.
+\end{equation}
+For the first use $\zeta\le\xi$. The second follows from
+\[
+ M-u-\zeta-3d+2Q=4w-4+a+2\gamma+2(u-\ell+E)
+                        \ge2w-2+4\gamma ,
+\]
+using $a\ge b\ge2(1+\gamma-w)$ for $p=3$.
+The third follows from $M-u-\zeta-2d+Q+b=8w-8+Q$ and
+$\ell\le2\xi$. The path through all three centres satisfies
+the first bound directly. We use this tree only for $p=3$.
+
+\subsection{The rank inequalities}
+
+We recall why the test \eqref{ctree:test} takes precisely the
+same form for this tree. At step $k$ we need
+\begin{equation}\label{rtr:test}
+         \mu=M-\rho>0,\qquad
+         L_k=(h-k)Q+\mu+\eta_k-(e-k)d>0 .
+\end{equation}
+Given an active $k$-set $B$ with $D_B\ne0$, the columns of
+$E_0$ outside $B$ have rank $s$, since otherwise a nonzero
+row combination of $E_0$ supported on $B$ would be annihilated
+by $G$. Every nonzero square minor of $E_0$ is $\pm1$ by the
+bipartite sign change and column expansion used in
+Section~\ref{sec:character-trees}. The pivot construction thus
+gives an integral basis on the complement of $B$, extended by
+zero on $B$, and a tuple $x^B$ of $h-k$ monomials of $Y$.
+
+In the proof of Proposition~\ref{jac:projection} the required
+identity is \eqref{jac:chart}. The verification following
+\eqref{ctree:test} applies with the present $s$. In fact over
+the field generated by the coefficients the $k$ gradients
+give independent relations on the logarithmic differentials
+of $Y$. If $x^{B_0}$ is algebraically independent, they span
+all the relations. Appending the exponent rows for $x^B$ to
+$G$ gives determinant $\pm D_B$ in the integral kernel basis,
+by deleting the $s$ pivots and expanding the identity block.
+This gives the required ratio $\pm D_B/D_{B_0}$. The active
+projections are units with fixed residues modulo $q$.
+All primes of nonunits in $x^B$ divide some $T_i$ outside $B$.
+The minors of $P$ are $D_B/\prod_{i\in B}T_i$, so
+Corollary~\ref{jac:cost} gives cost at most
+$((e-k)d-\eta_k+o(1))\log N$.
+
+Choose $0<\delta<\mu$ retaining strictness in \eqref{rtr:test}
+with $\delta$ in place of $\mu$. Fix the forbidden integer
+\[
+       q\prod_i|T_i|\cdot
+       \big|\operatorname{num}(D_{B_0})\operatorname{den}(D_{B_0})\big|
+\]
+at each original tuple before choosing auxiliary primes. It has
+polynomial size and excludes all denominator primes of $U$.
+At allowed primes the edge fractions are units, all $D_B$ are
+integral and $D_{B_0}$ is a unit. By \eqref{jac:uniform}
+we first obtain a uniform degree bound in a single auxiliary
+residue class of $U$ with modulus at least $N^\delta$. With
+$R_*$ the resulting number of monomials including the constant,
+choose $J_*$ so that $\delta+(4R_*+1)\delta/J_*<\mu$.
+Lemma~\ref{jac:erase} gives one equation on at least
+$N^{M-o(1)}$ original tuples. If $k<h-1$,
+Lemma~\ref{jac:gradient} supplies a new equation with a
+nonvanishing partial derivative on a fixed fraction. The
+independent exponent rows of $x^{B_0}$ give a nonzero gradient
+in the edge variables which vanishes on $B_0$. It is therefore
+independent of the previous gradients. Clearing negative powers
+in $Y$ preserves this property at zeros. If $k=h-1$ there are
+boundedly many possible values of $U$, contradicting $\rho<M$.
+All choices of paths and auxiliary parameters can be made anew
+at each step.
+
+When using \eqref{rtr:short} we have
+$L_k=(h-k)(Q-d)+\mu$. For \eqref{rtr:long} temporarily use
+$\eta_k=kt_*$ up to rank $h-s$ and denote the resulting
+margins by $L_k^*$. They are affine over these ranks. With
+$r=\lceil s/2\rceil$, their endpoints and the last ranks satisfy
+\begin{equation}\label{rtr:tests}
+\begin{aligned}
+ L_0^*&\ge h(1+\gamma)-(h+s)w,\\
+ L_{h-s}^*&=s(Q-d)+h(w-1)\\
+           &\ge s(2+\gamma)-h+(h-2s)w,\\
+ L_{h-j}&\ge j(2+\gamma)-h+(h+s-3j)w\\
+        &\hspace{15mm}-(s-r+(r-j)_+)\xi
+                                      \qquad(1\le j<s).
+\end{aligned}
+\end{equation}
+The first line drops $(h+s)u-\rho-h\ell+hE\ge0$.
+In the second, $ra+(s-r)b+(h-s)t_*=sd$.
+In the last, use \eqref{rtr:eta} and $Q\ge2+\gamma-u$.
+The correction to the terms in $w$ and $\gamma$ is then
+$(j-r)\zeta-(s-r)\xi$, which gives the stated bound.
+
+\subsection{The twelve intervals}
+
+\begin{proof}[Proof of Proposition~\ref{rtr:main}]
+Choose the tree from the table below. Each interval $[L,H]$
+is closed and each decimal denotes its exact rational value.
+The rows for $p=3,4,5$ cover the three ranges in
+\eqref{rtr:bands}, respectively. The entries of $m$ are in
+order along the path. To check \eqref{rtr:conditions}, put
+\[
+ \begin{aligned}
+ A&=\min_i\{b-(m_i-2)t_*\},\\
+ B&=\min_{2\le |I|<s}\left\{\sum_{i\in I}v_i-c(I)t_*\right\},
+ \end{aligned}
+\]
+where $I$ runs over intervals. A dash means there is no such $I$.
+For the whole path $c(I)=h-s$ gives equality by definition.
+The last two columns are integer lower bounds.
+\begin{equation}\label{rtr:choices}
+\begin{array}{c|c|c|r|r|r|r}
+ p &[L,H]&m&s&h&10^3 A&10^3 B\\ \hline
+ 3 &[58/75,.825]    &3,3             &2& 5&171&\text{--}\\
+ 3 &[.825,.84]      &3,3,3           &3& 8&216&128\\ \hline
+ 4 &[.87,.882]      &4,3,3,3,4       &5&16& 58&151\\
+ 4 &[.882,.89]      &4,3,4           &3&10& 92&231\\
+ 4 &[.89,.895]      &4,3,4,3,4       &5&17& 99& 49\\
+ 4 &[.895,.901]     &4,4             &2& 7&105&\text{--}\\
+ 4 &[.901,.906]     &4,4,3,4,4       &5&18&131& 58\\
+ 4 &[.906,.91125]   &4,4,4           &3&11&145& 93\\
+ 4 &[.91125,.918]   &4,4,4,4,4       &5&19&152& 51\\
+ 4 &[.918,.92]      &4,4,4,4,4,4,4   &7&27&156& 36\\ \hline
+ 5 &[.928,.9365]    &5,4,4,4,5       &5&21& 39&111\\
+ 5 &[.9365,71/75]   &5,5             &2& 9& 81&\text{--}
+\end{array}
+\end{equation}
+Here are the arithmetic rules for the table. Set
+\[
+        b_0=(p-1)(1+\gamma-H),\qquad X=H-b_0 .
+\]
+Then $b\ge b_0$, $1\le a/b\le H/b_0$ and $\xi\le X$.
+Every expression in the two minima is homogeneous linear in
+$a,b$. With $b=b_0$ evaluate at $a=b_0,H$, take the smaller
+value and round down after scaling by $10^3$. Positivity at
+both ends permits scaling by $b/b_0\ge1$. For example, when
+$h=27$ one has $b_0=.72$, $H=.92$ and $t_*=(4b+3a)/20$.
+The smallest proper interval margin is $.036$ at $a=b=.72$
+on either six-centre interval.
+
+For the next table use \eqref{rtr:mass}, or
+\eqref{rtr:exceptional} when $h=8$, with $w=L$ and $\xi=X$.
+For the three bounds in \eqref{rtr:tests} use $w=H$ in the
+first and $w=L$ in the others, since $h-2s$ and $h+s-3j$
+are positive in every row. Use $\xi=X$ in the last bound.
+Its minimum over $j=1,\ldots,s-1$ occurs at $j=s-1$ in
+all rows, as one can also check at $1,r,s-1$ by piecewise
+linearity. The table records lower bounds. The column for $\mu$
+applies to both path choices. The other columns are for the path
+through all centres.
+\begin{equation}\label{rtr:margins}
+\begin{array}{r|c|c|c|c}
+ h&\mu& L_0^*& L_{h-s}^*&\min_{1\le j<s} L_{h-j}\\ \hline
+  5&31/300    &1/40    &7/75    &59/600\\
+  8&29/100    &1/25    &13/100  &49/200\\
+ 16&193/500   &19/500  &1/50    &187/500\\
+ 10&53/125    &3/100   &1/125   &207/500\\
+ 17&1/2       &3/100   &3/100   &17/50\\
+  7&807/1000  &11/1000 &1/200   &203/500\\
+ 18&489/1000  &21/500  &1/125   &263/1000\\
+ 11&56/125    &1/400   &1/100   &403/1000\\
+ 19&943/2000  &1/125   &1/800   &191/1000\\
+ 27&329/500   &1/25    &27/500  &6/125\\
+ 21&2289/2000 &11/1000 &1/125   &547/1000\\
+  9&6689/6000 &2/75    &1/400   &419/750
+\end{array}
+\end{equation}
+
+Finally take $t=t_*-10^{-5}$ in Lemma~\ref{rtr:screen}.
+This is positive because $m_i\le5$ gives $t_*\ge b/4$.
+The loss in $L_k^*$ is at most $20\cdot10^{-5}$ since
+$h-s\le20$. The last ranks and the bound for the shorter
+path do not use this approximation. At every step we may
+take $\delta=\mu-10^{-4}>0$. Even after both changes the
+least lower bound in \eqref{rtr:test} is at least
+$1/800-20\cdot10^{-5}-10^{-4}=19/20000$ before the $o(1)$
+errors. All dimensions and the number of steps are bounded.
+Thus the tests are strict throughout. Starting with no equations
+and iterating to $k=h-1$ gives the required contradiction.
+\end{proof}

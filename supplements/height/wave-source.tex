@@ -1,0 +1,235 @@
+\section{What the wave estimate controls}\label{wave:source}
+
+Consider \(1\le n\le N\) distinct positive integer speeds with a common
+start and arbitrary common divisor, where \(N\ge3\).  Apart from its mean,
+the hit indicator \(\mathbf1_{\{\|vT\|\le1/N\}}\) uses only harmonics
+\(e^{-2\pi \mathrm i kvT}\) and their conjugates, \(k\ge1\).  For any
+\(\eta\in\mathbb Z^d\) of length \(v\), the wave
+\[
+ e^{2\pi\mathrm i k(\eta\cdot X-|\eta|T)}
+\]
+recovers \(e^{-2\pi\mathrm i kvT}\) at \(X=0\).  For each speed we may
+choose any such lattice direction independently.  The common start
+is recovered on a fixed spatial trace.  Integrating in \(X\) averages
+over changes of the starting phases.
+We first locate this integration in the wave argument and then quantify
+the cost of taking a trace.
+
+\subsection{The spacetime estimate and its scope}
+
+We use \(d\ge2\) for the fixed spatial dimension, \(T\) for wave time,
+\(I=[1,2]\), \(p_c=2d/(d-1)\), \(U(T)=e^{-\mathrm i T|D|}\) and
+\(J=(1-\Delta)^{1/2}\), with angular Fourier frequency \(\xi\).
+In OpenAI's \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf}{\emph{Local smoothing for the Euclidean wave equation}}
+(25 October 2026, family 079), \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/introduction.tex#L10-L104}{Theorems~1.1 and~1.2}
+state the following bounds on \(\mathbb R^d\) for complex Schwartz data.
+For \(2\le p<\infty\) and \(\varepsilon>0\), one has
+\[
+ \|U(T)f\|_{L^p_{X,T}(\mathbb R^d\times I)}
+ \lesssim_{d,p,\varepsilon}
+ \|J^{\max\{0,(d-1)/2-d/p\}+\varepsilon}f\|_{L^p_X}.
+\]
+At \(p=2\) one may take \(\varepsilon=0\).  For
+\(\varphi\in C_c^\infty(\mathbb R^d\setminus\{0\})\) and \(\Lambda\ge2\),
+the more precise assertion is
+\begin{equation}\label{wave:annulus}
+ \|U(T)\varphi(D/\Lambda)f\|_{L^{p_c}_{X,T}(\mathbb R^d\times I)}
+ \lesssim_{d,\varphi}
+ \log^{2/p_c}(2+\Lambda)\|f\|_{L^{p_c}_X}.
+\end{equation}
+The periodic argument starts with a small angular cap in a fixed annulus
+\(c_1\le |\xi|/\Lambda\le c_2\), \(0<c_1<c_2\)
+(\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/propagation.tex#L126-L136}{Proposition~6.3}).
+A finite smooth partition gives the whole annulus on the torus of side
+\(100\) in \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/transfer.tex#L1-L21}{equation~(7.1)}.  The mode
+of index \(100\eta\) there has frequency \(2\pi\eta\), as required for
+a unit-period lift.
+
+\paragraph{Scope of the formal evidence.}
+The half-wave \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean#L84-L97}{Lean statement}
+among the \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/LocalSmoothing.json#L2-L16}{six Comparator targets}
+is the Sobolev estimate of Theorem~1.1.  The
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/Fourier/LocalSmoothing/Definitions.lean#L47-L79}{Euclidean} and
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Analysis/Fourier/WavePackets/Logarithmic.lean#L16-L27}{periodic} logarithmic estimates
+in that development use \((1+\log(1/h))^{2d+5}\) for \(h=\Lambda^{-1}\).
+Thus the power \(2/p_c\) in \eqref{wave:annulus} is cited from the paper.
+\href{https://github.com/mathvet/mathvet/blob/cbe72cceab476b3aa5659b41ee32c6f0b4aebff8/reviews/openai-math/evidence/lean_checks/LocalSmoothing.comparator.txt#L14-L22}{MathVet's October run}
+records kernel acceptance at revision \texttt{4eaee87} without the
+\texttt{landrun} sandbox.  Its \href{https://github.com/mathvet/mathvet/blob/cbe72cceab476b3aa5659b41ee32c6f0b4aebff8/reviews/openai-math/upstream-drift/25d68c0.md#L1-L16}{December comparison}
+records a deferred rebuild at \texttt{25d68c0}, the revision cited here.
+We compared the statements without rerunning Lean or checking the full
+auxiliary PDE proof.  The trace estimate below is proved independently.
+
+\subsection{Where the spatial integral enters}
+
+Write \(X=(x,b)\), \(x\in\mathbb R^{d-1}\), and set
+\(t'=(T+b)/\sqrt2\), \(s_0=(b-T)/\sqrt2\).
+For \(\kappa=(\xi_b+|\xi|)/\sqrt2>0\) put \(\nu=\xi_x/\kappa\).
+The phase is \(\kappa(s_0+\nu\cdot x-|\nu|^2t'/2)\).
+In these coordinates the wave operator is
+\(2\partial_{t'}\partial_{s_0}+\Delta_x\).
+For \(w=(w_0,w')\in\mathbb R^d\), the symbol of the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/current.tex#L14-L90}{symmetric first-order system} satisfies
+\[
+ C(p)=
+ \begin{pmatrix}2p_{t'}&p_x^\top\\p_x&-p_{s_0}\mathrm{Id}\end{pmatrix},
+ \qquad
+ -w^\top C\bigl(\kappa(-|\nu|^2/2,\nu,1)\bigr)w
+ =\kappa|w'-\nu w_0|^2 .
+\]
+Thus \((1,\nu)^\top\) polarizes each mode.  If
+\(C(\partial)=\sum_\alpha C^\alpha\partial_\alpha\) annihilates real fields
+\(a_1,a_2\), symmetry gives
+\(\sum_\alpha\partial_\alpha(a_1^\top C^\alpha a_2)=0\).
+For two real states \(w_1,w_2\), displacing the coordinates by
+\(-\mathrm i q\), with \(q^\alpha=\tfrac12\sum_{\ell=1}^2
+w_\ell^\top C^\alpha w_\ell\), multiplies each mode by the Gaussian
+\[
+ \exp\!\left(-\frac{\kappa}{2}
+              \sum_{\ell=1}^2|w'_\ell-\nu w_{\ell,0}|^2\right).
+\]
+The construction in \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/current.tex#L95-L120}{Lemma~2.1} and
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/current.tex#L302-L326}{Proposition~2.2} retains the mixed
+terms.  It sums the weighted modes into a quaternionic vector \(\chi\)
+before forming \(A^0=\chi\chi^*\), whose real columns are divergence free.
+
+For an \(L^2\)-normalized trigonometric polynomial in the cap, set
+\(a=Kh\) with \(K\) fixed and \(h\) sufficiently small.  The base variable
+is \(z=(T,\tau)\), \(\tau\in\mathbb R^2\), \(a<|\tau|<4\).  The moving
+fiber \(\Omega_z\) contains the entire real spatial torus together with
+auxiliary variables.  Spatial convolution, a cutoff and a conserved
+cofactor term yield \(A\ge0\) and \(\mu=A_{TT}>0\).
+With \(\Phi\) the passive coordinate,
+\(B_0=\lambda|\Phi|^2\), \(\lambda=h^{-30d}\), the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/energy.tex#L93-L144}{fiber Dirichlet problem}
+for the quaternionic Hessian is
+\[
+ D_u=H_{\rm fib}(B_0+u)>0,\qquad
+ \det D_u=\lambda\mu,\qquad u|_{\partial\Omega_z}=0 .
+\]
+The point of the determinant is visible in the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/energy.tex#L164-L214}{energy balance, Proposition~4.2}.
+With \(d\zeta\) the fiber volume, it reads
+\begin{align*}
+ \mathcal F(z)
+ &=\int_{\Omega_z}\left(-u\mu+\frac{u}{\lambda}
+                   \int_0^1\det D_{\theta u}\,d\theta\right)d\zeta,\\
+ \Delta_z\mathcal F(z)+\int_{\Omega_z} A:\Sigma\,d\zeta
+ &=\mathcal B(z).
+\end{align*}
+Here \(\Sigma\ge0\) remains after subtracting the scalar Schur complement
+from the time entry of the full Hessian, and \(\mathcal B\) is the flux
+through the moving wall, with its full normal.  Periodicity cancels the
+real spatial divergences in this integral.  At a specified \(X\) those
+derivatives would remain in the balance.
+
+In fact \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/barrier.tex#L12-L31}{Proposition~5.1}
+bounds the nonnegative energy, for \(s=|\tau|\), by
+\begin{align*}
+ \Delta_z\mathcal F &\le C s^{-2}e^{-cs/h}\mathcal F
+       &&(2a\le s\le3),\\
+ \mathcal F(0,\tau)&\lesssim a^2\|f\|_{p_c}^{p_c} &&(s=4a),\\
+ \mathcal F(T,\tau)&\gtrsim a^2\|U(T)f\|_{p_c}^{p_c} &&(s=2a).
+\end{align*}
+For the circular mean \(H(T,s)\) in \(\tau\),
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/propagation.tex#L14-L33}{Lemma~6.1} gives
+\(\int_I H(T,2a)\,dT\lesssim \log^2(3/(2a))H(0,4a)\).
+Indeed the potential \(V(s)=Cs^{-2}e^{-cs/h}\) has uniformly bounded
+\(\int_{2a}^3s\log(s/(2a))V(s)\,ds\) by scaling, and is bounded on
+\([1/2,3/2]\).  Taking the \(p_c\)-th root explains the logarithm in
+the periodic estimate.  Its output still integrates over all \(X\).
+
+\subsection{Observation at one point}
+
+\begin{proposition}\label{wave:trace}
+Let \(M=\mathbb R^d\) or \(\mathbb R^d/\mathbb Z^d\), and let
+\(\Pi_\Lambda=\phi(|D|/\Lambda)\) with
+\(\phi\in C_c^\infty((0,\infty))\) equal to one on \([5/4,7/4]\).
+For \(p=p_c\), as \(\Lambda\to\infty\),
+\[
+ \sup_{f\ne0}\sup_{X_0\in M}
+ \frac{\|(U(T)\Pi_\Lambda f)(X_0)\|_{L^p_T(I)}}{\|f\|_{L^p(M)}}
+ \asymp_{d,\phi} \Lambda^{(d-1)/2}=\Lambda^{d/p}.
+\]
+One may take Schwartz functions in Euclidean space and trigonometric
+polynomials on the torus.  The point \(X_0\) is fixed throughout \(I\).
+\end{proposition}
+
+\begin{proof}
+We give the kernel argument underlying the small-ball case of
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/angular.tex#L65-L101}{Lemma~B.3}.
+Write \(K_\Lambda(T,X)\) for the Euclidean kernel and \(r=|X|\).
+For each \(A>d\) and \(T\in I\),
+\[
+ |K_\Lambda(T,X)|\lesssim_A
+ \begin{cases}
+ \Lambda^{(d+1)/2}(1+\Lambda|r-T|)^{-A},&1/2\le r\le3,\\
+ \Lambda^{-A}(1+r)^{-A},&\text{otherwise}.
+ \end{cases}
+\]
+Indeed, put \(\xi=\Lambda\sigma\omega\) in the Fourier integral.
+On the indicated radial interval, stationary phase on the sphere gives
+the two phases \(\pm\Lambda\sigma r\) with amplitudes bounded, together
+with each fixed number of \(\sigma\)-derivatives, by
+\(O((\Lambda r)^{-(d-1)/2})\) on the support of \(\phi\).
+Integration by parts in \(\sigma\) gives the first line.  Elsewhere the
+gradient of \(X\cdot\xi-T|\xi|\) has length \(\gtrsim1+r\), giving the
+second by integration by parts in the scaled frequency.
+
+Set \(g(r)=\mathbf1_{[1/2,3]}(r)r^{d-1}
+\int_{\mathbb S^{d-1}}|f(X_0-r\omega)|\,d\omega\).
+Hölder's inequality gives \(\|g\|_p\lesssim\|f\|_p\).
+The first line now acts on \(g\) by convolution in one dimension with
+a kernel of \(L^1\) norm \(O(\Lambda^{(d-1)/2})\).  Young's inequality
+handles this term and Hölder bounds the tail by
+\(O_A(\Lambda^{-A})\|f\|_p\).  For periodic \(f\), use its lift.
+The ball of radius three meets boundedly many unit cubes, and the second
+line is summable over the remaining cubes.
+
+For the reverse inequality take the focusing data of
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/sharpness.tex#L25-L39}{Proposition~8.1},
+\[
+ \widehat f_\Lambda(\xi)=e^{3\mathrm i|\xi|/2}\psi(|\xi|/\Lambda),
+ \qquad 0\le\psi\in C_c^\infty((5/4,7/4)),\qquad\psi\not\equiv0.
+\]
+Plancherel gives \(\|f_\Lambda\|_2\asymp\Lambda^{d/2}\).
+The kernel bound at \(T=3/2\), conjugated with cutoff \(\psi\), gives
+\(\|f_\Lambda\|_\infty\lesssim\Lambda^{(d+1)/2}\).  Hence
+\(\|f_\Lambda\|_p\lesssim\Lambda^{(d+1)/2-1/p}\).
+At \(X_0=0\) and \(|T-3/2|\le c/\Lambda\) the real part of the phase
+factor is at least \(1/2\) for small fixed \(c>0\).  The time norm is
+therefore \(\gtrsim\Lambda^{d-1/p}\).
+
+Periodize \(f_\Lambda\) by summing over integer translates.  Its Fourier
+coefficients are \(\widehat f_\Lambda(2\pi\eta)\), so the sum has finite
+spectrum.  The initial norm bound survives by the same cube estimate.
+In the focusing interval the translated output at \(m\in\mathbb Z^d
+\setminus\{0\}\) has phase gradient of length at least \(|m|/2\).
+Its contribution is \(O_A(\Lambda^{-A}|m|^{-A})\), preserving the peak
+at the origin.  Dividing the bounds gives the claimed power.
+\end{proof}
+
+\paragraph{Integer lengths.}
+The periodic example allows arbitrary lattice lengths in the annulus.
+It leaves sharpness under the arithmetic restriction open.
+For a runner lift the lengths themselves are integers.  After combining
+identical frequencies, let \(m_j\) count the nonzero coefficients of
+length \(j\) in a finite sum
+\(F(X,T)=\sum_\eta c_\eta e^{2\pi\mathrm i(\eta\cdot X-|\eta|T)}\)
+with \(\eta\in\mathbb Z^d\), \(|\eta|\in\mathbb Z\).
+Hausdorff--Young in time, Cauchy--Schwarz on each sphere, and Hölder
+with \(1/p_c'=1/(2d)+1/2\) give
+\[
+ \sup_X\|F(X,\cdot)\|_{L^{p_c}(I)}
+ \le \Big(\sum_j m_j^d\Big)^{1/(2d)}\|F(\cdot,0)\|_{L^2(\mathbb T^d)} .
+\]
+This bound is unchanged by a common integer dilation.  Neither it nor
+Proposition~\ref{wave:trace} decides the sign of a discrepancy between
+simultaneous hits.  To retain their timing we return to a common
+translation \(y\in\mathbb R/\mathbb Z\) and the exact transport equations
+\[
+ u_v(y,t)=\mathbf1_{\{\|y+vt\|\le1/N\}},\qquad
+ (\partial_t-v\partial_y)u_v=0
+\]
+in distributions, where \(\|\cdot\|\) denotes distance to the nearest
+integer.  The original experiment observes every row at \(y=0\).

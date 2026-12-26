@@ -1,0 +1,517 @@
+\section{Two products in small integer boxes}\label{sec:sharp-box}
+
+\begin{proposition}\label{shb:main}
+Fix $C_0>0$ and let $H\to\infty$. For each $H$ fix nonzero integers
+$X,Z$ of absolute value at most $H^{C_0}$, four nonzero integer
+generators $u,v,u',v'$ and four half-lengths $M_i\ge1$. Assume
+\begin{equation}\label{shb:boxes}
+ \begin{gathered}
+       M_1M_2=H^{1+o(1)},\qquad M_3M_4=H^{1+o(1)},\\
+       \max(|u|M_1,|v|M_2,|u'|M_3,|v'|M_4)\le H^{2+o(1)},\\
+       \max(\gcd(u,v),\gcd(u',v'))\le H^{o(1)} .
+ \end{gathered}
+\end{equation}
+Let $\mathcal Y$ be a set of distinct nonzero integers. For each
+$Y\in\mathcal Y$ choose seven nonzero integers $A,B,C,m,n,r,s$.
+Put $w=(m,n,r,s)$ and assume
+\begin{equation}\label{shb:input}
+ \begin{gathered}
+ BY=ZA+XC,\qquad |A|,|B|,|C|=H^{1+o(1)},\qquad |w_i|\le M_i,\\
+ P=AB=um+vn,\qquad Q=CB=u'r+v's .
+ \end{gathered}
+\end{equation}
+Assume for every positive integer $d$ that
+\begin{equation}\label{shb:div}
+            \#\{Y\in\mathcal Y:d\mid B\}\le H^{1+o(1)}/d .
+\end{equation}
+All exponent errors are uniform within a list. Then there exists
+$\epsilon>0$, depending only on $C_0$, such that
+$|\mathcal Y|\le H^{1-\epsilon}$ for all sufficiently large $H$.
+\end{proposition}
+
+Here $n$ is a local box coordinate. The representations in the boxes
+need not be unique. We use one representation for each label.
+The coefficients $A,B,C$ need no coprimality condition. The
+divisibility estimate \eqref{shb:div} is the one available from
+\eqref{ext:divisibility} for the arriving coefficient on a fixed
+pair of rows, when the lower bound for the normalized weight is
+$H^{-1-o(1)}$ and the pointwise bound is $H^{o(1)}$.
+
+The two products share the factor $B$. Their prescribed linear
+combination has a second copy of this factor, since
+\begin{equation}\label{shb:square}
+                         L=ZP+XQ=B^2Y .
+\end{equation}
+We use this divisibility twice. The first projection gives a
+homogeneous equation in the four box coordinates. On its zero set
+the second projection involves a normal vector. The size of that
+vector compensates for a possible loss at primes dividing $B$.
+At the limiting exponents, a linear form in two entries of the normal
+vector would have to take values proportional to $B^2$. Counting
+differences of squares rules out this case.
+
+\subsection{Original labels and rational directions}
+
+It suffices to rule out a sequence with
+$|\mathcal Y|\ge H^{1-o(1)}$. Indeed, if there were no uniform
+saving for fixed $C_0$, for each $j$ we could choose an arbitrarily
+large $H$ with the absolute exponent errors in the hypotheses at
+most $1/j$ and more than $H^{1-1/j}$ labels. These choices give
+such a sequence. We work on a hypothetical sequence of this kind,
+passing to subsequences and retaining at least $H^{1-o(1)}$ labels
+at each step.
+
+Each value of $B$ occurs at most $H^{o(1)}$ times by
+\eqref{shb:div} with $d=|B|$. Each nonzero value of $P$ or $Q$
+determines $B$ up to $H^{o(1)}$ choices by the divisor bound, and
+so has the same multiplicity bound. For every fixed $\nu>0$ and
+any fixed nonzero integer $T$ of polynomial size in $H$,
+\[
+          \#\{Y:\gcd(B,T)\ge H^\nu\}\le H^{1-\nu+o(1)} .
+\]
+This follows by summing \eqref{shb:div} over the divisors of $T$ of
+size at least $H^\nu$. We will use it with $T=XZuvu'v'$.
+
+The number of possible first pairs with $0<|m|<M_1H^{-\nu}$ is
+$O(M_1M_2H^{-\nu})$. The number with $\gcd(m,n)\ge H^\nu$ is
+at most
+\[
+             4M_1M_2\sum_{j\ge H^\nu}j^{-2}\ll H^{1-\nu+o(1)} .
+\]
+Both bounds use nonzero coordinates, and each pair determines $P$.
+Apply these bounds to both boxes and both coordinates. Taking $\nu$
+to zero sufficiently slowly gives
+\begin{equation}\label{shb:prune}
+ \begin{gathered}
+  |w_i|=M_i H^{o(1)}\quad(1\le i\le4),\\
+  \gcd(m,n),\ \gcd(r,s),\ \gcd(B,XZuvu'v')\le H^{o(1)} .
+ \end{gathered}
+\end{equation}
+For example, one may use $\nu=1/j$ on successive ranges starting
+late enough that the total deleted fraction is less than $1/j$.
+In particular $\prod_i|w_i|=H^{2+o(1)}$. Put
+\begin{equation}\label{shb:coordinates}
+                   x=m/n,\qquad y=r/s,\qquad z=n/s .
+\end{equation}
+Each value of $x$ has at most $H^{o(1)}$ original labels. Its
+reduced direction determines $(m,n)$ up to a signed multiplier
+of size $H^{o(1)}$ by \eqref{shb:prune}, after which $P$ is known.
+The same statement holds for $y$.
+
+\subsection{Using an auxiliary modulus}
+
+In both applications of Proposition~\ref{jac:projection}, the
+large parameter of Section~\ref{sec:jacobian} is now $H$, so its
+logarithmic scale is $\log H$. Take the main modulus equal to $1$,
+the real width exponent equal to zero and the common integer in
+the definition of $b_p^A$ equal to $1$. The letter $A$ in
+\eqref{shb:input} is unrelated to that integer. Denote a place by
+$\mathfrak p$ and use $M_{\mathfrak p}$ from \eqref{jac:local}.
+The first coordinate of the reference tuple is always $x$.
+
+We explain once how we use a lower bound
+\begin{equation}\label{shb:threshold}
+             \sum_{\mathfrak p} M_{\mathfrak p}
+                    \ge-(\beta+o(1))\log H,\qquad 0\le\beta<1 .
+\end{equation}
+Choose $\beta<\delta<1$. To each label attach a nonzero forbidden
+integer of polynomial size, divisible by the reduced denominator
+of $x$. For any auxiliary modulus $D\ge H^\delta$ and prescribed
+residue of $x$ modulo $D$, take all labels in that residue whose
+forbidden integers are coprime to $D$. We will verify the
+algebraic condition \eqref{jac:chart} and choose the forbidden
+integers so that all active coordinates are units at $p\mid D$
+and the ratios of determinants to the reference determinant are
+$p$-integral. Proposition~\ref{jac:projection} then gives an
+equation of uniformly bounded degree in the reference tuple on
+each such list, since $\delta>\beta$.
+
+Take the vector of all monomials up to that degree, including $1$,
+and let $R_*$ be its dimension. Only now choose a fixed positive
+integer $J$ with $\delta+(4R_*+1)\delta/J<1$. Apply
+Lemma~\ref{jac:erase} to the products of $J$ distinct primes in
+$[H^{\delta/J},2H^{\delta/J}]$. By the multiplicity bound for $x$,
+the exception count is at most
+$H^{\delta+(4R_*+1)\delta/J+o(1)}$. One equation therefore holds on
+at least $H^{1-o(1)}$ original labels. We may take its coefficients
+to be integers of polynomial size by Lemma~\ref{jac:gradient}.
+Throughout, bounded-degree primitive integral factors still have
+polynomially bounded coefficients. To see this, encode the variables
+as powers of one variable with exponents $1,D_0+1,(D_0+1)^2,\ldots$
+for a total degree bound $D_0$. This separates the monomials in each
+factor and in the product. The univariate leading coefficients divide
+the leading coefficient of the product, and the usual root bound
+and expansion of the factors give the assertion.
+
+\subsection{A homogeneous equation from the first projection}
+
+Take the reference tuple and the full column data to be $(x,y,z)$,
+with common parameters $X,Z,u,v,u',v'$. Use one further projection,
+$(P/s,L/s,z)$. We have
+\[
+          P/s=(ux+v)z,\qquad Q/s=u'y+v',\qquad
+          L/s=Z(P/s)+X(Q/s).
+\]
+In relative differentials over the common parameters these give
+\[
+ \begin{aligned}
+  d\log(P/s)&=\frac{um}{P}\,d\log x+d\log z,\\
+  d\log(L/s)&=\frac{ZP}{L}\,d\log(P/s)+\frac{Xu'r}{L}\,d\log y .
+ \end{aligned}
+\]
+Thus the logarithmic determinant ratio is
+\begin{equation}\label{shb:first}
+                           \frac{um\,Xu'r}{PL} .
+\end{equation}
+The coordinates and the ratio are rational functions of the
+specified data and parameters, and the ratio is nonzero. This
+verifies \eqref{jac:chart} under the independence hypothesis there.
+The forbidden integer $XZuvu'v'\,mnrs\,PQL$ gives the required
+units at the auxiliary primes.
+
+At every prime $p$ the reference tuple gives
+$M_p/\log p\ge-\sum_i\nu_p(w_i)$. For $p\mid B$ the second
+projection uses \eqref{shb:first} and pays at most one $\log p$.
+Since $B^3\mid PL$ by \eqref{shb:square}, the better of the two
+choices gives
+\[
+        \frac{M_p}{\log p}\ge
+        -\sum_i\nu_p(w_i)+(2\nu_p(B)-\nu_p(Xuu'))_+ .
+\]
+In fact $3\nu_p(B)-1\ge2\nu_p(B)$ at these primes. Keeping the
+reference at infinity, we obtain
+\[
+ \sum_{\mathfrak p}M_{\mathfrak p}
+   \ge 2\log |B|-\sum_i\log|w_i|
+                    -\log\gcd(B^2,Xuu')\ge-o(\log H).
+\]
+Here $\gcd(B^2,Xuu')\le\gcd(B,XZuvu'v')^2$ and we used
+\eqref{shb:prune}.
+
+Apply \eqref{shb:threshold} with $\beta=0$. Substituting
+\eqref{shb:coordinates} into the resulting equation and clearing
+monomial denominators gives a nonzero homogeneous equation in $w$.
+Indeed the exponents of $x^i y^j z^k$ become
+$(i,k-i,j,-j-k)$, distinct for different triples and of sum zero.
+Keep a primitive integral factor $F$ irreducible over $\mathbb Q$
+that vanishes on at least $H^{1-o(1)}$ labels. This factor is
+homogeneous, say of degree $h_0$, and cannot be a coordinate factor.
+
+On the chart with last coordinate $1$ write
+\begin{equation}\label{shb:chart}
+           F(xz,z,y,1)=z^{j_0}\Phi(x,y,z),\qquad z\nmid\Phi .
+\end{equation}
+If $\Phi$ is independent of $z$, we already have a nonzero
+bounded-degree equation in $x,y$. This is exactly the case in which
+$F$ is homogeneous separately in $(m,n)$ and $(r,s)$. Otherwise
+$\Phi$ is irreducible in $\mathbb Q(x,y)[z]$. Indeed,
+dehomogenizing preserves irreducibility here, and passing to
+$(xz,z,y)$ is an invertible change of Laurent variables.
+Localizing further at the nonzero polynomials in $x,y$ preserves
+irreducibility since $\Phi$ has positive degree in $z$ and is not
+divisible by $z$. Hence
+\[
+                  \operatorname{Res}_z(\Phi,\partial_z\Phi)\ne0 .
+\]
+Its degree is bounded. The labels with $\partial_z\Phi=0$ already
+satisfy the equation supplied by this resultant in $x,y$.
+Consequently we may either retain $H^{1-o(1)}$ labels on a curve
+in $x,y$, or proceed with at least $H^{1-o(1)}$ labels on which
+$\partial_z\Phi\ne0$.
+
+\subsection{The second projection and the ordinary normal vector}
+
+In the second case take the primitive integral vector $\lambda$
+obtained by dividing the ordinary gradient of $F$ at $w$ by the
+gcd of its four entries. Put
+\begin{equation}\label{shb:normal}
+ \begin{gathered}
+       \alpha_i=\lambda_i w_i,\qquad
+       \mathcal M=\max_i|\alpha_i|,\qquad
+       K=\alpha_1+\alpha_2=-\alpha_3-\alpha_4,\\
+       D_1=u\lambda_2-v\lambda_1,\qquad
+       D_2=u'\lambda_4-v'\lambda_3,\qquad
+       \mathcal D=\gcd(B^2,D_1,D_2).
+ \end{gathered}
+\end{equation}
+The equality defining $K$ follows from Euler's identity. Before
+division by the gcd, the first two terms in this sum give
+$s^{h_0}z^{j_0+1}\partial_z\Phi$ at the point, by
+\eqref{shb:chart}. Thus the gradient is nonzero and $K\ne0$.
+Individual gradient entries may vanish.
+
+The full data are still $(x,y,z)$, with the coefficients of $F$
+adjoined to the common parameters. The reference tuple is now
+$(x,y)$. We check the one-column condition of
+Proposition~\ref{jac:projection} in the field of that proposition.
+If $x,y$ are algebraically independent over the parameter field,
+$\Phi=0$ and $\partial_z\Phi\ne0$ give relative transcendence
+degree two. Put
+\[
+              \xi=d\log x,\qquad \eta=d\log y,\qquad
+              \zeta=d\log z .
+\]
+Differentiating $F(xz,z,y,1)=0$ over the common parameters gives
+\begin{equation}\label{shb:relative}
+                 \zeta=-\frac{\alpha_1}{K}\xi
+                       -\frac{\alpha_3}{K}\eta .
+\end{equation}
+In fact $\alpha_i/K$ is unchanged if we use the ordinary gradient
+instead of its primitive representative and evaluate at $w/s$
+instead of $w$. Both numerator and denominator are then scaled by
+the same factor. These ratios therefore belong to the column field.
+There is no need to extract a gcd in that field.
+
+Use the six projections in the following table in addition to the
+reference. For a projected pair $(f_1,f_2)$ the entry on the right
+is $\Delta$ in
+$d\log f_1\wedge d\log f_2=(\Delta/K)\xi\wedge\eta$.
+Take $\Delta_0=K$ for the reference and activate exactly the
+projections with $\Delta\ne0$.
+\begin{equation}\label{shb:second}
+ \begin{array}{c@{\qquad}c}
+ \toprule
+             (f_1,f_2)&\Delta\\
+ \midrule
+             (n/s,r/s)&-\alpha_1\\
+             (m/s,r/s)& \alpha_2\\
+             (m/n,s/n)& \alpha_3\\
+             (m/n,r/n)&-\alpha_4\\
+             (P/s,L/s)& mnr\,Xu'D_1/(PL)\\
+             (P/n,L/n)&-mrs\,XuD_2/(PL)\\
+ \bottomrule
+ \end{array}
+\end{equation}
+The first four rows follow from \eqref{shb:relative} and omit,
+in order, the first through the fourth coordinate of $w$.
+For the last two, use $L=ZP+XQ$ and
+\[
+ \begin{array}{ll}
+ d\log(P/s)=(um/P)\xi+\zeta,&
+ d\log(Q/s)=(u'r/Q)\eta,\\
+ d\log(P/n)=(um/P)\xi,&
+ d\log(Q/n)=(u'r/Q)\eta-\zeta .
+ \end{array}
+\]
+The two ratios of logarithmic wedges are respectively
+\[
+ \left(\frac{um}{P}-\frac{\alpha_1}{K}\right)\frac{Xu'r}{L},
+ \qquad
+ \frac{um}{P}\frac{XQ}{L}
+          \left(\frac{u'r}{Q}+\frac{\alpha_3}{K}\right).
+\]
+The claimed entries follow from
+\begin{equation}\label{shb:eliminate}
+             uK-\lambda_1P=nD_1,\qquad
+             u'K+\lambda_3Q=-sD_2 .
+\end{equation}
+This verifies \eqref{jac:chart}. All data have polynomial height.
+For the auxiliary congruences take the forbidden integer $mnrs\,PQLK$.
+At the auxiliary primes the coordinates of every active tuple are
+units, and every ratio $\Delta/K$ is integral.
+
+\paragraph{The sum over places.}
+For each place $\mathfrak p$ add $\log|K|_{\mathfrak p}$ to
+$M_{\mathfrak p}$. This amounts to using the determinant
+$\Delta$ itself in \eqref{jac:local}. The total is unchanged by the
+product formula. At infinity, omit the coordinate maximizing
+$|\alpha_i|$, which gives at least $\log\mathcal M$.
+At any finite prime $p$, choose $i$ with $\lambda_i$ a unit,
+possible by primitivity of the ordinary gradient. Omitting that
+coordinate gives a determinant of valuation $\nu_p(w_i)$, and
+the penalty is at most $\sum_{l\ne i}\nu_p(w_l)\log p$. Thus
+\[
+       \frac{M_p+\log|K|_p}{\log p}\ge-\sum_l\nu_p(w_l).
+\]
+It matters that the omitted coordinate does not occur in the
+ratios of this projection.
+
+At $p\mid B$ also use the last two rows of \eqref{shb:second},
+choosing the smaller valuation $e_p=\min(\nu_p(D_1),\nu_p(D_2))$.
+With $\nu_p(0)=+\infty$, the combined lower bound is
+\[
+ \frac{M_p+\log|K|_p}{\log p}\ge
+  -\sum_l\nu_p(w_l)+
+      \bigl(2\nu_p(B)-e_p-\nu_p(Xuu')\bigr)_+ .
+\]
+Here $B^3\mid PL$ gives $3\nu_p(B)-1\ge 2\nu_p(B)$ after the
+one possible $\log p$ penalty.
+If $D_1=D_2=0$ the gain is zero and we use only the
+projection omitting a coordinate. Summing, we obtain
+\begin{equation}\label{shb:cost}
+ \begin{aligned}
+ \sum_{\mathfrak p} M_{\mathfrak p}
+ &\ge \log\mathcal M-\sum_i\log|w_i|+2\log |B|
+         -\log\mathcal D-\log\gcd(B^2,Xuu')\\
+ &\ge \log(\mathcal M/\mathcal D)-o(\log H).
+ \end{aligned}
+\end{equation}
+The first line uses
+$\min(a,b+c)\le\min(a,b)+\min(a,c)$ for nonnegative valuations.
+The second follows from \eqref{shb:prune}.
+
+\subsection{The limiting case and differences of squares}
+
+The positive integers $\mathcal M,\mathcal D$ are of polynomial
+size. Retain a common pair of dyadic intervals and take a
+subsequence so that on at least $H^{1-o(1)}$ labels
+\[
+      \mathcal M=H^{t+o(1)},\qquad
+      \mathcal D=H^{d+o(1)},\qquad 0\le d\le2.
+\]
+The first identity in \eqref{shb:eliminate} shows that
+$\gcd(B,\mathcal D)$ divides $uK$. Moreover,
+$\mathcal D\mid B^2$ implies
+$\sqrt{\mathcal D}\le\gcd(B,\mathcal D)$ by prime valuations.
+Since $K\ne0$, these facts and \eqref{shb:prune} give
+\[
+ \sqrt{\mathcal D}\le\gcd(B,u)|K|\le2\mathcal M H^{o(1)} .
+\]
+Consequently
+\begin{equation}\label{shb:defect}
+                   d-t\le\min(t,2-t)\le1 .
+\end{equation}
+If $d-t<1$, use \eqref{shb:cost} in \eqref{shb:threshold} with
+$\beta=\max(0,d-t)$. The second projection and removal of the
+auxiliary modulus now give a nonzero bounded-degree equation in
+$x,y$ on at least $H^{1-o(1)}$ labels.
+
+The remaining case in \eqref{shb:defect} is $t=1,d=2$. We first
+show $D_1\ne0$. Otherwise $(\lambda_1,\lambda_2)$ is an integral
+multiple of $(u,v)/\gcd(u,v)$, and the multiple is nonzero since
+$K\ne0$. Hence
+\[
+             2\mathcal M\ge |K|\ge |P|/\gcd(u,v)=H^{2+o(1)},
+\]
+contradicting $t=1$. By \eqref{shb:prune} and
+\eqref{shb:normal} we have
+\[
+      |\lambda_1|\le H^{1+o(1)}/M_1,\qquad
+      |\lambda_2|\le H^{1+o(1)}/M_2 .
+\]
+Since $M_1M_2=H^{1+o(1)}$, the generator bounds
+\eqref{shb:boxes} give
+\[
+       0<|D_1|\le |u\lambda_2|+|v\lambda_1|\le H^{2+o(1)} .
+\]
+Now $\mathcal D=H^{2+o(1)}$ divides both $D_1$ and $B^2$.
+There are only $H^{o(1)}$ possible ratios $D_1/B^2$, since after
+dividing by $\mathcal D$ both integers have size at most $H^{o(1)}$.
+Fix one nonzero ratio $\xi$ on at least $H^{1-o(1)}$ labels.
+
+For any two of these labels,
+\[
+  D_1-\widetilde D_1
+   =u(\lambda_2-\widetilde\lambda_2)
+       -v(\lambda_1-\widetilde\lambda_1).
+\]
+The two differences of normal entries have at most
+\[
+ O\bigl((1+H^{1+o(1)}/M_1)(1+H^{1+o(1)}/M_2)\bigr)
+                      \le H^{1+o(1)}
+\]
+joint possibilities, also when one half-length is bounded. For each
+nonzero difference the integer
+\[
+        (B-\widetilde B)(B+\widetilde B)
+                      =(D_1-\widetilde D_1)/\xi
+\]
+is nonzero and of polynomial size. Its signed factorizations give
+at most $H^{o(1)}$ ordered pairs of values of $B,\widetilde B$.
+If there are $k$ distinct values of $|B|$, choose one representative
+for each. Every ordered pair of distinct representatives gives a
+nonzero difference, so $k(k-1)\le H^{1+o(1)}$. This contradicts
+\eqref{shb:div}, which requires $k\ge H^{1-o(1)}$ on this list.
+
+\subsection{The final curve in the two directions}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{shb:main}]
+In every case left by the projections, at least $H^{1-o(1)}$ labels
+satisfy one nonzero equation of bounded degree in $x=m/n$ and
+$y=r/s$. As before we can take a polynomial $G(x,y)$ with integral
+coefficients of polynomial size, irreducible over $\mathbb Q$, on
+a list of this same size. Both variables occur, since each direction
+has multiplicity at most $H^{o(1)}$.
+
+Suppose $k=\deg_y G\ge2$. The direction estimate
+\eqref{long:cover} in the proof of Lemma~\ref{long:directions}
+gives at most
+\begin{equation}\label{shb:curve}
+                   O_\eta\bigl(H^\eta(M_1M_2)^{1/k}\bigr)
+                          \qquad(\eta>0)
+\end{equation}
+distinct first directions. For clarity, we recall its argument
+with the two original rectangles. No shared numerator factor is
+needed in this degree range. The resultant of $G$ and $G_y$
+excludes only boundedly many $x$ before $G_y$ is nonzero at every
+point. Use a sufficiently long fixed list of primes of order
+$H^\eta(M_1M_2)^{1/k}$, all at least that size. Assign each point
+a prime $p$ avoiding $ns$ and the numerator and denominator of
+$G_y(x,y)$. This is possible by the polynomial size bounds.
+At that prime group by $(x,y)\bmod p$. There are at most $kp$
+groups, since for each $x$ only simple roots are used.
+
+In a group, $y$ is an integral $p$-adic power series in $x-x_0$
+about one of its points $(x_0,y_0)$. This follows by successive
+solution using the unit derivative, as in \eqref{long:cover}.
+For sufficiently large fixed $K_0$ use $J=k(K_0+1)$ monomials
+\[
+                m^i n^{K_0-i} r^j s^{k-1-j},
+                    \qquad 0\le i\le K_0,\quad 0\le j<k .
+\]
+Dividing each row by the unit $n^{K_0}s^{k-1}$, the power series
+expansion of any $J$-row determinant must use distinct exponents
+in each nonzero term. The determinant is divisible by $p^{J(J-1)/2}$
+whereas its absolute value before division is at most
+\[
+                 J!(M_1M_2)^{K_0J/2}(M_3M_4)^{(k-1)J/2}.
+\]
+The divisor is larger for all large $H$, by $(J-1)/k\ge K_0$
+and the choice $\eta(J-1)>k$. Thus the evaluation matrix has
+rank less than $J$, including if it has fewer than $J$ rows.
+Its extra equation in $x,y$ has $y$-degree at most $k-1$,
+so the resultant with $G$ leaves boundedly many $x$ per group.
+This proves \eqref{shb:curve}. Taking $\eta<1-1/k$ contradicts
+the multiplicity bound on $x$. Interchanging the two sides yields
+$\deg_xG=\deg_yG=1$.
+
+We now have
+\[
+                     [r:s]=[L_1(m,n):L_2(m,n)]
+\]
+for two fixed integral linear forms of nonzero determinant $\Delta$
+and polynomially bounded coefficients. Indeed, rank one would make
+the equation reducible or independent of one variable. The two
+forms cannot vanish simultaneously at $(m,n)$. Write
+$(r,s)=\zeta(L_1,L_2)$ on each label. By the adjugate identity,
+\[
+     \gcd(L_1(m,n),L_2(m,n))\mid |\Delta|\gcd(m,n).
+\]
+Thus the denominator of $\zeta$ has only $H^{o(1)}$ choices by
+\eqref{shb:prune} and the divisor bound. Its reduced numerator
+divides $\gcd(r,s)$ up to sign. Fix $\zeta=h/d_0$ on at least
+$H^{1-o(1)}$ labels. The two integral forms
+\[
+                    P=um+vn,\qquad d_0 Q=h(u'L_1+v'L_2)
+\]
+then have fixed coefficients. If their determinant $D$ is nonzero,
+$|B|$ divides $|D|\gcd(m,n)$, again by the adjugate identity.
+This permits only $H^{o(1)}$ values of $B$ and therefore only
+$H^{o(1)}$ labels by \eqref{shb:div}.
+
+Otherwise $P/Q=A/C$ is fixed. Write $(A,C)=j(a,c)$ for a fixed
+primitive pair $(a,c)$ and a variable signed integer $j$. Let
+$T=aZ+cX$. This is a fixed nonzero integer of polynomial size by
+\eqref{shb:input} and $BY\ne0$. Group by $g=\gcd(B,T)$, with at
+most $H^{o(1)}$ possibilities. Since $BY=jT$,
+\[
+         j=(B/g)l,\qquad Y=lT/g,\qquad
+         |l|=g|j|/|B|\le gH^{o(1)}
+\]
+for some integer $l$. The last bound uses $|j|\le |A|$.
+For fixed $g$ the formula for $Y$ gives at most $gH^{o(1)}$
+distinct labels. Since $g\mid B$, \eqref{shb:div} gives a second
+bound $H^{1+o(1)}/g$. Their minimum is at most $H^{1/2+o(1)}$.
+Summing over $g$ contradicts the size of the retained list and
+finishes the proof.
+\end{proof}

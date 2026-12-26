@@ -1,0 +1,317 @@
+\section{Short relations from character sums}\label{erh:short}
+
+We count small multiples of an integer drawn from a labelled list.
+First we bound the number of collisions of two independent draws
+modulo the same integer.  Cauchy--Schwarz then allows an arbitrary
+additive shift.  This shift is useful when two relations share a
+coefficient.  Once its value is fixed, the two remaining tests can
+be made independently.
+
+Throughout this section $H\to\infty$.  All exponents implicit in
+polynomial bounds are fixed.  All subpower bounds are uniform over
+the stated data, including the choices on which we condition.
+Probabilities on a list count the original labels, so different
+labels may carry the same signed value.
+
+\subsection{The analytic input}
+
+We use the result on primitive Dirichlet characters in OpenAI
+Family~384, at the revision checked in the two verification
+reports~\cite{GRH,MITGRH,MRGRH}.\footnote{At revision
+\texttt{0a7d702ba75db81ba09de7600adeefcd637588c1}, see the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean\#L40-L50}{definition of the trivial zeros}
+and the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean\#L176-L208}{theorem and proof for primitive Dirichlet characters}.
+The verification reports concern the external result.  The estimates
+below are separate arguments.}
+Every nontrivial zero of the $L$-function of a primitive Dirichlet
+character has real part $1/2$.  We need only nonvanishing in
+$\Re s>1/2$ for nonprincipal characters.
+
+\begin{lemma}[A smooth sum]\label{erc:smooth}
+Fix a smooth function $W$ on $[0,\infty)$, with $0\le W\le1$,
+equal to one on $[0,1]$ and zero on $[2,\infty)$.
+For any nonprincipal Dirichlet character $\chi$ modulo $q$,
+$A\ge1$ and $0<\epsilon<1/4$,
+\begin{equation}\label{erc:sum}
+ S_A(\chi):=\sum_{n\ge1}W(n/A)\chi(n)
+       \ll_{\epsilon,W} A^{1/2}(qA)^\epsilon .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The primitive character inducing $\chi$ is nonprincipal.
+The additional factors $1-\chi^*(p)p^{-s}$ multiplying the primitive
+$L$-function are nonzero for $\Re s>0$.  Thus $L(s,\chi)$ has a
+holomorphic logarithm $f(s)$ in $\Re s>1/2$.  Choose the branch
+given by the Euler series on $\Re s>1$.  A complete period of $\chi$
+sums to zero, so partial summation gives
+\[
+          |L(s,\chi)|\le q|s|/\Re s \qquad (\Re s>0).
+\]
+In particular the growth bound is uniform in the modulus.
+
+Consider concentric discs about $2+it$ of radii
+\[
+ r_0=\tfrac12,\quad r_1=\tfrac32-\epsilon,\quad
+ r_2=\tfrac32-\epsilon/2,\quad r_3=\tfrac32-\epsilon/4 .
+\]
+The Euler series gives $|f|\ll1$ on the smallest disc.  On the
+largest one $\Re f\ll\log(q(3+|t|))$.  Borel--Carath\'eodory
+therefore gives $|f|\ll_\epsilon\log(q(3+|t|))$ on the disc of
+radius $r_2$.  Hadamard's three-circles theorem applied to $f$ gives
+on the disc of radius $r_1$
+\[
+ |f|\ll_\epsilon (\log(q(3+|t|)))^\beta,\qquad
+              \beta=\frac{\log(r_1/r_0)}{\log(r_2/r_0)}<1.
+\]
+Consequently, for $1/2+\epsilon\le\sigma\le2$,
+\[
+        |L(\sigma+it,\chi)|\ll_\epsilon(q(3+|t|))^\epsilon .
+\]
+The Mellin transform
+$\widehat W(s)=\int_0^\infty W(x)x^{s-1}\,dx$
+decays faster than any power of $1+|\Im s|$ on this strip, by
+integration by parts since $W'$ is supported in $[1,2]$.
+Mellin inversion gives
+\[
+ S_A(\chi)=\frac1{2\pi i}\int_{\Re s=2}
+                      \widehat W(s) A^s L(s,\chi)\,ds .
+\]
+Moving the line to $\Re s=1/2+\epsilon$ proves \eqref{erc:sum}.
+\end{proof}
+
+\subsection{A shifted congruence}
+
+\begin{theorem}[Short coefficients with an arbitrary shift]\label{erc:short}
+Let $D$ be a positive integer with $H^{2-o(1)}\le D\le H^{O(1)}$.
+Suppose $X,Z$ are independent integer-valued random variables and
+\begin{equation}\label{erc:atoms}
+   \max_{r\bmod D}\Pr(T\equiv r\bmod D)\le H^{-1+o(1)}
+                      \qquad(T=X,Z).
+\end{equation}
+Let $\Gamma=H^{o(1)}$ with $\Gamma\ge1$, and
+$1\le R\le H^{1+o(1)}$.  Write $\mathcal A$ for the event that
+$\gcd(X,D),\gcd(Z,D)\le\Gamma$.  For every integer $F$,
+\begin{equation}\label{erc:shift}
+ \mathbb E\!\left[
+ \mathbf 1_{\mathcal A}
+ \#\left\{(a,b)\in\mathbb Z^2:
+ \begin{array}{l}
+  1\le\max(|a|,|b|)\le R,\\
+  aX+bZ\equiv F\pmod D
+ \end{array}
+ \right\}\right]\le R H^{-1+o(1)} .
+\end{equation}
+In particular the same bound holds for the probability of
+$\mathcal A$ and the existence of such a pair.
+\end{theorem}
+
+Condition~\eqref{erc:atoms} follows from a maximum point probability
+$H^{-1+o(1)}$ if $|T|\le D H^{o(1)}$.  Some control of residue classes
+is essential.  Distinct integers all congruent to one modulo $D$
+would allow $(a,b)=(1,-1)$ for $F=0$.
+
+\begin{proof}
+We first count homogeneous collisions.  For independent integers
+$Y,Z$ satisfying \eqref{erc:atoms}, we claim
+\begin{equation}\label{erc:collision}
+ \mathbb E\!\left[
+ \mathbf 1_{\{\gcd(Y,Z,D)\le\Gamma\}}
+ \#\{1\le u,v\le R: uY\equiv vZ\pmod D\}
+ \right]\le R H^{-1+o(1)} .
+\end{equation}
+Here and below the coefficients being counted are integers.
+The condition in \eqref{erc:collision} only bounds a common divisor
+of all three integers.
+
+For each solution classify by
+\[
+ d=\gcd(Y,D),\qquad e=\gcd(Z,D),\qquad
+ f=\gcd(uY,D)=\gcd(vZ,D).
+\]
+There are $H^{o(1)}$ choices since all three numbers divide $D$.
+We have $d,e\mid f$ and $\gcd(d,e)\le\Gamma$.  Put
+\[
+ q=D/f,\qquad A=Rd/f,\qquad B=Re/f .
+\]
+Write $Y=dY_0$ and $Z=eZ_0$.  Since $Y_0$ is a unit modulo $D/d$,
+the condition on $uY$ is $\gcd(u,D/d)=f/d$.  Thus
+$u=(f/d)a$ with $\gcd(a,q)=1$, and similarly $v=(f/e)b$
+with $\gcd(b,q)=1$.  These substitutions are reversible.  The
+remaining test in the class is
+\[
+     aY_0\equiv bZ_0\pmod q,\qquad 1\le a\le A,\quad 1\le b\le B
+\]
+with all four factors units.  Omit classes with $A<1$ or $B<1$.
+The group of units for $q=1$ is taken to have one element.
+
+On $G=(\mathbb Z/q\mathbb Z)^\times$ define
+\[
+ \begin{aligned}
+ \alpha(y)&=\Pr(\gcd(Y,D)=d,\ Y/d\equiv y\pmod q),\\
+ \beta(z)&=\Pr(\gcd(Z,D)=e,\ Z/e\equiv z\pmod q).
+ \end{aligned}
+\]
+We retain the original masses, each of total at most one.  At
+fixed $y$ there are at most $f/d$ possible classes of $Y$ modulo
+$D$, since $Y$ is fixed modulo $dq$.  Hence
+\begin{equation}\label{erc:masses}
+ \sum_{y\in G}\alpha(y)^2\le (f/d)H^{-1+o(1)},\qquad
+ \sum_{z\in G}\beta(z)^2\le (f/e)H^{-1+o(1)}.
+\end{equation}
+
+For $a,b\ge1$ use the weight $W(a/A)W(b/B)$.  It is nonnegative
+and equals one on the required box.  Extend characters by zero
+on nonunits and put
+$\widehat\alpha(\chi)=\sum_{y\in G}\alpha(y)\chi(y)$, with
+the analogous convention for $\beta$.  Independence and character
+orthogonality bound the contribution of the class to
+\eqref{erc:collision} from above by
+\[
+ \frac1{\varphi(q)}\sum_{\chi\bmod q}
+       S_A(\chi)\widehat\alpha(\chi)
+             \overline{S_B(\chi)\widehat\beta(\chi)} .
+\]
+The principal term is
+\[
+ \ll\frac{AB}{\varphi(q)}
+ \le H^{o(1)}\frac{R^2 de}{fD}
+ \le H^{o(1)}\frac{R^2\Gamma}{D}
+ \le R H^{-1+o(1)} .
+\]
+Indeed $q/\varphi(q)\le 2^{\omega(q)}=H^{o(1)}$, where $\omega$
+counts distinct prime divisors, and $de/f\le\gcd(d,e)$.
+By Lemma~\ref{erc:smooth}, Cauchy--Schwarz and Parseval, the
+absolute value of the remaining sum, including the prefactor, is at most
+\[
+ H^{o(1)}\sqrt{AB}
+ \left(\sum_{y\in G}\alpha(y)^2\right)^{1/2}
+ \left(\sum_{z\in G}\beta(z)^2\right)^{1/2}
+ \le R H^{-1+o(1)} .
+\]
+In the last step $\sqrt{AB}=R\sqrt{de}/f$ cancels the losses in
+\eqref{erc:masses}.  The estimate is uniform since $q,A,B$ are
+polynomially bounded.  Summing over the divisor classes proves
+\eqref{erc:collision}.
+
+To introduce the shift, for $T=X,Z$ form the nonnegative function
+on $\mathbb Z/D\mathbb Z$ given by
+\[
+        M_T(r)=\sum_{1\le a\le R}
+                 \Pr(\gcd(T,D)\le\Gamma,\ aT\equiv r\pmod D).
+\]
+Its squared counting norm $\sum_r M_T(r)^2$ is the expected
+collision count of two independent copies of $T$, each restricted
+by the gcd test.  It is bounded by \eqref{erc:collision}.
+For positive coefficients the expected shifted count in
+\eqref{erc:shift} is exactly
+$\sum_r M_X(r)M_Z(F-r)$.  Cauchy--Schwarz gives the required bound,
+uniformly in $F$.  Changing either sign just reflects a function.
+Finally the terms with one zero coefficient are bounded, for each
+choice of sign and position, by
+\[
+    H^{-1+o(1)}\sum_{1\le a\le R}\gcd(a,D)
+       \le H^{-1+o(1)}\sum_{d\mid D} d\lfloor R/d\rfloor
+       \le R H^{-1+o(1)} .
+\]
+This uses the number of solutions of a single linear congruence
+and completes the proof.
+\end{proof}
+
+\subsection{One list and two stars}
+
+For the rest of the section suppose each leaf variable $T$ has
+nonzero integer values satisfying
+\begin{equation}\label{erc:leaf}
+ |T|=H^{\kappa+o(1)},\qquad
+       \max_v\Pr(T=v)\le H^{-1+o(1)}
+\end{equation}
+for the same fixed $\kappa\ge2$.  Call a tuple admissible if
+all pairwise gcds of its entries are at most $\Gamma=H^{o(1)}$.
+No lower bound on the probability of admissibility is needed.
+
+\begin{corollary}[A single equation]\label{erc:triple}
+Let $T_1,\ldots,T_m$ be independent variables as in
+\eqref{erc:leaf}, with $m\ge3$ fixed.  Uniformly in $B\in\mathbb Z$
+and $1\le R\le H^{1+o(1)}$, the probability of admissibility and
+of a solution to
+\[
+      \sum_{i=1}^m a_i T_i=B,\qquad
+             a\in\mathbb Z^m,\qquad 1\le\|a\|_\infty\le R
+\]
+is at most $R^{m-2} H^{-1+o(1)}$.
+For $m=3$ and $B=0$, it suffices to require
+$\gcd(T_1,T_2,T_3)\le\Gamma$.
+\end{corollary}
+
+\begin{proof}
+Choose two positions on which the coefficient pair differs
+from $(0,0)$, allowing one zero entry. Choose
+a third position for the modulus.  A bounded union covers
+every possible support.  Renumber these positions $1,2,3$ and fix
+all draws except $T_1,T_2$.  Set $D=|T_3|$.  Condition
+\eqref{erc:leaf} gives \eqref{erc:atoms} since there are at most
+$H^{o(1)}$ possible integer values in any one residue class.
+For each of the $O_m(R^{m-3})$ choices of $a_4,\ldots,a_m$,
+reduce modulo $D$ and use Theorem~\ref{erc:short} with
+$F=B-\sum_{i=4}^m a_iT_i$.  The third coefficient need never be
+enumerated.  This proves the first bound.  For three terms and
+zero target, choose the two nonzero coefficients and absorb their
+signs into the corresponding draws.  Apply \eqref{erc:collision}
+with the remaining absolute value as modulus.
+\end{proof}
+
+In particular, if $|T|=N^{d+o(1)}$ and the largest point mass is
+$N^{-b+o(1)}$ or smaller, with $d\ge2b>0$, take $H=N^b$.
+A three-term relation of height at most $N^{t+o(1)}$, $0\le t<b$,
+then has probability at most $N^{t-b+o(1)}$ on admissible triples,
+with probability measured in the full sample.
+
+\begin{theorem}[Two stars sharing a coefficient]\label{erc:stars}
+Fix $m\ge3$.  Conditional on a central edge carrying a nonzero
+integer $C$, let the $2m$ leaf values
+$T_1,\ldots,T_m,T'_1,\ldots,T'_m$ be independent, with
+\eqref{erc:leaf} uniform in the central edge.  Let $\mathcal R$
+be the rational solution space of
+\begin{equation}\label{erc:both}
+   \sum_{i=1}^m a_iT_i+\lambda C=0,\qquad
+   \sum_{i=1}^m a'_iT'_i+\lambda C=0 .
+\end{equation}
+The probability that each list of $m$ leaves is admissible and
+that $\mathcal R$ contains a nonzero integer vector of maximum
+norm at most $R$, $1\le R\le H^{1+o(1)}$, is at most
+\begin{equation}\label{erc:star-bound}
+          H^{o(1)}\left(\frac{R^{m-2}}H+
+                         \frac{R^{2m-3}}{H^2}\right).
+\end{equation}
+Thus for $R=H^{\tau+o(1)}$ this probability tends to zero whenever
+$0\le\tau<2/(2m-3)$.  For $m=3,4,5$ the respective upper
+endpoints are $2/3,2/5,2/7$.
+\end{theorem}
+
+\begin{proof}
+Fix the entire central edge.  If $\lambda=0$, some leaf list
+has a nontrivial homogeneous relation.  Corollary~\ref{erc:triple}
+and a union bound give the first term in \eqref{erc:star-bound}.
+If $\lambda\ne0$, both leaf coefficient vectors must be nonzero.
+For this fixed $\lambda$ apply the corollary to each list with
+target $-\lambda C$.  The two events, each including its own
+admissibility test, are conditionally independent.  Their joint
+probability is at most $R^{2m-4}H^{-2+o(1)}$.  Summing over
+at most $2R$ choices of the shared coefficient gives the second
+term.  The bound is uniform, so averaging over the central edge
+preserves it.  Both exponents are negative in the stated range.
+\end{proof}
+
+If admissibility in each list holds with probability $1-o(1)$,
+the same sample gives a bound for every rational subspace of
+$\mathcal R$.  For fixed $\tau<2/(2m-3)$, $\tau\ge0$, with probability
+$1-o(1)$ every rational $k$-plane in $\mathcal R$ has primitive
+Pl\"ucker coordinates of maximum absolute value $\gg_m H^{k\tau}$,
+simultaneously for all $k\ge1$ for which such a plane exists.
+Indeed the open Euclidean ball of radius $H^\tau/2$ in that plane
+injects into the quotient by its integer lattice.  Its volume
+bounds the covolume from below.  Cauchy--Binet identifies the
+covolume with the Euclidean norm of the primitive minors of a
+saturated lattice basis.

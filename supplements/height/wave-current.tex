@@ -1,0 +1,699 @@
+\section{A signed test on a common time slice}\label{wave:current}
+
+Consider a time at which there is exactly one active rational centre.
+We first show that such times occupy positive measure even if we require
+every hit to belong to the intersection of the fast rows and the
+dispersed rows.  On a fixed band of these rows we then compare an
+average over a whole arc with the normalised average over its two ends.
+The difference has mean zero on each arc.  Its correlation with a count
+of further hits detects three distinct centres at the original radius.
+We retain the sign in a generating polynomial for the number of
+surviving hits and in a fixed band of frequencies of the common time.
+The current and energy balance in \cite[Sections~2 and~4]{Wave}
+motivate our use of an auxiliary parameter.  The differential
+identities below are one-dimensional and will be proved directly.
+
+\subsection{The sequence and the two background events}
+
+Let \(N\ge3\) tend to infinity through integers.  The \(n\le N\)
+rows of \(W\) are distinct positive integer relative speeds, with
+\(n+1\) runners including the reference runner.  All start together.
+We impose no bound on the speeds and allow any common divisor.
+Write \(\mathbb E\) and \(\mathbb P\) for integration and probability
+on \(\mathbb T=\mathbb R/\mathbb Z\) with normalised Lebesgue measure.
+Use the notation
+\[
+ B_i(t)=\mathbf 1_{\{\|it\|\le 1/N\}},\qquad
+ Z_V=\sum_{i\in V} B_i,\qquad
+ F_V=\mathbf 1_{\{Z_V=0\}},\qquad G_N(V)=\mathbb E F_V .
+\]
+Here \(\|x\|\) denotes distance to the nearest integer, so avoidance
+is strict.  On a real lift of \(t\), let \(m_i=m_i(t)\) be a nearest
+integer to \(it\) and put \(u_i=N(it-m_i)\).  Ties do not occur on
+hits.  The centre of this hit is \(m_i/i\bmod 1\).
+
+For a set \(V\) choose at each available centre the slowest row of
+\(V\) through it.  Its arc is the widest.  Explicitly, for \(i\in V\)
+let \(b_i^V(m)=1\) if \(i\) is the smallest row of \(V\) divisible by
+\(i/\gcd(i,m)\), and put \(b_i^V(m)=0\) otherwise.  Define
+\[
+ h_i^V=b_i^V(m_i)B_i,\qquad C_V=\sum_{i\in V}h_i^V .
+\]
+Thus \(C_V\) counts distinct active centres, and \(F_V=\mathbf 1_{\{C_V=0\}}\).
+Write \(C_V(\mathbf r)\) for the sum with the same masks and with
+\(|u_i|\le r_i\) in place of \(|u_i|\le1\), where \(0\le r_i\le1\).
+A zero radius suppresses a summand up to null sets.  In \(F_V(\mathbf r)\)
+the changed radii are applied to all original rows, without masks.
+
+The half-table assertion H asks for absolute \(K,c_0,\rho_0>0\)
+such that for all large \(N\) and every table \(V\) of at most \(N\)
+rows with \(G_N(V)<c_0\), each subset of \(\lceil N/2\rceil\) rows
+contains at least \(\rho_0N^2\) ordered pairs of distinct rows with
+\(L(i,j)=\max(i,j)/\gcd(i,j)\le KN\).
+We work under the following hypotheses on two partitions
+\(W=R\sqcup S=Z\sqcup W_f\).  The set \(Z\) consists of the slow rows.
+A putative failure of H yields, after passage to a subsequence,
+data satisfying these hypotheses by \cite[Definition~1.2 and
+Proposition~4.3]{Residual}, as recorded in \cite[Section~2]{Halves}.
+\begin{enumerate}[label=(\roman*)]
+\item \(G_N(W)=o(1)\).  For a scale \(T=T_N\gg N\) we have
+\[
+ \frac{\max(Z\cup\{0\})}{T}\longrightarrow0,\qquad
+ \lim_{K\to\infty}\limsup_N
+       \frac{|W_f\setminus[T/K,KT]|}{N}=0 .
+\]
+Both \(\rho=\lim |R|/N\) and \(\omega=\lim |W_f|/N\) exceed \(1/2\).
+Write \(\xi=\min(2\rho-1,2\omega-1)>0\).
+\item For every fixed \(K>0\),
+\begin{equation}\label{wcu:sparse}
+ \#\{(i,j)\in R\times W:i\ne j,\ L(i,j)\le KN\}=o_K(N^2).
+\end{equation}
+\item The number of ordered solutions of \(i+j=k+l\) in \(R^4\)
+is \(o(N^3)\).  There are increasing sets \(S_j\subseteq S\) with
+\(\lim_{j\to\infty}\limsup_N |S\setminus S_j|/N=0\).
+For fixed \(j\), the set \(S_j\) can be covered by \(O_j(1)\) sets
+\(D\) with \(|D+D|=O_j(N)\).
+\end{enumerate}
+We will use neither minimality under proportional deletions nor a
+bound on the largest speed after division by the common divisor.
+Throughout, \(o_s(1)\) indicates convergence to zero as \(N\to\infty\)
+with \(s\) fixed, and similarly for other subscripts.
+
+\paragraph{Pair estimates.}
+For two different rows \(i,j\), the probabilities of a joint hit at
+distinct centres and at equal centres satisfy, respectively,
+\begin{equation}\label{wcu:pairs}
+ \mathbb P(B_i=B_j=1,\ m_i/i\ne m_j/j)\le\frac4{N^2},
+ \qquad
+ \mathbb P(B_i=B_j=1,\ m_i/i=m_j/j)=\frac2{NL(i,j)} .
+\end{equation}
+Indeed, for \(g=\gcd(i,j)\), the signed differences of centres form
+the grid of mesh \(g/(ij)\), each value occurring \(g\) times per
+period under simultaneous integer translation of the centres.
+As a function of the difference, the overlap length of the two
+intervals is even and nonincreasing on the positive half-line.
+The sum over nonzero differences is bounded by \(g\) times its
+integral divided by the mesh.  The integral is the product
+\(4/(N^2ij)\).  At zero the length is \(2/(N\max(i,j))\).
+This proves \eqref{wcu:pairs}, as in \cite[Lemma~2.1]{Halves}.
+Summing over representatives gives
+\begin{equation}\label{wcu:l2}
+ \mathbb E C_V\le 2|V|/N,\qquad \mathbb E C_V^2\le6 .
+\end{equation}
+
+We also use \cite[Proposition~2.6]{Residual} at scale \(N\).
+For each row take a test
+\[
+ Y_i(t)=\sum_{m\in\mathbb Z} f_i(\gcd(i,m))
+                 \mathbf 1_{I_i}\bigl(N(it-m)\bigr),
+\]
+where \(0\le f_i\le1\) and \(I_i\) is a union of at most \(B_0\)
+intervals in \([-B_0,B_0]\) for a fixed integer \(B_0\).
+Allow independent choices of tests in the two slots, and retain only
+terms with unequal real centres in \((Y_iY'_j)_{\ne}\).
+For any family \(\mathcal E\) of ordered distinct pairs satisfying
+\eqref{wcu:sparse} with \(R\times W\) replaced by \(\mathcal E\),
+the proposition gives
+\begin{equation}\label{wcu:factor}
+ \sum_{(i,j)\in\mathcal E}\sup_{Y_i,Y'_j}
+ \left|\mathbb E (Y_iY'_j)_{\ne}
+              -(\mathbb E Y_i)(\mathbb E Y'_j)\right|=o(1).
+\end{equation}
+The fixed support bound makes equality of centres equivalent to
+equality modulo one on simultaneous terms for large \(N\).
+The estimate extends by expansion to bounded linear combinations
+of a fixed number of tests.  In particular, two distinct rows
+carrying representative masks of the same set cannot give an
+equal-centre term even when their phase intervals are translated.
+
+\paragraph{First moments on the two avoidance events.}
+For \(U\subseteq R\), \(V\subseteq S\) and deterministic radii
+\(\mathbf r\in[0,1]^U,\ \mathbf b\in[0,1]^V\), hypothesis (iii)
+allows the comparison in \cite[eq.~(4.2) and Lemma~4.1]{Residual},
+in its complementary form
+\begin{equation}\label{wcu:first}
+ \mathbb E[C_U(\mathbf r)F_V(\mathbf b)]
+   =(\mathbb E C_U(\mathbf r))(\mathbb E F_V(\mathbf b))+o(1).
+\end{equation}
+All these sets and radii may vary with \(N\).  A useful consequence
+concerns the number \(M_{RS}\) of distinct centres active in both
+\(R\) and \(S\).  Uniformly shrinking both radii to \(\lambda/N\)
+multiplies its expectation by \(\lambda\), since the shorter of the
+two widest arcs at each common centre scales by that factor.
+For fixed \(0<\lambda\le1\) the new count is at most
+\(C_R(\lambda\mathbf 1)(1-F_S(\lambda\mathbf 1))\).  Hence
+\begin{equation}\label{wcu:shared}
+ \lambda\,\mathbb E M_{RS}\le4\lambda^2+o(1),
+ \qquad \mathbb E M_{RS}=o(1),
+\end{equation}
+where we let \(N\to\infty\) before \(\lambda\downarrow0\).
+This step uses the freedom to change the background radii as well.
+
+Put \(\beta_Z=\mathbb E F_Z\) and \(\beta_S=\mathbb E F_S\).
+We claim that for \(U\subseteq W_f\),
+\begin{equation}\label{wcu:slow}
+ \mathbb E[F_Z C_U]=\beta_Z\mathbb E C_U+o(1).
+\end{equation}
+To prove this, let \(K_h\) denote convolution with the normalised
+box on \([-h,h]\).  By \cite[Lemma~3.1]{Residual}, for at most \(N\)
+rows with their fixed representative masks, deterministic radii
+in \([0,1]\), and any subset of the summands retained, the resulting
+count \(Y\) satisfies
+\[
+ \|K_hY-\mathbb E Y\|_2=o(1)
+ \quad\text{if}\quad hNT_*\longrightarrow\infty
+ \quad\text{and all contributing speeds are at least }T_*>0 .
+\]
+Choose \(H_N'\to\infty\) so slowly that
+\(H_N'\max(Z\cup\{0\})/T\to0\), and put \(h=H_N'/(NT)\).
+First restrict \(C_U\) to rows at least \(T/K\), with fixed \(K\)
+and the old masks.  The lemma applies with \(T_*=T/K\).
+Reinstating omitted rows costs at most \(4/N\) per row in the
+\(L^1\) error, counting their means as well.  Thus (i) gives
+\(\|K_h C_U-\mathbb E C_U\|_1=o(1)\).
+For \(|w|\le h\),
+\begin{equation}\label{wcu:slowslide}
+ \|F_Z(\cdot+w)-F_Z\|_2^2
+   =\|F_Z(\cdot+w)-F_Z\|_1
+   \le2h\sum_{v\in Z}v=o(1),
+\end{equation}
+by the two endpoints of each arc.  Self-adjointness of \(K_h\)
+and \eqref{wcu:l2} now give \eqref{wcu:slow}.
+
+\subsection{A single centre in the fast part of the dispersed set}
+
+\begin{theorem}\label{wcu:singleton}
+Set \(A=R\cap W_f\), \(B=S\cap W_f\) and \(D=R\cap Z\).  Then
+\begin{equation}\label{wcu:single}
+ p_A=\mathbb P(F_{W\setminus A}=1,\ C_A=1)
+ \qquad\text{satisfies}\qquad
+ \liminf_N p_A\ge\frac{\xi^2}{24}.
+\end{equation}
+Several rows of \(A\) may hit at the unique centre.
+\end{theorem}
+
+\begin{proof}
+Write \((\alpha,\beta,\gamma)=(|A|,|B|,|D|)/N\) and
+\(d_A=\mathbb P(F_Z=1,\ C_A\text{ odd})\).
+By the union bound,
+\(\beta_S\ge1-2|S|/N\ge\xi-o(1)\) and
+\(\beta_Z\ge1-2|Z|/N\ge\xi-o(1)\).
+On \(F_S=1\), the positive part of \(2-C_A-2C_D\) is two on
+full avoidance and one on the event counted by \(p_A\).
+On \(F_Z=1\), the expression
+\(2-C_A-2C_B+\mathbf 1_{\{C_A\text{ odd}\}}\)
+is nonpositive if \(C_A\ge2\) or \(C_B\ge1\), and is two otherwise.
+Using \eqref{wcu:first} on the first event and \eqref{wcu:slow}
+on the second gives
+\begin{align*}
+ p_A+2G_N(W)
+ &\ge \mathbb E[F_S(2-C_A-2C_D)]
+ \ge \beta_S(2-2\alpha-4\gamma)-o(1),\\
+ 2p_A+2G_N(W)
+ &\ge \mathbb E[F_Z(2-C_A-2C_B)]+d_A
+ \ge \beta_Z(2-2\alpha-4\beta)+d_A-o(1).
+\end{align*}
+Divide by the respective background probabilities and add to get
+\begin{equation}\label{wcu:surplus}
+ \left(\frac1{\beta_S}+\frac2{\beta_Z}\right)p_A
+ \ge 4(1-\alpha-\beta-\gamma)+\frac{d_A}{\beta_Z}-o(1).
+\end{equation}
+The first term on the right is nonnegative since \(A,B,D\)
+are disjoint.  This argument never adds centre counts across sets
+to compute the number of centres in their union.
+
+It remains to bound the parity term.  On \(F_S=1\) outside full
+avoidance we have \(C_A+C_D\ge1\).  By \eqref{wcu:first},
+\[
+ \mathbb E C_A\ge1-\mathbb E C_D-o(1)
+           \ge1-2\gamma-o(1)\ge\xi-o(1).
+\]
+Fix \(\theta=\xi/2\) and \(0<\epsilon<\xi/4\).
+Choose constants \(0<a_0<b_0\) so that for
+\(I=A\cap[a_0T,b_0T]\) the omitted representatives of \(A\)
+have total mean less than \(\epsilon\) eventually.  Retain the
+masks of \(A\), writing \(g_i=h_i^A\) and \(\mu_i=\mathbb E g_i\).
+For \(w=u/(NT)\), \(0\le u\le 2/a_0\), put
+\[
+ X=\sum_{i\in I}|g_i(t+w)-g_i(t)| .
+\]
+Each arc in row \(i\) has length \(2/(Ni)\).  For large \(N\)
+the shifted arc cannot reach another arc of that row, as the spacing
+is at least \(1/i\).  Taking symmetric differences gives
+\[
+ \mathbb E X=\sum_{i\in I}\mu_i\min(2,ui/T).
+\]
+This continuous function goes from zero to \(2\sum_{i\in I}\mu_i>\theta\).
+Choose \(u\) for each table so that \(\mathbb E X=\theta\).
+Each summand is a test on at most two intervals of bounded phase,
+with mean at most \(4/N\).  Distinct summands have different
+centres on their joint support.  Applying \eqref{wcu:factor}
+over \(I^2\) off the diagonal and subtracting a sum of squared
+means of at most \(4\theta/N\) yields
+\begin{equation}\label{wcu:factorial}
+ \mathbb E[X(X-1)]=\theta^2+o(1).
+\end{equation}
+
+We next show \(\mathbb E[F_Z X]=\beta_Z\theta+o(1)\).
+The windows defining \(X\) can be off centre.  Replace each
+symmetric difference by two coincident intervals centred at the
+original centre, each of half the total length of that difference.
+Count the two copies with multiplicity.  Each has length at most
+\(2/(Ni)\), constant within its row, so the new sum \(Y\)
+is twice a count to which the averaging lemma applies with
+\(T_*=a_0T\).  In particular \(\mathbb E Y=\theta\).
+The mass to be moved at any centre and its destination lie within
+\(O_{a_0,b_0}(1/(NT))\) of that centre.  The \(L^1\) distance between
+a normalised box of half-width \(h\) and its translate by \(d\)
+is at most \(|d|/h\).  Pair equal masses at each centre,
+apply this estimate and sum to get
+\[
+ \|K_h X-K_hY\|_1\ll_{a_0,b_0}\theta/H_N'=o(1).
+\]
+Thus \(K_hX\) tends to \(\theta\) in \(L^1\).  By
+\eqref{wcu:factorial}, \(\|X\|_2=O(1)\).
+Moving the box onto \(F_Z\) and using \eqref{wcu:slowslide}
+proves the assertion.
+
+For integer \(X\ge0\), \(\mathbf 1_{\{X=1\}}\ge X-X(X-1)\).
+The probability that \(F_Z(t)=1\) and \(X=1\) is therefore at
+least \(\beta_Z\theta-\theta^2-o(1)\).  Exclude changes of
+\(F_Z\) between \(t\) and \(t+w\), at cost \(o(1)\) by
+\eqref{wcu:slowslide}, and any hit of an omitted representative
+at either time, at cost at most \(2\epsilon\).  The two values
+of \(C_A\) now differ by one, so at least one is odd.  Translation
+invariance gives
+\[
+ 2d_A\ge\beta_Z\theta-\theta^2-2\epsilon-o(1).
+\]
+Divide by \(2\beta_Z\), let \(N\to\infty\), then
+\(\epsilon\downarrow0\).  It follows that
+\[
+ \liminf_N\frac{d_A}{\beta_Z}
+ \ge\frac{\theta}{2}-\frac{\theta^2}{2\xi}=\frac{\xi}{8}.
+\]
+The coefficient of \(p_A\) in \eqref{wcu:surplus} is at most
+\(3/\xi+o(1)\), giving \eqref{wcu:single}.
+\end{proof}
+
+From here on fix the representatives in the whole of \(R\) and
+write \(h_i=h_i^R,\ b_i=b_i^R,\ C=C_R\).  On the event defining
+\(p_A\), the representative in \(R\) must belong to \(A\).
+Indeed, a slower row in \(D\) through the same centre would itself
+hit.  By (i) choose \(0<a<b<\infty\) so that the limsup of twice
+the number of omitted rows of \(A\) divided by \(N\) is strictly
+less than \(\xi^2/48\).  Theorem~\ref{wcu:singleton} gives, eventually,
+\begin{equation}\label{wcu:band}
+ P=A\cap[aT,bT],\qquad
+ p_N=\sum_{i\in P}\mathbb E[h_i F_S\mathbf 1_{\{C=1\}}]
+       \ge p_0,\qquad p_0=\frac{\xi^2}{48}.
+\end{equation}
+
+\subsection{An arc potential and a signed correlation}
+
+For \(0<s<1\) put
+\begin{equation}\label{wcu:phases}
+ \ell_s(u)=\mathbf 1_{\{|u|\le1\}}
+       -s^{-1}\mathbf 1_{\{1-s<|u|\le1\}},\qquad
+ \Lambda_i=h_i\ell_s(u_i),\qquad U_s=\sum_{i\in P}\Lambda_i .
+\end{equation}
+The integral of the even function \(\ell_s\) over the line is zero.
+Its primitive \(\psi_s(u)=\int_{-\infty}^u\ell_s(v)\,dv\) is odd.
+On \([0,1-s]\) it equals \(u\), on \([1-s,1]\) it equals
+\((1-s)(1-u)/s\), and it vanishes for \(u>1\).  Consequently
+\(v_s(u)=\int_u^\infty\psi_s(v)\,dv\) is nonnegative and supported
+on \([-1,1]\), with
+\[
+ -v_s''=\ell_s,\qquad v_s(\pm1)=v_s'(\pm1)=0 .
+\]
+Since \(b_i(m+i)=b_i(m)\), the potential \(V_s\) and current
+\(J_s\) defined below are periodic on the real lift.
+\begin{equation}\label{wcu:current}
+ V_s(t)=\sum_{i\in P}\sum_{m\in\mathbb Z}
+       \frac{b_i(m)}{(Ni)^2}v_s\bigl(N(it-m)\bigr),
+ \qquad J_s=-V_s',\qquad J_s'=U_s .
+\end{equation}
+These are weak derivatives.  The zero boundary values of the
+first derivative rule out atoms at the arc endpoints.
+Since \(|\psi_s|\le1\), the current satisfies
+\begin{equation}\label{wcu:size}
+ |J_s(t)|\le C(t)/(aNT),\qquad |U_s(t)|\le C(t)/s .
+\end{equation}
+
+Let \(p_N^{\rm tip}(s)\) be the sum in \eqref{wcu:band} with the
+additional indicator of \(1-s<|u_i|\le1\).
+We will use
+\begin{equation}\label{wcu:tips}
+ \lim_{s\downarrow0}\limsup_N\frac{p_N^{\rm tip}(s)}s=0 .
+\end{equation}
+Indeed, \cite[Lemma~3.3]{Residual} applies when \(W/T\) is upper
+tight, \(P\subseteq W\cap[aT,bT]\) and \eqref{wcu:sparse} holds
+on \(P\times W\).  For any subcollection of the original arcs
+with uncovered measure \(g_0\), shortening only its arcs of \(P\)
+to phase radius \((1-s)/N\) leaves uncovered measure
+\(g_s\le3g_0+\eta(s)+o_s(1)\), where \(\eta(s)=o(s)\).
+The shortening estimate holds for \(0<s<\min(1/4,a/(6b))\).
+Its hypotheses follow from (i) and (ii), since the upper tail of
+\(Z/T\) vanishes.
+Take all the arcs of \(S\) and only the representative arcs of \(R\).
+Their union is unchanged, so \(g_0=G_N(W)\).
+Every time counted by \(p_N^{\rm tip}(s)\) is exposed by the
+shortening.  Thus \(p_N^{\rm tip}(s)\le g_s\), proving
+\eqref{wcu:tips} with the stated order of limits.
+
+\begin{theorem}\label{wcu:correlation}
+For the nonnegative function
+\[
+ D_*=(C-2)_++\mathbf 1_{\{C\ge2\}}(1-F_S)
+\]
+evaluated at the same time as \(U_s\), one has
+\begin{equation}\label{wcu:identity}
+ \mathbb E[U_sD_*]=p_N-p_N^{\rm tip}(s)/s+o_s(1),
+ \qquad
+ \lim_{s\downarrow0}\limsup_N|\mathbb E[U_sD_*]-p_N|=0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+On \(h_i=1\) we have \(C\ge1\) and the exact identity
+\[
+ F_S\mathbf 1_{\{C=1\}}=F_S-(C-1)+D_* .
+\]
+Multiply by \(\Lambda_i\), sum over \(P\) and integrate.
+The left side gives \(p_N-p_N^{\rm tip}(s)/s\).
+Write \(h_i^{[1-s]}=b_i(m_i)\mathbf 1_{\{|u_i|\le1-s\}}\).  Then
+\[
+ \Lambda_i=s^{-1}\bigl(h_i^{[1-s]}-(1-s)h_i\bigr),
+ \qquad \mathbb E\Lambda_i=0 .
+\]
+Apply \eqref{wcu:first} twice with \(U=R\), suppressing rows outside
+\(P\) by zero radii.  This keeps the masks of \(R\) and gives
+\(\mathbb E[U_sF_S]=o_s(1)\).  Also
+\[
+ \mathbb E[U_s(C-1)]=
+ \sum_{i\in P}\sum_{j\in R\setminus\{i\}}\mathbb E[\Lambda_i h_j]
+ =o_s(1)
+\]
+by \eqref{wcu:factor}, since the two representatives have distinct
+centres and the first factor has mean zero.  Rearranging proves
+the first assertion, and \eqref{wcu:tips} proves the second.
+\end{proof}
+
+\subsection{Three distinct centres at the original radius}
+
+Fix any \(D_N\to\infty\) such that
+\begin{equation}\label{wcu:neighbours}
+ H_i=\{j\in W:L(i,j)\le D_NN\},\qquad
+ \sum_{i\in R}|H_i|=o(N^2).
+\end{equation}
+Such choices exist by diagonal selection in \eqref{wcu:sparse}.
+The diagonal contributes at most \(N\) pairs.  We can take
+\(D_NN\ge1\), so \(i\in H_i\).
+
+At a time \(t\), use each active representative \(i\in P\) as
+first row.  For \(C\ge2\) give weight \(\ell_s(u_i)/(C-1)\)
+to each of the following ordered triples \((i,j,k)\).
+\begin{enumerate}[label=(\alph*)]
+\item Take any ordered pair of different active representatives
+\(j,k\) in \(R\setminus\{i\}\), keeping the masks of \(R\).
+\item If \(F_S=0\), take any other active representative \(j\) of
+\(R\) and the slowest active representative \(k\) of \(S\).
+Use the same \(k\) for every choice of \(i,j\) at this time.
+\end{enumerate}
+For \(C<2\) take no triples.  For a fixed \(i\), the two numbers
+of choices when \(C\ge2\) are \((C-1)(C-2)\) and
+\((C-1)(1-F_S)\).  Thus the total signed weight at time \(t\)
+equals \(U_s(t)D_*(t)\).  For each type separately, fixing any two
+positions and their rows leaves at most \(C-1\) choices in the
+third position.  This includes fixing \(j,k\) in (b), when \(i\)
+can be any member of the active part of \(P\) other than \(j\).
+
+\begin{proposition}\label{wcu:triples}
+For sufficiently small fixed \(s>0\) there are a fixed integer \(J\)
+and a fixed \(\epsilon>0\) such that, eventually, the integral of
+the signed weights is at least \(p_0/2\) after imposing all three
+restrictions below.
+\begin{enumerate}[label=(\roman*)]
+\item \(Z_W(t)\le J\), and the three centres are distinct.
+\item Every pair of the three rows has \(L>D_NN\).
+\item \(\max(|u_i|,|u_j|,|u_k|)\le1-\epsilon\).
+\end{enumerate}
+For each choice of two positions, at least \(s p_0 N^2/32\) ordered
+pairs of rows in those positions have signed integral at least
+\(p_0/(4N^2)\) after summing over the remaining position.
+\end{proposition}
+
+\begin{proof}
+Choose \(s\) by \eqref{wcu:identity} so the unrestricted integral
+is eventually at least \(3p_0/4\).  The sum of the absolute weights
+is at most \(C^2/s\), since \(D_*\le C\).  To remove times with
+many raw hits we use \cite[Theorem~13.1]{Residual}.  For any
+\(V\) of at most \(N\) distinct positive integer speeds, \(N\ge3\),
+\(M\ge1\), and \(\eta>0\), it gives
+\[
+ \mathbb E[C_V^2\mathbf 1_{\{C_V\ge M\}}]\ll_\eta M^{-1+\eta}.
+\]
+The count here is of different centres.  For the raw count
+we need only \(\mathbb E Z_W\le2\).  Taking \(\eta=1/2\),
+\(M=J^{2/5}\) gives
+\[
+ \mathbb E[C^2\mathbf 1_{\{Z_W>J\}}]
+ \ll M^{-1/2}+2M^2/J\ll J^{-1/5}.
+\]
+Fix \(J\) large enough that the loss is at most \(p_0/16\)
+after division by \(s\).  At the remaining times any triple with
+a repeated centre belongs to (b) and requires \(M_{RS}>0\).
+Removing all such triples costs at most
+\((J^2/s)\mathbb E M_{RS}=o_{s,J}(1)\) by \eqref{wcu:shared}.
+
+Each pair of positions contains a row of \(R\).  For fixed rows
+in these positions, the absolute weight summed over completions
+is at most \(2/s\) pointwise by the preceding count.  Its integral
+is therefore at most \(8/(sN^2)\) by \eqref{wcu:pairs}.
+By \eqref{wcu:neighbours}, removing the pairs with \(L\le D_NN\)
+in any of the three projections costs \(o_s(1)\) in total.
+Finally the probability that any row of \(W\) has
+\(1-\epsilon<|u_v|\le1\) is at most \(2\epsilon\).
+Choose \(\epsilon\) so that \(2\epsilon J^2/s\le p_0/16\).
+The surviving integral is at least \(p_0/2\) for large \(N\).
+
+For a fixed projection, the pairs whose signed integral is below
+\(p_0/(4N^2)\) contribute at most \(p_0/4\), as there are at
+most \(N^2\) pairs.  The others must contribute at least \(p_0/4\).
+The upper bound \(8/(sN^2)\) per pair gives the stated number.
+\end{proof}
+
+Each surviving triple has a common interval of hits on the same
+real arcs, centred at the recorded time and of half-length at least
+\(\epsilon/(N\max(i,j,k))\).  The weight need not be constant on
+this interval.  The positive pairs obtained from different
+projections may also differ.  Both signs of \(\ell_s\) were kept
+in computing every projected integral.
+
+\subsection{A polynomial after deleting nearby ratios}
+
+We now count all surviving rows, including any with coincident
+centres.  Set \(0^0=1\) and define
+\begin{equation}\label{wcu:deleted}
+ \begin{aligned}
+ z_i&=Z_{R\setminus H_i},& b_i^*&=Z_{S\setminus H_i},\\
+ Q_i(y)&=\mathbf 1_{\{b_i^*=0\}}y^{z_i}-1+b_i^*+(1-y)z_i,
+ & A_s(y)&=\sum_{i\in P}\mathbb E[\Lambda_i Q_i(y)] .
+ \end{aligned}
+\end{equation}
+At \(x=\lceil N/2\rceil/|R|\), the polynomial \(Q_i(x)\) is the
+quantity used in \cite[Question~4.3]{Halves}.
+
+\begin{proposition}\label{wcu:deletion}
+For fixed \(s\) as in \eqref{wcu:phases},
+\begin{equation}\label{wcu:atzero}
+ \begin{aligned}
+ A_s(0)&=p_N-p_N^{\rm tip}(s)/s+o_s(1),\\
+ A_s(y)&\ge A_s(0)-4y-o_s(1)\qquad (0\le y\le1),
+ \end{aligned}
+\end{equation}
+with the second error uniform in \(y\).
+\end{proposition}
+\begin{proof}
+The constant term \(-1\) pairs to zero against each \(\Lambda_i\).
+For the terms linear in the hit counts \(b_i^*,z_i\), expand
+against individual rows \(j\notin H_i\).  At distinct centres
+\eqref{wcu:factor} gives total error \(o_s(1)\) and zero main
+term.  At equal centres the total absolute integral is at most
+\[
+ \frac1s\sum_{i\in P}\sum_{j\notin H_i,\ j\in W}
+                 \frac2{NL(i,j)}\le \frac2{sD_N}
+\]
+before multiplication by the coefficients.  Thus these linear
+terms are negligible uniformly even for complex \(|y|\le1\).
+
+At \(y=0\) the remaining indicator is \(F_{W\setminus H_i}\).
+On \(h_i=1\) compare it with \(F_S\mathbf 1_{\{C=1\}}\).
+If the former is one and the latter zero, some deleted hit has
+a centre different from that of \(i\), or a row of \(S\) hits
+at the centre of \(i\).  For the first possibility
+\eqref{wcu:pairs} bounds the sum of the absolute integrals by
+\(4\sum_{i\in P}|H_i|/(sN^2)=o_s(1)\).
+For the second, each shared centre has just one representative
+in \(R\), so the cost is at most \(\mathbb E M_{RS}/s=o_s(1)\).
+In the reverse mismatch a surviving row hits at the centre of
+\(i\), already bounded by \(2/(sD_N)\).  This proves the first
+line of \eqref{wcu:atzero}.  For \(0\le y\le1\), the change from
+the power at zero is at most \(y\) on \(z_i>0\) and zero elsewhere.
+Integrating \(|\ell_s|\) on each retained arc gives
+\begin{equation}\label{wcu:mass}
+ \sum_{i\in P}\mathbb E|\Lambda_i|
+   =2(1-s)\sum_{i\in P}\mathbb E h_i\le4(1-s).
+\end{equation}
+This proves the second line.
+\end{proof}
+
+There is also a conclusion at the prescribed density \(x\).
+Fix \(s\) small enough that \(A_s(0)\ge3p_0/4\) eventually,
+and take \(1/(2\rho)<q<1\), so \(x\le q\) eventually.
+Use the disk automorphism interchanging zero and \(x\) to write
+\[
+ A_s\left(\frac{x-z}{1-xz}\right)=\sum_{k\ge0}a_k z^k
+                    \qquad (|z|<1).
+\]
+By the complex estimate in the proof and \eqref{wcu:mass},
+the left side is bounded by \(4+o_s(1)\) on the disk.
+Cauchy's estimate gives \(|a_k|\le5\) for all \(k\) eventually.
+Choose \(K\) fixed with \(5q^{K+1}/(1-q)\le p_0/4\).
+Evaluation at \(z=x\) then gives
+\begin{equation}\label{wcu:taylor}
+ \sum_{k=0}^K x^k a_k\ge p_0/2,\qquad a_0=A_s(x).
+\end{equation}
+For \(k\ge1\), Taylor expansion of \(A_s\) at \(x\) with
+increment \(-(1-x^2)z/(1-xz)\) gives
+\[
+ a_k=\sum_{r=1}^k(-1)^r(1-x^2)^r
+       \binom{k-1}{r-1}x^{k-r}\frac{A_s^{(r)}(x)}{r!}.
+\]
+Thus \eqref{wcu:taylor} controls a combination of finitely many
+derivatives.  It leaves the sign of \(A_s(x)\) undetermined.
+Moreover, \cite[Question~4.3]{Halves} asks whether one can choose
+\(D_N\) as in \eqref{wcu:neighbours} so that
+\[
+ \liminf_N\frac1{|R|}\sum_{i\in R}(P_i-\mathbb E)Q_i(x)\le0,
+ \qquad P_i f=(N/2)\mathbb E[B_i f].
+\]
+Here \(P_i\) averages all returns in the original arcs of row \(i\).
+The weights \(\Lambda_i\) impose a representative mask and a
+signed position on a band of rows.  The displayed question remains open.
+
+\subsection{Localisation in the frequency of the common time}
+
+Return to the full functions \(U_s,D_*\) of
+Theorem~\ref{wcu:correlation}, before the restrictions of
+Proposition~\ref{wcu:triples}.  Put \(e(z)=\exp(2\pi\mathrm i z)\)
+and \(\widehat f(k)=\mathbb E[f(t)e(-kt)]\).
+Unfolding each arc of \eqref{wcu:phases} gives
+\begin{equation}\label{wcu:fourier}
+ \widehat U_s(k)=\frac1N\sum_{i\in P}
+   \widehat\ell_s\left(\frac{k}{Ni}\right)
+   \frac1i\sum_{m\bmod i} b_i(m)e(-km/i),
+ \qquad
+ \widehat\ell_s(r)=\int_{\mathbb R}\ell_s(u)e(-ru)\,du .
+\end{equation}
+The label sum retains the actual returns.  Only for a full mask
+does the usual complete sum immediately give \(\mathbf 1_{\{i\mid k\}}\).
+
+\begin{lemma}\label{wcu:local}
+For fixed \(\delta>0\) and \(B_1\ge1\),
+\begin{equation}\label{wcu:tails}
+ \begin{aligned}
+ \sum_{|k|<\delta NT}|\widehat U_s(k)|^2
+   &\le 24\pi^2\delta^2/a^2,\\
+ \sum_{|k|\ge B_1 NT}|\widehat U_s(k)|^2
+   &\le 8b/(B_1s^2)+o_{s,B_1}(1).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{wcu:current}, \(\widehat U_s(k)=2\pi\mathrm i k\widehat J_s(k)\).
+The first estimate follows by Parseval and
+\(\|J_s\|_2\le\sqrt6/(aNT)\) from \eqref{wcu:size} and \eqref{wcu:l2}.
+
+For the second, let \(\Delta_w f=f(\cdot+w)-f\) with
+\(|w|\le1/(B_1NT)\).  A retained arc and its translate have
+symmetric difference of measure at most \(2|w|\).  This also
+holds after shortening.  There are at most \(i\) retained arcs in
+row \(i\).  By the two-term expansion of \(\Lambda_i\) and
+\(|x-y|^2\le2|x|^2+2|y|^2\),
+\[
+ \mathbb E|\Delta_w\Lambda_i|^2\le8i|w|/s^2 .
+\]
+For two distinct rows expand both differences into translated
+and untranslated tests.  The translations in phase have size
+at most \(b/B_1\).  Thus \eqref{wcu:factor} applies uniformly
+in \(w\), and there are no equal-centre terms for these masks.
+The products of means cancel on recombination because
+\(\mathbb E\Delta_w\Lambda_i=0\).  Summing the diagonal estimates
+and using \(|P|\le N\), we obtain
+\[
+ \mathbb E|\Delta_w U_s|^2\le8b/(B_1s^2)+o_{s,B_1}(1).
+\]
+Average over \(w\) in the specified interval.  By Parseval the
+multiplier on \(|\widehat U_s(k)|^2\) is
+\(2(1-\sin z/z)\), with \(z=2\pi k/(B_1NT)\) and the continuous
+value at zero.  It is nonnegative everywhere and at least one
+for \(|z|\ge2\pi\), proving the result.
+\end{proof}
+
+Let \(\mathcal H_\tau\) be the heat semigroup in the common time
+variable, with generator \((NT)^{-2}\partial_t^2\).
+
+\begin{theorem}\label{wcu:heat}
+For each sufficiently small fixed \(s>0\) there exist constants
+\(0<\delta<B_1\) and \(0<\tau_1<\tau_2<\infty\), independent
+of \(N\), such that eventually
+\begin{equation}\label{wcu:middle}
+ \sum_{\delta NT\le |k|\le B_1NT}
+ \operatorname{Re}\!\left(\widehat U_s(k)
+                \overline{\widehat D_*(k)}\right)\ge p_0/2
+\end{equation}
+and
+\begin{equation}\label{wcu:evolution}
+ \begin{aligned}
+ &\int_{\tau_1}^{\tau_2}
+ \frac{\mathbb E[(\partial_t\mathcal H_{\tau/2}U_s)
+                 (\partial_t\mathcal H_{\tau/2}D_*)]}{(NT)^2}\,d\tau\\
+ &\hspace{2em}=\mathbb E[U_s(\mathcal H_{\tau_1}
+                       -\mathcal H_{\tau_2})D_*]\ge p_0/2 .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix \(s\) so that \(\mathbb E[U_sD_*]\ge3p_0/4\) eventually
+by \eqref{wcu:identity}.  Since \(0\le D_*\le C\),
+\(\|D_*\|_2\le\sqrt6\) and \(\|U_s\|_2\|D_*\|_2\le6/s\).
+Choose \(\delta\) small and \(B_1\) large in \eqref{wcu:tails}
+so that Cauchy--Schwarz bounds the sum of
+\(|\widehat U_s(k)\overline{\widehat D_*(k)}|\) outside the
+indicated band by \(p_0/8\) eventually.  Parseval gives
+\eqref{wcu:middle}.
+
+For \(r=|k|/(NT)\), the difference of heat multipliers is
+\[
+ m(r)=\exp(-4\pi^2\tau_1 r^2)-\exp(-4\pi^2\tau_2 r^2).
+\]
+Choose \(\tau_1>0\) small and \(\tau_2>\tau_1\) large so that
+\(1-m(r)\le sp_0/48\) for \(\delta\le r\le B_1\).
+This is possible since \(\delta>0\) and \(B_1<\infty\).
+Everywhere \(0\le m\le1\).  Replacing the unit multiplier by
+\(m\) costs at most \(p_0/8\) outside the band and at most
+\((sp_0/48)(6/s)=p_0/8\) on it.  This proves the inequality in
+\eqref{wcu:evolution}.  For the equality, differentiate
+\(\mathbb E[U_s\mathcal H_\tau D_*]\) at \(\tau>0\).
+Split the semigroup into two equal factors, move one onto \(U_s\)
+by self-adjointness and integrate by parts in the periodic variable.
+The derivative is the negative of the displayed integrand.
+Integrating in \(\tau\) proves the identity.
+\end{proof}
+
+In particular, at some \(\tau\in[\tau_1,\tau_2]\) the normalised
+inner product in \eqref{wcu:evolution} is at least
+\(p_0/(2(\tau_2-\tau_1))\).  The parameter may depend on the
+table.  The heat evolution here acts on a sum formed at the same
+time for every row, so it preserves the dependence encoded by
+the integer labels in \eqref{wcu:fourier}.

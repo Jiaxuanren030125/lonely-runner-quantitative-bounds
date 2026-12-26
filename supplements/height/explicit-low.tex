@@ -1,0 +1,462 @@
+\section{Paths below half weight}\label{exp:low}
+
+\begin{proposition}\label{elw:main}
+Use the hypotheses on triples and weights in
+Theorem~\ref{thm:triple}, allowing any fixed $\gamma\ge1/6$ in
+the lower bound $N^{2+\gamma-o(1)}$ for the largest pair height
+of each triple. Every saturated class obtained as in
+Section~\ref{sec:extraction} has $w>1/2$.
+\end{proposition}
+
+We will use the first part of a path as a divisor of its signed
+product and the last part to bound the probability of any given
+quotient. This gives a factor $H^{1/10}$ in the plane height at
+the last projection. We keep the earlier height bounds for all
+other projections, so we will also need a separate check at the
+penultimate projection.
+
+\subsection{Four independent products}
+
+For a rational linear subspace use the multiplicative height in
+\eqref{top:lattice}, the largest absolute entry of its primitive
+integral Pl\"ucker vector.
+
+\begin{lemma}\label{elw:plane}
+Let $H\to\infty$. A random label gives a nonzero signed integer
+$P=P^-P^+$ with integral factors. Suppose that a partial observation
+$\mathcal F$ determines $P^-$ and that
+\begin{equation}\label{elw:prob}
+\begin{gathered}
+ |P|=H^{2+o(1)},\qquad |P^-|\ge H^{1-o(1)},\\
+ \max_z\Pr(P=z)\le H^{-1+o(1)},\qquad
+ \mathbb E\left[\max_z\Pr(P^+=z\mid\mathcal F)\right]
+                    \le H^{-1/3+o(1)} .
+\end{gathered}
+\end{equation}
+The size bounds are uniform over the labels. Take four independent
+copies and fix $G=H^{o(1)}\ge1$. The probability that their products
+have pairwise gcds at most $G$ and that their vector belongs to
+some rational two-plane of height at most $H^{11/10}$ is at most
+$H^{-1/30+o(1)}$. The plane may depend on all four labels.
+\end{lemma}
+
+\begin{proof}
+Write $Y=H^{11/10}$. For a tuple counted by the lemma, take a basis
+of the saturated integral lattice of one such plane as the columns
+of a four-by-two matrix. Its rows are $r_i$. All two-row minors have
+absolute value at most $Y$, since their gcd is one by saturation.
+The four products are the values of a common integral linear form
+on the four rows. Every row is nonzero and every pair of rows is
+independent. In fact, for two proportional rows use any third row
+independent of them. The ratio of the first two values would then
+be a ratio of two nonzero minors, of reduced height at most $Y$,
+whereas the gcd assumption gives at least $H^{2-o(1)}$.
+
+\paragraph{Choosing and dividing one row.}
+Let $o_i$ be the positive gcd of the two entries of $r_i$.
+Then $o_i$ divides its product and $o_i o_j$ divides the
+corresponding minor for $i\ne j$. Order the rows so that
+$o=o_4=\max_i o_i$, and set $v=r_4/o$. Write $V=P_4/o$ for the
+value at $v$. Choose among the three other rows a row $r$ maximizing
+$M=|\det(r,v)|$, and denote its value by $x$. Name the remaining
+two rows $r_Z,r_X$ by their values. Write their expansions in
+primitive integral form with positive denominators, exchanging
+them if necessary so that
+\[
+ C r_Z=d' r+e' v,\qquad c r_X=a' r+b' v,\qquad 1\le c\le C .
+\]
+Each ordering will be estimated under the original independent law,
+at a total cost of at most $24$ orderings.
+
+Put $T=Y/o$. Cramer's rule and the choice of $M$ give
+\begin{equation}\label{elw:rows}
+\begin{gathered}
+ 1\le M\le T,\qquad C\mid M,\quad c\mid M,\qquad
+ |d'|\le C,\quad |e'|\le CY/M,\quad
+ |a'|\le c,\quad |b'|\le cY/M,\\
+ g=\gcd(c,C),\qquad c^2\le cC\le Mg .
+\end{gathered}
+\end{equation}
+The last bound uses $\operatorname{lcm}(c,C)\mid M$.
+For $j=\gcd(a',b')$ we have $\gcd(j,c)=1$, so $j$ divides
+both entries of $r_X$. By maximality of $o$ and the nonzero
+minor on $r_X,r_4$,
+\begin{equation}\label{elw:content}
+                     j\le\min(o,Y/o)\le\sqrt Y .
+\end{equation}
+
+\paragraph{Reading three labels.}
+Fix the labels giving $P_4,x,Z$. Among the divisors of $|P_4|$
+there are only $H^{o(1)}$ possible $o$. For each choice,
+$(d',e',-C)$ is a primitive integer vector orthogonal to
+$(x,V,Z)$ in a box of half-lengths $(T,Y,T)$.
+The number of such vectors is at most
+\begin{equation}\label{elw:normals}
+                        H^{o(1)}(1+H^{1/5}/o).
+\end{equation}
+Indeed divide the three coordinates by their respective half-lengths.
+The orthogonal lattice after this scaling has covolume
+\[
+ \frac{\|(Tx,YV,TZ)\|_2}{T^2Y\gcd(x,V,Z)}
+                  \ge \frac{H^{2-o(1)}}{TY}.
+\]
+This follows by scaling the cross product of a lattice basis.
+Here $\gcd(x,V,Z)\le G$ follows already from $x,Z$.
+If the scaled box contains two independent lattice vectors, rounding
+coefficients in those two vectors gives bounded covering radius in
+their plane. The nearest-point cells of the lattice at points in
+the box lie in a bounded region, so their areas bound the number
+of points by a constant times the reciprocal covolume. If the
+points span at most a line, there are at most two primitive vectors
+in the original integer coordinates. This proves
+\eqref{elw:normals}. We will use the same argument for planar
+lattices in rectangles.
+
+For each normal enumerate $g\mid C$ and a dyadic interval
+$M_0\le M<2M_0$, at a further cost of $H^{o(1)}$. Only the
+interval is needed. By \eqref{elw:rows} the pair $(a',b')$
+is in a rectangle of half-lengths
+\begin{equation}\label{elw:rectangle}
+            R_1=\sqrt{2M_0g},\qquad R_2=Y\sqrt{g/M_0},
+                    \qquad R_1R_2=\sqrt2\,Yg .
+\end{equation}
+
+\paragraph{Using part of the fourth label.}
+Read $\mathcal F$ for $X=P^-P^+$. The equation
+$a'x+b'V=cX$ and $g\mid c$ place $(a',b')$ in the lattice
+\[
+ \{(a_0,b_0)\in\mathbb Z^2:g|P^-|\text{ divides } a_0x+b_0V\}.
+\]
+Its index is $g|P^-|/\gcd(g|P^-|,x,V)\ge g|P^-|/G$.
+The modulus is the product even if $g$ and $P^-$ have a common
+factor. If the lattice points in \eqref{elw:rectangle} span the
+plane, the area estimate gives $O(YG/|P^-|)$ pairs. Each nonzero
+value of $a'x+b'V$ admits only $H^{o(1)}$ choices of $P^+$ among
+its signed divisors. A zero value is impossible. Multiplying by
+\eqref{elw:normals} and averaging the conditional probability in
+\eqref{elw:prob}, we get an upper bound
+\[
+             H^{1/5+1/10-1/3+o(1)}=H^{-1/30+o(1)}.
+\]
+
+Suppose the points span at most a line and $j\le H^{1/5}$.
+There are at most two primitive directions in the ambient integer
+coordinates and, by \eqref{elw:content}, at most $\min(o,H^{1/5})$
+choices of $j$ for each direction. The same divisor count applies
+to each resulting pair. Since
+\[
+             (1+H^{1/5}/o)\min(o,H^{1/5})\le 2H^{1/5},
+\]
+this case costs at most $H^{1/5-1/3+o(1)}$.
+
+\paragraph{Large common factors of the two coefficients.}
+For $j>H^{1/5}$ we can count before reading any part of the
+fourth label. We drop the restriction on the span of the rectangle.
+Now $o\ge j$, so \eqref{elw:normals} gives only $H^{o(1)}$
+normals. Take a dyadic interval $J\le j<2J$ and write
+$(a_*,b_*)=(a',b')/j$. The integer $U=a_*x+b_*V$ is nonzero.
+Since $jU=cX$ and $\gcd(j,c)=1$, we have $c\mid U$ and hence
+$g\mid U$. Use the rectangle with half-lengths $R_1/J,R_2/J$
+and the lattice defined by this last divisibility, of index at
+least $g/G$. Counting only ambient primitive directions gives
+$O(1+YG/J^2)$ choices, including the case of a line. For each
+direction enumerate $j$ and $c\mid U$. These determine $X$.
+The bound on the probability of a single value of $P$ now gives
+\[
+ H^{o(1)}\left(\frac{J}{H}+\frac{Y}{HJ}\right)
+                   \le H^{-1/10+o(1)}
+\]
+because $H^{1/5}/2<J\le\sqrt Y$. Summing over the dyadic
+intervals and combining the three bounds proves the lemma.
+\end{proof}
+
+\subsection{The path distribution at the new threshold}
+
+We prove Proposition~\ref{elw:main} with the lower bound
+$N^{2+1/6-o(1)}$ on a pair in each triple. This suffices for all
+the stated $\gamma$. Suppose $w\le1/2$. We use the proof of
+\eqref{ext:crossing} with $\gamma=1/6$. The gcd and graph
+extractions up to Lemma~\ref{ext:graphs} use the divisibility
+estimate \eqref{ext:divisibility} and saturation, independently
+of this exponent. In \eqref{ext:anchor} the pair condition enters
+through $s_u+\delta_v\ge 2+\gamma$. The path count
+\eqref{ext:path} and the averaging up to \eqref{ext:crossing}
+then apply with that same $\gamma$. In particular we allow
+$3\le m\le7$, including a first crossing at length seven.
+
+Keep the maximizing anchor of Proposition~\ref{ext:first}, and set
+\[
+\begin{gathered}
+ a=\iota_{zx}\ge b=\iota_{yx},\quad I=a+b,\quad d=2w-I,\quad u=d/2,
+ \qquad L=m-1,\quad S=s_x+\omega,\\
+ D=LI,\qquad e=D/2,\qquad H=N^e,\qquad
+ \lambda=1-e-u,\qquad
+ \chi=\begin{cases}0& L\text{ even},\\(a-b)/2& L\text{ odd}.\end{cases}
+\end{gathered}
+\]
+With $F=B_*-I$ and $H_0=2w-B_*$, we have $F\ge\ell\ge0$,
+$H_0\ge0$ and $2u=F+H_0$. Thus \eqref{ext:crossing} gives
+\[
+ \begin{aligned}
+ mw-7/6&\ge (m+1)H_0/2+mF-\ell\ge (m+1)u,\\
+ (m-1)w&\le 1+(m-2)H_0/2\le 1+(m-2)u .
+ \end{aligned}
+\]
+In the first line $m-1\ge(m+1)/2$. Substituting
+$\lambda=1-(m-1)w+(m-2)u$ and using \eqref{ext:anchor} gives
+\begin{equation}\label{elw:range}
+\begin{gathered}
+ \lambda,u\ge0,\qquad m\lambda+(2m-1)u\le 1-(m-1)/6,\\
+ S\ge 13/6-2u,\qquad D=2-2\lambda-2u,\qquad
+ S-D\ge 1/6+2\lambda .
+\end{gathered}
+\end{equation}
+Since $I\ge (7/3+d)/m$, $a\le w$ and
+$d\le2(1-L/6)/(2L+1)$, we obtain
+\begin{equation}\label{elw:balance}
+ 0\le \rho:=\frac{a-b}{I}\le\frac dI
+      \le\frac{1-L/6}{2+1/6}\le\frac4{13}<\frac13 .
+\end{equation}
+In particular $b>0$ and $H$ tends to infinity as a fixed power of $N$.
+
+Fix a graph in Lemma~\ref{ext:graphs} and a nonisolated root on
+side $y$. Starting there, take an arm of $L$ steps, choosing an
+incident edge uniformly at each step. Use
+\eqref{sha:arm} for the products $A,B$, the fraction $t=A/B$
+and the signed integer $P=AB$. Thus
+\[
+ |A|=N^{e-\chi+o(1)},\qquad |B|=N^{e+\chi+o(1)},\qquad
+ |P|=H^{2+o(1)} .
+\]
+For $k=\lfloor L/2\rfloor$ let $\mathcal F$ record the first
+$L-k$ steps, with all their row labels. Take $P^-$ to be the
+product of both factors at each of these steps, and $P^+$ the
+product for the remaining $k$ steps. Then
+$|P^-|=H^{2(L-k)/L+o(1)}\ge H^{1-o(1)}$.
+
+A prescribed value of $P^+$ has $N^{o(1)}$ signed factorizations
+of the required length. Given the current row, the factor at the
+next row divides its coefficient $r_i$ in \eqref{ext:labels}.
+Consequently \eqref{ext:saturated} and the degree lower bound give
+conditional probability at most $N^{-a+o(1)}$ for a specified
+arriving factor on side $z$, and $N^{-b+o(1)}$ on side $y$.
+Multiplying along the remaining steps gives
+\[
+ \max_n\Pr(P^+=n\mid\mathcal F)
+ \le H^{-\tau+o(1)},\qquad
+ \tau=\frac{k+(-1)^{L+1}\mathbf1_{\{k\ {\rm odd}\}}\rho}{L}.
+\]
+For odd $k$ the final side occurs once more than the other side,
+and it is $z$ precisely when $L$ is odd. For $L=2,3,4,5,6$
+the five exponents are
+\[
+        (1-\rho)/2,\quad (1+\rho)/3,\quad 1/2,\quad
+                        2/5,\quad (3-\rho)/6 .
+\]
+All are at least $1/3$ by \eqref{elw:balance}. The same
+factorization argument over the entire arm gives
+$\max_n\Pr(P=n)\le N^{-e-\chi+o(1)}\le H^{-1+o(1)}$.
+This proves \eqref{elw:prob} uniformly in the graph and the root.
+
+\subsection{Keeping the original row assignments}
+
+Choose $r\ge4$ fixed and sample $r$ arms independently at the
+same root. With probability $1-o(1)$ all vertices other than the
+shared root have distinct row labels, also avoiding the root and
+the anchor, and all individual edge factors have pairwise gcds
+at most $N^{o(1)}$. Indeed each step has degree $N^{w+o(1)}$.
+It can exclude the bounded number of previously used rows and
+test the two new factors against all preceding factors by
+Lemma~\ref{ext:graphs}. The two factors of one edge are coprime
+by \eqref{ext:units}. In particular a common bound $G=H^{o(1)}$
+holds for the pairwise gcds of the $P_i$ on this event.
+
+Take the height exponents
+\begin{equation}\label{elw:levels}
+ \eta_0=0,\qquad
+ 0<\eta_k<\frac{ke}{r-2}\quad(1\le k<r-2),\qquad
+                       \eta_{r-2}=11e/10 .
+\end{equation}
+With probability $1-o(1)$ every rational $k$-plane in
+$(P_1,\ldots,P_r)^\perp$ has height greater than $N^{\eta_k}$
+for $1\le k\le r-2$. For the last rank, a violation gives a
+rational two-plane containing the product vector, of the same
+height by orthogonal complementation in \eqref{top:lattice}.
+Project to four slots including a pair with nonzero minor.
+This preserves rank and primitive normalization can only lower
+the height. Lemma~\ref{elw:plane} and a union bound over the
+four-slot choices apply under the original independent law.
+The probability of failing the gcd requirement is already $o(1)$.
+
+For the other ranks apply Lemma~\ref{top:screen}\textup{(ii)}
+with size exponent $2e$ and multiplicity exponent $e$, discarding
+its conclusion at the last rank. To represent the walk law by a
+uniform list, give each walk of probability $p$ precisely
+$\lfloor N^{2L}p\rfloor$ labels. Since $p\ge N^{-L}$, the
+normalized probabilities change by a relative $O_r(N^{-L})$
+even on ordered $r$-tuples. Thus the single-value and pairwise
+gcd bounds hold as required. All these exclusions can be made
+together before fixing any leaf.
+
+There are $N^{2+o(1)}$ choices of the anchor and root by
+Lemma~\ref{ext:graphs} and the degree bounds. Each specified
+ordered tuple has probability at most $N^{-rLw+o(1)}$ at its root.
+Fixing the anchor and the $r$ ordered leaves by averaging therefore
+leaves at least $N^{rLw-r+1-o(1)}$ assignments of internal vertices,
+including the root. Each assignment gives one indexed column of
+fractions $(t_1,\ldots,t_r)$. By \eqref{ext:units} all factors
+are units modulo $q=N^{s_x+o(1)}$. Each $t_i/t_j$ has a fixed
+residue modulo $q$ because the ratios of vertex labels telescope
+along the path between leaves. For $\omega>0$,
+\eqref{ext:real} also gives \eqref{sha:width} for these columns.
+
+We check the multiplicity argument of Lemma~\ref{sha:mult}
+at the present value of $\gamma$. A fixed rational $t_i/t_j$
+recovers the factors on those two arms up to $N^{o(1)}$ choices,
+by the pairwise gcd bounds and signed factorization. Recover
+the internal rows along the path between the two leaves, counting
+the root once. With the root fixed, two possible fractions $A/B$
+and $A'/B'$ on any other arm satisfy
+\[
+             q\mid AB'-A'B,\qquad
+             |AB'-A'B|\le N^{D-\omega+o(1)} .
+\]
+This uses the size bounds when $\omega=0$ and the relative width
+about the fixed endpoint ratio when $\omega>0$. By
+\eqref{elw:range}, $D-\omega<s_x$, so the fractions agree.
+Thus all factors on these arms can also be recovered up to
+$N^{o(1)}$ choices. Recover each remaining arm from its leaf.
+
+Each newly recovered row costs at most $N^{w-a+o(1)}$ choices
+on side $z$ and $N^{w-b+o(1)}$ on side $y$, by the bound on
+prescribing the factor at that row. Among the $r(L-1)+1$
+internal vertices, side $z$ has $r-1$ more vertices for even $L$,
+whereas side $y$ has one more for odd $L$. Thus the multiplicity
+of each ratio is at most $N^{M+o(1)}$, where
+\begin{equation}\label{elw:surplus}
+ M=(r(L-1)+1)u+\chi,\qquad
+ \mu=rLw-r+1-M=1-r\lambda-u-\chi .
+\end{equation}
+
+\subsection{Checking the four margins}
+
+\begin{proof}[Proof of Proposition~\ref{elw:main}]
+We apply the argument for \eqref{sha:criterion} with the new
+height bounds \eqref{elw:levels}. Its sufficient conditions are
+\begin{equation}\label{elw:tests}
+     \mu>0,\qquad (r-k-1)S+\mu+\eta_k>(r-k)D
+                              \qquad(0\le k\le r-2).
+\end{equation}
+To see this directly, choose $0<\delta<\mu$ preserving the strict
+inequalities and repeat the proof of Proposition~\ref{jac:descent}.
+Use the unreduced signed products $P_i$ in Remark~\ref{jac:planes}.
+The height estimates hold for all possible later choices of the
+equations. Each projection in Corollary~\ref{jac:star} retains
+the relative width \eqref{sha:width} when $\omega>0$.
+Thus \eqref{jac:uniform} supplies $(r-k-1)(s_x+\omega)$ from
+the congruence and the real place together. The actual modulus
+is still $q$. At each step exclude primes dividing $q\prod_i |P_i|$
+or the numerator or denominator of the nonzero reference minor.
+Obtain the degree bound before choosing the number of auxiliary
+primes as in \eqref{jac:layers}. By \eqref{elw:surplus},
+Lemma~\ref{jac:erase} retains $N^{M+\mu-o(1)}$ original assignments.
+The final binary equation would bound the number of values of
+one ratio, contradicting the multiplicity estimate.
+
+For $0\le k\le r-3$ first use the limiting values $ke/(r-2)$
+in \eqref{elw:tests}. The resulting margins are affine in $k$,
+so we check the first and penultimate ranks and then decrease
+the intermediate exponents slightly. We check the final rank
+separately with $\eta_{r-2}=11e/10$. Subtracting the right side
+of each test and using $S\ge13/6-2u$ gives the lower bounds
+\begin{equation}\label{elw:ends}
+\begin{aligned}
+ B_0&=(r-1)/6-1+r\lambda+u-\chi,\\
+ B_{r-3}&=1/3+(5-r)\lambda-\chi-e/(r-2),\\
+ B_{r-2}&=1/6-(r-3)\lambda-\chi+e/10 .
+\end{aligned}
+\end{equation}
+Here $e=1-\lambda-u$. It remains to make these three bounds and
+$\mu$ positive simultaneously.
+
+From \eqref{elw:range}, when $m=3$ we have
+\[
+        \chi=0,\qquad u\le (3/5)(2/9-\lambda).
+\]
+For all $m\ge4$ we have
+\[
+       0\le\chi\le u\le U,\qquad U=(4/7)(1/8-\lambda).
+\]
+Use the following numbers of arms.
+\[
+\begin{array}{ccl}
+ \toprule
+ r & \text{range of }\lambda & \text{additional condition}\\
+ \midrule
+ 8 & 0\le\lambda\le1/30 & \\
+ 6 & 1/30<\lambda\le1/14 & \\
+ 5 & 1/14<\lambda & 4\lambda+u\le1/2\\
+ 4 & 1/14<\lambda & 4\lambda+u>1/2\\
+ \bottomrule
+\end{array}
+\]
+In the first three cases $r\lambda\le5/8$ and $u+\chi\le1/7$,
+giving $\mu\ge13/56$. In the last case necessarily $m=3$,
+since $4\lambda+U\le1/2$ for $\lambda\le1/8$. Thus
+$\mu\ge1-4(2/9)=1/9$ there.
+
+\paragraph{Eight or six arms.}
+In these ranges $U\ge3/98$. Even when $m=3$ we therefore have
+\[
+   \chi+u/10\le 11U/10,\qquad
+   -\chi+\frac{u}{r-2}\ge-\frac{r-3}{r-2}U ,
+\]
+as $\chi=0$ and $u\le2/15$ in that case.
+For $r=8$, use $\lambda\le1/30$ and $U\le1/14$ to get
+\[
+ \begin{aligned}
+ B_0&\ge 1/6,\\
+ B_5&\ge 1/6-17\lambda/6-5U/6\ge 4/315,\\
+ B_6&\ge 4/15-51\lambda/10-11U/10\ge 19/1050.
+ \end{aligned}
+\]
+For $r=6$, $B_0\ge-1/6+6/30=1/30$, and
+\[
+ \begin{aligned}
+ B_3&\ge1/12-3(\lambda+U)/4\ge1/147,\\
+ B_4&\ge4/15-31\lambda/10-11U/10\ge17/1470.
+ \end{aligned}
+\]
+The last two lower bounds follow by substituting the affine
+formula for $U$ and taking $\lambda=1/14$.
+
+\paragraph{Five arms.}
+We have $B_0\ge-1/3+5/14=1/42$. Also
+\[
+ B_2=\lambda/3+u/3-\chi\ge1/294,
+\]
+since either $\chi=0$ or $u\le3/98$.
+For $m=3$ use $\lambda+u/4\le1/8$ and $\chi=0$.
+For $m\ge4$ use $\lambda+u\le1/8$ and $\chi\le u$.
+Both give
+\[
+     B_3=4/15-(21\lambda+u+10\chi)/10
+                              \ge4/15-21/80=1/240.
+\]
+
+\paragraph{Four arms.}
+Here $\chi=0$ and $4\lambda+u>1/2$, so $B_0>0$.
+Furthermore,
+\[
+ \begin{aligned}
+ B_1&=-1/6+3\lambda/2+u/2
+             \ge-1/6+3(4\lambda+u)/8>1/48,\\
+ B_2&=4/15-11\lambda/10-u/10
+             \ge4/15-(11/10)(2/9)=1/45 .
+ \end{aligned}
+\]
+The boundary $4\lambda+u=1/2$ was included in the five-arm case
+when $\lambda>1/14$. All choices were made using the fixed
+limiting exponents. Thus every test in \eqref{elw:tests} can be
+made strict, giving the contradiction.
+\end{proof}

@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Common-time Fourier tests and moments}
+\setcounter{tocdepth}{1}
+\begin{document}
+\TitleNote{RESEARCH NOTE IV}{Common-time Fourier tests and moments for lonely runner arcs}{Common-time Fourier tests and moments\\[2pt] for lonely runner arcs}
+\begin{abstract}
+We study simultaneous hits of the arcs \(\|vt\|\le1/N\) by
+\(n\le N\) distinct positive integer speeds. We quantify a loss in
+passing from a spacetime average for a wave to the common start of
+the runners. We then give two tests that preserve the common time.
+Under hypotheses extracted from a failure of the half-table assertion,
+a signed correlation at distinct centres has positive mass in a
+fixed band of rescaled time frequencies. A second test takes both
+signs on a finite grid of displacements. Its sign at the original
+endpoint is still unknown. Separately, for arbitrary tables, the
+contribution of distinct centres to a normalised moment of real
+order \(r\ge5\) is \(O_r(n^{r-1}/N^r)\), which has sharp order.
+At order five we average over the partner of a fixed hit before
+bounding the joint multiplicities.
+\end{abstract}
+\tableofcontents
+\section{Guide to the estimates}
+The geometric motivation is the work on local smoothing in
+\cite{Wave}. We make no deduction about integer speeds from the
+wave estimate itself. If a multiplier in a single hit indicator
+is of order \(N\), this does not in itself bound the reduced height
+\(\max(i,j)/\gcd(i,j)\) of two speeds. The harmonics of further
+rows can carry part of the frequency.
+
+Sections~\ref{wave:current} and \ref{wave:sign} use
+\cite{Residual,Halves}. Section~\ref{wave:square} starts afresh
+without near coverage. Section~\ref{wave:five} removes the loss at
+order five. Neither H nor the general conjecture is resolved here.
+
+\input{wave-source.tex}
+\subsection{An obstruction to a local conservation law}
+\begin{proposition}\label{wave:flux}
+Fix \(N\ge3\), distinct integer speeds in \(W\) and arbitrary
+\(\theta_v\in\mathbb T\). Put
+\[
+ u_v(y,t)=\mathbf 1_{\{\|y+vt+\theta_v\|\le1/N\}} .
+\]
+Suppose \(E,J:\{0,1\}^W\to\mathbb R\) satisfy
+\(\partial_tE(u)+\partial_yJ(u)\ge0\) in distributions
+on \(\mathbb T^2\) for every choice of phases. Then
+\[
+ E(u)=e_0+\sum_{v\in W}e_vu_v,\qquad
+ J(u)=j_0-\sum_{v\in W}ve_vu_v
+\]
+for some real constants. The same holds for the opposite sign.
+\end{proposition}
+\begin{proof}
+The distribution integrates to zero on the torus. A nonnegative
+distribution with this property vanishes. Let \(\Delta_v\) denote
+the change when the \(v\)-th coordinate goes from zero to one.
+Choose a point on a jump line of row \(v\). By choosing all
+other phases, any prescribed state of the other rows can hold on
+a neighbourhood of this point. Vanishing of the jump term gives
+\(v\Delta_v E+\Delta_vJ=0\). For \(w\ne v\) take \(\Delta_w\)
+and compare with the equation obtained by exchanging \(v,w\).
+Thus \((v-w)\Delta_v\Delta_w E=0\). All first differences of
+\(E\) are constant, and the first equations determine those of \(J\).
+\end{proof}
+The proposition requires a law valid for independent initial
+translations. It leaves open identities using the common start,
+derivatives, extra variables or nonlocal information.
+
+\input{wave-current.tex}
+\input{wave-sign.tex}
+\input{wave-square.tex}
+\input{wave-five.tex}
+
+\section{Limits of the conclusions}
+The displacement result permits a finite choice of test positions.
+It does not choose zero. In particular one cannot use the negative
+value somewhere on the grid to supply the requested sign at the
+actual endpoint. The large moments provide information at the
+other extreme of the distribution. Even very effective bounds
+on the contribution of distinct centres do not force a near cover
+to have a macroscopic hit count. Proving such a lower bound is
+a separate problem.
+
+\paragraph{Research assistance.}
+OpenAI models contributed to discovery, proofs, drafting, code and
+internal review. This is an independent research draft.
+Neither the affiliation nor the cited work implies endorsement.
+No external peer review or formal verification of this note is
+claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Wave}
+OpenAI, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026}{\emph{Local smoothing for the Euclidean wave equation}},
+Family 079, 25 October 2026, revision
+\texttt{25d68c071b4859f800ddbe07a3d51f37830104d2}.
+\bibitem{Residual}
+J. Ren, \emph{A Residual Discrepancy Problem in the Lonely Runner
+Conjecture}, independent research manuscript,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/open-problems/residual-discrepancy.pdf}{fixed edition}, 2026.
+\bibitem{Halves}
+J. Ren, \emph{Random Halves and Simultaneous Returns in the Lonely Runner Problem},
+independent research manuscript,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/supplements/half-cuts/half-cuts.pdf}{Supplement 1}, 2026.
+\end{thebibliography}
+\end{document}

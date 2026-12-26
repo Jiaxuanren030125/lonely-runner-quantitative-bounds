@@ -1,0 +1,427 @@
+\section{Paths of equal length for small weight exponents}\label{sec:sharp-arms}
+
+\begin{proposition}\label{sha:main}
+Under the hypotheses of Proposition~\ref{ext:first}, with the
+height hypothesis taken at $\gamma=1/5$, a saturated class with
+$w\le1/2$ cannot exist.
+\end{proposition}
+
+We use several paths of equal length issuing from one vertex.  The
+integer attached to a path is the product of all its signed edge
+factors, before any cancellation.  If almost all tuples of these
+integers lie in rational planes of small height, we will apply
+Proposition~\ref{shp:main} to a sampled list to put many distinct
+products in one two-dimensional integer box.
+A path with its last edge removed then specifies a large divisor
+of its product.  The number of such shortened paths is too small to
+account for the products in the box.
+
+\subsection{Parameters at the first crossing}
+
+Assume saturation and use the anchor $x$ of
+Proposition~\ref{ext:first}.  The proof of \eqref{ext:crossing}
+uses the height bound through \eqref{ext:anchor} and holds at
+$\gamma=1/5$.  In particular the first length $m$ with $A_m>1$
+for some starting side satisfies $3\le m\le6$.  Order the other
+positions and set
+\[
+ \begin{gathered}
+  a=\iota_{zx}\ge b=\iota_{yx},\qquad I=a+b,\qquad
+  d=2w-I,\qquad L=m-1,\\
+  S=S_x=s_x+\omega,\qquad D=LI,\qquad e=D/2,\qquad H=N^e,\\
+  \lambda=1-e-d/2,\qquad
+  \chi=\begin{cases}
+      0 & \text{if $L$ is even},\\
+      (a-b)/2 & \text{if $L$ is odd}.
+  \end{cases}
+ \end{gathered}
+\]
+Here $H$ is the scale for the list of path products.  We use
+multiplicative heights of rational subspaces, as in
+\eqref{top:lattice}.  Thus a height bound $N^\eta$ corresponds
+to $\eta\log N$ in the logarithmic Jacobian estimates.
+
+We recall why the inequalities \eqref{long:anchor}--\eqref{long:ranges}
+apply also at $m=3$ and at this endpoint.  Write
+$F=B_*-I$ and $H_0=2w-B_*$, so $d=F+H_0$ with
+$F\ge\ell\ge0$ and $H_0\ge0$.  By \eqref{ext:crossing},
+\[
+ \begin{aligned}
+ mw-\tfrac65
+   &\ge (m+1)H_0/2+mF-\ell \ge (m+1)d/2,\\
+ (m-1)w&\le 1+(m-2)H_0/2\le 1+(m-2)d/2 .
+ \end{aligned}
+\]
+The first line uses $m-1\ge(m+1)/2$.  Substitution in
+$\lambda=1-(m-1)w+(m-2)d/2$ and use of \eqref{ext:anchor} give
+\begin{equation}\label{sha:ranges}
+ \begin{gathered}
+ 0\le\lambda\le\frac{6}{5m}-\frac15-\frac{2m-1}{2m}d,\qquad
+ 0\le d\le\frac{2(6-m)}{5(2m-1)},\\
+ S\ge 11/5-d,\qquad D=2-2\lambda-d,\qquad S-D\ge1/5 .
+ \end{gathered}
+\end{equation}
+In particular, for each of $m=3,4,5,6$,
+\begin{equation}\label{sha:prefix}
+ e-(L-1)w=w-\frac{L d}{2}
+ \ \ge\ \frac{6}{5m}-\frac{(m-1)(6-m)}{5(2m-1)}>0 .
+\end{equation}
+Hence $b\ge w-d>0$, since $a\le w$ and $L\ge2$.  Also
+$0\le\chi\le d/2$.  We keep this anchor throughout, allowing
+$\omega>0$.
+
+\subsection{The distribution of one path}
+
+Use the graphs of Lemma~\ref{ext:graphs} with one additional fixed
+threshold in the vertex deletion.  We explain the uniformity we
+need.  Write $E_0=N^{2+w+o(1)}$ for the total number of edges after
+the choice of $d_0$ and before vertex deletion, as in that proof.
+For the fixed test parameters
+\[
+                     \nu=e/(4L),\qquad B=4
+\]
+the sum of the worst incident counts $B_v$ in that proof is at most
+$N^{2+w-\eta+o(1)}$ for some fixed $\eta>0$.  This uses
+\eqref{ext:worst} at the specified end and
+\eqref{ext:divisibility} at the opposite end.  Mark the vertices with
+$B_v>N^{w-\eta/2}$.  They are incident to at most
+$N^{2+w-\eta/2+o(1)}=o(E_0)$ edges by the maximum degree bound.
+Delete them together with the vertices marked by the original
+slowly decreasing thresholds of Lemma~\ref{ext:graphs}.  Then apply
+the same minimum degree deletion at $E_0/(8N^2)$.  All the conclusions
+of that lemma persist.  In addition, at every nonisolated vertex,
+for any integer $1\le T\le N^4$, a uniformly chosen incident edge
+has probability at most $N^{-\eta/3}$ of satisfying
+\begin{equation}\label{sha:fixed}
+             \gcd(c_y,T)\ge N^\nu
+             \quad\text{or}\quad
+             \gcd(c_z,T)\ge N^\nu .
+\end{equation}
+Indeed the original count bounds the remaining count and the
+final degree is at least $N^{w-o(1)}$.
+
+Fix any of these graphs and any nonisolated root on side $y$.
+An arm is a walk of length $L$ from the root, choosing each next
+edge uniformly at the current vertex.  For a step $i\to j$ use
+the two factors $-c_i,c_j$ on that edge, as in \eqref{ext:units}.
+Write
+\begin{equation}\label{sha:arm}
+ A=\prod_{i\to j}(-c_i),\qquad
+ B=\prod_{i\to j}c_j,\qquad t=A/B,\qquad P=AB ,
+\end{equation}
+where products are over the steps, with multiplicity.  Thus
+\[
+   |A|=N^{e-\chi+o(1)},\qquad |B|=N^{e+\chi+o(1)},\qquad
+   |P|=N^{D+o(1)}=H^{2+o(1)} .
+\]
+Every specified signed value $p$ of $P$ has probability
+\begin{equation}\label{sha:atom}
+                      \Pr(P=p)\le N^{-e-\chi+o(1)} .
+\end{equation}
+In fact, a nonzero such value gives $N^{o(1)}$ signed factorizations
+into the $2L$ factors.  Prescribing the arriving factor $c_j$
+allows at most $N^{w+o(1)}/|c_j|$ choices of the next row by
+\eqref{ext:saturated}, since $|c_j|\mid r_j$.  Dividing by the
+degree and multiplying the resulting bounds gives
+$N^{o(1)}/|B|$ for each factorization.
+
+Draw any fixed number of arms independently at this root.
+With probability $1-o(1)$ all their vertices other than the common
+root are distinct from each other, the anchor and the root, and
+all their individual edge factors have pairwise gcds at most
+$N^{o(1)}$.  Indeed each step can exclude a bounded number of
+previous rows and test each previously exposed factor by
+Lemma~\ref{ext:graphs}.  The two factors on one edge are coprime.
+Consequently there is a uniform bound $\Gamma=H^{o(1)}$ for the
+pairwise gcds of the products outside an event of probability
+$o(1)$.  We also have, for two independent arms and some fixed
+$\sigma\in(0,1)$,
+\begin{equation}\label{sha:power}
+                  \Pr\bigl(\gcd(P_1,P_2)\ge H^{1/2}\bigr)
+                         \le H^{-\sigma}.
+\end{equation}
+Condition on the first arm and use $T=|P_1|\le N^4$ at each step
+of the second.  The gcd of $T$ with the product divides the product
+of its gcds with the $2L$ factors.  One of those gcds must be at
+least $H^{1/(4L)}=N^\nu$, so \eqref{sha:fixed} suffices.
+All probabilities in this subsection are uniform in the chosen graph
+and root.  We use the stated stepwise distribution throughout.
+
+\subsection{Excluding planes using the first $L-1$ edges}
+
+\begin{lemma}\label{sha:plane}
+Fix $r\ge4$.  There are constants $\epsilon,c>0$ such that,
+for all sufficiently large $N$ and every graph and root above,
+the vector $(P_1,\ldots,P_r)$ of $r$ independent arms has
+probability at least $c$ of lying in no rational two-dimensional
+subspace of height at most $H^{1+\epsilon}$.
+\end{lemma}
+
+\begin{proof}
+Suppose the assertion fails.  For each positive integer $j$ take
+a larger $N$ and a root where the conclusion fails with
+$\epsilon=c=1/j$.  On this sequence the vector belongs to some
+plane of height at most $H^{1+1/j}$ with probability greater than
+$1-1/j$.  Requiring also pairwise gcds at most $\Gamma$ leaves
+probability $1-o(1)$.
+
+Sample $K=\lfloor H\rfloor$ independent arms, with replacement,
+at this root.  With probability $1-o(1)$ the list has all three
+of the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each product has multiplicity at most $H^{o(1)}$.
+\item At most $H^{2-\sigma/2}$ ordered pairs of distinct indices
+have products of gcd at least $H^{1/2}$.
+\item All but $o(K^r)$ ordered $r$-tuples of indices have distinct
+indices and satisfy the gcd and plane conditions just obtained.
+\end{enumerate}
+For (i), each product has expected multiplicity at most $H^{o(1)}$
+by \eqref{sha:atom}.  If its single-draw probability is $p$, the
+probability of at least $t$ occurrences is at most
+$\binom{K}{t}p^t\le(\exp(1)Kp/t)^t$.  With $t=\lceil H^\xi\rceil$
+for each fixed $0<\xi<1$ this permits a union bound over the
+$H^{2+o(1)}$ possible integer values.  Let $\xi$ decrease to
+zero sufficiently slowly.  Property (ii) follows from
+\eqref{sha:power} and Markov's inequality.  For (iii), only
+$O_r(K^{r-1})$ tuples repeat an index.  On any tuple of distinct
+indices the draws are independent, so the expected exceptional
+fraction is $o(1)$.  Markov's inequality with a threshold tending
+to zero sufficiently slowly proves the assertion.
+
+Take one such list and apply the $r$-tuple version of
+Proposition~\ref{shp:main}.  Among the $H^{o(1)}$ boxes covering
+all but $o(K)$ indices, some box contains $H^{1-o(1)}$ indices.
+By (i) it contains at least $H^{1-o(1)}$ distinct products with
+integer coordinates $h,k$ satisfying
+\begin{equation}\label{sha:box}
+ \begin{gathered}
+  P=u h+v k,\quad |h|\le M_1,\quad |k|\le M_2,\\
+  M_1,M_2\ge1,\quad M_1M_2\le H^{1+o(1)},\quad
+  \gcd(u,v)\le H^{o(1)} ,
+ \end{gathered}
+\end{equation}
+where $u,v$ are fixed nonzero integers.  Choose one sampled
+index and one representation for each product.  On the axis $h=0$,
+if occupied, $|v|\ge H^{2-o(1)}/M_2\ge H^{1-o(1)}$.
+All distinct indices on this axis form pairs counted by (ii).
+It therefore contains $O(1+H^{1-\sigma/4})$ chosen products.
+The same holds for $k=0$.  This argument uses the fixed power
+saving in (ii) before any box has been chosen.
+
+Off the axes, for each fixed $\xi>0$ the number of integer pairs
+with $\gcd(h,k)>H^\xi$ is at most
+\[
+                 4M_1M_2\sum_{s>H^\xi}s^{-2}
+                          \ll H^{1-\xi+o(1)} .
+\]
+Each pair specifies one product.  By taking $\xi$ to zero sufficiently
+slowly we retain a set $\mathcal P$ of $H^{1-o(1)}$ distinct products
+with $\gcd(h,k)\le H^{o(1)}$.  For this same set, uniformly for
+all integers $d'\ge1$, we have
+\begin{equation}\label{sha:div}
+             \#\{P\in\mathcal P:d'\mid P\}
+                          \le H^{o(1)}(1+H/d').
+\end{equation}
+Indeed, the lattice $uh+vk\equiv0\bmod d'$ has index
+$d'/\gcd(u,v,d')$.  Divide the coordinates by $M_1,M_2$.  If the
+unit square $[-1,1]^2$ contains two independent vectors of the
+scaled lattice, its covering radius is bounded by rounding in those
+two vectors.  The nearest-point cells at its points in the square
+therefore lie in a bounded region, giving at most
+$O(M_1M_2\gcd(u,v,d')/d')$ points.  Otherwise, in the original
+integer coordinates all nonzero points in the box have a single
+primitive direction up to sign, if any.  The gcd restriction permits
+only $H^{o(1)}$ multiples of it.  This proves \eqref{sha:div} in
+both cases.
+
+For each chosen arm take $d'$ to be the absolute product of its
+factors on the first $L-1$ edges.  This divides $P$ and has size
+$N^{(L-1)I+o(1)}\ge H^{1-o(1)}$ because $L\ge2$.
+There are at most $N^{(L-1)w+o(1)}$ such initial walks at this root,
+and each specifies $d'$ exactly.  By \eqref{sha:div} each accounts
+for at most $H^{o(1)}$ distinct retained products.  This contradicts
+$|\mathcal P|\ge H^{1-o(1)}$ by \eqref{sha:prefix}.
+\end{proof}
+
+\subsection{Columns indexed by the internal vertices}
+
+For fixed $r\ge4$ take $\epsilon,c$ as in Lemma~\ref{sha:plane}.
+Set $\eta_0=0$ and choose
+\begin{equation}\label{sha:levels}
+ 0<\eta_k<\frac{ke}{r-2}\quad(1\le k<r-2),\qquad
+             \eta_{r-2}=e(1+\epsilon).
+\end{equation}
+At each root, with probability at least $c/2$ for all large $N$,
+the $r$ arms form a tree with distinct actual rows, all their
+individual factors have pairwise gcds at most $N^{o(1)}$, and
+\begin{equation}\label{sha:heights}
+ H(\Pi)>N^{\eta_k}
+ \quad\text{for every rational $k$-plane }\Pi\subseteq
+       (P_1,\ldots,P_r)^\perp,\quad 1\le k\le r-2 .
+\end{equation}
+Here $H(\Pi)$ denotes the height of the subspace.  For $k=r-2$
+this follows by orthogonal complementation in \eqref{top:lattice}.
+For the smaller ranks apply Lemma~\ref{top:screen}\textup{(ii)}
+with size exponent $2e$ and multiplicity exponent $e$, using
+\eqref{sha:atom} and the pairwise gcd estimate for two independent
+arms.  One may use any exponent strictly between $0$ and $e$ for
+the last rank in that lemma and discard its last conclusion.
+To use a uniform list, give a walk of probability $p$ exactly
+$\lfloor N^{2L}p\rfloor$ labels.  Since every degree is at most $N$,
+$p\ge N^{-L}$.  After normalization the probabilities change by
+a factor $1+O_r(N^{-L})$ even on ordered $r$-tuples.  Thus the list
+has the required multiplicity and pairwise gcd bounds, and the
+exceptional probability in the original law is $o(1)$ uniformly.
+Intersecting these
+events and the tree conditions with the event of
+Lemma~\ref{sha:plane} proves the claim.
+
+There are $N^{2+o(1)}$ choices of an anchor row and a nonisolated
+root on side $y$, by the total edge count and the degree bounds.
+Each specified ordered tuple of $r$ walks at this root has probability
+at most $N^{-rLw+o(1)}$.  Counting the original walks and fixing
+an anchor row and $r$ ordered leaf rows by averaging over at most
+$N^{r+1}$ choices leaves at least
+\begin{equation}\label{sha:count}
+                        N^{rLw-r+1-o(1)}
+\end{equation}
+assignments of actual internal rows, including the root.  Each
+assignment indexes a column $[t_1:\cdots:t_r]$ with the representatives
+of \eqref{sha:arm}.  All the integers $A_i,B_i$ are units modulo the
+now fixed $q=N^{s_x+o(1)}$.  Writing $v_i$ for the $i$-th leaf and
+$v_0$ for the varying root, \eqref{ext:units} gives
+\[
+              t_i\equiv V_{v_i}/V_{v_0}\pmod q,\qquad
+              t_i/t_j\equiv V_{v_i}/V_{v_j}\pmod q .
+\]
+If $\omega>0$, \eqref{ext:real} also gives
+\begin{equation}\label{sha:width}
+ \frac{t_i}{t_j}=\frac{V_{v_i}}{V_{v_j}}
+                   \bigl(1+O(N^{-\omega+o(1)})\bigr).
+\end{equation}
+
+\begin{lemma}\label{sha:mult}
+For any two distinct slots $i,j$, every rational value of $t_i/t_j$
+occurs on at most $N^{M+o(1)}$ indexed columns, where
+\begin{equation}\label{sha:M}
+                 M=\bigl(r(L-1)+1\bigr)d/2+\chi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In $A_iB_j/(B_iA_j)$ all cancellations together cost at most
+$N^{o(1)}$, by taking the product of the pairwise gcds of the
+individual factors across the fraction.  Thus the reduced ratio
+allows $N^{o(1)}$ choices of the signed common multiplier and then
+$N^{o(1)}$ choices of all the factors along the two arms by the
+divisor bound.  Recover the internal rows along the path from
+$v_i$ to $v_j$ in order, counting the root once.  At each new
+vertex the factor there is known up to sign.  With the old row
+and the anchor prescribed, \eqref{ext:saturated} allows at most
+$N^{w-a+o(1)}$ choices on side $z$ and $N^{w-b+o(1)}$ on side $y$.
+
+Once the root is known, each remaining arm has fixed endpoints.
+Two candidates $A/B,A'/B'$ on it satisfy $q\mid AB'-A'B$ and
+\[
+                     |AB'-A'B|\le N^{D-\omega+o(1)} .
+\]
+For $\omega=0$ this is the size bound.  For $\omega>0$ both
+fractions equal $V_{\rm leaf}/V_{\rm root}$ up to relative error
+$O(N^{-\omega+o(1)})$ by \eqref{ext:real}, giving the extra factor.
+Since $s_x=S-\omega$ and $S-D\ge1/5$, the cross difference is
+zero.  The unique rational value recovers the factors up to
+$N^{o(1)}$ choices as above.  Recover the other $L-1$ internal rows
+on that arm starting at its leaf.  An edge with both endpoints
+prescribed has at most one realization in the graph.
+
+In total there are $r(L-1)+1$ internal vertices.  If $L$ is even,
+there are $r-1$ more vertices on side $z$ than on side $y$.
+As $w-a\le w-b$ and the sum of these exponents is $d$, the average
+cost in the exponent is at most $d/2$.  If $L$ is odd, there is
+one more vertex on side $y$, giving the additional $(a-b)/2$ in
+the sum of the exponents.  This proves \eqref{sha:M}.
+\end{proof}
+
+\subsection{The successive projections}
+
+\begin{proof}[Proof of Proposition~\ref{sha:main}]
+By \eqref{sha:count} and Lemma~\ref{sha:mult}, the surplus in the
+exponent of the number of columns over the multiplicity bound is
+\begin{equation}\label{sha:mu}
+            \mu=rLw-r+1-M=1-r\lambda-d/2-\chi .
+\end{equation}
+We claim that saturation is impossible if, with \eqref{sha:levels},
+\begin{equation}\label{sha:criterion}
+ \mu>0,\qquad
+       (r-k-1)S+\mu+\eta_k>(r-k)D
+                       \qquad (0\le k\le r-2).
+\end{equation}
+
+Indeed, repeat the proof of Proposition~\ref{jac:descent} with multiplicity exponent
+$M$, slot size exponent $D$ and the real width in \eqref{sha:width}
+when $\omega>0$. We include the width in the uniform
+bound~\eqref{jac:uniform} as follows. In
+Corollary~\ref{jac:star} each projection consists of $h=r-k-1$
+ratios to one of the retained slots.  By \eqref{sha:width} the
+relative width condition of Proposition~\ref{jac:projection} holds
+for each such projection, including on every sublist.  In
+Remark~\ref{jac:planes} the signed products are precisely $P_i$
+because we use the unreduced representatives in \eqref{sha:arm}.
+Thus \eqref{sha:heights} gives the logarithmic height lower bound
+$\eta_k\log N$ for the vector of scaled minors, whatever the
+equations previously chosen.  For $k=0$ the height is zero.
+Choose $0<\delta<\mu$ sufficiently close to $\mu$ to preserve
+all the strict inequalities.  In \eqref{jac:uniform} the left side
+is then
+\[
+             h s_x+\delta+h\omega+\eta_k=hS+\delta+\eta_k .
+\]
+The modulus remains $q$.  The auxiliary primes can be chosen
+exactly as in Proposition~\ref{jac:descent}, excluding at each
+index those dividing $q\prod_i |P_i|$ or the numerator or
+denominator of the current nonzero reference minor.  The degree
+bound still precedes the choice of the number of auxiliary primes.
+Lemma~\ref{jac:erase} preserves at least $N^{M+\mu-o(1)}$ original
+indices at each step.  The differentiation and choice of the next
+minor are unchanged.  The final binary form allows only boundedly
+many values of a ratio, contradicting Lemma~\ref{sha:mult}.  This
+proves the claim.
+
+For the choice of $r$ first substitute $ke/(r-2)$ for $\eta_k$ at
+every rank and write $L_k$ for the left side minus the right side
+of the corresponding strict test.  This is affine in $k$.
+Using \eqref{sha:ranges} and \eqref{sha:mu}, we obtain
+\begin{equation}\label{sha:ends}
+ \begin{aligned}
+ L_0&\ge (r-1)/5-1+r\lambda+d/2-\chi,\\
+ L_{r-2}&\ge 1/5-(r-3)\lambda-\chi .
+ \end{aligned}
+\end{equation}
+It suffices that $\mu>0$, $L_0>0$ and $L_{r-2}\ge0$.
+Then all intermediate tests are strict by interpolation, so their
+exponents can be decreased slightly as required in \eqref{sha:levels}.
+The last test gains $e\epsilon>0$ by Lemma~\ref{sha:plane}.
+
+By \eqref{sha:ranges}, $\lambda\le1/5$.  When $m=3$ we have
+$\chi=0$ and $d\le6/25$.  When $m\ge4$ we have
+\[
+   \lambda\le1/10,\qquad
+   \chi\le d/2\le\frac47(1/10-\lambda),\qquad d\le4/35 .
+\]
+Use the following three choices.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $1/10<\lambda\le1/5$, take $r=4$.  Here $m=3$, so
+$L_0\ge4\lambda-2/5>0$ and $L_2\ge1/5-\lambda\ge0$.
+\item If $1/25<\lambda\le1/10$, take $r=5$.  Then
+$L_0\ge5\lambda-1/5>0$ and
+$L_3\ge2(1/10-\lambda)-\chi\ge0$.
+\item If $0\le\lambda\le1/25$, take $r=7$.  Then
+$L_0\ge1/5$ and
+$L_5\ge1/5-4\lambda-(4/7)(1/10-\lambda)\ge1/175$.
+\end{enumerate}
+In these cases $r\lambda$ is at most $4/5,1/2,7/25$ respectively.
+Also $d/2+\chi\le3/25$ if $m=3$ and $d/2+\chi\le4/35$ otherwise.
+Thus $\mu>0$ throughout.  The second case includes $\lambda=1/10$
+even when $m=3$ and $d>0$.  We have proved \eqref{sha:criterion}
+in all cases, completing the contradiction.
+\end{proof}

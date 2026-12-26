@@ -1,0 +1,942 @@
+\documentclass[11pt]{article}
+\input{research-style.tex}
+\renewcommand{\RunTitle}{Moments and arithmetic concentration}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ds}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\lcm}{lcm}
+\begin{document}
+\TitleNote{RESEARCH NOTE I}{Moments and arithmetic concentration for lonely runner speeds}
+ {Moments and arithmetic concentration\\[2pt] for lonely runner speeds}
+\begin{abstract}
+Let \(Z\) count the speeds \(v\) in a set of at most \(N\) distinct
+positive integers that satisfy \(\|vt\|\le 1/N\) at a common uniform
+time. From the normalized moments of \(Z\) we recover the largest
+asymptotic count, divided by \(N\), of speeds among the first \(KN\)
+multiples of a single integer. At each fixed real order above two
+the moments are determined up to a power saving on an absolute
+scale by hits with coincident centres. At integer orders the
+corresponding tensor has kernel \(\gcd/\max\).
+The order of limits matters. We give sharp examples, an inverse
+bound for large simultaneous hit counts and a moment inequality
+in terms of an ordinary exponential sum.
+With a previously established extraction result, the half-table
+assertion in the lonely runner problem becomes a single fixed-order
+inequality on the entire table. That inequality remains open.
+\end{abstract}
+
+\section{Two ways of measuring concentration}
+Write \(\T=\mathbb R/\Z\), with probability measure \(dt\), and
+\(\|x\|=\min_{j\in\Z}|x-j|\). Throughout, \(N\ge3\) is an integer
+and \(V\) consists of \(n\le N\) distinct positive integers. All
+runners start together. No upper bound on the speeds and no
+primitivity assumption will be used. Define
+\[
+ Z(t)=\sum_{v\in V}\one_{\{\|vt\|\le1/N\}},\qquad
+ G_N(V)=\Prob(Z=0),\qquad
+ U_K=\max_{D\in\mathbb N_{>0}}|V\cap D[KN]| ,
+\]
+where \(D[T]=\{Di:1\le i\le\lfloor T\rfloor\}\).
+The maximum is attained since any nonempty intersection gives a
+divisor of a row. We take \(U_K=0\) for the empty table.
+
+The lonely runner conjecture for \(n+1\) runners asks for a time with
+\(\|vt\|\ge1/(n+1)\) for every relative speed. Here avoidance is
+\emph{strict}. For \(V=[N-1]\), two of \(0,t,\ldots,(N-1)t\)
+have cyclic distance at most \(1/N\). Hence \(G_N(V)=0\), even
+though \(t=1/N\) attains the conjectured threshold.
+A sequence with \(N\to\infty\) and \(G_N(V)\to0\) will be called a
+near cover. Here \(N\) may run through a subsequence.
+
+For an integer \(k\ge1\) put
+\begin{equation}\label{eq:kernel}
+ A_k=N^{1-k}\sum_{(v_1,\dots,v_k)\in V^k}
+             \frac{\gcd(v_1,\dots,v_k)}{\max_j v_j},
+ \qquad B_k=\frac{N^{2-k}}{2}\int_{\T} Z^k\,dt.
+\end{equation}
+The tuples are ordered. Repetitions are included. Both quantities are
+invariant under multiplication of the entire table by a positive integer.
+The following result uses every order only after taking the limit in
+table size.
+
+\begin{theorem}[Concentration formula]\label{thm:limit}
+On any sequence of tables, let \(\mathcal L\) denote either
+\(\limsup_{N\to\infty}\) or \(\liminf_{N\to\infty}\). With the same
+choice throughout,
+\begin{equation}\label{eq:limit}
+ \boxed{\displaystyle
+ \lim_{K\to\infty}\mathcal L\,\frac{U_K}{N}
+ =\lim_{k\to\infty}(\mathcal L A_k)^{1/k}
+ =\lim_{k\to\infty}(\mathcal L B_k)^{1/k}.}
+\end{equation}
+The limits on the right also hold for real orders with the definition
+below. None of these identities requires near coverage.
+\end{theorem}
+
+Here and below \(\ll_a\) allows the implied constant to depend only
+on the subscript \(a\). With \(S(t)=\sum_{v\in V}\exp(2\pi i vt)\), we
+will prove
+\begin{theorem}[Moment estimates]\label{thm:integral}
+For every fixed real \(r>2\) and \(\eta>0\),
+\begin{align}
+ 0\le B_r-A_r&\ll_{r,\eta} N^{-\min(1,r-2)+\eta}, \label{eq:asymp}\\
+ \int_{\T} Z^r\,dt&\ll_r \frac nN\int_{\T}|S|^{r-1}\,dt . \label{eq:strong}
+\end{align}
+In particular \(\int Z^3\ll n^2/N\) and \(\int Z^5\ll n E_+(V)/N\),
+where \(E_+(V)\) counts ordered solutions of \(a+b=c+d\) in \(V\),
+including repetitions.
+\end{theorem}
+
+We prove a finite inverse estimate in Section~\ref{sec:inverse}.
+Section~\ref{sec:limits} then proves Theorem~\ref{thm:limit} and
+explains the order of limits. We use the earlier near-cover extraction
+only in Section~\ref{sec:half}, to obtain (ii) from any of (i), (iv)
+and (v). The proof does not use the new reduced-height estimate.
+
+\section{The positive tensor and the arc centres}\label{sec:tensor}
+For \(d\ge1\), let \(v_{d,m}\) be the \(m\)-th smallest multiple of
+\(d\) in the table, or \(+\infty\) if there are fewer than \(m\).
+Use Euler's totient with \(\varphi(1)=1\). Put
+\[
+ F_m=\sum_{d\ge1}\frac{\varphi(d)}{v_{d,m}},\qquad
+ M_d(s)=\#\{v\in V:d\mid v,\ 0<s\le1/v\}.
+\]
+For \(r>0\) define
+\[
+ A_r=N\sum_{d\ge1}\varphi(d)\int_0^\infty
+          \big(M_d(s)/N\big)^r\,ds,\qquad B_r=\frac{N^2}2\int_\T (Z/N)^r\,dt.
+\]
+All nonzero contributions come from a finite set of divisors.
+Writing \(x_v(d,s)=\one_{\{d\mid v,\ 0<s\le1/v\}}\), we have the
+positive decomposition
+\[
+ \left(\frac{\gcd(v_1,\ldots,v_k)}{\max_j v_j}\right)_{V^k}
+   =\sum_{d\ge1}\varphi(d)\int_0^\infty x(d,s)^{\otimes k}\,ds .
+\]
+Indeed the length of the common \(s\)-interval is \(1/\max_j v_j\)
+and \(\sum_{d\mid g}\varphi(d)=g\). Contracting with the all-ones
+vector in every slot and multiplying by \(N^{1-k}\) gives
+\(A_k\) in \eqref{eq:kernel}.
+This is the only tensor operation needed for the concentration formula.
+
+For a hit of \(v\), let \(m_v\) be the actual nearest integer to \(vt\).
+The centre of the hit is \(m_v/v\bmod1\). Let \(z_a(t)\) count the
+rows hitting at centre \(a\). A reduced centre of denominator \(d\)
+supports at least \(m\) hits precisely on an arc of length
+\(2/(Nv_{d,m})\). All \(\varphi(d)\) such centres contribute. Even
+when distinct centres overlap, summing over centres counts the intended
+multiplicity. Thus
+\begin{equation}\label{eq:layers}
+ A_r=N^{1-r}\sum_{m=1}^n \big(m^r-(m-1)^r\big)F_m
+     =\frac{N^{2-r}}2\int_\T\sum_a z_a(t)^r\,dt.
+\end{equation}
+In particular \(A_r\le B_r\) for \(r\ge1\).
+At order two, for \(V=[N]\),
+\(F_m=m^{-1}\sum_{d\le N/m}\varphi(d)/d\asymp N/m^2\).
+The estimate follows by expanding \(\varphi(d)/d=\sum_{q\mid d}\mu(q)/q\)
+and summing, with main term \(x/\zeta(2)\) up to \(x\) and error
+\(O(\log(2x))\). Therefore \(A_2\asymp\log N\).
+The absolute normalizations in this note cannot be used at order two
+with a bounded right hand side.
+
+\subsection{A bound at a single multiplicity}
+For every \(1\le m\le n\),
+\begin{equation}\label{eq:fejer}
+ F_m\le \frac{144n}{m^2}
+     \int_{\{|S|\ge m/16\}}|S(t)|\,dt.
+\end{equation}
+Take \(J=\lceil8n/m\rceil\), so \(J\le9n/m\).
+At any centre of denominator \(d\) with at least \(m\) eligible rows,
+keep its slowest \(m\) rows and replace the common interval by one of
+radius \(1/(2Jv_{d,m})\). Write \(L(t)\) for the number of new arcs
+covering \(t\). Then \(\int L=F_m/J\).
+At any fixed time the chosen row lists of overlapping arcs are disjoint.
+A shared row would have two nearest integers pointing to distinct centres.
+Each chosen row satisfies \(\|vt\|\le1/(2J)\).
+The Fej\'er kernel
+\[
+ P_J(x)=J^{-1}\left|\sum_{j=0}^{J-1}\exp(2\pi i jx)\right|^2
+\]
+is nonnegative and at least \(4J/\pi^2>2J/5\) on this interval by
+the sine formula. Consequently
+\[
+ \tfrac25 JmL(t)\le\sum_v P_J(vt)
+      \le n+2\sum_{j=1}^{J-1}|S(jt)|.
+\]
+For \(L\ge1\), the constant term and the sum of terms below \(m/16\)
+including the factor two each cost at most \(Jm/8\). It follows, also
+when \(L=0\), that
+\[
+ (Jm/16)L(t)\le
+ \sum_{j=1}^{J-1}|S(jt)|\one_{\{|S(jt)|\ge m/16\}} .
+\]
+Integrating yields \eqref{eq:fejer}, since multiplication by any
+positive integer preserves Haar measure. Summation of
+\(m^{r-1}F_m\) and the bound
+\(\sum_{1\le m\le16x}m^{r-3}\ll_r x^{r-2}\) at \(x\ge0\) give
+\begin{equation}\label{eq:same}
+ \int_\T\sum_a z_a^r\ll_r\frac nN\int_\T|S|^{r-1},\qquad r>2.
+\end{equation}
+For \(r=3\) the calculation gives, for example,
+\(A_3\le6912(n/N)^2\). We write \(C_3=6912\).
+For \(r>3\) we may use \(|S|\le n\) and Parseval to obtain
+\(A_r\ll_r(n/N)^{r-1}\). Lower real orders will also be bounded
+uniformly in Section~\ref{sec:tail}.
+
+\section{Uniform estimates without a speed cutoff}\label{sec:tail}
+
+\subsection{A weighted divisibility graph}
+We give the detail for the range \(2<r<3\). Replacing \(|S|\) in
+\eqref{eq:fejer} by its \(L^2\) bound alone would lose a power.
+The proof uses maximization over prime valuation classes, a technique
+related to GCD graphs. We include the full argument for this graph.
+
+\begin{lemma}\label{lem:divisibility}
+For \(\epsilon>0\) and \(1\le m\le n\),
+\[
+ F_m\ll_\epsilon \frac{n}{m^2}(n/m)^\epsilon.
+\]
+It follows that \(A_r\ll_r (n/N)^{r-1}\) for every fixed \(r>2\).
+\end{lemma}
+\begin{proof}
+Join \(v\in V\) to \(d\) when \(d\mid v\) and \(v\le R_d=v_{d,m}<\infty\).
+The left weights are one and the right weights are \(y_d=\varphi(d)/R_d\).
+Use weight \(y_d\) on each incident edge. Fix \(0<s<1/2\), \(u=1-s\),
+and \(B>(1-2^{-s})^{-1}\).
+For any subset of the primes dividing the rows, prescribe valuations
+\(i_p=\nu_p(v)\ge j_p=\nu_p(d)\) on the two sides and form the
+induced graph. Allow the empty prescription. Let \(X,Y,E\) denote
+the two vertex masses and the edge mass in this graph,
+\(H=\prod p^{i_p-j_p}\) over the prescribed primes, and \(b\) the
+number of prescribed primes at most \(p_0=p_0(s)\), chosen below.
+Among the finitely many such graphs with an edge maximize
+\[
+                 \frac{E H^s B^b}{(XY)^u}.
+\]
+For a remaining prime \(p\), let \(\alpha_i,\beta_j\) be the
+proportions of the vertex masses with each valuation and \(a_{ij}\)
+the corresponding proportion of the edge mass. Prescribing this
+one additional prime shows that
+\[
+ a_{ij}\le B^{-\one_{\{p\le p_0\}}}p^{-s(i-j)}
+                   (\alpha_i\beta_j)^u\quad (i\ge j),
+ \qquad a_{ij}=0\quad(i<j).
+\]
+For any fixed \(i-j\), Cauchy--Schwarz and \(2u>1\) give a bound
+of one for the sum of \((\alpha_i\beta_j)^u\).
+For \(p\le p_0\) this contradicts \(\sum_{i,j}a_{ij}=1\), so all
+such primes were prescribed.
+
+For any remaining prime write \(q=p^{-s}\). The diagonal has mass at
+least \(1-q/(1-q)\), and at most
+\((\max_i\alpha_i\max_j\beta_j)^{(2u-1)/2}\). Both sides therefore
+have an index with mass \(1-O_s(q)\). These two indices must coincide
+for \(p_0\) large enough. Otherwise the term at the left maximum and
+the sum over the other diagonal terms are both \(O_s(q^u)\) by
+Cauchy--Schwarz. Denote the common index by \(k_p\) and the sum of the
+two masses outside it by \(b_p\). The central entry is at most
+\((1-b_p/2)^{2u}\le1-b_p/2\).
+The two rays on which just one index differs from \(k_p\) contribute
+at most \(2qb_p^u/(1-q)\). On the remaining entries, diagonal
+summation as before gives at most \(b_p^{2u}/(1-q)\). Hence
+\[
+ b_p/2\le (2qb_p^u+b_p^{2u})/(1-q).
+\]
+As \(b_p=O_s(q)\) and \(2u>1\), the last term can be absorbed.
+We obtain \(b_p\ll_s q^{1/s}=1/p\).
+The mass proportion for which both indices differ from \(k_p\)
+is \(O_s(p^{-2u})\). Choose \(p_0\) so that the sum of these
+bounds is below \(1/2\).
+
+Delete these exceptional edges for all remaining primes. Let \(P\)
+have valuations \(j_p\) at the prescribed primes, \(k_p\) at the
+others that occur, and zero elsewhere. Each remaining edge has
+\(d\mid P\) and \(PH\mid v\), since at least one index equals
+\(k_p\) and \(i\ge j\). For each \(d\), there are at most
+\(R_d/(PH)\) such rows. Thus
+\[
+ E/2\le\min\left(XY,\sum_{\substack{d\mid P\\R_d<\infty}}
+           \frac{\varphi(d)}{R_d}\frac{R_d}{PH}\right)
+ \le\min(XY,1/H)\le (XY)^uH^{-s}.
+\]
+The maximum is at most \(2B^{\pi(p_0)}\). Apply the estimate to the
+whole graph, with \(X=n,\ Y=F_m,\ E=m F_m\), and take \(s=1/(2+\epsilon)\).
+This proves the first claim. Choose \(0<\epsilon<r-2\) in
+\eqref{eq:layers} and sum \(m^{r-3-\epsilon}\) to get the second.
+\end{proof}
+
+\subsection{Pairs with different centres}
+Put
+\[
+ \Ds(t)=Z(t)^2-\sum_a z_a(t)^2,\qquad
+ Z^{[u]}(t)=\sum_{v\in V}\one_{\{\|vt\|\le u/N\}} .
+\]
+The first expression counts ordered pairs of hits with different
+centres. For a pair \(i,j\) of distinct speeds, use the actual nearest
+integers at the time in question and set
+\(J_{ij}=(j m_i-i m_j)/\gcd(i,j)\).
+If \(1\le u<N/2\), the lifted centres differ by less than one, so
+distinct centres are equivalent to \(J_{ij}\ne0\).
+
+For every integer \(d\ge1\),
+\begin{equation}\label{eq:pair}
+ \Prob\big(\|it\|,\|jt\|\le u/N,\quad 0\ne J_{ij}\in d\Z\big)
+        \le \frac{4u^2}{dN^2}.
+\end{equation}
+For a fixed integer \(J\), the two lifted centres have difference
+\(J/\lcm(i,j)\). The equation for their labels has
+\(\gcd(i,j)\) solutions modulo simultaneous translation by one.
+The overlap length of the real intervals of half lengths
+\(u/(Ni)\) and \(u/(Nj)\) is an even function of their separation
+and is nonincreasing on the positive axis. The sum on the nonzero
+grid of mesh \(d/\lcm(i,j)\), multiplied by the mesh, is at most
+the integral of that function, namely \(4u^2/(N^2ij)\).
+Multiplication by \(\gcd(i,j)\) after dividing by the mesh proves
+\eqref{eq:pair}. In particular \(\int\Ds\le4n^2/N^2\).
+The same-centre contribution at radius \(u/N\) has integral
+\(2u A_2\), by scaling \eqref{eq:layers}. Lemma~\ref{lem:divisibility}
+gives \(A_2\ll_\epsilon N^\epsilon\). Subtracting the square of the
+mean, which is \(4u^2 n^2/N^2\), proves
+\begin{equation}\label{eq:var}
+ \operatorname{Var} Z^{[u]}\ll_\epsilon uN^\epsilon.
+\end{equation}
+
+\begin{lemma}[Different centres at high multiplicity]\label{lem:tail}
+For every \(\epsilon>0\), uniformly in \(1\le M\le N\),
+\[
+                \int_{\{Z\ge M\}}\Ds\ll_\epsilon N^\epsilon/M .
+\]
+\end{lemma}
+\begin{proof}
+Bounded \(M\) follows from \eqref{eq:pair}. For large \(M\) set
+\(R=M/100,\ u=2R\), and let \(\mathcal P\) be the primes in
+\((R,2R]\). We use the classical estimate
+\(|\mathcal P|\gg R/\log R\). On \(E_*=\{Z^{[u]}\ge M/2\}\)
+the count is at least twice its mean. By \eqref{eq:var},
+\begin{equation}\label{eq:out}
+ \int_{E_*}(Z^{[u]})^2\ll_\delta M N^\delta
+\end{equation}
+for every fixed \(\delta>0\).
+
+Fix \(p\in\mathcal P\). At input time \(s\) with \(m=Z(s)\ge M\),
+sort the active speeds by increasing \(p\)-adic valuation, breaking
+ties by speed. Use a first row from the first \(\lceil m/2\rceil\),
+and any second active row with a different centre. If \(z_*=\max_a z_a\),
+there are at least \(m(m-z_*)/2\ge \Ds(s)/4\) such pairs since
+\(\Ds(s)\le m^2-z_*^2\).
+For each pair take \(a=\min(\nu_p(i),\nu_p(j))\) and send it to
+\[
+ t=ps+b/p^a\bmod1,\qquad 0\le b<p^a,\qquad
+ \text{with weight }p^{-a}\ \text{for each }b .
+\]
+At least half the active speeds are divisible by \(p^a\), including
+both rows of the pair. Write \(t=ps+b/p^a-\ell\) using representatives
+in \([0,1)\). Each such row has output label
+\(p m_v(s)+(v/p^a)b-v\ell\). Thus \(t\in E_*\) and
+\(J_{ij}(t)=pJ_{ij}(s)\ne0\).
+
+For a fixed output \(t,p,i,j\), choose a row of valuation exactly \(a\).
+When \(a>0\) its output label modulo \(p\) fixes \(b\bmod p\).
+There are at most \(p^{a-1}\) choices for \(b\), each with \(p\)
+preimages of \(t\). Their total weight is at most one. When \(a=0\),
+\(b=0\), and the same label fixes \(\ell\bmod p\), leaving one
+preimage since \(0\le\ell<p\).
+Let \(\mu\) be \(dt\) times counting measure on ordered output pairs
+hitting at different centres at radius \(u/N\), and write
+\(A(J)=\sum_{p\in\mathcal P}\one_{p\mid J}\).
+On each piece the time map has slope \(p\). Summing the preceding
+bound over all primes gives
+\[
+ \frac{R|\mathcal P|}{4}\int_{\{Z\ge M\}}\Ds
+          \le\int_{E_*} A(J)\,d\mu .
+\]
+For fixed integer \(l\ge2\), expansion of \(A^l\) and
+\eqref{eq:pair} applied to the product of the distinct primes in a term
+give \(\int A^l\,d\mu\ll_l M^2\), since
+\(\sum_{p\in\mathcal P}1/p\ll1\).
+By \eqref{eq:out}, \(\mu(E_*)\ll_\delta MN^\delta\).
+H\"older's inequality now bounds the right hand side by
+\(O_{l,\delta}(M^{1+1/l}N^\delta)\). Take \(1/l,\delta<\epsilon/3\)
+and absorb the logarithm. This proves the lemma.
+\end{proof}
+
+For \(Z>0\), apply \(1-x^{r-1}\le(r-1)(1-x)\) to \(x=z_a/Z\).
+After multiplication by \(x\) and summation,
+\[
+ 0\le Z^r-\sum_a z_a^r\le(r-1)Z^{r-2}\Ds .
+\]
+The inequality holds also at \(Z=0\). On each dyadic interval
+\(M\le Z<2M\), Lemma~\ref{lem:tail} gives an integral bound of
+\(O_{r,\epsilon}(M^{r-3}N^\epsilon)\).
+Sum over \(M\le N\), absorbing the logarithm at \(r=3\), and use
+\eqref{eq:layers}. This proves \eqref{eq:asymp}.
+The error is absolute on the displayed scale. A relative estimate
+for \(A_r\) tending to zero does not follow.
+
+\section{A moment bound in terms of one exponential sum}
+We now prove \eqref{eq:strong}. An absolute error on the scale of
+\eqref{eq:asymp} need not suffice when the right hand side is small.
+For \(2<r\le3\), combine \eqref{eq:same} with the pointwise bound
+at the end of Section~\ref{sec:tail} and \(\int\Ds\le4n^2/N^2\).
+The additional cost is at most \(4(r-1)n^r/N^2\).
+When \(n>0\), \(\int |S|^{r-1}\ge n^{r-2}\) follows from Parseval
+and \(|S|\le n\), so \(n\le N\) suffices. The empty case is immediate.
+
+For \(r>3\), choose an integer \(q\ge3\) with \(2q-1>r\). We claim that
+for \(72q\le M\le n\),
+\begin{equation}\label{eq:tailstrong}
+ \Prob(Z\ge M)\ll_q
+ \frac{n^{2q-1}}{N^qM^{2q-1}}+
+ \frac{n}{NM^3}\int_{\{|S|\ge M/(64q)\}}|S|^2.
+\end{equation}
+Set \(m=M/q,\ J=\lceil8n/m\rceil\le9n/m\).
+By Bertrand's postulate choose a prime \(N/(4J)<p\le N/(2J)\),
+possible since \(N/(4J)\ge M/(36q)\ge2\).
+This prime may depend on the threshold \(M\). Let
+\(W_h=\{v\in V:\nu_p(v)=h\}=p^h V_h\), \(n_h=|W_h|\), and
+\(Z_h(t)=Z_{V_h}(p^ht)\), using the original radius on every
+subtable.
+
+\paragraph{No single layer has \(m\) hits.}
+If \(Z\ge M\) and every \(Z_h<m\), the sum of products of \(Z_h\)
+over ordered \(q\)-tuples of distinct layers is at least
+\[
+ M(M-m)\cdots(M-(q-1)m)=q! M^q/q^q .
+\]
+Indeed one can choose a row at each step and discard its layer.
+Conditioning on \(p^{h+1}t\bmod1\) fixes the higher layers. Each
+row in \(V_h\) can hit at at most one of the \(p\) preimages of this
+time because \(p\nmid v\) and \(2p/N<1\).
+Thus the conditional mean of \(Z_h\) is at most \(n_h/p\).
+For a given set of distinct layers take these conditional means from
+the lowest layer upwards, using \(2n_h/N\) for the last layer.
+The probability in this case is at most
+\[
+ \frac{2q^q n^q}{q! N p^{q-1}M^q}
+ \ll_q\frac{n^{2q-1}}{N^qM^{2q-1}}.
+\]
+
+\paragraph{Some layer has at least \(m\) hits.}
+Fix \(h\), use time \(u=p^h t\), and let \(a_h(y)\) count the
+preimages \(pu=y\bmod1\) on which \(Z_{V_h}(u)\ge m\).
+The hitting lists for different preimages are disjoint. Each of
+their rows satisfies \(\|vy\|\le1/(2J)\). Applying the same Fej\'er
+calculation as in \eqref{eq:fejer} with \(a_h\) in place of \(L\)
+and writing \(S_A(t)=\sum_{v\in A}\exp(2\pi i vt)\) yields
+\[
+ \Prob(Z_h\ge m)=\frac1p\int a_h
+ \le \frac{16}{pm}\int_{\{|S_{W_h}|\ge m/16\}}|S_{W_h}|.
+\]
+The distribution of \(S_{W_h}\) is that of \(S_{V_h}\).
+To sum over \(h\), let
+\[
+ C_h f(t)=p^{-h}\sum_{j=0}^{p^h-1} f(t+j/p^h),\qquad P_h=C_h-C_{h+1}.
+\]
+These differences are mutually orthogonal projections, since \(C_h\)
+retains exactly the Fourier frequencies divisible by \(p^h\).
+In particular \(P_h S=S_{W_h}\). For \(f=S\one_{\{|S|\ge m/64\}}\) we
+have \(\|P_h(S-f)\|_\infty\le m/32\). On the set where
+\(|S_{W_h}|\ge m/16\) this implies \(|S_{W_h}|\le2|P_h f|\).
+Consequently
+\[
+ \sum_h\int_{\{|S_{W_h}|\ge m/16\}}|S_{W_h}|
+ \le\frac{64}{m}\sum_h\|P_h f\|_2^2
+ \le\frac{64}{m}\int_{\{|S|\ge m/64\}}|S|^2 .
+\]
+This proves \eqref{eq:tailstrong}, since \(p>Nm/(36n)\).
+The right hand side has returned to the same \(S\) for every \(M\).
+
+\paragraph{Integration.}
+Take \(M_0=72q\sqrt n\). Up to \(M_0\), bound the probability
+by \(2n/(NM)\). Above \(M_0\) it vanishes for \(M>n\) and otherwise
+satisfies \eqref{eq:tailstrong}. Integrating against \(rM^{r-1}\,dM\),
+the low part and the first term of \eqref{eq:tailstrong} give
+\[
+ \ll_r\frac{n^{(r+1)/2}}{N}
+       +\frac{n^{(2q-1+r)/2}}{N^q}
+ \ll_r\frac nN\int|S|^{r-1},
+\]
+by \(n\le N\) and \(\|S\|_{r-1}\ge\|S\|_2=\sqrt n\), taking \(q\)
+as the least eligible integer. In the last term change the order
+of integration and use
+\(\int_0^{64q|S|}M^{r-4}\,dM=(64q|S|)^{r-3}/(r-3)\).
+This finishes Theorem~\ref{thm:integral}. In particular the fifth
+moment uses \(q=4\) and has no logarithmic loss.
+
+\begin{corollary}\label{cor:energy}
+For every partition \(V=X\sqcup Y\), put \(a=|Y|/N\) and
+\(z=Z/N\). Uniformly for real \(k\ge12/5\),
+\[
+ N^2\int_\T z^k(z-a)_+\,dt
+   \ll \left(\frac{|X|E_+(X)}{N^4}\right)^{1/5}.
+\]
+In particular for a fixed \(\delta>0\), a subtable \(X\) of energy
+\(o(N^3)\) cannot supply the additional \(\delta N\) hits required
+to reach \((a+\delta)N\) on a set of measure \(\gg N^{-2}\).
+\end{corollary}
+\begin{proof}
+Use \((z-a)_+\le Z_X/N\) and H\"older's inequality with exponents
+\(5/4,5\) and measure \(N^2dt\). The first factor is bounded by
+the third moment since \(5k/4\ge3\), the second by the fifth moment
+of the subtable. The last assertion also follows by Markov's
+inequality directly on \(Z_X^5\).
+\end{proof}
+
+\section{From a peak to one window}\label{sec:inverse}
+A peak may come from different lists of rows at different times.
+We first address this issue on the divisor side.
+
+\begin{lemma}[A sampled divisor]\label{lem:sample}
+Fix \(0<\epsilon,\eta<1\) and positive integers \(g,m\) with
+\(1\le m\le n\). Let \(h\bmod g\) be
+uniform and put \(q_v=g/\gcd(g,v)\). For each \(h\) one may select
+an arbitrary list \(A(h)\) of \(m\) different rows with \(q_v\mid h\),
+or no list. The probability that a list is selected and no
+\(q\mid\gcd(g,h)\), \(q\le T\), is divisible by at least
+\(m-\epsilon N\) of its \(q_v\)'s is bounded, for \(T>0\), by
+\[
+ C_{\epsilon,\eta}T^{-1+\eta},\qquad
+ C_{\epsilon,\eta}=\epsilon^{-1}\prod_{p\le \epsilon^{-1/\eta}}
+                                       (1-p^{-\eta})^{-1}.
+\]
+Here and throughout such products run over primes.
+\end{lemma}
+\begin{proof}
+Let \(P=\epsilon^{-1/\eta}\), and let \(L\) contain the full
+prime powers of \(\gcd(g,h)\) for primes at most \(P\).
+Conditional on \(L\) the remaining prime components of \(h\)
+stay uniform by the Chinese remainder theorem. Moreover
+\(\E L^{1-\eta}\le\prod_{p\le P}(1-p^{-\eta})^{-1}\), since each
+\(p^j\mid g\) divides \(h\) with probability \(p^{-j}\).
+
+Fix \(L\le T\) and draw, uniformly with replacement and independently
+of \(h\), \(l=\lfloor\log(T/L)/\log P\rfloor+1\) rows from \(V\).
+Let \(u_j\) be the least common multiple of the parts of their
+first \(j\) values \(q_v\) supported on primes greater than \(P\),
+with \(u_0=1\). Stop at the first \(u_j>T/L\), if it occurs.
+Given the draws, the conditional probability of stopping with
+\(u_j\mid h\) is at most \(L/T\). The stopping rule uses only
+the draws and \(L\).
+
+Conversely, fix an \(h\) for which the event in the lemma occurs.
+As long as \(u_j\le T/L\) and \(u_j\mid h\), \(Lu_j\) is an eligible
+divisor. More than \(\epsilon N\) selected rows have
+\(q_v\nmid Lu_j\). A new uniform draw has probability at least
+\(\epsilon\) of being one of them. For any such draw
+\(u_{j+1}\mid h\) and \(u_{j+1}/u_j>P\). Success at each step up to
+stopping has probability at least \(\epsilon^l\) and guarantees
+stopping by step \(l\).
+Comparison gives an upper bound of
+\((L/T)\epsilon^{-l}\le \epsilon^{-1}(L/T)^{1-\eta}\) for the
+conditional probability in the lemma. This upper bound also works
+when \(L>T\). Now average over \(L\).
+\end{proof}
+
+\begin{proposition}[Divisors with no common short window]\label{prop:bad}
+Fix \(K\ge1\), \(0<\epsilon,\eta<1\), \(4\le m\le n\).
+For every \(d\) with \(v_{d,m}<\infty\), let \(A_d\) be the first
+\(m\) multiples of \(d\) present in the table and \(T_d=v_{d,m}\).
+Call \(d\) exceptional if every \(D[KN]\) contains fewer than
+\(m-\epsilon N\) rows of \(A_d\). Then
+\begin{equation}\label{eq:bad}
+ \sum_{d\ \mathrm{exceptional}}\frac{\varphi(d)}{T_d}
+ \le \frac{64 C_{\epsilon,\eta}}{1-2^{-\eta}}\,
+       \frac{n^2}{m^3}\left(\frac{m}{KN}\right)^{1-\eta}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Order \(V\) by size. List the at most \(4n^2/m\) unordered pairs
+whose indices differ by at most \(4n/m\).
+Among the \(m-1\) consecutive pairs of \(A_d\), the sum of the index
+gaps is less than \(n\) and that of the speed gaps less than \(T_d\).
+At least \(m/4\) pairs are on our list and have speed difference
+\(g\le4T_d/m\). Each satisfies \(d\mid g\).
+
+Fix one listed pair and its \(g\). Group the eligible divisors by
+\(2^jmg/4\le T_d<2^{j+1}mg/4\), \(j\ge0\).
+For uniform \(h\bmod g\), \(d=g/\gcd(g,h)\) has probability
+\(\varphi(d)/g\) and \(d\mid v\) exactly when \(q_v\mid h\).
+Select \(A_d\) whenever it exists. In the \(j\)-th group take
+\(T=2^{1-j}KN/m\) in Lemma~\ref{lem:sample}.
+A successful \(q\) gives \(D=g/q\) dividing at least
+\(m-\epsilon N\) of these rows, each with
+\(v/D\le T_d q/g\le KN\). Thus the sum over exceptional \(d\)
+in this group is at most
+\[
+ \frac{4 C_{\epsilon,\eta}}{2^j m}
+                \left(\frac{2^{j-1}m}{KN}\right)^{1-\eta}.
+\]
+Sum the geometric progression, multiply by the number of listed
+pairs and divide by \(m/4\). This gives \eqref{eq:bad}, without
+requiring the speed gaps associated with two pairs to be different.
+\end{proof}
+
+\begin{corollary}[An inverse estimate]\label{cor:inverse}
+Let \(0<\beta<\alpha\le1\), \(0<\eta<1\), and \(c>0\) be fixed.
+For all sufficiently large \(N\), if
+\(\Prob(Z\ge\alpha N)\ge c/N^2\), then \(U_K\ge\beta N\) for some
+\(K\ll_{\alpha,\beta,\eta}1+c^{-1/(1-\eta)}\).
+Conversely, \(U_K\ge\alpha N\) implies
+\(\Prob(Z\ge\alpha N)\ge2/(KN^2)\) for \(K\ge1\).
+\end{corollary}
+\begin{proof}
+Take \(m=\lceil(\alpha+\beta)N/2\rceil\) and
+\(\epsilon=(\alpha-\beta)/2\). On the part of the event with no
+single centre of size \(m\), \(\Ds\ge Z(Z-m+1)\ge
+\alpha(\alpha-\beta)N^2/2\). Lemma~\ref{lem:tail} with exponent \(1/2\)
+bounds its probability by \(O_{\alpha,\beta}(N^{-5/2})\).
+If \(U_K<\beta N\), all denominators with \(m\) eligible rows are
+exceptional. The rest of the event has measure at most \(2F_m/N\),
+which is \(O_{\alpha,\beta,\eta}(K^{-1+\eta}N^{-2})\)
+by \eqref{eq:bad}. Choose \(K\) large enough. Conversely, for a
+witnessing \(D\), every time with \(\|Dt\|\le1/(KN^2)\) works.
+\end{proof}
+
+\section{The limiting proportion and the order of limits}\label{sec:limits}
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+For every \(0<\delta,\eta<1\), \(N\ge4/\delta\), \(K\ge1\),
+and \(r\ge3\), one has
+\begin{equation}\label{eq:sandwich}
+ \frac1K(U_K/N)^r\le A_r
+ \le C_3\min(1,U_K/N+\delta)^{r-3}
+                         +O_{\delta,\eta}(K^{-1+\eta}).
+\end{equation}
+For the lower bound let \(D\) attain \(U_K\).
+Every \(d\mid D\) and \(0<s\le1/(DKN)\) has \(M_d(s)\ge U_K\).
+The total mass of this region under \(N\varphi(d)\,ds\) is \(1/K\).
+For the upper bound set \(m=\lfloor U_K+\delta N\rfloor+1\).
+On \(M_d<m\) keep the third moment and majorize the remaining
+factor by \(\min(1,U_K/N+\delta)^{r-3}\).
+If \(m\le n\), all \(d\) with \(T_d<\infty\) are exceptional with
+\(\epsilon=\delta\) since \(m-\delta N>U_K\).
+The region \(M_d\ge m\) has mass \(NF_m\ll_{\delta,\eta}K^{-1+\eta}\)
+by Proposition~\ref{prop:bad}. It is empty for \(m>n\).
+
+Write \(u=\lim_K\mathcal L(U_K/N)\), which exists by monotonicity.
+For fixed \(r,K\) take \(\mathcal L\) in \eqref{eq:sandwich}.
+Continuous increasing functions commute with both choices.
+In the upper bound let \(K\to\infty\) first, take \(r\)-th roots,
+then \(r\to\infty\) and finally \(\delta\downarrow0\).
+In the lower bound take \(r\)-th roots and \(r\to\infty\) before
+letting \(K\to\infty\). Both bounds give \(u\). The same follows
+for \(B_r\) by \eqref{eq:asymp} for each fixed \(r\).
+\end{proof}
+
+One can also read off a limiting support. Push the finite measure
+\((M_d/N)^3 N\varphi(d)\,ds\) forward by \(M_d/N\) to \([0,1]\).
+Take a subsequence on which these measures converge weakly to
+\(\pi\), which is possible because their masses are at most \(C_3\).
+The measures obtained by pushing \((Z/N)^3N^2dt/2\) forward by \(Z/N\)
+then have the same limit by polynomial approximation and
+\eqref{eq:asymp}. For \(0<a<1\), the first measures give
+\([0,a)\) mass at most \(a^{1/2}A_{5/2}\), uniformly \(O(a^{1/2})\)
+by Lemma~\ref{lem:divisibility}. Hence \(\pi(\{0\})=0\).
+If \(\pi\ne0\), both choices of \(u\) along this subsequence are the
+upper endpoint of its support, and
+\[
+                    \lim_{k\to\infty}\lim_N A_{k+1}/A_k=u .
+\]
+Indeed the fixed-order moments tend to \(\int t^{k-3}\,d\pi(t)>0\).
+The ratios of these moments are nondecreasing by Cauchy--Schwarz, and
+the geometric means of the ratios converge to the same support
+endpoint. If \(\pi=0\), the roots in \eqref{eq:limit} still give
+zero. The ratio assertion can fail.
+
+\begin{example}[A growing degree measures the wrong scale]\label{ex:growing}
+For any predetermined real \(r_N\to\infty\) choose integers
+\(L=L_N\to\infty\) with \(\log(L+1)=o(r_N)\) and
+\(L\le1+\log(2N)\), for example by rounding the minimum of
+\(\exp(\sqrt{r_N})\) and \(\log(2N)\) upwards.
+Take \(V=NL+[N]\). For each fixed \(K\), a nonempty window has
+\(D>L/K\), so \(U_K\le1+KN/L=o(N)\). But \eqref{eq:sandwich}
+with \(K=L+1\) gives \(A_{r_N}\ge1/(L+1)\), and
+\(A_{r_N}\le B_{r_N}\le B_3\ll1\). Both growing-degree roots tend to one.
+
+More precisely for every fixed \(r>2\),
+\[
+       L A_r,\ L B_r\ \longrightarrow\
+       c_r=\sum_{d\ge1}\frac{\varphi(d)}{d^r}.
+\]
+For \(d\le N\) let \(n_d\) count the rows divisible by \(d\).
+The contribution to \(A_r\) lies between
+\(\sum_{d\le N}\varphi(d)(n_d/N)^r/(L+1)\) and the same sum with
+denominator \(L\). The remaining divisors support at most one row
+each and contribute at most \(N^{2-r}\) by the totient identity.
+Use \(n_d/N\to1/d,\ n_d/N\le2/d\), and dominated convergence.
+Equation~\eqref{eq:asymp} transfers the limit to \(B_r\).
+Thus the iterated ratio limit is one since \(c_r\to1\), even
+though \(\pi=0\).
+
+These tables have avoidance bounded below. Around each reduced \(a/q\)
+with \(N/80\le q\le N/40\) take the arc of radius \(1/(20Nq)\).
+The arcs are disjoint by rational spacing and have total measure
+bounded below by the totient estimate in Section~\ref{sec:tensor}.
+On each arc \(qNLt\) runs over \(L/10\) periods, so eventually at
+least one third of the arc has \(\|qNLt\|\ge1/4\).
+There \(\|q(NL+i)t\|\ge1/4-1/20>q/N\) for every \(1\le i\le N\).
+This is an obstruction to interchanging limits on arbitrary tables.
+It does not contradict the proposed assertion for near covers.
+\end{example}
+
+\section{Fixed and varying lists of simultaneous hits}\label{sec:lists}
+The loss from \(\alpha\) to \(\beta\) in Corollary~\ref{cor:inverse}
+has a precise qualitative explanation. A witnessing list that stays
+fixed in time can be recovered in its entirety.
+
+\begin{proposition}[A fixed list]\label{prop:fixed}
+Let \(N\ge32\), \(U\) a nonempty subtable, \(m=|U|\),
+\(D=\gcd U\) and \(L=\max U/D\). Either
+\[
+ \{Z_U=m\}=\{\|Dt\|\le1/(NL)\},\qquad \Prob(Z_U=m)=2/(NL),
+\]
+or \(\Prob(Z_U=m)\le512/(mN^2)\). In particular if this probability
+is at least \(c/N^2\) and \(cm>512\), then \(U\subset D[2N/c]\).
+The coefficient two is sharp.
+\end{proposition}
+\begin{proof}
+Use time \(u=Dt\) and reduce \(U\) by \(D\). Set
+\(T=\{0\}\cup(U/D)\), \(R=T-T\), \(h=\lfloor N/32\rfloor\).
+Bars denote reduction modulo \(L\). The set \(\bar R\) is symmetric,
+contains zero and generates the cyclic group. If \(h\bar R\) is not
+the entire group, in the graph with steps \(\bar R\) take a shortest
+path from zero to a point at distance at least \(h+1\).
+From the first \(h\) vertices take every other vertex and translate
+\(\bar T\) by each. The translates lie in \(h\bar R\) and are disjoint.
+An intersection would yield a step joining vertices at path distance
+at least two. Since only \(0,L\) coincide modulo \(L\),
+\(|\bar T|=m\), so \(|h\bar R|\ge hm/2\).
+
+At a full hit let \(a\) be the nearest integer to \(Lu\).
+Then \(\|va/L\|\le2/N\) for all \(v\in U/D\). Let \(A\) be
+the set of residues satisfying these inequalities. For \(a\in A\)
+and \(r\in h\bar R\), \(\|ra/L\|\le4h/N\le1/8\).
+If \(h\bar R\) is full then \(a=0\bmod L\), since a nontrivial
+finite subgroup of the circle contains a point at distance at least
+\(1/3\) from zero. The row \(L\) and the bounds on all other rows
+give the claimed equality of sets. Otherwise the exponential sum
+over \(h\bar R\) at each \(a\in A\) has real part at least
+\(|h\bar R|/\sqrt2\). Finite Parseval gives
+\(|A|\le2L/|h\bar R|\). Each such centre for row \(L\) has measure
+\(2/(NL)\), so the probability is at most
+\(8/(Nhm)\le512/(mN^2)\).
+For \(U=[N]\) we have \(L=N\), and full hits occur on exactly
+\(\|t\|\le1/N^2\). This proves sharpness for \(c=2\).
+\end{proof}
+
+\begin{example}[No prescribed sublinear loss]\label{ex:thin}
+Fix \(0<\alpha<1\) and any nonnegative \(r_N=o(N)\).
+There exist primitive tables of size \(N\), with maximum
+\(N^{1+o(1)}\), such that
+\[
+ \Prob(Z\ge\alpha N)\ge(2-o(1))/N^2,\qquad
+             U_K<\alpha N-r_N\quad\text{eventually for each fixed }K.
+\]
+Put \(k=\lceil\alpha N\rceil,\ s=\lceil r_N\rceil+1\) and
+\(B=\lfloor\min(\sqrt{N/s},\sqrt{\log N})\rfloor\).
+Choose \(A\to\infty\) slowly enough that the primes
+\(\mathcal P=\{A<p\le B\}\) have \(\sum_{\mathcal P}1/p\to\infty\),
+using divergence of the sum of prime reciprocals. Put
+\(Q=\prod_{\mathcal P}p\le B^B=N^{o(1)}\).
+Start with \(Q[k-s]\), distribute the remaining \(N-k+s\) rows as
+evenly as possible among the primes, and in the group for \(p\) take
+the first required values \(Qj/p\) with \(1\le j\le Np,\ p\nmid j\).
+Each group has at least \(s\) rows and \(o(N)\) rows, since
+\(s|\mathcal P|=o(N)\) and \(|\mathcal P|\to\infty\).
+The reduced denominators after division by \(Q\) distinguish the
+groups. The rows \(Q/p\) give primitivity.
+If some \(p\in\mathcal P\) divides \(a\bmod Q\), the core and that
+group hit on the entire arc of radius \(1/(QN^2)\) at \(a/Q\).
+These disjoint arcs have total length
+\(2(1-\prod_{\mathcal P}(1-1/p))/N^2\).
+
+For any step \(D\), let \(S\) be the primes of \(\mathcal P\) not
+dividing \(D\), \(l=|S|\), \(M=\prod_{p\in S}p\). The window can meet
+only groups with \(p\in S\). Dividing its rows by \(D\), those from
+the core are multiples of \(M\), those from group \(p\) multiples
+of \(M/p\). If \(l=0\) the bound \(k-s<\alpha N-r_N\) suffices.
+If \(l=1\) there are at most \(KN/A+o(N)\) rows. If \(l\ge2\)
+there are at most \(KN(A^{-l}+lA^{1-l})=o(N)\) uniformly in \(l\).
+This construction makes no assumption of near coverage.
+\end{example}
+
+\section{The half-table assertion as a moment inequality}\label{sec:half}
+For two distinct speeds put \(L(i,j)=\max(i,j)/\gcd(i,j)\).
+
+\begin{conjecture}[Half-table assertion H]\label{conj:h}
+There exist fixed \(K,\rho,c_0>0\) such that, for all sufficiently
+large \(N\), whenever \(G_N(V)<c_0\), every \(X\subseteq V\) with
+\(|X|=\lceil N/2\rceil\) has at least \(\rho N^2\) ordered pairs of
+distinct rows with \(L(i,j)\le KN\).
+\end{conjecture}
+
+We specify the earlier project input used below. We make its role
+explicit to separate the elementary moment theorems from the
+application to near covers.
+
+\begin{proposition}[Earlier extraction, in the form needed here]\label{prop:input}
+If a near cover satisfies \(U_K\le N/2+o_K(N)\) for every fixed \(K\),
+then along a subsequence it contains a near-cover subtable \(W\)
+and \(R\subseteq W\) with
+\[
+       |R|/N\longrightarrow\rho_*>1/2,\qquad E_+(R)=o(N^3).
+\]
+In addition \(R\) contains \(o_K(N^2)\) ordered distinct pairs with
+\(L(i,j)\le KN\) for every fixed \(K\).
+Here \(o_K\) refers to \(N\to\infty\) for each fixed \(K\).
+\end{proposition}
+\begin{proof}[Justification of the input from the previous papers]
+We use the proof of the proposition in \emph{A strict majority after
+removing additive structure} in \cite{Residual}, in the section
+\emph{Obtaining the input from failure of H}.
+The proof begins with a failure of H only to deduce a bound on
+windows in a minimal near-cover subtable. More precisely, the first
+companion input there, from \cite{Main}, extracts such a subtable of
+polynomial height after division by its gcd \(g_0\).
+A window \(D[KN]\) in the divided table lifts into \(g_0D[KN]\)
+in the original one. Thus the hypothesis here already gives the
+displayed window bound in that proof. The remainder of the proof,
+starting with the split into a slow part and a tight fast part,
+uses just this bound and the extraction inputs there. It first
+excludes zero residual mass by the separation into directions,
+then excludes mass below \(1/2\) by the retained first moment on
+the holes of the structured part. The strict inequality follows by
+shrinking a fixed band of retained arcs and using the crossing
+estimate. The low-pair assertion is proved in the same argument by
+minimality and the weighted inverse estimate for low pairs.
+Returning to the original units preserves energy and avoidance.
+This use of \cite{Main,Residual} is a dependency of this proposition.
+The numerical bound \(0.508/n\) is not required.
+\end{proof}
+
+\begin{theorem}[Equivalent targets]\label{thm:criterion}
+With Proposition~\ref{prop:input}, the following statements are
+equivalent. They are all open in this project.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.1em]
+\item The half-table assertion H holds.
+\item There are fixed \(K\ge1,\alpha>1/2,c_0>0\) such that
+\(G_N(V)<c_0\) implies \(U_K\ge\alpha N\) for large \(N\).
+\item There are one fixed even integer \(k\ge4\) and constants
+\(c,c_0>0\) such that for all sufficiently large \(N\) and all
+tables with \(G_N(V)<c_0\),
+\begin{equation}\label{eq:target}
+                  \boxed{\quad A_{k+1}-\tfrac12 A_k\ge c .\quad}
+\end{equation}
+\item Every near-cover sequence has
+\(\limsup_{N\to\infty}N^2\Prob(Z\ge N/2)>0\).
+\item Every near-cover sequence satisfies
+\[
+                    \lim_{k\to\infty}
+           \big(\limsup_{N\to\infty} A_k\big)^{1/k}\ge 1/2.
+\]
+\end{enumerate}
+In \textup{(iii)} one may equivalently allow any one fixed integer
+\(k\ge3\) or replace \(A\) by \(B\), changing constants.
+The threshold in \textup{(iv)} can be replaced by
+\((1/2-o(1))N\) with any prescribed vanishing loss.
+\end{theorem}
+
+\begin{proof}
+If (ii) fails, choose parameters \(K=j,\alpha=1/2+1/j,c_0=1/j\)
+with increasing \(N_j\). This gives the hypothesis of
+Proposition~\ref{prop:input}. Let \(W,R\) be the extracted sets.
+For every fixed \(K\), each \(D[KN]\) contains \(o_K(N)\) rows of
+\(R\), uniformly in \(D\). Indeed four applications of membership
+in the intersection and Cauchy--Schwarz on its pair sums give
+\[
+             |R\cap D[KN]|^4\le 2KN E_+(R)=o_K(N^4).
+\]
+Therefore along this subsequence, for every fixed \(K\),
+\[
+              U_K(W)\le(1-\rho_*)N+o_K(N).
+\]
+Theorem~\ref{thm:limit} applied to \(W\) contradicts (v). Moreover
+\(Z_W\ge(1/2-o(1))N\) requires at least \((\rho_*-1/2-o(1))N\)
+hits from \(R\). Corollary~\ref{cor:energy} makes its probability
+\(o(N^{-2})\), contradicting (iv).
+To see that (i) also fails, use the low-pair conclusion for \(R_*\)
+in the same proof of \cite{Residual}. It gives \(o_K(N^2)\) pairs
+at height at most \(KN\) inside \(R\).
+Any \(\lceil N/2\rceil\) of its rows violate (i) on the sequence \(W\).
+This last use of the earlier argument invokes its weighted inverse
+estimate for low pairs and minimality.
+
+Conversely (ii) implies (iv) by Corollary~\ref{cor:inverse} and
+(v) by Theorem~\ref{thm:limit}. For (iii), use the region of mass
+\(1/K\) in the proof of \eqref{eq:sandwich}. There \(M_d/N\ge\alpha\).
+For \(0\le t\le1/2\), \(t^k(1/2-t)\le 2^{-(k-2)}t^3\).
+The rest of the region \(t\ge1/2\) is harmless, so
+\[
+ A_{k+1}-\tfrac12 A_k\ge
+       K^{-1}\alpha^k(\alpha-1/2)-2^{-(k-2)}C_3 .
+\]
+A sufficiently large fixed even \(k\) gives (iii).
+
+For clarity, (iii) implies (i) by the following direct finite
+argument, independent of the earlier extraction.
+Take \(0<\delta<1/2\) with \(\delta C_3<c/2\), and
+\(m=\lceil(1/2+\delta)N\rceil\). Under the measure
+\(N\varphi(d)\,ds\), the part \(M_d/N<1/2+\delta\) contributes
+at most \(\delta A_k\le\delta C_3\) to the left side of
+\eqref{eq:target}. On the rest the integrand is at most \(1/2\).
+Consequently \(NF_m\ge c\).
+Every \(X\) of size \(\lceil N/2\rceil\) has at least \(\delta N\)
+active rows on each such \((d,s)\). If it contains fewer than
+\(\delta^2N^2/4\) ordered distinct pairs with \(L\le KN\), at least
+\(\delta^2N^2/2\) ordered pairs with \(L>KN\) are active there,
+for large \(N\). Integrating against \(\varphi(d)\,ds\) and using the
+totient identity on these pairs gives
+\[
+      \tfrac12\delta^2N^2 F_m
+      \le\sum_{\substack{i,j\in X\\L(i,j)>KN}}\frac1{L(i,j)}
+      \le N/K .
+\]
+Choose \(K>2/(c\delta^2)\), a contradiction.
+Finally, \eqref{eq:asymp} transfers a fixed positive margin between
+\(A\) and \(B\) at each fixed order. The proof never chooses the
+order after seeing the table.
+\end{proof}
+
+\paragraph{What the reduction leaves open.}
+The arithmetic inequality \eqref{eq:target} involves the entire table.
+It asks whether near coverage forces a positive signed moment.
+Positivity of the tensor decomposition alone supplies no such sign,
+since \(t^k(t-1/2)\) changes sign. The fifth moment estimate gives
+an upper bound on the contribution of an additively sparse set.
+A lower bound in the opposite direction, using the same time for all
+rows, would be needed to exclude the extracted sequence.
+Even H would still leave the treatment of highly concentrated
+configurations and the exact boundary \(1/(n+1)\).
+
+\paragraph{Finite checks and scope.}
+A local verification program uses integral
+units of \(1/(N\lcm(V))\) and exact rational arithmetic. It checks
+all 1,981 subsets of \([11]\) of size at most eight at
+\(N=\max(3,n+1)\), enumerating tuples through degree four for the
+1,024 subsets of size at most five. It also compares 160 deterministic
+random tables with their triples under common scaling.
+Endpoint partitions test integrals, and isolated boundary points have
+measure zero. These tests prove no asymptotic assertion.
+No claim of priority or external peer review is made.
+
+\paragraph{Authorship and assistance.}
+This independent project used OpenAI models extensively to propose
+proofs, construct examples, write software, draft text and cross-check
+arguments in separate sessions. Internal AI reviews do not constitute
+independent human review or formal verification.
+The affiliation identifies the author and implies no institutional
+sponsorship or endorsement.
+
+\begin{thebibliography}{9}
+\bibitem{Main} J. Ren, \emph{Arithmetic Structure and Height Bounds
+in the Lonely Runner Conjecture}, independent research manuscript,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/papers/main-paper.pdf}{fixed research edition}, 2026.
+\bibitem{Residual} J. Ren, \emph{A Residual Discrepancy Problem in the
+Lonely Runner Conjecture}, independent research manuscript,
+\href{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/c73bfc7e070fde8f873859e0463296a1ebf79b79/open-problems/residual-discrepancy.pdf}{fixed research edition}, 2026.
+See in particular the proof of the proposition on a strict majority
+after removal of additive structure.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,631 @@
+\section{Two anchors in three narrow ranges}\label{exp:bands}
+
+We use the hypotheses on triples and weights of
+Theorem~\ref{thm:triple}, with the lower bound
+\(N^{2+\gamma-o(1)}\) on the largest reduced pair height.
+Throughout this section we assume \eqref{jac:joint}. We distinguish
+two sets of inputs.
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item \(3/16<\gamma\le 1/5\), using the three-entry estimate
+      \eqref{top:three}.
+\item \(1/6<\gamma\le 1/5\), using the following stronger estimate
+      for three entries.
+\end{enumerate}
+\begin{definition}[The input \textup{(T3)}]\label{ebd:t3}
+Under the size, multiplicity and pair hypotheses of
+Lemma~\ref{top:screen}\textup{(ii)}, for any fixed \(0<\tau<b\)
+only \(o(m^3)\) ordered admissible triples have a nonzero integral
+relation of maximum norm at most \(N^\tau\).
+\end{definition}
+We state explicitly where \textup{(T3)} enters. The rest of the
+argument works in both ranges. We exclude all saturated classes
+in \textup{(I)}. In \textup{(II)} we also give a criterion in
+terms of the weight alone when all three coefficient exponents
+are equal to the weight exponent.
+
+\subsection{Parameters shared by the anchors}
+
+Suppose a saturated class exists. Proposition~\ref{elw:main}
+gives \(w>1/2\). Work on one family with the common labels
+of \eqref{ext:labels}, the scales of \eqref{ext:scales} and
+all six choices in Lemma~\ref{ext:predictors}.
+Write \(h=1-w\), \(g=w-\alpha\), \(\lambda=1-\alpha\), and
+\[
+ \Theta=\sum_i\theta_i,\qquad
+ P=U_*-\alpha+\Theta-(2+\gamma).
+\]
+Here \(P\) denotes a common exponent. For the fixed pair \(u>v\)
+of \eqref{ext:large-pair} and remaining position \(k\), we have
+\[
+ P\ge E=\theta_v-\delta_v+\theta_k\ge0.
+\]
+Indeed \(P-E=U_*-(s_u+\rho_u)+s_u+\delta_v-2-\gamma\), and
+\(L(u,v)=X_ud_v\). For any anchor position \(j\) set
+\begin{equation}\label{ebd:parameters}
+\begin{gathered}
+ \ell_j=\sum_{i\ne j}\theta_i,\qquad c_j=\sum_{i\ne j}c_{ij},
+ \qquad S_j=U_*-\rho_j=s_j+\omega_j=2+\gamma-\ell_j+P,\\
+ u_j=\min_{i\ne j}(\theta_i+c_{ij}),\qquad
+ v_j=\max_{i\ne j}(\theta_i+c_{ij}).
+\end{gathered}
+\end{equation}
+For classification we use
+\(a=\alpha-u_j\), \(b=\alpha-v_j\), \(d=a+b\) and
+\(\mu_p=a-(p-1)h\). Thus \(a\ge b\) are the two incoming
+exponents at \(j\). Call an anchor admissible if it satisfies
+\eqref{ext:usable}. At least two are admissible and one of these
+attains \(U_*\).
+
+For each admissible anchor the two-edge count in the proof of
+\eqref{shw:input} gives
+\[
+ S_j\le1+2d-2w,\qquad
+ 2\lambda+\ell_j+2c_j+P+2g\le1-\gamma,\qquad
+ d\ge1+\gamma+c_j+P+2g .
+\]
+The direction count uses \(S_j\) in \eqref{ext:directions}.
+Recovering the middle row still uses the actual modulus, as
+in Section~\ref{exp:seven}. The argument requires only \(2w>1\)
+and admissibility. In particular \(a\ge(1+\gamma)/2\) and
+\(b\ge1+\gamma-\alpha>0\).
+
+\subsection{Original rows and the last projection}
+
+We give the column argument also for an orientation in which
+the column exponent is smaller. Fix an anchor position \(j\),
+a column position \(l\) and the remaining position \(i\), called
+the leaf. A root is a pair of original rows in positions \(j,l\).
+For the next construction, let \(a\) be the exponent
+\(\iota_{lj}\) of the column factor. Use the predictor
+\(D_{lj}\) and either use \(D_{ij}\) or replace it by one at the
+leaf. Denote these choices by \(\widetilde D_l,\widetilde D_i\).
+By \eqref{ext:gcd} the value
+\(d_0=\gcd(r_l,r_i)\) is \(N^{o(1)}\). Fix it throughout the
+family, which costs only \(N^{o(1)}\) in the count. We can do
+this simultaneously for all three pairs of positions. Put
+\begin{equation}\label{ebd:fractions}
+\begin{gathered}
+ q_j=X_j/d_0,\qquad R_e=\widetilde D_e/\gcd(\widetilde D_e,d_0),
+ \qquad p_e=r_e/(d_0R_e),\qquad V_e=X_eR_e\quad(e=i,l),\\
+ t=-p_l/p_i\equiv V_i/V_l\pmod{q_j},
+ \qquad T=-p_lp_i,\qquad |p_l|=N^{a+o(1)},\quad |p_i|=N^{b+o(1)}.
+\end{gathered}
+\end{equation}
+Thus \(b=\iota_{ij}\) or \(b=\rho_i\), and \(d=a+b\) gives
+\(|T|=N^{d+o(1)}\). The two \(p_e\) are coprime integers
+and units modulo \(q_j\). Indeed \(R_e\mid r_e/d_0\),
+\(p_e\mid r_e/\widetilde D_e\), and
+\(\gcd(r_e,X_j)=d_0\). These facts also give the unit conditions
+on \(V_e\). The congruence follows from \eqref{ext:relation}.
+When the column is fixed, both predictors depend only on their
+own row and the anchor.
+
+We can retain \(N^{2-o(1)}\) roots, each with
+\(m=N^{w+o(1)}\) distinct original leaf labels, such that all
+but \(o(m^2)\) ordered pairs of leaves have
+\(\gcd(T_1,T_2)\le N^{o(1)}\). We may require this for both
+orders of the two root positions on the same lists. To verify
+this, fix \(\nu,B_0>0\). At each root maximize over
+\(1\le M\le N^{B_0}\) the number of leaves for which
+\(\gcd(T,M)\ge N^\nu\). For the column factor use
+\eqref{ext:worst} and \(p_l\mid r_l/D_{lj}\). For the missing
+factor use \(p_i\mid r_i\), enumerate divisors of \(M\), and
+apply \eqref{ext:saturated} with the two root rows fixed.
+Using threshold \(\nu/2\) on each factor shows that the sum of
+these maxima is at most \(N^{2+w-\delta}\) for some \(\delta>0\).
+Roots with maximum exceeding \(N^{w-\delta/2}\) carry a negligible
+fraction of the edges, since each root has degree at most
+\(N^{w+o(1)}\). Remove them for both orders, then remove roots of
+degree less than the original edge count divided by \(4N^2\).
+Each remaining degree has exponent \(w\). Test one leaf against
+the product of another and let \(\nu\) tend to zero sufficiently
+slowly. This proves the assertion with uniform errors.
+
+For each root, a value of \(T\) has at most
+\(N^{w-b+o(1)}\) labels by enumerating \(|p_i|\mid T\) and using
+\eqref{ext:saturated}. A different bound holds after fixing the
+anchor and two leaves. On columns passing the pairwise gcd test,
+each value of their ratio \(t_1/t_2\) occurs at most
+\(N^{w-a+o(1)}\) times. Cancellation costs only \(N^{o(1)}\), so
+the reduced numerator retains a divisor of the first column
+factor of size at least \(N^{a-o(1)}\). Enumerate that divisor
+and use \eqref{ext:saturated} with \(l\) missing. All ratios
+have fixed residues, and when \(\omega_j>0\) they satisfy
+\eqref{shw:real} with exponent \(\omega_j\), since the factor
+\(V_l\) cancels and the anchor term is smaller than the two
+other terms by this exponent.
+
+\begin{lemma}\label{ebd:last}
+Fix \(p\ge3\) and this choice of factors. Suppose
+\(\mu_p=a-(p-1)h>0\). In each retained root suppose that,
+outside \(o(m^p)\) ordered tuples, every rational \(k\)-plane
+in \(\mathbf T^\perp\) has height at least \(N^{H_k-o(1)}\)
+for \(1\le k\le p-3\), uniformly. Put \(H_0=0\). If
+\begin{equation}\label{ebd:tests}
+ \mu_p-(p-k)d+(p-k-1)S_j+H_k>0\qquad(0\le k\le p-3),
+\end{equation}
+then, after removal of a negligible fraction of the roots, all
+but \(o(m^p)\) ordered tuples in each remaining root have their
+vector \(\mathbf T\) in a rational two-plane of height at most
+\[
+              N^{2d-S_j-\mu_p+o(1)}.
+\]
+The plane can depend on the tuple. The conclusions hold
+simultaneously for finitely many such tests on the same roots.
+\end{lemma}
+
+\begin{proof}
+Fix \(\xi,\delta>0\). Suppose \(N^{2-o(1)}\) roots each have at
+least \(\delta m^p\) tuples with no witnessing plane of height
+at most \(N^{2d-S_j-\mu_p+\xi}\). On these roots discard tuples
+with repeated labels, exceptional gcds or failed intermediate
+height tests. This costs \(o(m^p)\) per root. There remain at
+least \(N^{2+pw-o(1)}\) tuples. Fixing one anchor row and the
+same ordered \(p\) leaf rows leaves at least
+\[
+ N^{1-p+pw-o(1)}=N^{w-a+\mu_p-o(1)}
+\]
+different column labels. Here the ordered triple determines its
+relation, so no label with these fixed rows is counted twice.
+
+Apply Proposition~\ref{shj:general} with the totally unimodular
+matrix \([I_{p-1}\mid-\mathbf1]\) and the \(p\) signed fractions
+in \eqref{ebd:fractions}. The coordinates are \(t_i/t_p\).
+The row space after division of the columns by \(T_i\) is
+\(\mathbf T^\perp\). The modulus contributes \(s_j\), the real
+width contributes \(\omega_j\), and the multiplicity exponent is
+\(w-a\). The last height exponent is
+\(H_{p-2}=2d-S_j-\mu_p+\xi\), by equality of the primitive
+heights of orthogonal complements. Thus \eqref{shj:tests} holds
+also at \(k=p-2\), with margin \(\xi\). This is impossible.
+
+Consequently for fixed \(\xi,\delta\) the number of exceptional
+roots is at most \(N^{2-\varepsilon}\) for some \(\varepsilon>0\),
+since otherwise the preceding argument applies on a subsequence.
+Take a finite union before letting both thresholds decrease
+sufficiently slowly. The estimate for the initial deletions
+needed only a proportion tending to zero.
+\end{proof}
+
+We shall also use the direct consequence that if the height
+lower bound and \eqref{ebd:tests} hold through \(k=p-2\), the
+class is impossible. Indeed the last lower bound then strictly
+exceeds the upper bound in Lemma~\ref{ebd:last}.
+
+\subsection{Classification}
+
+For \(r=4,5,6\) write
+\begin{equation}\label{ebd:definitions}
+\begin{gathered}
+ s=r-3,\qquad \beta=r-2+\frac{r-1}{s},\qquad
+ J=s(1-w)-\gamma-P-2g,\\
+ K=(r-1)w-(r-2)(1+\gamma+P)-(2r-3)g,\\
+ R=1-\beta(\gamma+P)-(2\beta+1)g .
+\end{gathered}
+\end{equation}
+
+\begin{proposition}\label{ebd:classification}
+In either range of inputs there is a unique \(r\) in the
+following table for which the indicated bounds can hold.
+\begin{equation}\label{ebd:ranges}
+\begin{array}{c|c|c|c}
+ r&\text{lower bound on }w&\text{upper bound on }w&
+                     \text{upper bound on }\gamma\\ \hline
+ 4&2(1+\gamma)/3&1-\gamma&1/5\\
+ 5&3(1+\gamma)/4&1-\gamma/2&1/5\\
+ 6&4(1+\gamma)/5&1-\gamma/3&3/17
+\end{array}
+\end{equation}
+For this \(r\), all admissible anchors \(j\) satisfy
+\begin{equation}\label{ebd:linear}
+      v_j+(r-2)c_j\le K,\qquad c_j\le J,\qquad
+      K+\frac{r-1}{s}J=R .
+\end{equation}
+In particular \(0\le\theta_i\le K\) for all three positions.
+\end{proposition}
+
+\begin{proof}
+Start at an admissible anchor attaining \(U_*\).
+Proposition~\ref{esv:main} gives \(\mu_3>0\).
+For the classification use both predictors and put the larger
+incoming exponent \(a\) on the column. In particular \(d\ge2b>0\).
+For \(p\ge4\) Lemma~\ref{top:screen} allows \(H_k\) arbitrarily
+close from below to \(kb/(p-2)\). The limiting margins in
+\eqref{ebd:tests} are affine in \(k\), with endpoints
+\begin{equation}\label{ebd:endpoints}
+\begin{aligned}
+ L_{p,0}&=(p-1)\gamma-1+p\lambda+v_j+(p-1)(c_j+P+g),\\
+ L_{p,p-2}&=\gamma-(p-3)h+c_j+P+2g.
+\end{aligned}
+\end{equation}
+These identities follow on substituting \(a=\alpha-u_j\),
+\(b=\alpha-v_j\) and \(u_j+v_j=\ell_j+c_j\).
+If \(\mu_p>0\), at least one endpoint is nonpositive. Only
+strictly positive margins at the limits would permit choosing
+all the height exponents sufficiently close to their limits.
+
+For \(p=3\) the first identity still holds. The second uses
+\(H_1=b\) as the limiting exponent. In \textup{(II)} it is
+available by \textup{(T3)} and gives the strictly positive
+\(\gamma+c_j+P+2g\). Thus \(L_{3,0}\le0\). This is the only
+use of \textup{(T3)}.
+
+\paragraph{Three-coordinate projections in range \textup{(I)}.}
+Suppose \(L_{3,0}>0\). Using \eqref{top:three} lowers the
+second endpoint by \(b/4\), so
+\[
+                   b\ge4(\gamma+c_j+P+2g).
+\]
+In particular \(w\ge a\ge b>3/4\) and \(\mu_4=a-3h>0\).
+The first and middle four-slot margins are strictly positive
+since
+\[
+ L_{4,0}-L_{3,0}=\gamma+\lambda+c_j+P+g,\qquad
+ 2L_{4,1}=L_{3,0}+2\gamma+2(c_j+P)+4g .
+\]
+Apply Lemma~\ref{ebd:last} with \(p=3,4\) on the same lists,
+using exactly the same orientation and predictors. At each of
+the retained roots, all but a vanishing proportion of the
+ordered tuples have witnesses of respective height exponents
+at most
+\[
+       \eta_3=b-\gamma-c_j-P-2g,\qquad \eta_4=\eta_3+h .
+\]
+Take a quadruple with such a witness, witnesses also for its
+four triples, and all pairwise gcds small. This still accounts
+for a proportion \(1-o(1)\) by the union bound. We have
+\[
+        \eta_3<b,\qquad
+        \eta_3+\eta_4-d\le h-2\gamma<0 .
+\]
+Every two coordinates on the four-slot witness are independent.
+Otherwise the corresponding ratio would have reduced height at
+most \(N^{\eta_4+o(1)}\) by taking a ratio of minors, whereas
+the gcd bound gives \(N^{d-o(1)}\).
+
+Each projection onto a triple now has a primitive normal of
+height at most \(N^{\eta_4+o(1)}\). It must be parallel to the
+normal supplied by the three-slot witness. Otherwise their cross
+product is a nonzero integral multiple of the primitive vector
+of the three values, with norm at least \(N^{d-o(1)}\), contrary
+to the bound on \(\eta_3+\eta_4\). Thus the four projections of
+one and the same plane all have height at most
+\(N^{\eta_3+o(1)}\).
+Apply the count \eqref{epl:small} for \(r=4\), summing the
+dyadic ranges of the largest projection height. The normal
+count \eqref{epl:normals} is \(N^{o(1)}\) since \(2\eta_3<d\).
+With value multiplicity at most \(N^{w-b+o(1)}\), this gives
+at most
+\[
+             m^3N^{w-b+\eta_3+o(1)}=o(m^4)
+\]
+quadruples, a contradiction. This proves \(L_{3,0}\le0\)
+also in \textup{(I)}.
+
+\paragraph{The first nonpositive last margin.}
+Whenever \(4\le r\le7\) and \(L_{r-1,0}\le0\), we have
+\[
+ \lambda\le\frac{1-(r-2)\gamma}{r-1},\qquad
+ \mu_r=1-r\lambda+(r-1)g-u_j
+      \ge\frac{r(r-2)\gamma-1}{r-1}>0 .
+\]
+The second inequality uses \(u_j\le v_j\) in the full bound
+for \((r-1)\lambda\). If the last margin is positive, then
+\(L_{r,0}\le0\) and we continue. Reaching \(r=7\) is impossible,
+since \(L_{7,0}\ge6\gamma-1>0\) and \(L_{6,0}\le0\) would give
+\(L_{7,5}\ge\gamma-4(1-5\gamma)/6>0\).
+We obtain \(r\in\{4,5,6\}\) with
+\(L_{r-1,0}\le0\) and \(L_{r,r-2}\le0\). Substituting into
+\eqref{ebd:endpoints} gives \eqref{ebd:linear}.
+The bounds \(J,K\ge0\) give the table, and the gaps between
+consecutive intervals are \((7\gamma-1)/4\) and
+\((13\gamma-2)/10\), both positive.
+
+In particular \(w\ge2(1+\gamma)/3>7/9\). Every admissible
+anchor now has \(\mu_3\ge(1+\gamma)/2-2h>0\).
+We can repeat the proof for each of them. They all give the
+same \(r\), since the value of \(w\) is shared. Each position
+occurs as a nonanchor for at least one such choice, giving
+\(\theta_i\le K\) for all \(i\).
+\end{proof}
+
+We record a consequence of \eqref{ebd:linear}. With
+\(\Gamma=\gamma+P+2g\), one has
+\begin{equation}\label{ebd:scales}
+ \alpha=1-\frac{\Gamma+J}{s}-g,\qquad
+ K=1-\beta\Gamma-g-\frac{r-1}{s}J,\qquad
+ \alpha-K=(\beta-1/s)\Gamma+\frac{r-2}{s}J .
+\end{equation}
+The bounds for the predictors in \eqref{ebd:linear} concern
+the incoming directions at the admissible anchors. We will
+use only four such directions.
+
+\subsection{A five-entry estimate for unequal factor sizes}
+
+When we exchange the anchors, the multiplicity bound can be
+stronger than the one allowed by \(d\ge2b\) in
+Lemma~\ref{top:screen}. We need two intermediate ranks in
+the five-entry case.
+
+\begin{lemma}\label{ebd:five}
+In the setting of Lemma~\ref{top:screen}\textup{(ii)} with
+five entries, replace \(d\ge2b>0\) by \(d\ge5b/3>0\). Then
+\eqref{top:planes} holds at ranks \(k=1,2\) for every fixed
+\[
+          0<\eta_k<\frac{k}{3} b^\sharp,\qquad
+          b^\sharp=b-\frac{(2b-d)_+}{4}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(b_0=\min(b,d/2)\). The original lemma applies at exponent
+\(b_0\), supplying the rank-three lower bound for any fixed
+\(0<\eta<b_0\). Retain the original multiplicity exponent \(b\)
+in the count for a single relation.
+
+As in the proof of Lemma~\ref{top:screen}, a divisor count
+excludes a single relation of norm at most \(N^\sigma\) off
+\(o(m^5)\) tuples whenever \(0<\sigma<b/4\).
+If this exclusion holds for \(\sigma<b^\sharp/3\), take
+\[
+             \sigma<\tau<(\sigma+b^\sharp/3)/2 .
+\]
+The proportion admitting a relation of norm at most \(N^\tau\)
+with a zero coefficient is at most \(N^{3\tau-b+o(1)}\).
+For the remaining relations use the paired witnesses of
+\eqref{top:linear}. The three deletions there use the pairwise
+gcd hypothesis, the current exponent \(\sigma\) and the
+rank-three bound with exponent \(\eta\).
+After elimination, the fraction of possible first labels
+in \eqref{top:content} is bounded by \eqref{top:weighted} with
+\(r=5\), namely
+\[
+ N^{-b+o(1)}
+ \left(N^{3(2\tau-\sigma)}+N^{6\tau-\eta}+N^{8\tau-d}\right).
+\]
+The first exponent in parentheses is strictly below
+\(b^\sharp\le b\). Since \(2b^\sharp=b+b_0\), choosing \(\eta\)
+sufficiently close to \(b_0\) makes the second strictly below
+\(b\). Finally \(8\tau<8b/3\le b+d\). Thus the fraction tends
+to zero, contradicting the paired count if a positive proportion
+had such relations. Increasing \(\sigma\) by a quarter of the
+remaining distance to \(b^\sharp/3\) reaches any fixed smaller
+target in finitely many steps. The open-ball argument there gives
+the claimed bounds for the covolumes and hence for the heights.
+\end{proof}
+
+\subsection{Two lists on the same original roots}
+
+Fix any two distinct admissible positions \(x,z\). The remaining
+position is \(y\). On each edge choose the common sign of the
+relation so that \(B=r_y>0\). With
+\(X=X_x,\ Y=X_y,\ Z=X_z\), put
+\begin{equation}\label{ebd:products}
+ A=-r_z,\quad C=-r_x,\quad BY=ZA+XC,\qquad
+ W_x=AB,\quad W_z=CB,\quad ZW_x+XW_z=B^2Y .
+\end{equation}
+For \(j=x,z\) write \(l\) for the other anchor. On this
+orientation \(l\) is the column and \(y\) is the leaf. Set
+\begin{equation}\label{ebd:factors}
+ \begin{gathered}
+ \chi_j=c_{lj},\qquad d_j^*=\gcd(r_l,B),\qquad
+ F_j=(d_j^*)^2\,\frac{D_{lj}}{\gcd(D_{lj},d_j^*)},\qquad
+ T_j=W_j/F_j .
+ \end{gathered}
+\end{equation}
+Fix both \(d_j^*\) throughout the saturated family as above.
+For each root the two \(F_j=N^{\chi_j+o(1)}\) are constant.
+The construction \eqref{ebd:fractions} gives exactly \(T_j\)
+when we omit the predictor at the leaf. In particular the raw
+factor \(B\) is available even if \(c_{yj}>0\).
+
+\begin{proposition}\label{ebd:roots}
+Under the hypotheses of Proposition~\ref{ebd:classification},
+let \(r,s,J,K\) be as there and put
+\begin{equation}\label{ebd:height}
+\begin{gathered}
+ b=\rho_y,\qquad a_j=\rho_l-\chi_j,\qquad
+ d^{(j)}=a_j+b,\qquad \mu^{(j)}=a_j-(r-1)h,\\
+ \eta_j=2d^{(j)}-S_j-\mu^{(j)}=b+J-\chi_j,\qquad
+ d^{(j)}-\eta_j=\rho_l-J>0,\\
+ \lambda_B=w-b,\qquad \lambda_j=w-a_j .
+\end{gathered}
+\end{equation}
+We can retain \(N^{2-o(1)}\) ordered roots \((X,Z)\), each with
+one list of \(m=N^{w+o(1)}\) distinct labels \(Y\). On each list,
+simultaneously for \(j=x,z\), the following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \(\#\{Y:f\mid B\}\le N^{w+o(1)}/f\) for every integer
+      \(f\ge1\). Each of \(B,T_j,W_j\) has value multiplicity
+      at most \(N^{\lambda_B+o(1)}\).
+\item \(|T_j|=N^{d^{(j)}+o(1)}\). For all but \(o(m^r)\)
+      ordered \(r\)-tuples the labels are distinct, the
+      \(T_j\) values have pairwise gcds at most \(N^{o(1)}\)
+      and their vector belongs to a rational two-plane of
+      height at most \(N^{\eta_j+o(1)}\). The vector of original
+      products \(W_j\) belongs to the same plane.
+\end{enumerate}
+The planes may depend on the direction and the tuple. All
+errors are uniform over the retained roots.
+\end{proposition}
+
+\begin{proof}
+Take the two orders of the roots in the argument preceding
+Lemma~\ref{ebd:last}. The divisor bound is \eqref{ext:saturated}.
+Enumerating \(B\mid W_j\) proves all the value counts, since
+\(F_j\) is constant on the list. At fixed anchor and leaves
+the ratio multiplicity exponent is \(\lambda_j\). Thus the
+two multiplicities are used in separate counts.
+The formulas for \(\eta_j\) and \(d^{(j)}-\eta_j\) follow by
+substitution, with positivity from \eqref{ebd:scales} and
+\(\rho_l\ge\alpha-K\). Also \(J\ge c_j\ge\chi_j\).
+The inequalities \(\theta_l+\chi_j\le K\) and
+\eqref{ebd:ranges} imply
+\[
+ \mu^{(j)}\ge rw-(r-1)-g-K
+       \ge \frac{r(r-2)\gamma-1}{r-1}>0 .
+\]
+
+For one direction abbreviate \(a=a_j,\ d=d^{(j)}\). No ordering
+of \(a,b\) is assumed. At \(r=5\) we have
+\[
+ \frac ab\ge\frac{\alpha-K}{w}
+       \ge\frac{(9/2)\gamma}{1-\gamma/2}>\frac23 .
+\]
+Use Lemma~\ref{ebd:five} for \(r=5\), and
+Lemma~\ref{top:screen} at exponent \(\min(b,d/2)\) for \(r=4,6\).
+Write \(p_*=4\) for \(r=5\) and \(p_*=2\) otherwise.
+These estimates permit intermediate exponents arbitrarily close
+from below to \(k b_* /(r-2)\), where
+\(b_*=b-(2b-d)_+/p_*\). Put
+\begin{align*}
+ B_j&=\eta_j-b_*
+     =J-\chi_j+(\theta_l+\chi_j-\theta_y)_+/p_*
+     \le J+K/p_*,\\
+ L_0&=\mu^{(j)}-rd+(r-1)S_j\\
+    &=(r-1)(1+\gamma)-rw+(2r-1)g+\theta_y+(r-1)(\chi_j+P)\\
+    &\ge (r-1+r/s)\gamma-1+(r/s)J.
+\end{align*}
+The limiting margin at rank \(k\) is
+\(((r-2-k)L_0-k B_j)/(r-2)\). Since \(B_j\ge0\), it suffices
+to show \(L_0>sB_j\). Substitution of \eqref{ebd:linear} gives
+\[
+\begin{array}{c|c|c}
+ r&\text{upper bound on }sB_j&\text{lower bound on }L_0-sB_j\\ \hline
+ 4&R/2-J/2&19\gamma/2-3/2+9J/2\\
+ 5&R/2+J&9\gamma-3/2+3J/2\\
+ 6&3R/2+J/2&31\gamma/2-5/2+3J/2 .
+\end{array}
+\]
+The last column is strictly positive throughout the stated
+range. Apply Lemma~\ref{ebd:last} simultaneously in both
+directions. Multiplying all entries by \(F_j\) preserves a
+linear plane through the origin. The gcd test is on the divided
+values \(T_j\), which is essential if \(\chi_j>0\).
+\end{proof}
+
+\subsection{The two box tests}
+
+\begin{proposition}\label{ebd:boxes}
+In the setting of Proposition~\ref{ebd:roots} put
+\begin{equation}\label{ebd:loss}
+ \kappa_j=\frac{J-\chi_j+(J+\theta_l-\theta_y)_+}{s},
+ \qquad D=\kappa_x+\kappa_z,\qquad
+ \ell_{\max}=\max(\rho_x,\rho_z).
+\end{equation}
+At each retained root some pair of symmetric integer boxes
+contains \(W_x,W_z\), respectively, at \(N^{w-D-o(1)}\) or more
+common leaf labels. Their respective volumes are at most
+\(N^{\eta_x+o(1)},N^{\eta_z+o(1)}\).
+In particular such a family is impossible if
+\begin{equation}\label{ebd:box-tests}
+          3J+4D<b,\qquad 5J+2(\ell_{\max}-b)+6D<b .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{epl:cover} to the two divided lists.
+By \eqref{ebd:height},
+\[
+       2\eta_j-d^{(j)}
+          =2J+\theta_l-\theta_y-\chi_j,\qquad
+       \eta_j-b=J-\chi_j\ge0 .
+\]
+Hence \eqref{epl:loss} gives \(\kappa_j\). Corollary~\ref{epl:pair}
+retains the common labels before either box is multiplied by
+its \(F_j\). This multiplication preserves the volumes, and
+the new generator gcd divides \(F_j\) times an integer of size
+\(N^{o(1)}\). We have
+\(\gcd(B,F_j)\mid(d_j^*)^2\) because
+\(D_{lj}/\gcd(D_{lj},d_j^*)\mid r_l/d_j^*\).
+Thus \(\gcd(X,Z)=1\) and \eqref{epl:bounds} give
+\eqref{ebx:content}. The three \(r_i\) are primitive since the
+original relation was primitive, and \eqref{ebd:products} gives
+the required identities. The divisor bound in
+Proposition~\ref{ebd:roots} continues to hold on this sublist.
+
+Use Proposition~\ref{ebx:main} with its \(h=b\), \(E=D\),
+\(\ell=\ell_{\max}\) and \(C_1=C_2=b+J\). Indeed
+\(\eta_j\le b+J\), and the first inequality in
+\eqref{ebd:box-tests} ensures \(D<b\). The two inequalities are
+exactly \eqref{ebx:tests} for these choices. The loss \(D\) is
+charged to the original labels. The allowance for repeated
+values of \(B\) is already in the divisor bound.
+\end{proof}
+
+Here are explicit margins that keep the dependence between the
+two directions. Write \(t=\theta_y,\ t_1=\theta_x,\ t_2=\theta_z\)
+and \(t_0=\min(t_1,t_2)\), so \(b=\alpha-t\) and
+\(\ell_{\max}=\alpha-t_0\). Then
+\[
+          D\le \frac{4J+(t_1-t)_++(t_2-t)_+}{s}.
+\]
+Let \(D_1,D_2\) denote the right side minus the left side of
+each test in \eqref{ebd:box-tests}, in order. We have
+\begin{equation}\label{ebd:joint}
+ \begin{aligned}
+ D_1&\ge\alpha-(3+16/s)J-8K/s,\\
+ D_2&\ge\alpha-(5+24/s)J-\max(3,12/s-2)K .
+ \end{aligned}
+\end{equation}
+Indeed, \(t,t_1,t_2\) belong to \([0,K]\). For the first bound
+maximize \(t+(4/s)((t_1-t)_++(t_2-t)_+)\) over \(t\). This
+convex function achieves its maximum at one of \(0,K\), giving
+at most \(8K/s\). For the second bound the corresponding
+expression is
+\[
+             3t-2t_0+(6/s)((t_1-t)_++(t_2-t)_+).
+\]
+At \(t=K\) it is at most \(3K\). At \(t=0\) the coefficient
+of \(t_0\) is \(6/s-2\ge0\), so \(t_1=t_2=K\) gives the upper
+bound \((12/s-2)K\).
+
+Substitute \eqref{ebd:scales} in \eqref{ebd:joint} and use
+\(0\le J\le s(1-\beta\Gamma-g)/(r-1)\). For \(r=4\) the
+coefficients of \(J\) in the lower bounds become \(4,0\).
+For \(r=5\) they become \(-7/2,-19/2\), and for \(r=6\) they
+are \(-38/9,-25/3\). Taking the appropriate endpoint and using
+\(\Gamma\ge\gamma,\ g\ge0\) gives
+\begin{equation}\label{ebd:table}
+\begin{array}{c|c|c}
+ r &\text{lower bound on }D_1 &\text{lower bound on }D_2\\ \hline
+ 4 &39\gamma-7&49\gamma-9\\
+ 5 &(113\gamma-19)/4&(173\gamma-31)/4\\
+ 6 &(437\gamma-63)/15&45\gamma-7 .
+\end{array}
+\end{equation}
+
+\begin{corollary}\label{ebd:unconditional}
+Using \eqref{jac:joint} alone as the external input for the
+weighted triple estimate, the conclusion of
+Theorem~\ref{thm:triple} holds for every fixed \(\gamma>3/16\).
+\end{corollary}
+\begin{proof}
+It suffices to handle \(3/16<\gamma\le1/5\), by weakening a
+larger height threshold if necessary. Failure of the estimate
+gives a saturated class by the extraction in
+Section~\ref{sec:extraction}. In range \textup{(I)}, both columns
+of \eqref{ebd:table} are strictly positive for every possible
+\(r\). This contradicts Proposition~\ref{ebd:boxes}.
+\end{proof}
+
+\begin{corollary}\label{ebd:balanced}
+In range \textup{(II)} assume \(g=0\) and \(\theta_i=0\)
+at every position. A saturated class is impossible if
+\begin{equation}\label{ebd:balanced-test}
+                     (5+24/s)J<w .
+\end{equation}
+In particular \(r=6\) is impossible, as is \(r=5\) with
+\(w\ge891/1000\).
+\end{corollary}
+\begin{proof}
+Here \(b=\ell_{\max}=\alpha=w\), and
+\(D\le4J/s\) even if some of the column predictors have
+positive exponent. Thus \eqref{ebd:balanced-test} implies
+both inequalities in \eqref{ebd:box-tests}. For \(r=6\),
+\eqref{ebd:linear} gives \(J\le(3-17\gamma)/5<1/30\),
+so \(13J<w\) by \eqref{ebd:ranges}.
+For \(r=5\), we have \(J\le2(1-w)-\gamma\).
+It suffices that \(35w>34-17\gamma\), which holds for
+\(w\ge891/1000\) since \(\gamma>1/6\).
+\end{proof}

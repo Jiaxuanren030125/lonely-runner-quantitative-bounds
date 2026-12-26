@@ -1,0 +1,898 @@
+% This section uses the theorem environments in research-style.tex.
+\section{Spectral conditions and simultaneous hits}\label{spec:section}
+
+We first give an upper bound for simultaneous hits of three rows.
+The estimate uses the three actual nearest integers at one time.
+We average over all possible signed integer differences. The average
+has a main term indexed by rational frequencies. A square of a
+truncated M\"obius sum removes all the small denominators except one.
+
+Throughout the proof of the upper bound, \(n=|V|\le N\),
+\(n\gg N\), \(N\to\infty\), \(V\subset[1,M]\cap\mathbb Z\) and
+\(T=M/N\to\infty\). The lower bound on \(n/N\) is harmless in the
+application since \(G_N(V)\ge 1-2n/N\). The speeds may first be divided
+by any common factor, since multiplication of time by that factor
+preserves Haar measure. Write
+\[
+ e(x)=\exp(2\pi i x),\qquad
+ f(\theta)=\frac1N\sum_{v\in V} e(v\theta),\qquad
+ \theta\in\mathbb T=\mathbb R/\mathbb Z.
+\]
+We use either of the following hypotheses, with fixed implied constants.
+In the first, \(0<c<1\) is fixed.
+\begin{equation}\label{spec:R}
+ \begin{gathered}
+ V\subset[cM,M],\qquad M\ge T^8,\qquad
+ p=41/20,\qquad a=1/200,\\
+                    M\int_{\mathbb T}|f(\theta)|^p\,d\theta\ll T^a.
+ \end{gathered}
+\end{equation}
+In the second, \(\varepsilon>0\) is fixed and we set \(p=2\).
+\begin{equation}\label{spec:W}
+ \begin{gathered}
+ \eta_0=T^{-1-\varepsilon},\qquad
+ a=\min(1/1000,\varepsilon/500),\qquad c=T^{-2a},\\
+              M\int_{\{|f|\ge\eta_0\}}|f(\theta)|^2\,d\theta\ll T^a .
+ \end{gathered}
+\end{equation}
+In \eqref{spec:W} there is no lower cutoff on the input speeds.
+For example \(\varepsilon=0.51\) permits the exponent \(a=0.001\).
+Parseval gives \(M\int|f|^2=Tn/N\). Thus \eqref{spec:W} itself
+implies \(M\gg T^{3+2\varepsilon}\). The range of this condition
+is consequential when \(M\) is allowed to grow with \(N\).
+
+\begin{theorem}[An upper bound for weighted triples]\label{spec:triple}
+Assume \eqref{spec:R} or \eqref{spec:W}. Let
+\(Y=V\cap[cM,M]\), so \(Y=V\) under \eqref{spec:R}. Then
+\(|V\setminus Y|=o(N)\) and, for every fixed \(K>0\),
+\begin{equation}\label{spec:disp}
+ \#\{(v,w)\in V^2:v\ne w,\ L(v,w)\le KN\}=o(N^2),
+ \qquad L(v,w)=\frac{\max(v,w)}{\gcd(v,w)} .
+\end{equation}
+Let \(0\le\lambda\le1/c\) vary with the table and put
+\[
+ s_v=(1-\lambda v/M)_+,\qquad
+ m=\frac2N\sum_{v\in Y}s_v .
+\]
+For each ordered triple \(\mathbf v=(v_1,v_2,v_3)\)
+of distinct elements of \(Y\), let \(\pi_{\mathbf v}(t)\in[0,1]\)
+be measurable. It vanishes unless
+\[
+ |v_i t-m_i|\le s_{v_i}/N\quad(1\le i\le 3)
+\]
+with \(m_i\) the nearest integer to \(v_i t\) for a common real lift of
+\(t\), and the three centres \(m_i/v_i\bmod 1\) pairwise distinct.
+Suppose the weights are sums of a fixed number of nonnegative parts.
+For each part, designate two positions. With the rows in those
+positions and the time fixed, the sum of that part over the third
+row is bounded by a fixed constant. The pair of positions may
+depend on the part. Then
+\begin{equation}\label{spec:upper}
+                  \sum_{\mathbf v}\int_{\mathbb T}
+                  \pi_{\mathbf v}(t)\,dt\le m^3+o(1).
+\end{equation}
+\end{theorem}
+
+One useful feature of this formulation is that different parts share
+a single main term. Only the disposal of triples with large common
+divisor uses the bound on completions. All other triples are counted
+with their combined weight at most one.
+
+\subsection{Divisors and Fourier sampling}\label{spec:sampling}
+
+Use the parameters
+\[
+ \begin{array}{c|ccccc}
+     &\delta&R&\rho& Q &\kappa\\ \hline
+   \eqref{spec:R}&0.03&T^\delta&1&100U^2&0.10\\
+   \eqref{spec:W}&6a&T^\delta&c^5&T^{7/5}&
+        \min(0.1-13.5a,\varepsilon-a)
+ \end{array}
+\]
+where \(U=T/g\) for an integer \(1\le g\le R\).
+Here \(g\) will be the common divisor of a triple. The quantity \(\rho\)
+is a smoothing scale and \(Q\) a bound on the denominators of major arcs.
+We write \(T^{o(1)}\) for a factor bounded by \(O_\nu(T^\nu)\)
+for each fixed \(\nu>0\). Bounds throughout are uniform in \(g\)
+and in the divisor filters introduced below.
+
+Set \(f_*=f\) in \eqref{spec:R}. In \eqref{spec:W} use a smooth Fourier
+multiplier equal to one on frequencies in \([-M,M]\), zero outside
+\([-2M,2M]\), obtained by rescaling a fixed smooth cutoff. Apply it
+to \(f\mathbf1_{\{|f|\ge\eta_0\}}\) to obtain \(f_*\). Its convolution
+kernel has bounded \(L^1\) norm, by periodization of the rescaled inverse
+Fourier transform of the cutoff. Consequently
+\begin{equation}\label{spec:Star}
+ M\int|f_*|^p\ll T^a,\qquad
+ \|f-f_*\|_\infty\ll\eta_0
+ \quad\text{with }\eta_0=0\text{ in }\eqref{spec:R}.
+\end{equation}
+For \(j\ge1\) and a smooth compactly supported \(W\), let
+\[
+ F(\theta)=f_{j,W}(\theta)
+   =\frac1N\sum_{\substack{v\in V\\j\mid v}}W(v/M)e(v\theta).
+\]
+The functions \(W\) may be translates and dilates of finitely many
+fixed smooth functions. By real Fourier inversion for \(W\) and the
+identity \(j^{-1}\sum_{b\bmod j}e(bv/j)=\mathbf1_{\{j\mid v\}}\),
+\(F\) is an average of translates of \(f\) against a complex measure
+of total variation at most \(\|\widehat W\|_1\). This quantity is
+unchanged by translation and dilation of the argument of \(W\).
+Applying the same average to \(f_*\) gives \(F_*\) with
+\eqref{spec:Star} for \(F_*,F\) in place of \(f_*,f\). Its
+frequencies still have absolute value at most \(2M\).
+
+For a set \(\Theta\) of points on the circle separated by
+\(c_0/M\), \(c_0>0\) fixed, we have
+\begin{equation}\label{spec:sample}
+ \sum_{\theta\in\Theta}|F_*(\theta)|^p
+       \ll_{c_0} M\int |F_*|^p\ll T^a .
+\end{equation}
+Indeed, compare each value of \(|F_*|^p\) to its average on a
+disjoint interval of length comparable to \(1/M\) about the point.
+The total variation error is at most
+\(p\|F_*'\|_p\|F_*\|_p^{p-1}\). The bound
+\(\|F_*'\|_p\ll M\|F_*\|_p\) follows from the same smooth cutoff
+construction, now at scale \(2M\), since the derivative of its
+convolution kernel has \(L^1\) norm \(O(M)\).
+The argument also applies to \(f_*\).
+
+To remove the slow rows in \eqref{spec:W}, choose a nonnegative
+smooth compactly supported \(\psi\) equal to one on \([0,1]\). Then
+\[
+ \frac{\#\{v\in V:v<cM\}}{N}
+ \le\int_{\mathbb T} f(\theta)
+        \sum_{k\in\mathbb Z}\psi(k/(cM))e(-k\theta)\,d\theta
+ \ll (cT^a)^{1/2}+\eta_0=o(1).
+\]
+Here we used Cauchy--Schwarz and Parseval on \(f_*\), and the uniform
+\(L^1\) bound of the smooth kernel on the remainder. The Fourier
+estimates below always use \(V\), even when we count hits from \(Y\).
+
+For positive integers \(D\), put
+\[
+ a_D=N^{-1}\#\{v\in V:D\mid v\},\qquad
+ D_*=\begin{cases}T^3&\text{under }\eqref{spec:R},\\
+                  T^{1+3a}&\text{under }\eqref{spec:W}.
+       \end{cases}
+\]
+We claim
+\begin{equation}\label{spec:div}
+  \sum_{D\le D_*}D a_D^p\ll T^{a+o(1)},\qquad
+  a_D\ll \eta_0+T^{a/p}D^{-1/p}\quad(D\le T^3).
+\end{equation}
+The identity \(a_D=D^{-1}\sum_{b\bmod D}f(b/D)\) proves the second
+inequality by \eqref{spec:sample}. For the first, replace \(f\)
+by \(f_*\) in this identity. The resulting average \(a_D^*\) satisfies
+\[
+ D|a_D^*|^p\le
+ \tau(D)^{p-1}\sum_{q\mid D}(q/D)^{p-1}
+                \sum_{b\bmod q}^{*}|f_*(b/q)|^p ,
+\]
+where \(\tau\) counts divisors, and the star means reduced residues,
+including zero for \(q=1\). This follows by grouping by reduced
+denominator and applying H\"older twice. Distinct reduced fractions
+with \(q\le D_*\) are separated by at least \(D_*^{-2}\ge1/M\)
+for large \(T\). The sum over multiples of a given \(q\) costs
+\(O(1+\log T)\) since \(p\ge2\). We use
+\(\tau(d)=T^{o(1)}\) for \(d\le T^{O(1)}\), which follows by bounding
+\((b+1)\ell^{-\nu b}\) on prime powers \(\ell^b\) for fixed
+\(\nu>0\). This proves the claim for \(a_D^*\), and the error from
+\(f-f_*\) in \eqref{spec:W} costs \(O(D_*^2\eta_0^2)=o(1)\).
+
+We will also use the elementary bound
+\begin{equation}\label{spec:truncdiv}
+                 \sum_{D\le T^3}a_D\ll T^{o(1)} .
+\end{equation}
+For \(\tau_X(v)=\#\{d\le X:d\mid v\}\) and any fixed positive
+integer \(k\), expanding the moment gives, with square brackets
+denoting the least common multiple,
+\[
+ \begin{aligned}
+ \sum_{v\le M}\tau_X(v)^k
+ &\le M\sum_{d_1,\ldots,d_k\le X}\frac1{[d_1,\ldots,d_k]}\\
+ &\le M\prod_{\substack{\ell\le X\\ \ell\ {\rm prime}}}
+ \left(1+\sum_{b\ge1}\frac{(b+1)^k-b^k}{\ell^b}\right)
+ \ll_k M(\log(2X))^{O_k(1)} .
+ \end{aligned}
+\]
+The last inequality uses \(\sum_{\ell\le X,\ \ell\ {\rm prime}}
+1/\ell\ll1+\log\log(2X)\), which follows by bounding the logarithm
+of the Euler product for \(\zeta(1+1/\log(2X))\) by the integral test.
+H\"older on \(V\) with \(X=T^3\) now gives
+\(O_k(T^{1/k}(\log T)^{O_k(1)})\) in \eqref{spec:truncdiv}.
+The integer \(k\) is arbitrary.
+
+The estimates just proved yield
+\begin{equation}\label{spec:tails}
+ \begin{split}
+ \sum_{D>R}a_D^2&=o(1),\\
+ \sum_{R<D\le D_*}D a_D^3
+       &\ll T^{a+(a-\delta)(3-p)/p+o(1)} .
+ \end{split}
+\end{equation}
+Indeed, on \(R<D\le T^3\) use the upper bound
+\(O(T^{(a-\delta)/p})\) on \(a_D\) in \eqref{spec:truncdiv}
+and in the first estimate of \eqref{spec:div}. For \(D>T^3\)
+use \(a_D\le T/D\) in the square sum. The exponent on the second
+line is strictly negative in both cases. For \(v,w\in Y\) with
+\(L(v,w)\le KN\), the common divisor is at least \(cT/K>R\).
+This proves \eqref{spec:disp}, including the \(o(N)\) omitted rows.
+
+\subsection{A trilinear integral over a box of coefficients}
+
+Fix \(1\le g\le R\), \(U=T/g\), and a divisor filter \(j\).
+For each \(i=1,2,3\), take smooth functions \(w_i,W_i\) such that
+\(w_i\) has compact support in \((-3,3)\) and \(W_i\) has compact
+support in \([c/3,2]\). In \eqref{spec:R} the functions are chosen
+from a fixed finite list. In \eqref{spec:W} they are translates of
+fixed functions rescaled to width \(\rho\), of bounded amplitude.
+Set
+\[
+ \begin{aligned}
+ D_i(\theta)&=\sum_{0<|h|\le3U} w_i(h/U) f_{j,W_i}(h\theta),&
+ \widehat w_i(z)&=\int_{\mathbb R}w_i(b)e(bz)\,db,\\
+ \mathcal R(\mathbf x)&=
+    \int_{\mathbb R}\prod_{i=1}^3 W_i(x_i)\widehat w_i(z x_i)\,dz,
+ &x_i&=v_i/M .
+ \end{aligned}
+\]
+In particular \(\mathcal R\) vanishes when one \(W_i(x_i)\)
+vanishes. Real Fourier inversion identifies it as
+\begin{equation}\label{spec:sectional}
+ \mathcal R(\mathbf x)=\frac{\prod_i W_i(x_i)}{x_1}
+ \int_{\mathbb R^2}
+ w_1\left(-\frac{x_2 b_2+x_3 b_3}{x_1}\right)
+ w_2(b_2)w_3(b_3)\,db_2\,db_3 .
+\end{equation}
+
+\begin{lemma}[Box average]\label{spec:box}
+For the parameters above,
+\begin{equation}\label{spec:circle}
+ \begin{split}
+ \int_{\mathbb T}D_1D_2D_3\,d\theta
+   =\frac{U^2}{M}\left(
+   \sum_{q\le T^{0.68}}\frac{\varphi(q)}{N^3}
+    \sum_{\substack{\mathbf v\in V^3\\ \lbrack j,q\rbrack\mid v_i\ (1\le i\le3)}}
+      \mathcal R(\mathbf x)+O(T^{-\kappa+o(1)})\right).
+ \end{split}
+\end{equation}
+Here \(\varphi\) is Euler's totient. The error is uniform in all
+translations of the rescaled functions allowed above.
+\end{lemma}
+
+\begin{proof}
+Write \(D_{i,*}\) for the sum defined with \(F_*\) from
+\eqref{spec:Star}, taking \(F=f_{j,W_i}\). We can work with
+these sums throughout. The replacement only matters in
+\eqref{spec:W}, where
+\[
+ \|D_i-D_{i,*}\|_\infty\ll U\eta_0,\qquad
+ \int |D_{i,*}|^2\ll U^2 T^a/M,\qquad
+ \int |D_i|^2\ll U T^{1+o(1)}/M .
+\]
+The first two estimates are immediate from \eqref{spec:Star}.
+For the third, expand the square. Given \(h,v\) the number of
+solutions to \(hv=h'v'\) with \(0<|h'|\le3U\), \(v'\in V\),
+is at most
+\(\tau_{3U}(|hv|)\le \tau(|h|)\tau_{3U}(v)\).
+To see the inequality, split each divisor into its greatest common
+divisor with \(|h|\) and the remaining factor, which divides \(v\).
+Use \eqref{spec:truncdiv} and divide by \(N^2\).
+Replacing the three factors one at a time and using
+Cauchy--Schwarz for the two unchanged factors costs at most
+\((U^2/M)T^{a-\varepsilon+o(1)}\).
+
+\paragraph{Minor arcs.}
+Let \(\mathfrak M\) consist of the arcs
+\[
+       \theta=b/q+\xi/M,\qquad (b,q)=1,\qquad
+       1\le q\le Q,\qquad |\xi|\le100U/q .
+\]
+They are disjoint for large \(T\), since \(UQ=o(M)\). We first
+bound each \(\int_{\mathbb T\setminus\mathfrak M}|D_{i,*}|^3\).
+Fix one sign of \(h\), a dyadic block \(H\le|h|<2H\) truncated at
+\(3U\), and a level \(\eta\le |F_*|<2\eta\). The set
+\(\{|F_*|\ge\eta\}\) is covered by
+\[
+                        B\ll T^a\eta^{-p}
+\]
+cells in a uniform partition of mesh between \(1/(2M)\) and \(1/M\).
+Indeed, select one point of the set in each occupied cell and use
+\eqref{spec:sample}, after splitting the cells into a bounded number
+of families separated by at least one cell.
+
+Let \(L(\theta)\) count the \(h\) in this block for which
+\(h\theta\) belongs to those cells. For dyadic \(L\ge1\), the
+measure of the minor arc set on which \(L\le L(\theta)<2L\)
+is at most \(O(HB/(ML))\). We claim the additional bound
+\begin{equation}\label{spec:directions}
+       \ll \frac{H B^2}{M L^4}\,T^{\omega+o(1)},\qquad
+       \omega=\begin{cases}
+                    0&\text{in }\eqref{spec:R},\\
+                    0.6&\text{in }\eqref{spec:W}.
+                \end{cases}
+\end{equation}
+The notation \(L(\theta)\) in this proof refers only to this count.
+
+To prove the claim, put
+\[
+                  A=\frac{8H}{L}\max_{1\le d\le3U}\tau(d).
+\]
+For each \(h\) the number of \(k\) in the block with
+\(\gcd(h,k)>A\) is at most \(2H\tau(|h|)/A\).
+At each point of the level set at least \(L^2/2\) ordered pairs
+\(h,k\) hit cells and have \(\gcd(h,k)\le A\). Diagonal pairs are
+allowed.
+
+Fix an ordered pair of cells. Call \(h,k\) admissible if
+\(\gcd(h,k)\le A\) and some minor arc point maps to the two cells
+under multiplication by \(h,k\), respectively. Write \(s=\gcd(h,k)\).
+For each such pair the measure of the simultaneous inverse image
+is \(O(s/(MH))\). Indeed, the first cell pulls back to \(|h|\)
+intervals each of length \(O(1/(MH))\). At their centres the
+second phases occupy a grid of spacing \(s/|h|\) with multiplicity
+\(s\), and the permitted phase uncertainty is \(O(1/M)\).
+Since \(H=o(M)\), only \(O(s)\) intervals can contribute.
+
+If all admissible pairs are proportional then, for each \(s\),
+there is at most one, because the signs are fixed. The sum of their
+inverse image measures is \(O(A^2/(MH))\). Otherwise fix an
+admissible pair \(h_0,k_0\) and a witnessing point \(\theta_0\).
+For every other admissible pair,
+\[
+             \|(k h_0-h k_0)\theta_0\|\le6U/M.
+\]
+Indeed, the two phases at \(\theta_0\) differ by at most \(1/M\)
+in their respective cells from the phases at a witness for \(h,k\).
+A nonzero determinant has absolute value at most \(18U^2\).
+Reducing the resulting rational approximation gives
+\[
+      |\theta_0-b/q|\le6U/(Mq),\qquad Q<q\le18U^2,\qquad (b,q)=1
+\]
+for a suitable real lift. This case is impossible under \eqref{spec:R}.
+
+In \eqref{spec:W}, every admissible pair satisfies
+\(q\mid k h_0-h k_0\). In fact, multiplying the bound for
+\(\|(k h_0-h k_0)b/q\|\) by \(q\) gives at most
+\(6U(q+18U^2)/M=o(1)\). Let
+\(d=q/\gcd(h_0,k_0,q)>Q/A\).
+Divide \(h_0,k_0\) by this triple greatest common divisor.
+The resulting vector has coordinates jointly coprime to \(d\).
+For fixed \(s\), the primitive vector \((h/s,k/s)\) has zero
+determinant with that vector modulo \(d/\gcd(s,d)\). By
+B\'ezout's identity the primitive vectors are therefore multiples
+of the fixed vector over that residue ring. The determinant of
+two of them is a multiple of \(d/\gcd(s,d)\).
+
+All slopes lie in \([1/2,2]\). The determinant bound separates
+distinct slopes by at least \(ds^2/(4H^2\gcd(s,d))\). For a fixed \(s\), one
+slope specifies at most one admissible pair. Thus the sum of the
+inverse image measures for our ordered pair of cells, multiplied by
+\(MH\), is at most a constant times
+\[
+ \begin{aligned}
+ \sum_{s\le A}s\left(1+\frac{H^2\gcd(s,d)}{ds^2}\right)
+ &\ll A^2+\frac{H^2}{d}\tau(d)(1+\log A)\\
+ &\ll A^2 T^{0.6+o(1)} .
+ \end{aligned}
+\]
+Here \(\sum_{s\le A}\gcd(s,d)/s\le\tau(d)(1+\log A)\)
+by summing over divisors of \(d\). The last step uses
+\(H\le3T\), \(d>Q/A\), \(Q=T^{7/5}\), and \(A\ge1\).
+Multiplying the measure bound by \(B^2\) and dividing by
+\(L^2/2\) proves \eqref{spec:directions} in both cases.
+
+Our contribution to the cubic integral at the indicated levels is
+therefore bounded by
+\[
+ \frac{H T^{o(1)}}{M}\eta^3
+ \min(BL^2,T^\omega B^2/L)
+ \le \frac{H T^{2\omega/3+o(1)}}{M}\eta^3 B^{5/3}.
+\]
+For \(\eta\ge T^{-\gamma}\), the exponent of \(T\) on the right is
+at most \(1+2\omega/3+5a/3+\gamma(5p/3-3)+o(1)\).
+At smaller levels the first measure bound alone gives
+\(O(H^3 T^a\eta^{3-p}/M)\). We sum the cube roots by the triangle
+inequality. The latter levels give a convergent geometric series
+since \(p<3\). The remaining numbers of levels and blocks contribute
+only logarithmic factors. The two exponents, before comparison with
+\(U^2/M\), are as follows.
+\[
+ \begin{array}{c|c|cc}
+       &\gamma&\eta\ge T^{-\gamma}&\eta<T^{-\gamma}\\ \hline
+  \eqref{spec:R}&3/2&<1.634&\le1.58\\
+  \eqref{spec:W}&6/5&<1.802&\le1.801
+ \end{array}
+\]
+The table gives upper bounds before the \(o(1)\) loss.
+H\"older bounds the integral of the product on the minor arcs
+by the geometric mean of the three cubic estimates.
+
+\paragraph{A second moment on the major arcs.}
+We give details of the multiplicities in this step. Fix one sum
+\(D_{i,*}\), write \(F_*=f_{j,W_i,*}\), and restrict \(q\le Q'\le Q\).
+For a signed block \(H\le|h|<2H\) as above, group \(h\) according
+to \(b'=\gcd(h,q)\), with \(d=q/b'\). Cauchy--Schwarz over
+the groups loses at most \(\tau(q)=T^{o(1)}\). Within a group,
+Cauchy--Schwarz costs \(O(H/b')\). For a fixed \(h\), the map
+\(b\mapsto hb/q\bmod 1\) on reduced residues yields fractions of
+denominator \(d\), each with at most \(b'\) inverse images. The
+real change of variables \(\zeta=h\xi\) has Jacobian \(1/|h|\)
+in the integral, and \(|\zeta|\le300U^2/d\). On summing over the
+\(O(H/b')\) possible \(h\), the group thus contributes at most
+a constant times
+\[
+ \frac{H}{b'}\sum_{b_1\bmod d}^{*}
+       \int_{|\zeta|\le300U^2/d}
+          |F_*(b_1/d+\zeta/M)|^2\,\frac{d\zeta}{M}.
+\]
+In particular the change of variables and the residue multiplicity
+cancel one of the two factors \(H/b'\).
+
+Sum first over \(d\le Q'\), then over \(b'\le2H\), enlarging
+the allowed ranges. The latter summation costs a logarithm besides
+the factor \(H\). In a dyadic block \(D\le d<2D\) the centres of
+the enlarged arcs are separated by at least \(1/(4D^2)\), so the
+overlap multiplicity is \(O(1+U^2D/M)\). If
+\(U^2Q'=o(M)\) all arcs are disjoint for large \(T\), since
+the separation for two denominators \(d,d'\) is at least
+\(1/(dd')\). The sum of the lengths is \(O(U^2Q'/M)\).
+
+In case \eqref{spec:R} take \(Q'=Q\). The arcs are disjoint and
+their measure is \(O(T^4/M)\). H\"older and \eqref{spec:Star}
+give
+\[
+     \int_{\mathfrak M}|D_{i,*}|^2
+        \ll \frac{T^{1+4(1-2/p)+2a/p+o(1)}}{M}.
+\]
+In case \eqref{spec:W} the arcs with \(Q'=U\) are disjoint.
+For \(Q'=Q\), the overlap bound is \(T^{0.4+o(1)}\). As \(p=2\),
+we obtain
+\[
+ \int_{\mathfrak M,\ q\le U}|D_{i,*}|^2\ll T^{1+a+o(1)}/M,\qquad
+ \int_{\mathfrak M}|D_{i,*}|^2\ll T^{1.4+a+o(1)}/M.
+\]
+In each formula the summation over the dyadic \(h\)-blocks has
+been absorbed in \(T^{o(1)}\).
+
+\paragraph{Identification of the main term.}
+On \(\mathfrak M\) set \(P_i=0\) if \(q>T^{0.68}\), and otherwise
+put
+\[
+ P_i(b/q+\xi/M)=\frac{U}{N}
+   \sum_{\substack{v\in V\\ [j,q]\mid v}}
+          W_i(v/M)\widehat w_i(U\xi v/M).
+\]
+For each fixed \(A>0\),
+\(\widehat w_i(z)\ll_A(1+\rho |z|)^{-A}\) uniformly.
+Since \(v/M\ge c/3\) on the support, this gives
+\begin{equation}\label{spec:p2}
+ \int_{\mathfrak M}|P_i|^2
+ \ll \frac{U}{M c\rho}\sum_{q\le T^{0.68}}q a_q^2
+ \ll
+ \begin{cases}
+    T^{1+4(1-2/p)+2a/p+o(1)}/M&\text{in }\eqref{spec:R},\\
+    T^{1+13a+o(1)}/M&\text{in }\eqref{spec:W}.
+ \end{cases}
+\end{equation}
+Use \eqref{spec:div} and H\"older with the weight \(q\) in the
+first case, allowing the larger sum of weights \(O(T^4)\), and
+\(1/(c\rho)=T^{12a}\) in the second.
+
+We next prove
+\begin{equation}\label{spec:linfty}
+             \sup_{\mathfrak M}|D_{i,*}-P_i|\ll T^{0.68}.
+\end{equation}
+First, if \(|\xi|\ge 1/(2q)\), the points \(h\theta\) for
+\(0<|h|\le3U\) are separated by at least \(1/(2M)\). For
+differences not divisible by \(q\), use the spacing \(1/q\)
+and the error \(O(U^2/(qM))\). For nonzero differences divisible
+by \(q\), the real displacement is at least \(1/(2M)\) and less
+than \(1/2\). By \eqref{spec:sample},
+\(\lvert D_{i,*}\rvert\ll U^{1-1/p}T^{a/p}\).
+The main term is negligible here, since on \(q\le T^{0.68}\)
+the quantity \(c\rho U/q\) grows as a positive power of \(T\).
+
+Next suppose \(|\xi|<1/(2q)\) and \(q\le T^{0.68}\).
+In this range we can switch to \(D_i\), at cost \(O(U\eta_0)\).
+On rows divisible by \(q\) Poisson summation gives \(P_i+O(1)\).
+Indeed, for each such row the nonzero translates of
+\(\widehat w_i\) have arguments \(U(\xi v/M-k)\), \(k\ne0\),
+of magnitude at least \(U|k|/2\). Their sum, even after
+multiplication by \(U\), is negligible by rapid decay, since
+\(\rho U\) grows as a power of \(T\). Omitting \(h=0\)
+costs \(O(1)\). For other rows \(\|v\theta\|\ge1/(2q)\), and
+summation by parts bounds the weighted geometric sum by \(O(q)\),
+using the uniform bound on the total variation of \(w_i\).
+
+Finally, if \(|\xi|<1/(2q)\) and \(q>T^{0.68}\), split the
+multipliers into \(O(1+U/q)\) consecutive blocks of length at most
+\(q\). Each block has separated phases. Summing the \(p\)-th powers
+by \eqref{spec:sample} and applying H\"older gives
+\[
+            |D_{i,*}|\ll
+             U^{1-1/p}(1+U/q)^{1/p}T^{a/p}.
+\]
+The exponent is at most
+\(\max(1-1/p+a/p,1+(a-0.68)/p)<0.68\) in both cases.
+This proves \eqref{spec:linfty}.
+
+Under \eqref{spec:R}, replace the three factors by \(P_i\) one at
+a time. Using \eqref{spec:linfty} and the two second moment bounds,
+we obtain an error of at most
+\[
+        T^{1+0.68+4(1-2/p)+2a/p+o(1)}/M
+        \ll T^{1.79}/M .
+\]
+Since \(U^2\ge T^{1.94}\), this suffices. Under \eqref{spec:W},
+the same argument on \(q\le U\) costs at most
+\(T^{1+0.68+13a+o(1)}/M\). For \(q>U\), the block argument
+gives the better bound \(|D_{i,*}|\ll U^{1/2}T^{a/2}\) on these
+arcs and \(P_i=0\). The two other factors are bounded in \(L^2\).
+The resulting error is \(O(T^{1.9+3a/2+o(1)}/M)\).
+Dividing by \(U^2/M\) costs at most \(M T^{-2+12a}\), giving
+the relative exponent \(-0.1+13.5a+o(1)\).
+
+In the integral of \(P_1P_2P_3\), make the substitution \(z=U\xi\)
+and extend to the real line. In units of \(U^2/M\) the additional
+error is bounded for every fixed \(A>0\) by
+\[
+ \ll_A \frac{T^{1.36}}{c\rho}
+           (1+c\rho U^2 T^{-0.68})^{-A}.
+\]
+This counts all the numerators and uses rapid decay on the support
+of the three functions. It is smaller than any fixed negative power
+of \(T\) by choosing \(A\) sufficiently large. The integrand is
+independent of the reduced numerator, giving the factor
+\(\varphi(q)\). Combining these estimates with the minor arc and
+filtering errors proves \eqref{spec:circle}.
+\end{proof}
+
+\subsection{Actual centres and the arithmetic main term}
+
+\begin{proof}[Proof of Theorem~\ref{spec:triple}]
+Only \eqref{spec:upper} remains. We first discard the triples whose
+common divisor exceeds \(R\). For any pair \(v,w\), two different
+active centres have total intersection measure at most \(4/N^2\)
+when counted with their arc multiplicities. To see this, lift both
+centres to the real line and order them as a signed difference.
+The differences are \(k/[v,w]\), with exactly \(\gcd(v,w)\) choices
+of the two integer labels modulo simultaneous translation by one
+for each \(k\). The interval intersection length, as a function of
+the difference, is even and nonincreasing on the positive half-line.
+The sum over \(k\ne0\), multiplied by the grid spacing, is bounded
+by its integral, the product of the lengths of the two intervals.
+After the multiplicity factor this gives the stated bound.
+
+For each part of the weight, the two designated rows must have common
+divisor greater than \(R\) if the triple does. Summing the preceding
+pair bound times the completion bound gives a cost
+\(O(\sum_{D>R}a_D^2)=o(1)\) for that part. For all remaining triples
+we now use the combined weight bound of one.
+
+\paragraph{Recovering the integer labels.}
+Write \(g=\gcd(v_1,v_2,v_3)\), \(\mathbf u=\mathbf v/g\),
+\(\mathbf m=(m_1,m_2,m_3)\), and
+\[
+      \mathbf h=\mathbf u\times\mathbf m,\qquad
+      \mathbf b=\mathbf h/U,\qquad \mathbf x=\mathbf v/M .
+\]
+Pairwise distinct centres give nonzero \(h_i\), and the three hit
+inequalities imply \(|h_i|\le2U\). The vector \(\mathbf h\) need
+not be primitive. For every integral \(\mathbf h\) with
+\(\mathbf v\cdot\mathbf h=0\) there is exactly one class of solutions
+\(\mathbf m\) modulo \(\mathbb Z\mathbf u\). Indeed pick
+\(\mathbf z\in\mathbb Z^3\) with \(\mathbf z\cdot\mathbf u=1\).
+Then \(\mathbf h\times\mathbf z\) is a solution, and the difference
+of two solutions is an integral vector parallel to the primitive
+vector \(\mathbf u\). Hence there are precisely \(g\) classes
+modulo \(\mathbb Z\mathbf v\).
+
+Each class contributes the length of a real interval intersection,
+since simultaneous translation by integers tiles the lift of the
+time axis. Write \(s_i=s_{v_i}\) and \(r=N(v_1t-m_1)\). Then
+\[
+ N(v_2t-m_2)=(x_2 r-b_3)/x_1,\qquad
+ N(v_3t-m_3)=(x_3 r+b_2)/x_1 .
+\]
+The length is the same for all \(g\) classes since translation of
+\(\mathbf m\) by \(\mathbf u\) translates time by \(1/g\).
+The total contribution for this \(\mathbf h\) is therefore
+\(g\mathcal W_\lambda(\mathbf x,\mathbf b)/(NM)\), where
+\begin{equation}\label{spec:weight}
+ \mathcal W_\lambda(\mathbf x,\mathbf b)=
+ \frac1{x_1}\int_{-s_1}^{s_1}
+  \mathbf1_{\{|x_2 r-b_3|\le x_1s_2,\ |x_3 r+b_2|\le x_1s_3\}}\,dr .
+\end{equation}
+In this computation all centres are within \(1/N\) of the same
+real time. Thus for large \(N\), distinct centres on the chosen lift
+are distinct modulo one. On the plane \(\mathbf x\cdot\mathbf b=0\),
+a nonzero weight requires \(|b_i|\le2\) for every \(i\).
+
+For a general function of \(\mathbf x,\mathbf b\), let
+\(\mathcal R_{\mathcal W}(\mathbf x)\) mean its integral on this
+plane with the measure \(db_2\,db_3/x_1\), as in
+\eqref{spec:sectional}. Integrating first in \(b_2,b_3\) in
+\eqref{spec:weight} gives
+\begin{equation}\label{spec:volume}
+             \mathcal R_{\mathcal W_\lambda}(\mathbf x)
+                 =8s_1s_2s_3 .
+\end{equation}
+In fact the two lengths in those variables are \(2x_1s_3\) and
+\(2x_1s_2\). Their product cancels both inverse powers of \(x_1\).
+This is the source of the constant in \eqref{spec:upper}.
+
+\paragraph{A smooth upper bound.}
+Multiply \(\mathcal W_\lambda\) by smooth cutoffs in the \(b_i\),
+equal to one on \([-2,2]\) and supported in \((-3,3)\). In
+each \(x_i\) insert a smooth cutoff supported in \([c/2,3/2]\),
+equal to one on \([c,1]\), with derivative \(O(1/c)\). All cutoffs
+take values in \([0,1]\). Extend by zero when a coordinate lies
+outside the support. This leaves the needed integral unchanged on
+the plane for \(\mathbf v\in Y^3\).
+
+This function is continuous. Its supremum is \(O(1/c)\), and a
+Lipschitz constant in the six real variables is \(O(c^{-3})\).
+Indeed, the endpoints of the three intervals for \(r\) are
+\[
+      \pm s_1,\quad (b_3\pm x_1s_2)/x_2,\quad
+      (-b_2\pm x_1s_3)/x_3 .
+\]
+They have Lipschitz constants \(O(c^{-2})\) on the support, since
+\(s_i=(1-\lambda x_i)_+\) with \(\lambda\le1/c\).
+Taking the nonnegative intersection length, dividing by \(x_1\)
+and inserting the cutoffs gives the claim.
+
+Under \eqref{spec:R}, for any fixed \(\nu>0\) choose a sufficiently
+fine product partition of unity by smooth nonnegative functions.
+On each product of six supports use the supremum of the cut-off
+weight as coefficient. This gives an upper bound \(\mathcal W^+\)
+with uniform pointwise error \(O_c(\nu)\), using a fixed finite
+list of functions independent of \(\lambda\). Under \eqref{spec:W}
+use a mesh of size \(\rho=c^5\) in each coordinate, giving pointwise
+error \(O(\rho c^{-3})=O(c^2)\). For instance a one-dimensional
+partition can be obtained by dividing each translate of a positive
+bump by the sum of its translates before rescaling. In the latter
+case there are \(O(\rho^{-6})\) nonzero terms with coefficients
+\(O(1/c)\). Their factors have the supports and uniformity required
+in Lemma~\ref{spec:box}. In particular nonzero terms have
+\(x_i\ge c/3\), since \(\rho=o(c)\).
+The area of the projection of the support onto \((b_2,b_3)\)
+is bounded. By \eqref{spec:volume}, the resulting function
+\(F^+=\mathcal R_{\mathcal W^+}\) satisfies, throughout \(V^3\),
+\begin{equation}\label{spec:majorant}
+ 0\le F^+(\mathbf x)\le
+       8s_1s_2s_3+
+          \begin{cases}
+            O_c(\nu)&\text{under }\eqref{spec:R},\\
+            O(c)&\text{under }\eqref{spec:W}.
+          \end{cases}
+\end{equation}
+If a coordinate is smaller than \(c/3\), the upper bound holds
+because \(F^+=0\).
+
+\paragraph{The divisor sieve.}
+For each \(g\le R\), require \(g\mid v_i\) for all \(i\).
+In the sum over the integer plane just obtained, replace the
+condition that the common divisor be exactly \(g\) by
+\[
+    \mathbf1_{\{\gcd(\mathbf v/g)=1\}}
+    \le\left(\sum_{\substack{d\le R\\d\mid\gcd(\mathbf v/g)}}
+                    \mu(d)\right)^2 ,
+\]
+where \(\mu\) is the M\"obius function. Since this majorant is
+nonnegative, we may sum over all of \(V^3\), including repeated
+rows. The extra terms need no interpretation as labels of hits.
+The sieve is applied after the exact passage from integer labels
+to the plane.
+
+Expand the square and put \(j=g[d,d']\). For each product term
+of \(\mathcal W^+\), the orthogonality identity for
+\(\mathbf v\cdot\mathbf h=0\), with every \(h_i\ne0\), gives
+precisely \(N^3\int D_1D_2D_3\). The normalization in
+\eqref{spec:circle} satisfies
+\[
+                \frac{g}{NM}N^3\,\frac{U^2}{M}=\frac1g .
+\]
+Consequently the summed errors are bounded under \eqref{spec:R}
+by \(O_{c,\nu}(R^2(1+\log R)T^{-0.10+o(1)})=o(1)\).
+Under \eqref{spec:W} the bound is
+\[
+    O\left(c^{-1}\rho^{-6}R^2(1+\log R)T^{-\kappa+o(1)}\right)
+       \ll T^{74a-\kappa+o(1)}=o(1),
+\]
+since \(-0.1+87.5a\le-0.0125\) and \(75a-\varepsilon<0\).
+
+For the main term group by \(D=[g[d,d'],q]\). The result is
+\begin{equation}\label{spec:mobius}
+ \begin{aligned}
+   &\sum_D \frac{A_D}{N^3}
+       \sum_{\substack{\mathbf v\in V^3\\ D\mid v_i\ (1\le i\le3)}}
+                         F^+(\mathbf x),\\
+   &A_D=\sum_{\substack{g,d,d'\le R,\ q\le T^{0.68}\\
+                          \lbrack g[d,d'],q\rbrack=D}}
+              \frac{\mu(d)\mu(d')\varphi(q)}{g}.
+ \end{aligned}
+\end{equation}
+For \(B\le R\) none of the relevant divisors is truncated. Hence
+\[
+   \sum_{D\mid B}A_D
+      =\sum_{g\mid B}\frac1g
+          \left(\sum_{d\mid B/g}\mu(d)\right)^2
+                        \sum_{q\mid B}\varphi(q)=1.
+\]
+It follows that \(A_1=1\) and \(A_D=0\) for \(1<D\le R\).
+All larger contributing \(D\) satisfy \(D\le R^3T^{0.68}\le D_*\)
+and \(|A_D|\le D T^{o(1)}\) by the divisor bound. Applying
+\eqref{spec:tails} to the combined bounded function \(F^+\) shows
+that their total contribution is \(o(1)\).
+By \eqref{spec:majorant} and \(|V\setminus Y|=o(N)\), the term
+at \(D=1\) is at most \(m^3+o(1)\) in \eqref{spec:W}. In
+\eqref{spec:R} we obtain \(m^3+O_c(\nu)+o(1)\) and then let
+\(\nu\) decrease to zero. This proves \eqref{spec:upper}.
+\end{proof}
+
+\subsection{The exit estimate}\label{spec:grid}
+
+The cutoff \(c\) can tend to zero in \eqref{spec:W}. The following
+calculation deals directly with the associated time shifts and
+allows any fixed grid size.
+
+\begin{lemma}[Exit and entry on a time grid]\label{spec:exit}
+Use the hypotheses of Theorem~\ref{spec:triple}. Fix \(J\ge1\)
+an integer and \(q>0\) with \(q<2|Y|/N\). Choose times
+\(0=H_0<H_1<\cdots<H_J=H\) by
+\[
+           \Delta(H_j)=\sum_{v\in Y}v\min(H_j,2/(Nv))=jq/J .
+\]
+Shorten each original arc by \(H/2\) at each end and discard arcs
+of nonpositive length. Let \(C\) be the number of distinct active
+centres of the shortened arcs at a uniform time. Then
+\begin{equation}\label{spec:gridbound}
+       \Pr(C=0)\le (J+1)G_N(Y)+\frac{q^2}{2}(1+1/J)+o(1).
+\end{equation}
+The shortening uses \(\lambda=NMH/2\le1/c\) and
+\(m=2|Y|/N-q\) in Theorem~\ref{spec:triple}.
+\end{lemma}
+
+\begin{proof}
+The function \(\Delta\) is continuous and strictly increasing
+before it becomes constant at \(2|Y|/N\). Since
+\(H\le2/(NcM)\), the indicated bound on \(\lambda\) holds.
+Removing a single point has no effect on probabilities.
+At \(t+H/2\), no shortened arc is active exactly when no original
+arc covers \([t,t+H]\), up to these null sets.
+
+Consider the \(J+1\) times \(t+H_j\). A miss by all rows at any
+one of them costs at most \((J+1)G_N(Y)\) in total.
+If all are covered but no single original arc covers \([t,t+H]\),
+take the first \(j\ge1\) such that no arc active at \(t\) is
+active at \(t+H_j\). Such a \(j\) exists because the arcs have
+short real lifts. An initially active arc leaves between
+\(t+H_{j-1}\) and \(t+H_j\), and an arc inactive at \(t\)
+covers \(t+H_j\). The centres differ, since two concentric arcs
+are nested. They also lie in distinct rows, since
+\(H+2/(NcM)\le4/(NcM)=o(1/M)\), whereas centres in a row are
+spaced by at least \(1/M\).
+
+For fixed rows \(v,w\), the permitted intervals of \(t\) relative
+to a centre for leaving and entering have respective lengths
+\[
+ a_v=\min(H_j,2/(Nv))-\min(H_{j-1},2/(Nv)),\qquad
+ b_w=\min(H_j,2/(Nw)).
+\]
+Their intersection length as a function of centre difference is
+a translate of a triangle or trapezoid, of total variation at
+most \(4/(N\max(v,w))\). The nonzero difference grid has mesh
+\(D/(vw)\), \(D=\gcd(v,w)\), with multiplicity \(D\).
+Restoring the zero term for an upper bound and comparing the sum
+to the integral gives a total at most
+\[
+                 vw a_v b_w+\frac{4D}{N\max(v,w)}.
+\]
+If the nonzero grid makes no contribution, the error term may be
+omitted. Otherwise \(D/(vw)\le4/(NcM)\), hence \(D\le4T/c\).
+Writing \(a_D\) again for the divisor density in
+\eqref{spec:div}, the sum of these errors is bounded by
+\[
+          \frac{4}{cT}\sum_{D\le4T/c}D a_D^2=o(1).
+\]
+Indeed, \(4T/c\le D_*\) in both cases. In \eqref{spec:W}
+apply \eqref{spec:div} directly. In \eqref{spec:R}, H\"older
+bounds the sum before the prefactor by
+\(O_c(T^{2(1-2/p)+2a/p+o(1)})\).
+The main term for the step is at most
+\((\Delta(H_j)-\Delta(H_{j-1}))\Delta(H_j)\).
+Summing these products gives \(q^2(1+1/J)/2\), as required.
+\end{proof}
+
+\subsection{Examples and the scope of spectral control}\label{spec:examples}
+
+\begin{example}[Subsets of the primes]\label{spec:primes}
+Suppose \(V\) consists of primes up to \(M\) and
+\(|V|\gg M/\log M\). Take \(N=n\) or \(n+1\).
+Then \eqref{spec:W} holds with \(\varepsilon=0.51\). If also
+\(V\subset[cM,M]\) for a fixed \(c>0\), then \eqref{spec:R}
+holds. Equation~\eqref{spec:headline} gives a uniform positive
+lower bound on the limiting avoidance measure. For a single such
+table and \(N>6\), positivity follows by continuity at \(t=1/6\).
+\end{example}
+
+\begin{proof}
+Use the restriction theorem for primes in
+\href{https://doi.org/10.4007/annals.2005.161.1609}{B.~Green,
+\emph{Roth's theorem in the primes}, Ann.\ of Math.\ \textbf{161}
+(2005), 1609--1636}, Theorem~2.1, equation~(2.2), attributed there
+to Bourgain. In the notation of that theorem use progression
+parameters \(m=1,b=0\) and length \(P=\lfloor M\rfloor\).
+For each prime \(k\le P\), the weight is
+\(\lambda_0(k)=(\log k)/P\). Test with
+\(u(k)=\mathbf1_{\{k\in V\}}/(N\lambda_0(k))\). For any fixed
+\(r>2\) the theorem gives
+\[
+     M\int_{\mathbb T}|f|^r\ll_r
+       \left(\sum_{k\le P,\ k\ {\rm prime}}
+                     |u(k)|^2\lambda_0(k)\right)^{r/2}
+       =\left(\frac{P}{N^2}\sum_{v\in V}\frac1{\log v}\right)^{r/2}
+       \ll_r 1 .
+\]
+Indeed the contribution inside the parentheses from
+\(v<\sqrt M\) is \(O(M^{3/2}/N^2)=o(1)\), and the rest is
+\(O(T/\log M)\). For each integer \(d\ge2\), the product of the
+primes in \((d,2d]\) divides \(\binom{2d}{d}\le 4^d\).
+Summing the resulting bounds on the logarithms of primes over
+dyadic intervals up to the first power of two above \(M\) gives
+\(\sum_{k\le M,\ k\ {\rm prime}}\log k\ll M\).
+Counting primes above and below \(\sqrt M\) separately gives
+\(\#\{k\le M:k\ {\rm prime}\}\ll M/\log M\), hence
+\(T\asymp\log M\). For \eqref{spec:W} take \(r=2.0005\),
+so that on the indicated set \(|f|^2\le \eta_0^{2-r}|f|^r\) and
+\(1.51(r-2)<0.001\). For \eqref{spec:R} take \(r=41/20\).
+\end{proof}
+
+\begin{example}[Random tables at polynomial heights]\label{spec:random}
+For fixed \(0<\beta<1/2\), choose \(n\) rows uniformly without
+replacement from \([1,M]\cap\mathbb Z\), with
+\(M=\lfloor n^{1+\beta}\rfloor\) and \(N=n\) or \(n+1\).
+Fix \(\varepsilon>0\) with \(\beta(1+\varepsilon)<1/2\).
+With probability tending to one the integral in \eqref{spec:W},
+including its factor \(M\), is bounded by \(4\).
+\end{example}
+
+\begin{proof}
+Let \(f_0(\theta)=n(NM)^{-1}\sum_{v=1}^M e(v\theta)\).
+At a fixed frequency expose the draws one at a time and use
+the conditional expectation martingale for each of the real and
+imaginary parts of the unnormalized sum. After drawing the \(k\)-th
+element, the change equals the difference between that observation
+and the previous mean of the remaining population, multiplied by
+\((M-n)/(M-k)\). Its absolute value is at most two. For a
+martingale difference \(D\) with this bound, convexity on
+\([-2,2]\) gives the conditional exponential moment bound
+\(\mathbb E(e^{sD}\mid\text{past})\le\cosh(2s)\le e^{2s^2}\)
+for real \(s\). Iterating and optimizing in \(s\) bounds the
+two-sided tail for the sum at height \(z\) by
+\(2\exp(-z^2/(8n))\). Taking \(z=8\sqrt{n\log M}\) and using
+a union bound over a grid of \(M^3\) points gives
+a bound \(O(\sqrt{\log M/n})\) for
+\(|f-f_0|\) on the grid with probability tending to one.
+The derivative bound \(O(M)\) extends this to the whole circle.
+It is \(o(\eta_0)\), so \(|f|\le2|f_0|\) on
+\(\{|f|\ge\eta_0\}\) for all large \(n\) on this event.
+Now \(M\int |f_0|^2=(n/N)^2\).
+\end{proof}
+
+\begin{example}[Dispersion does not suffice for the hypotheses]
+Take \(T=\lfloor\log N\rfloor\), \(M=NT\) and
+\(V=\{M-N+1,\ldots,M\}\). If \(v\ne w\) and \(L(v,w)\le KN\),
+the common divisor lies between \(T/(2K)\) and \(N\) for all
+large \(N\). Thus the number of such pairs is bounded by
+\(\sum_{T/(2K)\le D\le N}(N/D+1)^2=o(N^2)\). However
+\(|f(\theta)|\gg1\) on \(|\theta|\le1/(10N)\), since removing the
+common phase leaves all summands in a short arc. The two normalized
+integrals in \eqref{spec:R} and \eqref{spec:W} are each
+\(\gg T\). This disproves the implication from
+\eqref{spec:disp} alone to either spectral condition. It gives
+no counterexample to the avoidance assertion.
+\end{example}

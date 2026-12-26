@@ -1,0 +1,601 @@
+\section{The quadratic boundary for the weighted estimate}\label{bd:prime}
+
+Can a large reduced height alone make the total weight of simultaneous
+triple hits tend to zero? We give a counterexample at height \(N^2\).
+Even if every pair of speeds has large reduced height, one can prescribe
+a shortest relation for each triple before observing the time. A positive
+measure of times then sees exactly three hits satisfying both equations
+for that relation.
+
+\subsection{The estimate being tested}
+
+Let \(N\ge 3\) be an integer. A table \(V\) consists of \(n\le N\)
+distinct positive integer speeds relative to a runner at rest. All
+\(n+1\) runners start together. Write \(\|s\|\) for distance to the
+nearest integer. Time \(t\) has Haar probability measure on
+\(\mathbb R/\mathbb Z\). A row \(v\) hits when \(\|vt\|\le 1/N\).
+On a hit, \(m_v\) denotes the unique nearest integer to \(vt\) for a
+chosen real lift of \(t\), and \(m_v/v\bmod 1\) is its centre. Set
+\[
+ \begin{aligned}
+ L(v,w)&=\frac{\max(v,w)}{\gcd(v,w)},&
+ G_N(V)&=\Pr_t\{\|vt\|>1/N\text{ for every }v\in V\},\\
+ E_+(V)&=\#\{(a,b,c,d)\in V^4:a+b=c+d\}.
+ \end{aligned}
+\]
+Here \(G_N\) uses strict avoidance. The Lonely Runner Conjecture uses
+\(N=n+1\) and permits equality in the avoidance condition.
+
+Take a set of ordered triples \(e=(v_1,v_2,v_3)\) of distinct rows.
+Each triple occurs at most once. Assign to it a primitive integer vector
+\(h_e\) with three nonzero entries and a nonnegative measurable weight
+\(p_e(t)\). Write \(H_e=\|h_e\|_\infty\) and
+\(m_e(t)=(m_{v_1},m_{v_2},m_{v_3})\). Wherever \(p_e(t)>0\), require
+three simultaneous hits with pairwise distinct centres and
+\begin{equation}\label{bp:equations}
+                  h_e\cdot e=h_e\cdot m_e(t)=0 .
+\end{equation}
+A change of lift adds an integer multiple of \(e\) to \(m_e\), so the
+condition is well defined. The \emph{completion bound} is \(K\) if,
+for each choice of two positions, each pair of actual rows in those
+positions and each time, the sum of the weights over the remaining
+position is at most \(K\).
+
+The proposed estimate at the quadratic scale would say that
+\(\sum_e\int p_e=o(1)\) for all such data satisfying
+\begin{equation}\label{bp:target}
+ \begin{gathered}
+ \max V/\gcd V\le N^{C_0},\qquad K\le N^{o(1)},\qquad
+ N^\kappa\le H_e\le N^{1+o(1)},\\
+             \max_{1\le i<j\le3}L(v_i,v_j)\ge N^{2-o(1)}
+                    \quad\text{on each triple}.
+ \end{gathered}
+\end{equation}
+Here \(C_0,\kappa>0\) are fixed, and the terms \(o(1)\) are uniform
+within a table. We test this statement on arbitrary tables, with no
+hypothesis of near coverage.
+
+\begin{theorem}[Prime speeds]\label{bp:main}
+Fix a sufficiently large integer \(C\) and put \(Q=CN^2\).
+For either choice \(n=N-1\) or \(n=N\), there is a sequence of
+tables of \(n\) primes in \([Q,2Q)\) with
+\begin{equation}\label{bp:global}
+ \gcd V=1,\quad L(v,w)\ge Q\ (v\ne w),\quad
+ E_+(V)=o(N^3),\qquad G_N(V)\longrightarrow \exp(-2).
+\end{equation}
+There are triples satisfying \eqref{bp:equations} with indicator
+weights, completion bound one and
+\begin{equation}\label{bp:weight}
+ N\le\min_j|h_{e,j}|\le H_e\le \tfrac25\sqrt C\,N,\qquad
+                    \sum_e\int p_e(t)\,dt\gg_C 1.
+\end{equation}
+For each triple used, \(h_e\) is the unique shortest nonzero
+integer relation in Euclidean norm, up to sign. We fix its first
+coordinate to be positive. At every time of positive weight the
+three rows are the only hits in the entire table.
+\end{theorem}
+
+The same sequence works for every fixed \(C_0>2\) and every fixed
+\(0<\kappa\le1\) in \eqref{bp:target}. The construction exceeds the
+hard upper bound \(N^2\) on the largest speed when \(C_0=2\).
+If \(\kappa>1\) the two bounds on \(H_e\) are eventually incompatible.
+The example leaves open what happens on near covers, for which
+\(G_N\to0\). It also gives no counterexample to a hypothesis requiring
+a pair of height \(N^{2+\gamma-o(1)}\) for a fixed \(\gamma>0\).
+
+We first control how much time a single relation can carry. The
+principal counting problem is then to bound the number of prime
+triples satisfying a given relation. A two-dimensional sieve supplies
+the three factors of \(1/\log Q\) needed to compensate for sampling
+from the primes. Proposition~\ref{bp:rough} below gives a version
+requiring only a sieve by small primes, with weaker restrictions on
+the unused pairs and on the choice of relation.
+
+\subsection{Time attached to a fixed relation}
+
+\begin{lemma}\label{bp:one}
+Suppose \(e\) has entries in \([Q,2Q)\) and \(h\) is a primitive
+integer relation on \(e\) of height \(H=\|h\|_\infty\).
+For \(0<r\le1\), the time when all three phases have distance
+at most \(r/N\) to the integers, the centres are pairwise distinct
+and \(h\cdot m_e(t)=0\) has measure at most
+\begin{equation}\label{bp:single}
+                         \frac{16r^2}{N^2H}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(g=\gcd(v_1,v_2,v_3)\) and \(m=m_e(t)\).
+Two centres at a hit differ by less than one in their real lifts.
+Hence every coordinate of \(e\times m\) is nonzero on the event.
+Both \(e\) and \(m\) are orthogonal to \(h\). Since \(h\) is primitive,
+\[
+ e\times m=s h,\qquad s\in\mathbb Z\setminus\{0\},\qquad g\mid s.
+\]
+The last assertion follows by taking an integer linear combination
+of the entries of \(h\) equal to one. The identity
+\(e\times m=e\times(m-te)\) gives \(|s|H\le4Qr/N\). There are at most
+\(2\lfloor 4Qr/(NHg)\rfloor\) possible nonzero multiples of \(g\).
+For each of them the solutions \(m\) differ by integer multiples of
+the primitive vector \(e/g\), giving at most \(g\) classes modulo
+\(\mathbb Ze\). Each class contributes at most \(2r/(NQ)\) in time,
+by intersecting the three real intervals and projecting modulo one.
+Multiplication proves \eqref{bp:single}. Excluding \(s=0\) before
+counting is essential for this bound.
+\end{proof}
+
+We will also use three elementary facts about a pair of rows.
+The measure of simultaneous full hits with equal centres is
+\(2/(NL(v,w))\), by counting \(\gcd(v,w)\) common centres and
+using the shorter arc at each. At radius \(r/N\), the measure of
+simultaneous hits differs from \(4r^2/N^2\) by at most
+\(2r/(NL(v,w))\). Indeed, given the phase of the faster row,
+the other phase is uniform on a translate of a grid of \(L(v,w)\)
+points. The number in a closed arc differs from its expected count
+by at most one. It follows by subtraction at \(r=1\) that the
+measure of full hits with different centres is at most \(4/N^2\).
+
+\subsection{Sampling the table once}
+
+Let \(\mathcal A\) be a finite pool of \(B\) positive integers, with
+\(B/N\to\infty\). Write \(Z_r(t)\) for the number of pool rows
+satisfying \(\|vt\|\le r/N\). Suppose that for a fixed \(0<r\le1\)
+\begin{equation}\label{bp:pool}
+        NZ_r/B\longrightarrow2r,\qquad NZ_1/B\longrightarrow2
+                  \quad\text{in probability over }t .
+\end{equation}
+Draw \(n=N-1\) or \(N\) distinct rows uniformly without replacement
+to obtain \(V\). Denote by \(F_r(V)\) the measure of the times when
+exactly three sampled rows have distance at most \(r/N\) and every
+other sampled row has distance strictly greater than \(1/N\).
+We claim that, in probability over the sample,
+\begin{equation}\label{bp:sample}
+     G_N(V)\longrightarrow\exp(-2),\qquad
+     F_r(V)\longrightarrow c_* r^3,\qquad
+     E_+(V)/N^3\longrightarrow0,\qquad c_*=\tfrac43\exp(-2).
+\end{equation}
+
+To see this, write \((a)_j=a(a-1)\cdots(a-j+1)\), with
+\((a)_0=1\). Given \(t\), the probability of the event defining
+\(F_r\) is
+\[
+ \binom n3\frac{(Z_r)_3}{(B)_3}
+            \frac{(B-Z_1)_{n-3}}{(B-3)_{n-3}}.
+\]
+The corresponding probability for strict avoidance is
+\((B-Z_1)_n/(B)_n\). Under \eqref{bp:pool} the first two factors
+in the display tend together to \((2r)^3/6\). For either \(j=0\)
+or \(j=3\), the logarithm of the final ratio is
+\[
+ -\sum_{i=0}^{n-j-1}\frac{Z_1-j}{B-j-i}+O(1/N)=-2+o(1)
+\]
+on times where \(NZ_1/B=2+o(1)\). The probabilities are bounded
+by one, so integration gives the limits of the sample means.
+Exchanging one row changes either time measure by at most \(4/N\),
+the total length of the two full hit sets. Expose the ordered sample
+one position at a time. For two possible next rows, exchanging them
+in the rest of the permutation couples the final sets by at most
+one replacement. The successive conditional expectations therefore
+have martingale differences bounded by \(4/N\), so each variance is
+at most \(16/N\).
+
+Finally, four distinct rows satisfying an additive equality are
+specified by three entries. With three distinct rows there are
+\(O(B^2)\) choices, since one value is repeated and the equation
+determines a third value from two. With at most two distinct rows
+the sample contributes \(O(n^2)\) deterministically. As the chance
+of selecting \(j\) prescribed distinct rows is at most \((n/B)^j\),
+\[
+                 \mathbb E_V E_+(V)\ll n^2+n^4/B .
+\]
+Markov's inequality completes \eqref{bp:sample}.
+
+\subsection{A sieve in two variables}
+
+We include the counting argument to keep the uniformity in the
+coefficients explicit. Set
+\[
+                   w(k)=\prod_{p\mid k}(1-1/p)^{-3}\qquad(k\ge1),
+\]
+where \(p\) runs over primes. We will use
+\begin{equation}\label{bp:average}
+                    \sum_{k\le X}w(k)\ll X\qquad(X\ge1).
+\end{equation}
+Indeed, expand each factor as \(1+((1-1/p)^{-3}-1)\) and sum over
+squarefree divisors. After division by \(X\) the upper bound is
+\(\prod_p(1+((1-1/p)^{-3}-1)/p)\), which converges.
+
+\begin{lemma}\label{bp:sieve}
+Suppose \(h=(a,b,c)\) is primitive, \(abc\ne0\), and
+\(H=\|h\|_\infty\le\sqrt Q\). Let \(T_Q(h)\) count the ordered
+triples of primes in \([Q,2Q)\) satisfying \(a v_1+b v_2+c v_3=0\).
+Then
+\begin{equation}\label{bp:sievebound}
+            T_Q(h)\ll \frac{Q^2}{H(\log Q)^3}
+                       w(|a|)w(|b|)w(|c|).
+\end{equation}
+The implied constant is absolute.
+\end{lemma}
+
+\begin{proof}
+Permute the coordinates and change the overall sign to take \(c=H\).
+If two coefficients share a prime divisor, primitivity forces that
+prime to divide the remaining speed, which is impossible since
+\(H<Q\). We may thus assume the coefficients pairwise coprime.
+Choose \(0\le b_0<H\) with \(a b_0+b=kH\). All integer solutions
+are parametrized by
+\[
+             v_2=y,\qquad v_1=b_0y+Hz,\qquad v_3=-ky-az.
+\]
+Keep \(Q\le y<2Q\) and \(Q\le b_0y+Hz<2Q\). We relax the range
+condition on \(v_3\) for the upper bound.
+
+The three linear forms in \(y,z\) have pairwise determinants of
+absolute values \(H,|a|,|b|\). For a prime \(p\nmid 2abH\),
+their zero sets modulo \(p\) are three distinct lines through the
+origin, with union of size \(3p-2\). Write
+\[
+                         g(p)=(3p-2)/p^2<1.
+\]
+In this proof a permitted divisor is a squarefree positive integer
+coprime to \(2abH\). Extend \(g\) multiplicatively to them.
+By the Chinese remainder theorem, \(g(d)d^2\) classes modulo \(d\)
+make \(v_1v_2v_3\) divisible by \(d\). For each class there are
+\(Q/d+O(1)\) choices of \(y\). For each such \(y\) the interval
+for \(z\) gives \(Q/(Hd)+O(1)\) choices. Thus the number
+\(\mathcal A_d\) of points satisfying this divisibility condition is
+\begin{equation}\label{bp:divisibility}
+             \mathcal A_d=g(d)Q^2/H+O(Qd+d^2).
+\end{equation}
+The count is uniform in the slope of the interval for \(z\).
+
+Set \(R=Q^{1/40}\) and let \(\mathcal D\) be the permitted divisors
+at most \(R\), including 1. For any real weights \(\lambda_d\) on
+\(\mathcal D\) with \(\lambda_1=1\), an upper bound for the number
+in the lemma is
+\[
+ \sum_{y,z}\left(\sum_{\substack{d\in\mathcal D\\d\mid v_1v_2v_3}}
+                   \lambda_d\right)^2
+       =\sum_{d,e\in\mathcal D}\lambda_d\lambda_e\,
+                      \mathcal A_{\operatorname{lcm}(d,e)} .
+\]
+At a prime triple all three entries are at least \(Q>R\), so its
+contribution is one. The remaining terms on the left are nonnegative.
+
+To choose the weights, let \(\ell(p)=g(p)^{-1}-1\) and extend
+multiplicatively. Put \(G=\sum_{j\in\mathcal D}1/\ell(j)\).
+With \(\mu\) the M\"obius function, require
+\[
+ Y_j=\sum_{\substack{d\in\mathcal D\\j\mid d}}g(d)\lambda_d
+                  =\frac{\mu(j)}{\ell(j)G}.
+\]
+The set \(\mathcal D\) is closed under taking divisors.
+Inverting gives \(g(d)\lambda_d=\sum_{j\in\mathcal D,\ d\mid j}
+\mu(j/d)Y_j\), in particular \(\lambda_1=1\) and
+\(|\lambda_d|\le 1/g(d)\le d\). Since
+\[
+  g(\operatorname{lcm}(d,e))=g(d)g(e)\sum_{j\mid\gcd(d,e)}\ell(j),
+\]
+the coefficient of \(Q^2/H\) in the upper bound equals
+\(\sum_{j\in\mathcal D}\ell(j)Y_j^2=1/G\). The error from
+\eqref{bp:divisibility} is \(O(QR^6+R^8)=o(Q^{3/2}/(\log Q)^3)\),
+which is acceptable for \(H\le\sqrt Q\).
+
+It remains to lower bound \(G\). Expand the product of
+\(1+1/\ell(p)\) over the permitted primes \(p\le z_0=R^{1/20}\).
+Normalize the terms by their sum. This is the distribution of the
+product of primes included independently with probabilities \(g(p)\).
+The expected logarithm is at most
+\[
+       3\sum_{p\le z_0}\frac{\log p}{p}\le6\log z_0,
+\]
+since \(\log(\lfloor z_0\rfloor!)\ge
+\sum_{p\le z_0}\lfloor z_0/p\rfloor\log p\) and
+\(\lfloor z_0/p\rfloor\ge z_0/(2p)\). Markov's inequality puts at
+least \(7/10\) of the product weight on integers at most \(R\).
+Consequently
+\[
+ G\gg\prod_{\substack{p\le z_0\\p\nmid 2abH}}(1-g(p))^{-1}
+    \gg \frac{(\log Q)^3}{w(|a|)w(|b|)w(H)} .
+\]
+Indeed \(1-g(p)=(1-1/p)(1-2/p)\le(1-1/p)^3\), and the full
+product of \((1-1/p)^{-1}\) over \(p\le z_0\) dominates
+\(\sum_{j\le z_0}1/j\). Removing 2 costs at most an additional
+absolute factor. This proves \eqref{bp:sievebound}.
+\end{proof}
+
+\subsection{Proof of the prime construction}
+
+\begin{proof}[Proof of Theorem~\ref{bp:main}]
+We record an elementary lower bound for the size \(B\) of the prime
+pool in \([Q,2Q)\). Write \(\vartheta(x)=\sum_{p\le x}\log p\).
+Primes in \((\lceil k/2\rceil,k]\) divide the central binomial
+coefficient of order \(k\). Thus
+\(\vartheta(k)-\vartheta(\lceil k/2\rceil)\le k\log2\), and
+iteration gives \(\vartheta(k)\le 2k\log2+O(\log^2(2k))\).
+In \(\binom{2Q}Q\ge4^Q/(2Q+1)\), each prime power contributes at
+most one copy of its prime in the factorial valuation formula.
+Primes at most \(\sqrt{2Q}\) therefore contribute
+\(O(\sqrt Q\log Q)\) to the logarithm. Larger primes occur at most
+once, and those in \((2Q/3,Q]\) do not occur. The contribution below
+\(2Q/3\) from the larger primes is bounded by \(\vartheta(2Q/3)\).
+The primes in \((Q,2Q]\) must then contribute \(\gg Q\), giving
+\(B\gg Q/\log Q\).
+
+All distinct rows of this pool have \(L\ge Q\). For either of the
+radii \(s=r,1\), where
+\begin{equation}\label{bp:radius}
+                           r=\frac1{10\sqrt C},
+\end{equation}
+the pair estimate after Lemma~\ref{bp:one} gives
+\[
+ \mathbb E_t(NZ_s/B)=2s,\qquad
+ \operatorname{Var}_t(NZ_s/B)\ll N/B+N/Q=o(1).
+\]
+This proves \eqref{bp:pool}. In any sampled table the total measure
+of times with a pair of hits at equal centres is at most
+\(2\binom n2/(NQ)=o(1)\).
+
+\emph{Fixing the relation before the time is chosen.}
+For each increasing triple of speeds, form the shortest nonzero
+integer relations in Euclidean norm. Keep the triple as a candidate
+only if the shortest relation is unique up to sign and its three
+absolute coefficients lie in the range in \eqref{bp:weight}.
+At an event counted by \(F_r(V)\) with three distinct centres we
+show that uniqueness is automatic.
+
+Put \(J=\lceil3\sqrt Q\rceil\). The \((J+1)^3\) integer vectors in
+\([0,J]^3\) take at most \(6QJ+1\) values under the dot product with
+\(e\). Subtracting two vectors with equal values gives a nonzero
+relation of supremum norm at most \(J\). Any Euclidean shortest
+relation \(h\) is primitive and satisfies \(\|h\|_1\le3J\). Thus
+\[
+         |h\cdot m_e(t)|=|h\cdot(m_e(t)-te)|\le 3Jr/N<1
+\]
+for all sufficiently large \(N\). This integer vanishes. Since \(e\)
+and \(m_e(t)\) are linearly independent, all shortest relations lie
+on a single line. The primitive vector on this line is unique up to
+sign, and all entries are nonzero. In fact \(e\times m_e(t)\) is a
+nonzero integer multiple of it, so
+\[
+                 H\le 4Qr/N=\tfrac25\sqrt Q.
+\]
+Only the lower bound on the three coefficients remains to be enforced.
+
+\emph{Cost of a small coefficient.}
+For a fixed primitive \(h=(a,b,c)\) of full support and height
+\(H\le\sqrt Q\), Lemmas~\ref{bp:one} and~\ref{bp:sieve}, together
+with the probability bound \((n/B)^3\), give
+\[
+ \mathbb E_V\sum_{e:\, h\cdot e=0}
+     \Pr_t\{\text{three distinct centres at radius }r/N,\
+                           h\cdot m_e(t)=0\}
+ \ll \frac{r^2}{CN}\frac{w(|a|)w(|b|)w(|c|)}{H^2}.
+\]
+We may sum over all such relations, including both signs, to bound
+the expected time lost. On \(D\le H<2D\), if at least one coordinate
+has absolute value below \(N\), the total product weight in the
+numerator is \(O(\min(D,N)D^2)\) by \eqref{bp:average}. Sum over
+powers of two \(D\le\sqrt Q\). Those up to \(N\) cost \(O(r^2/C)\)
+in total. Above \(N\) there are \(O(\log(2C))\) terms, each costing
+\(O(r^2/C)\). Thus the total expected loss is
+\begin{equation}\label{bp:loss}
+                    \ll \frac{r^2\log(2C)}C .
+\end{equation}
+All constants in this estimate are absolute. By \eqref{bp:radius},
+the ratio of this bound to \(r^3\) tends to zero as \(C\) increases.
+
+Choose \(C\) large enough that \eqref{bp:loss} is below
+\(c_*r^3/16\), and keep it fixed as \(N\to\infty\).
+Markov's inequality bounds the chance of losing \(c_*r^3/4\)
+or more by \(1/4\). The three conclusions of \eqref{bp:sample}
+hold simultaneously with errors tending to zero on sets of samples
+of probability tending to one. We can therefore choose a table for
+each sufficiently large \(N\) satisfying all these bounds.
+
+Give each candidate triple weight one at the times counted by
+\(F_r(V)\) when it is the three hitting rows and the centres are
+pairwise distinct. Set the weight to zero otherwise.
+The preceding argument gives \eqref{bp:equations}, and the remaining
+measure is at least \(c_*r^3/2\) for all sufficiently large \(N\).
+Using only increasing triples ensures that at any one time at most
+one triple has positive weight. This proves \eqref{bp:weight}.
+\end{proof}
+
+\begin{corollary}[A single scale of triple weights]\label{bp:scale}
+For the prime tables one may retain \(\asymp_C N^3\) triples on a
+single interval \([u,2u)\) for the quantities \(N^2\int p_e\), with
+\(u\asymp_C N^{-1}\), while keeping total integral \(\gg_C1\).
+\end{corollary}
+\begin{proof}
+By \eqref{bp:single} and \(H_e\ge N\), each integral is at most
+\(16r^2/N^3\). If their sum is at least \(b_C>0\), discarding those
+below \(b_C/(2N^3)\) costs at most \(b_C/2\). The remaining range is
+covered by a bounded number of dyadic intervals depending only on
+\(C\). One of them retains a positive total integral.
+\end{proof}
+
+\subsection{Sieving the pool by small primes only}
+
+If high pair heights are required only on the triples carrying
+weight, a simpler argument works over a wider range of scales.
+We now allow one relation per triple to be selected by comparing
+the time measures of the possible directions. Once selected, it is
+fixed throughout the time integral.
+
+\begin{proposition}\label{bp:rough}
+Let \(M=M_N\) be a positive integer with \(M\to\infty\) and
+\(M\le N^{1+o(1)}\). Put
+\[
+          Q=NM,\qquad K_M=\lceil1+33M/N\rceil.
+\]
+For \(n=N-1\) or \(N\) there are tables \(V\subset[Q,2Q)\) with
+\(\gcd V=1\), \(G_N(V)\to\exp(-2)\), \(E_+(V)=o(N^3)\) and only
+\(o(N^2)\) ordered pairs of distinct rows with a common factor
+greater than one. They admit triples satisfying \eqref{bp:equations}
+with indicator weights and completion bound one such that
+\begin{equation}\label{bp:roughweight}
+       10^{-7}M<H_e\le 4M,\qquad
+                     \sum_e\int p_e(t)\,dt\ge 1/K_M .
+\end{equation}
+On each selected triple all three pairs are coprime and hence
+have \(L\ge Q\). At any time of positive weight its three rows are
+the only hits in the table.
+\end{proposition}
+
+\begin{proof}
+Set \(y=\lfloor\sqrt{\log M}\rfloor\),
+\(P=\prod_{p\le y}p\), \(\delta=\prod_{p\le y}(1-1/p)\), and
+\[
+  \mathcal A=\{v\in[Q,2Q)\cap\mathbb Z:\gcd(v,P)=1\}.
+\]
+We have \(P=M^{o(1)}\) since \(\log P\le y\log y\), and
+\(\delta\ge1/y\) for \(y\ge2\) by multiplying over all integers
+from 2 to \(y\). The pool size is \(B=\delta Q+O(P)\).
+In particular \(B/N\to\infty\). For \(y<p\le\sqrt Q\) the number
+of pool rows divisible by \(p\) is
+\(\delta Q/p+O(P)\ll B/p\), by counting the possible cofactors.
+Here \(P=o(\delta\sqrt Q)\). For larger \(p\) use \(2Q/p\).
+Consequently the proportion of ordered pairs in the pool with a
+common prime factor is
+\[
+          \ll\sum_{j>y}j^{-2}+\frac{Q^2}{B^2}
+                              \sum_{j>\sqrt Q}j^{-2}=o(1).
+\]
+The same proportion tends to zero in probability for a uniform
+sample of \(n\) rows by the two-row inclusion probability and
+Markov's inequality. This also forces the sample gcd to be one.
+
+\emph{Centres of small denominator.}
+We check \eqref{bp:pool} at \(r=1\), even for \(M\) growing more
+slowly than \(\log N\). From the full pool count \(Z_1\) remove
+hits at centres of reduced denominator at most \(N\), writing
+\(Z'\) for the remaining count. A denominator \(q\) supports
+\(\varphi(q)\) possible centres, each belonging to at most \(2Q/q\)
+rows. Each arc has length at most \(2/(NQ)\), so
+\[
+ \begin{aligned}
+ \mathbb E_t(Z_1-Z')&\le
+      \frac2{NQ}\sum_{q\le N}\varphi(q)\frac{2Q}{q}\le4,\\
+ \frac2{NQ}\sum_{N<q\le2Q}\varphi(q)(2Q/q)^2&\ll M\log(2M).
+ \end{aligned}
+\]
+The second line bounds the integral of ordered pairs of distinct
+retained hits sharing a centre. Pairs at different centres each
+cost at most \(4/N^2\). Since \(\mathbb E_t Z'=2B/N+O(1)\),
+\[
+ \operatorname{Var}_t Z'
+ \le \mathbb E_t Z'+O(M\log(2M))+(2B/N)^2-(\mathbb E_t Z')^2
+ \ll M\log(2M).
+\]
+Thus \(NZ_1/B\to2\) in \(L^1(dt)\), using
+\(\log(2M)=o(M\delta^2)\). This proves \eqref{bp:sample} with \(r=1\).
+For the sample, the expected total arc length lost at small
+denominators is at most \(4n/B=o(1)\). The expected integral of the
+retained pairs sharing a centre is \(O((n/B)^2M\log(2M))=o(1)\).
+Among hits at distinct centres the noncoprime pairs cost \(o(1)\)
+in probability by the pair bound and the preceding pair count.
+
+At a time with exactly three hits, use all six orderings of those
+rows. Given two positions and their rows, there is still at most one
+completion. After requiring distinct centres and coprime pairs,
+the total integral tends in probability to \(8\exp(-2)\).
+
+\emph{Counting small relations by residues.}
+For fixed primitive \(h=(a,b,c)\) with \(abc\ne0\), assume
+\(|c|=H=\|h\|_\infty\le M\). Put
+\(f(k)=\prod_{p\mid k}(1-1/p)^{-1}\). The number of pool triples
+satisfying \(h\cdot e=0\) is at most
+\begin{equation}\label{bp:roughcount}
+       \frac{4Q^2}{H}\delta^3 f(|a|)f(|b|)f(H).
+\end{equation}
+Indeed, prescribe unit residues \(r_1,r_2,r_3\) modulo \(P\)
+satisfying the equation modulo \(P\). Write \(v_j=r_j+Pz_j\).
+The first two variables must then satisfy
+\[
+ a z_1+b z_2\equiv -(a r_1+b r_2+c r_3)/P\pmod H.
+\]
+The quotient is taken in the integers. There are exactly \(H\)
+solutions modulo \(H\) because \(\gcd(a,b,H)=1\), with no
+coprimality condition on \(H,P\). Each of the first two rows has at
+most \(2Q/(PH)\) lifts per residue modulo \(PH\), since \(P\le N\)
+eventually. The third row is determined.
+
+For \(p\mid P\), according as zero, one or two of the coefficients
+are divisible by \(p\), the numbers of solutions in three nonzero
+residues are \((p-1)(p-2),(p-1)^2,0\). In the first case one
+excludes from the \((p-1)^2\) choices of the first two residues
+exactly \(p-1\) giving zero for the third. In the second case one
+unit is free and two are proportional. Dividing by
+\(p^2(1-1/p)^3\) gives at most one in the first case and
+\(p/(p-1)\) in the second. Multiplication over \(p\mid P\) proves
+\eqref{bp:roughcount}.
+
+The expected total contribution for this \(h\) is at most
+\[
+ \left(\frac NB\right)^3\frac{4Q^2\delta^3}H
+       f(|a|)f(|b|)f(H)\frac{16}{N^2H}
+ \le\frac{512}{MH^2}f(|a|)f(|b|)f(H)
+\]
+by \eqref{bp:single} and \(B\ge\delta Q/2\).
+Expanding over squarefree divisors gives
+\[
+ \sum_{k\le X} f(k)
+ \le X\prod_p\left(1+\frac1{p(p-1)}\right)\le \exp(1)X,
+\]
+since \(\sum_{j\ge2}1/(j(j-1))=1\).
+Take three choices of the largest coordinate and eight choices of
+signs. Sum the other two absolute coordinates up to \(H\) and
+then \(H\) up to \(10^{-7}M\). The expected loss from these small
+relations is at most
+\[
+                     12288\exp(3)\,10^{-7}<1/40.
+\]
+With probability at least \(1/2\) the loss is at most \(1/20\).
+We may impose this together with all the properties holding with
+probability tending to one. The surviving integral exceeds one
+for large \(N\), since \(8\exp(-2)-1/20>1\).
+
+\emph{One fixed direction for each triple.}
+For a surviving triple \(e\) write \(u=e/\gcd(e)\), where
+\(\gcd(e)\) is the gcd of its three entries, and set \(V_*=\|u\|_2\).
+At a time under consideration the direction is forced by
+\(u\times m_e(t)\). Divide its coordinates by their gcd and fix
+the first sign positive. The resulting \(h\) has
+\[
+              \|h\|_2\le\sqrt3\,V_*/N,\qquad H\le4Q/N=4M.
+\]
+For two distinct directions \(h,h'\), the cross product \(h\times h'\)
+is a nonzero integer multiple of \(u\). Thus the acute angle
+\(\theta\) between their lines satisfies
+\[
+                    \theta\ge\sin\theta\ge N^2/(3V_*).
+\]
+The lines lie on a projective circle of length \(\pi\) in the plane
+orthogonal to \(u\). If there are at least two lines, summing the
+successive gaps gives at most \(3\pi V_*/N^2\) directions.
+Since \(V_*<2\sqrt3 NM\), the number, including the case of a
+single direction, is at most \(K_M\).
+For each ordered triple retain only the times of its most frequent
+direction by measure. This preserves at least \(1/K_M\) of the
+remaining integral and can only decrease completion sums.
+\end{proof}
+
+For \(M=N\), Proposition~\ref{bp:rough} gives total weight at least
+\(1/34\) and covers every fixed \(0<\kappa<1\) in \eqref{bp:target}.
+Taking \(M=10^7N\) also gives \(H_e>N\) with a fixed positive
+lower bound for the total weight. At smaller scales, taking
+\(M=\lceil D_N\rceil\) for any prescribed \(D_N\to\infty\) with
+\(D_N=N^{o(1)}\) gives three pair heights at least \(ND_N\) and
+uniformly diverging relation heights bounded by \(N^{o(1)}\).
+Thus even this last restriction on the coefficients cannot force
+vanishing total weight at that pair threshold.
+
+Finally, if \(M=\lceil C_N N\rceil\) with \(C_N\to\infty\) and
+\(C_N=N^{o(1)}\), multiplying all the weights by \(K_M\) restores
+total weight at least one with completion bound \(N^{o(1)}\).
+These rescaled weights need not be indicators. For a fixed
+completion bound \(K\) and the lower height cutoff in
+\eqref{bp:roughweight}, \eqref{bp:single} and the \(N^3\) possible
+ordered triples give total integral \(O_K(N/M)\). This explains
+the dependence on the choice of completion bound.

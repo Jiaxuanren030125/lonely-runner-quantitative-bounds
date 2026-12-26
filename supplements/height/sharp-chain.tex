@@ -1,0 +1,496 @@
+\section{Heights for a chain of three centres}\label{sec:sharp-chain}
+
+At the limiting exponents
+\[
+                 \gamma=\frac15,\qquad w=\frac35
+\]
+we use three stars.  Consecutive stars share one edge, so the
+central star meets both outer stars.  This arrangement gives a
+common integer multiplier in the estimate for two relations.
+For three relations we pass to the orthogonal complement and
+estimate the distance of an integral vector from the span of
+the three stars.
+
+\subsection{The labelled tree and the probability law}
+
+We use the arithmetic graph of Lemma~\ref{ext:graphs}, with the
+anchor of Proposition~\ref{ext:high-anchor}.  In \eqref{ext:high}
+we have $2(1-\alpha)\ge 2(1-w)=1-\gamma$.  The other terms in that
+inequality are nonnegative.  It follows that
+\begin{equation}\label{shc:parameters}
+ \alpha=a=b=w=\frac35,\qquad \ell=c=E=0,\qquad
+ d=\frac65,\qquad Q=\frac{11}{5}.
+\end{equation}
+Here $a,b$ follow from $a+b=2\alpha$ and $a,b\le\alpha$.
+In this section put $H=N^{3/5}$.
+
+Fix a simple bipartite graph from that lemma with edge set
+$\mathcal E$ of size $N^{1+w+o(1)}$.  Its two sides have at most
+$N$ original labels each and its nonisolated vertices have degree
+$H^{1+o(1)}$.  Use the fractions of \eqref{ext:fraction}, with a
+common orientation on all edges.  Thus for an edge $(y,z)$ we have
+\begin{equation}\label{shc:edge}
+ \begin{gathered}
+  t(y,z)=\frac{A}{B}\equiv\frac{V_y}{V_z}\pmod q,\qquad T(y,z)=AB,\\
+  |A|,B=H^{1+o(1)},\qquad |T(y,z)|=H^{2+o(1)}.
+ \end{gathered}
+\end{equation}
+The numerator is signed and the fraction is reduced, with $B>0$.
+All estimates are uniform.  We record two properties used below.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each fixed vertex, any prescribed signed value of $T$
+occurs on at most $H^{o(1)}$ incident edges, by
+Lemma~\ref{ext:columns} with $a=b=w$.
+\item There is a $\Gamma_N=H^{o(1)}$ such that for any nonisolated
+vertex and any integer $1\le D\le H^4$, the proportion of incident
+edges with $\gcd(T,D)>\Gamma_N$ is $o(1)$, uniformly in the vertex
+and in $D$.  Indeed, apply the test in Lemma~\ref{ext:graphs} to
+both factors, using $|A|=|c_z|$, $B=|c_y|$ and
+$\gcd(AB,D)\le\gcd(A,D)\gcd(B,D)$.
+\end{enumerate}
+The estimates below depend only on these graph, size and
+multiplicity hypotheses and the uniform gcd test.  In particular
+the modulus will play no role in the height estimates.
+
+Let $i,j,k$ be the centres in order along a path.  Take $j$ on the
+$z$ side and $i,k$ on the $y$ side.  Write $\ell_e$ for the leaf
+on edge $e$.  The seven edges are ordered as follows, with the
+$y$ side listed first in each pair.
+\[
+ \begin{array}{c|ccccccc}
+   e&1&2&3&4&5&6&7\\ \hline
+   (y,z)&(i,\ell_1)&(i,\ell_2)&(i,j)&(\ell_4,j)&(k,j)&
+                           (k,\ell_6)&(k,\ell_7)
+ \end{array}
+\]
+The proof works with the two sides interchanged as well.  Let
+$t_e,T_e$ denote the labels in \eqref{shc:edge} on edge $e$.
+The three stars have edge sets $\{1,2,3\}$, $\{3,4,5\}$ and
+$\{5,6,7\}$.  We need heights of subspaces of the four-dimensional
+space
+\begin{equation}\label{shc:space}
+ \mathcal R(T)=
+ \left\{u\in\mathbb Q^7:
+ \begin{aligned}
+ T_1u_1+T_2u_2+T_3u_3&=0,\\
+ T_3u_3+T_4u_4+T_5u_5&=0,\\
+ T_5u_5+T_6u_6+T_7u_7&=0
+ \end{aligned}\right\}.
+\end{equation}
+The three equations are independent since each has its own leaf
+coordinate.  If an edge is read in reverse, the reduced fraction
+$1/t_e$ has the same signed product $T_e$.  The differential
+$d\log t_e$ changes sign, so it is the corresponding coordinate
+of the relation space that must be negated on changing the
+orientation.  Such sign changes preserve all the heights.
+
+Use the following stationary sampling law.  Choose $j$ with
+probability $\deg(j)/|\mathcal E|$.  Given $j$, take $i,\ell_4,k$
+as independent uniform draws from its neighbours.  Then take
+$\ell_1,\ell_2$ from the neighbours of $i$ and $\ell_6,\ell_7$
+from those of $k$, independently and uniformly given the first
+stage.  All draws are with replacement.  Each of $(i,j)$ and
+$(k,j)$ is a uniform edge.  Conditional on any one centre, its
+three neighbours in the sample are independent uniform neighbours
+in the graph.  For instance, given $i$, the vertex $j$ is uniform
+in its neighbourhood, and the two leaves at $i$ are drawn from
+that neighbourhood independently of $j$.  Conditional on either
+internal edge, the two further neighbours at each endpoint are
+likewise four independent uniform draws in their respective
+neighbourhoods.
+
+For a rational subspace $\Pi$ let $H(\Pi)$ be the maximum absolute
+value of the primitive integral Pl\"ucker coordinates, as in
+\eqref{top:lattice}.  The logarithmic height is $\log H(\Pi)$.
+
+\begin{proposition}\label{shc:main}
+For the stationary sampling law above, fix
+\[
+ 0<\theta<\frac34,\qquad
+ 0<\beta_2<\min\left(\theta,\frac25\right),\qquad
+ 0<\beta_3<\min\left(\theta,\frac14\right).
+\]
+With probability $1-o(1)$ the following assertions hold
+simultaneously.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The eight vertex labels are distinct and
+$\gcd(T_e,T_f)\le\Gamma_N$ for all $e\ne f$.
+\item On each of the three stars the three signed products have
+no nonzero integral linear relation of maximum norm at most
+$H^\theta$.
+\item Every rational subspace $\Pi\subseteq\mathcal R(T)$ of
+dimension $s\in\{1,2,3\}$ satisfies
+\begin{equation}\label{shc:bounds}
+ H(\Pi)>
+ \begin{cases}
+ H^\theta& s=1,\\
+ H^{2+\beta_2}&s=2,\\
+ H^{4+\beta_3}&s=3 .
+ \end{cases}
+\end{equation}
+\end{enumerate}
+In particular, taking $\theta=7/10$, $\beta_2=9/25$ and
+$\beta_3=1/10$ gives
+\begin{equation}\label{shc:heights}
+ \begin{gathered}
+ H(\Pi)>N^{\eta_s},\\
+ (\eta_1,\eta_2,\eta_3)
+       =\left(\frac{21}{50},\frac{177}{125},\frac{123}{50}\right)
+       =(0.42,1.416,2.46).
+ \end{gathered}
+\end{equation}
+The probability of any one prescribed ordered sample is at most
+$N^{-1-7w+o(1)}$.  Thus after any further exclusions of total
+probability $o(1)$, some fixed ordered choice of the five leaves
+still admits at least
+\begin{equation}\label{shc:count}
+                    N^{7w-4-o(1)}=N^{1/5-o(1)}
+\end{equation}
+distinct ordered triples of centres satisfying these assertions.
+\end{proposition}
+
+\subsection{Individual stars and lines of relations}
+
+\begin{proof}[Proof of Proposition~\ref{shc:main}, parts
+\textup{(i)}, \textup{(ii)} and dimension one]
+Expose the vertices in the sampling order.  Each new neighbour
+has at most a bounded number of previously used labels to avoid.
+For each earlier edge use its absolute product as $D$ in the
+uniform gcd test.  This costs probability $o(1)$ at each of a
+bounded number of steps, which proves \textup{(i)}.
+
+For a fixed centre its list of signed products has length
+$m=H^{1+o(1)}$ and maximum multiplicity at most
+$H^{o(1)}=mH^{-1+o(1)}$.  Apply Lemma~\ref{top:screen}\textup{(i)}
+on the scale $H$ with the exponents $d=2$ and $b=1$ in that
+lemma.  The probability of a short relation on the star together
+with the three pairwise gcd bounds is at most
+$H^{\theta-3/4+o(1)}$.  This uses the original marginal law for
+the star conditional only on its centre.  A union bound over the
+three stars, together with \textup{(i)}, gives \textup{(ii)}.
+
+A primitive generator of a line in $\mathcal R(T)$ has a nonzero
+restriction to at least one star.  That restriction gives an
+integral relation on the star, so \textup{(ii)} implies the first
+bound of \eqref{shc:bounds}.
+\end{proof}
+
+\subsection{Two relations and a common multiplier}
+
+\begin{proof}[Proof in dimension two]
+Write $\beta=\beta_2$.  We bound the probability that
+\textup{(i)} and \textup{(ii)} of Proposition~\ref{shc:main}
+hold but some rational plane $\Pi\subseteq\mathcal R(T)$ has
+$H(\Pi)\le H^{2+\beta}$.  Take a basis of
+$\Pi\cap\mathbb Z^7$ as the two rows of a matrix.  Write
+$v_e\in\mathbb Z^2$ for column $e$ and put
+\[
+        D_{ef}=\det(v_e,v_f),\qquad |D_{ef}|\le H^{2+\beta}.
+\]
+Each equation in \eqref{shc:space} holds with the column vectors in
+place of the scalar entries.  We separate the cases according to
+the rank of $v_3,v_4,v_5$.
+
+\paragraph{Rank zero on the middle star.}
+The pairs $v_1,v_2$ and $v_6,v_7$ each span at most a line.
+The full rank is two, so both lines occur, they are distinct, and
+neither pair contains a zero column since all $T_e$ are nonzero.
+In particular $D_{16}\ne0$.  Taking determinants in the left
+and right equations gives
+\[
+   \frac{|T_2|}{\gcd(T_1,T_2)}\mid D_{16},\qquad
+   \frac{|T_7|}{\gcd(T_6,T_7)}\mid D_{16}.
+\]
+The least common multiple of these two divisors is at least
+$H^{4-o(1)}$ by the pairwise gcd bounds, a contradiction.
+
+\paragraph{Rank one on the middle star.}
+Write $v_e=b_e v$ for $e=3,4,5$, where $v$ is a primitive
+integral vector and the $b_e$ are integers.  The nonzero vector
+$(b_3,b_4,b_5)$ is a relation on the middle star, so
+$\max_e |b_e|>H^\theta$ over these three indices.  At least one
+outer leaf column is independent of $v$.  Suppose first that such
+a column occurs on the left.  We have
+\[
+                T_1\det(v_1,v)+T_2\det(v_2,v)=0 .
+\]
+Both determinants are nonzero, and the larger absolute value is
+at least $H^{2-o(1)}$ by the gcd bound for $T_1,T_2$.  Taking the
+minor of that column and a middle column with maximal $|b_e|$
+gives $H(\Pi)\ge H^{2+\theta-o(1)}$.  This is impossible since
+$\beta<\theta$.  If an independent column occurs on the right,
+the same two-term equation with indices $6,7$ gives the bound.
+
+\paragraph{Rank two on the middle star.}
+Set
+\[
+   g_L=\gcd(T_1,T_2),\qquad g_R=\gcd(T_6,T_7),\qquad
+   g_M=\gcd(T_3,T_4,T_5).
+\]
+All three are at most $\Gamma_N$.  The signed maximal minors of
+the middle block form a nonzero integral vector on the line
+spanned by its primitive normal $(T_3,T_4,T_5)/g_M$.  Taking
+determinants with $v_3$ and $v_5$ at the two ends gives the other
+two identities below.  Thus for integers $L,K,J$ we have
+\begin{equation}\label{shc:multipliers}
+ \begin{aligned}
+ (D_{45},-D_{35},D_{34})&= L(T_3,T_4,T_5)/g_M,\\
+ (D_{13},D_{23})&=K(T_2,-T_1)/g_L,\\
+ (D_{75},D_{65})&=J(T_6,-T_7)/g_R .
+ \end{aligned}
+\end{equation}
+In particular $L\ne0$ and $|L|,|K|,|J|\le H^{\beta+o(1)}$.
+Either $K$ or $J$ may vanish, including the case in which both
+outer stars have rank one.
+
+Fix the entire middle star and the leaves on edges $2,6$.
+In the original sampling law the leaves on edges $1,7$ are still
+independent uniform draws.  We count completions satisfying the
+gcd bounds.  There are none if the known edges already fail those
+bounds.  We can enumerate $g_L\mid |T_2|$ and $g_R\mid |T_6|$
+in $H^{o(1)}$ ways, using only known values.  For the moment fix
+these divisors and $L,K,J$.
+
+The middle equation paired with $v_1$, and the left equation
+paired with $v_5$, give
+\begin{equation}\label{shc:left}
+ \begin{aligned}
+       T_5D_{15}&\equiv -T_3 D_{13}\pmod {|T_4|},\\
+       T_1D_{15}&\equiv -T_3 D_{35}\pmod {|T_2|}.
+ \end{aligned}
+\end{equation}
+The first right side is known by \eqref{shc:multipliers}.
+Since $\gcd(T_4,T_5)\le\Gamma_N$, this leaves at most
+$H^{\beta+o(1)}$ choices of $D_{15}$ in the allowed interval.
+If the second congruence has a solution, then
+\[
+ \gcd(D_{15},T_2)\mid T_3D_{35},\qquad
+ \gcd(D_{15},T_2)\le \gcd(L,T_2)H^{o(1)}
+\]
+by $D_{35}=-LT_4/g_M$ and the bounds for
+$\gcd(T_2,T_3),\gcd(T_2,T_4)$.  Consequently for each $D_{15}$
+there are at most $\gcd(L,T_2)H^{o(1)}$ possible values of $T_1$
+in the signed range of \eqref{shc:edge}.  The same bound holds
+for the number of original leaf labels by the uniform multiplicity
+bound at $i$.  This also covers $D_{15}=0$, since the solvability
+condition was imposed before counting the classes.
+
+On the right the corresponding congruences are
+\begin{equation}\label{shc:right}
+ \begin{aligned}
+       T_3D_{73}&\equiv -T_5D_{75}\pmod {|T_4|},\\
+       T_7D_{73}&\equiv -T_5D_{53}\pmod {|T_6|}.
+ \end{aligned}
+\end{equation}
+The first gives at most $H^{\beta+o(1)}$ choices of $D_{73}$ using
+$D_{75}=JT_6/g_R$.  The second gives at most
+$\gcd(L,T_6)H^{o(1)}$ labels for the leaf on edge $7$ for each such
+choice, because $D_{53}=LT_4/g_M$.
+
+The same nonzero $L$ enters both recovery counts.
+For an upper bound $B_*=H^{\beta+o(1)}$ on $|L|$, we have
+\begin{equation}\label{shc:sum}
+ \begin{aligned}
+ &\sum_{1\le |L|\le B_*}\gcd(L,T_2)\gcd(L,T_6)\\
+ &\quad\le \sum_{\substack{a_0\mid |T_2|\\ b_0\mid |T_6|}}
+        a_0 b_0\frac{2B_*}{\operatorname{lcm}(a_0,b_0)}\\
+ &\quad\le 2B_*\gcd(T_2,T_6)\tau(|T_2|)\tau(|T_6|)
+           \le H^{\beta+o(1)} .
+ \end{aligned}
+\end{equation}
+Here $\tau$ is the divisor function.  Indeed each product of gcds
+is bounded above by the sum of the products of all such divisors
+that divide $L$, and $\gcd(a_0,b_0)\le\gcd(T_2,T_6)$.
+
+The two multipliers $K,J$ and the two minors $D_{15},D_{73}$ cost
+at most $H^{4\beta+o(1)}$ choices in total for each fixed $L$.
+Summing the recovery counts by \eqref{shc:sum} gives at most
+$H^{5\beta+o(1)}$ ordered pairs of missing leaf labels.  Dividing
+by the product of the two full degrees bounds the conditional
+probability by $H^{5\beta-2+o(1)}=o(1)$, uniformly in the fixed
+part of the sample.  This proves the bound in dimension two.
+\end{proof}
+
+\subsection{Three relations and an integral vector near the row space}
+
+\begin{proof}[Proof in dimension three]
+Put $\beta=\beta_3$.  Let $r_1,r_2,r_3$ be the coefficient rows of
+\eqref{shc:space}, and put
+\[
+    V=\operatorname{span}_{\mathbb Q}(r_1,r_2,r_3),\qquad
+    \Lambda=V\cap\mathbb Z^7 .
+\]
+As before we estimate the event that \textup{(i)} and
+\textup{(ii)} of Proposition~\ref{shc:main} hold and the height
+bound fails.
+
+\paragraph{Distance from the row space.}
+The minors on columns $1,4,6$ and $2,3,7$ of the three rows are
+$T_1T_4T_6$ and $T_2T_3T_7$, respectively.  Their gcd is bounded
+by the product of the nine gcds between factors of the first
+and factors of the second.  It is thus at most $H^{o(1)}$.
+The largest absolute minor is $H^{6+o(1)}$ and remains of that
+size after the minors are made primitive.  By \eqref{top:lattice},
+\begin{equation}\label{shc:covol}
+                        \det\Lambda=H^{6+o(1)} .
+\end{equation}
+
+Suppose a three-dimensional rational subspace
+$\Pi\subseteq\mathcal R(T)$ has $H(\Pi)\le H^{4+\beta}$.
+Then $\Lambda'=\Pi^\perp\cap\mathbb Z^7$ has rank four, contains
+$\Lambda$ and satisfies
+\[
+             \det\Lambda'\le\binom{7}{4}^{1/2}H^{4+\beta}
+\]
+by \eqref{top:lattice}.  Since $\Lambda$ is saturated,
+$\Lambda'/\Lambda$ is free of rank one.  Choose an integral lift
+$a=(a_1,\ldots,a_7)$ of a generator.  Appending $a$ to a basis
+of $\Lambda$ gives a basis of $\Lambda'$.  Computing the volume
+by base and altitude, we obtain
+\begin{equation}\label{shc:distance}
+ 0<\operatorname{dist}(a,V_{\mathbb R})
+        =\frac{\det\Lambda'}{\det\Lambda}
+        \le H^{-2+\beta+o(1)},
+\end{equation}
+where $V_{\mathbb R}$ denotes the real span of the three rows.
+
+There are real $\lambda_1,\lambda_2,\lambda_3$ such that
+$a$ is within $H^{-2+\beta+o(1)}$ in every coordinate of
+\[
+ \big(\lambda_1 T_1,\lambda_1 T_2,(\lambda_1+\lambda_2)T_3,
+       \lambda_2 T_4,(\lambda_2+\lambda_3)T_5,
+       \lambda_3 T_6,\lambda_3 T_7\big).
+\]
+Set
+\[
+                u=\frac{a_1}{T_1},\qquad
+                v=\frac{a_4}{T_4},\qquad
+                z_*=\frac{a_7}{T_7}.
+\]
+These three numbers differ from the respective $\lambda_s$ by
+at most $H^{-4+\beta+o(1)}$.  Replacing the $\lambda_s$ by them
+preserves the bound $H^{-2+\beta+o(1)}$ on each coordinate error.
+In particular the integers
+\begin{equation}\label{shc:ends}
+  L_*=a_1T_2-a_2T_1,\qquad J_*=a_7T_6-a_6T_7
+\end{equation}
+satisfy $|L_*|,|J_*|\le H^{\beta+o(1)}$, and
+\begin{equation}\label{shc:middle}
+ \begin{aligned}
+ |a_3-(u+v)T_3|&\le H^{-2+\beta+o(1)},\\
+ |a_5-(v+z_*)T_5|&\le H^{-2+\beta+o(1)} .
+ \end{aligned}
+\end{equation}
+
+\paragraph{Both end determinants vanish.}
+If $L_*=J_*=0$, then $u=a_2/T_2$ and $z_*=a_6/T_6$.
+Let $f$ be the least common multiple of the positive reduced
+denominators of $u,z_*$.  It satisfies
+\[
+ f\le \gcd(T_1,T_2)\gcd(T_6,T_7)\le \Gamma_N^2 .
+\]
+Define
+\[
+       K_3=fT_4\big(a_3-(u+v)T_3\big),\qquad
+       K_5=fT_4\big(a_5-(v+z_*)T_5\big).
+\]
+Because $v=a_4/T_4$, these are integers, each of absolute value
+at most $H^{\beta+o(1)}$ by \eqref{shc:middle}.
+The terms containing $v$ cancel in
+\begin{equation}\label{shc:cancel}
+ T_5K_3-T_3K_5
+    =T_4 f\big(T_5a_3-T_3a_5-T_3T_5(u-z_*)\big).
+\end{equation}
+The right side is divisible by $T_4$.  The integer
+$k_*=(T_5K_3-T_3K_5)/T_4$ has absolute value at most
+$H^{\beta+o(1)}$, since $|T_3|,|T_4|,|T_5|$ all have exponent two.
+It follows that $(-K_5,-k_*,K_3)$ is a short relation on the
+middle star.  By \textup{(ii)} and $\beta<\theta$, this vector
+must vanish.  This implies $a=ur_1+vr_2+z_*r_3$, contradicting
+the strict lower bound in \eqref{shc:distance}.
+
+\paragraph{A nonzero end determinant.}
+First suppose $J_*\ne0$.  Reveal the middle star, both leaves at
+$i$, and the leaf on edge $7$.  Conditional on these choices, the
+remaining leaf on edge $6$ is uniform over the full neighbourhood
+of $k$.  We can assume the six known products satisfy the pairwise
+gcd bounds.
+
+Enumerate $L_*$, including zero, in at most $H^{\beta+o(1)}$ ways.
+For fixed $L_*$ the congruence
+\[
+                   a_1 T_2\equiv L_*\pmod {|T_1|}
+\]
+gives at most $\gcd(T_1,T_2)\le\Gamma_N$ possibilities for
+$a_1\bmod |T_1|$.  Each determines $u\bmod 1$.  Next,
+\eqref{shc:middle} implies
+\begin{equation}\label{shc:successive}
+ \begin{aligned}
+ \left\|T_3\frac{a_4}{T_4}+T_3u\right\|
+                   &\le H^{-2+\beta+o(1)},\\
+ \left\|T_5\frac{a_7}{T_7}+T_5v\right\|
+                   &\le H^{-2+\beta+o(1)} .
+ \end{aligned}
+\end{equation}
+Here the norm denotes distance to the nearest integer.
+Given $u\bmod 1$, the first inequality allows at most
+\[
+       O\big(\gcd(T_3,T_4)+|T_4|H^{-2+\beta+o(1)}\big)
+                    \le H^{\beta+o(1)}
+\]
+residues $a_4\bmod |T_4|$.  Indeed, as this residue varies,
+$T_3a_4/T_4\bmod 1$ runs over a grid with
+$|T_4|/\gcd(T_3,T_4)$ points, each with multiplicity
+$\gcd(T_3,T_4)$.  Each retained residue determines $v\bmod1$.
+The second inequality gives at most $H^{\beta+o(1)}$ residues
+$a_7\bmod |T_7|$ by the same grid count with $T_5,T_7$.
+Only classes modulo one have been needed for $u,v$, so the size
+of the chosen integral lift $a$ is immaterial.
+
+For any one such residue let $g_*=\gcd(a_7,T_7)$.  We still need
+\[
+        a_7 T_6\equiv J_*\pmod {|T_7|},\qquad
+                    0<|J_*|\le H^{\beta+o(1)} .
+\]
+Since $g_*\mid J_*$, there are at most $H^{\beta+o(1)}/g_*$
+possible nonzero right sides.  Each solvable congruence gives
+one class modulo $|T_7|/g_*$.  There are at most $g_*H^{o(1)}$
+signed values of $T_6$ in that class in the allowed size range.
+The factors $g_*$ cancel.  By the single-value multiplicity
+bound at $k$ the number of original labels at this last step is
+at most $H^{\beta+o(1)}$.
+
+Combining the counts for $L_*$, the two inequalities of
+\eqref{shc:successive} and the last step, we get at most
+$H^{4\beta+o(1)}$ possible labels on edge $6$.
+The conditional probability is at most $H^{4\beta-1+o(1)}=o(1)$.
+If $L_*\ne0$, reverse the order of the seven edges in the
+argument.  The unknown leaf is then the one on edge $2$, with
+edge $1$ fixed.  The same estimate holds uniformly.  These cases
+and the case of two vanishing end determinants exhaust the
+possibilities, proving the bound in dimension three.
+\end{proof}
+
+\subsection{Counting the original samples}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{shc:main}]
+The three height bounds hold on the same sample outside a set
+of probability $o(1)$ by the union bound.  Each use of independence
+in the proof was under the original stationary law before any
+exclusions.  The exponents in \eqref{shc:heights} follow by
+multiplication by $3/5$ to return to base $N$.
+
+For the counting assertion, a specified valid ordered labelling of
+the tree has probability
+\[
+ \frac{1}{|\mathcal E|\,\deg(j)^2\deg(i)^2\deg(k)^2}
+                 \le N^{-1-7w+o(1)} .
+\]
+Consequently at least $N^{1+7w-o(1)}$ ordered samples remain even
+after any further exclusions of probability $o(1)$.  There are
+at most $N^5$ ordered choices of the five leaf labels.  For one
+choice the number of remaining samples is therefore at least
+$N^{7w-4-o(1)}$.  Since the graph is simple, fixing the leaf labels
+and the ordered triple $(i,j,k)$ specifies the entire sample.
+This proves \eqref{shc:count}.
+\end{proof}

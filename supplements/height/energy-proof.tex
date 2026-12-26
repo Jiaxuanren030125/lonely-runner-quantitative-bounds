@@ -1,0 +1,808 @@
+\section{Additive energy at high multiplicity}\label{sec:energy}
+
+We consider two ways of testing how much a prescribed set of speeds
+contributes to simultaneous hits. The first counts ordered quadruples
+with a common centre and requires that the last speed belong to the
+prescribed set. The second asks for a set of times of measure at least
+\(N^{-2}\) at which at least \((1/2+\delta)N\) speeds hit together.
+Both tests force additive energy. The optimal powers of
+the logarithm in the two estimates differ. For the second test we also
+determine the next term in the logarithm of the extremal ratio.
+
+\subsection{The two estimates}\label{energy:statements}
+
+Let \(N\ge3\) be an integer. Write \(W=X\sqcup Y\) for a set of
+\(n\le N\) distinct positive integers. The speeds may have a common
+factor and their sizes are unrestricted. All runners start together.
+Use Haar probability measure \(dt\) on \(\mathbb T=\mathbb R/\mathbb Z\)
+and let \(\|x\|\) denote the distance from \(x\) to the nearest integer.
+For \(U\subseteq W\) put
+\[
+ Z_U(t)=\#\{v\in U:\|vt\|\le 1/N\},\qquad Z=Z_W .
+\]
+Subsets keep the same \(N\). In particular \(Z=0\) means strict
+avoidance. Define
+\[
+ E_+(X)=\#\{(u,v,w,x)\in X^4:u+v=w+x\},\qquad e_X=E_+(X)/N^3 .
+\]
+All tuples are ordered and repetitions are allowed. Fixing three
+entries determines the fourth, so \(0\le e_X\le1\).
+We use natural logarithms throughout.
+
+For a positive integer \(d\) and \(s>0\) write
+\[
+ M_U(d,s)=\#\{v\in U:d\mid v,\ s\le 1/v\},\qquad
+ z_U(d,s)=M_U(d,s)/N .
+\]
+Write \(d\mu=N\varphi(d)\,ds\) with summation over \(d\ge1\), where
+\(\varphi\) is Euler's totient and \(\varphi(1)=1\). Our mixed moment is
+\begin{equation}\label{energy:identity}
+ I(W,X)=\int z_W^3z_X\,d\mu
+   =\frac{1}{N^3}\sum_{\substack{v_1,v_2,v_3\in W\\v_4\in X}}
+       \frac{\gcd(v_1,v_2,v_3,v_4)}{\max_j v_j}.
+\end{equation}
+To see this, integrate each tuple over \(0<s\le1/\max_j v_j\)
+and use \(\sum_{d\mid g}\varphi(d)=g\) with
+\(g=\gcd(v_1,v_2,v_3,v_4)\). A tuple contributes the same quantity to
+\((N^2/2)\int (Z/N)^3(Z_X/N)\,dt\) when one restricts it to hits
+with a common centre. Indeed there are \(g\) common centres, each
+with a common arc of length \(2/(N\max_j v_j)\). Here the centre
+of a hit of \(v\) means \(m_v/v\bmod 1\), where \(m_v\) is the
+nearest integer to \(vt\) for a real lift of \(t\). It is unique at
+a hit. Centres are taken modulo one, so the choice of lift is immaterial.
+
+\begin{theorem}[Mixed fourth moment]\label{energy:mixed}
+Let \(\Gamma=6\cdot2^{1/3}-7=0.559526\ldots\). Uniformly over the
+sets above,
+\begin{equation}\label{energy:mixed-bound}
+ I(W,X)^4\ll e_X\big(\log(2+1/e_X)\big)^\Gamma .
+\end{equation}
+The right side is defined to be zero when \(X\) is empty.
+There is a sequence with \(|X|=|Y|=N/2\) and \(e_X\to0\) on which
+the reverse inequality holds up to an absolute constant.
+\end{theorem}
+
+For the second estimate, let \(a>1\) be the unique root in this range
+of \(a^4-a=1\). Write \(\Phi\) for the standard normal distribution
+function. Put
+\begin{equation}\label{energy:parameters}
+ \begin{aligned}
+ z&=\Phi^{-1}(3/4),\\
+ \gamma&=3a-4+4\log a=0.460074\ldots,\\
+ \kappa&=4z\log a=0.538136\ldots .
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}[A fixed mass of times above half]\label{energy:tail}
+For every \(\eta>0\), for all sufficiently small
+\(\delta\in(0,1/2)\) and all sufficiently large \(N\) depending on
+\(\eta,\delta\), put \(L_0=\log\log(1/\delta)\). Suppose that
+\begin{equation}\label{energy:tail-condition}
+ |Y|\le N/2,\qquad
+ \mathbb P\{Z\ge(1/2+\delta)N\}\ge N^{-2}.
+\end{equation}
+Then
+\begin{equation}\label{energy:tail-upper}
+ \log(\delta^4/e_X)\le
+        \gamma L_0+(\kappa+\eta)\sqrt{L_0}.
+\end{equation}
+For every such \(\eta,\delta\) and every sufficiently large even \(N\)
+there are sets with \(|X|=|Y|=N/2\) satisfying
+\eqref{energy:tail-condition} and
+\begin{equation}\label{energy:tail-lower}
+ \log(\delta^4/e_X)\ge
+        \gamma L_0+(\kappa-\eta)\sqrt{L_0}.
+\end{equation}
+In both theorems the examples can be taken with \(\max W\ll N^5\).
+\end{theorem}
+
+The condition \eqref{energy:tail-condition} forces
+\(|X|\ge\delta N\), so the logarithms in these inequalities are
+defined. The order of quantifiers lets us fix \(\delta\) before
+choosing \(N\). All three quantities \(I(W,X)\), \(e_X\) and the
+probability in \eqref{energy:tail-condition} are unchanged under
+common integer dilation. Thus one may also divide the examples by
+their greatest common divisor.
+
+The mixed moment averages over all possible centres. In the second
+problem, a small value of \(e_X\) forces almost all the relevant times
+into arcs around one equally spaced grid. At least a fraction close
+to \(1/4\) of the grid points must contribute. A normal quantile for
+the number of prime divisors of a grid index then enters the second
+term. We first develop the estimate on residue classes used in both
+arguments.
+
+\subsection{Fourier estimates on residue classes}\label{energy:residues}
+
+For a positive integer \(G\), let \(L_G=\sum_{p\mid G}1/p\), with
+the sum over distinct primes. We will use
+\begin{equation}\label{energy:prime-sums}
+ \sum_{p\le R}\frac{\log p}{p}\le2\log R,\qquad
+ \sum_{p\le R}\frac1p=\log\log R+O(1)\qquad(R\ge2).
+\end{equation}
+For the first bound, use
+\(\sum_{p\le R}\lfloor R/p\rfloor\log p
+\le\log(\lfloor R\rfloor!)\le R\log R\) and
+\(\lfloor R/p\rfloor\ge R/(2p)\).
+For the upper bound in the second, put \(\sigma=1+1/\log R\).
+The first bound gives
+\(\sum_{p\le R}(1/p-p^{-\sigma})\le2\). Expanding the finite
+Euler product and comparing the series with an integral gives
+\[
+ \sum_{p\le R}p^{-\sigma}
+ \le \log\prod_{p\le R}(1-p^{-\sigma})^{-1}
+ \le \log\sum_{j\ge1}j^{-\sigma}
+ \le \log(1+\log R).
+\]
+For the lower bound, \(\prod_{p\le R}(1-1/p)^{-1}\) contains the
+first \(\lfloor R\rfloor\) terms of the harmonic series. Taking
+logarithms and using \(\sum_p p^{-2}<\infty\) proves the claim.
+
+Fix an integer \(g\ge1\) and a real \(R\ge1\). Define
+\begin{equation}\label{energy:truncation}
+ q_v=\frac{g}{\gcd(g,v)},\qquad
+ G=\operatorname{lcm}\{q:q\mid g,\ 1\le q\le R\}.
+\end{equation}
+Thus \(G\mid g\), and \(L_G\le\log\log(2R)+O(1)\) by
+\eqref{energy:prime-sums}, including \(1\le R<2\) when \(G=1\).
+If \(q_v\le R\), then \(u=vG/g\) is an integer with
+\(G/\gcd(G,u)=q_v\). Hence scaling the retained speeds by \(G/g\)
+preserves all equalities of integer sums. For \(0<\lambda\le1\)
+put
+\begin{equation}\label{energy:weight}
+ w_\lambda(r)=
+ \prod_{p^j\parallel G/\gcd(G,r)}
+       \frac{\lambda p^{-j}}{1-(1-\lambda)/p},
+ \qquad D_\lambda=3(1+\lambda)^{4/3}-3-4\lambda.
+\end{equation}
+Here \(r\) is a residue modulo \(G\), the product takes one exact
+power \(p^j\) for each prime dividing the denominator, and an empty
+product equals one. In particular \(w_1(vG/g)=1/q_v\) on the
+retained speeds.
+
+\begin{lemma}\label{energy:fourier}
+Let \(M>0\), and let \(\mathcal X\) be any subset of
+\(\{v\in X:v\le Mg,\ q_v\le R\}\). Write \(f(r)\) for the number
+of \(v\in\mathcal X\) with \(vG/g\equiv r\bmod G\). Then
+\begin{equation}\label{energy:fourier-bound}
+ \left(\sum_{r\bmod G} f(r)w_\lambda(r)\right)^4
+     \ll_\lambda (1+M)E_+(X)\exp(D_\lambda L_G).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a function \(f\) on \(\mathbb Z/G\mathbb Z\) take the transform
+\(\widehat f(h)=\sum_{r\bmod G} f(r)\exp(2\pi i hr/G)\), and let
+\(\mathbb E_h\) denote the uniform frequency average. By Parseval
+and H\"older, the left side of \eqref{energy:fourier-bound} is at most
+\begin{equation}\label{energy:holder}
+   \mathbb E_h|\widehat f(h)|^4
+       \left(\mathbb E_h|\widehat w_\lambda(h)|^{4/3}\right)^3 .
+\end{equation}
+The first factor counts quadruples of the scaled integers with equal
+sums modulo \(G\). Each sum class contains at most \(1+2M\) distinct
+integer sums in \([2,2MG]\). Applying Cauchy--Schwarz to their
+representation counts within each class gives at most
+\((1+2M)E_+(X)\). This accounts also for repeated residues of the
+individual speeds.
+
+For the second factor consider \(p^\ell\parallel G\). First take
+\(\lambda=1\) on this prime power. At frequency \(h\bmod p^\ell\)
+put \(t=\min(\nu_p(h),\ell)\), with \(t=\ell\) at zero. Residue zero
+contributes one. The residues of reduced denominator \(p^j\) give
+\[
+   p^{-j}\big(p^j\mathbf 1_{\{p^j\mid h\}}
+          -p^{j-1}\mathbf 1_{\{p^{j-1}\mid h\}}\big),
+           \qquad 1\le j\le\ell ,
+\]
+by subtraction of two complete exponential sums. Thus the local
+transform is
+\[
+ U_p(t)=1+t(1-1/p)-\mathbf 1_{\{t<\ell\}}/p.
+\]
+For general \(\lambda\), let \(b_p=\lambda/(1-(1-\lambda)/p)\).
+Since the local weight is \(b_p\) times the local weight for
+\(\lambda=1\) plus \(1-b_p\) times the indicator of zero, its
+transform is \(1+b_p(U_p(t)-1)\ge0\).
+
+Under the uniform local frequency average the contributions to its
+\(4/3\)-moment are
+\[
+ \begin{array}{ll}
+ t=0 & (1-1/p)(1-b_p/p)^{4/3}
+         =1-(1+4\lambda/3)/p+O(p^{-2}),\\[2pt]
+ t=1 & (1+\lambda)^{4/3}/p+O(p^{-2}),\\[2pt]
+ t\ge2 & O\big(\sum_{j\ge2}(1+j)^{4/3}p^{-j}\big)=O(p^{-2}).
+ \end{array}
+\]
+Indeed \(b_p=\lambda+O(1/p)\). For \(\ell=1\) the case \(t=1\)
+has probability \(1/p\) and \(U_p(1)=2-1/p\). For \(\ell>1\) it
+has probability \((1-1/p)/p\) and \(U_p(1)=2-2/p\). The errors are
+therefore uniform in \(\ell\). By the Chinese remainder theorem the
+local frequencies are independent and uniform. The possible unit
+multipliers in the local characters preserve \(t\). The local
+averages multiply, and cubing their product gives a bound
+\(\ll_\lambda\exp(D_\lambda L_G)\), since the errors have bounded
+sum. For \(G=1\) the second factor of \eqref{energy:holder} is one.
+\end{proof}
+
+We will first use the case \(\lambda=1\), where \(D_1=\Gamma\).
+Omitting \(q_v>R\) costs at most \(|X|/R\) in the sum below.
+Taking fourth roots in \eqref{energy:fourier-bound} gives
+\begin{equation}\label{energy:reciprocal}
+ \sum_{\substack{v\in X\\v\le Mg}}\frac1{q_v}
+ \ll \frac{|X|}{R}
+    +\big((1+M)E_+(X)(\log(2R))^\Gamma\big)^{1/4}.
+\end{equation}
+In particular no logarithm of the unrestricted integer \(g\) occurs.
+
+\subsection{Summing over the multiplicities}\label{energy:layers}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{energy:mixed}]
+We may assume \(X\ne\varnothing\). Write \(E=E_+(X)\), so
+\(1\le E\le |X|^3\). By definition
+\[
+ I(W,X)=\sum_{d\ge1}\varphi(d)\int_0^\infty
+                  (M_W(d,s)/N)^3 M_X(d,s)\,ds .
+\]
+Since \(\sum_d\varphi(d)\int_0^\infty M_X(d,s)\,ds=|X|\), the
+part with \(M_W<4\) contributes at most \(27|X|/N^3\), which is
+\(O(e_X^{1/4})\). This covers the full range when \(n<4\).
+
+For \(m=4,8,16,\ldots\) with \(m\le n\), let \(I_m\) be the
+contribution from \(m\le M_W<2m\). Order \(W\) by increasing speed.
+List the unordered pairs with index gap at most \(4n/m\), of which
+there are at most \(4n^2/m\). For every \((d,s)\) in this layer, take
+the smallest \(m\) multiples of \(d\) in \(W\). Their speeds are at
+most \(1/s\). Among the \(m-1\) consecutive pairs in this selection,
+the index gaps in \(W\) sum to less than \(n\), and the speed gaps
+sum to less than \(1/s\). Fewer than \(m/4\) pairs violate the index
+bound and fewer than \(m/4\) have speed gap exceeding \(4/(ms)\).
+Thus at least \(m/4\) listed pairs have positive difference \(g\)
+satisfying
+\[
+                      d\mid g,\qquad 1/s\ge mg/4.
+\]
+We may sum over the list subject only to these two necessary
+conditions and multiply by \(4/m\). Equal differences from different
+pairs are counted separately. The pairs need not involve \(X\).
+
+For one listed pair we have the exact identity
+\begin{equation}\label{energy:sum-divisors}
+ \sum_{d\mid g}\varphi(d)M_X(d,s)
+    =\sum_{\substack{v\in X\\v\le1/s}}\gcd(g,v)
+    =g\sum_{\substack{v\in X\\v\le1/s}}1/q_v.
+\end{equation}
+Divide the range into \(2^jmg/4\le1/s<2^{j+1}mg/4\) for \(j\ge0\).
+Each interval in \(s\) has length at most \(4/(2^jmg)\).
+In \eqref{energy:reciprocal} take
+\[
+ M=2^{j-1}m\ge2,\qquad R=R_m=(N^4/(mE))^{1/4}\ge1 .
+\]
+Then \(|X|/R_m\le(mE)^{1/4}\) and
+\(4\log R_m=\log(1/e_X)+\log(N/m)\).
+The factor \(g\) in \eqref{energy:sum-divisors} cancels against
+the length bound. Using \(M_W<2m\) gives
+\begin{align*}
+ I_m
+ &\ll \left(\frac mN\right)^3\frac{n^2}{m^2}
+        \sum_{j\ge0}
+        \frac{\big(2^jmE(\log(2R_m))^\Gamma\big)^{1/4}}{2^jm}\\
+ &\ll (n/N)^2(m/N)^{1/4} e_X^{1/4}
+      \big(1+\log(1/e_X)+\log(N/m)\big)^{\Gamma/4}.
+\end{align*}
+The inner sum uses \(\sum_{j\ge0}2^{-3j/4}<\infty\).
+For the outer sum, each interval
+\(2^{-h-1}<m/N\le2^{-h}\) contains at most one dyadic \(m\).
+As \(\sum_{h\ge0}2^{-h/4}(1+h)^{\Gamma/4}<\infty\), summation
+and taking fourth powers yield \eqref{energy:mixed-bound}.
+\end{proof}
+
+\subsection{Integer examples for both estimates}\label{energy:examples}
+
+We give one construction with two choices of its parameters. The
+random selection serves to obtain a single set of distinct positive
+integers. All subsequent probability statements about hits use the
+same time for all speeds in this fixed set.
+
+\begin{lemma}\label{energy:construction}
+Fix \(0<\tau<1\), an integer \(P\ge2\), a real \(B\ge1\), and
+\(b>0\) with \(bP^B\le1/16\). Put
+\[
+    g=\prod_{p\le P}p,\qquad L=\sum_{p\le P}1/p,\qquad
+    B_\tau=(1+\tau)^4-1-4\tau .
+\]
+For every sufficiently large even \(N\), depending on these
+parameters, write \(m=N/2\) and \(Y=\{g,2g,\ldots,mg\}\).
+There exist \(X_0\subseteq X\) disjoint from \(Y\), with
+\(|X|=m\), \(\max X\ll N^5\), and \(X_0\subseteq[1,mg]\), such that
+\begin{align}
+ \#\{v\in X_0:q_v=q\}
+    &\ge \frac{mb}{2}\,\frac{\varphi(q)\tau^{\omega(q)}}{q}
+       &&(q\mid g,\ 1<q\le P^B), \label{energy:counts}\\
+ b^4&\ll_\tau e_X\ll_\tau b^4\exp(B_\tau L).
+       \label{energy:example-bound}
+\end{align}
+Here \(q_v=g/\gcd(g,v)\) and \(\omega(q)\) counts distinct prime factors.
+\end{lemma}
+
+\begin{proof}
+For every \(v\in[1,mg]\cap\mathbb Z\) with \(1<q_v\le P^B\),
+select \(v\) independently with probability
+\(b\tau^{\omega(q_v)}/q_v\). The selected set \(X_0\) is disjoint
+from \(Y\). For each \(q\mid g\), exactly \(m\varphi(q)\) integers
+in this interval have \(q_v=q\). Consequently
+\(\mathbb E|X_0|\le mbP^B\le m/16\).
+For each allowed denominator the expected count tends to infinity
+linearly with \(N\) and its variance is at most its mean. There are
+finitely many such denominators once \(P,B\) are fixed. By Chebyshev
+and the union bound, \eqref{energy:counts} holds simultaneously for
+all of them with probability tending to one.
+
+For \(r\bmod g\) let
+\[
+ w(r)=\prod_{p\mid g} w_p(r\bmod p),\qquad
+ w_p(0)=1,\quad w_p(j)=\tau/p\quad (j\ne0\bmod p).
+\]
+Since \(g\) is squarefree, the selection probability of each integer
+in \([1,mg]\) is at most \(bw(v)\), including the excluded integers.
+For an additive quadruple with four distinct entries we may multiply
+these four bounds. Given its residue classes modulo \(g\), the first
+three entries have at most \(m^3\) choices and determine the fourth.
+Hence the expected contribution from such quadruples is at most
+\[
+ b^4m^3
+     \sum_{\substack{r_1,r_2,r_3,r_4\bmod g\\
+                     r_1+r_2\equiv r_3+r_4\bmod g}}
+     \prod_{i=1}^4 w(r_i)
+ = b^4m^3\prod_{p\mid g}
+    \frac{(1+\tau-\tau/p)^4+(p-1)(1-\tau/p)^4}{p}.
+\]
+Indeed the local Fourier transform has value \(1+\tau-\tau/p\) at
+zero and \(1-\tau/p\) elsewhere. Orthogonality and the Chinese
+remainder theorem give the displayed formula. Each factor is
+\(1+B_\tau/p+O_\tau(p^{-2})\), so the product is
+\(\ll_\tau\exp(B_\tau L)\).
+
+There are at most \(6(mg)^2\) additive quadruples with a repetition
+in the whole interval. Once two equal positions are specified, two
+entries determine the rest. Taking \(N\ge g^2 b^{-4}\) absorbs this
+contribution in \(O(b^4 N^3)\). By Markov's inequality the two
+events \(|X_0|>m\) and \(E_+(X_0)>4\mathbb E[E_+(X_0)]\) have
+probabilities at most \(1/16\) and \(1/4\), respectively. We may
+therefore fix one selection satisfying \eqref{energy:counts},
+\(|X_0|\le m\), and \(E_+(X_0)\ll_\tau b^4 N^3\exp(B_\tau L)\).
+
+Set \(J=2mg+1\). Complete \(X_0\) to \(X\) by adjoining
+\[
+                   J(j+2Nj^2),\qquad 1\le j\le m-|X_0|.
+\]
+The new integers are distinct and exceed \(mg\). A sum of two new
+integers, divided by \(J\) and reduced modulo \(2N\), determines the
+sum of the two indices because it is at most \(N\). The same integer
+sum then determines the sum of their squares, hence the unordered
+pair of indices. Sums of two old entries lie in \((0,J)\).
+Sums of one old and one new entry exceed \(J\) and their nonzero residue modulo \(J\)
+determines the old entry. Sums of two new entries have zero residue.
+These three kinds of sums are disjoint, and the last two kinds have
+at most two ordered representations each. The increase in energy is
+therefore \(O(N^2)\), absorbed under the same condition on \(N\).
+The new entries are \(O(N^5)\) since \(N\ge g\).
+
+Finally, \(q=2\) is allowed. The corresponding at least \(mb\tau/4\)
+entries of \(X_0\) lie in a progression of length \(m\) and common
+difference \(g\). Their sums have at most \(2m-1\) possible values.
+Cauchy--Schwarz gives \(E_+(X)\gg_\tau b^4N^3\), proving
+\eqref{energy:example-bound}.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{energy:mixed}]
+In Lemma~\ref{energy:construction} take \(B=8\),
+\(b=P^{-8}/16\), and let \(P\) tend to infinity, choosing even \(N\)
+sufficiently large for each \(P\). For \(d\mid g\) and
+\(0<s\le1/(mg)\), every speed in \(Y\) is counted, so
+\(z_W(d,s)\ge1/2\). Keeping only \(X_0\) in the last position of
+\eqref{energy:identity} and summing over these divisors gives
+\begin{equation}\label{energy:lower-product}
+ I(W,X)\ge \frac{1}{8m}\sum_{v\in X_0}\frac1{q_v}
+    \ge\frac b{16}\sum_{\substack{q\mid g\\1<q\le P^8}}
+                   \frac{\varphi(q)\tau^{\omega(q)}}{q^2}.
+\end{equation}
+The sum with all divisors included is
+\[
+       \prod_{p\le P}\big(1+\tau(p-1)/p^2\big)
+                    \asymp_\tau\exp(\tau L).
+\]
+Normalize these weights to a probability distribution on \(q\mid g\).
+The probability that \(p\mid q\) is at most \(\tau/p\), whence
+\(\mathbb E\log q\le2\tau\log P\) by \eqref{energy:prime-sums}.
+The discarded part \(q>P^8\) costs at most the fraction \(\tau/4\).
+Omitting the single summand \(q=1\) still leaves
+\(\gg_\tau\exp(\tau L)\) for large \(P\).
+From \eqref{energy:lower-product} and \eqref{energy:example-bound},
+\[
+ \frac{I(W,X)^4}{e_X}\gg_\tau \exp\big((4\tau-B_\tau)L\big),
+ \qquad \log(1/e_X)=32\log P+O_\tau(1+L).
+\]
+The coefficient \(4\tau-B_\tau=1+8\tau-(1+\tau)^4\)
+is maximal at \(\tau=2^{1/3}-1\), where it equals \(\Gamma\).
+Since \(L=\log\log P+O(1)\), this gives the claimed matching
+lower bound with \(e_X\to0\).
+\end{proof}
+
+\subsection{From continuous time to a single grid}\label{energy:grid}
+
+The remaining argument concerns the probability in
+\eqref{energy:tail-condition}. We recall precisely the three inputs
+from \cite[Theorem~1.2, Lemma~3.2 and Corollary~5.3]{Moments} that
+we need. They apply to any set \(U\) of at most \(N\) distinct
+positive integers, using the same radius \(1/N\) and uniform time
+as above.
+
+\begin{enumerate}[label=(\roman*)]
+\item For fixed \(r>2\), with
+\(S_U(t)=\sum_{v\in U}\exp(2\pi i vt)\), one has
+\[
+       \int_{\mathbb T} Z_U^r\,dt
+             \ll_r\frac{|U|}{N}\int_{\mathbb T}|S_U|^{r-1}\,dt .
+\]
+At \(r=5\) the integral on the right is \(E_+(U)\).
+
+\item Let \(m_c(t)\) count the hits of \(U\) with centre \(c\), and
+let \(\mathcal D_U(t)=Z_U(t)^2-\sum_c m_c(t)^2\), the number of
+ordered pairs of hits with different centres. For \(1\le M\le N\)
+and \(\xi>0\),
+\[
+      \int_{\{Z_U\ge M\}}\mathcal D_U(t)\,dt
+                      \ll_\xi N^\xi/M.
+\]
+
+\item Fix \(0<\beta<\alpha\le1\) and \(c_0>0\). For all sufficiently
+large \(N\), if \(\mathbb P\{Z_U\ge\alpha N\}\ge c_0/N^2\), then
+there is a positive integer \(D\) with
+\[
+     |U\cap D[KN]|\ge\beta N,\qquad
+     D[KN]=\{Dj:1\le j\le\lfloor KN\rfloor\}.
+\]
+One may take \(K\ge1\) depending only on \(\alpha,\beta,c_0\)
+by fixing the exponent parameter of the inverse estimate at \(1/2\).
+\end{enumerate}
+
+For the upper bound in Theorem~\ref{energy:tail}, the case
+\(e_X\ge\delta^3\) is immediate, since then
+\(\log(\delta^4/e_X)\le\log\delta<0\). In the remaining case,
+for any fixed \(\epsilon'>0\), the times with \(Z_X\ge\epsilon'N\)
+have measure \(o(N^{-2})\) in the stated iterated limit, by the
+fifth moment estimate in \cite{Moments}. The next lemma gives a single grid
+valid simultaneously for all the times we keep.
+
+\begin{lemma}\label{energy:one-grid}
+Fix \(0<\epsilon<1/100\) and \(\theta>0\). For all sufficiently
+small fixed \(\delta>0\) and all sufficiently large \(N\), suppose
+\eqref{energy:tail-condition} holds and \(e_X<\delta^3\). Then there
+is a positive integer \(g\) such that for uniform \(h\bmod g\),
+with \(q_v=g/\gcd(g,v)\),
+\begin{equation}\label{energy:grid-bound}
+ \mathbb P_h\left\{
+     \#\{v\in X:v\le Ng/\epsilon,\ q_v\mid h\}\ge\delta N/2
+             \right\}
+      \ge \frac{(1-2\epsilon-\theta)(1/2-3\epsilon)}2 .
+\end{equation}
+The grid may depend on the table, on the prescribed subset \(X\),
+and on \(\epsilon\).
+\end{lemma}
+
+\begin{proof}
+We can decrease \(\theta\) to assume \(0<\theta<1/2\).
+Let \(m=\lceil(1/2+\delta/2)N\rceil\). If \(Z\ge(1/2+\delta)N\)
+but no centre has \(m\) hits, the inequality
+\(\sum_c m_c^2\le(m-1)Z\) for \(U=W\) gives
+\[
+    \mathcal D_W\ge Z(Z-m+1)\ge\delta N^2/4 .
+\]
+Input (ii) at \(M=\lfloor N/2\rfloor\), \(\xi=1/2\), bounds the
+measure of these times by \(O(\delta^{-1}N^{-5/2})\). For any fixed
+\(\epsilon'>0\), input (i) and Markov's inequality give
+\[
+ N^2\mathbb P\{Z_X\ge\epsilon' N\}
+    \ll (\epsilon')^{-5}\frac{|X|E_+(X)}{N^4}
+    \le (\epsilon')^{-5} e_X .
+\]
+It follows that for
+\(\delta\) small enough in terms of \(\epsilon',\theta\), and
+then \(N\) large enough, there is a set of times of measure at least
+\((1-\theta)/N^2\) on which some centre has at least \(m\) hits
+and \(Z_X<\epsilon'N\). At the chosen centre at least
+\((1/2-\epsilon')N\) of the hits belong to \(Y\).
+
+First take \(\epsilon'=\epsilon\). Apply input (iii) to \(Y\)
+with \(\alpha=1/2-\epsilon\), \(\beta=1/2-2\epsilon\), \(c_0=1/2\).
+This supplies \(K=K(\epsilon)\) and an integer \(D\) such that
+\[
+       U=Y\cap D[KN],\qquad |U|\ge(1/2-2\epsilon)N .
+\]
+Now take \(\epsilon'=\epsilon/(1+\lceil4K\rceil)\) in the preceding
+time estimate. Both estimates hold once we require \(\delta\) to
+be sufficiently small and then \(N\) sufficiently large. In
+particular the choice of \(K\) precedes this restriction on
+\(\delta\).
+
+Consider all \(d\ge1\) dividing at least \((1/2-\epsilon')N\)
+members of \(Y\). Each misses at most \(\epsilon'N\) members of
+\(Y\) since \(|Y|\le N/2\). For \(y\in U\) we have
+\[
+     d\mid y\quad\Longleftrightarrow\quad
+     q(d)\mid y/D,\qquad q(d)=d/\gcd(d,D).
+\]
+At least \((1/2-2\epsilon-\epsilon')N\) distinct integers \(y/D\)
+in \([1,KN]\) are multiples of \(q(d)\). Thus \(q(d)\le4K\).
+Put \(g=D\operatorname{lcm}_d q(d)\), so all these \(d\) divide \(g\).
+For a fixed \(q(d)\) the missed subset of \(U\) is the same for
+every corresponding \(d\). We therefore lose at most
+\(\lceil4K\rceil\epsilon'N\) entries of \(U\) on requiring divisibility
+by \(g\).
+
+For every time in the set just obtained, the reduced denominator
+of the chosen centre is one of these \(d\), so the centre is
+\(h/g\bmod1\) for some \(h\). The number of hits at this centre
+which are multiples of \(g\) is at least
+\[
+    (1/2-2\epsilon-\lceil4K\rceil\epsilon'-\epsilon')N
+                         =(1/2-3\epsilon)N.
+\]
+Here the last subtraction intersects the surviving subset of \(U\)
+with the \(Y\)-hits at that centre. The largest of these distinct
+multiples is at least \((1/2-3\epsilon)Ng\). Hence
+\[
+                   \|t-h/g\|\le \frac{1}{(1/2-3\epsilon)gN^2}.
+\]
+Remove the neighbourhoods of radius \(\epsilon/(gN^2)\) about
+all \(g\) grid points. The cost is at most \(2\epsilon/N^2\).
+Now every speed hitting at the chosen centre is at most
+\(Ng/\epsilon\), since its own arc has radius \(1/(Nv)\).
+There are at least \(m-|Y|\ge\delta N/2\) such speeds in \(X\).
+For each of them \(vh/g\) is integral, equivalently \(q_v\mid h\).
+The remaining measure is at least \((1-\theta-2\epsilon)/N^2\).
+Each successful \(h\) accounts for at most
+\(2/((1/2-3\epsilon)gN^2)\) of this measure. Dividing by this
+length and by \(g\) proves \eqref{energy:grid-bound}.
+\end{proof}
+
+\subsection{The number of prime divisors of a grid index}
+\label{energy:normal}
+
+For any \(G\ge1\) and uniform \(h\bmod G\) put
+\[
+                  H_G(h)=\sum_{p\mid G}\mathbf 1_{\{p\mid h\}} .
+\]
+The indicators are independent by the Chinese remainder theorem.
+Thus \(\mathbb E H_G=L_G\) and
+\(\operatorname{Var}H_G=L_G-\sum_{p\mid G}p^{-2}\).
+
+\begin{lemma}\label{energy:quantile}
+With \(z\) as in \eqref{energy:parameters}, for every fixed \(\rho>0\)
+there are constants \(c_\rho,C_\rho>0\) such that for every \(G\),
+\begin{equation}\label{energy:upper-quantile}
+ \mathbb P_h\{H_G>L_G+(z+\rho)\sqrt{L_G}+C_\rho\}
+                 \le 1/4-c_\rho .
+\end{equation}
+For fixed \(\tau>0\), set
+\[
+ S_h(\tau,G)=
+   \sum_{p\mid\gcd(G,h)}\log\big(1+\tau(1-1/p)\big).
+\]
+As \(L_G\to\infty\) along any sequence of moduli,
+\begin{equation}\label{energy:lower-quantile}
+ \mathbb P_h\{ S_h(\tau,G)
+      \ge \log(1+\tau)(L_G+(z-\rho)\sqrt{L_G})\}
+          \longrightarrow 1-\Phi(z-\rho)>1/4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(L_G\to\infty\) the normalized count
+\((H_G-L_G)/\sqrt{L_G}\) tends in distribution to the standard
+normal. To see this directly, fix a real frequency \(t\), put
+\(s=t/\sqrt{L_G}\), and expand the logarithm of the characteristic
+function using the branch at one. This gives
+\[
+ \begin{aligned}
+ \sum_{p\mid G}\left(\log(1+(e^{is}-1)/p)-is/p\right)
+ &= -\frac{s^2}{2}\sum_{p\mid G}\frac{1-1/p}{p}
+                        +O(|s|^3 L_G)\\
+ &\longrightarrow -t^2/2 .
+ \end{aligned}
+\]
+For completeness, add an independent centred normal variable of
+variance \(\sigma^2>0\) to the normalized count. By the Gaussian
+Fourier formula and dominated convergence with majorant
+\(\exp(-\sigma^2t^2/2)\), the resulting densities converge uniformly
+on bounded intervals to the centred normal density of variance
+\(1+\sigma^2\). The second moments are bounded, so Chebyshev's
+inequality controls the tails. The probability that the added
+variable has absolute value greater than \(\sqrt{\sigma}\) is at
+most \(\sigma\). Bounding the original distribution function at
+\(u\) by the smoothed ones at \(u\pm\sqrt{\sigma}\), with these
+errors, and letting \(\sigma\) decrease to zero proves the assertion.
+
+Since the convergence holds along every sequence with \(L_G\to\infty\)
+and \(1-\Phi(z+\rho)<1/4\), the inequality
+\eqref{energy:upper-quantile} holds with \(C_\rho=0\) and some
+positive gap for all sufficiently large \(L_G\). For bounded
+\(L_G\) enlarge \(C_\rho\) using
+\(\operatorname{Var}H_G\le L_G\), including \(G=1\).
+Finally
+\[
+ S_h(\tau,G)=H_G\log(1+\tau)
+        +O_\tau\left(\sum_{p\mid\gcd(G,h)}1/p\right).
+\]
+The sum in the error has expectation at most \(\sum_p p^{-2}\).
+After division by \(\sqrt{L_G}\) the error tends to zero in
+probability. The normal limit and continuity of \(\Phi\) now give
+\eqref{energy:lower-quantile}.
+\end{proof}
+
+\subsection{The upper bound at fixed probability}\label{energy:tilt}
+
+\begin{proof}[Proof of \eqref{energy:tail-upper}]
+Assume \(e_X<\delta^3\), as the complementary case was dealt with
+above. Choose \(0<\rho<z\) so that \(4\rho\log a<\eta/2\).
+With \(c_\rho\) from Lemma~\ref{energy:quantile}, take
+\(\epsilon,\theta>0\) small enough that the right side of
+\eqref{energy:grid-bound} is at least \(1/4-c_\rho/4\).
+Apply Lemma~\ref{energy:one-grid} to get \(g\) and the grid indices
+counted there. This fixes \(\rho,\epsilon,\theta\) and the auxiliary
+constants of that lemma before we take \(\delta\) small and \(N\)
+large.
+
+Use \(R=\delta^{-2}\) and \(G\) from \eqref{energy:truncation}.
+The image of uniform \(h\bmod g\) modulo \(G\) is uniform since
+\(G\mid g\). The expected number of \(v\in X\) with \(q_v>R\) and
+\(q_v\mid h\) is at most \(N/R\), because each such divisibility
+event has probability \(1/q_v\). The probability that more than
+\(\delta N/4\) such speeds occur is at most \(4\delta\). Set
+\[
+ \mathcal X=\{v\in X:v\le Ng/\epsilon,\ q_v\le R\},\qquad
+ T=L_G+(z+\rho)\sqrt{L_G}+C_\rho .
+\]
+By \eqref{energy:upper-quantile}, the proportion of grid indices
+in \eqref{energy:grid-bound} left after imposing \(H_G\le T\)
+and discarding indices with more than \(\delta N/4\) large
+denominators is at least
+\[
+     (1/4-c_\rho/4)-(1/4-c_\rho)-4\delta\ge c_\rho/2
+               \qquad(\delta\le c_\rho/16).
+\]
+Each remaining index has at least \(\delta N/4\) speeds from
+\(\mathcal X\) with \(q_v\mid h\). This uses no independence
+between success on the grid and the restrictions just imposed.
+
+For \(0<\lambda<1\), the inequality
+\(\mathbf 1_{\{H_G\le T\}}\le\lambda^{H_G-T}\) gives
+\begin{equation}\label{energy:tilt-start}
+ \begin{aligned}
+ \frac{c_\rho}{8}\delta N
+ &\le \sum_{v\in\mathcal X}\mathbb P_h\{q_v\mid h,\ H_G\le T\}\\
+ &\le \lambda^{-T}\sum_{v\in\mathcal X}
+                 \mathbb E_h\big[\mathbf 1_{\{q_v\mid h\}}\lambda^{H_G}\big].
+ \end{aligned}
+\end{equation}
+For each \(p^j\parallel q_v\), the restriction \(p^j\mid h\)
+contributes \(\lambda p^{-j}\) to the expectation. The power \(j\)
+affects the probability, while \(p\) enters \(H_G\) only once.
+Every \(p\mid G\) with \(p\nmid q_v\) contributes
+\(1-(1-\lambda)/p\). Independence across primes gives
+\[
+ \mathbb E_h\big[\mathbf 1_{\{q_v\mid h\}}\lambda^{H_G}\big]
+   = w_\lambda(vG/g)\prod_{p\mid G}\big(1-(1-\lambda)/p\big).
+\]
+Thus the sum over speeds uses the weight \eqref{energy:weight}
+from Lemma~\ref{energy:fourier}, times the displayed product. Apply that
+lemma with \(M=N/\epsilon\), take fourth powers in
+\eqref{energy:tilt-start}, and use \(\log(1-x)\le-x\). Since
+\((1+M)E_+(X)\ll_\epsilon N^4 e_X\), we obtain
+\begin{align}
+ \log(\delta^4/e_X)
+ &\le [D_\lambda-4(1-\lambda)-4\log\lambda]L_G \notag\\
+ &\quad{}-4(T-L_G)\log\lambda+O_{\rho,\epsilon,\lambda}(1).
+        \label{energy:tilt-log}
+\end{align}
+The coefficient of \(L_G\) in brackets is
+\[
+                 3(1+\lambda)^{4/3}-7-4\log\lambda .
+\]
+Its derivative \(4(1+\lambda)^{1/3}-4/\lambda\) changes from
+negative to positive at \(\lambda=1/a\), since \(1+1/a=a^3\).
+The value there is \(3a^4-7+4\log a=\gamma\). Substitution in
+\eqref{energy:tilt-log} yields
+\[
+   \log(\delta^4/e_X)
+     \le\gamma L_G+4(z+\rho)\log a\sqrt{L_G}+O_{\rho,\epsilon}(1).
+\]
+By \eqref{energy:prime-sums},
+\(L_G\le\log\log(2R)+O(1)\le L_0+O(1)\). Both coefficients on the
+right are positive. The choice of \(\rho\) now gives
+\eqref{energy:tail-upper} for sufficiently small \(\delta\), with
+\(N\) subsequently large enough for Lemma~\ref{energy:one-grid}.
+\end{proof}
+
+\subsection{Attaining both terms with integer speeds}
+\label{energy:attainment}
+
+\begin{proof}[Proof of \eqref{energy:tail-lower}]
+Choose \(0<\rho<z\) with \(4\rho\log a<\eta/2\), and this time take
+\(\tau=a-1\in(0,1)\) in Lemma~\ref{energy:construction}. By
+\eqref{energy:lower-quantile} there exists \(c>0\) such that
+for every \(g\) with \(L_g\) sufficiently large,
+\begin{equation}\label{energy:lower-grid}
+ \mathbb P_h\{S_h(\tau,g)\ge
+       (\log a)(L_g+(z-\rho)\sqrt{L_g})\}>1/4+c .
+\end{equation}
+Fix an integer \(B>4/c\). Given sufficiently small \(\delta>0\),
+put
+\[
+ \begin{aligned}
+ P&=\lfloor\delta^{-1/(2B)}\rfloor,\qquad
+ g=\prod_{p\le P}p,\qquad L=L_g,\\
+ s_*&=(\log a)(L+(z-\rho)\sqrt L),\qquad
+ b=8\delta\exp(-s_*).
+ \end{aligned}
+\]
+By \eqref{energy:prime-sums}, \(L=L_0+O_B(1)\) as
+\(\delta\downarrow0\). We have \(bP^B\le8\sqrt{\delta}\), so we
+can require \(bP^B\le1/16\), \(s_*\ge\log 2\), and
+\eqref{energy:lower-grid} by taking \(\delta\) small enough.
+With these parameters fixed, take any sufficiently large even \(N\)
+and the sets \(X_0\subseteq X\), \(Y\) of
+Lemma~\ref{energy:construction}. In particular \(m=N/2\).
+
+For uniform \(h\bmod g\), squarefreeness and
+\eqref{energy:prime-sums} give
+\[
+       \mathbb E_h\log\gcd(g,h)
+              =\sum_{p\le P}\frac{\log p}{p}\le2\log P.
+\]
+The fraction of indices with \(\gcd(g,h)>P^B\) is therefore at most
+\(2/B<c/2\). After removing these indices from
+\eqref{energy:lower-grid}, a proportion greater than \(1/4+c/2\)
+remains. For each of them every nontrivial divisor of \(\gcd(g,h)\)
+is allowed in \eqref{energy:counts}. The number of speeds from
+\(X_0\) with \(vh/g\in\mathbb Z\) is at least
+\begin{align*}
+ \frac{mb}{2}\sum_{\substack{q\mid\gcd(g,h)\\q>1}}
+               \frac{\varphi(q)\tau^{\omega(q)}}q
+ &=\frac{mb}{2}\left(
+       \prod_{p\mid\gcd(g,h)}(1+\tau(1-1/p))-1\right)\\
+ &\ge\frac{mb}{2}\big(\exp(s_*)-1\big)\\
+ &=2\delta N(1-\exp(-s_*))\ge\delta N .
+\end{align*}
+The subtraction of one removes the class \(q=1\). In \([1,mg]\)
+this class consists precisely of the speeds in \(Y\).
+All \(m\) speeds in \(Y\) hit at \(h/g\) as well.
+All the speeds just counted are at most \(mg\), so the same list
+hits throughout the arc of radius \(1/(Nmg)\) around \(h/g\).
+These arcs are disjoint for different indices, since their length
+is \(4/(gN^2)<1/g\). Their total measure exceeds
+\((1/4+c/2)\,4/N^2\), proving \eqref{energy:tail-condition}.
+
+Finally \eqref{energy:example-bound} and \(b=8\delta\exp(-s_*)\)
+give
+\begin{align*}
+ \log(\delta^4/e_X)
+ &\ge 4s_*-B_\tau L-O_\tau(1)\\
+ &= (4\log a-B_\tau)L+4(z-\rho)\log a\sqrt L-O_\tau(1).
+\end{align*}
+At \(\tau=a-1\),
+\[
+        4\log a-B_\tau
+         =4\log a-\big(a^4-1-4(a-1)\big)
+         =3a-4+4\log a=\gamma .
+\]
+Replacing \(L\) by \(L_0+O_B(1)\) and using
+\(4\rho\log a<\eta/2\) proves \eqref{energy:tail-lower}.
+\end{proof}
+
+The two estimates concern arbitrary integer sets. In particular,
+\eqref{energy:tail-condition} is a hypothesis on the upper tail of
+the actual hit count. The argument does not derive that hypothesis
+from a small probability of strict avoidance.

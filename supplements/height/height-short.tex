@@ -1,0 +1,507 @@
+\section{A first crossing at length three}\label{sec:short}
+
+\begin{proposition}\label{short:three-step}
+In the setting of Section~\ref{sec:extraction}, suppose that each
+triple has a designated pair of reduced height at least
+\(N^{2+\gamma-o(1)}\), with \(\gamma>1/5\) fixed.  In a saturated
+class with \(w\le 1/2\), the first crossing for a maximal
+\(\theta\) anchor as in Proposition~\ref{ext:first} cannot occur
+at length \(m=3\).
+\end{proposition}
+
+We use the hypotheses on the original triples throughout.  There are
+\(n\le N\) distinct positive integer relative speeds with a common
+starting point and maximum at most \(N^C\) after division by the
+common divisor.  Each weighted ordered triple has one specified
+primitive relation, with all entries nonzero and maximum norm between
+\(N^\kappa\) and \(N^{1+o(1)}\), for fixed \(C,\kappa>0\).
+Its nonnegative weight is supported on simultaneous closed hits
+\(\|it\|\le 1/N\) with three distinct centres, at which the relation
+annihilates both the speeds and the actual nearest integers.
+After fixing any two slots and their row indices, the sum of the
+completion weights is at most \(N^{o(1)}\) pointwise.  The integrals
+multiplied by \(N^2\) lie in one dyadic interval of size
+\(N^{-w+o(1)}\) and sum to at least \(N^{2-o(1)}\).  Reduced height
+of a pair \(i,j\) means \(\max(i,j)/\gcd(i,j)\).
+
+We prove the proposition by contradiction.  The idea is to join
+several paths at a common root.  A path of length one provides a
+modulus for testing the products on the paths of length two.  This
+test will control the height of a logarithmic gradient even though
+the paths have different lengths.
+
+\subsection{Choosing an anchor that attains the maximum}
+
+Assume \(m=3\).  Proposition~\ref{ext:first} gives
+\[
+             w\ge (1+\gamma)/3>2/5,\qquad \gamma\le 1/2 .
+\]
+Write \(s_i,\rho_i\) for the exponents of \(X_i,|r_i|\).
+Since \(\sum_i r_iX_i=0\), at least two slots attain
+\(U_*=\max_i(s_i+\rho_i)\).  Call two such slots \(x,y\), ordered
+so that
+\[
+       r=\iota_{yx}\ge s=\iota_{xy},\qquad p=\iota_{zx}.
+\]
+We take \(x\) as the new anchor.  The path and reduced-height
+estimates \eqref{ext:path} and \eqref{ext:anchor} hold for every
+anchor, even if \(\theta_x\) is no longer maximal.
+By \eqref{ext:pair-sum}, \(r+s\ge w\), so \(r\ge w/2>1-2w\).
+
+For this anchor, \eqref{ext:gains} gives
+\[
+       G_y=w-(\iota_{xz}-r)_+\ge r,\qquad
+       G_z=w-(s-p)_+ .
+\]
+If \(A_3=w+G_y+G_z\le 1\), then \(s>p\) and
+\(p\le 1-2w-r+s\le 1-2w\).  A path with internal vertices on
+sides \(y,z,y\) has
+\[
+          A_4\ge 2w+2r-s+p\ge 2w+r>1.
+\]
+Put \(\ell=\theta_y+\theta_z\le 2w-r-p\).  Applying
+\eqref{ext:anchor} and \eqref{ext:path} gives
+\[
+ 2+\gamma-2w+r+p
+ \le S_x\le 1+4(r+p)-A_4\le 1-2w+2r+s+3p .
+\]
+Consequently
+\[
+    1+\gamma\le r+s+2p\le 2-2w\le 2-2(1+\gamma)/3 ,
+\]
+which would give \(\gamma\le 1/5\).  Thus \(A_3>1\) at an anchor
+with \(S_x=U_*-\rho_x=s_x\).  We may prune the graphs anew for
+this anchor in the same exponent class.
+
+Relabel the other two slots so that
+\[
+ a=\iota_{zx}\ge b=\iota_{yx},\qquad
+ I=a+b,\qquad d=2w-I,\qquad f=w-a .
+\]
+Here \(d\) measures the deficit from \(2w\).
+We have \(0\le f\le d/2\), \(b=w-d+f\) and \(0\le\ell\le d\).
+Write \(S=S_x=s_x\).  As \(G_y+G_z\ge I\), the three-step
+estimate yields
+\begin{equation}\label{short:anchor}
+   2+\gamma-\ell\le S\le 1+3I-w-G_y-G_z\le 1+3w-2d .
+\end{equation}
+In particular,
+\begin{equation}\label{short:ranges}
+\begin{aligned}
+ 3w&\ge 1+\gamma+2d-\ell\ge 1+\gamma+d,\\
+ b&\ge 1+\gamma-2w\ge\gamma,\qquad
+ S-2I\ge 2+\gamma-4w+d>0 .
+\end{aligned}
+\end{equation}
+The equality \(S=s_x\) is useful here because \(S\) is now the
+exponent of the integer modulus itself.
+
+\subsection{Trees and multiplicity on the original rows}
+
+Use the graphs of Lemma~\ref{ext:graphs}.  For each anchor row
+\(x\), the divisor \(d_0=\gcd(r_y,r_z)=N^{o(1)}\) is fixed, and
+\(q=X_x/d_0=N^{S+o(1)}\).  We recall \eqref{ext:units} for an
+oriented edge from \(i\) to \(j\).  With \(e_i=\gcd(D_{ix},d_0)\),
+\[
+ V_i=X_iD_{ix}/e_i,\qquad
+ c_i=(r_i/D_{ix})e_i/d_0,\qquad
+ R(i\to j)=-c_i/c_j\equiv V_j/V_i\pmod q .
+\]
+All factors \(V_i,c_i\) are units modulo \(q\), including for
+composite \(q\).  The vertex and the anchor determine \(V_i\).
+Each incidence of an edge with a vertex has its own \(c_i\),
+of absolute value \(N^{a+o(1)}\) on side \(z\) and \(N^{b+o(1)}\)
+on side \(y\).  Each edge has an actual simultaneous hit as a
+witness.  The times of these hits may differ among the edges.
+
+We will use the following consequence of \eqref{ext:divisibility}.
+Given the anchor, the starting vertex \(i\) and the arriving factor
+\(c_j\), the number of possible rows \(j\) is at most
+\begin{equation}\label{short:recover}
+                         N^{w+o(1)}/|c_j| .
+\end{equation}
+Indeed \(c_j\mid r_j\), and \(r_j\) divides the nonzero integer
+\((xm_i-im_x)/\gcd(x,i)\) formed from the nearest integers at the
+hit.  The divisibility bound for the sum of the normalized
+integrals, divided by the lower edge weight, gives
+\eqref{short:recover}.  In particular the exponent for recovering
+a vertex on side \(z\) is \(f\), and on side \(y\) it is \(w-b\).
+
+In the rest of this section \(k\in\{2,3\}\) counts the long arms.
+Use a root \(y\), one short arm
+\(z_0,y\), and \(k\) long arms \(y_i,z_i,y\), \(1\le i\le k\).
+Read each arm towards the root and set
+\begin{equation}\label{short:arms}
+ T_0=R(z_0\to y),\qquad
+ T_i=R(y_i\to z_i)R(z_i\to y)\quad (1\le i\le k).
+\end{equation}
+Write \(T_i=A_i/B_i\) by multiplying the signed edge fractions
+without cancellation and put \(P_i=A_iB_i\).  Thus
+\begin{equation}\label{short:products}
+\begin{aligned}
+ |A_0|&=N^{a+o(1)}, & |B_0|&=N^{b+o(1)}, & |P_0|&=N^{I+o(1)},\\
+ |A_i|&=N^{I+o(1)}, & |B_i|&=N^{I+o(1)}, & |P_i|&=N^{2I+o(1)}
+                      \quad (i>0).
+\end{aligned}
+\end{equation}
+Each \(T_i\) reduces modulo \(q\) to \(V_y\) divided by the
+corresponding leaf value.  Hence, after fixing the anchor and all
+leaves, every ratio \(T_i/T_j\) has a fixed unit residue modulo
+\(q\), even while the root varies.
+
+By Lemma~\ref{ext:trees} we can require that the \(2+4k\) factors
+on the tree have pairwise gcds at most \(N^{o(1)}\).  There are
+at least \(N^{2-o(1)}\) choices of \((x,y)\), by the edge count
+and the maximum degree.  First extend to \(z_0,z_1,\ldots,z_k\)
+and then to the \(k\) outer vertices \(y_i\), with at least
+\(N^{w-o(1)}\) choices at every step.  We shall show below that the
+additional restriction on products preserves the lower bound
+\(N^{2+(2k+1)w-o(1)}\) for the total number of trees.  Fixing
+\(x,z_0,y_1,\ldots,y_k\) by averaging then leaves at least
+\(N^{m_k-o(1)}\) tuples of actual internal rows
+\((y,z_1,\ldots,z_k)\), where we use the local notation
+\begin{equation}\label{short:masses}
+ m_k=(2k+1)w-k,\qquad M_k=d+(k-1)f,\qquad \mu_k=m_k-M_k .
+\end{equation}
+Indeed, there are at most \(N^{k+2}\) choices of the fixed rows,
+and the full list of rows determines all the edges and relations.
+
+\begin{lemma}\label{short:multiplicity}
+For any \(i\ne j\), each rational value of \(T_i/T_j\) occurs
+on at most \(N^{M_k+o(1)}\) of these internal tuples.
+\end{lemma}
+
+\begin{proof}
+The product along the path from leaf \(i\) to leaf \(j\) equals
+\(T_i/T_j\), since reversing an edge inverts its ratio.  The two
+incidences at the root belong to different edges.  The pairwise
+gcd condition thus bounds the total cancellation by \(N^{o(1)}\).
+There are at most \(N^{o(1)}\) ways to restore the cancelling
+factor and factor both integers, with signs, into the fixed number
+of incidence factors in path order.  This uses the divisor bound
+for integers of polynomial size.
+
+For a short and a long arm, traverse \(z_0,y,z_i,y_i\).  Recovering
+\(y,z_i\) by \eqref{short:recover} costs exponent
+\((w-b)+f=d\).  For two long arms the path
+\(y_i,z_i,y,z_j,y_j\) costs \(f+(w-b)+f=d+f\).
+In both cases the root is now known.  For each remaining long arm
+the residue \(V_y/V_{y_i}\) determines \(T_i\) as a rational number.
+In fact the cross difference of two candidates is divisible by
+\(q\) and is at most \(N^{2I+o(1)}=o(q)\) in absolute value,
+by \eqref{short:ranges} and \eqref{short:products}.  Factoring its
+numerator and denominator as above and starting at \(y_i\) costs a
+further \(f\) for \(z_i\).  The short arm is determined once its
+two ends are known.  The two totals are \(d+(k-1)f\) and
+\(d+f+(k-2)f\), as claimed.
+\end{proof}
+
+\subsection{Testing the products before fixing the leaves}
+
+\begin{lemma}\label{short:screen}
+Choose a fixed \(\tau\) in the range
+\begin{equation}\label{short:tau}
+       0<\tau<3b/4\quad(k=2),\qquad 0<\tau<b/3\quad(k=3).
+\end{equation}
+We can retain at least \(N^{2+(2k+1)w-o(1)}\) trees such that,
+for every \(u\in\mathbb Z^{k+1}\setminus\{0\}\),
+\begin{equation}\label{short:test}
+    \sum_{i=0}^k u_iP_i=0
+       \quad\Longrightarrow\quad
+    \max_{0\le i\le k}|u_iP_i|>N^{2I+\tau}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix the anchor, root, short arm and the \(k\) edges joining the
+root to the \(z_i\).  Put \(D=|P_0|\).  Write \(P_i=L_i Z_i\)
+for \(i>0\), with \(L_i\) the product of the two signed factors on
+the edge at the root and \(Z_i\) the corresponding product on the
+edge to the outer leaf.  Thus the \(L_i\) are fixed and
+\[
+           D,\ |L_i|,\ |Z_i|=N^{I+o(1)},\qquad I\ge 2b .
+\]
+For each \(i\), list the choices of the outer row \(y_i\) in the
+neighbourhood of \(z_i\) that pass the gcd and distinctness tests
+against the fixed part of the tree.  Each list has size
+\(N^{w+o(1)}\).  In particular \(\gcd(L_iZ_i,D)\le N^{o(1)}\).
+An integer value of \(Z_i\) occurs at most \(N^{w-b+o(1)}\) times.
+Indeed, the factor at \(y_i\) is a signed divisor of that value,
+and each choice of this factor permits at most \(N^{w-b+o(1)}\)
+rows by \eqref{short:recover}.
+
+For \(v\in\mathbb Z\setminus\{0\}\) and any residue \(t\), the
+proportion of entries of this list satisfying \(vP_i\equiv t\pmod D\)
+is at most
+\begin{equation}\label{short:residues}
+                       \gcd(v,D)\,N^{-b+o(1)} .
+\end{equation}
+In fact \(Z_i\) lies in at most one class modulo
+\(D/\gcd(vL_i,D)\).  Since \(\gcd(L_i,D)\le N^{o(1)}\) and
+\(|Z_i|\le D N^{o(1)}\), there are at most
+\(\gcd(v,D)N^{o(1)}\) possible integer values of \(Z_i\).
+This use of the range of the last edge is important because the
+whole product \(P_i\) has twice its exponent.
+
+If \eqref{short:test} fails, at least one of \(u_1,\ldots,u_k\)
+is nonzero.  By \eqref{short:products} a necessary condition is
+\begin{equation}\label{short:mod}
+       \sum_{i=1}^k u_iP_i\equiv0\pmod D,\qquad
+       0<\max_{i>0}|u_i|\le H=N^{\tau+o(1)} .
+\end{equation}
+The modulus eliminates \(u_0\), which could be much larger.
+For \(k=3\) choose a nonzero position \(j\), enumerate the other
+coefficients and fix the other list entries.  Apply
+\eqref{short:residues} and sum over the nonzero coefficient using
+\[
+       \sum_{1\le v\le H}\gcd(v,D)
+             \le H\sum_{d'\mid D}1=H N^{o(1)} .
+\]
+The proportion of bad tuples in the Cartesian product is at most
+\(N^{3\tau-b+o(1)}\).  For \(k=2\), a single nonzero coefficient
+in \eqref{short:mod} would be a multiple of
+\(D/\gcd(P_i,D)=N^{I+o(1)}\), which is impossible.  With two
+nonzero coefficients, apply Lemma~\ref{top:two-lists} to the two
+lists of products \(P_i\), indexed by the original choices of
+\(y_i\), taking all labels eligible.  Its hypotheses hold by
+\eqref{short:residues}, the gcd bound with \(D\), and \(I\ge 2b\).
+It bounds the proportion by \(N^{\tau-3b/4+o(1)}\).
+
+Both estimates save a fixed power of \(N\), uniformly in the
+fixed part of the tree.  The successive extensions of
+Lemma~\ref{ext:trees} give at least \(N^{kw-o(1)}\) choices of the
+outer rows that also satisfy all tests between the different arms.
+We can subtract the entire bad set in the Cartesian product from
+this lower bound.  This proves the assertion before averaging over
+the leaves and requires no independence of the tests between arms.
+\end{proof}
+
+\subsection{Two projections with unequal products}
+
+Fix the anchor and the leaves by averaging after
+Lemma~\ref{short:screen}.  Each of the resulting internal tuples
+is an index in the list to which we apply the projection criterion.
+
+\begin{lemma}\label{short:project}
+Suppose that \(\tau\) satisfies \eqref{short:tau} and that a fixed
+\(\delta\) satisfies
+\begin{equation}\label{short:conditions}
+  0<\delta<\mu_k,\qquad
+  kS+\delta>(2k+1)I,\qquad
+  (k-1)S+\delta>(2k-1)I-\tau .
+\end{equation}
+There is an index \(j\in\{1,\ldots,k\}\) such that the projection
+onto the \(k\) coordinates \((T_i)_{i\ne j}\) satisfies a nonzero
+homogeneous rational equation of bounded degree on at least
+\(N^{m_k-o(1)}\) original internal tuples.
+\end{lemma}
+
+\begin{proof}
+We use Corollary~\ref{jac:star}, derived from \eqref{jac:joint},
+with \(Q=S\), \(\omega=0\) and no excluded common primes
+(\(A=1\) in Proposition~\ref{jac:projection}).  In the corollary
+use \(k+1\) slots, indexed here from \(0\) to \(k\), with zero
+preceding equations in the first application and one in the
+second.  The rational coordinates \(t_i\) and the attached integer
+products \(R_i\) in the cost formula are respectively our \(T_i\)
+and \(P_i\) from \eqref{short:products}.  The two applications
+will use separate auxiliary moduli.
+
+\paragraph{Removal of the auxiliary modulus.}
+In either application choose one ratio \(U_{\rm aux}=T_i/T_{i'}\)
+in the target projection, \(i\ne i'\).  For an auxiliary integer
+\(P=N^{\delta+o(1)}\), partition the eligible indices by
+\(U_{\rm aux}\bmod P\).  An index is eligible if \(P\) is coprime to a
+specified nonzero integer of polynomial size attached to that
+index.  This integer always includes \(q\prod_i |P_i|\) as a
+factor, so all coordinate ratios are units modulo \(qP\).  For
+each projection, every ratio already has a common residue
+modulo \(q\) across the entire list.
+
+Once there is a uniform degree bound for the equation in each
+class, use the vector of monomials in the target ratios up to
+that degree.  Write \(R\) for its dimension.  Only now choose
+a fixed integer \(J\) large enough that
+\[
+                M_k+\delta+(4R+1)\delta/J<m_k .
+\]
+Use every product \(P\) of \(J\) distinct primes in
+\([N^{\delta/J},2N^{\delta/J}]\).
+By Lemma~\ref{short:multiplicity}, the multiplicity of \(U_{\rm aux}\)
+is at most \(N^{M_k+o(1)}\), even when the integers defining
+eligibility vary among indices with the same value of \(U_{\rm aux}\).
+Lemma~\ref{jac:erase} therefore gives a single equation on at
+least \(N^{m_k-o(1)}\) original indices.  Indeed, the exponent
+on the left of the last display bounds the exponent of the
+exceptional count.  Homogenizing in the common denominator
+coordinate of the projection gives its projective equation.
+
+\paragraph{First projection.}
+Use the \(k\) ratios \(T_i/T_0\), \(1\le i\le k\), with
+\(U_{\rm aux}=T_1/T_0\) and forbidden integer \(q\prod_i |P_i|\).
+There is no preceding equation.  At a finite place, a nonunit
+among these ratios requires some \(P_i\) to be divisible by
+the prime.  Thus the total cost of a column is bounded by
+\[
+               \sum_i\log|P_i|=\big((2k+1)I+o(1)\big)\log N .
+\]
+The first strict projection inequality in \eqref{short:conditions}
+gives a uniform degree bound in every eligible class.  Remove the
+auxiliary modulus as above and denote the resulting homogeneous
+equation by \(F(T)=0\).
+
+By Lemma~\ref{jac:gradient} we can choose \(F\) with integer
+coefficients of polynomial size and a fixed partial derivative
+nonzero on a positive fraction of the indices.  This may lower the
+degree of \(F\).  Among these indices keep a most frequent support
+\[
+        \mathcal A=\{i:G_i\ne0\},\qquad
+        G_i=T_i\,\partial_iF(T)
+\]
+of the logarithmic gradient.  At least \(N^{m_k-o(1)}\) indices
+remain.  The support is nonempty since all \(T_i\) are nonzero.
+Euler's identity gives \(\sum_iG_i=0\), so \(\mathcal A\)
+contains at least two indices.
+
+\paragraph{Second projection.}
+Choose \(j\in\mathcal A\) with \(j>0\) and omit \(j\).  There is a
+remaining long arm \(i_0\ne j\), and the auxiliary ratio is now
+\(U_{\rm aux}=T_{i_0}/T_0\).  Neither \(0\) nor \(i_0\) needs to be in
+\(\mathcal A\).  This choice keeps the short arm in the target
+even when \(F\) depends only on the long arms.  Enlarge the
+forbidden integer at each index by multiplying by the absolute
+numerators and denominators of all nonzero \(G_i\).  These have
+polynomial size.  In particular \(G_i/G_j\) is a unit at the
+auxiliary primes for \(i\in\mathcal A\).  No such restriction is
+imposed at the primes dividing \(q\).
+
+Here the available projections omit one \(i\in\mathcal A\) at
+a time, with logarithmic determinant ratio \(\pm G_i/G_j\).
+We spell out the exact cost \eqref{jac:exact} of
+Corollary~\ref{jac:cost} in this case.  At a finite place \(p\),
+the local maximum in \eqref{jac:local} is bounded below by
+\begin{align*}
+ &\max_{i\in\mathcal A}
+       \left(\log|G_i/G_j|_p+\sum_{r\ne i}\log|P_r|_p\right)\\
+ &\hspace{12mm}=\sum_r\log|P_r|_p+
+       \log\max_{i\in\mathcal A}|G_i/P_i|_p-\log|G_j|_p .
+\end{align*}
+Indeed a nonunit in a retained ratio forces a prime divisor
+of a retained product.  At infinity the contribution is
+\(\log\max_i|G_i|-\log|G_j|\).  Write \(G_i/P_i=c u_i\), with
+\(c\in\mathbb Q^\times\) and \(u\) a primitive integral vector
+including zeros at the inactive positions.  At every finite
+place \(\max_i|u_i|_p=1\).  Summing and using the product formula
+for \(c\) and \(G_j\) gives the lower bound
+\begin{equation}\label{short:cost}
+       -\sum_i\log|P_i|+\log\max_i|u_iP_i|
+          \ \ge\ \big(-(2k-1)I+\tau-o(1)\big)\log N .
+\end{equation}
+The inequality follows from \(\sum_i u_iP_i=0\) and
+\eqref{short:test}.  The archimedean maximum in this formula
+retains the individual products, which is essential when one
+of the arms is shorter.
+
+The projection now has \(k-1\) free ratios.  By the last
+inequality of \eqref{short:conditions}, Corollary~\ref{jac:star}
+gives a uniform degree bound on this projection in each eligible
+class.  The bound may depend on the first degree and coefficient
+height bounds.  Applying the removal step afresh with the new
+ratio and new forbidden integers proves the lemma.
+\end{proof}
+
+\subsection{Choosing the number of long arms}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{short:three-step}]
+We first test the exponents for \(k=2\).  From \eqref{short:ranges},
+\(f\le d/2\) and \(\ell\le d\) we obtain
+\begin{align*}
+ \mu_2&=5w-2-d-f\ge (5\gamma-1)/3+d/6>0,\\
+ \mu_2+S-3I+3b/4
+     &\ge \gamma-w/4+5d/4-f/4-\ell
+       \ge \gamma-1/8+d/8>0 .
+\end{align*}
+If \(2S+\mu_2>5I\), choose \(\tau<3b/4\) and
+\(\delta<\mu_2\) sufficiently close to their upper endpoints.
+The strict inequalities in \eqref{short:conditions} hold, so
+Lemma~\ref{short:project} gives a nonzero homogeneous equation
+of bounded degree in two coordinates.  They are nonzero, and
+their ratio can take only boundedly many values.  By
+Lemma~\ref{short:multiplicity} the retained indices yield at
+least \(N^{\mu_2-o(1)}\) distinct values, a contradiction.
+
+Suppose then that \(2S+\mu_2\le 5I\), including equality.
+Since \(2S+\mu_2-5I\ge 2+2\gamma-5w+4d-f-2\ell\), we have
+\begin{equation}\label{short:large-w}
+                         5w\ge 2+2\gamma+3d/2 .
+\end{equation}
+Take \(k=3\) and start again from the graphs, with the same
+exponents.  Using \eqref{short:large-w} for the first bound and
+\(w\le1/2\) for the other two gives
+\begin{align*}
+ \mu_3&=7w-3-d-2f\ge (14\gamma-1)/5+d/10>0,\\
+ \mu_3+3S-7I
+   &\ge 3+3\gamma-7w+6d-2f-3\ell\\
+   &\ge 3\gamma-1/2+2d>0,\\
+ \mu_3+2S-5I+b/3
+   &\ge 1+2\gamma-8w/3+11d/3-5f/3-2\ell\\
+   &\ge 2\gamma-1/3+5d/6>0 .
+\end{align*}
+Thus we can take fixed positive \(\tau<b/3\), \(\delta<\mu_3\)
+close enough to the endpoints to apply Lemma~\ref{short:project}.
+After relabelling, its three retained coordinates are
+\(T_0,T_1,T_2\).  A homogeneous equation involving only two of
+them is already impossible by the same multiplicity argument.
+
+Put \(U=T_0/T_1\), \(W=T_0/T_2\).  Dividing by the appropriate
+power of \(T_0\) and clearing powers of \(U,W\) gives a nonzero
+polynomial equation of bounded degree in \(U,W\).
+Write \(U=P/F\), \(W=P'/F'\) in lowest terms with positive
+denominators.  Before reduction the two fractions are
+\[
+                 \frac{A_0B_1}{B_0A_1},\qquad
+                 \frac{A_0B_2}{B_0A_2}.
+\]
+The pairwise gcd condition on the incidence factors gives
+cancellation of size at most \(N^{o(1)}\) in each fraction.
+Also \(\gcd(B_1,B_2)\le N^{o(1)}\).  Hence, writing
+\(g=\gcd(P,P')\), we have
+\begin{equation}\label{short:direction-data}
+ \max(|P|,F,|P'|,F')\le N^{a+I+o(1)},\qquad
+ g=N^{a+o(1)},\qquad |P|/g=N^{I+o(1)} .
+\end{equation}
+Indeed all but a factor \(N^{o(1)}\) of \(|A_0|\) survives in
+both numerators.  The complementary factor has exponent
+\(I\ge a\).
+
+The residue of \(U\) is fixed and invertible modulo \(q\).
+Both auxiliary moduli have been removed.  Apply
+Lemma~\ref{long:directions} with centre zero, \(\omega=0\) and
+both side exponents equal to \(a+I\).  With
+\(B=2(a+I)-S\), the number of distinct \(U\) is at most
+\[
+                 N^{\max(0,B/2,B-a)+\epsilon}
+\]
+for every fixed \(\epsilon>0\) and all sufficiently large \(N\).
+By \eqref{short:anchor} and \eqref{short:large-w},
+\begin{align*}
+ 2\mu_3-B
+     &\ge 8w-4+\gamma-2f-\ell
+       \ge (21\gamma-4)/5+2d/5>0,\\
+ \mu_3-B+a
+     &\ge 2w-1+\gamma+d-f-\ell
+       \ge (9\gamma-1)/5+d/10>0 .
+\end{align*}
+Together with \(\mu_3>0\), these inequalities make the upper
+bound strictly smaller than the \(N^{\mu_3-o(1)}\) distinct
+values required by Lemma~\ref{short:multiplicity}, for a
+sufficiently small fixed \(\epsilon\).  This is the final
+contradiction.
+\end{proof}
+
+\begin{remark}\label{short:endpoint}
+The strict inequality \(\gamma>1/5\) enters already in the
+choice of anchor.  At the level of the exponent constraints,
+\(\gamma=1/5,\ w=2/5,\ d=f=\ell=0\) also gives \(\mu_2=0\),
+leaving no positive \(\delta\) for the first choice of tree.
+\end{remark}

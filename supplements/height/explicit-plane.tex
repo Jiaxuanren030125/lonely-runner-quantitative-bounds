@@ -1,0 +1,187 @@
+\section{A quantitative plane covering lemma}\label{exp:plane}
+
+We now allow the sizes of the entries, their multiplicities and
+the plane heights to vary on different scales. All exponents in
+this section refer to $N$. We retain all the slots of a tuple
+when recovering a box. This gives the divisor $r-3$ in the
+exponent for the number of boxes.
+
+\begin{proposition}\label{epl:cover}
+Fix $r\ge4$, $0\le b\le w$ and $0\le\eta<d$. Let
+$m\ge N^{w-o(1)}$ labels carry nonzero signed integers $T_i$ with
+\[
+ |T_i|=N^{d+o(1)},\qquad L:=\max_t\#\{i:T_i=t\}\le N^{w-b+o(1)} .
+\]
+Take $G=N^{o(1)}\ge1$ and $Y=N^{\eta+o(1)}\ge1$. Call an ordered
+$r$-tuple good if its labels are distinct, its values have pairwise
+gcds at most $G$, and its vector of values belongs to a rational
+linear two-plane of height at most $Y$. Height is the maximum
+absolute primitive integral Pl\"ucker coordinate. The plane may
+depend on the tuple. All exponent errors are uniform within the list.
+Put
+\begin{equation}\label{epl:loss}
+            \kappa=\frac{\max(0,2\eta-d,\eta-b)}{r-3}.
+\end{equation}
+If at least $m^rN^{-o(1)}$ ordered tuples are good, one box of the
+form \eqref{shp:box} contains the values at $mN^{-\kappa-o(1)}$ or
+more labels. If all but $o(m^r)$ ordered tuples are good, at most
+$N^{\kappa+o(1)}$ such boxes cover all but $o(m)$ labels.
+The boxes have nonzero integer generators $d_1,d_2$ and integer
+half-lengths $L_1,L_2\ge1$, with
+\begin{equation}\label{epl:bounds}
+ \begin{gathered}
+ (2L_1+1)(2L_2+1)\le N^{\eta+o(1)},\qquad
+ \max_i |d_i|L_i\le N^{d+o(1)},\qquad
+ \gcd(d_1,d_2)\le G .
+ \end{gathered}
+\end{equation}
+For every fixed $0\le\beta<d-\eta$ the parametrizations remain
+injective on multiplying both half-lengths by $N^\beta$.
+\end{proposition}
+
+\begin{proof}
+Choose one witness for every good tuple. As in
+Section~\ref{sec:sharp-plane}, every pair of coordinate functions
+on a witness is independent. Otherwise a ratio of two values would
+be a ratio of nonzero minors, of reduced height at most $Y$,
+whereas the gcd bound gives at least $N^{d-o(1)}$.
+
+\paragraph{The largest three-coordinate projection.}
+For each witness let $U$ be the largest height of a projection onto
+three coordinates. The primitive normal of such a projection is
+given by three minors up to signs and order, divided by their gcd.
+Choose a dyadic range $D/2<U\le D$ accounting for at least
+$m^rN^{-o(1)}$ tuples. Write $u=\log_N D$, so $u\le\eta+o(1)$.
+For three fixed values $x,y,z$ in these tuples the number of
+possible primitive normals of maximum norm at most $D$ is at most
+\begin{equation}\label{epl:normals}
+                      R=N^{(2u-d)_++o(1)} .
+\end{equation}
+Indeed the orthogonal lattice has covolume at least $N^{d-o(1)}$.
+The disk argument for \eqref{shp:normals} applies at radius
+$\sqrt3D$, including the case of only one primitive direction.
+
+We claim that the number of tuples in the range is at most
+\begin{equation}\label{epl:small}
+                         m^{r-1}LDR\,N^{o(1)} .
+\end{equation}
+Project onto the first four coordinates. All four triple projections
+have height at most $D$. We detail the changes to the proof of
+Lemma~\ref{shp:count}, since the multiplicity $L$ can now be large.
+Use the largest absolute minor on these four coordinates to choose
+the first two slots. Write the other coordinate functions as
+$p=(a_0,b_0)/q$ and $p'=(a',b')/c$ in lowest terms. As in
+\eqref{shp:large}, we can arrange
+\[
+            c\le q\le D,\qquad |b_0|\ge qN^{-o(1)}
+\]
+by the common size exponent of the values. Fix the first three
+labels and one of the at most $R$ normals. With $h=\gcd(q,c)$,
+$j=c/h$ and $t$ the least common denominator of $p'$ in the basis
+$e_1,p$, we have $t\mid c|b_0|$ and $t\le D$. The intersection in
+\eqref{shp:intersection} has covolume at least $|b_0|/(thG)$.
+Whenever a candidate exists it contains the independent vectors
+$e_1,p'$ in the unit square $[-1,1]^2$. Thus for fixed $c,t$ there
+are at most $N^{o(1)}Dh/q\le N^{o(1)}D/j$ candidate points.
+Each gives at most $L$ fourth labels. Enumerate $h\mid q$, sum
+over $j\le q/h$ and enumerate $t\mid c|b_0|$ for each $c=hj$.
+The divisor bounds and the harmonic sum cost $N^{o(1)}$.
+Allowing all permutations of the four slots and all choices in the
+remaining $r-4$ slots proves \eqref{epl:small}. Consequently
+\begin{equation}\label{epl:lower}
+              b\le u+(2u-d)_++o(1).
+\end{equation}
+
+\paragraph{One lattice for all remaining slots.}
+Return to the full witness. Move a triple attaining $U$ to the
+first three slots and put a largest absolute minor of this
+projection in slots $1,2$. Fixing the permutation and the first
+three labels leaves at least $m^{r-3}N^{-o(1)}$ distinct ordered
+completions. The primitive normal now has last coefficient of
+absolute value $U$. Hence $U$ divides the absolute primitive minor
+$M$ in slots $1,2$ of the full witness. After fixing this normal
+there are at most $2Y/D$ choices for $M$. By \eqref{epl:normals}
+we can fix both and retain at least
+\begin{equation}\label{epl:completions}
+             m^{r-3}N^{-\eta+u-(2u-d)_+-o(1)}
+\end{equation}
+completions. The full planes may still vary.
+
+With $x,y$ the first two values, put $F(\xi)=x\xi_1+y\xi_2$.
+Every remaining value equals $F(\xi)$ for some
+\[
+ \xi\in\Lambda_M=\{\xi\in M^{-1}\mathbb Z^2:F(\xi)\in\mathbb Z\},
+ \qquad |\xi_i|\le Y/M ,
+\]
+since the two coefficients are signed minors divided by $M$.
+When $Y/M$ is large, the common size of the values supplies
+an additional restriction. Apply the linear map
+\[
+                \mathcal A\xi=(F(\xi)/x,\,M\xi_2/Y).
+\]
+All candidates and both standard basis vectors have images in
+$[-R_0,R_0]^2$ for a common $R_0=N^{o(1)}\ge1$. Counting the image
+of $(a,c)\mapsto ax+cy$ modulo $M$ gives
+\[
+ \det\Lambda_M=\frac1{M\gcd(M,x,y)},\qquad
+ \Delta:=\det(\mathcal A\Lambda_M)=\frac1{Y\gcd(M,x,y)} .
+\]
+
+Use the reduced basis construction of Proposition~\ref{shp:main}
+on $\mathcal A\Lambda_M$. Write $\ell_1$ for the shortest length
+and $\ell_2=\Delta/\ell_1$ for the perpendicular component of the
+second vector, whose parallel component has length at most
+$\ell_1/2$. Then $\ell_2\ge\sqrt3\,\ell_1/2$ and both $\ell_i$
+are at most $\sqrt2R_0$ by the two independent standard basis images.
+Pull the basis back to $f_1,f_2$ in $\Lambda_M$. Reading the
+perpendicular and parallel components in turn shows that
+$L_i=\lceil3R_0/\ell_i\rceil$ and $d_i=F(f_i)$ give a box
+containing every remaining value. Its volume is
+$O(R_0^2/\Delta)$ and $|d_i|L_i\ll |x|R_0$. Since
+$F(\Lambda_M)=(\gcd(x,y)/M)\mathbb Z\cap\mathbb Z$,
+the generator gcd is $\gcd(x,y)/\gcd(M,x,y)\le G$.
+This proves \eqref{epl:bounds}. Every nonzero kernel vector in
+$\Lambda_M$ is an integral multiple of $(y,-x)/(M\gcd(x,y))$.
+Its image under $\mathcal A$ has length at least
+$|x|/(Y\gcd(x,y))\ge N^{d-\eta-o(1)}$. Differences in the enlarged
+parameter box have image length $O(N^\beta R_0)$, proving
+injectivity and, in particular, nonvanishing of both generators.
+
+If the box contains the values at $k$ labels, it accounts for at
+most $k^{r-3}$ completions. By \eqref{epl:completions},
+\[
+ (r-3)\log_N(m/k)\le\eta-u+(2u-d)_++o(1).
+\]
+For $2u\ge d$ the right side is at most $2\eta-d+o(1)$.
+For $2u<d$ it is at most $\eta-b+o(1)$ by \eqref{epl:lower}.
+This proves the single-box assertion.
+
+\paragraph{Covering the list.}
+If the bad proportion is $\varepsilon=o(1)$, put
+$\theta=\max(\varepsilon^{1/(2r)},1/\log N)$. Every sublist of
+size $m'\ge\theta m$ has bad proportion at most
+$\varepsilon/\theta^r=o(1)$ and still has $m'\ge N^{w-o(1)}$.
+All preceding bounds are uniform on these sublists. Repeatedly
+take a box and delete the labels it covers while $m'\ge\theta m$.
+Each step removes at least $\theta mN^{-\kappa-o(1)}$ labels,
+so $N^{\kappa+o(1)}$ boxes suffice.
+\end{proof}
+
+\begin{corollary}\label{epl:pair}
+Suppose two lists on the same $m$ labels each satisfy the covering
+hypotheses of Proposition~\ref{epl:cover}, with losses
+$\kappa_1,\kappa_2$ and possibly different tuple lengths.
+Some pair of boxes covers at least $mN^{-\kappa_1-\kappa_2-o(1)}$
+common labels.
+\end{corollary}
+\begin{proof}
+In each list assign a covered label to the first box deleting it.
+There are $(1-o(1))m$ labels with both assignments and at most
+$N^{\kappa_1+\kappa_2+o(1)}$ pairs of assignments. Averaging proves
+the claim with all original multiplicities.
+\end{proof}
+
+If the values on a fixed list are then multiplied by a common
+nonzero integer $F_0$, multiply both generators by $F_0$.
+The volumes and label counts are unchanged, and the generator
+gcd is multiplied by $|F_0|$.

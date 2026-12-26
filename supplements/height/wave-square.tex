@@ -1,0 +1,858 @@
+\section{A bound for higher moments at distinct centres}\label{wave:square}
+
+Let \(N\ge3\) be an integer and let \(V\) consist of \(1\le n\le N\)
+distinct positive integer speeds. All runners start together. We impose
+no bound on the speeds or on their common divisor. For uniform
+\(t\in\mathbb T=\mathbb R/\mathbb Z\), put
+\[
+ I_v(t)=\mathbf 1_{\{\|vt\|\le 1/N\}},\qquad
+ Z(t)=\sum_{v\in V}I_v(t),
+\]
+where \(\|x\|\) is the distance to the nearest integer. On a hit let
+\(m_v\) be the nearest integer to \(vt\), using a common real lift of
+\(t\). The centre \(c_v=m_v/v\bmod 1\) is independent of this lift.
+For \(c\in\mathbb T\) write \(z_c\) for the number of hits with centre
+\(c\). Only finitely many centres occur. Define
+\[
+ D=Z^2-\sum_c z_c^2,\qquad
+ B_r=\frac{N^{2-r}}2\int_{\mathbb T} Z^r\,dt,\qquad
+ A_r=\frac{N^{2-r}}2\int_{\mathbb T}\sum_c z_c^r\,dt .
+\]
+Thus \(D\) counts ordered pairs of hits at distinct centres. In
+particular we keep the full multiplicity at each centre. For integer
+\(k\ge1\) a tuple in \(V^k\) has \(\gcd(v_1,\ldots,v_k)\) common
+centres, each supporting a common arc of length \(2/(N\max_j v_j)\).
+Consequently
+\[
+ A_k=N^{1-k}\sum_{(v_1,\ldots,v_k)\in V^k}
+              \frac{\gcd(v_1,\ldots,v_k)}{\max_j v_j}.
+\]
+Both moments are invariant under multiplying all speeds by the same
+positive integer. Indeed the time change by this factor preserves Haar
+measure and equality of the centres of simultaneous hits.
+
+\begin{theorem}\label{wsq:main}
+For every fixed real \(r>5\),
+\begin{equation}\label{wsq:high}
+ 0\le B_r-A_r\ll_r \frac1N\left(\frac nN\right)^{r-1}.
+\end{equation}
+At order five we have the estimate
+\begin{equation}\label{wsq:five}
+ 0\le B_5-A_5\ll \frac1N\left(\frac nN\right)^4
+                         \log\log(3n).
+\end{equation}
+If, after division by the common divisor of \(V\), each pair of distinct
+speeds has at most \(L\) common prime factors, counted without
+multiplicity, then \eqref{wsq:high} holds for every fixed \(r>4\)
+with a constant depending only on \(r,L\).
+\end{theorem}
+
+The powers in \eqref{wsq:high} are sharp. For \(n\ge2\) take
+\(V=\{M+1,\ldots,M+n\}\) with \(M=4Nn\). On
+\(\lvert Mt-1\rvert\le1/(2N)\) we have \(nt<1/(2N)\), so all rows
+hit with nearest integer one and their centres are distinct. This
+interval has length \(1/(4N^2n)\), giving
+\[
+ B_r-A_r\ge \frac{n^{r-1}-1}{8N^r}.
+\]
+We will also see why an estimate for a single prescribed pair reaches
+a critical exponent at \(r=5\).
+
+Our proof separates dyadic ranges of the integer difference between
+two hits. On each range we allow a different multiplicity for the same
+frequency, then sum the ranges using the original multiplicities.
+This choice of a frequency decomposition adapted to the output scale
+was suggested by the square function and angular regularity arguments
+in \cite[Section~11 and Appendix~B]{Wave}. All estimates below follow
+from integer counting and finite group analysis.
+
+\subsection{Reduction to a prescribed pair}\label{wsq:pairs}
+
+For \(i>j\) in \(V\) let \(E_{ij}\) be the event that \(i,j\) both
+hit and \(c_i\ne c_j\). Put
+\[
+ n_i=\#\{v\in V:v\le i\},\qquad Z_i^-=\sum_{\substack{v\in V\\v\le i}} I_v.
+\]
+For a positive integer \(d\), put
+\[
+ M(d)=\prod_{P\mid d}(1-P^{-1})^{-1}.
+\]
+Here and below \(P\) denotes a prime. For \(p>2\), \(g,X\ge1\), write
+\begin{equation}\label{wsq:weight}
+ W_p(g,X)=
+ \begin{cases}
+ 1,&p>3,\\[2pt]
+ \displaystyle\max_{\substack{d\mid g\\d\le X^2}} M(d),&p=3,\\[6pt]
+ \displaystyle\prod_{\substack{P\mid g\\P\le X}}(1+C_pP^{2-p}),&2<p<3 .
+ \end{cases}
+\end{equation}
+The constant \(C_p\) in this definition will be chosen only in terms
+of \(p\). At \(p=3\) it suffices to retain the prime factors of a
+single divisor of size at most \(X^2\), even if \(g\) is unbounded.
+
+\begin{proposition}\label{wsq:pair}
+For each fixed \(p>2\), with \(g=\gcd(i,j)\), we have
+\begin{equation}\label{wsq:pairbound}
+ \int_{E_{ij}}(Z_i^-)^p\,dt
+ \ll_p \frac{n_i^{p-1}}{N^2}W_p(g,n_i^3).
+\end{equation}
+The integral uses the original time measure, without normalization by
+the probability of \(E_{ij}\).
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{wsq:main} from Proposition~\ref{wsq:pair}]
+At a time with \(Z=z>0\), let \(z_*=\max_c z_c\). Each of the
+\(\lceil z/2\rceil\) fastest hits has at least \(z-z_*\) partners at
+other centres. Since \(D\le z^2-z_*^2\le 2z(z-z_*)\), this gives at
+least \(D/4\) ordered pairs. Placing the faster member \(i\) first
+counts each pair at most twice, and \(Z_i^-\ge z/2\). Thus
+\begin{equation}\label{wsq:orient}
+ D Z^p\le 8\cdot 2^p\sum_{i>j}\mathbf 1_{E_{ij}}(Z_i^-)^p.
+\end{equation}
+For \(r=p+2\), apply \(1-u^{r-1}\le(r-1)(1-u)\) to \(u=z_c/Z\).
+After multiplying by \(Z^{r-1}z_c\) and summing we obtain
+\[
+ 0\le Z^r-\sum_c z_c^r\le (r-1)D Z^p .
+\]
+These inequalities also hold at \(Z=0\). Proposition~\ref{wsq:pair}
+now gives
+\begin{equation}\label{wsq:table}
+ B_r-A_r\ll_r \frac{n^{r-1}}{N^r}
+            \frac1{n^2}\sum_{i>j}W_{r-2}(\gcd(i,j),n_i^3).
+\end{equation}
+This proves the assertions with bounded weights.
+
+For the remaining assertion, let \(Y\ge2\) and
+\(\sigma=1+1/\log Y\). The inequality
+\(\sum_{P\le Y}\lfloor Y/P\rfloor\log P\le\log(\lfloor Y\rfloor!)\)
+implies \(\sum_{P\le Y}P^{-1}\log P\le2\log Y\). Hence
+\[
+ \sum_{P\le Y}\frac1P
+ \le 2+\sum_{P\le Y}P^{-\sigma}
+ \le 2+\log\zeta(\sigma)\le 2+\log(1+\log Y).
+\]
+The middle inequality follows by expanding the finite Euler product,
+and the last by comparison with an integral. Since
+\(-\log(1-1/P)=1/P+O(P^{-2})\), we get
+\(\prod_{P\le Y}(1-P^{-1})^{-1}\ll\log(2Y)\).
+For \(d\le X^2\), primes dividing \(d\) above \(\log(3X)\) contribute
+\(O(1)\) to the logarithm of \(M(d)\), since there are at most
+\(2\log X/\log 2\) such primes. The smaller primes contribute a factor
+\(O(\log\log(3X))\) to \(M(d)\). Taking \(X=n_i^3\) proves
+\eqref{wsq:five}.
+\end{proof}
+
+For example, \eqref{wsq:orient} and \eqref{wsq:pairbound} give, for
+\(\epsilon>0\) and \(1\le M\le n\),
+\begin{equation}\label{wsq:tail}
+ \int_{\{Z\ge M\}}D\,dt
+ \ll_\epsilon \left(\frac nN\right)^2
+ \min\left\{1,\frac1M\left(\frac nM\right)^{2+\epsilon}\right\}.
+\end{equation}
+Use \(p=3+\epsilon\) for the second bound. For the first use
+\(\mathbb P(E_{ij})\le 8/N^2\), shown next.
+
+\subsection{One character for each of the remaining rows}\label{wsq:rows}
+
+Fix \(i>j\) and put
+\[
+ g=\gcd(i,j),\qquad a=i/g,\qquad b=j/g,\qquad H=a/N,\qquad
+ J=bm_i-am_j .
+\]
+On \(E_{ij}\) the integer \(J\) satisfies \(0<|J|\le(a+b)/N\le 2H\).
+In fact the lifted centres differ by \(J/(gab)\), of absolute value
+at most \((1/i+1/j)/N<1\). Fix an inverse \(\bar b\) of \(b\) modulo
+\(a\). The possible faster indices for a fixed difference have the form
+\[
+ m_i=\bar b J+ah\bmod i,\qquad h\bmod g.
+\]
+Each \((h,J)\) contributes at most the length \(2/(Ni)\) of one arc.
+Let \(\nu\) give weight \(1/(gH)\) to each such pair with
+\(0<|J|\le2H\). Then \(\nu\) has mass at most four and
+\(2gH/(Ni)=2/N^2\). This proves the stated bound for
+\(\mathbb P(E_{ij})\).
+
+For \(v\in V\), \(v\le i\), a hit at the same time requires
+\(\|vm_i/i\|\le(1+v/i)/N\le 2/N\). Write
+\[
+ v=x+gw,\quad 0\le x<g,\qquad
+ y=\bar b w\bmod a,\quad 0\le y<a,\qquad
+ \theta_v=\bar b x/i+y/a .
+\]
+For each \(x\) the values of \(y\) are distinct, since the possible
+\(w\)'s lie in an interval of \(a\) consecutive integers. Call \(v\)
+a candidate at \((h,J)\) if
+\begin{equation}\label{wsq:candidate}
+ \left\|xh/g+J\theta_v\right\|\le 2/N.
+\end{equation}
+The expression inside the norm is \(vm_i/i\) modulo one. Writing
+\(C(h,J)\) for the number of candidates, we have
+\begin{equation}\label{wsq:time}
+ \int_{E_{ij}}(Z_i^-)^p\,dt\le \frac2{N^2}\int C^p\,d\nu .
+\end{equation}
+
+Fix a row \(v\) and let \(q\) be the order of \(x/g\) in
+\(\mathbb Q/\mathbb Z\). If \(q\ge N/8\), the proportion of \(h\)
+satisfying \eqref{wsq:candidate} at any \(J\) is at most
+\(4/N+1/q\ll1/N\). If \(q<N/8\), consider the parallelogram
+\begin{equation}\label{wsq:polygon}
+ |J|\le2H,\qquad |qJ\theta_v-l|\le 2q/N
+\end{equation}
+in the \((J,l)\)-plane. For a candidate there is an integer \(l\)
+in this parallelogram, unique at that \(J\). The proportion of \(h\)
+that can work is at most \(1/q\), since \(qxh/g+l\) must be divisible
+by \(q\). If the parallelogram contains two linearly independent
+integer points, it contains \(O(Hq/N)\) integer points in all. Indeed,
+their convex hull has positive area since it also contains the origin.
+Triangulating with all \(k\) points as vertices gives at least \(k-2\)
+triangles of area at least \(1/2\), and the parallelogram has area
+\(16Hq/N\). Thus the total candidate mass of this row is
+\(O((Hq/N)/(Hq))=O(1/N)\).
+
+Let \(R\) count candidates of these two types. We have
+\begin{equation}\label{wsq:exceptions}
+ \int R^p\,d\nu\le n_i^{p-1}\int R\,d\nu
+       \ll n_i^{p-1}\frac{n_i}{N}\le n_i^{p-1}.
+\end{equation}
+For any other row with a candidate, every integer point of
+\eqref{wsq:polygon} lies on a single line through the origin. Define
+the character
+\[
+ \xi_v=\left(\frac{x}{g},\frac{l}{qJ}\right)\bmod\mathbb Z^2
+       \ \in(\mathbb Q/\mathbb Z)^2
+\]
+using any point with \(J\ne0\). The slope \(l/J\) is independent of
+that choice. Every candidate satisfies
+\begin{equation}\label{wsq:zero}
+                 \xi_v\cdot(h,J)=0\quad\text{in }\mathbb Q/\mathbb Z
+\end{equation}
+by the divisibility just proved. We use only this necessary condition
+and the error bound in \eqref{wsq:polygon}.
+
+\subsection{Annihilators on a short interval}\label{wsq:interval}
+
+For an integer \(Q\) divisible by \(g\), put
+\(G=(\mathbb Z/Q\mathbb Z)^2\) with uniform probability measure.
+Its dual \(\widehat G=(Q^{-1}\mathbb Z/\mathbb Z)^2\) has counting
+measure. We use the dot product with values in \(\mathbb Q/\mathbb Z\).
+Suppose that \(f\ge0\) on \(\widehat G\) and that the first component
+of each point of its support has order dividing \(g\). Write
+\begin{equation}\label{wsq:ops}
+ T_0 f(u)=\sum_\xi f(\xi)\mathbf 1_{\{\xi\cdot u=0\}},\qquad
+ U f(u)=\sum_\xi\frac{f(\xi)}{\operatorname{ord}(\xi\cdot u)} .
+\end{equation}
+The order of zero is one. In particular \(0\le T_0 f\le U f\).
+For \(T>0\), let \(\sigma_T\) give weight \(1/(gT)\) to each
+\((h,J)\) with \(h\bmod g\) and \(T<|J|\le2T\). Both functions are
+well defined on such pairs by the condition on the first component.
+
+For a subgroup \(\Gamma\) generated by characters in the support,
+write \(\Gamma^\perp\) for the common zero set of their pairings.
+We claim that
+\begin{equation}\label{wsq:index}
+ \sigma_T(\Gamma^\perp)\le\frac4{|\Gamma|},\qquad
+ \nu(\Gamma^\perp)\le\frac4{|\Gamma|}.
+\end{equation}
+In \(\mathbb Z/g\mathbb Z\times\mathbb Z\), the projection of the
+annihilator to the second coordinate is \(d\mathbb Z\) for some
+\(d\ge1\). Let its kernel have index \(e\) in the first coordinate.
+The index of the annihilator is \(de=|\Gamma|\), the latter equality
+by character orthogonality after reducing the second coordinate
+modulo \(Q\). There are at most \(4T/d\) nonzero multiples of \(d\)
+of absolute value at most \(2T\). Each allows exactly \(g/e\) choices
+of \(h\). This proves both claims, using \(H\) in place of \(T\) for
+the second. Omitting the difference zero is essential to this count.
+
+\begin{lemma}\label{wsq:short}
+Let \(2<p\le4\). Suppose \(A\subset\widehat G\) is a set of characters
+each of order at most \(X\) and with first component of order dividing
+\(g\). Uniformly in \(Q,g,T,X\),
+\begin{equation}\label{wsq:shortbound}
+ \int (T_0\mathbf 1_A)^p\,d\sigma_T\ll_p W_p(g,X)|A|^{p-1}.
+\end{equation}
+\end{lemma}
+
+We first show how this lemma finishes the estimate for a prescribed
+pair. Its proof will occupy the next subsections.
+
+\begin{proof}[Proof of Proposition~\ref{wsq:pair} assuming Lemma~\ref{wsq:short}]
+It suffices to prove the result for \(2<p\le4\), since
+\(Z_i^-\le n_i\). Take \(Q\) to be a common multiple of \(g\) and
+the orders of all the characters from \eqref{wsq:zero}. Put
+\(X=n_i^3\). First set aside rows whose character has order greater
+than \(X\). By \eqref{wsq:index} with a single generator,
+each such row has candidate mass at most \(4/X\). As in
+\eqref{wsq:exceptions}, their count has \(p\)-th moment at most
+\(4n_i^p/X\ll n_i^{p-1}\).
+
+For each remaining character \(\xi\), let \(b_\xi\) be its number of
+rows. On the range \(H/\rho<|J|\le2H/\rho\), where
+\(\rho=1,2,4,\ldots\), a candidate satisfies
+\[
+ \left|\theta_v-\frac{l}{qJ}\right|\le\frac{2}{N|J|}
+                                      \le\frac{2\rho}{a}.
+\]
+The value of \(x\) is fixed by \(\xi\), and the points \(y/a\) are
+distinct on a grid of mesh \(1/a\) modulo one. Thus at most
+\(6\rho\) rows of this character can be candidates on the range.
+Their total count over all characters is bounded by \(T_0 f_\rho\)
+with \(f_\rho(\xi)=\min(b_\xi,6\rho)\).
+
+The restriction of \(\nu\) to this range is
+\(\rho^{-1}\sigma_{H/\rho}\). To use the estimate for sets with
+these variable multiplicities, let
+\[
+ F_k=\{\xi:2^k\le b_\xi<2^{k+1}\},\qquad m_k=2^k|F_k|,\qquad k\ge0.
+\]
+Then \(\sum_k m_k\le n_i\). For \(\rho=2^l\), the triangle inequality
+and \eqref{wsq:shortbound} give
+\begin{align*}
+ \rho^{-1/p}\|T_0 f_\rho\|_{L^p(\sigma_{H/\rho})}
+ &\ll_p W_p(g,X)^{1/p}\sum_k
+      \rho^{-1/p}\min(\rho,2^k)|F_k|^{1-1/p}\\
+ &= W_p(g,X)^{1/p}\sum_k m_k^{1-1/p}K_p(l-k),
+\end{align*}
+where \(K_p(j)=\min(1,2^j)2^{-j/p}\) is summable on \(\mathbb Z\).
+Taking the \(\ell^p\) norm in \(l\), the triangle inequality over
+translates bounds the \(p\)-th power by
+\[
+ O_p\left(W_p(g,X)\sum_k m_k^{p-1}\right)
+     \ll_p W_p(g,X)n_i^{p-1}.
+\]
+This accounts for all multiplicities without a factor for the number
+of ranges.
+Combining with the two exceptional counts and \eqref{wsq:time} proves
+\eqref{wsq:pairbound}.
+\end{proof}
+
+\subsection{Transfer to a uniform finite group}\label{wsq:transfer}
+
+Keep the notation of Lemma~\ref{wsq:short}. For \(p=3\) we expand
+the cube of \(T_0 f\). Each triple of characters generates a group
+\(\Gamma\) whose annihilator has probability \(1/|\Gamma|\) under
+the uniform measure on \(G\). By \eqref{wsq:index} and positivity,
+\begin{equation}\label{wsq:cube}
+ \int (T_0 f)^3\,d\sigma_T\le 4\mathbb E_G (T_0 f)^3.
+\end{equation}
+For the other exponents we shall use
+\begin{equation}\label{wsq:real}
+ \int (T_0 f)^p\,d\sigma_T\le 4\mathbb E_G (Uf)^p .
+\end{equation}
+To see this, write \(p=k+\alpha\) with \(k\in\{2,3\}\) and
+\(0<\alpha\le1\). Expand \(k\) factors. Fix one tuple and let its
+characters generate \(\Gamma\). Adjoining \(\xi\) multiplies the
+group order by \(\operatorname{ord}(\xi+\Gamma)\), the order in
+\(\widehat G/\Gamma\). Hence \eqref{wsq:index} and H\"older's
+inequality give
+\begin{align*}
+ \int_{\Gamma^\perp}(T_0 f)^\alpha\,d\sigma_T
+ &\le \frac4{|\Gamma|}
+  \left(\sum_\xi\frac{f(\xi)}{\operatorname{ord}(\xi+\Gamma)}\right)^\alpha\\
+ &\le 4\mathbb E_G\mathbf 1_{\Gamma^\perp}(u)(Uf(u))^\alpha .
+\end{align*}
+The last inequality holds because \(\operatorname{ord}(\xi\cdot u)\)
+divides \(\operatorname{ord}(\xi+\Gamma)\) on \(\Gamma^\perp\).
+Summing the tuples gives \eqref{wsq:real} since \(T_0 f\le Uf\).
+
+For a prime \(P\), let \(G_P=(\mathbb Z/P^m\mathbb Z)^d\) with
+\(m\ge1\) and \(d\in\{1,2\}\). Use the same conventions for the
+pairing, measures and operators as in \eqref{wsq:ops}. Write
+\(\|\cdot\|_s\) for the input norm with counting measure and
+\(\|\cdot\|_p\) for the output norm with uniform probability measure,
+where \(s=p/(p-1)\).
+
+\begin{lemma}\label{wsq:local}
+Let \(2<p\le4\). Uniformly in \(m\), for nonnegative \(f\) on
+\(\widehat G_P\),
+\begin{equation}\label{wsq:localu}
+ \|Uf\|_p^p\le (1+O_p(P^{d-p}))\|f\|_s^p .
+\end{equation}
+If \(\|f\|_s=1\) and \(\|Uf\|_p>1\), then for all sufficiently large
+\(P\) there is a subgroup \(H\le\widehat G_P\) such that, writing
+\[
+ f_0=|H|^{-1/s}\mathbf 1_H,\qquad
+ f=a f_0+f_1+f_2,\qquad f_2=f\mathbf 1_{H^c},
+\]
+where \(a f_0\) equals the average of \(f\) on \(H\) there, one has
+\begin{equation}\label{wsq:near}
+ 0\le a\le1,\qquad \eta^2+\gamma^s\ll_p P^{d-p},\qquad
+ \eta=\|f_1\|_s,\quad\gamma=\|f_2\|_s .
+\end{equation}
+\end{lemma}
+
+The Chinese remainder decomposition of \(G\) and its dual splits the
+pairing into its prime components. Their orders multiply, so both
+\(T_0\) and \(U\) are tensor products of the local operators. At
+\(P\nmid g\) the first frequency coordinate is zero, and we can use
+\(d=1\). At \(P\mid g\) we use \(d=2\). At primes above \(X\) all
+components of characters in \(A\) vanish and the local norm is one.
+
+The operator norm of a tensor product is bounded by the product of the
+local norms. Indeed, for two factors apply the first bound at each
+output of the second. The norm left to estimate is
+\(L^p_{u_2}\ell^s_{\xi_1}\) of the second operator applied to
+\(f(\xi_1,\cdot)\). By Minkowski this is at most its
+\(\ell^s_{\xi_1}L^p_{u_2}\) norm since \(s\le p\), and the second
+bound now applies. Iteration gives the claim, also for operators
+restricted to subsets of the output with their original measures.
+
+The factors of \eqref{wsq:localu} with \(d=1\) have bounded product
+for every \(p>2\), and those with \(d=2\) do so for \(p>3\). For
+\(2<p<3\) the latter give the weight allowed in \eqref{wsq:weight}
+after increasing \(C_p\). Together with \eqref{wsq:real} applied to
+\(f=\mathbf 1_A\), this proves Lemma~\ref{wsq:short} for \(p\ne3\)
+once Lemma~\ref{wsq:local} is established. We treat the endpoint
+separately using \eqref{wsq:cube} and \eqref{wsq:near}.
+
+\subsection{A stability estimate for the local operators}\label{wsq:stability}
+
+We first record an elementary fact for a general finite abelian group
+\(G\). Write \(e(t)=\exp(2\pi\mathrm i t)\) and
+\(\mathcal F f(u)=\sum_{\xi\in\widehat G} f(\xi)e(\xi\cdot u)\).
+The norms on the two sides have the same conventions as above.
+
+\begin{lemma}\label{wsq:fourier}
+Fix \(2<p\le4\). Let \(f\ge0\) with \(\|f\|_s=1\). Then
+\(\|\mathcal F f\|_p\le1\). Along any sequence of such functions on
+possibly varying groups with \(\|\mathcal F f\|_p\to1\), there are
+cosets \(x_0+H\subset\widehat G\) such that
+\[
+       \|f-|H|^{-1/s}\mathbf 1_{x_0+H}\|_s=o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(\mu=f^s\), a probability distribution on \(\widehat G\). We use
+\begin{equation}\label{wsq:interpolate}
+   \|\mathcal F f\|_p\le
+   \|\mathcal F(\mu^{3/4})\|_4^{\,2-4/p}\le1 .
+\end{equation}
+For the first inequality take a dual function \(b\) of unit \(L^s(G)\)
+norm, with the bilinear pairing. In the strip \(0\le\Re z\le1\)
+replace \(f\) and \(|b|\) by their powers \(s(1/2+z/4)\), retaining
+the phase of \(b\) and assigning zero at zeros. On the left boundary
+the pairing is at most one in modulus by Plancherel. On the right use
+H\"older with exponents \(4,4/3\). In the fourth moment of the
+transform, taking absolute values after expansion replaces the input
+by \(\mu^{3/4}\) for an upper bound. The three-lines theorem at
+\(z=2-4/p\) gives the first inequality, with the endpoint immediate.
+
+On quadruples satisfying \(\xi_1+\xi_2=\xi_3+\xi_4\), put
+\(P_j=\prod_{i\ne j}\mu(\xi_i)\). Each \(P_j\) is a probability
+distribution, and orthogonality gives
+\[
+ \|\mathcal F(\mu^{3/4})\|_4^4
+   =\sum (P_1P_2P_3P_4)^{1/4}\le1 .
+\]
+If the left side tends to one, Cauchy--Schwarz applied in pairs gives
+\(\sum\sqrt{P_iP_j}=1-o(1)\) for each \(i,j\). Applying it to the
+difference and sum of the square roots yields
+\(\|P_i-P_j\|_1=o(1)\). Comparing \(P_2\) and \(P_4\) at fixed
+\(\xi_1,\xi_3\) thus gives
+\[
+  \mathbb E_{x,y\sim\mu}\|\mu-\tau_{x-y}\mu\|_1=o(1),
+\]
+where the draws are independent and \(\tau\) denotes translation.
+By averaging and Markov's inequality there are a point \(y_0\) and
+a set \(B\) with \(\mu(B)=1-o(1)\) such that the translations by
+\(x-y_0\), \(x\in B\), change \(\mu\) by \(o(1)\) uniformly.
+
+Put \(H=B-B\). Translations by elements of \(H+H\) also change
+\(\mu\) by \(o(1)\), so every such translate of \(B\) meets \(B\).
+It follows that \(H+H\subset H\), hence \(H\) is a subgroup for all
+sufficiently large indices. The set \(B\) lies in a coset \(x_0+H\).
+Averaging \(\mu\) over translations by \(H\) gives a distribution
+constant on cosets, still within \(o(1)\) of \(\mu\) in \(\ell^1\),
+with mass \(1-o(1)\) on \(x_0+H\). The conclusion follows from
+\(\lvert u^{1/s}-v^{1/s}\rvert^s\le |u-v|\) for \(u,v\ge0\).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{wsq:local}]
+Work on \(G_P\) and put \(\mathcal A F(u)=\mathbb E_{b\bmod P^m}F(bu)\).
+Scalar orthogonality and a geometric series give
+\begin{equation}\label{wsq:scalar}
+ T_0=\mathcal A\mathcal F,\qquad
+ Uf(u)=(1-P^{-1})\sum_{l\ge0}P^{-l}T_0 f(P^l u).
+\end{equation}
+Indeed a pairing of order \(P^j\) contributes from \(l=j\) onwards.
+A unit scalar preserves measure and the map \(F(u)\mapsto F(P^l u)\)
+has \(L^p\) norm at most \(P^{dl/p}\). In \(\mathcal A\), scalar
+valuation \(l<m\) has probability \((1-P^{-1})P^{-l}\), and the
+tail \(l\ge m\) accounts for the zero scalar. Thus for
+\(c_P=(1-P^{-1})/(1-P^{-1+d/p})\),
+\begin{equation}\label{wsq:rough}
+ \|Uf\|_p\le c_P\|T_0 f\|_p\le c_P^2\|\mathcal F f\|_p
+           \le c_P^2\|f\|_s .
+\end{equation}
+Here \(c_P=1+O_p(P^{-1+d/p})\). The final bound for \(U,T_0\) on
+signed inputs follows as well by domination by the absolute input.
+
+For bounded primes this proves \eqref{wsq:localu} with a suitable
+constant. Normalize \(\|f\|_s=1\) and suppose \(\|Uf\|_p>1\).
+As \(P\to\infty\), \eqref{wsq:rough} forces
+\(\|\mathcal F f\|_p=1-o(1)\). Lemma~\ref{wsq:fourier} puts \(f\)
+within \(o(1)\) in \(\ell^s\) of
+\(f_* = |H|^{-1/s}\mathbf 1_{x_0+H}\) for some coset. All these
+statements are uniform in \(m\), since they hold along any sequence.
+
+Write \(K=H^\perp\). We have
+\(\mathcal F f_*(u)=|H|^{1/p}e(x_0\cdot u)\mathbf 1_K(u)\).
+If \(x_0\notin H\), then on \(K\) its scalar average vanishes
+outside a subgroup of relative measure at most \(P^{-1}\). When
+\(u+K\) has order \(P^j>1\), the average has modulus at most
+\(|H|^{1/p}P^{-j}\). In any quotient of \(G_P\) or its dual the
+number of elements killed by \(P^j\) is at most \(P^{dj}\). In fact
+this number equals the index of the image of multiplication by
+\(P^j\), and the quotient by that image has at most \(d\) generators
+of order dividing \(P^j\). Each coset of \(K\) has measure \(1/|H|\),
+so
+\[
+ \|T_0 f_*\|_p^p\le P^{-1}+\sum_{j\ge1}P^{(d-p)j}=o(1).
+\]
+By \eqref{wsq:rough} this contradicts \(\|Uf\|_p>1\). Hence we may
+take \(x_0=0\) and \(f_*=f_0\).
+
+In the decomposition of Lemma~\ref{wsq:local}, averaging on \(H\)
+is contractive, so \(0\le a\le1\) and \(\eta,\gamma=o(1)\). We have
+\begin{equation}\label{wsq:convex}
+ a^p\le a^s\le1-c_s\eta^2-\gamma^s
+\end{equation}
+with some \(c_s>0\). To see this, for \(x,y\ge0\) use the integrated
+second derivative bound
+\[
+ x^s-y^s-sy^{s-1}(x-y)\ge c_s'\frac{|x-y|^2}{(x+y)^{2-s}},
+\]
+with zero on the right when both vanish. Sum on \(H\) with \(x=f\)
+and \(y=a f_0\). The linear term vanishes, and H\"older bounds
+\(\|x-y\|_s^2\) by the sum of the fractions times
+\(\|x+y\|_s^{2-s}\le2^{2-s}\). This proves \eqref{wsq:convex}.
+
+If \(u+K\) has order \(P^j\), then
+\(T_0 f_0(u)=|H|^{1/p}P^{-j}\), exactly. By \eqref{wsq:scalar},
+\(Uf_0(u)\le |H|^{1/p}(1+j)P^{-j}\). The quotient count and
+\eqref{wsq:rough} now give
+\begin{equation}\label{wsq:outside}
+ \int_{K^c}|Uf|^p\ll_p P^{d-p}+\eta^p+\gamma^p.
+\end{equation}
+On \(K\) we have \(Uf_0=|H|^{1/p}\) and \(Uf_1=0\). If
+\(\xi+H\) has order \(P^j\), the pairing \(\xi\cdot u\) for uniform
+\(u\in K\) is uniform on the cyclic group of order \(P^j\). The
+mean reciprocal order there is at most \((1+j)P^{-j}\). Summing
+over the cosets of \(H\) by H\"older therefore gives
+\begin{equation}\label{wsq:linear}
+ |H|^{-1/p}\mathbb E_{u\in K}Uf_2(u)
+ \le \gamma\left(\sum_{j\ge1}P^{dj}(1+j)^pP^{-pj}\right)^{1/p}
+ \ll_p P^{(d-p)/p}\gamma.
+\end{equation}
+For \(x,y\ge0\) the remainder after the linear term in
+\((x+y)^p\) is at most \(C_p(x^{p-2}y^2+y^p)\).
+On \(K\), take \(x=a|H|^{1/p}\), \(y=Uf_2\). The constant term
+integrates to \(a^p\). The linear term is bounded by \(p\) times
+the left side of \eqref{wsq:linear}, and H\"older and
+\eqref{wsq:rough} bound the integrated remainder by
+\(O_p(\gamma^2+\gamma^p)\). Combining with \eqref{wsq:outside} and
+\eqref{wsq:convex} yields
+\[
+ \|Uf\|_p^p\le 1-c_s\eta^2-\gamma^s
+ +O_p\left(P^{d-p}+\eta^p+\gamma^2+\gamma^p+P^{(d-p)/p}\gamma\right).
+\]
+Since \(p>2>s\) and \(\eta,\gamma=o(1)\), the pure error powers
+are absorbed by half the two negative terms. Young's inequality
+bounds the mixed term, including its constant, by
+\(\gamma^s/4+O_p(P^{d-p})\). This proves both \eqref{wsq:localu}
+and, since the left side exceeds one, \eqref{wsq:near}.
+\end{proof}
+
+\subsection{The cubic estimate after reduction modulo a prime}\label{wsq:prime}
+
+We now work with \(p=3\), so \(s=3/2\). The next estimate uses the
+exact kernel \(T_0\) from \eqref{wsq:ops}. For a vector space of
+dimension at most two over \(\mathbb F_P\), identify its dual with
+the character group in the usual way.
+
+\begin{lemma}\label{wsq:field}
+On \(\mathbb F_P^d\) with \(0\le d\le2\),
+\begin{equation}\label{wsq:fieldbound}
+ \|T_0 f\|_3^3\le (1+P^{-1}+O(P^{-7/6}))\|f\|_{3/2}^3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Dimension zero is immediate, and in dimension one \eqref{wsq:localu}
+gives the factor \(1+O(P^{-2})\). In dimension two we may take
+\(P\) large, \(f\ge0\), \(\|f\|_{3/2}=1\) and \(\|T_0 f\|_3>1\).
+Then \(\|Uf\|_3>1\) and \eqref{wsq:near} gives
+\(\eta\ll P^{-1/2}\), \(\gamma\ll P^{-2/3}\).
+Use the notation of that lemma, \(K=H^\perp\), and set \(h=\dim H\).
+Since every nonzero coset of \(K\) has order \(P\),
+\[
+ \int_{K^c}(T_0 f_0)^3=(P^h-1)P^{-3}=:\lambda .
+\]
+By Minkowski and \eqref{wsq:rough} the integral on \(K^c\) for \(f\)
+is at most
+\[
+  \left(\lambda^{1/3}+O(P^{-1/2})\right)^3
+     \le \lambda+O(P^{-7/6}).
+\]
+On \(K\), \(T_0 f_1=0\) and \(T_0 f_0=|H|^{1/3}\). For \(\xi\notin H\)
+the pairing vanishes on a fraction \(1/P\) of \(K\). Thus
+\[
+ |H|^{-1/3}\mathbb E_{u\in K} T_0 f_2(u)
+       \le\mu^{1/3}\gamma,\qquad
+ \mu=(P^{2-h}-1)P^{-3}.
+\]
+Expanding on \(K\) as in \eqref{wsq:linear}, its contribution is at most
+\(a^3+3\mu^{1/3}\gamma+O(\gamma^2+\gamma^3)\). Now
+\(a^3\le(1-\gamma^{3/2})^2\) and
+\[
+   -2\gamma^{3/2}+3\mu^{1/3}\gamma\le\mu ,
+\]
+by maximizing over \(\sqrt{\gamma}\). The total is at most
+\(1+\lambda+\mu+O(P^{-7/6})\). For \(h=0,1,2\) one has
+\(\lambda+\mu\le P^{-1}\). This proves \eqref{wsq:fieldbound}.
+\end{proof}
+
+For later use, let \(H\le\widehat G_P\), \(K=H^\perp\), and restrict
+inputs to \(H\). Restrict the output to
+\[
+       L_H=\{u\in G_P:Pu\in K\}=(PH)^\perp
+\]
+with the original probability measure. Let \(S_H f=\mathbf 1_{L_H}T_0 f\).
+Then
+\begin{equation}\label{wsq:truncated}
+ \|S_H f\|_3^3\le(1+P^{-1}+O(P^{-7/6}))\|f\|_{3/2}^3 ,
+\end{equation}
+with exact factor one for \(H=\{0\}\). Indeed \(L_H\) has measure
+\(1/|PH|\), and its uniform probability induces uniform probability
+on \(L_H/K\), the dual of \(H/PH\). This last input space has
+dimension at most two since
+\(|H/PH|=|\{\xi\in H:P\xi=0\}|\le P^2\).
+If \(\bar f\) is the sum of \(f\) on each coset of \(PH\) in \(H\),
+then \(\|\bar f\|_{3/2}^3\le |PH|\|f\|_{3/2}^3\) by H\"older.
+The factor cancels the measure of \(L_H\), proving the claim by
+Lemma~\ref{wsq:field}.
+
+\subsection{Keeping the primes that occur on many rows}\label{wsq:many}
+
+It remains to prove Lemma~\ref{wsq:short} at \(p=3\). The distinction
+between sets and arbitrary functions matters here. In the next
+argument the input is an indicator. A projection will turn it into
+a weighted function to which \eqref{wsq:truncated} applies.
+
+\begin{lemma}\label{wsq:set}
+Let \(A\subset\widehat G\) satisfy the order conditions of
+Lemma~\ref{wsq:short}. Then
+\begin{equation}\label{wsq:setbound}
+ \mathcal E(A):=\mathbb E_G(T_0\mathbf 1_A)^3
+       \ll W_3(g,X)|A|^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix \(g,X\) and let \(B=CW_3(g,X)\) for an absolute constant \(C\)
+to be chosen. Suppose \(\mathcal E(A)>B|A|^2\), and choose a
+counterexample minimizing the number of primes that occur in the
+orders of its characters. Write \(m_A=|A|>0\). We may keep the same
+ambient group when passing to a subset with one prime component set
+to zero. The parameters \(g,X\) stay fixed.
+
+We view the integral as the measure of triples
+\((\xi_1,\xi_2,\xi_3)\in A^3\) and outputs \(u\in G\) for which all
+three pairings vanish. The measure is counting in the triple and
+uniform probability in \(u\). Consider a prime \(P\mid g\) occurring
+in the orders and exceeding an absolute threshold \(P_0\). For
+\(a\in\widehat G_P\), let \(A_a\) be the set of remaining components
+of characters of \(A\) with \(P\)-component \(a\), and put
+\[
+ \alpha_a=|A_a|/m_A,\qquad f(a)=\alpha_a^{2/3}.
+\]
+Thus \(\|f\|_{3/2}=1\). Minimality gives
+\(\mathcal E(A_a)\le B|A_a|^2\), identifying \(A_a\) with its lift
+having zero \(P\)-component. For three fixed components \(a_1,a_2,a_3\),
+H\"older bounds the integral over the other prime components by
+\[
+ \prod_{j=1}^3\mathcal E(A_{a_j})^{1/3}
+          \le Bm_A^2\prod_{j=1}^3 f(a_j).
+\]
+Consequently, for any condition \(\mathcal C\) on \(a_1,a_2,a_3,u_P\)
+the portion satisfying that condition has measure at most
+\begin{equation}\label{wsq:domination}
+ Bm_A^2\mathbb E_{u_P}
+   \sum_{a_1,a_2,a_3}\mathbf 1_{\mathcal C}
+       \prod_{j=1}^3 f(a_j)\mathbf 1_{\{a_j\cdot u_P=0\}} .
+\end{equation}
+With the unrestricted condition we deduce
+\(\|T_0 f\|_3^3>1\). Thus Lemma~\ref{wsq:local} gives a subgroup,
+denoted here by \(H_P\), with
+\(\eta\ll P^{-1/2}\) and \(\gamma\ll P^{-2/3}\). Write
+\(K_P=H_P^\perp\) and \(L_P=L_{H_P}\). In the decomposition of the
+lemma let \(f_{\rm in}=f\mathbf 1_{H_P}=af_0+f_1\) and
+\(f_{\rm out}=f_2\).
+
+Discard the following parts of the integral at this prime. All
+estimates in the list are in units of \(Bm_A^2\), using
+\eqref{wsq:domination}.
+\begin{enumerate}[label=(\roman*)]
+\item At least two components lie outside \(H_P\). By H\"older and
+\eqref{wsq:rough} this costs at most
+\(3\|T_0 f_{\rm out}\|_3^2\|T_0 f\|_3\ll\gamma^2\ll P^{-4/3}\).
+\item Exactly one component lies outside \(H_P\) and \(u_P\notin K_P\).
+On \(K_P^c\), the cube integral of \(T_0 f_0\) is at most
+\(\sum_{j\ge1}P^{2j}P^{-3j}\ll P^{-1}\), by the exact formula in the
+proof of Lemma~\ref{wsq:local}. The cost is therefore at most
+\[
+  3\|\mathbf 1_{K_P^c}T_0 f_{\rm in}\|_3^2\|T_0 f_{\rm out}\|_3
+  \ll (P^{-1/3}+\eta)^2\gamma\ll P^{-4/3}.
+\]
+\item All three components lie in \(H_P\) and \(u_P\notin L_P\).
+The order of \(u_P+K_P\) is then at least \(P^2\). Starting the
+preceding geometric sum at \(j=2\), the cost is
+\(O(P^{-2}+\eta^3)=O(P^{-3/2})\).
+\end{enumerate}
+These estimates hold for each prime on the original integral.
+Choose \(P_0\) large enough that their sum over all \(P>P_0\) is
+at most \(1/2\), using \(\sum_{P>P_0}P^{-4/3}\to0\).
+Discard their union. The remaining measure is greater than
+\(Bm_A^2/2\). Denote by \(\mathcal P\) the primes considered in this
+procedure, including those with \(H_P=\{0\}\).
+
+We now give an upper bound for the remaining measure. For \(P\in
+\mathcal P\), choose one representative \(r\) in each coset of
+\(H_P\), with zero representing \(H_P\). Project the component \(a\)
+to \(\pi_P(a)=a-r(a+H_P)\in H_P\) and put
+\(d_P(a)=\operatorname{ord}(a+H_P)\). At a prime outside
+\(\mathcal P\) take the identity projection and \(d_P=1\). For
+\(P\in\mathcal P\), the integral of a fixed surviving triple over
+\(u_P\) is bounded by
+\begin{equation}\label{wsq:project}
+ \left(\prod_{j=1}^3 d_P(a_j)^{-1}\right)
+ \mathbb E_{u_P}\mathbf 1_{L_P}(u_P)
+          \prod_{j=1}^3\mathbf 1_{\{\pi_P(a_j)\cdot u_P=0\}}.
+\end{equation}
+Indeed, if all three lie in \(H_P\), this is equality. If just one
+lies outside, say \(a_1\), the original output is restricted to
+\(K_P\), on which the other two pairings vanish. The integral is
+then \(1/(|H_P|d_P(a_1))\), since \(a_1\) has order \(d_P(a_1)\)
+on \(K_P\). The projected pairings all vanish on
+\(K_P\subset L_P\), which proves the upper bound. The remaining
+cases were discarded.
+
+Let \(\pi\) be the product of these projections and set
+\[
+ d(\xi)=\prod_P d_P(\xi_P),\qquad
+ F(x)=\sum_{\substack{\xi\in A\\\pi(\xi)=x}}d(\xi)^{-1},
+ \qquad m_x=\#\{\xi\in A:\pi(\xi)=x\}.
+\]
+For fixed \(x,d\) there are at most \(d^2\) preimages of weight
+\(1/d\). Indeed each prime power \(P^j\) exactly dividing \(d\)
+allows at most \(P^{2j}\) cosets of \(H_P\), and within each coset
+the projection is injective. Every other component is uniquely
+determined. Hence for \(m_x>0\),
+\begin{equation}\label{wsq:fibre}
+ F(x)\le\sum_{d\le m_x^{1/3}}d+\frac{m_x}{m_x^{1/3}}
+       \ll m_x^{2/3},\qquad
+ \sum_x F(x)^{3/2}\ll m_A .
+\end{equation}
+This is the step that uses distinct elements of the original set \(A\).
+
+For any fixed original triple the conditions left after discarding
+are separate conditions on the different \(u_P\). We may multiply
+\eqref{wsq:project} over \(P\) and then sum over triples. This bounds
+the surviving measure by \(\|S F\|_3^3\), where \(S\) is the tensor
+product of \(S_{H_P}\) at the primes of \(\mathcal P\) and \(T_0\)
+elsewhere. The factors at \(P\le P_0\) are bounded in product by
+an absolute constant by \eqref{wsq:rough}. At larger primes outside
+\(\mathcal P\) the active dimension is at most one, and
+\eqref{wsq:localu} gives the summable error \(O(P^{-2})\).
+By \eqref{wsq:truncated}, tensorization and \eqref{wsq:fibre},
+\begin{equation}\label{wsq:survive}
+ \|S F\|_3^3\ll m_A^2 M(D_0),\qquad
+ D_0=\prod_{\substack{P\in\mathcal P\\ H_P\ne\{0\}}} P .
+\end{equation}
+Indeed the \(O(P^{-7/6})\) remainders in \eqref{wsq:truncated} have
+bounded product after extracting the factors \((1-P^{-1})^{-1}\).
+
+Clearly \(D_0\mid g\). For a prime contributing to \(D_0\), the
+component zero has mass
+\[
+ \frac{|A_0|}{m_A}=f(0)^{3/2}
+   \le \big(|H_P|^{-2/3}+\eta\big)^{3/2}
+   \ll P^{-3/4}\le \frac12
+\]
+after increasing \(P_0\) if needed. Thus each such prime divides the
+order of at least half of the elements of \(A\). It follows that
+\[
+ \tfrac12 m_A\log D_0
+   \le\sum_{\xi\in A}\log\operatorname{ord}(\xi)\le m_A\log X .
+\]
+Consequently \(D_0\le X^2\) and \(M(D_0)\le W_3(g,X)\).
+The implied constant of \eqref{wsq:survive} is independent of \(C\).
+Taking \(C\) larger than twice that constant contradicts the surviving
+measure being greater than \(Bm_A^2/2\). This proves \eqref{wsq:setbound}.
+\end{proof}
+
+Applying \eqref{wsq:cube} to \(\mathbf 1_A\) and using
+Lemma~\ref{wsq:set} proves Lemma~\ref{wsq:short} at \(p=3\).
+This completes the proof of Theorem~\ref{wsq:main}.
+
+\subsection{Why a prescribed pair is critical at order five}\label{wsq:example}
+
+The next example realizes the logarithmic factor in the pair estimate
+on the original time circle, including the condition \(n=N-1\).
+It also separates the prescribed-pair question from the sum over
+pairs in \eqref{wsq:table}.
+
+\begin{proposition}\label{wsq:critical}
+For infinitely many \(n=N-1\) there are tables with a pair \(i>j\),
+\(i=\max V\), for which
+\[
+ \int_{E_{ij}}(Z_i^-)^3\,dt\gg \frac{n^2}{N^2}\log\log(3n).
+\]
+For every fixed \(2<p<3\) the ratio of the \(p\)-th integral to
+\(n^{p-1}/N^2\) is unbounded along the same sequence.
+\end{proposition}
+
+\begin{proof}
+Let \(Q=\prod_{P\le Y}P\ge 9\) and put
+\[
+ N=Q^2+2,\qquad a=4NQ,\qquad i=Qa,\qquad j=Q .
+\]
+Take the speeds \(v_{r,s}=ra+s\) for \(0\le r,s<Q\), replacing the
+zero entry by \(i\), and adjoin \(j\). The resulting \(Q^2+1=N-1\)
+speeds are positive and distinct, all at most \(i\). Consider
+\[
+ t=\frac{J+ah+u/N}{i},\qquad
+ 1\le J\le Q,\quad 0\le h<Q,\quad |u|\le1/4.
+\]
+These \(Q^2\) disjoint intervals have total length
+\(Q^2/(2Ni)=1/(8N^2)\). The nearest indices of \(i,j\) are
+\(J+ah,h\), respectively, since \((J+u/N)/a\) lies between zero
+and \(1/N\). They give distinct centres. For an unreplaced entry,
+\[
+ v_{r,s}t=\frac{rJ+sh}{Q}+\frac{rah}{Q}
+                   +\frac{sJ}{i}+\frac{v_{r,s}u}{Ni}.
+\]
+The second term is an integer and the last two have combined absolute
+value at most \(1/(2N)\). Hence \(rJ+sh=0\bmod Q\) suffices for a
+hit, also at the replaced entry.
+
+Let \(W\) count solutions \((r,s)\) of this congruence. Under the
+uniform distribution on the displayed pairs \((J,h)\), each prime
+\(P\mid Q\) contributes \(P^2\) solutions with probability \(P^{-2}\)
+and \(P\) otherwise, independently. Therefore
+\begin{equation}\label{wsq:lower}
+ \frac{\mathbb E W^p}{Q^{2p-2}}
+       =\prod_{P\mid Q}(1+P^{2-p}-P^{-p}).
+\end{equation}
+At \(p=3\) each factor is \((1-P^{-1})^{-1}(1+O(P^{-2}))\).
+The product is bounded below by a constant times \(M(Q)\), and
+\(M(Q)\ge\sum_{k\le Y}1/k\) by expansion. Also
+\(\log Q\le Y\log Y\), so \(\log\log(3n)\ll\log Y\).
+Integrating \(W^3\) over the intervals gives the claimed lower bound.
+For \(2<p<3\) the factors in \eqref{wsq:lower} are even larger,
+proving unboundedness.
+\end{proof}
+
+This example forces the loss for an estimate uniform over individual
+pairs. It leaves open whether averaging over the pairs of an entire
+table removes the loss in \eqref{wsq:five}.

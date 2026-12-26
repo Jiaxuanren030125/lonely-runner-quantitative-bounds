@@ -1,0 +1,573 @@
+\section{The fifth moment after averaging over the second speed}\label{wave:five}
+
+We resolve the averaging question at the end of
+Section~\ref{wave:square}. The argument keeps the faster speed fixed
+and averages over its actual partners at each time. It uses a weighted
+estimate for three characters. The weight can be small for a
+prescribed pair, as Proposition~\ref{wsq:critical} requires, but has
+an absolute positive lower bound on average over the partners.
+
+Let \(N\ge3\) be an integer and \(V\) a set of \(1\le n\le N\)
+distinct positive integer speeds, without any height or primitivity
+assumption. All runners start together. Use uniform measure on
+\(\mathbb T=\mathbb R/\mathbb Z\). Recall that \(I_v\) denotes the
+indicator of \(\|vt\|\le1/N\), \(Z=\sum_{v\in V}I_v\), and \(z_c\)
+counts the hits with actual centre \(c=m_v/v\bmod1\) for the nearest
+integer \(m_v\) to \(vt\). Write \(E_{ij}\) for a simultaneous hit of
+\(i,j\) at distinct centres and \(D=Z^2-\sum_c z_c^2\).
+
+\begin{theorem}\label{wfive:main}
+We have
+\begin{equation}\label{wfive:dz}
+ \int_{\mathbb T} D Z^3\,dt\ll\frac{n^4}{N^2}.
+\end{equation}
+Consequently for every fixed real \(r\ge5\),
+\begin{equation}\label{wfive:high}
+ 0\le B_r-A_r=\frac{N^{2-r}}{2}
+   \int_{\mathbb T}\left(Z^r-\sum_c z_c^r\right)\,dt
+ \ll_r \frac1N\left(\frac nN\right)^{r-1}.
+\end{equation}
+In particular \eqref{wsq:five} holds with the logarithmic factor
+removed.
+\end{theorem}
+
+The following estimate allows a different fixed subset of speeds
+for each \(i\). The proof draws the partner \(j\) and the other
+three hits from the same subset.
+
+\begin{proposition}\label{wfive:partners}
+Let \(i\in V\), let \(\mathcal R\subseteq V\cap[1,i]\) be fixed,
+put \(M=|\mathcal R|\) and \(Z_{\mathcal R}=\sum_{v\in\mathcal R}I_v\).
+Then
+\begin{equation}\label{wfive:average}
+  \sum_{\substack{j\in\mathcal R\\ j<i}}
+       \int_{E_{ij}} Z_{\mathcal R}^3\,dt
+       \ll \frac{M^3}{N^2}.
+\end{equation}
+The constant is absolute. The subset need not contain \(i\).
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{wfive:main} from Proposition~\ref{wfive:partners}]
+Take \(\mathcal R=V\cap[1,i]\) for each \(i\). Recall
+\eqref{wsq:orient}, obtained by taking one endpoint among the faster
+half of the hits and then placing the faster member of the pair first.
+It gives
+\[
+ \int D Z^3\le 64\sum_{i\in V}
+       \sum_{\substack{j\in V\\ j<i}}\int_{E_{ij}}(Z_i^-)^3
+ \ll N^{-2}\sum_{i\in V}n_i^3\le N^{-2}n^4 .
+\]
+Now \(Z^r-\sum_c z_c^r\le(r-1)DZ^{r-2}\) and \(Z\le n\), proving
+\eqref{wfive:high}.
+\end{proof}
+
+\subsection{A weighted estimate for three character sets}\label{wfive:weights}
+
+For \(\xi=(\xi^{(1)},\xi^{(2)})\in(\mathbb Q/\mathbb Z)^2\), call
+the first component active at \(P\) if the prime \(P\) divides
+\(\operatorname{ord}(\xi^{(1)})\), where zero has order one.
+Equivalently the first coordinate of the \(P\)-primary component of
+\(\xi\) is nonzero. For a triple \(\xi_1,\xi_2,\xi_3\), let \(k_P\)
+be the number of entries active at \(P\), counted with multiplicity.
+Choose an absolute constant \(A>0\), then a sufficiently large absolute
+threshold \(P_0>2A\). For \(P>P_0\) use the weights
+\begin{equation}\label{wfive:localweight}
+ w_P(3)=1-A/P,\qquad w_P(2)=1+P^{-3/4},\qquad w_P(0)=w_P(1)=1 .
+\end{equation}
+Put \(w_P(k)=1\) at smaller primes and \(w=\prod_P w_P(k_P)\).
+Only finitely many factors differ from one for each triple.
+
+\begin{lemma}\label{wfive:mix}
+There are choices of \(A,P_0\) for which any three finite subsets
+\(F_1,F_2,F_3\) of \((\mathbb Q/\mathbb Z)^2\) satisfy
+\begin{equation}\label{wfive:triple}
+ \sum_{\substack{\xi_s\in F_s\\s=1,2,3}}
+   \frac{w(\xi_1,\xi_2,\xi_3)}
+        {|\langle \xi_1,\xi_2,\xi_3\rangle|}
+       \ll (|F_1|\,|F_2|\,|F_3|)^{2/3}.
+\end{equation}
+The sets may overlap and a character may occur in more than one
+position of a triple.
+\end{lemma}
+
+For clarity we state the lemma for unrestricted rational characters.
+In the application all first components have order dividing
+\(g=\gcd(i,j)\), so only primes dividing \(g\) can enter the weight.
+The mixed form of \eqref{wfive:triple} is needed because the three
+entries may belong to different multiplicity ranges.
+
+\subsection{The local effect of the weight}\label{wfive:local}
+
+Fix a prime power \(P^b\), let \(G_P=(\mathbb Z/P^b\mathbb Z)^2\)
+and use counting measure on the dual group and probability measure
+on \(G_P\). Write
+\[
+ T f(u)=\sum_{x\in\widehat G_P} f(x)\mathbf 1_{\{x\cdot u=0\}},
+ \qquad \mathcal T(f_1,f_2,f_3)=\mathbb E_{u\in G_P}
+                                      \prod_{s=1}^3 T f_s(u).
+\]
+In particular \(T=T_0\) of \eqref{wsq:ops}. Let \(\mathcal T_w\)
+denote the same expectation with the factor \(w_P(k_P)\) inserted
+for each triple \(x_1,x_2,x_3\) in the expansion.
+
+\begin{lemma}\label{wfive:cyclic}
+Choose \(A\) sufficiently large, followed by \(P_0\) sufficiently
+large depending on \(A\). For \(P>P_0\), suppose \(f_s\ge0\),
+\(\|f_s\|_{3/2}=1\) for \(s=1,2,3\)
+and \(\mathcal T_w(f_1,f_2,f_3)>1\). Then there is a common subgroup
+\(H\le\widehat G_P\) with zero first projection. Write
+\[
+ f_0=|H|^{-2/3}\mathbf 1_H,\qquad f_s=a_s f_0+e_s+b_s,\qquad
+ b_s=f_s\mathbf 1_{H^c},
+\]
+where \(a_s f_0\) is the constant average on \(H\), extended by zero,
+and \(e_s\) is supported on \(H\) with sum zero. Uniformly in \(b\),
+\begin{equation}\label{wfive:errors}
+ \eta_s:=\|e_s\|_{3/2}\ll P^{-1/2},\qquad
+ \gamma_s:=\|b_s\|_{3/2}\ll P^{-2/3}.
+\end{equation}
+In particular \(H\) is cyclic.
+\end{lemma}
+
+\begin{proof}
+We give the details of how the stability argument in
+Section~\ref{wsq:stability} applies to three different inputs.
+The upper bound \(w_P\le1+P^{-3/4}\) gives
+\[
+ 1<\mathcal T_w\le(1+P^{-3/4})\mathcal T
+          \le(1+P^{-3/4})\prod_{s=1}^3\|Tf_s\|_3.
+\]
+By \eqref{wsq:localu} and \(T f_s\le U f_s\), each norm is at most
+\(1+O(P^{-1})\). Hence, along any sequence with \(P\to\infty\),
+\(\mathcal T\to1\) and \(\|Tf_s\|_3\to1\) separately for each \(s\).
+An individual norm may be below one.
+
+By \eqref{wsq:rough} the Fourier norms also tend to one. Applying
+Lemma~\ref{wsq:fourier} with \(p=3\) gives for each \(s\) a normalized
+coset indicator at distance \(o(1)\) in \(\ell^{3/2}\) from \(f_s\).
+The proof of Lemma~\ref{wsq:local} bounds the cubic integral of its
+\(T\)-image by \(P^{-1}+\sum_{j\ge1}P^{-j}\) if the coset misses
+zero. Thus the indicators may be taken on subgroups \(H_s\).
+The image of the normalized indicator on \(H_s\) is
+\(|H_s|^{1/3}\) on \(H_s^\perp\), and its cubic integral off that
+annihilator is \(O(P^{-1})\). Consequently
+\[
+ Tf_s=|H_s|^{1/3}\mathbf 1_{H_s^\perp}+o_{L^3}(1).
+\]
+If the three subgroups do not coincide, at least one has index
+at least \(P\) in their sum. The integral of the product of the
+three leading terms is then
+\[
+ \frac{(|H_1|\,|H_2|\,|H_3|)^{1/3}}{|H_1+H_2+H_3|}\le P^{-1/3},
+\]
+contradicting \(\mathcal T\to1\) by H\"older. This gives a common \(H\).
+
+In the stated decomposition \(0\le a_s\le1\) and
+\(\Delta=\sum_s(\eta_s^2+\gamma_s^{3/2})=o(1)\).
+For such inputs the proof of Lemma~\ref{wsq:local} gives
+\begin{equation}\label{wfive:deficit}
+ \mathcal T\le \tfrac13\sum_s\|Tf_s\|_3^3
+                  \le 1-c\Delta+C_0/P
+\end{equation}
+with absolute constants \(c,C_0>0\) independent of \(A\).
+Indeed \eqref{wsq:convex} gives a loss of
+\(c'\eta_s^2+\gamma_s^{3/2}\) from the constant term. Using
+\(Tf_s\le Uf_s\), the errors from \eqref{wsq:outside} and
+\eqref{wsq:linear} and the quadratic remainder on \(H^\perp\)
+are bounded by
+\[
+ O\big(P^{-1}+\eta_s^3+\gamma_s^2+\gamma_s^3+P^{-1/3}\gamma_s\big).
+\]
+Young's inequality bounds the mixed term with its constant by
+\(\gamma_s^{3/2}/4+O(P^{-1})\). The remaining powers of
+\(\eta_s,\gamma_s\) are absorbed for \(P\) large. This part of the
+argument requires only the qualitative closeness already obtained.
+
+Suppose \(H\) has nonzero first projection. At most \(1/P\) of its
+elements have zero first coordinate. The \(\ell^{3/2}\) norm of
+each input on the whole set of elements with zero first coordinate
+is at most \(P^{-2/3}+\eta_s+\gamma_s\). Thus H\"older and
+\eqref{wsq:rough} bound the unweighted contribution from triples
+having any zero first coordinate by \(O(P^{-2/3}+\sqrt{\Delta})\).
+All other triples have weight \(1-A/P\). Using \eqref{wfive:deficit},
+\[
+ \mathcal T_w\le (1-A/P)(1-c\Delta+C_0/P)
+       +O\big((A/P+P^{-3/4})(P^{-2/3}+\sqrt{\Delta})\big).
+\]
+The error is at most \(c\Delta/4+O_A(P^{-17/12}+P^{-3/2})\)
+by Young's inequality. Choose \(A>C_0+2\) and then \(P_0\)
+sufficiently large. This contradicts \(\mathcal T_w>1\).
+
+Hence \(H\) has zero first projection. Any triple with weight greater
+than one has at least two entries outside \(H\), whose combined
+unweighted contribution is \(O(\sum_{s<t}\gamma_s\gamma_t)=O(\Delta)\)
+by H\"older. The increase over \(\mathcal T\) is at most
+\(O(P^{-3/4}\Delta)\), which \eqref{wfive:deficit} absorbs. Since
+\(\mathcal T_w>1\), we obtain \(\Delta\ll P^{-1}\). This proves
+\eqref{wfive:errors}. All estimates are uniform in the exponent \(b\),
+as the preceding argument applies along any sequence of such groups.
+\end{proof}
+
+\subsection{Proof of the mixed estimate}\label{wfive:mixedproof}
+
+\begin{proof}[Proof of Lemma~\ref{wfive:mix}]
+Use the constant \(A\) of Lemma~\ref{wfive:cyclic}. We will require
+\(P_0\) large enough for that lemma and for a summable error below.
+Suppose \eqref{wfive:triple} fails for a sufficiently large constant
+\(C\) to be specified at the end. Choose a counterexample minimizing
+the number of primes occurring in the orders of characters of
+\(F_1\cup F_2\cup F_3\). In particular each \(F_s\) is nonempty.
+If there are no such primes, all three sets consist of zero and
+the result holds with \(C=1\).
+
+Let \(Q\) be a common multiple of the orders with just these prime
+divisors. As in Section~\ref{wsq:transfer}, use the finite group
+\(G=(\mathbb Z/Q\mathbb Z)^2=\prod_{P\mid Q}G_P\) and let \(u\)
+be uniform on \(G\). By orthogonality, the left side of
+\eqref{wfive:triple} is the total mass of the measure
+\[
+ w(\xi_1,\xi_2,\xi_3)\prod_{s=1}^3
+       \mathbf 1_{\{\xi_s\cdot u=0\}}
+\]
+relative to counting on the triples and probability on \(u\).
+The three zero conditions are equivalent to the corresponding
+conditions at every prime. Put \(B=C\prod_s|F_s|^{2/3}\), so the
+total mass exceeds \(B\).
+
+Fix an occurring prime \(P>P_0\). Write \(F_{s,x}\) for the set of
+remaining components of elements of \(F_s\) with \(P\)-component \(x\).
+Define \(f_s(x)=(|F_{s,x}|/|F_s|)^{2/3}\). For fixed \(x_1,x_2,x_3\)
+the weighted integral over all remaining components is at most
+\(C\prod_s|F_{s,x_s}|^{2/3}\) by minimality. Indeed removing the
+fixed component is injective in each fibre and preserves the weights
+at other primes. Thus the projection of the measure divided by \(B\)
+onto \(x_1,x_2,x_3,u_P\) is dominated by the density
+\begin{equation}\label{wfive:dom}
+ w_P(k_P)\prod_{s=1}^3
+        \big(f_s(x_s)\mathbf 1_{\{x_s\cdot u_P=0\}}\big).
+\end{equation}
+The integrated density exceeds one and each input has norm one.
+Lemma~\ref{wfive:cyclic} supplies a common subgroup \(H_P\) of zero
+first projection and the error bounds \eqref{wfive:errors}. Let
+\(K_P=H_P^\perp\).
+
+We discard two kinds of contributions at this prime, with mass
+measured in units of \(B\). First discard triples with at least two
+entries outside \(H_P\). By \eqref{wfive:dom}, \(w_P\le2\),
+H\"older and \eqref{wsq:rough}, their cost is
+\(O(\sum_{s<t}\gamma_s\gamma_t)=O(P^{-4/3})\).
+Next discard triples with exactly one entry outside \(H_P\) when
+\(u_P\notin K_P\). For each input supported on \(H_P\) after
+restriction,
+\[
+ \big\|\mathbf 1_{K_P^c}T(f_s\mathbf 1_{H_P})\big\|_3
+       \ll P^{-1/3}+\eta_s\ll P^{-1/3},
+\]
+by the estimate off the annihilator in the proof of
+Lemma~\ref{wfive:cyclic}. The third input contributes
+\(O(\gamma_s)=O(P^{-2/3})\) in \(L^3\) when restricted to the
+outside. Thus this cost too is \(O(P^{-4/3})\).
+Choose \(P_0\) initially large enough that the sum of these bounds
+over all \(P>P_0\) is less than \(1/2\). Taking the union of the
+discarded events leaves mass greater than \(B/2\).
+At each large prime at least two of the remaining entries belong to
+\(H_P\), so all remaining weights are one.
+
+We bound this mass by projecting to the groups \(H_P\).
+For \(P>P_0\) choose representatives of the cosets of \(H_P\),
+using zero for \(H_P\) itself. Write \(\pi_P x\) for \(x\) minus
+the chosen representative of its coset, and
+\(d_P(x)=\operatorname{ord}(x+H_P)\).
+For fixed \(x_1,x_2,x_3\) the surviving local integral is at most
+\begin{equation}\label{wfive:projection}
+ \left(\prod_{s=1}^3 d_P(x_s)^{-1}\right)
+ \mathbb E_{u_P\in G_P}\prod_{s=1}^3
+       \mathbf 1_{\{(\pi_P x_s)\cdot u_P=0\}} .
+\end{equation}
+If all three entries are in \(H_P\), this is equality. If just \(x_1\)
+is outside, we retained only outputs in \(K_P\). There \(x_1\)
+vanishes on a fraction \(1/d_P(x_1)\), so the surviving mass is
+\(1/(|H_P|d_P(x_1))\). The projected pairings all vanish throughout
+\(K_P\), giving the upper bound. With two or more entries outside
+there is no mass left.
+
+At primes \(P\le P_0\) take \(\pi_P\) to be the identity and
+\(d_P=1\). Write \(\pi=\prod_P\pi_P\), \(d(\xi)=\prod_Pd_P(\xi_P)\).
+For each position let
+\[
+  g_s(y)=\sum_{\substack{\xi\in F_s\\\pi\xi=y}} d(\xi)^{-1},
+  \qquad m_s(y)=\#\{\xi\in F_s:\pi\xi=y\}.
+\]
+Exactly as in \eqref{wsq:fibre}, for fixed \(y,d\) there are at
+most \(d^2\) preimages with this value of \(d(\xi)\). For the local
+factor \(P^j\) in \(d\) there are at most \(P^{2j}\) possible cosets,
+with at most one preimage in each. Splitting the sum at
+\(d=m_s(y)^{1/3}\) gives
+\[
+ g_s(y)\ll m_s(y)^{2/3},\qquad \|g_s\|_{3/2}\ll |F_s|^{2/3}.
+\]
+
+For a fixed original triple the surviving conditions are separate
+conditions on each output component. Multiplying
+\eqref{wfive:projection} and summing over triples therefore bounds
+the surviving mass by
+\(\mathbb E_G\prod_s \mathcal Sg_s\), where \(\mathcal S\) is the
+product of the local zero-pairing operators on the projected inputs.
+For large \(P\) the restriction of \(u_P\) to \(H_P\) is uniform
+on its dual. Since \(H_P\) is cyclic, \eqref{wsq:localu} in
+dimension one gives a cubed norm at most \(1+O(P^{-2})\), uniformly
+in its order. The trivial group has norm one. The finitely many
+small primes contribute a bounded product by \eqref{wsq:rough}.
+Tensorization as in Section~\ref{wsq:transfer} gives an absolute
+\(\ell^{3/2}\) to \(L^3\) bound, since \(P_0\) has been fixed.
+H\"older now bounds the surviving mass by
+\(C_1\prod_s|F_s|^{2/3}\) with \(C_1\) independent of \(C\).
+Taking \(C>2C_1\) contradicts the lower bound \(B/2\).
+\end{proof}
+
+\subsection{Applying the weight to actual hits}\label{wfive:rows}
+
+Fix \(i,\mathcal R,M\) as in Proposition~\ref{wfive:partners}. We
+may suppose \(M\ge1\). For each \(j\in\mathcal R\), \(j<i\), use
+the parameters of Section~\ref{wsq:rows},
+\[
+ \begin{aligned}
+ g&=\gcd(i,j),& a&=i/g,& b&=j/g,\\
+ H&=a/N,& J&=bm_i-am_j,& m_i&=\bar bJ+ah\bmod i,
+ \end{aligned}
+\]
+where \(b\bar b=1\bmod a\), \(h\bmod g\), and \(0<|J|\le2H\) on
+\(E_{ij}\). Let \(\nu\) give mass \(1/(gH)\) to each such \((h,J)\).
+As in \eqref{wsq:time}, a nonnegative upper bound on the entire arc
+of each pair of indices can be integrated against \(\nu\), then
+multiplied by \(2/N^2\) to bound its contribution on the time circle.
+
+For \(v\in\mathcal R\), put \(q_v=g/\gcd(g,v)\). A necessary
+condition for a hit is
+\begin{equation}\label{wfive:candidate}
+ \|v h/g+\bar b v J/i\|\le2/N .
+\end{equation}
+At fixed \(J\) it depends only on \(h\bmod q_v\). We recall the
+partition established in Section~\ref{wsq:rows}.
+\begin{itemize}
+\item Put \(v\) in \(\mathcal B\) if \(q_v\ge N/8\), if the
+parallelogram \eqref{wsq:polygon} contains two independent lattice
+points, or if there is no candidate. The candidate event for each
+of these rows has \(\nu\)-mass \(O(1/N)\).
+\item Put all remaining rows in \(\mathcal C\). Each has a character
+\(\xi_v\) with first coordinate \(v/g\bmod1\), such that
+\eqref{wfive:candidate} implies \(\xi_v\cdot(h,J)=0\). If
+\(b_\xi\) is the number of rows with character \(\xi\), then for
+\(H/\rho<|J|\le2H/\rho\), \(\rho=1,2,4,\ldots\), at most
+\(\min(b_\xi,6\rho)\) of them can be candidates. This is the grid
+count following \eqref{wsq:shortbound}. Here \(b_\xi\) is counted in
+\(\mathcal R\), with no restriction on the order of \(\xi\).
+\end{itemize}
+These sets may depend on \(i,j\) but are fixed before the time is
+chosen.
+
+For a prime \(P>P_0\) dividing \(g\), define two disjoint sets
+\[
+ X_P=\{v\in\mathcal C:P\mid q_v\},\qquad
+ Y_P=\{v\in\mathcal R:P\nmid q_v\}.
+\]
+For an ordered triple \(\boldsymbol v=(v_1,v_2,v_3)\in\mathcal R^3\)
+let
+\begin{equation}\label{wfive:rowweights}
+ W_P(\boldsymbol v)=
+ \begin{cases}
+ 1-A/P &\text{if all three entries belong to } X_P,\\
+ 1+P^{-3/4} &\text{if two belong to } X_P
+                      \text{ and the third to } Y_P,\\
+ 1 &\text{otherwise}.
+ \end{cases}
+\end{equation}
+At every other prime take \(W_P=1\). Write
+\(W_{ij}(\boldsymbol v)=\prod_P W_P(\boldsymbol v)\).
+On \(\mathcal C^3\) this agrees with the character weight of
+\eqref{wfive:localweight}. The definition allows the third entry
+in the second case to belong to \(\mathcal B\).
+
+\begin{lemma}\label{wfive:weighted}
+For every \(j\in\mathcal R\) with \(j<i\),
+\begin{equation}\label{wfive:pair}
+ \int_{E_{ij}} \sum_{\boldsymbol v\in\mathcal R^3}
+        W_{ij}(\boldsymbol v)\prod_{s=1}^3 I_{v_s}\,dt
+ \ll M^2/N^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First consider a triple with at least two entries in \(\mathcal B\).
+It has weight one and its joint candidate event has \(\nu\)-mass
+\(O(1/N)\) by the estimate for any one of these rows.
+
+For exactly one entry in \(\mathcal B\), say \(v_3\), let \(L\)
+be the product of all primes for which \(W_P>1\). Then
+\(\gcd(L,q_{v_3})=1\), whereas \(L\mid q_{v_1}\) and \(L\mid q_{v_2}\).
+For fixed \(J\), the necessary equation
+\(\xi_{v_1}\cdot(h,J)=0\) confines \(h\) to at most one residue
+class modulo \(L\). Indeed the difference of two solutions is
+divisible by \(q_{v_1}\). The candidate condition for \(v_3\) depends
+only on \(h\bmod q_{v_3}\), so the Chinese remainder theorem gives
+joint candidate mass at most \(O(1/(NL))\) after summing over \(J\).
+Since \(\prod_{P\mid L}(1+P^{-3/4})\le L\), we again pay \(O(1/N)\)
+per triple including its weight. The total cost so far is
+\(O(M^3/N)=O(M^2)\), using \(M\le N\).
+
+For triples in \(\mathcal C^3\), fix \(\rho=2^l\), \(l\ge0\),
+and take the range \(H/\rho<|J|\le2H/\rho\). The part of \(\nu\)
+on this range is \(\rho^{-1}\sigma_{H/\rho}\) in the notation of
+Section~\ref{wsq:interval}. By \eqref{wsq:index}, three characters
+annihilate a set of \(\sigma_{H/\rho}\)-mass at most
+\(4/|\langle\xi_1,\xi_2,\xi_3\rangle|\).
+Each weight is constant for a fixed triple of characters, and the
+number of possible rows at a given \((h,J)\) for each character
+is at most \(\min(b_\xi,6\rho)\).
+
+Let \(F_k=\{\xi:2^k\le b_\xi<2^{k+1}\}\) and \(m_k=2^k|F_k|\).
+Apply \eqref{wfive:triple} to each choice of three sets
+\(F_{k_1},F_{k_2},F_{k_3}\), then sum the three indices independently.
+The weighted contribution on this range against \(\nu\) is at most
+a constant times
+\begin{equation}\label{wfive:convolution}
+ \frac1\rho\left(\sum_{k\ge0}\min(\rho,2^k)|F_k|^{2/3}\right)^3
+ =\left(\sum_{k\ge0}m_k^{2/3}\min(1,2^{l-k})2^{-(l-k)/3}\right)^3.
+\end{equation}
+The kernel \(\min(1,2^j)2^{-j/3}\) is summable on \(\mathbb Z\).
+The triangle inequality in \(\ell^3\) over its translates bounds
+the sum of \eqref{wfive:convolution} over \(l\) by
+\(O(\sum_k m_k^2)=O(M^2)\). This use of the triangle inequality
+is on a numerical sequence and requires no norm property of the
+weighted trilinear form. Multiplying the combined bound for all
+triples by \(2/N^2\) proves \eqref{wfive:pair}.
+\end{proof}
+
+\subsection{Averaging at the original time}\label{wfive:time}
+
+Keep \(i,\mathcal R\) fixed. At a time with \(I_i=1\), set
+\[
+  S(t)=\{v\in\mathcal R:I_v(t)=1,\ c_v(t)\ne c_i(t)\}.
+\]
+At other times set \(S(t)=\varnothing\). In particular \(i\notin S(t)\).
+We claim that
+\begin{equation}\label{wfive:other}
+               \int_{\mathbb T} I_i |S(t)|^4\,dt\ll M^3/N^2.
+\end{equation}
+
+Fix \(t\) such that \(S=S(t)\) is nonempty. Draw
+\(j,v_1,v_2,v_3\) independently and uniformly from \(S\), allowing
+repetitions. For each realization of \(j\) we have \(j<i\) and
+\(t\in E_{ij}\). We shall prove
+\begin{equation}\label{wfive:jensen}
+              \mathbb E W_{ij}(v_1,v_2,v_3)\gg1
+\end{equation}
+with an absolute constant, where the expectation is over these four
+draws at this same time.
+
+Fix \(P>P_0\) dividing \(i\). If \(P\nmid j\), its local weight is one.
+Otherwise write
+\[
+ x_j=\frac{|X_P\cap S|}{|S|},\qquad z_j=\frac{|Y_P\cap S|}{|S|}
+ =\frac{\#\{v\in S:\nu_P(v)\ge\min(\nu_P(i),\nu_P(j))\}}{|S|},
+\]
+where \(\nu_P\) denotes the exponent of \(P\) in an integer. The last
+identity uses \(q_v=g/\gcd(g,v)\). The sets \(X_P,Y_P\) here are
+those of the chosen pair \(i,j\). Conditional on \(j\), the two
+nontrivial cases of \eqref{wfive:rowweights} have probabilities
+\(x_j^3\) and \(3x_j^2z_j\), respectively. Thus
+\begin{equation}\label{wfive:log}
+ \mathbb E(\log W_P\mid j)
+ \ge -2Ax_j^3/P+\tfrac32 x_j^2z_jP^{-3/4},
+\end{equation}
+by \(P>2A\) and the elementary bounds for \(\log(1-u)\) on
+\([0,1/2]\) and \(\log(1+u)\) on \([0,1]\).
+
+A negative right side in \eqref{wfive:log} implies
+\(z_j\le (4A/3)P^{-1/4}\). The sets defining \(z_j\) are nested as
+\(j\) varies and each contains \(j\) itself. Hence the union over all
+such \(j\) has relative size at most \((4A/3)P^{-1/4}\) in \(S\).
+This argument also covers ties of the valuations. There is no nesting
+requirement on \(X_P\). Since the negative part of the right side
+is at most \(2A/P\), averaging in \(j\) yields
+\[
+                  \mathbb E\log W_P\ge -O_A(P^{-5/4}).
+\]
+The sum of these bounds is finite uniformly in \(i\). By linearity
+of expectation and Jensen's inequality for the exponential function,
+\eqref{wfive:jensen} follows without any independence assumption
+between primes.
+
+Multiplying \eqref{wfive:jensen} by \(|S|^4\) and enlarging the three
+inner summation sets using positivity now gives the pointwise bound
+\[
+ I_i |S|^4\ll
+ \sum_{\substack{j\in\mathcal R\\j<i}}\mathbf 1_{E_{ij}}
+ \sum_{\boldsymbol v\in\mathcal R^3}
+              W_{ij}(\boldsymbol v)\prod_{s=1}^3 I_{v_s}.
+\]
+This holds also for \(S=\varnothing\). Integrate and use
+\eqref{wfive:pair} for each of at most \(M\) choices of \(j\) to
+obtain \eqref{wfive:other}.
+
+\subsection{Restoring the hits at the same centre}\label{wfive:centre}
+
+\begin{proof}[Proof of Proposition~\ref{wfive:partners}]
+The empty subset is immediate. For \(h'\bmod i\) let
+\[
+ Y(h')=\#\{v\in\mathcal R: vh'/i\in\mathbb Z\}.
+\]
+On \(I_i=1\), if \(vm_i/i\) is integral then
+\(|vt-vm_i/i|\le v/(Ni)\le1/N\), so \(v\) hits at \(c_i\).
+The converse follows from equality of the centres modulo one.
+Consequently, on \(I_i=1\),
+\begin{equation}\label{wfive:partition}
+        Z_{\mathcal R}=Y(m_i)+|S(t)|.
+\end{equation}
+On the cyclic group \(\mathbb Z/i\mathbb Z\), \(Y\) is the
+zero-pairing operator applied to the indicator of the frequencies
+\(v/i\bmod1\) for \(v\in\mathcal R\). They are distinct because
+\(1\le v\le i\). By \eqref{wsq:localu} with \(p=3,d=1\) and the
+product bound from Section~\ref{wsq:transfer},
+\begin{equation}\label{wfive:cyclicmean}
+        \mathbb E_{h'\bmod i}Y(h')^3\ll M^2.
+\end{equation}
+
+Fix \(j\in\mathcal R\) with \(j<i\), using \(a,b,g,h,J,\nu\)
+from Section~\ref{wfive:rows}. For a triple
+\(v_1,v_2,v_3\in\mathcal R\), put
+\[
+ d=\operatorname{lcm}_{1\le s\le3}\frac{i}{\gcd(i,v_s)} .
+\]
+The triple contributes to \(Y(m_i)^3\) precisely when \(d\mid m_i\).
+As \(d\mid i\), this is the vanishing of the character
+\((a/d,\bar b/d)\bmod\mathbb Z^2\) at \((h,J)\).
+Its first component has order dividing \(g\) since \(ag=i\),
+and its full order is \(d\) since \(\gcd(a,\bar b)=1\).
+By \eqref{wsq:index} the corresponding \(\nu\)-mass is at most
+\(4/d\). On the other hand \(1/d\) is exactly the proportion of
+\(h'\bmod i\) at which the triple contributes to \(Y(h')^3\).
+Thus summing and restoring the time factor \(2/N^2\) gives
+\begin{equation}\label{wfive:same}
+ \int_{E_{ij}}Y(m_i)^3\,dt\le
+       \frac8{N^2}\mathbb E_{h'\bmod i}Y(h')^3\ll M^2/N^2 .
+\end{equation}
+
+Finally \(\sum_{j\in\mathcal R,\,j<i}\mathbf 1_{E_{ij}}=I_i|S|\).
+Use \eqref{wfive:partition} and \((x+y)^3\le4(x^3+y^3)\) for
+nonnegative \(x,y\) to get
+\[
+ \sum_{\substack{j\in\mathcal R\\ j<i}}\int_{E_{ij}} Z_{\mathcal R}^3\,dt
+ \le 4\int I_i|S|^4\,dt
+      +4\sum_{\substack{j\in\mathcal R\\ j<i}}\int_{E_{ij}}Y(m_i)^3\,dt
+ \ll \frac{M^3}{N^2}
+\]
+by \eqref{wfive:other} and \eqref{wfive:same}. This proves the
+proposition and hence Theorem~\ref{wfive:main}.
+\end{proof}
+
+The averaging in \eqref{wfive:jensen} uses the actual distribution
+of the partner among the hits. It does not give an estimate with
+the same saving for every prescribed partner. The argument uses
+three whole factors in \eqref{wfive:triple} and leaves open the
+corresponding general bound for \(4<r<5\).

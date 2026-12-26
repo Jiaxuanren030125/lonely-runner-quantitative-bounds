@@ -1,0 +1,450 @@
+\section{A refinement for paths below half weight}\label{rlw:section}
+
+\begin{proposition}\label{rlw:main}
+In the hypotheses of Theorem~\ref{thm:triple}, replace the
+restriction on $\gamma$ by $\gamma>2/13$. Keep the lower bound
+$N^{2+\gamma-o(1)}$ on the largest pair height of each triple
+and all the conditions on the nonnegative measurable weights.
+Every saturated class obtained as in Section~\ref{sec:extraction}
+has $w>1/2$.
+\end{proposition}
+
+We give a refinement of Proposition~\ref{elw:main} using
+\textup{(J)} alone. Two estimates change. We keep the length of
+the observed part of the path in the four-product estimate.
+When recovering the internal rows, we also use the congruence
+for the coefficient at the anchor. This recovers the term
+$\ell$ lost in the lower bound for $S_x$ at the last projection.
+
+\subsection{Parameters at the crossing}
+
+Suppose $w\le1/2$. Choose the anchor $x$ maximizing $\theta_x$
+with $B_*>0$ as in Proposition~\ref{ext:first}. Its proof up to
+\eqref{ext:crossing} applies to the present $\gamma$. Denote the
+first crossing length by $m$ and order the other two positions
+as in Section~\ref{exp:low}. We use
+\[
+\begin{gathered}
+ a=\iota_{zx}\ge b=\iota_{yx},\qquad I=a+b,\qquad
+ u=w-I/2,\qquad L=m-1,\\
+ D=LI=2e,\qquad H=N^e,\qquad \lambda=1-e-u,\\
+ S=s_x+\omega,\qquad \ell=\theta_y+\theta_z,\qquad
+ \chi=\begin{cases}0& L\text{ even},\\(a-b)/2& L\text{ odd}.\end{cases}
+\end{gathered}
+\]
+Put $F=B_*-I$ and $H_0=2w-B_*$. We have
+$F\ge\ell\ge0$, $H_0\ge0$ and $F+H_0=2u$.
+By \eqref{ext:crossing},
+\[
+\begin{aligned}
+ mw&\ge 1+\gamma+(m+1)H_0/2+mF-\ell
+               \ge 1+\gamma+(m+1)u,\\
+ (m-1)w&\le 1+(m-2)H_0/2\le 1+(m-2)u .
+\end{aligned}
+\]
+Here $m-1\ge(m+1)/2$ and $(m-1)\gamma\le1$. Substituting
+$\lambda=1-(m-1)w+(m-2)u$ and using \eqref{ext:anchor} gives
+\begin{equation}\label{rlw:range}
+\begin{gathered}
+ 3\le m\le7,\qquad \lambda,u\ge0,\qquad
+ m\lambda+(2m-1)u\le 1-(m-1)\gamma,\\
+ S\ge2+\gamma-\ell,\qquad 0\le\ell\le2u,\qquad
+ 0\le\chi\le u,\qquad S-D\ge\gamma+2\lambda .
+\end{gathered}
+\end{equation}
+With $\gamma_0=2/13$, the first line implies
+\begin{equation}\label{rlw:triangle}
+ 3\lambda+5u\le9/13,\qquad
+ 0\le\lambda\le3/13,\qquad
+ e\ge10/13,\qquad u/e\le9/50.
+\end{equation}
+Also $I\ge(2+2\gamma+2u)/m$ and $a-b\le2u$. Using
+$u\le(1-L\gamma)/(2L+1)$, we obtain
+\begin{equation}\label{rlw:balance}
+ 0\le\rho:=\frac{a-b}{I}
+ \le\frac{2u}{I}\le\frac{1-L\gamma}{2+\gamma}
+ \le\frac9{28}<\frac13 .
+\end{equation}
+In particular both $a$ and $b$ are positive.
+
+\subsection{A variable height bound for four products}
+
+At a nonisolated root on side $y$ of a graph in
+Lemma~\ref{ext:graphs}, take independent paths of $L$ steps,
+choosing an edge uniformly in the full neighbourhood at each step.
+Use $t=A/B$ and the unreduced signed product $P=AB$ from
+\eqref{sha:arm}. Thus
+\[
+ |A|=N^{e-\chi+o(1)},\qquad |B|=N^{e+\chi+o(1)},\qquad
+ |P|=H^{2+o(1)}.
+\]
+As in Section~\ref{exp:low}, put $k=\lfloor L/2\rfloor$ and
+observe the first $L-k$ steps, including the row labels.
+Write $\mathcal F$ for this observation, $P^-$ for the product of
+both factors on each observed edge and $P^+$ for the remaining
+product. We will use the bounds
+\begin{equation}\label{rlw:prob}
+\begin{gathered}
+ |P^-|=H^{2-\beta+o(1)},\qquad
+ \max_n\Pr(P=n)\le H^{-1+o(1)},\\
+ \max_n\Pr(P^+=n\mid\mathcal F)\le H^{-\tau+o(1)},\\
+ \beta=\frac{2k}{L},\qquad
+ \tau=\frac{k+(-1)^{L+1}\mathbf1_{\{k\text{ odd}\}}\rho}{L}.
+\end{gathered}
+\end{equation}
+Indeed each step contributes size $N^{I+o(1)}$ to the product.
+For a specified arriving factor, \eqref{ext:saturated} and the
+degree bound give conditional probability at most $N^{-a+o(1)}$
+on arriving at $z$ and $N^{-b+o(1)}$ on arriving at $y$.
+A prescribed product has only $N^{o(1)}$ signed factorizations.
+Over the entire path this gives $N^{-e-\chi+o(1)}$. When the
+last $k$ steps have odd length, their final side occurs once more
+among the arrivals, and this side is $z$ exactly when $L$ is odd.
+In particular,
+\[
+\begin{array}{c@{\qquad}ccccc}
+ \toprule
+ L&2&3&4&5&6\\ \midrule
+ \beta&1&2/3&1&4/5&1\\
+ \tau&(1-\rho)/2&(1+\rho)/3&1/2&2/5&(3-\rho)/6\\
+ \bottomrule
+\end{array}
+\]
+
+We choose the gain $s$ by
+\begin{equation}\label{rlw:gain}
+             s=\frac2{15}-\frac{u}{3e},\qquad
+             \frac{11}{150}\le s\le\frac2{15}.
+\end{equation}
+The interval follows from \eqref{rlw:triangle}. By
+\eqref{rlw:balance}, $\tau-2s\ge1/3-4/15=1/15$.
+For $L=2$ we have $I=e$, so $\rho\le2u/e$ and
+\[
+       \tau+1-\beta-3s\ge 1/2-u/e-(2/5-u/e)=1/10 .
+\]
+For $3\le L\le6$ the table gives $\tau+1-\beta\ge4/9$,
+hence $\tau+1-\beta-3s\ge2/45$.
+In particular for $L=3$ we use the full size $H^{4/3+o(1)}$
+of the observed product.
+
+\begin{lemma}\label{rlw:four}
+For four independent paths at the given root and any fixed
+$G=H^{o(1)}\ge1$, the probability that the four products have
+pairwise gcds at most $G$ and belong, as a vector, to some
+rational two-plane of height at most $H^{1+s}$ is at most
+$H^{-2/45+o(1)}$.
+\end{lemma}
+
+\begin{proof}
+We repeat the count in Lemma~\ref{elw:plane} with $Y=H^{1+s}$
+and the estimates \eqref{rlw:prob}. We detail the exponents
+because both the observed length and the gain have changed.
+
+Use the same ordering of the four rows of a saturated lattice
+basis as in that proof. Every pair of rows is independent since
+$Y<H^{2-o(1)}$ and the pairwise gcd bound forces the reduced
+height of any ratio of their values to be at least $H^{2-o(1)}$.
+Write $o$ for the largest row content and $V=P_4/o$.
+The two row expansions with values
+\[
+             C Z=d'x+e'V,\qquad cX=a'x+b'V
+\]
+satisfy \eqref{elw:rows} and \eqref{elw:content}, with
+$g=\gcd(c,C)$ and $j=\gcd(a',b')$. All possible orderings can
+be counted under the original independent law.
+
+After the three labels with values $P_4,x,Z$ are fixed, there
+are $H^{o(1)}$ choices for $o$. The scaled covolume estimate
+in the proof of \eqref{elw:normals}, with $T=Y/o$, gives at most
+\[
+       H^{o(1)}(1+TY/H^2)=H^{o(1)}(1+H^{2s}/o)
+\]
+primitive normals for each choice. For each normal enumerate
+$g\mid C$ and the dyadic interval for the minor $M$ as before.
+By \eqref{elw:rectangle} the rectangle for $(a',b')$ has area
+$O(Yg)$.
+
+Observe $\mathcal F$ for $X=P^-P^+$. Since $g\mid c$,
+the lattice given by $g|P^-|\mid a'x+b'V$ has index at least
+$g|P^-|/G$. If its points in the rectangle span the plane,
+there are $O(YG/|P^-|)$ pairs by the scaled area estimate.
+Each nonzero value $a'x+b'V$ gives at most $H^{o(1)}$
+possibilities for $P^+$ among its signed divisors. A zero
+value cannot occur. Including the normals, the probability
+in this case is at most
+\[
+ H^{2s+(1+s)-(2-\beta)-\tau+o(1)}
+                =H^{3s+\beta-1-\tau+o(1)} .
+\]
+If the points span at most a line and $j\le H^{2s}$, the two
+possible primitive directions and the bound $j\le o$ give
+at most $2\min(o,H^{2s})$ pairs. Since
+$(1+H^{2s}/o)\min(o,H^{2s})\le2H^{2s}$, this case costs
+at most $H^{2s-\tau+o(1)}$.
+
+For $j>H^{2s}$ count before observing any of the fourth path.
+Here $o\ge j$ leaves only $H^{o(1)}$ normals. On a range
+$J\le j<2J$, write $(a_*,b_*)=(a',b')/j$. As $\gcd(j,c)=1$,
+\[
+             g\mid c\mid a_*x+b_*V\ne0.
+\]
+The rectangle with both dimensions divided by $J$ gives
+$O(1+YG/J^2)$ primitive directions by the index bound $g/G$.
+Enumerating $j$ and the divisors $c$ then determines $X$.
+Use the probability bound for $P$ in \eqref{rlw:prob}.
+By \eqref{elw:content}, $H^{2s}/2<J\le\sqrt Y$, so this
+range costs at most
+\[
+ H^{o(1)}\left(\frac JH+\frac{Y}{HJ}\right)
+ \le H^{o(1)}\big(H^{-(1-s)/2}+H^{-s}\big).
+\]
+There are $H^{o(1)}$ dyadic intervals. The two inequalities after
+\eqref{rlw:gain}, together with $s\ge11/150$ and
+$(1-s)/2\ge13/30$, give the result.
+\end{proof}
+
+Fix $r\ge4$ and choose $r$ independent paths at the root. Use
+\begin{equation}\label{rlw:levels}
+ \eta_0=0,\qquad 0<\eta_k<\frac{ke}{r-2}\quad(1\le k<r-2),
+ \qquad \eta_{r-2}=(1+s)e=\frac{17e}{15}-\frac u3 .
+\end{equation}
+The simultaneous conclusion \eqref{sha:heights} holds outside
+an event of probability $o(1)$, uniformly in the graph and
+the root. Indeed, by Lemma~\ref{ext:graphs}, with probability
+$1-o(1)$ all vertices have distinct actual rows, apart from the
+common initial vertex of the paths. They avoid the anchor and
+the individual factors have pairwise gcds at most $N^{o(1)}$.
+The two factors on a single edge are coprime by
+\eqref{ext:units}. Thus the pairwise
+gcds of the products have a common bound $G=H^{o(1)}$ there.
+For the last rank take the orthogonal complement and project the
+resulting two-plane onto four positions including a nonzero minor,
+as in Section~\ref{exp:low}. Lemma~\ref{rlw:four} applies under
+the original independent law, and we sum over the bounded number
+of choices of four positions. For all smaller ranks use
+Lemma~\ref{top:screen}\textup{(ii)} with size exponent $2e$ and
+multiplicity exponent $e$ by \eqref{rlw:prob}. The uniform list
+obtained by giving a walk of probability $p$ precisely
+$\lfloor N^{2L}p\rfloor$ labels is valid here as well, since
+$p\ge N^{-L}$. The relative change of probabilities of ordered
+$r$-tuples is $O_r(N^{-L})$. All these exclusions precede the
+choice of the leaves.
+
+\subsection{Using both edge factors in the recovery of rows}
+
+There are $N^{2+o(1)}$ choices of anchor row and nonisolated
+root on side $y$, by Lemma~\ref{ext:graphs}. At a given root
+each specified tuple of paths has probability at most
+$N^{-rLw+o(1)}$. As in \eqref{sha:count}, fixing the anchor
+and the $r$ ordered leaves by averaging over at most $N^{r+1}$
+choices leaves at least
+\begin{equation}\label{rlw:count}
+                           N^{rLw-r+1-o(1)}
+\end{equation}
+assignments of the internal rows, including the root. We keep
+one indexed column $[t_1:\cdots:t_r]$ for each such assignment.
+By \eqref{ext:units}, all the numerator and denominator products
+are units modulo $q=N^{s_x+o(1)}$, and each $t_i/t_j$ has a
+fixed residue by telescoping between the two leaves. When
+$\omega>0$ we also have \eqref{sha:width} by \eqref{ext:real}.
+
+\begin{lemma}\label{rlw:mult}
+For any two distinct slots $i,j$, each rational value of $t_i/t_j$
+occurs on at most $N^{M'+o(1)}$ indexed columns, where
+\begin{equation}\label{rlw:exponent}
+                M'=\big(r(L-1)+1\big)u+\chi-\ell .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the ratio $A_iB_j/(B_iA_j)$, all cancellations together
+have size at most $N^{o(1)}$ by the pairwise gcd bounds.
+Thus a specified ratio gives at most $N^{o(1)}$ possibilities
+for the signed factors at both ends of every edge on the
+two paths. Start at one of the leaves, pass through the root,
+and recover the internal rows in order up to the other leaf.
+
+Once the root is known, each remaining path has fixed endpoints.
+Any two candidates $A/B,A'/B'$ on that path satisfy
+\[
+             q\mid AB'-A'B,\qquad
+             |AB'-A'B|\le N^{D-\omega+o(1)} .
+\]
+Use the bounds on $A,B$ when $\omega=0$ and the relative
+width about the common endpoint ratio in \eqref{ext:real}
+when $\omega>0$. By \eqref{rlw:range}, $D-\omega<s_x$.
+The fractions therefore agree. We can again recover both
+factors on each edge up to $N^{o(1)}$ choices, and recover
+the internal rows starting from each leaf.
+
+We give the cost at one step of either recovery. Let $i$ now
+denote the known vertex, $l$ the next vertex, and $p,t$ the
+specified factors at departure and arrival on this edge.
+The anchor row is fixed. The argument of
+Lemma~\ref{ext:path-bound} applies in either direction along
+the edge. In fact by \eqref{ext:units} and \eqref{ext:factors},
+\[
+    pV_i+tV_l=-r_xq,\qquad
+    D_{xi}q\,(r_x/D_{xi})\equiv-pV_i\pmod{|t|}.
+\]
+Here $V_i$ and $D_{xi}$ are determined by the known rows.
+In every realization $\gcd(t,q)=1$, and
+\[
+       \gcd(t,D_{xi})\le\gcd(r_l,r_x)\le N^{o(1)}
+\]
+by \eqref{ext:gcd}. Thus the quotient $r_x/D_{xi}$ lies in
+one residue class modulo $|t|/\gcd(t,D_{xi})$, an integer of
+size $N^{\iota_{lx}+o(1)}$. The size of the quotient gives at most
+\[
+ N^{(\iota_{xi}-\iota_{lx})_++o(1)}=N^{w-G_l+o(1)}
+\]
+choices by \eqref{ext:gains}. Each fixes $V_l$. Enumerating
+$D'_{lx}\mid V_l$ determines $X_l$ and hence the actual row
+up to $N^{o(1)}$ possibilities. An edge with both endpoints
+prescribed is unique if it exists.
+
+The internal vertex counts on the two sides are
+\[
+ n_y=1+r\lfloor(L-1)/2\rfloor,\qquad n_z=r\lfloor L/2\rfloor .
+\]
+They sum to $r(L-1)+1$ and both are positive since $L\ge2$.
+For even $L$ we have $n_z-n_y=r-1$, and for odd $L$
+we have $n_y-n_z=1$. By the maximizing choice of $x$ in
+Proposition~\ref{ext:first},
+\[
+ \begin{aligned}
+ G_y-b&=w-\max(\iota_{xz},\iota_{yx})\ge w-\alpha+\theta_y,\\
+ G_z-a&=w-\max(\iota_{xy},\iota_{zx})\ge w-\alpha+\theta_z .
+ \end{aligned}
+\]
+Both differences are nonnegative and their sum is at least
+$\ell$. Using this improvement once on each side bounds
+the multiplicity exponent by
+\[
+ \begin{aligned}
+ n_y(w-G_y)+n_z(w-G_z)
+    &\le n_y(w-b)+n_z(w-a)-\ell\\
+    &\le \big(r(L-1)+1\big)u+\chi-\ell .
+ \end{aligned}
+\]
+The last line uses $a\ge b$ and the two parity counts. The root
+has been counted only once.
+\end{proof}
+
+\subsection{Arms and strict projection inequalities}
+
+\begin{proof}[Proof of Proposition~\ref{rlw:main}]
+By \eqref{rlw:range}, $M'\ge0$. Subtracting \eqref{rlw:exponent}
+from the exponent in \eqref{rlw:count} gives
+\begin{equation}\label{rlw:surplus}
+             \mu'=rLw-r+1-M'=1-r\lambda-u-\chi+\ell .
+\end{equation}
+We will verify the sufficient conditions in the proof of
+\eqref{sha:criterion}, with this multiplicity and the plane
+bounds \eqref{rlw:levels}. The conditions are
+\begin{equation}\label{rlw:tests}
+ \mu'>0,\qquad
+ (r-k-1)S+\mu'+\eta_k>(r-k)2e\qquad(0\le k\le r-2).
+\end{equation}
+
+First use the limiting values $\eta_k=ke/(r-2)$ for
+$0\le k\le r-3$, retaining \eqref{rlw:levels} at the last rank.
+Write $B_k$ for the left side of the projection inequality minus
+the right side with $S$ replaced by $2+\gamma-\ell$.
+This gives lower bounds by \eqref{rlw:range}, affine in $k$
+up to $r-3$. Substitution gives
+\[
+ \begin{aligned}
+ B_0&=(r-1)\gamma-1+r\lambda+(2r-1)u-\chi-(r-2)\ell,\\
+ B_{r-3}&=2\gamma+(5-r)\lambda-e/(r-2)+4u-\chi-\ell,\\
+ B_{r-2}&=\gamma-(r-3)\lambda+2e/15+5u/3-\chi .
+ \end{aligned}
+\]
+In the last line the $\ell$ in \eqref{rlw:surplus} cancels the
+loss from $S$. Since $\chi\le u$, $\ell\le2u$ and
+$e=1-\lambda-u$, we may use the simpler bounds
+\begin{equation}\label{rlw:bounds}
+ \begin{aligned}
+ \mu'&\ge1-r\lambda-2(9/13-3\lambda)/5,\\
+ B_0&\ge(r-1)\gamma-1+r\lambda,\\
+ B_{r-3}&\ge2\gamma+(5-r)\lambda-(1-\lambda)/(r-2),\\
+ B_{r-2}&\ge\gamma-(r-3)\lambda+2(1-\lambda)/15 .
+ \end{aligned}
+\end{equation}
+The first line uses \eqref{rlw:triangle}. In the last three
+lines the terms dropped are at least $2u$, $(1+1/(r-2))u$
+and $8u/15$, respectively.
+
+Choose the number of paths from the following table, allowing
+either choice at a common endpoint. The last four columns are
+the respective minima of the right sides of \eqref{rlw:bounds}
+at $\gamma_0=2/13$. Since each is affine in $\lambda$, it
+suffices to evaluate the two endpoints of each interval.
+\[
+\begin{array}{cccccc}
+ \toprule
+ r & \lambda & \mu' & B_0 & B_{r-3} & B_{r-2}\\
+ \midrule
+ 8 &[0,1/26]    &6/13  &1/13&5/156&7/78\\
+ 6 &[1/26,1/13] &23/65 &0&0&3/65\\
+ 5 &[1/13,7/52] &11/52 &0&0&0\\
+ 4 &[7/52,3/13] &1/13  &0&1/104&1/39\\
+ \bottomrule
+\end{array}
+\]
+For $\gamma>\gamma_0$, putting $\Delta=\gamma-\gamma_0$,
+the three bounds for $B_k$ increase by $(r-1)\Delta$,
+$2\Delta$ and $\Delta$ respectively. The intervals cover
+\eqref{rlw:triangle}, so $\mu'\ge1/13$. By affine interpolation
+the limiting margins through rank $r-3$ are at least $2\Delta$,
+and the last one is at least $\Delta$.
+
+To make the choices strict, take the rational number
+\[
+ \epsilon=\frac{1}{\max\{1000,\lceil4/\Delta\rceil\}},\qquad
+ \eta_k=\frac{ke}{r-2}-\epsilon\quad(1\le k<r-2),
+ \qquad \delta=\mu'-\epsilon .
+\]
+Keep $\eta_0=0$ and $\eta_{r-2}$ as in \eqref{rlw:levels}.
+These intermediate exponents are positive since $e\ge10/13$
+and $r\le8$. We have $0<\delta<\mu'$. Replacing $\mu'$ by
+$\delta$ in the projection inequalities costs $\epsilon$ at
+each rank. The intermediate ranks also lose $\epsilon$ in
+$\eta_k$. Thus every margin is at least
+$\Delta-\epsilon\ge3\Delta/4>0$. For example, $\gamma=4/25$
+gives $\Delta=2/325$ and $\epsilon=1/1000$, leaving at least
+$67/13000$ at every rank.
+
+We finish by specifying how the real width enters the proof of
+Proposition~\ref{jac:descent}. At step $k$ use the complementary
+minors and the $h=r-k-1$ ratios from the proof of
+Corollary~\ref{jac:star}. With $D_B$ the logarithmic gradient
+minors, the scaled coordinates are
+$D_B/\prod_{i\in B}P_i$ by Remark~\ref{jac:planes}, with exactly
+the unreduced products used in our exclusions. Thus the height
+bound holds for every later choice of equations. At rank zero
+the empty minor is one. A nonunit in a projected ratio needs
+a prime divisor of some $P_i$ in a retained slot.
+
+In the final cost comparison of that proof apply
+Corollary~\ref{jac:cost} with the actual width exponent $\omega$.
+Indeed, for $\omega>0$, \eqref{sha:width} puts the corresponding
+ratios on every sublist within relative error $N^{-\omega+o(1)}$
+of the same nonzero endpoint ratios. The modulus remains
+$q=N^{s_x+o(1)}$. Fixing one of these ratios also modulo the
+auxiliary product gives just one term $\delta$. Thus \eqref{jac:uniform}
+requires $h s_x+\delta+h\omega+\eta_k>(r-k)2e$, which we have
+proved above.
+
+At each index exclude the primes dividing $q\prod_i|P_i|$ or
+the numerator or denominator of the current nonzero reference
+minor. All minors are integral at the remaining auxiliary primes
+and the reference minor is a unit. Obtain the degree bound and
+the number $R$ of monomials before choosing an integer
+$J>(4R+1)\delta/\epsilon$ in \eqref{jac:layers}.
+Lemma~\ref{jac:erase} retains at least $N^{M'+\mu'-o(1)}$
+indexed assignments. Lemma~\ref{jac:gradient} supplies the next
+nonvanishing minor on a fixed fraction whenever more than two
+slots remain. The final binary form permits only boundedly many
+values of one ratio, contradicting Lemma~\ref{rlw:mult}.
+\end{proof}

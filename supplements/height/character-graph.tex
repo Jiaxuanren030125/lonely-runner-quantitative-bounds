@@ -1,0 +1,102 @@
+\section{Averaging congruences over the fixed row}\label{rcg:section}
+
+We apply the smooth character sum before choosing one large graph.
+This removes an imbalance between coefficient exponents.
+
+\begin{proposition}\label{rcg:main}
+Assume Lemma~\ref{erc:smooth}. Let \(\gamma>0\) be fixed and
+let a saturated class satisfy \eqref{ext:large-pair},
+\eqref{ext:saturated} and \eqref{ext:scales} with the exact labels
+\(g_0,d_i,d_j,d_k\) fixed as in Section~\ref{sec:extraction}.
+Then
+\[
+ \alpha=w=\rho_1=\rho_2=\rho_3,\qquad
+ g=0,\qquad \theta_i=\delta_i=0\quad(1\le i\le3).
+\]
+Here \(g=w-\alpha\). We make no assertion that the exponents
+\(c_{ix}\) in \eqref{ext:factors} vanish.
+\end{proposition}
+
+\begin{proof}
+Fix a position \(x\) attaining \(U_*=\max_i(s_i+\rho_i)\),
+and call the other two positions \(y,z\). Write
+\(X=X_x,\ Y=X_y,\ Z=X_z\) and denote the lists of distinct labels
+in these positions by \(\mathcal X,\mathcal Y,\mathcal Z\).
+Each list has at most \(N\) elements. A label determines its
+original row within the position. All labels have polynomial height.
+Take common upper bounds
+\[
+ R=N^{\rho_z+o(1)}\ge |r_z|,\qquad
+ L=N^{\rho_y+o(1)}\ge |r_y|.
+\]
+For an edge set
+\[
+ d=\gcd(r_y,r_z),\qquad q=X/d,\qquad
+ A=|r_z|/d,\qquad B=|r_y|/d.
+\]
+By \eqref{ext:relation}, \(d\mid X\) and
+\[
+ AZ\equiv \sigma BY\pmod q,\qquad \sigma\in\{1,-1\},
+ \qquad (ABYZ,q)=1.
+\]
+In particular \(\gcd(r_z,X)=d\) gives \(\gcd(A,q)=1\) directly,
+even when \(d\) and \(q\) share a prime. The argument for \(B\)
+is the same. The unit conditions on \(Y,Z\) follow from the
+pairwise coprimality of the three labels on this edge.
+
+Count both signs, all \(X\in\mathcal X\) and every \(d\mid X\)
+with \(d\le\min(R,L)\). Enlarge the lists at the two remaining
+positions to all of \(\mathcal Y,\mathcal Z\). Weight \(A,B\)
+by \(W(dA/R),W(dB/L)\) as in Lemma~\ref{erc:smooth}.
+These weights are nonnegative and equal to one whenever needed.
+The enlarged sum bounds the number of original edges, with no
+independence assumption. For a label set \(\mathcal V\), put
+\[
+ F_{\mathcal V}(\chi)=\sum_{v\in\mathcal V}\chi(v),\qquad
+ C_{\mathcal V}(q)=\#\{(v,v')\in\mathcal V^2:
+                         v\equiv v'\pmod q,\ \gcd(v,q)=1\}.
+\]
+Characters vanish on nonunits. With the trivial group for \(q=1\),
+orthogonality gives for each fixed \(X,d,\sigma\) the sum
+\[
+ \frac1{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(\sigma)}
+      S_{R/d}(\chi)F_{\mathcal Z}(\chi)
+     \overline{S_{L/d}(\chi)F_{\mathcal Y}(\chi)} .
+\]
+The principal term is at most \(N^{2+o(1)}RL/(dX)\). For the
+remaining terms, \eqref{erc:sum}, Cauchy--Schwarz and orthogonality
+give an absolute bound
+\[
+ N^{o(1)}\frac{\sqrt{RL}}d
+         \sqrt{C_{\mathcal Y}(q)C_{\mathcal Z}(q)} .
+\]
+
+For either endpoint list we have the bound
+\begin{equation}\label{rcg:sum}
+ \sum_{X\in\mathcal X}\sum_{d\mid X}\frac{C_{\mathcal V}(X/d)}d
+                      \le N^{2+o(1)} .
+\end{equation}
+The diagonal costs at most \(N\sum_X\sum_{d\mid X}1/d\).
+For a fixed pair of unequal labels, \(q\) must divide their
+nonzero difference. There are \(N^{o(1)}\) choices for \(q\).
+Given \(q,d\), the equation \(X=qd\) fixes the original anchor row.
+Summing \(1/d\) up to the polynomial height costs \(O(\log N)\).
+This proves \eqref{rcg:sum}. The proof would not permit
+rescaling the two endpoint lists separately for each anchor.
+
+Applying Cauchy--Schwarz with weights \(1/d\) to the nonprincipal
+bounds, then summing the principal terms, we get
+\begin{equation}\label{rcg:budget}
+ |\mathcal E|\le N^{3+\rho_y+\rho_z-s_x+o(1)}
+                   +N^{2+(\rho_y+\rho_z)/2+o(1)} .
+\end{equation}
+By \eqref{ext:anchor},
+\(s_x=S_x\ge2+\gamma-\theta_y-\theta_z\).
+The first exponent is at most \(1+2\alpha-\gamma<2+w\).
+The second is \(2+w-g-(\theta_y+\theta_z)/2\).
+Saturation now implies \(g=\theta_y=\theta_z=0\). At least
+two positions attain \(U_*\) by \eqref{ext:relation}. Apply the
+same argument to another such position in the very same family.
+This sets the remaining \(\theta_x\) to zero. The inequalities
+\(0\le\delta_i\le\theta_i\) finish the proof.
+\end{proof}

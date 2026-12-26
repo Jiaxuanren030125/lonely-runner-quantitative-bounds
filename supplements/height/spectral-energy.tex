@@ -1,0 +1,1153 @@
+\section{An additive energy criterion for three simultaneous hits}
+\label{freq:section}
+
+The next criterion requires a power saving in additive energy.
+The exponent of that saving can be arbitrarily small if the ambient
+interval grows slowly enough relative to \(N\). The conclusion counts
+the full multiplicity of triples of distinct centres, even when very
+many rows are active. The argument uses the ordinary and Dirichlet
+Riemann hypotheses from~\cite{GRH}. We specify their use below.
+Throughout this section set
+\[
+ E(A)=N^{-3}\#\{(a,b,c,d)\in A^4:a+b=c+d\}.
+\]
+Tuples are ordered and repetitions are allowed. The normalization uses
+\(N\) even for a small subset \(A\). Write \(e(t)=\exp(2\pi i t)\),
+\(\widehat w(\xi)=\int_{\mathbb R} w(u)e(u\xi)\,du\).
+
+\begin{theorem}[Power saving in energy]\label{freq:energy}
+Let \(0<c<1\), \(0<\delta\le1\) and \(C>0\) be fixed. Let
+\(V\subset[cM,M]\) consist of at most \(N\) distinct positive integers.
+Suppose
+\begin{equation}\label{freq:scale}
+ T=M/N\longrightarrow\infty,\qquad
+ M\ge T^{10^6/\delta},\qquad E(V)\ll T^{-\delta}.
+\end{equation}
+Then for each fixed \(K>0\) there are \(o(N^2)\) pairs in \(V^2\)
+of reduced height at most \(KN\). For \(0\le\lambda\le C\) put
+\(s_v=(1-\lambda v/M)_+\) and \(m=2N^{-1}\sum_{v\in V}s_v\).
+At a uniform time \(t\) on the circle, let \(m_v\) be the actual
+nearest integer to \(vt\), using any convention at ties. Uniformly in
+\(\lambda\),
+\begin{equation}\label{freq:triple}
+ \sum_{(v_1,v_2,v_3)\in V^3}
+ \Pr\left(
+ \begin{array}{c}
+  |v_i t-m_{v_i}|\le s_{v_i}/N\quad(1\le i\le3),\\
+  m_{v_i}/v_i\bmod 1\ \text{pairwise distinct}
+ \end{array}\right)=m^3+o(1).
+\end{equation}
+Consequently \(\displaystyle\liminf G_N(V)\ge769/219520\).
+\end{theorem}
+
+The hypothesis on \(M\) is restrictive. It holds eventually for any
+fixed \(\delta>0\) when \(T\to\infty\) and \(T=N^{o(1)}\).
+In that range a sequence in the stated interval with \(G_N(V)\to0\)
+must satisfy \(E(V)=T^{-o(1)}\), by passage to a subsequence if
+necessary. The conclusion about \(G_N\) also holds if for each
+\(\epsilon>0\) one can delete at most \(\epsilon N\) rows below
+\(c_\epsilon M\) so that the retained set satisfies the hypotheses
+with some fixed \(c_\epsilon,\delta_\epsilon>0\). Indeed, restoring
+those rows decreases \(G_N\) by at most \(2\epsilon\). This observation
+concerns the avoidance probability alone.
+
+We first establish a weighted count of short integer relations. On
+minor arcs we lift a bounded part of a graph of approximate dilations
+to an exact action on rational coordinates. On major arcs we separate
+the action on units from the real dilation, keeping the residue of the
+principal character. The idea of separating the two actions is related
+to the ideal kernels in the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026/build/sections/03-ideal-kernels.tex\#L327-L352}{weighted dilation graphs manuscript of OpenAI}.
+We give the operator estimates for our labels and measures in full.
+
+\subsection{Divisor estimates and the relation count}
+
+Fix the parameters
+\[
+ \eta=\delta/200,\quad r=3-\eta,\quad J=\lceil20/\eta\rceil,\quad
+ A=30J,\quad Q=T^A,\quad X=T^8 .
+\]
+Bounds on integer variables are rounded down. When \(1\le g\le3T\)
+write \(M'=M/g\), \(U=T/g=M'/N\). Then \(1/3\le U\le T\) and
+\(M'/Q^5\to\infty\) uniformly in \(g\). Write
+\(V_l=\{v\in V:l\mid v\}\), \(\alpha_l=|V_l|/N\),
+\(x_v=v/M\), and let \(\tau(l)\) count positive divisors.
+Here and below, a bound \(O_\epsilon(T^\epsilon)\) holds for each
+fixed \(\epsilon>0\). Constants may depend on the fixed parameters
+and test functions.
+
+Counting multiples, and applying Cauchy--Schwarz to the at most
+\(2M/l\) possible sums from \(V_l+V_l\), give
+\begin{equation}\label{freq:alpha}
+ \alpha_l\le\min(1,T/l),\qquad \alpha_l^4\le 2T E(V)/l .
+\end{equation}
+For any fixed \(C_1,C_2,K_1>0\) we have
+\begin{align}
+ \sum_{l\le T^{C_1}}\tau(l)^{C_2}\alpha_l
+   &\ll_\epsilon T^\epsilon,\label{freq:divalpha}\\
+ \sum_{l\le T^{C_1}}\tau(l)^{C_2}E(V_l)
+   &\ll_{\epsilon,K_1} T^\epsilon E(V)+T^{-K_1}.\label{freq:divenergy}
+\end{align}
+Indeed, for \(B=T^{O(1)}\) put \(D_B(v)=\#\{l\le B:l\mid v\}\).
+Taking the least common multiple of \(k\) divisors gives, for each
+fixed positive integer \(k\),
+\[
+ \frac1N\sum_{v\le M}D_B(v)^k
+ \le T\sum_{h\le B^k}\frac{\tau(h)^k}{h}
+ \ll_{\epsilon,k}T^{1+\epsilon}.
+\]
+Here the usual divisor bound \(\tau(h)\ll_\nu h^\nu\) for every
+\(\nu>0\) suffices. Thus, for every \(\epsilon,K_1>0\), choosing
+\(k\) large enough gives
+\begin{equation}\label{freq:tail}
+ \frac1N\sum_{\substack{v\le M\\D_B(v)>T^\epsilon}}D_B(v)
+ \ll_{\epsilon,K_1}T^{-K_1}.
+\end{equation}
+This proves \eqref{freq:divalpha}. Count divisors of just the first
+entry in an additive quadruple for \eqref{freq:divenergy}. There are
+at most \(N^2\) quadruples for any fixed first entry. The weights
+\(\tau(l)^{C_2}\) cost an arbitrarily small power of \(T\), absorbed
+by using a smaller exponent in the truncation. In particular,
+\[
+ \sum_{l\ge cT/K}\alpha_l^2
+ \le \max_{l\ge cT/K}\alpha_l\sum_{l\le T^3}\alpha_l
+        +O(T^{-1})=o(1).
+\]
+A pair of height at most \(KN\) has gcd at least \(cT/K\). This proves
+the dispersion assertion of Theorem~\ref{freq:energy}.
+
+\begin{lemma}[Weighted relation count]\label{freq:relation}
+Let \(W_i\) be bounded functions on \([c,1]\), and let
+\(w_i\in C_c^\infty((-3,3))\), for \(1\le i\le3\). Under
+\eqref{freq:scale} one has
+\begin{equation}\label{freq:average}
+\begin{aligned}
+ &\sum_{g\le3T}\frac{M'}{U^2N^3}
+ \sum_{\substack{\mathbf v\in V_g^3\\\gcd(\mathbf v/g)=1}}
+ \prod_{i=1}^3 W_i(x_{v_i})
+ \sum_{\substack{\mathbf h\in(\mathbb Z\setminus\{0\})^3\\
+                  \mathbf h\cdot\mathbf v=0}}
+       \prod_{i=1}^3 w_i(h_i/U)\\
+ &\hspace{1em}
+ =\frac1{N^3}\sum_{\mathbf v\in V^3}
+   \int_{\mathbb R}\prod_{i=1}^3
+       W_i(x_{v_i})\widehat w_i(zx_{v_i})\,dz+o(1).
+\end{aligned}
+\end{equation}
+The error is uniform for \(\|W_i\|_\infty\le1\), with \(w_i\) fixed.
+The two sides may also be weighted by any common factor
+\(a_{\gcd(\mathbf v)}\) with \(|a_g|\le1\).
+\end{lemma}
+
+We prove the lemma in the following subsections. Suppress \(a_g\)
+until the end. Replace the primitive condition by
+\(\sum_{j\le X,\,j\mid\gcd(\mathbf v/g)}\mu(j)\), with \(\mu\)
+the M\"obius function. This is exact when \(s=\gcd(\mathbf v/g)\le X\).
+For each \(s\) and each fixed \(\mathbf h\) there are at most
+\((M'/s)^2\) choices of \(\mathbf v\), since the first two entries
+determine the third. There are \(O(U^3)\) possible labels. Thus the
+total error is
+\begin{equation}\label{freq:sieve}
+ \ll\sum_{g\le3T} U^4\sum_{s>X}\tau(s)/s^2
+ \ll_\epsilon T^4 X^{-1+\epsilon}=o(1).
+\end{equation}
+For each \(g,j\) define in each position, omitting the position index,
+\[
+ F(\theta)=\frac1N\sum_{v\in V_{gj}} W(x_v)e((v/g)\theta),
+ \qquad D(\theta)=\sum_{h\ne0} w(h/U)F(h\theta).
+\]
+By orthogonality the resulting expression is
+\[
+ \sum_{g\le3T,\,j\le X}\mu(j)\frac{M'}{U^2}
+         \int_{\mathbb T}D_1(\theta)D_2(\theta)D_3(\theta)\,d\theta.
+\]
+The second and fourth moments of \(F\), and interpolation, give
+\begin{equation}\label{freq:Fnorm}
+ M'\int_{\mathbb T}|F|^2\ll U\alpha_{gj},\qquad
+ M'\int_{\mathbb T}|F|^3\ll U\sqrt{\alpha_{gj} E(V_{gj})}.
+\end{equation}
+Use the major arcs
+\[
+ \mathfrak M=\bigcup_{q\le Q}\ \bigcup_{a\bmod q}^{*}
+ \{\theta:\|\theta-a/q\|\le Q/M'\}.
+\]
+A star indicates units, with the one-element group for \(q=1\).
+Distinct reduced fractions are separated by at least \(Q^{-2}\), so
+these arcs are disjoint for all sufficiently large \(T\).
+
+\subsection{A product bound for rational dilations}
+
+Let \(\mathcal X=\mathbb Q_{>0}\times(\mathbb Q/\mathbb Z)\) with
+counting measure, and put \(h(u,b)=(hu,hb)\) for positive integers
+\(h\). For nonnegative finitely supported \(f\) and \(H\ge1\),
+\begin{equation}\label{freq:product}
+ \left\|\sum_{H\le h<2H} f(hx)\right\|_{\ell^3(\mathcal X)}
+ \ll_\eta H^{2/3+\eta}\|f\|_{\ell^r(\mathcal X)} .
+\end{equation}
+The second coordinate is important because it contributes \(h\)
+preimages.
+
+To prove this, take the set \(\mathcal P\) of primes at most \(2H\).
+Write \(u=u_0\prod_{p\in\mathcal P}p^{a_p}\), where \(a_p\in\mathbb Z\)
+and \(u_0\) has zero valuation at every such prime. Decompose \(b\)
+into its primary parts \(b_p\) for \(p\in\mathcal P\) and a remaining
+part \(b_0\) of order coprime to all these primes. Change coordinates by
+\[
+ b_p\longmapsto \Big(\prod_{\ell\in\mathcal P\setminus\{p\}}
+                              \ell^{a_\ell}\Big)^{-1} b_p,\qquad
+ b_0\longmapsto \Big(\prod_{\ell\in\mathcal P}
+                              \ell^{a_\ell}\Big)^{-1} b_0 .
+\]
+The rational factors act invertibly on the respective torsion groups.
+After this bijection multiplication by \(p\) changes only the \(p\)-th
+coordinate, by \((a,b)\mapsto(a+1,pb)\). Denote the pullback by this
+map by \(U_p\). With \(s=2/3+\eta\), the sum on the left of
+\eqref{freq:product} is bounded pointwise by
+\[
+ (2H)^s \prod_{p\in\mathcal P}(I-p^{-s}U_p)^{-1}f ,
+\]
+where the inverses are defined by geometric series of positive
+operators.
+
+We claim that the norm of each one-coordinate inverse from \(\ell^r\)
+to \(\ell^3\) is at most \(1+O_\eta(p^{-1-\eta})\).
+Normalize \(\|f\|_r=1\) on that coordinate and assume \(f\ge0\).
+Set \(B=(I-p^{-s}U_p)^{-1}-I\). Every point has exactly \(p\)
+preimages, so \(\|B\|_{3\to3}\ll p^{1/3-s}\).
+Choose a maximum point \(x_*\) of \(f\) and let
+\(\sigma=1-f(x_*)^r\). Then
+\[
+ \sum f^3\le(1-\sigma)^{(3-r)/r}\le1-\frac{3-r}{r}\sigma,\qquad
+ Bf(x_*)\ll p^{-s}\sigma^{1/r}.
+\]
+The forward orbit of \(x_*\) never returns to it, since the first
+coordinate strictly increases. Expand the cube, estimate the two
+mixed terms separately at \(x_*\), and use H\"older elsewhere with
+\(\|f\,\mathbf 1_{x\ne x_*}\|_3\le\sigma^{1/r}\). This gives
+\[
+\begin{aligned}
+ \sum(f+Bf)^3\le{}&1-\frac{3-r}{r}\sigma\\
+ &+O\big(p^{-s}\sigma^{1/r}+p^{1/3-s}\sigma^{2/r}
+       +p^{2/3-2s}\sigma^{1/r}+p^{1-3s}\big).
+\end{aligned}
+\]
+Young's inequality absorbs the first three errors into the loss
+\((3-r)\sigma/r\), leaving negative powers of \(p\) with exponents
+\[
+ \frac{sr}{r-1},\qquad \frac{(s-1/3)r}{r-2},\qquad
+ \frac{2(s-1/3)r}{r-1}.
+\]
+Each is at least \(1+\eta\), and \(3s-1=1+3\eta\). This proves the
+claim. Since \(r<3\), the mixed norm inequality
+\(\|\cdot\|_{\ell^3_x\ell^r_y}\le\|\cdot\|_{\ell^r_y\ell^3_x}\)
+allows successive application of the coordinate bounds. Untouched
+coordinates use \(\ell^r\subset\ell^3\) with norm one. Taking the
+product and using \(\sum_p p^{-1-\eta}<\infty\) proves
+\eqref{freq:product}.
+
+\subsection{Lifting short paths on the minor arcs}
+
+Partition the circle into \(\lceil M'\rceil\) equal half-open cells
+and mark \(B\le T^{12}\) of them. For an integer \(1\le H\le3T\),
+let \(L(\theta)\) count the labels \(H\le h<2H\) for which \(h\theta\)
+lies in a marked cell. We claim that, for \(1\le L\le H\),
+\begin{equation}\label{freq:cells}
+ \big|\{\theta\notin\mathfrak M:L\le L(\theta)<2L\}\big|
+ \ll_\eta \frac{T^{10\eta}HB}{M'L^3}.
+\end{equation}
+
+For each of the \(\lceil HM'\rceil\) equal source cells meeting the
+set on the left, choose a point in that intersection. Join each of
+the \(I\) chosen sources to its marked target cells by all corresponding
+labels. A fixed target cell for a fixed \(h\) has \(h\) inverse arcs,
+each meeting \(O(1)\) source cells, so \(I\ll H^2B\le T^{15}\) for
+large \(T\). Assume \(I>0\). Repeatedly delete sources of degree below
+\(L/2\) and targets of degree below \(IL/(4B)\). At most \(3IL/4\)
+edges are deleted, so a nonempty graph remains.
+
+Take a source as root. Denote by \(S_j\) the sources at graph
+distance at most \(2j\) from the root and by \(A_j\) their target
+neighbours. Counting edges incident to \(A_j\) gives
+\(\lvert A_j\rvert\le(8B/I)\lvert S_{j+1}\rvert\).
+Some \(0\le j<J\) satisfies
+\(\lvert S_{j+1}\rvert\le T^\eta\lvert S_j\rvert\), since otherwise
+\(\lvert S_J\rvert>T^{20}\).
+
+On \(S_j,A_j\) take a shortest path tree rooted at the chosen source.
+Originally the sources are the chosen points and the targets are
+represented by their cell midpoints. Each edge \(x\to y\) has
+\(\|hx-y\|\le1/M'\). Fix a real lift \(\vartheta\in[0,1)\) of the
+root and change representatives along the tree, enforcing \(hx=y\)
+modulo one exactly. In the forward direction multiply by \(h\),
+and in the reverse direction use the preimage nearest the old source.
+An error \(e_x\) at a source induces a target error at most
+\(2He_x+1/M'\), and a target error \(e_y\) induces a source error at
+most \((e_y+1/M')/H\). The depth is at most \(2J+1\). Hence the new
+sources and targets are within \(O_J(1/(HM'))\) and \(O_J(1/M')\)
+of their original positions, respectively.
+
+Each new representative has the form
+\((a\vartheta+b)/d\bmod1\), with \(a,d\) positive integers and
+\(0\le b<d\). Its formal point is \((a/d,b/d\bmod1)\in\mathcal X\).
+A forward step multiplies \(a,b\) by \(h\), and a backward step
+replaces \(d\) by \(hd\) and \(b\) by \(b+kd\) for a suitable
+integer \(k\). Reducing \(b\) as needed, all three integers are at
+most \((6T)^{2J+1}\). For any remaining edge, clearing denominators
+in the approximate relation gives
+\[
+ \|(k\vartheta+l)/d\|\ll_J1/M',\qquad
+ d\le(6T)^{4J+2},\quad |k|\le2(6T)^{4J+3},\quad l\in\mathbb Z.
+\]
+If \(k\ne0\), then \(\vartheta\) lies within \(O_J(d/M')<Q/M'\)
+of a rational of denominator at most \(|k|<Q\). The root belongs to
+the minor arcs, so \(k=0\), and then \(d\mid l\). Thus every edge is
+exact on \(\mathcal X\), even if \(\vartheta\) is rational.
+
+Sources mapping to one formal point have the same new representative
+and hence come from \(O_J(1)\) distinct source cells. Apply
+\eqref{freq:product} to the indicator of the target formal points.
+Each source has at least \(L/2\) distinct labels, giving
+\[
+ |S_j|L^3\ll_\eta H^{2+3\eta}|A_j|^{3/r}
+ \ll_\eta H^2 T^{4\eta+12(3/r-1)}(B/I)|S_j|.
+\]
+Here \(|A_j|\le B\le T^{12}\) and \(4\eta+12(3/r-1)<10\eta\).
+Cancel \(|S_j|\) and bound the desired measure by \(I/(HM')\).
+This proves \eqref{freq:cells}.
+
+\subsection{The minor arc integral}
+
+For \(b\ge T^{-5}\) mark all the cells meeting
+\(b\le|F|<2b\). Their number \(B\) satisfies
+\[
+ Bb^p\ll_p M'\int_{\mathbb T}|F|^p,\qquad p=2,3.
+\]
+Indeed, on a marked cell \(I\), the fundamental theorem of calculus
+gives \(b^p\le\lceil M'\rceil\int_I|F|^p+
+p\int_I |F|^{p-1}|F'|\). Sum over the cells and use H\"older and
+Bernstein's inequality for trigonometric polynomials of degree at
+most \(M'\). The same argument with disjoint intervals of length
+comparable to \(1/M'\) gives the corresponding sampling bound at
+separated points. By \eqref{freq:Fnorm}, \(B\ll T^{11}\le T^{12}\)
+for large \(T\).
+
+Separate \(h\) by sign and dyadic ranges \(H\le |h|<2H\), reflecting
+\(\theta\) for negative labels. Also separate the values of \(|F|\)
+dyadically starting at \(T^{-5}\). In a further range
+\(L\le L(\theta)<2L\) for visits to the marked cells the absolute
+sum for this part is \(O(bL)\), since all actual visits to the
+amplitude range are counted. By \eqref{freq:cells}, its cubed
+\(L^3\) norm on the minor arcs is
+\[
+ \ll_\eta (bL)^3\frac{T^{10\eta}HB}{M'L^3}
+ \ll_\eta T^{10\eta}H\int_{\mathbb T}|F|^3.
+\]
+Use the triangle inequality before cubing to combine the
+\(O((1+\log T)^3)\) ranges, at a cost absorbed by \(T^\eta\).
+For \(|F|<T^{-5}\), the bound
+\(|\sum a_h|^3\le(\#h)^2\sum |a_h|^3\) and measure preservation by
+each nonzero integer dilation give \(O(U^3T^{-5}\int|F|^2)\).
+Since \(H\le3U\) in any nonempty range, we obtain
+\begin{equation}\label{freq:minor}
+ \frac{M'}{U^2}\int_{\mathfrak M^c}|D|^3
+ \ll_\eta T^{11\eta}\sqrt{\alpha_{gj}E(V_{gj})}
+                  +T^{-3}\alpha_{gj}.
+\end{equation}
+Apply H\"older to the three positions. Each \(l=gj\) is read at most
+\(\tau(l)\) times. By Cauchy--Schwarz and
+\eqref{freq:divalpha}--\eqref{freq:divenergy}, the total contribution
+is \(O_\eta(T^{12\eta-\delta/2}+T^{-3+\eta})=o(1)\).
+This part of the proof does not use any zero-free region.
+
+\subsection{Continuous dilations and Dirichlet characters}
+
+The external input is nonvanishing in \(\Re s>1/2\) for the Riemann
+zeta function away from its pole and for primitive nonprincipal
+Dirichlet \(L\)-functions~\cite{GRH}. We use the result at revision
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean\#L176-L208}{\texttt{0a7d702ba75d}}.
+The following argument extends the nonprincipal estimate
+in~\cite{Height} to include the principal character and a real
+frequency. For any \(0<\sigma_0<1/4\), any \(\epsilon>0\), and any
+Dirichlet character modulo \(d\), we have
+\begin{equation}\label{freq:L}
+ |L(1/2+\sigma_0+it,\chi)|
+       \ll_{\sigma_0,\epsilon}(d(3+|t|))^\epsilon.
+\end{equation}
+To see this let \(\nu=\mathbf1_{\chi=\chi_0}\), where \(\chi_0\)
+denotes the principal character, and put
+\[
+ B(s)=\left(\frac{s-1}{s+1}\right)^\nu L(s,\chi).
+\]
+The additional Euler factors in passing from a primitive character
+to an induced one have no zeros for \(\Re s>0\). For \(\chi_0\) the
+residue at 1 is \(\varphi(d)/d\), so \(B(1)\ne0\).
+Thus \(B\) has a holomorphic logarithm in \(\Re s>1/2\).
+On \(1/2<\Re s\le4\), partial summation after removing the mean of
+\(\chi\) gives \(|B(s)|\ll d(2+|\Im s|)\), since the remainder in
+the periodic sum is \(O(d)\). On \(\Re s\ge3/2\) the Euler branch
+of the logarithm with the indicated correction is uniformly bounded.
+
+About \(2+it\), use the four radii
+\(1/2,\,3/2-\sigma_0,\,3/2-\sigma_0/2,\,3/2-\sigma_0/4\)
+in increasing order. The real part of \(\log B\) is bounded above by
+\(O(\log(d(3+|t|)))\) on the largest disk. Borel--Carath\'eodory
+gives the same order of magnitude for the modulus on the third disk.
+Hadamard's three-circles theorem, using the first and third radii,
+bounds \(|\log B|\) on the second disk by
+\(O_{\sigma_0}((\log(d(3+|t|)))^\beta)\) for some \(\beta<1\).
+Exponentiate and restore the pole factor on the desired line to get
+\eqref{freq:L}.
+
+For \(1\le d\le Q\), \(0<Y\le T\), define on
+\((\mathbb Z/d\mathbb Z)^\times\times\mathbb R\)
+\begin{equation}\label{freq:operator}
+\begin{aligned}
+ (\mathcal R_{d,Y}F_0)(b,z)
+ &=\sum_{\substack{k\ne0\\(k,d)=1}}w(k/Y)F_0(kb,kz/Y)\\
+ &\quad-\frac{\varphi(d)}dY\int_{\mathbb R}w(u)
+                  \mathbb E_{a\bmod d}^{*}F_0(a,uz)\,du.
+\end{aligned}
+\end{equation}
+The star on \(\mathbb E\) denotes the average over units. Norms use
+counting measure on the units and Lebesgue measure on the real axis.
+Fix a smooth probability density \(\psi\) supported on \([-1,1]\).
+With \(B_0=50(A+1)\), \(\omega=T^{-B_0}\), set
+\[
+ (\mathcal S F_0)(b,z)=\int_{\mathbb R}\psi(t)F_0(b,e^{\omega t}z)\,dt.
+\]
+We claim
+\begin{equation}\label{freq:norms}
+\begin{aligned}
+ \|\mathcal R_{d,Y}\mathcal S\|_{2\to2}
+    &\ll_\epsilon T^\epsilon Y^{1/2},&
+ \|\mathcal R_{d,Y}\mathcal S\|_{\infty\to\infty}&\ll Y,\\
+ \|\mathcal R_{d,Y}\mathcal S\|_{3\to3}
+    &\ll_\epsilon T^\epsilon Y^{2/3}.
+\end{aligned}
+\end{equation}
+
+Separate the signs of \(k\) in the sum and the corresponding signs
+of \(u\) in the integral. Reflection of both coordinates in \(F_0\)
+and of the argument of \(w\) reduces negative dilations to positive
+ones. It suffices to work on \(z>0\), the other half-axis being
+identical after reflection. Expand in characters on the unit group.
+On the real axis use the isometry \(F_0(z)\mapsto e^{u/2}F_0(e^u)\)
+followed by the Fourier transform in \(u\) with kernel
+\(\exp(-itu)\). For \(\chi\) and frequency \(t\) the multiplier of
+the positive part of \eqref{freq:operator} is
+\[
+ \sum_{k\ge1}\chi(k)w(k/Y)(k/Y)^{-1/2+it}
+ -\nu\,\frac{\varphi(d)}dY\int_0^\infty w(u)u^{-1/2+it}\,du.
+\]
+Writing \(\mathcal Mw(s)=\int_0^\infty w(u)u^{s-1}\,du\), the sum
+equals
+\[
+ \frac1{2\pi i}\int_{\Re s=2}
+       L(s,\chi)Y^s\mathcal Mw(s-1/2+it)\,ds.
+\]
+Move to \(\Re s=1/2+\sigma_0\). The residue for a principal character
+is exactly the subtracted term, also when \(d=1\).
+The Mellin transform has rapid decay in the imaginary direction
+on the strip of arguments used here. Its real part of argument
+is at least \(\sigma_0\), so integration by parts gives this decay
+even if \(w(0)\ne0\). The polynomial growth bound above controls
+the horizontal sides for each fixed \(t\).
+By \eqref{freq:L} the remaining multiplier is
+\[
+ \ll_{\sigma_0,\epsilon'}
+ Y^{1/2+\sigma_0}(d(3+|t|))^{\epsilon'} .
+\]
+Here one may use \(1+|v|\le(1+|v+t|)(1+|t|)\) on the new line
+with imaginary part \(v\). The smoothing multiplier
+\(\int\psi(u)e^{-\omega u/2}\exp(it\omega u)\,du\)
+is \(O_k((1+\omega|t|)^{-k})\) for every fixed \(k\).
+Choose \(\sigma_0,\epsilon'>0\) so that
+\(\sigma_0+(A+B_0)\epsilon'<\epsilon\).
+Plancherel gives the first bound in \eqref{freq:norms}, including
+\(Y<1\). The number of nonzero labels is at most \(6Y\), giving the
+infinity bound together with the integral in \eqref{freq:operator}.
+Riesz--Thorin interpolation gives the third bound.
+
+\subsection{The major arc decomposition}
+
+Write \([a,b]\) for the least common multiple. On a major arc use
+the real coordinate \(z=M'U(\theta-a/q)\), so \(|z|\le UQ\).
+Define
+\[
+\begin{aligned}
+ P(q,z)&=\frac U N\sum_{v\in V_{g[j,q]}}
+                    W(x_v)\widehat w(x_vz),\\
+ R(q,a,z)&=D(a/q+z/(M'U))-P(q,z).
+\end{aligned}
+\]
+Since \(x_v\ge c\), for every fixed \(k>0\) one has
+\begin{equation}\label{freq:P}
+ |P(q,z)|\ll_k U\alpha_{g[j,q]}(1+|z|)^{-k}.
+\end{equation}
+Separate each \(h\) according to \(l=(h,q)\), and write
+\(d=q/l\), \(Y=U/l\). Put
+\[
+ F_d(b,y)=F(b/d+y/M')\mathbf1_{|y|\le10TQ}.
+\]
+Then, throughout the major arc,
+\begin{equation}\label{freq:R}
+ R(q,a,z)=\sum_{ld=q}(\mathcal R_{d,U/l}F_d)(a\bmod d,z).
+\end{equation}
+Indeed the discrete parts enumerate \(h=lk\) with \((k,d)=1\).
+The coefficient from the continuous parts on the row \(v\) is
+\[
+ U\sum_{d\mid q}\frac{\varphi(d)}q
+       \mathbb E_{b\bmod d}^{*}e((v/g)b/d)
+ =\frac Uq\sum_{a\bmod q}e((v/g)a/q)
+ =U\mathbf1_{q\mid v/g}.
+\]
+This projection uses all the divisors of \(q\) together. The support
+of \(w\) ensures that the cutoff in \(F_d\) never removes a required
+value.
+
+Replace \(F_d\) in \eqref{freq:R} by \(\mathcal S F_d\).
+The real inputs before smoothing are at most \(3TQ\) in absolute
+value, and \(|\partial_y F(b/d+y/M')|\ll1\). The pointwise error
+for each divisor is \(O(T^2 Q\omega)\).
+For fixed \(g,j\) the sum of its cubed contributions over the major
+arcs, in \(dz\) measure, is at most
+\(O(T^{7+\epsilon}Q^6\omega^3)\) after summing the divisors, since
+there are at most \(Q^2\) units in total. This is \(O(T^{-30})\).
+A unit modulo \(d\) has at most \(l\) lifts modulo \(q\).
+H\"older in the sum over divisors and \eqref{freq:norms} therefore
+give
+\[
+ \sum_{q\le Q}\sum_{a\bmod q}^{*}\int_{|z|\le UQ}|R|^3\,dz
+ \ll_\epsilon T^\epsilon U^2\sum_{d\le Q}
+   \sum_{b\bmod d}^{*}\int_{\mathbb R}|F_d(b,y)|^3\,dy
+   +O(T^{-30}),
+\]
+using \(\sum_{l\le Q}l(U/l)^2\ll U^2\log(2Q)\).
+The enlarged arcs of radius \(10TQ/M'\) remain disjoint. Thus the
+sum of the input norms cubed is at most \(M'\int_{\mathbb T}|F|^3\).
+The factor \(M'/U^2\) in the original integral becomes \(U^{-3}\)
+in \(dz\) measure. We conclude from \eqref{freq:Fnorm} that
+\begin{equation}\label{freq:R3}
+ U^{-3}\sum_{q\le Q}\sum_{a\bmod q}^{*}
+       \int_{|z|\le UQ}|R|^3\,dz
+ \ll_\epsilon T^\epsilon\sqrt{\alpha_{gj}E(V_{gj})}+O(T^{-30}).
+\end{equation}
+After H\"older and summation over \(g,j\) as for
+\eqref{freq:minor}, the term with three remainders is \(o(1)\).
+There is no corresponding small bound for the cubic norm of \(P\).
+We treat the remaining products separately.
+
+\subsection{Products with one principal term}
+
+For fixed \(g,j\) and a fixed position set
+\[
+ F_k^0(\theta)=\frac1N\sum_{v\in V_{gj}}
+        W(x_v)e(kx_v/4)e((v/g)\theta),\qquad
+ B_d=\sum_{k\in\mathbb Z}(1+|k|)^{-3}
+       \sum_{b\bmod d}^{*}|F_k^0(b/d)|^2.
+\]
+We use both bounds
+\begin{equation}\label{freq:B}
+ \sum_{d\le Q} B_d\ll U\alpha_{gj},\qquad
+ B_d\ll\sqrt{dU E(V_{gj})}\quad(d\le Q).
+\end{equation}
+The first follows from the separated sampling bound and Parseval.
+For the second, include all residues modulo \(d\) in the sum of
+squares. Orthogonality bounds this sum by \(O(d/N^2)\) times the
+number of ordered pairs with difference divisible by \(gd\).
+There are \(O(M'/d)\) possible differences, including zero, since
+\(d\ll M'\). The sum of squares of the difference multiplicities
+is \(N^3E(V_{gj})\). Cauchy--Schwarz proves the second bound.
+
+For each real \(z\) in the major arc range we have
+\begin{equation}\label{freq:R2}
+ \sum_{a\bmod q}^{*}|R(q,a,z)|^2
+ \ll_\epsilon T^\epsilon U(1+|z|)^{16}\sum_{d\mid q} B_d .
+\end{equation}
+Indeed, on \(c\le x\le1\) expand
+\[
+ w(u)e(xuz)=\sum_{k\in\mathbb Z} w_{k,z}(u)e(kx/4)
+\]
+by first multiplying by a smooth cutoff in \(x\), equal to one on this
+interval and supported in \((-2,2)\), then extending periodically.
+Integrating by parts four times in \(x\) gives
+\[
+ \|\partial_u^a w_{k,z}\|_\infty
+ \ll (1+|k|)^{-4}(1+|z|)^8,\qquad 0\le a\le4.
+\]
+The support in \(u\) stays in \((-3,3)\). Insert this expansion
+into \eqref{freq:R} before summing over rows. For a fixed \(k\) the
+operator on units now acts on \(f(b)=F_k^0(b/d)\) by
+\[
+ f\longmapsto
+ \sum_{\substack{n\ne0\\(n,d)=1}}w_{k,z}(n/Y)f(nb)
+ -Y\frac{\varphi(d)}d \int_{\mathbb R} w_{k,z}(u)\,du\,
+                       \mathbb E_{a\bmod d}^{*}f(a).
+\]
+Diagonalizing on the unit group gives a norm on \(\ell^2\) of
+size \(O_\epsilon(T^\epsilon Y^{1/2}(1+|k|)^{-4}(1+|z|)^8)\).
+This is the same Mellin shift used in \eqref{freq:norms}, now with
+\(\mathcal M w_{k,z}(s)\) on the positive half-axis and the reflected
+weight on the negative half-axis. Four integrations by parts suffice
+in view of \eqref{freq:L}. Applying Cauchy--Schwarz in \(k\) uses
+\(\sum_k(1+|k|)^{-8+3}<\infty\). Apply it again over \(ld=q\),
+allowing \(l\) lifts for each unit. Since \(lY=U\), this proves
+\eqref{freq:R2}.
+
+By \eqref{freq:P}, \eqref{freq:R2} and Cauchy--Schwarz in the unit
+variable, a product with one \(P\) contributes at most
+\begin{align*}
+ &U^{-3}\sum_{q\le Q}\sum_{a\bmod q}^{*}
+       \int_{|z|\le UQ}|P_1R_2R_3|\,dz\\
+ &\qquad\ll_\epsilon \frac{T^\epsilon}{U}
+       \sum_{q\le Q}\alpha_{g[j,q]}\sum_{d\mid q}(B_{2,d}+B_{3,d}),
+\end{align*}
+where the first subscript records the position.
+For any \(K_1>0\),
+\begin{equation}\label{freq:multiple}
+ \sum_{\substack{q\le Q\\d\mid q}}\alpha_{g[j,q]}
+ \ll_{\epsilon,K_1} T^\epsilon\alpha_{g[j,d]}+T^{-K_1}.
+\end{equation}
+Each row counted is divisible by \(g[j,d]\) and occurs at most
+\(D_Q(v)\) times, so \eqref{freq:tail} applies. The last error in
+\eqref{freq:multiple} is negligible by the first bound in
+\eqref{freq:B}, choosing \(K_1\) large.
+
+For \(gd\le T^{1+\delta/2}\), the second bound in \eqref{freq:B}
+gives \(B_d/U\ll\sqrt{d E(V)/U}\ll T^{-\delta/4}\).
+Moreover \(\sum_{g,j,d}\alpha_{g[j,d]}\ll_\epsilon T^\epsilon\)
+by \eqref{freq:divalpha}, since all three indices divide \(g[j,d]\)
+and their ranges are polynomial in \(T\).
+For larger \(gd\) use \(\alpha_{g[j,d]}\le T/(gd)<T^{-\delta/2}\)
+and sum \(\sum_d B_d/U\ll\alpha_{gj}\).
+Taking \(\epsilon\) small, all products with exactly one principal
+term give \(o(1)\) in total.
+
+\subsection{Restoring the primitive condition}
+
+For products with at least two \(P\)'s, expand each \(D,P,R\)
+back into its individual rows. Apart from requiring \(gj\mid v\),
+the row factors do not depend on \(j\). We may replace the truncated
+M\"obius sum by the exact condition \(\gcd(\mathbf v/g)=1\).
+To estimate the error suppose \(s=\gcd(\mathbf v/g)>X\) and the
+first two positions are principal. Each row factor before division by
+\(N\) is \(O(U)\), with additional decay \(O((1+|z|)^{-2})\) and
+the constraint \(q\mid v_i/g\) in the first two positions.
+Using \(\varphi(q)\le q\), the total error is
+\begin{align}
+ &\ll\sum_{g\le3T}\sum_{s>X}\tau(s)
+       \sum_{q\le Q}q\left(\frac{U}{[s,q]}\right)^2\frac Us
+ \notag\\
+ &\ll\log(2Q)\sum_{g\le3T}U^3
+             \sum_{s>X}\frac{\tau(s)^2}{s^2}=o(1),\label{freq:restore}
+\end{align}
+because
+\[
+ \sum_{q\le Q}\frac q{[s,q]^2}
+ =\frac1{s^2}\sum_{q\le Q}\frac{(s,q)^2}q
+ \le\frac1{s^2}\sum_{d\mid s}d^2\sum_{j\le Q/d}\frac1{dj}
+ \ll \frac{\tau(s)\log(2Q)}s .
+\]
+
+When all three positions are principal, \(q\mid v_i/g\) for all
+\(i\), hence \(q=1\). Extend the \(z\) integral to the real axis
+using \eqref{freq:P} row by row, \(UQ\ge Q/3\), and uniqueness of
+\(g\) for a given triple. We obtain the right side of
+\eqref{freq:average} up to the triples with \(\gcd(\mathbf v)>3T\).
+Their normalized number is \(o(1)\) by the pair estimate after
+\eqref{freq:tail}, and each integral is bounded.
+
+For \(P_1P_2R_3\), the third entry \(v_3/g\) is a unit modulo \(q\).
+Let \(k_z(y)=w_3(y)e(x_{v_3}yz)\).
+The average of the third row factor over units \(a\), before the
+bounded weight and normalization by \(N\), is
+\[
+ \sum_{h\ne0} k_z(h/U)\frac{c_q(h)}{\varphi(q)}
+ -\mathbf1_{q=1}U\int_{\mathbb R}k_z(y)\,dy,\qquad
+ c_q(h)=\sum_{d\mid(q,h)}d\mu(q/d).
+\]
+Here \(c_q(h)\) is the Ramanujan sum, by inclusion-exclusion.
+The absolute value of this average is
+\begin{equation}\label{freq:ram}
+ \ll_\epsilon T^\epsilon (1+|z|)\min(1,U/q).
+\end{equation}
+For the first bound, replace the sum over nonzero multiples of each
+\(d\mid q\) by \((U/d)\int k_z\). The error is bounded by the total
+variation plus \(|k_z(0)|\), hence is \(O(1+|z|)\).
+The integral terms cancel the subtracted term since
+\(\sum_{d\mid q}\mu(q/d)=\mathbf1_{q=1}\), and the error costs
+\(\sum_{d\mid q} d/\varphi(q)\ll_\epsilon T^\epsilon\).
+For the second bound simply count the \(O(U/d)\) nonzero multiples,
+giving \(O(U\tau(q)/\varphi(q))\), with the term for \(q=1\)
+also \(O(U)\). The unit condition on \(v_3/g\) is essential here.
+
+Multiply \eqref{freq:ram} by \(\varphi(q)\), integrate against the
+two decaying factors and use \(U^{-3}\) for the change of variables.
+The total absolute bound after the unit average is
+\[
+ \ll_\epsilon T^\epsilon\sum_{g\le3T,\,q\le Q}
+       \min(1,gq/T)\alpha_{gq}^2\alpha_g=o(1).
+\]
+Indeed \(\min(1,l/T)\alpha_l\ll E(V)^{1/4}\) by
+\eqref{freq:alpha}, and the other \(\alpha_{gq}\) can be summed with
+its divisor weight by \eqref{freq:divalpha}. The same proof holds
+for each position of the remainder. All estimates have been summed
+absolutely in \(g\), and restoring primitivity does not involve
+changing \(g\). This also proves the weighted assertion of
+Lemma~\ref{freq:relation}, completing its proof.
+
+\subsection{Actual integers at a common time}
+
+Fix \(\mathbf v\), set \(g=\gcd(\mathbf v)\),
+\(\mathbf u=\mathbf v/g\), and write \(\mathbf m=(m_{v_i})_{i=1}^3\).
+Use the integer label
+\(\mathbf h=\mathbf u\times\mathbf m\).
+At a simultaneous hit, \(|h_i|\le2U\). Also the lifted centres
+differ by at most \(2/N<1\), so the three centres modulo one are
+distinct exactly when every \(h_i\ne0\). In that case \(g\le2T\).
+Conversely, for each integer \(\mathbf h\) with
+\(\mathbf h\cdot\mathbf v=0\), choose an integer \(\mathbf a\)
+with \(\mathbf a\cdot\mathbf u=1\). The integer solutions of
+\(\mathbf u\times\mathbf m=\mathbf h\) are precisely
+\(\mathbf h\times\mathbf a+\mathbb Z\mathbf u\), by the vector
+triple product and primitivity of \(\mathbf u\). Hence there are
+exactly \(g\) classes modulo \(\mathbb Z\mathbf v\). We impose no
+primitivity condition on \(\mathbf h\).
+
+Write \(x_i=v_i/M\), \(s_i=s_{v_i}\), \(r_i=N(v_it-m_{v_i})\) and
+\(\mathbf b=\mathbf h/U\).
+Then \(x_1r_2=x_2r_1-b_3\) and \(x_1r_3=x_3r_1+b_2\).
+For one class, summing translates over a period is the same as
+integrating its representative over the real line.
+The nearest integers are unique on the hit windows when \(N>2\).
+As \(g/(NM)=M'/(U^2N^3)\), the contribution of this label is
+\(M'/(U^2N^3)\) times
+\begin{equation}\label{freq:window}
+ \mathcal W_\lambda(\mathbf x,\mathbf b)=
+ \frac1{x_1}\int_{-s_1}^{s_1}
+    \mathbf1_{|x_2r-b_3|\le x_1s_2}
+    \mathbf1_{|x_3r+b_2|\le x_1s_3}\,dr .
+\end{equation}
+
+This is the length of an intersection of three intervals divided
+by \(x_1\), continuous for \(x_i\in[c,1]\), including zero widths.
+On \(\mathbf x\cdot\mathbf b=0\) its support is contained in
+\(|b_i|\le2\). Multiply by smooth cutoffs in the \(b_i\), equal to
+one on \([-2,2]\) and compactly supported in \((-3,3)\).
+For each fixed \(\epsilon>0\), approximate the result above and below
+by finite sums of products as in Lemma~\ref{freq:relation}, with
+uniform gap at most \(\epsilon\). One can take a product partition
+of unity in the \(x_i,b_i,\lambda\), with coefficients the supremum
+or infimum on each support. Uniform continuity on the compact box
+permits a fixed partition for all \(0\le\lambda\le C\), and the
+cutoffs leave room for smooth factors supported in \((-3,3)\).
+
+By Fourier inversion the real integral in \eqref{freq:average} for
+a product test, and hence for a finite sum \(\mathcal W\) of these,
+is
+\[
+ \frac1{x_1}\int_{\mathbb R^2}
+ \mathcal W\left(\mathbf x,
+       -\frac{x_2b_2+x_3b_3}{x_1},b_2,b_3\right)\,db_2\,db_3.
+\]
+The error from the gap is \(O_c(\epsilon)\). For
+\eqref{freq:window}, first integrating \(b_2,b_3\) gives
+\(4x_1^2s_2s_3\) inside the integral in \(r\). With the two factors
+of \(1/x_1\) the value is exactly \(8s_1s_2s_3\). Letting \(N\)
+tend to infinity and then \(\epsilon\) decrease to zero proves
+\eqref{freq:triple} uniformly in \(\lambda\).
+
+\subsection{The exit estimate and the avoidance probability}
+
+We verify the grid input to Theorem~\ref{grid:lower}. Put
+\(q_0=3/14\). If \(2|V|/N\le q_0\), the union bound suffices.
+Otherwise take \(0=H_0<H_1<H_2<H_3=H\) with
+\[
+ \Delta(H_i)=iq_0/3,\qquad
+ \Delta(h)=\sum_{v\in V} v\min(h,2/(Nv)).
+\]
+There are \(v\) original arcs in row \(v\) per period.
+The function \(\Delta\) is continuous and strictly increasing up to
+its plateau. In particular \(H\le2/(NcM)\). Shrinking each original
+arc by \(H/2\) on each side gives the above profile
+with \(\lambda=NMH/2\le1/c\). Take \(C\ge1/c\) in
+\eqref{freq:triple}. Any weighted selection of the active ordered
+triples there with weights in \([0,1]\) is bounded by the same full
+sum \(m^3+o(1)\).
+
+Here is the elementary pair estimate needed for the grid.
+Let \(v,w\) be distinct and let \(I,J\) be intervals in a fixed
+bounded set of normalized phase coordinates \(N(vt-a),N(wt-b)\),
+respectively. Require \(a/v,b/w\) to be distinct modulo one.
+For large \(N\) the common hit probability is
+\[
+ \frac{|I||J|}{N^2}
+  +O\left(\min\left\{\frac1{N^2},\frac1{N L(v,w)}\right\}\right),
+ \qquad L(v,w)=\frac{\max(v,w)}{\gcd(v,w)} .
+\]
+Indeed, the difference of the centres is \(k/[v,w]\), with
+\(\gcd(v,w)\) classes for each integer \(k\) modulo common translation.
+Only \(|k|\ll L(v,w)/N\) contribute and \(k=0\) is omitted. Each
+overlap has length \(O(1/(N\max(v,w)))\), proving the \(O(N^{-2})\)
+bound for the distinct-centre probability. For the finer error,
+the intersection length of \(I/(Nv)\) and a translate of \(J/(Nw)\)
+as a function of translation is trapezoidal, with total variation
+\(O(1/(N\max(v,w)))\). Its integral is \(|I||J|/(N^2vw)\).
+The Riemann sum of mesh \(1/[v,w]\), omitting zero and multiplying
+by the number of classes, gives the stated error. By dispersion, the
+sum of errors over all ordered distinct rows is \(o(1)\), by splitting
+at \(L(v,w)=KN\) and then letting \(K\) increase.
+
+Suppose no shrunken arc covers \(t+H/2\). Equivalently, up to null
+endpoints, no single original arc covers \([t,t+H]\). If every grid
+time \(t+H_i\) is covered, choose the first \(i\) when none of the
+arcs covering \(t\) is still present. Some initial arc exits between
+steps \(i-1\) and \(i\), and an arc absent at \(t\) covers \(t+H_i\).
+Their centres differ since concentric intervals are nested. The rows
+also differ, as \(H\le2/(NcM)\) is too short to bridge the gap
+between successive arcs in a row. The exit and entry conditions are
+intervals of normalized phases bounded by \(1+2/c\), of total measures
+\(\Delta(H_i)-\Delta(H_{i-1})\) and \(\Delta(H_i)\) when summed over
+rows. Apply the pair estimate and sum over the three steps. If \(P_0\)
+is the probability of no shrunken hit, then
+\[
+ P_0\le4G_N(V)+\sum_{i=1}^3(q_0/3)(iq_0/3)+o(1)
+      =4G_N(V)+2q_0^2/3+o(1).
+\]
+This supplies the grid bound. Dispersion, \eqref{freq:triple} and
+Theorem~\ref{grid:lower} now give the asserted \(769/219520\) bound,
+completing the proof of Theorem~\ref{freq:energy}.
+
+\subsection{Common divisors of the difference labels}
+
+The relation count also gives information about multiplicity before
+any truncation. Write \(\mathcal A_{\mathbf v}\) for the event in
+\eqref{freq:triple}, and on it put \(k=\gcd(h_1,h_2,h_3)>0\),
+\(\mathbf p=\mathbf h/k\).
+Under the hypotheses of Theorem~\ref{freq:energy}, for each fixed
+positive integer \(j\),
+\begin{equation}\label{freq:primitive}
+ \sum_{\mathbf v\in V^3}\Pr(\mathcal A_{\mathbf v},\ k=j)
+ =\frac{m^3}{\zeta(2)j^2}+o_j(1).
+\end{equation}
+Moreover, for each \(0<\beta<\delta\) the total mass of
+\(\mathcal A_{\mathbf v}\) where either
+\(g>T^{1-\beta}\) or \(\min_i|p_i|\le T^\beta\) is \(o(1)\).
+
+To prove this choose \(\beta<\beta'<\delta\).
+The contribution of \(g>T^{1-\beta'}\) is \(o(1)\) by taking the
+corresponding \(g\)-weight in Lemma~\ref{freq:relation}. Indeed
+\(\sum_{l>T^{1-\beta'}}\alpha_l^2=o(1)\) by
+\eqref{freq:alpha}--\eqref{freq:divalpha}, splitting again at \(T^3\).
+For a fixed integer \(D\ge2\), map each label with \(k\ge D\)
+to \(\mathbf h'=\lfloor k/D\rfloor\mathbf p\). The image has nonzero
+components of magnitude at most \(2U/D\), remains orthogonal to the
+speeds, and determines its primitive direction. It has at most
+\(D\) preimages. Each original label contributes at most
+\((2/c)M'/(U^2N^3)\). Use a nonnegative smooth function \(w\)
+supported in \((-3,3)\), equal to one on \([-2,2]\), and take
+the three weights \(w(Db_i)\) in \eqref{freq:average}. The real
+section has area \(O_c(D^{-2})\) with its Jacobian. Thus the
+limsup of the mass with \(k\ge D\) is \(O_c(D^{-1})\).
+When \(k<D\), \(g\le T^{1-\beta'}\) and \(|p_i|\le T^\beta\),
+we have \(|h_i|/U\le DT^{\beta-\beta'}\). For any fixed
+\(\epsilon>0\), eventually one may instead take \(w(b_i/\epsilon)\)
+in that position, keeping \(w(b_l)\) in the others. Eliminating a
+different coordinate in the real section gives \(O_c(\epsilon)\).
+Take \(N\to\infty\), \(\epsilon\downarrow0\) and \(D\to\infty\)
+in this order.
+
+For each fixed \(d\ge1\), the restriction \(d\mid k\) amounts to
+writing \(\mathbf h=d\mathbf h'\) in the sum. Replacing \(w_i(b_i)\)
+by \(w_i(db_i)\) in the approximations to \eqref{freq:window}
+multiplies the real section integral by \(d^{-2}\). Thus
+\(\sum_{\mathbf v}\Pr(\mathcal A_{\mathbf v},d\mid k)
+=m^3/d^2+o_d(1)\). On \(j\mid k\), exclude primes at most \(D\)
+from \(k/j\) by finite inclusion-exclusion. Any extra labels then
+have \(k>jD\), covered by the tail just proved. Letting \(D\to\infty\)
+gives \eqref{freq:primitive}.
+
+\section{A limitation of the untruncated third moment}
+\label{freq:example}
+
+We now show why merely requiring \(E(V)=o(1)\) cannot imply the
+full triple estimate. The example has a positive avoidance
+probability. In particular, it does not contradict a bound on the
+avoidance probability for dispersed sets.
+
+\begin{proposition}[A two-coordinate construction]\label{freq:counter}
+There is a sequence \(T=M/N\to\infty\), \(T=N^{o(1)}\),
+and \(V\subset[M/2,M]\) of size \(N\) satisfying dispersion at every
+fixed linear height and
+\[
+ E(V)\asymp(\log T)^{-1/2},\qquad G_N(V)\longrightarrow e^{-2}.
+\]
+For the original widths \(s_v=1\),
+\[
+ \sum_{\mathbf v\in V^3}\Pr(\mathcal A_{\mathbf v})
+             \gg \sqrt{\log T}.
+\]
+There is also a fixed even, real, smooth \(0\le w\le1\) supported in
+\((-1,1)\) such that, writing
+\[
+ f(\theta)=\frac1N\sum_{v\in V}e(v\theta),\qquad
+ D(\theta)=\sum_{h\ne0}w(h/T)f(h\theta),
+\]
+one has for every fixed \(A_0\ge3\)
+\begin{equation}\label{freq:signed}
+ \frac M{T^2}\int_{\mathfrak M_0^c}D(\theta)^3\,d\theta
+       \gg\sqrt{\log T},\qquad
+ \frac M{T^2}\int_{\mathfrak M_0}|D(\theta)|^3\,d\theta
+       \ll_{A_0}1 .
+\end{equation}
+Here \(\mathfrak M_0\) consists of the arcs of radius \(T^{A_0}/M\)
+about reduced fractions of denominator at most \(T^{A_0}\).
+\end{proposition}
+
+\subsection{The set and its gaps}
+
+Take integers \(T\to\infty\) and put
+\[
+ P=T^{\lceil\log T\rceil+20},\qquad M=2P^2,\qquad N=M/T,\qquad
+ B=\lfloor T/\sqrt{\log T}\rfloor,\qquad R=\lfloor P/B\rfloor .
+\]
+Let
+\[
+ W=\{Pd+r:P\le d<2P,\ 1\le r\le R\},\qquad
+ S=PR,\qquad \rho=N/S\asymp(\log T)^{-1/2}.
+\]
+Choose \(V\) uniformly among the \(N\)-element subsets of \(W\).
+By \(|W+W|\le4S\) and Cauchy--Schwarz, \(E(V)\gg\rho\).
+The expected number of additive quadruples with four different
+entries is at most \(\rho^4 S^3\), and only \(O(N^2)\) quadruples
+have repeated entries. By Markov's inequality \(E(V)\ll\rho\)
+with probability at least \(3/4\), using a sufficiently large
+absolute constant. Write \(W_l=\{v\in W:l\mid v\}\).
+Counting multiples in each interval gives \(|W_l|\le2S/l\)
+for \(l\le R\), and in general \(|W_l|\le M/l\). Thus the
+proportion of pairs of height at most \(KN\) in any sample is
+\(O_K(\rho^{-2}/T+T^2/R)=o(1)\).
+
+We need a bound on all coincident centres in the larger set:
+\begin{equation}\label{freq:gcdexample}
+ \sum_{v,w\in W}\frac1{L(v,w)}\ll S .
+\end{equation}
+For gcd at most \(2P\) the sum is bounded by
+\((2/M)\sum_{l\le2P}l|W_l|^2\). In fact
+\(|W_l|\ll S/l\) throughout this range. To see this set \(b=(l,P)\).
+The residues of multiples of \(l\) modulo \(P\) repeat with period
+\(P/b\) in the multiplier, giving at most \(R/b\) visits per period
+to \([1,R]\), and none if \(b>R\). There are at most
+\(1+Mb/(lP)\) periods, including the last partial one. Since
+\(l\le2P\), the claim follows. This part of the sum is
+\(O(S^2\log(2P)/M)=O(S)\), using \(\log P=O((\log T)^2)\).
+
+For larger gcd write \(v=pu,\ w=qu\) with
+\(1\le p\le q\le P\), \((p,q)=1\), after interchanging the entries
+if necessary. The map \(u\mapsto(pu,qu)\bmod P\) is injective on
+residue classes. For both coordinates to have representatives
+\(r,s\in[1,R]\), the integer \(qr-ps\) must be one of
+\(O(1+qR/P)\) multiples of \(P\). Each has \(O(1+R/q)\) solutions
+by coprimality. Since \(u\le M/q\), for fixed \(p,q\) there are
+\[
+ O\left(\frac M{qP}\left(1+\frac{qR}{P}\right)
+                        \left(1+\frac Rq\right)\right)
+\]
+choices. Multiply by \(1/q\) and sum over \(p\le q\le P\).
+The bound is
+\[
+ \ll (M/P)\big(\log(2P)+R+R^2\log(2P)/P\big)\ll S,
+\]
+which proves \eqref{freq:gcdexample}.
+
+Let \(Z_W(t)\) count active rows of \(W\) at the original width.
+Each pair has distinct-centre probability at most \(4/N^2\):
+the overlap profile for the two centred intervals decreases on each
+side of zero, so the mesh sum omitting zero is bounded by its
+integral divided by the mesh. Its coincident-centre probability is
+\(2/(NL(v,w))\). Hence \eqref{freq:gcdexample} gives
+\[
+ \mathbb E_t Z_W=2/\rho,\qquad \operatorname{Var}_t Z_W\ll1/\rho.
+\]
+Thus \(\rho Z_W\to2\) in probability. At a given time the chance
+that the sample avoids all hits is \(\binom{S-Z_W}N/\binom SN\).
+On \(Z_W\le S-N\) this equals \(\prod_{j<Z_W}(1-N/(S-j))\).
+Since \(Z_W=O(1/\rho)\) with probability tending to one, the product
+converges in probability to \(e^{-2}\). Boundedness gives
+\(\mathbb E_V G_N(V)\to e^{-2}\). Exchanging one sampled element
+changes \(G_N\) by at most \(4/N\). Expose the sample in random
+order. Two next choices can be coupled by transposing them in the
+remaining permutation, so each increment of the conditional
+expectation martingale is bounded by \(4/N\). This gives variance
+\(O(1/N)\) and hence convergence in probability over \(V\).
+
+\subsection{Primitive speed triples with many labels}
+
+Use dyadic \(H\) from a sufficiently large absolute constant to
+\(T^{1/2}/2\). Choose integers
+\[
+ H\le q<2H,\qquad .49q\le a,b\le.51q,\qquad(a,q)=1.
+\]
+There are \(\asymp H^3\) choices. Indeed the number of admissible
+\(a\)'s for given \(q\) is \(.02\varphi(q)+O(\tau(q))\),
+and \(\sum_{H\le q<2H}\varphi(q)\asymp H^2\) by summing
+\(\varphi(q)=q\sum_{d\mid q}\mu(d)/d\). Take
+\[
+ 1.3P\le d_1,d_2\le1.4P,\qquad
+ .1R\le r_1\le.2R,\qquad .6R\le r_2\le.8R,
+\]
+and require the integer relations
+\begin{equation}\label{freq:tworel}
+ qd_3=ad_1+bd_2,\qquad qr_3=ar_1+br_2.
+\end{equation}
+Then \(v_i=Pd_i+r_i\) all belong to \(W\), and the three residue
+ranges are disjoint. The first two vectors \((d_i,r_i)\) are
+linearly independent. Thus \((a,b,-q)\) is the unique primitive
+direction of simultaneous relations with negative last coordinate.
+
+For each \(a,b,q\) there are \(\asymp S^2/q^2\) such triples with
+\(\gcd(v_1,v_2,v_3)=1\). Choose \(z_0\) satisfying
+\(az_0+b\equiv0\bmod q\), so that
+\(d_1=z_0d_2+qj\), \(r_1=z_0r_2+qk\). For any \(d_2,r_2\)
+the free integers \(j,k\) run through intervals of lengths
+\(.1P/q,.1R/q\). With \(u=Pj+k\) we have
+\[
+ v_1=z_0v_2+qu,\qquad
+ v_3=((az_0+b)/q)v_2+au,\qquad
+ \gcd(v_1,v_2,v_3)=\gcd(v_2,u).
+\]
+For any prime \(p\le T^3\), fixing \(d_2,j\), the conditions
+\(p\mid v_2\), \(p\mid u\) each specify one residue, for \(r_2\)
+and \(k\), respectively. Although the interval for \(k\) depends
+on \(r_2\), its length is fixed. Counting \(r_2\) and then \(k\)
+in these long intervals shows that the fraction lost is at most
+\((1+o(1))p^{-2}\) uniformly. The sum over primes of \(p^{-2}\)
+is at most \(\sum_{l\ge2}l^{-2}<1\). For fixed \(v_2,j\) the
+primes \(p>T^3\) dividing \(v_2\) remove at most
+\(O(\log M)(T^{-3}+q/R)=o(1)\) of the choices of \(k\).
+This proves the asserted count with primitivity.
+
+On each primitive triple use all labels
+\begin{equation}\label{freq:labels}
+ \mathbf h=l(a,b,-q),\qquad 1\le l\le T/(100q).
+\end{equation}
+These are orthogonal to \(\mathbf v\), so the integer solutions
+described before \eqref{freq:window} exist. Here \(g=1\) and
+\(U=T\). Each label contributes \(\gg1/(MN)\) at \(\lambda=0\),
+since the whole range \(|r|\le1/10\) in \eqref{freq:window} works
+by \(x_i\ge1/2\) and \(|h_i|/T\le1/100\).
+For a fixed triple different labels give disjoint events by
+uniqueness of the nearest integers.
+
+Let \(J(V)\) be the count of all these ordered triples and labels
+in the sample, divided by \(MN\). Each triple has three distinct
+entries and hence inclusion probability asymptotic to \(\rho^3\).
+It follows that
+\[
+ \mathbb E_V J(V)
+ \asymp \frac{\rho^3}{MN}
+         \sum_H H^3\frac{S^2}{H^2}\frac TH
+ \asymp\rho\log T .
+\]
+For each \(a,b,q,l\) fixing any one entry leaves at most \(S\)
+choices of the other two, since either of them determines the last.
+There are \(O(T^4)\) parameter choices even by a crude bound.
+Exchanging one row therefore changes \(J(V)\) by
+\(O(ST^4/(MN))\). The martingale variance bound used above gives
+\(\operatorname{Var}_V J(V)\ll N(ST^4/(MN))^2=o(1)\).
+This establishes the lower bound on the triple mass with probability
+tending to one.
+
+\subsection{A signed minor arc contribution}
+
+Choose \(w\) as in Proposition~\ref{freq:counter}, equal to one
+on \([-.02,.02]\). All Fourier coefficients of \(D\) are
+nonnegative, so by \eqref{freq:labels} and \(M=TN\),
+\[
+ (M/T^2)\int_{\mathbb T}D^3\ge J(V).
+\]
+Let \(F_W(\theta)=S^{-1}\sum_{v\in W}e(v\theta)\).
+With probability tending to one,
+\begin{equation}\label{freq:sample}
+ \sup_\theta |f(\theta)-F_W(\theta)|\le P^{-1/3}.
+\end{equation}
+For a fixed \(\theta\) each real or imaginary part changes by at
+most \(2/N\) in one exchange. The bounded difference martingale
+inequality bounds deviations exceeding \(P^{-1/3}/4\) by
+\(O(\exp(-c_0 NP^{-2/3}))\) for an absolute \(c_0>0\).
+Sum over a grid of spacing \(M^{-2}\) and use the \(O(M)\) derivative
+bound between grid points. The error in \eqref{freq:sample} is
+smaller than every fixed negative power of \(T\).
+
+For \(\theta=a/q+\xi/M\), \(q\le T^{A_0}\) and \(|\xi|\le T^{A_0}\),
+the average \(F_W(h\theta)\) factors into two interval averages.
+For \(0<|h|\le T\) with \(q\nmid h\), summing over the residues \(r\)
+gives \(O(q/R)\), since \(|h\xi|/M=o(1/q)\).
+For \(q\mid h\), summing over \(d\) gives
+\(O(\min(1,1/|h\xi|))\), since \(|hP\xi|/M=o(1)\) and \(M=2P^2\).
+Consequently the \(L^3(d\xi)\) norm of \(D\) on this arc is
+\[
+ \ll\sum_{1\le l\le T/q}(lq)^{-1/3}+O_{A_0}(T^{-10A_0})
+ \ll T^{2/3}/q+O_{A_0}(T^{-10A_0}).
+\]
+Cube this bound, use \(d\theta=d\xi/M\), and sum using
+\(\sum_q\varphi(q)/q^3<\infty\). This proves both assertions of
+\eqref{freq:signed}, including the sign of the minor arc integral.
+The same event \eqref{freq:sample} suffices for every fixed \(A_0\).
+Intersecting the high probability events with the energy bound
+gives a single sequence as in Proposition~\ref{freq:counter}.
+
+\subsection{What a bound on completions removes}
+
+For precisely the triples and labels in
+\eqref{freq:tworel}--\eqref{freq:labels}, the preceding sequence
+can also be chosen so that the following holds. Give each ordered
+triple a measurable weight \(0\le\pi_{\mathbf v}(t)\le1\), supported
+only on these events. Require that at each time, with the first two
+entries fixed, the sum over the third entry is at most a fixed
+\(K_0\). Then
+\begin{equation}\label{freq:cap}
+ \sup_\pi\sum_{\mathbf v}\int_{\mathbb T}\pi_{\mathbf v}(t)\,dt=o(1).
+\end{equation}
+Indeed, take \(L_0=\lceil(\log T)^2\rceil\).
+For \(q\le L_0\) the time per label is \(O(1/(MN))\). The preceding
+expectation estimate restricted to those ranges is
+\(O(\rho\log(2L_0))=o(1)\), so their full contribution tends to zero
+in probability.
+
+For \(q>L_0\) put \(D_{12}=d_1r_2-d_2r_1\) and
+\(g_0=(v_1,v_2)\). Equations \eqref{freq:tworel} and
+\eqref{freq:labels} with \((a,q)=1\) imply
+\[
+ q\mid D_{12},\qquad q\mid v_1m_{v_2}-v_2m_{v_1}\ne0 .
+\]
+The actual integer difference has magnitude at most \(2T\) and is
+a multiple of \(g_0\). There are \(O(T/[q,g_0])\) such nonzero
+values, each having \(g_0\) classes modulo common translation, of
+length \(O(1/(MN))\) each. Thus for a fixed pair the second
+condition together with both hits costs at most
+\(O(N^{-2}(q,g_0)/q)\) in probability. At those times use the
+bound \(K_0\) on all completions together.
+
+On \(W\), the probability of each \((d,r)\bmod q\) is
+\(O(q^{-2})\), since \(q\le T^{1/2}\). The same holds for
+\((d,v)\). For independent uniform residues of two such pairs,
+conditional on \(v_1,v_2\bmod q\), the probability that
+\(q\mid d_1v_2-d_2v_1\) is \((q,v_1,v_2)/q\), by the image size
+of this linear map. Hence
+\[
+ \frac1{S^2}\sum_{v_1,v_2\in W}
+       \mathbf1_{q\mid D_{12}}\frac{(q,g_0)}q
+ \ll\frac1{q^2}\mathbb E_{x,y\bmod q}(q,x,y)^2
+ \le\frac{\tau(q)}{q^2},
+\]
+where the last step sums \(d^2\Pr(d\mid x,y)=1\) over \(d\mid q\).
+Enlarging \(V\) to \(W\) in this upper bound costs a factor
+\(\rho^{-2}\). Therefore the contribution for \(q>L_0\) is
+\[
+ \ll K_0\rho^{-2}\sum_{q>L_0}\frac{\tau(q)}{q^2}
+ \ll K_0\rho^{-2}\frac{\log(2L_0)}{L_0}=o(1),
+\]
+using the elementary divisor summatory bound. This proves
+\eqref{freq:cap}. This conclusion concerns only the indicated labels.
+It does not determine the full weighted third moment for this sequence.
