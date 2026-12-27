@@ -4,6 +4,12 @@
 
 [Source statements, page numbers and checks of the hypotheses](references/external-inputs.md) · [Bibliography](references/bibliography.bib) · [Proof guide](PROOF_DEPENDENCIES.md)
 
+## Supplement 2
+
+The [height paper, §1](supplements/height/height.tex) states which earlier inputs are retained in the passage to unrestricted speeds. The [relative logarithmic Jacobian inequality (J)](supplements/height/height-jacobian.tex) from OpenAI Family 383 enters the range $b>35/16$. At $b=54/25$ the proof also uses [nonvanishing for Dirichlet functions (G)](supplements/height/character-sums.tex) from Family 384. The proof does not invoke ABC, BSD or a main theorem of Family 385. See [§25](supplements/height/height-transfer.tex) for the whole-table deduction and [§26](supplements/height/height-transfer-axis.tex) for a separate, additional hypothesis.
+
+The [return-list paper](supplements/returns/returns.tex) uses prior project results and a bilinear estimate of Duke, Friedlander and Iwaniec. Neither that paper nor [prime reduction](supplements/returns/prime-reduction.tex) needs (J) or (G). Other supplementary papers state their own inputs. See the [guide, pp. 6–7](supplements/research-update.tex#L286-L385).
+
 ## Supplement 1
 
 The [new proof chain](supplements/half-cuts/REVIEW.md#main-proof-chain) imports the extraction, retained first moment and shortening estimates of the endpoint paper. Appendix C also uses its selected-pair factorisation and Theorem 13.1, including the variance estimate of Koukoulopoulos, Maynard and Yang. The obstruction in Appendix B uses three earlier project statements as explicit inputs. The independent results on progression samples do not assume a failure of H. The supplement uses no new AI manuscript as a theorem.

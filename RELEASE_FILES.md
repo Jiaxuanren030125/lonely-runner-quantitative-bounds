@@ -1,5 +1,7 @@
 # Research edition 2.0 file inventory
 
+**Supplement 2, 26 December 2026.** The [guide](supplements/research-update.tex), 40 [height sources](supplements/height/) and 24 [return sources](supplements/returns/) comprise 65 LaTeX files with 19 compilation entry points. See the [fixed tree](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/tree/102d601f16685a45da2506a31eb2802794bfc272/supplements), [source checks](REPRODUCIBILITY.md#supplement-2) and [research handoff](RESEARCH_HANDOFF.md). The 65 files are outside the base manifest.
+
 **Supplement 1, 26 December 2026.** The [supplement directory](supplements/half-cuts/README.md) contains 22 files named in its [own manifest](supplements/half-cuts/SHA256SUMS.txt) and that manifest itself. It is additional to the original file list below. The base manifest reflects updated documentation. The [initial 2.0 inventory and checksums](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/tree/8d789ee11fa8f16db5ca26dd60f407477e5c295a) remain available.
 
 ## Base edition of 17 December 2026

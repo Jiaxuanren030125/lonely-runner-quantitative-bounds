@@ -4,11 +4,15 @@
 
 **The general Lonely Runner Conjecture remains open in this project.** This edition studies which arithmetic patterns must occur if the intervals of bad times cover almost the entire circle. Its principal result limits reduced ratios of actual speeds. The written arguments have undergone internal, AI-assisted review. External peer review and formal verification are outstanding.
 
-[**Four-page research summary**](research-summary/Jiaxuan_Ren_LRC_Research_Summary.pdf) · [**Full paper and proofs**](papers/main-paper.pdf) · [Proof guide](PROOF_DEPENDENCIES.md) · [Open problem](OPEN_PROBLEMS.md) · [Verification](VERIFICATION_STATUS.md)
+[**Research handoff and reading order**](RESEARCH_HANDOFF.md) · [Copy in English](RESEARCH_HANDOFF.md#english) · [Copy in Chinese](RESEARCH_HANDOFF.md#chinese) · [Open estimate, pp. 3–5](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/102d601f16685a45da2506a31eb2802794bfc272/supplements/research-update.tex#L121-L283)
+
+**Supplement 2 · 26 December 2026 · LaTeX sources.** The [height paper](supplements/height/height.tex) gives a whole-table cutoff of $N^{2.16}$ using the relative logarithmic Jacobian inequality (J) and Dirichlet nonvanishing (G) in addition to earlier inputs. The [return-list theorem](supplements/returns/returns.tex) and [prime reduction](supplements/returns/prime-reduction.tex) do not use (J) or (G). The [seven-page guide](supplements/research-update.tex) asks how often a third runner returns at the same time as a specified pair. The [proposed upper bound of 0.0126](RESEARCH_HANDOFF.md#the-open-estimate) is open.
+
+**Base edition 2.0 · exponent 2.856.** [**Four-page research summary**](research-summary/Jiaxuan_Ren_LRC_Research_Summary.pdf) · [**Full paper and proofs**](papers/main-paper.pdf) · [Proof guide](PROOF_DEPENDENCIES.md) · [Open problem](OPEN_PROBLEMS.md) · [Verification](VERIFICATION_STATUS.md)
 
 **26 December 2026 · [Supplement 1](supplements/half-cuts/README.md)** — [Random Halves and Simultaneous Returns (PDF)](supplements/half-cuts/half-cuts.pdf). On a sequence extracted from a hypothetical failure of the half-table assertion H, one random ordering forces positive excess hits for every near-half prefix with exponentially small exceptional probability. The reverse estimate is open. [What the counterexamples refute](supplements/half-cuts/REVIEW.md#counterexamples-and-exclusions) · [Reproduce the checks](supplements/half-cuts/README.md#reproduce)
 
-## What must a near cover look like?
+## The baseline in the original paper
 
 Take $n$ distinct positive integer speeds $V$ relative to a stationary observer. Starting from the same point of the unit circle, can they all be at distance at least $1/(n+1)$ from the observer at a common time? Write $`\lVert x\rVert`$ for distance to the nearest integer.
 
@@ -44,7 +48,7 @@ The gain from $2.93832$ to $2.856$ reduces the pair-height cutoff by a factor $`
 | Where do the known approaches lose information? | [Current bottlenecks](open-problems/current-bottlenecks.pdf) | 27 | [TeX](open-problems/current-bottlenecks.tex) |
 | What was automated and how was it checked? | [AI-assisted mathematical research](methodology/multi-agent-research.pdf) | 14 | [TeX](methodology/multi-agent-research.tex) |
 
-For a focused first reading, start with pp. 5–8 of the main paper. Read the assembly of the proof on pp. 299–300, then examine the three inputs in §§11, 30 and 37. The exact constants, intermediate assumptions and relevant sources are in the [proof guide](PROOF_DEPENDENCIES.md).
+For a first reading of the base edition, start with pp. 5–8 of the main paper. Read the assembly of the proof on pp. 299–300, then examine the three inputs in §§11, 30 and 37. The exact constants, intermediate assumptions and relevant sources are in the [proof guide](PROOF_DEPENDENCIES.md).
 
 ## How the arithmetic argument works
 
@@ -54,7 +58,7 @@ OpenAI's [Family 385 manuscripts](https://github.com/openai/math/tree/d8a83e95f2
 
 The dashed arrow records inspiration. The proof uses no Family 385 theorem, ABC inequality or conjectural Vojta estimate. It does use substantial results on sets of integers, homogeneous dynamics and uniformity. See the [technical comparison](papers/arithmetic-methods.pdf), [version and page checks](references/arithmetic-sources.md), [external inputs](EXTERNAL_DEPENDENCIES.md) and [TikZ source](figures/arithmetic-method-transfer/route.tex).
 
-## Three ways to approach the remaining question
+## Earlier approaches to the half-table and sampling problems
 
 **Random halves.** At half size, the expected excess over the cuts is determined up to $O(1/N)$ by a signed average over actual integer returns. After removing nearby ratios separately for each probe, an upper estimate for the remaining simultaneous hits would suffice to rule out failure of H. Its sign is unknown. The integer example refutes a raw Fourier multiplicity bound. The positive excess for every half in the interval example uses fast returns with unrestricted spacing. Neither refutes H or the conjecture. [Open estimate](supplements/half-cuts/README.md#the-missing-estimate) · [Proof and scopes](supplements/half-cuts/REVIEW.md)
 
@@ -70,7 +74,7 @@ The dashed arrow records inspiration. The proof uses no Family 385 theorem, ABC 
 - [Literature review and comparisons](references/literature-review.md) · [Related AI mathematics](references/ai-mathematics.md) · [Bibliography](references/bibliography.bib)
 - [Edition changes](CHANGELOG.md) · [File inventory](RELEASE_FILES.md) · [SHA-256](SHA256SUMS-v2.txt)
 
-To reproduce the current finite checks and the catalogue consistency tests, use CPython 3.11 or later with assertions enabled.
+Use CPython 3.11 or later with assertions enabled for the base catalogue and finite checks through Supplement 1. [Supplement 2 has separate source and compilation instructions](REPRODUCIBILITY.md#supplement-2).
 
 ~~~sh
 python -I -B -X utf8 verification/replay.py current

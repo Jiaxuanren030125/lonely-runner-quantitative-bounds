@@ -1,8 +1,14 @@
-# The residual discrepancy problem
+# Open problems in near coverage
+
+## Whole-table linear height
+
+[Supplement 2, pp. 3–5](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/102d601f16685a45da2506a31eb2802794bfc272/supplements/research-update.tex#L121-L283) asks whether the signed excess from triples outside the prescribed return lists has limit superior at most $0.0126$ for a suitable choice along one subsequence of each hypothetical dispersed near cover. The [handoff](RESEARCH_HANDOFF.md#the-open-estimate) gives the definitions and the strict lower bound it would contradict. This would yield many pairs of height at most a constant times $N$ somewhere in the table. The next question specifies where the pairs must lie.
+
+## The residual discrepancy problem
 
 [Precise reduction and full endpoint conventions](open-problems/residual-discrepancy.pdf) · [Eight-page sampling paper](papers/sparse-sampling.pdf) · [Limits of the methods](CURRENT_BOTTLENECKS.md) · [Notation](NOTATION.md)
 
-## The target
+### The half-table assertion
 
 The half-table assertion **H** asks for absolute $`K,\rho_0,c_0\gt 0`$ such that, for all sufficiently large integers $N$, for every set $V$ of at most $N$ distinct positive integer speeds with $`G_N(V)\lt c_0`$, **each** $`A\subseteq V`$ of size $`\lceil N/2\rceil`$ contains at least $`\rho_0 N^2`$ ordered distinct pairs with $`L\le KN`$. This assertion is open. Theorem 1.2 of the main paper counts pairs at height below $`N^{2.856}`$ on the whole table.
 

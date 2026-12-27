@@ -14,6 +14,31 @@ python -I -B -X utf8 data/check_catalogue.py
 
 Record the commit hash for any report. For a historical replay, check out the exact revision that was cited. The [edition manifest](SHA256SUMS-v2.txt) covers each file listed for edition 2.0 other than the manifest itself. The checker compares bytes and validates the PDF inventory. It ignores extra local and first-edition files. The catalogue check validates identifiers, edge endpoints, ordering, reversals, rendered records and graph data. It does not verify mathematical implications.
 
+## Supplement 2
+
+The [guide](supplements/research-update.tex) and the two source directories are pinned at [102d601](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/tree/102d601f16685a45da2506a31eb2802794bfc272/supplements). The base manifest does not cover those sources. In a Git checkout containing the pinned commit, the first command below lists 65 paths. The second exits successfully with no output when their tracked contents still match. The last command lists 19 entry points.
+
+~~~sh
+git ls-tree -r --name-only 102d601f16685a45da2506a31eb2802794bfc272 -- supplements/research-update.tex supplements/height supplements/returns
+git diff --exit-code 102d601f16685a45da2506a31eb2802794bfc272 -- supplements/research-update.tex supplements/height supplements/returns
+git grep -l -F '\documentclass' -- supplements/research-update.tex supplements/height supplements/returns
+~~~
+
+Compile from the directory of the selected entry point and keep all included files in place. With Tectonic and the required packages, the following commands build the guide and three proofs.
+
+~~~sh
+cd supplements
+tectonic research-update.tex
+cd returns
+tectonic returns.tex
+tectonic prime-reduction.tex
+cd ../height
+tectonic height.tex
+cd ../..
+~~~
+
+For the open problem, read the [signed estimate](RESEARCH_HANDOFF.md#the-open-estimate) alongside the [return-list proposition](supplements/returns/returns.tex) and [four-product lemma](supplements/returns/excess.tex). Compilation and file comparisons check presentation and provenance only.
+
 ## Supplement 1
 
 The [separate manifest](supplements/half-cuts/SHA256SUMS.txt) covers 22 files under `supplements/half-cuts/`, excluding itself. Run one of the following commands. The second also builds a fresh PDF and log under `build/half-cuts/` using Tectonic. The eight base PDFs and their builder are unchanged.

@@ -7,6 +7,10 @@ The principal claim is a **written research proof with internal AI-assisted revi
 
 [Proof guide](PROOF_DEPENDENCIES.md) · [17 internal reports](verification/independent-audits/README.md) · [Reproduction](REPRODUCIBILITY.md) · [Evidence register](data/evidence-register.md)
 
+## Supplement 2 · 26 December 2026 UTC
+
+The [reading order and handoff](RESEARCH_HANDOFF.md) distinguish the height result using (J) and (G), the return-list comparison and the open estimate. The [guide, p. 7](supplements/research-update.tex#L339-L385) identifies which arguments to recheck. The 17 reports for the base edition predate this supplement. Verification of an external theorem cannot certify its application to these speeds. The [lattice-union example](supplements/returns/union-example.tex) leaves the near-cover question open.
+
 ## Supplement 1 · 26 December 2026 UTC
 
 [Review by argument](supplements/half-cuts/REVIEW.md) · [Counterexample scopes](supplements/half-cuts/REVIEW.md#counterexamples-and-exclusions) · [Supplement reproduction](REPRODUCIBILITY.md#supplement-1)

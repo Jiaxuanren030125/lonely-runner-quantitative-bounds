@@ -1,5 +1,11 @@
 # Edition history
 
+## 2.0 · Supplement 2 · 26 December 2026 UTC
+
+The [65 LaTeX sources at revision 102d601](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/tree/102d601f16685a45da2506a31eb2802794bfc272/supplements) include the [height paper](supplements/height/height.tex), [return lists](supplements/returns/returns.tex), [prime reduction](supplements/returns/prime-reduction.tex) and [a lattice-union example](supplements/returns/union-example.tex). The reduced-height cutoff for a positive proportion of ordered pairs in the whole table is $N^{2.16}$ with inputs (J) and (G). The linear cutoff, H and the general conjecture remain open.
+
+**27 December 2026 UTC.** The [handoff](RESEARCH_HANDOFF.md) now provides copyable English and Chinese instructions, a reading order and the precise signed estimate. Navigation and the corresponding [documentation checksums](SHA256SUMS-v2.txt) have been updated. The mathematical sources and earlier PDFs are unchanged. [Previous checksums](https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/102d601f16685a45da2506a31eb2802794bfc272/SHA256SUMS-v2.txt).
+
 ## 2.0 · Supplement 1 · 26 December 2026 UTC
 
 [Random Halves and Simultaneous Returns](supplements/half-cuts/README.md) adds a 34-page paper, its LaTeX sources, [internal review and scope notes](supplements/half-cuts/REVIEW.md), five finite checks and a separate [manifest](supplements/half-cuts/SHA256SUMS.txt). Theorem 1.2 is conditional on the extraction in §2. The sign in Question 4.3, H and the general conjecture are open.

@@ -1,16 +1,18 @@
 # Where the argument stops
 
+**Supplement 2.** A simultaneous triple hit at three distinct centres gives a return label for its fastest member. The label can change with time. The comparison only controls triples served by short lists fixed in advance. The [missing bound](RESEARCH_HANDOFF.md#the-open-estimate) concerns the remaining triples, with the same times, weights and volume charges. The [large lattice-union example](supplements/returns/union-example.tex) has positive limiting avoidance and leaves this bound open.
+
 [Full analysis with examples](open-problems/current-bottlenecks.pdf) · [Cancellation questions](OPEN_PROBLEMS.md) · [Failed approaches](FAILED_APPROACHES.md) · [Historical scope checks](verification/independent-audits/12-scopes/audit.md)
 
 **Supplement 1.** [Question 4.3](supplements/half-cuts/README.md#the-missing-estimate) asks for a signed estimate at actual returns of one row when at least two other rows hit. All use one time. The two extra centres may coincide. Bounds for separate pairs leave that joint term and its negative baseline uncontrolled. Appendix C localizes effective multipliers on the polynomial representative. It does not force the reduced heights of speed pairs to be linear.
 
-## What would most change the proof?
+## The half-table route
 
 A power saving for one randomly chosen block of endpoint obstructions, with the original labels fixed, would contradict a necessary consequence of failure of the half-table assertion H. A second sufficient target uses a single cut making a fixed finite family of signed endpoint sums small. Both remain open. The eight-page [sampling paper](papers/sparse-sampling.pdf) gives a separate way to investigate the role of the whole table.
 
 | Obstacle | What is known here | Remaining loss or test |
 | --- | --- | --- |
-| Pair height | Main-paper Theorem 1.2 gives many ordered pairs below $`N^{2.856}`$ in the full set. | To reach $KN$ one must remove a factor $`N^{1.856}/K`$ from the cutoff. The fixed-degree determinant estimates here do not reach the linear cutoff. |
+| Pair height | The base paper gives $N^{2.856}$. [Supplement 2](supplements/height/height.tex) gives $N^{2.16}$ with (J) and (G). | Reaching $KN$ from the latter cutoff requires a factor $N^{1.16}/K$. The [quadratic counterexample](supplements/height/boundary-prime.tex) limits the weighted-triple method without near coverage. |
 | Every prescribed half | H asks for linear height within each subset of size $`\lceil N/2\rceil`$. The whole-table lower bound allows the pairs to be concentrated elsewhere. | Controlling the full set even at linear height would leave a separate quantifier over subsets. |
 | Minimality and a dispersed remainder | An extracted near cover stays of polynomial common height. On failure of H a low-energy remainder of limiting size above $N/2$ has few pairs at every fixed linear cutoff against the full table. | Its small intersection with each fixed box gives no simultaneous error bound on a growing list of tests. Minimality controls deletions of fixed proportional size. |
 | Arithmetic at endpoints | Endpoint Theorem 1.3 forces a discrepancy of order $N$ at the actual labels. | A typical pair costs $O(1/N)$, so even the trivial sum of $`O(N^2)`$ terms is of order $N$. One must retain sign, common offsets, exposure and the complete multiplicities. |
